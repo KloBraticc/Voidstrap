@@ -1445,7 +1445,7 @@ Hoffech chi alluogi modd prawf?</value>
     <value>Galluogwyd</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Anabl</value>
+    <value>Wedi'i analluogi</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesiwn a gweithgaredd</value>
@@ -1984,29 +1984,8 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Hynaf</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ymweliadau hiraf</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Enw, esgyn</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Enw, disgyn</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Pob gweinydd</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Cyhoeddus</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Preifat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Wedi'i gadw</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Heb ei gofnodi</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copïo dolen</value>
@@ -2016,12 +1995,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Dim ymweliadau i ddangos.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Anhysbys</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Wedi'i wirio: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Methu lansio Roblox.</value>
@@ -2911,8 +2884,17 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Cynhyrchu fframiau V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Yn ychwanegu fframiau a gynhyrchir rhwng rhai go iawn. Yn ychwanegu ychydig o oedi mewnbwn. Mae'n oedi pan fydd Roblox eisoes yn rhedeg mor gyflym â'ch sgrin.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Symudiad llyfnach gydag ychydig o oedi. Mae Diderfyn yn mynd y tu hwnt i Hz eich sgrin ac yn defnyddio mwy o'r GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>I ffwrdd</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ymlaen</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ymlaen + Diderfyn</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Dangos fframiau a gynhyrchir</value>
@@ -2928,6 +2910,21 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Cryfder</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ysgafn</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Cymedrol</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Cryf</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Llawn</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Wedi'i analluogi</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Efelychu yn lle hynny</value>
@@ -3222,6 +3219,24 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Cyflymder llawn tra bod Roblox yn canolbwyntio, throttled tra byddwch yn tabbed allan.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Yn rhedeg Roblox ar DirectX 12 drwy Windows, heb newid Roblox. Mae'r FPS yn dibynnu ar eich cyfrifiadur a gall fod yn is na gyda DirectX 11, felly rhowch gynnig ar y ddau.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ni all y cyfrifiadur hwn redeg Roblox ar DirectX 12. Nid yw'r cerdyn graffeg, ei yrrwr neu'r fersiwn hon o Windows yn ei gefnogi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Chwalodd Roblox ar DirectX 12, felly mae Voidstrap wedi diffodd DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Chwalodd eich cyfrifiadur neu collodd bŵer tra oedd Roblox yn rhedeg ar DirectX 12, felly mae Voidstrap wedi diffodd DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Dechreuodd Roblox heb DirectX 12, gan fod VR neu osodiad arall ar y cyfrifiadur hwn angen modd graffeg gwahanol.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Uwch Cyffredinol</value>
@@ -9827,16 +9842,16 @@ Enghraifft:
     <value>Analluogi'r cyfansoddwr wrth chwarae</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Yn rhedeg arlliwwyr ôl-brosesu Vulkan RiShade, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar Mocktail heb gyffwrdd ag arlliwwyr Roblox.</value>
+    <value>Yn rhedeg arlliwwyr ôl-brosesu Vulkan RiShade, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar Sober / Mocktail heb gyffwrdd ag arlliwwyr Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Arlliwwyr RiShade (Mocktail)</value>
+    <value>Arlliwwyr RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ôl-brosesu Vulkan, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar gyfer Mocktail.</value>
+    <value>Ôl-brosesu Vulkan, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar gyfer Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Nid yw estyniad RiShade yn cefnogi Sober. Newidiwch amser rhedeg y chwaraewr i Mocktail i ddefnyddio arlliwwyr RiShade.</value>
+    <value>Newidiwch amser rhedeg y chwaraewr i Sober / Mocktail i ddefnyddio arlliwwyr RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Awyr a thywydd</value>
@@ -9917,7 +9932,7 @@ Enghraifft:
     <value>Gwawl</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Mae RiShade yn defnyddio ei biblinell arlliwwyr Vulkan ar Mocktail heb gyffwrdd ag arlliwwyr Roblox. Nid yw Sober yn cael ei gefnogi.
+    <value>Mae RiShade yn defnyddio ei biblinell arlliwwyr Vulkan ar Sober / Mocktail heb gyffwrdd ag arlliwwyr Roblox.
 
 Galluogi RiShade?</value>
   </data>
@@ -10234,7 +10249,7 @@ Galluogi RiShade?</value>
     <value>{0}a</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Yn rhedeg arlliwwyr ReShade go iawn yn Sober a Mocktail drwy Vulkan, gyda dyfnder o basiau rendro Roblox.</value>
+    <value>Yn rhedeg arlliwwyr ReShade go iawn yn Sober, Rosemary a Mocktail drwy Vulkan, gyda dyfnder o basiau rendro Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Mae ReShade yn bachu i basiau rendro Vulkan Roblox ac yn cymryd y byffer dyfnder gyda delweddau'r swapchain, felly mae effeithiau dyfnder yn gweithio heb newid arlliwwyr Roblox.</value>
@@ -10252,7 +10267,7 @@ Galluogi RiShade?</value>
     <value>Effeithiau</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mae effeithiau wedi'u ticio yn rhedeg yn y drefn y'u dewiswyd y tro nesaf y bydd Sober neu Mocktail yn cychwyn.</value>
+    <value>Mae effeithiau wedi'u ticio yn rhedeg yn y drefn y'u dewiswyd y tro nesaf y bydd Sober, Rosemary neu Mocktail yn cychwyn.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Agor ffolder arlliwwyr</value>
@@ -10273,7 +10288,7 @@ Galluogi RiShade?</value>
     <value>Mae ReShade yn rhedeg yn Sober a Mocktail. Newidiwch amser rhedeg y chwaraewr i un ohonyn nhw.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Mae RiShade ymlaen, ac ni all RiShade a ReShade redeg gyda'i gilydd yn Mocktail, felly caiff ReShade ei hepgor. Diffoddwch RiShade neu defnyddiwch Sober.</value>
+    <value>Mae RiShade ymlaen, ac ni all RiShade a ReShade redeg gyda'i gilydd yn Sober / Mocktail, felly caiff ReShade ei hepgor. Diffoddwch RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ysbrydoliaeth a chredydau</value>
@@ -11387,5 +11402,170 @@ Galluogi RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lefel sain {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Nid yw {0} wedi'i osod. Gall {1} agor Roblox y tro hwn, ac mae {0} yn aros yn ddiofyn.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Defnyddio {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Ni orffennodd Mocktail gychwyn mewn pryd.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Cam olaf a gwblhawyd: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Nid yw haen Vulkan {0} wedi'i gosod.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Bydd Roblox yn cychwyn heb yr effeithiau hynny.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Cedwir copi o'r ffeil wreiddiol.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ddim yn rhan o'r Roblox sydd wedi'i osod</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Nid yw Roblox yn llwytho ffeiliau {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Mae {0} wedi'i osod ar gyfer y defnyddiwr hwn</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Mae {0} wedi'i osod ar gyfer y system gyfan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Mae copi arall o Sober wedi'i osod ac nid yw'n cael ei ddefnyddio.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Yn troi pob ffrâm yn ôl symudiad diweddaraf eich llygoden ychydig cyn i chi ei gweld, felly mae'r camera yn ymateb yn gyflymach. Yn ail-greu NVIDIA Reflex 2 ar gyfer pob cerdyn graffeg.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Dangos oedi'r camera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Yn dangos faint o amser mae'r camera yn ei gymryd i ddilyn eich llygoden, heb Frame Warp a gydag ef.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ychwanegu at y ddewislen Cychwyn</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Eich llwybrau byr gemau</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Gemau ar eich bwrdd gwaith ac yn y ddewislen Cychwyn, gan gynnwys y rhai a biniwyd o Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Ychwanegwyd llwybr byr ar gyfer {0} i'ch dewislen Cychwyn.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Defnyddwyr</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Chwilio defnyddwyr Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Teipiwch enw defnyddiwr neu enw arddangos</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Yn gwirio'r gweinydd</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Gweinydd yn rhedeg</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Gweinydd yn llawn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Gweinydd ar gau</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ymweliadau: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Amser chwarae</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Ffeiliau: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Ffontiau</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modelau</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Wedi'u disodli</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Cadw maint gwreiddiol y ddelwedd</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Disodli'r fersiynau @2x a @3x hefyd</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Mae angen ffeil {0} ar y ffeil hon.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mae'r mod {0} hefyd yn newid y ffeil hon ac yn ennill dros eich fersiwn chi.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Mae Voidstrap yn hepgor y ffeil hon wrth gychwyn gan y byddai Roblox yn anwybyddu neu'n gwrthod copi wedi'i newid.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Ni chafwyd hyd i ffeiliau Roblox. Dechreuwch Roblox unwaith drwy Voidstrap, yna adnewyddwch.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Mewngofnodi cyflym</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ar ddyfais lle rydych eisoes wedi mewngofnodi i Roblox, agorwch Quick Sign In yn y ddewislen a rhowch y cod hwn, neu sganiwch y llun.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Yn aros am eich dyfais arall</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Wedi dod o hyd i {0}. Cadarnhewch y mewngofnodi ar eich dyfais arall.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Cafodd y mewngofnodi ei ganslo ar eich dyfais arall.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Recordiadau</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Fy nhrefn i</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Dim recordiadau eto. Recordiwch yn Roblox neu gyda chlipiwr Voidstrap a bydd eich fideos yn ymddangos yma.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Symud y fideos a ddewiswyd i'r Bin Ailgylchu? Fideos: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Mae'r fideo hwn yn cael ei ddefnyddio. Caewch y rhaglen sy'n ei ddefnyddio a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Dileu'r casgliad {0}? Mae ei fideos yn aros ar eich cyfrifiadur.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Cynnwys</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Nid oes rhagolwg ar gyfer y math hwn o ffeil.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Nid oedd modd lawrlwytho rhai siapiau, felly dangosir blychau yn eu lle.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trionglau: {0:N0}</value>
   </data>
 </root>

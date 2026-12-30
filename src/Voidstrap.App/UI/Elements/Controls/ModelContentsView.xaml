@@ -1,0 +1,47 @@
+<UserControl x:Class="Voidstrap.UI.Elements.Controls.ModelContentsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+  <Grid Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="2*" MinHeight="60" />
+      <RowDefinition Height="8" />
+      <RowDefinition Height="3*" MinHeight="60" />
+    </Grid.RowDefinitions>
+    <ListBox x:Name="Nodes" Padding="4" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" SelectionChanged="Nodes_SelectionChanged" MouseDoubleClick="Nodes_MouseDoubleClick" PreviewKeyDown="Nodes_KeyDown">
+      <ListBox.ItemContainerStyle>
+        <Style TargetType="{x:Type ListBoxItem}">
+          <Setter Property="AutomationProperties.Name" Value="{Binding Name, Mode=OneTime}" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                <Border x:Name="Row" MinHeight="26" Padding="4,2" CornerRadius="4" Background="Transparent">
+                  <ContentPresenter VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Row" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                  </Trigger>
+                  <Trigger Property="IsSelected" Value="True">
+                    <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </ListBox.ItemContainerStyle>
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Orientation="Horizontal" Margin="{Binding Indent, Mode=OneTime}">
+            <Border Width="20" Background="Transparent" MouseLeftButtonDown="Arrow_MouseDown">
+              <ui:SymbolIcon FontSize="12" Symbol="{Binding Arrow, Mode=OneTime}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding HasChildren, Mode=OneTime, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            </Border>
+            <TextBlock VerticalAlignment="Center" FontSize="12.5" Text="{Binding Name, Mode=OneTime}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock Margin="8,0,4,0" VerticalAlignment="Center" FontSize="11.5" Text="{Binding ClassName, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <GridSplitter Grid.Row="1" Height="8" HorizontalAlignment="Stretch" Background="Transparent" Focusable="False" />
+    <Border Grid.Row="1" Height="1" IsHitTestVisible="False" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+    <TextBox x:Name="Details" Style="{x:Null}" Grid.Row="2" Padding="8,4" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="12" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+  </Grid>
+</UserControl>

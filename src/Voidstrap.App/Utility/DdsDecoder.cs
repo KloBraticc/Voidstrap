@@ -53,6 +53,12 @@ internal static class DdsDecoder
                     format = dxgi == 70 ? Format.Dxt1 : dxgi == 73 ? Format.Dxt3 : Format.Dxt5;
                     rMask = gMask = bMask = aMask = 0;
                     break;
+                case 61:
+                    format = Format.Uncompressed;
+                    bits = 8;
+                    rMask = gMask = bMask = 0xFFu;
+                    aMask = 0;
+                    break;
                 case 71:
                     format = Format.Uncompressed;
                     bits = 32;

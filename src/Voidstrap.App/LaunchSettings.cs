@@ -107,6 +107,8 @@ public class LaunchSettings
 
     public string? ModInstallId { get; private set; }
 
+    public bool RejectedLink { get; private set; }
+
     public string[] Args { get; private set; }
 
     public LaunchSettings(string[] args)
@@ -137,6 +139,12 @@ public class LaunchSettings
                     : studio ? LaunchMode.Studio
                     : LaunchMode.Player;
                 RobloxLaunchArgs = directLink.AbsoluteUri;
+                num = 1;
+                RejectMalformedLink(directLink);
+            }
+            else if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.SoberLaunchLink.LooksLikeLink(text))
+            {
+                RejectLink();
                 num = 1;
             }
             else if (Voidstrap.Utility.ModInstallLink.TryParse(text, out string modId))
@@ -186,6 +194,20 @@ public class LaunchSettings
         }
     }
 
+    private void RejectMalformedLink(Uri link)
+    {
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.SoberLaunchLink.IsMalformed(link))
+            RejectLink();
+    }
+
+    private void RejectLink()
+    {
+        App.Logger.WriteLine("LaunchSettings", "The Roblox link is malformed and was rejected");
+        RejectedLink = true;
+        RobloxLaunchMode = LaunchMode.None;
+        RobloxLaunchArgs = "";
+    }
+
     private void ParsePlayer(string? data)
     {
         RobloxLaunchMode = LaunchMode.Player;
@@ -197,6 +219,11 @@ public class LaunchSettings
         {
             App.Logger.WriteLine("LaunchSettings::ParsePlayer", "Got Roblox launch arguments");
             RobloxLaunchArgs = deeplink.AbsoluteUri;
+            RejectMalformedLink(deeplink);
+        }
+        else if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.SoberLaunchLink.LooksLikeLink(data))
+        {
+            RejectLink();
         }
         else
         {

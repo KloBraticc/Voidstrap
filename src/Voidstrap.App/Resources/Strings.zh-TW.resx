@@ -2074,29 +2074,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>最舊</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>停留最久</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>名稱遞增</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>名稱遞減</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>所有伺服器</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>公開</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>私人</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>保留</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>未記錄</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>複製連結</value>
@@ -2106,12 +2085,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>沒有可顯示的造訪紀錄。</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>未知</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>檢查時間：{0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>無法啟動 Roblox。</value>
@@ -3127,8 +3100,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>影格生成 V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>在真實影格之間加入生成的影格。會稍微增加輸入延遲。當 Roblox 的執行速度已經和你的螢幕一樣快時會暫停。</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>畫面動作更流暢，延遲略有增加。「無限」會超過你螢幕的 Hz，並使用更多 GPU。</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>開 + 無限</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>顯示生成的影格</value>
@@ -3144,6 +3126,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>強度</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>輕度</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>中度</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>強</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>完全</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>已停用</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>改為模擬</value>
@@ -3438,6 +3435,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox 在焦點上時全速執行，切換到其他視窗時限速。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>透過 Windows 讓 Roblox 在 DirectX 12 上執行，不會更動 Roblox。FPS 取決於你的電腦，可能低於 DirectX 11，因此請兩種都試試看。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>這台電腦無法在 DirectX 12 上執行 Roblox。顯示卡、顯示卡驅動程式或這個 Windows 版本不支援。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox 在 DirectX 12 上當機，因此 Voidstrap 已關閉 DirectX 12。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox 在 DirectX 12 上執行時你的電腦當機或斷電，因此 Voidstrap 已關閉 DirectX 12。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox 未使用 DirectX 12 啟動，因為 VR 或這台電腦上的其他設定需要不同的圖形模式。</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>進階一般</value>
@@ -10135,16 +10150,16 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>播放時禁用合成器</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>在 Mocktail 上執行 RiShade Vulkan 後製著色器、深度效果與天空/天氣預設，不更動 Roblox 的著色器。</value>
+    <value>在 Sober / Mocktail 上執行 RiShade Vulkan 後製著色器、深度效果與天空/天氣預設，不更動 Roblox 的著色器。</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade 著色器 (Mocktail)</value>
+    <value>RiShade 著色器</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>適用於 Mocktail 的 Vulkan 後製、深度效果與天空/天氣預設。</value>
+    <value>適用於 Sober / Mocktail 的 Vulkan 後製、深度效果與天空/天氣預設。</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade 擴充功能不支援 Sober。請將玩家執行環境切換為 Mocktail 以使用 RiShade 著色器。</value>
+    <value>請將玩家執行環境切換為 Sober / Mocktail 以使用 RiShade 著色器。</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>天空與天氣</value>
@@ -10225,7 +10240,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>極光</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade 在 Mocktail 上使用其 Vulkan 著色器管線，不更動 Roblox 的著色器。不支援 Sober。
+    <value>RiShade 在 Sober / Mocktail 上使用其 Vulkan 著色器管線，不更動 Roblox 的著色器。
 
 啟用 RiShade？</value>
   </data>
@@ -10542,7 +10557,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>{0}時</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>透過 Vulkan 在 Sober 與 Mocktail 中執行真正的 ReShade 著色器，並從 Roblox 的算繪階段取得深度。</value>
+    <value>透過 Vulkan 在 Sober、Rosemary 與 Mocktail 中執行真正的 ReShade 著色器，並從 Roblox 的算繪階段取得深度。</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade 掛接 Roblox 的 Vulkan 算繪階段，與交換鏈影像一起取得深度緩衝，因此深度效果無需更動 Roblox 的著色器即可運作。</value>
@@ -10560,7 +10575,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>效果</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>勾選的效果會在 Sober 或 Mocktail 下次啟動時依選擇順序執行。</value>
+    <value>勾選的效果會在 Sober、Rosemary 或 Mocktail 下次啟動時依選擇順序執行。</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>開啟著色器資料夾</value>
@@ -10581,7 +10596,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>ReShade 可在 Sober 與 Mocktail 中執行。請將玩家執行環境切換為其中之一。</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade 已開啟，而 RiShade 與 ReShade 無法在 Mocktail 中同時執行，因此略過 ReShade。請關閉 RiShade 或使用 Sober。</value>
+    <value>RiShade 已開啟，而 RiShade 與 ReShade 無法在 Sober / Mocktail 中同時執行，因此略過 ReShade。請關閉 RiShade。</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>靈感和學分</value>
@@ -11695,5 +11710,170 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>音量 {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>未安裝 {0}。這次可以用 {1} 開啟 Roblox,{0} 仍是您的預設選項。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>使用 {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail 未能及時完成啟動。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>最後完成的步驟:{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>未安裝 {0} Vulkan 層。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox 將在沒有這些效果的情況下啟動。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>原始檔案的副本會保留。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>不屬於已安裝的 Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox 不會載入 {0} 檔案</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} 已為此使用者安裝</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} 已為整個系統安裝</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>還安裝了另一份 Sober,未被使用。</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>在你看到畫面之前，依照你最新的滑鼠移動轉動每個影格，讓鏡頭反應更快。為所有顯示卡重新打造 NVIDIA Reflex 2。</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>顯示鏡頭延遲</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>顯示鏡頭跟上滑鼠需要多久，包含未使用與使用 Frame Warp 的情況。</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>新增至開始功能表</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>你的遊戲捷徑</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>你桌面和開始功能表中的遊戲，包括從 Roblox 釘選的遊戲。</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>已將 {0} 的捷徑新增至開始功能表。</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>使用者</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>搜尋 Roblox 使用者</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>輸入使用者名稱或顯示名稱</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>正在檢查伺服器</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>伺服器運作中</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>伺服器已滿</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>伺服器已關閉</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>遊玩次數：{0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>遊玩時間</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>檔案：{0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>字型</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>已取代</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>保持原始圖片大小</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>同時取代 @2x 和 @3x 版本</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>此檔案需要 {0} 檔案。</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>模組 {0} 也會變更此檔案，並優先於你的版本。</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap 啟動時會略過此檔案，因為 Roblox 會忽略或拒絕修改過的副本。</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>找不到 Roblox 檔案。請先透過 Voidstrap 啟動一次 Roblox，然後重新整理。</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>快速登入</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>在已登入 Roblox 的裝置上，開啟選單中的 Quick Sign In 並輸入此代碼，或掃描圖片。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>正在等待你的另一台裝置</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>已找到 {0}。請在另一台裝置上確認登入。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>已在你的另一台裝置上取消登入。</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>錄影</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>我的順序</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>還沒有錄影。在 Roblox 中或使用 Voidstrap 剪輯工具錄製，你的影片會顯示在這裡。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>將所選影片移到資源回收筒？影片：{0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>此影片正在使用中。請關閉正在使用它的程式，然後再試一次。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>刪除收藏集 {0}？其中的影片會保留在你的電腦上。</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>內容</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>這類檔案沒有預覽。</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>部分形狀無法下載，因此以方塊代替顯示。</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>三角形：{0:N0}</value>
   </data>
 </root>

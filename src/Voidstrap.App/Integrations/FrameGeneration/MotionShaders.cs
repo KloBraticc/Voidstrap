@@ -9,6 +9,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 float4 level;
                 float4 grid;
                 float4 args;
+                float4 moments[4];
             };
 
             SamplerState lin : register(s0);
@@ -29,6 +30,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 Texture2D<float> otherLuma : register(t1);
                 Texture2D<float4> guideFlow : register(t2);
                 Texture2D<float4> oldFlow : register(t3);
+                Texture2D<float4> courseFlow : register(t4);
                 RWTexture2D<float> lumaOut : register(u0);
                 RWTexture2D<float4> flowOut : register(u0);
 
@@ -48,14 +50,37 @@ namespace Voidstrap.Integrations.FrameGeneration
                     lumaOut[id.xy] = refLuma.SampleLevel(lin, (id.xy * 2 + 1) * args.xy, 0);
                 }
 
+                [numthreads(8, 8, 1)]
+                void CSCourse(uint3 id : SV_DispatchThreadID)
+                {
+                    float2 p = min((id.xy + 0.5) * 4, work.xy) - work.xy * 0.5;
+                    float3 ray = float3(p, args.w);
+                    float angle = length(args.xyz), s, c;
+                    float3 axis = args.xyz / max(angle, 1e-6);
+                    sincos(angle, s, c);
+                    ray = ray * c + cross(axis, ray) * s + axis * dot(axis, ray) * (1 - c);
+                    float2 course = ray.xy / ray.z * args.w - p;
+                    uint w, h;
+                    courseFlow.GetDimensions(w, h);
+                    flowOut[id.xy] = float4(course, w > 0 ? course - courseFlow[id.xy].xy : 0);
+                }
+
                 #define QUADS 8
                 #define RADIUS 8
                 #define SPAN 17
                 #define STEP_COST 0.0015
                 #define SMOOTH_COST 0.001
+                #define COURSE_COST 0.008
+                #define COURSE_REACH 6.0
+                #define COURSE_ROUGH 0.25
+                #define LIKELY_SHARE 0.2
+                #define ROUGH 0.09
+                #define LEAST_EASED 0.017
+                #define MOST_EASED 0.333
 
                 static float4 refQuads[QUADS];
                 static float refMean;
+                static float refRough;
 
                 int2 quad(int i)
                 {
@@ -64,13 +89,20 @@ namespace Voidstrap.Integrations.FrameGeneration
 
                 void loadReference(int2 corner)
                 {
-                    float4 sum = 0;
+                    float4 sum = 0, rough = 0;
                     [unroll] for (int i = 0; i < QUADS; i++)
                     {
                         refQuads[i] = refLuma.GatherRed(lin, (corner + quad(i) + 1) * level.zw);
                         sum += refQuads[i];
+                        rough += abs(refQuads[i] - refQuads[i].yzwx);
                     }
                     refMean = dot(sum, 0.25 / QUADS);
+                    refRough = dot(rough, 0.25 / QUADS);
+                }
+
+                float eased(float faint)
+                {
+                    return lerp(1, clamp(refRough / ROUGH, LEAST_EASED, MOST_EASED), faint);
                 }
 
                 float difference(float4 other[QUADS])
@@ -98,18 +130,33 @@ namespace Voidstrap.Integrations.FrameGeneration
                     GroupMemoryBarrierWithGroupSync();
                     int2 corner = int2(cell.xy) * 4 - 2;
                     loadReference(corner);
+                    int2 course = args.z > 0 ? int2(round(courseFlow.SampleLevel(lin, (cell.xy + 0.5) * grid.zw, 0).xy / args.x)) : 0;
                     int2 d = int2(thread.xy) - RADIUS;
-                    float cost = match(corner + d) + STEP_COST * l1(d);
+                    float cost = match(corner + course + d) + STEP_COST * eased(args.w) * l1(d);
                     InterlockedMin(topBest, (uint(min(cost, 0.99) * 1048576.0) << 11) | index);
                     GroupMemoryBarrierWithGroupSync();
                     if (index == 0)
                     {
                         uint k = topBest & 2047;
-                        flowOut[cell.xy] = float4((int2(k % SPAN, k / SPAN) - RADIUS) * args.x, (topBest >> 11) / 1048576.0, 0);
+                        int2 found = int2(k % SPAN, k / SPAN) - RADIUS;
+                        float error = (topBest >> 11) / 1048576.0 - STEP_COST * eased(args.w) * l1(found);
+                        flowOut[cell.xy] = float4((found + course) * args.x, error, 0);
                     }
                 }
 
-                float4 refine(int2 corner, int2 start, float2 guide)
+                static float2 guide;
+                static float2 course;
+                static float2 likely;
+
+                float stray(float2 d)
+                {
+                    float far = l1(d - guide), known = min(l1(d - course), l1(d)), carried = l1(d - likely);
+                    if (args.z == 0) return STEP_COST * eased(args.w) * far;
+                    float strange = min(saturate(known * args.x / COURSE_REACH), saturate(carried * args.x / COURSE_REACH + LIKELY_SHARE));
+                    return STEP_COST * min(far, min(known, carried)) + (COURSE_COST + COURSE_ROUGH * refRough) * strange;
+                }
+
+                float4 refine(int2 corner, int2 start)
                 {
                     float w[100];
                     [unroll] for (int j = 0; j < 5; j++)
@@ -122,9 +169,9 @@ namespace Voidstrap.Integrations.FrameGeneration
                             w[j * 20 + i * 2] = g.w;
                         }
                     float s[9];
-                    float best = 1e9;
+                    float best = 1e9, error = 0;
                     int pick = 4;
-                    [loop] for (int k = 0; k < 9; k++)
+                    [unroll] for (int k = 0; k < 9; k++)
                     {
                         float4 other[QUADS];
                         [unroll] for (int n = 0; n < QUADS; n++)
@@ -133,10 +180,11 @@ namespace Voidstrap.Integrations.FrameGeneration
                             other[n] = float4(w[p + 10], w[p + 11], w[p + 1], w[p]);
                         }
                         s[k] = difference(other);
-                        float cost = s[k] + STEP_COST * l1(start + int2(k % 3 - 1, k / 3 - 1) - guide);
+                        float cost = s[k] + stray(start + int2(k % 3 - 1, k / 3 - 1));
                         if (cost < best)
                         {
                             best = cost;
+                            error = s[k];
                             pick = k;
                         }
                     }
@@ -147,7 +195,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                         if (dx > 1e-5) sub.x = clamp(0.5 * (s[3] - s[5]) / dx, -0.5, 0.5);
                         if (dy > 1e-5) sub.y = clamp(0.5 * (s[1] - s[7]) / dy, -0.5, 0.5);
                     }
-                    return float4(start + int2(pick % 3 - 1, pick / 3 - 1) + sub, s[pick], 0);
+                    return float4(start + int2(pick % 3 - 1, pick / 3 - 1) + sub, error, 0);
                 }
 
                 [numthreads(8, 8, 1)]
@@ -158,28 +206,44 @@ namespace Voidstrap.Integrations.FrameGeneration
                     float inv = 1.0 / args.x;
                     int2 parent = int2(id.xy) >> 1;
                     int2 side = int2(id.xy & 1) * 2 - 1;
-                    float2 options[6];
+                    float2 options[7];
                     [unroll] for (int k = 0; k < 4; k++)
                         options[k] = guideFlow.Load(int3(parent + side * int2(k & 1, k >> 1), 0)).xy * inv;
                     options[4] = 0;
-                    options[5] = oldFlow.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0).xy * inv;
-                    float2 guide = options[0];
+                    float4 ahead = args.z > 0 ? courseFlow.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0) : 0;
+                    options[5] = args.y > 0 ? (oldFlow.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0).xy + ahead.zw) * inv : ahead.xy * inv;
+                    options[6] = ahead.xy * inv;
+                    guide = options[0];
+                    likely = options[5];
+                    course = options[6];
                     float best = 1e9;
-                    float4 r = 0;
-                    int count = args.y > 0 ? 6 : 5;
-                    [loop] for (int n = 0; n < count; n++)
+                    int2 start = 0, moved = 1;
+                    uint left = args.z > 0 ? 127 : args.y > 0 ? 63 : 31;
+                    [unroll] for (int i = 1; i < 7; i++)
+                        [unroll] for (int j = 0; j < i; j++)
+                            if (all(round(options[i]) == round(options[j]))) left &= ~(1u << i);
+                    [loop] while (left != 0)
                     {
-                        int2 d = int2(round(options[n]));
-                        float cost = match(corner + d) + STEP_COST * l1(d - guide);
+                        uint n = firstbitlow(left);
+                        left &= left - 1;
+                        int2 d = 0;
+                        [unroll] for (uint o = 0; o < 7; o++)
+                            if (o == n) d = int2(round(options[o]));
+                        float cost = match(corner + d) + stray(d);
                         if (cost < best)
                         {
                             best = cost;
-                            r.xy = d;
+                            start = d;
                         }
                     }
+                    float4 r = 0;
                     int rounds = args.x > 1 ? 2 : 1;
-                    [loop] for (int m = 0; m < rounds; m++)
-                        r = refine(corner, int2(round(r.xy)), guide);
+                    [loop] for (int m = 0; m < rounds && any(moved != 0); m++)
+                    {
+                        r = refine(corner, start);
+                        moved = int2(round(r.xy)) - start;
+                        start += moved;
+                    }
                     flowOut[id.xy] = float4(r.xy * args.x, r.z, 0);
                 }
 
@@ -189,26 +253,53 @@ namespace Voidstrap.Integrations.FrameGeneration
                     int2 corner = int2(id.xy) * 4 - 2;
                     loadReference(corner);
                     float2 near[9];
+                    int2 whole[9];
+                    float spread[9];
                     float centre = 0;
                     [unroll] for (int k = 0; k < 9; k++)
                     {
                         float4 f = guideFlow.Load(int3(clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1), 0));
                         near[k] = f.xy / args.x;
+                        whole[k] = int2(round(near[k]));
                         if (k == 4) centre = f.z;
                     }
+                    uint left = 511 - 16;
                     float best = 1e9, error = centre;
                     float2 pick = near[4];
-                    [loop] for (int m = 0; m < 9; m++)
+                    [unroll] for (int m = 0; m < 9; m++)
                     {
-                        float spread = 0;
-                        [unroll] for (int j = 0; j < 9; j++) spread += min(l1(near[m] - near[j]), 8.0);
-                        float s = m == 4 ? centre : match(corner + int2(round(near[m])));
-                        float cost = s + SMOOTH_COST * spread;
-                        if (cost < best)
+                        spread[m] = 0;
+                        [unroll] for (int j = 0; j < 9; j++) spread[m] += min(l1(near[m] - near[j]), 8.0);
+                        [unroll] for (int e = 0; e < m; e++)
+                            if (all(whole[m] == whole[e])) left &= ~(1u << m);
+                        if (all(whole[m] == whole[4]))
                         {
-                            best = cost;
-                            pick = near[m];
-                            error = s;
+                            left &= ~(1u << m);
+                            if (spread[m] < best)
+                            {
+                                best = spread[m];
+                                pick = near[m];
+                            }
+                        }
+                    }
+                    best = centre + SMOOTH_COST * best;
+                    [loop] while (left != 0)
+                    {
+                        uint n = firstbitlow(left);
+                        left &= left - 1;
+                        int2 d = 0;
+                        [unroll] for (uint o = 0; o < 9; o++)
+                            if (o == n) d = whole[o];
+                        float s = match(corner + d);
+                        [unroll] for (int q = 0; q < 9; q++)
+                        {
+                            float cost = s + SMOOTH_COST * spread[q];
+                            if (all(whole[q] == d) && cost < best)
+                            {
+                                best = cost;
+                                pick = near[q];
+                                error = s;
+                            }
                         }
                     }
                     flowOut[id.xy] = float4(pick * args.x, error, 0);
@@ -234,18 +325,23 @@ namespace Voidstrap.Integrations.FrameGeneration
 
                 Texture2D<float4> forwardFlow : register(t0);
                 Texture2D<float4> backwardFlow : register(t1);
-                RWTexture2D<uint> splatOut : register(u0);
+                RWTexture2DArray<uint> splatOut : register(u0);
+
+                float moment(uint k)
+                {
+                    return moments[k >> 2][k & 3];
+                }
 
                 float2 cellUv(float2 p)
                 {
                     return p * 0.25 * grid.zw;
                 }
 
-                void splat(float2 p, float error, uint2 source, uint shift)
+                void splat(float2 p, float error, uint3 source, uint shift)
                 {
                     int2 c = int2(floor(p));
                     if (all(c >= 0) && all(c < int2(grid.xy)))
-                        InterlockedMin(splatOut[uint2(c.x + shift, c.y)], (uint(min(error, 1.0) * 4000.0) << 20) | (source.y << 10) | source.x);
+                        InterlockedMin(splatOut[uint3(c.x + shift, c.y, source.z)], (uint(min(error, 1.0) * 4000.0) << 20) | (source.y << 10) | source.x);
                 }
 
                 [numthreads(8, 8, 1)]
@@ -253,17 +349,17 @@ namespace Voidstrap.Integrations.FrameGeneration
                 {
                     if (any(id.xy >= uint2(grid.xy)))
                         return;
-                    float t = args.x;
+                    float t = moment(id.z);
                     float4 f = forwardFlow[id.xy], b = backwardFlow[id.xy];
-                    splat(id.xy + 0.5 + f.xy * t * 0.25, f.z, id.xy, 0);
-                    splat(id.xy + 0.5 + b.xy * (1 - t) * 0.25, b.z, id.xy, uint(grid.x));
+                    splat(id.xy + 0.5 + f.xy * t * 0.25, f.z, id, 0);
+                    splat(id.xy + 0.5 + b.xy * (1 - t) * 0.25, b.z, id, uint(grid.x));
                 }
 
                 Texture2D<float> prevLuma : register(t2);
                 Texture2D<float> currLuma : register(t3);
-                Texture2D<uint> splats : register(t4);
-                RWTexture2D<float4> pairOut : register(u0);
-                RWTexture2D<float> leadOut : register(u1);
+                Texture2DArray<uint> splats : register(t4);
+                RWTexture2DArray<float4> pairOut : register(u0);
+                RWTexture2DArray<float> leadOut : register(u1);
 
                 #define CANDIDATES 13
 
@@ -288,7 +384,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                     return squash(s * 0.2, 0.05);
                 }
 
-                float2 candidate(int2 cell, uint k)
+                float2 candidate(int2 cell, uint layer, uint k)
                 {
                     static const int2 near[5] = { int2(0, 0), int2(-1, 0), int2(1, 0), int2(0, -1), int2(0, 1) };
                     if (k == 12) return 0;
@@ -296,7 +392,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                     if (k == 10) return forwardFlow[cell].xy;
                     bool back = k >= 5;
                     int2 q = clamp(cell + near[k % 5], 0, int2(grid.xy) - 1);
-                    uint e = splats[uint2(q.x + (back ? uint(grid.x) : 0), q.y)];
+                    uint e = splats[uint3(q.x + (back ? uint(grid.x) : 0), q.y, layer)];
                     if (e != 0xffffffff) q = int2(e & 1023, (e >> 10) & 1023);
                     return back ? -backwardFlow[q].xy : forwardFlow[q].xy;
                 }
@@ -398,15 +494,27 @@ namespace Voidstrap.Integrations.FrameGeneration
                 [numthreads(8, 8, 1)]
                 void CSSelect(uint3 id : SV_DispatchThreadID)
                 {
-                    float t = args.x;
+                    float t = moment(id.z);
                     float2 x = (id.xy + 0.5) * 4.0;
                     float still = patch(prevLuma, currLuma, x, x);
                     float2 fx = forwardFlow[id.xy].xy, bx = backwardFlow[id.xy].xy;
                     float s1 = -1e9, s2 = -1e9;
                     float2 v1 = 0, v2 = 0;
-                    [loop] for (uint k = 0; k < CANDIDATES; k++)
+                    float2 motions[CANDIDATES];
+                    uint left = (1u << CANDIDATES) - 1;
+                    [unroll] for (uint i = 0; i < CANDIDATES; i++)
                     {
-                        float2 v = candidate(int2(id.xy), k);
+                        motions[i] = candidate(int2(id.xy), id.z, i);
+                        [unroll] for (uint j = 0; j < i; j++)
+                            if (all(motions[i] == motions[j])) left &= ~(1u << i);
+                    }
+                    [loop] while (left != 0)
+                    {
+                        uint k = firstbitlow(left);
+                        left &= left - 1;
+                        float2 v = 0;
+                        [unroll] for (uint o = 0; o < CANDIDATES; o++)
+                            if (o == k) v = motions[o];
                         float4 F[4];
                         describe(x, v, t, still, fx, bx, F);
                         float s = score(F);
@@ -424,13 +532,13 @@ namespace Voidstrap.Integrations.FrameGeneration
                         }
                     }
                     if (s2 < -1e8) { v2 = v1; s2 = s1; }
-                    pairOut[id.xy] = float4(v1, v2);
-                    leadOut[id.xy] = s1 - s2;
+                    pairOut[id] = float4(v1, v2);
+                    leadOut[id] = s1 - s2;
                 }
 
-                Texture2D<float4> pairs : register(t0);
-                Texture2D<float> leads : register(t1);
-                RWTexture2D<float2> motionOut : register(u0);
+                Texture2DArray<float4> pairs : register(t0);
+                Texture2DArray<float> leads : register(t1);
+                RWTexture2DArray<float2> motionOut : register(u0);
 
                 float alike(float2 a, float2 b)
                 {
@@ -440,66 +548,93 @@ namespace Voidstrap.Integrations.FrameGeneration
                 [numthreads(8, 8, 1)]
                 void CSVote(uint3 id : SV_DispatchThreadID)
                 {
-                    float4 c = pairs[id.xy];
-                    float lead = leads[id.xy];
+                    float4 c = pairs[id];
+                    float lead = leads[id];
                     if (distinct(c.xy, c.zw))
                     {
                         [unroll] for (int k = 0; k < 9; k++)
                         {
                             if (k == 4) continue;
-                            int2 q = clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1);
+                            uint3 q = uint3(clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1), id.z);
                             float4 n = pairs[q];
                             float p = 1.0 / (1.0 + exp(-leads[q]));
                             float w = (k & 1) ? 1.0 : 0.7;
                             lead += w * (p * (alike(n.xy, c.xy) - alike(n.xy, c.zw)) + (1 - p) * (alike(n.zw, c.xy) - alike(n.zw, c.zw)));
                         }
                     }
-                    motionOut[id.xy] = lead >= 0 ? c.xy : c.zw;
+                    motionOut[id] = lead >= 0 ? c.xy : c.zw;
                 }
 
-                RWTexture2D<float> cutOut : register(u0);
+                RWTexture2D<float2> sceneOut : register(u0);
 
                 [numthreads(1, 1, 1)]
-                void CSCut(uint3 id : SV_DispatchThreadID)
+                void CSScene(uint3 id : SV_DispatchThreadID)
                 {
-                    float error = 0;
+                    float error = 0, moving = 0;
                     [loop] for (uint k = 0; k < 256; k++)
-                        error += backwardFlow.Load(int3((uint2(k & 15, k >> 4) * 2 + 1) * uint2(grid.xy) / 32, 0)).z;
-                    cutOut[id.xy] = error / 256.0 > 0.03 ? 1 : 0;
+                    {
+                        float4 b = backwardFlow.Load(int3((uint2(k & 15, k >> 4) * 2 + 1) * uint2(grid.xy) / 32, 0));
+                        error += b.z;
+                        moving += l1(b.xy) > 1 ? 1 : 0;
+                    }
+                    sceneOut[id.xy] = float2(error / 256.0 > 0.03 ? 1 : 0, moving / 256.0);
                 }
+
+                #define HOLD_REACH 3
+                #define HOLD_CONTRAST 0.1
+                #define HOLD_PROOF 2
+                #define HOLD_MOVING 1
+                #define HOLD_CAMERA 0.2
+                #define HOLD_RISE 0.25
+                #define HOLD_FALL 0.0625
 
                 Texture2D<float4> prevColor : register(t2);
                 Texture2D<float4> currColor : register(t3);
-                Texture2D<float2> motion : register(t4);
-                Texture2D<float4> plan : register(t4);
+                Texture2DArray<float2> motion : register(t4);
+                Texture2DArray<float4> plan : register(t4);
                 Texture2D<float> held : register(t5);
-                Texture2D<float> cut : register(t6);
+                Texture2D<float2> scene : register(t6);
                 Texture2D<float> oldHeld : register(t4);
-                RWTexture2D<float4> planOut : register(u0);
+                RWTexture2DArray<float4> planOut : register(u0);
                 RWTexture2D<float> heldOut : register(u0);
 
                 [numthreads(8, 8, 1)]
                 void CSHold(uint3 id : SV_DispatchThreadID)
                 {
-                    float still = 0, low = 1, high = 0;
-                    [unroll] for (int i = 0; i < 4; i++)
-                    {
-                        float2 p = (id.xy + float2(i & 1, i >> 1) * 0.5 + args.xy * 0.25 + 0.125) * 4.0;
-                        float4 before = prevColor.GatherGreen(lin, p * work.zw), after = currColor.GatherGreen(lin, p * work.zw);
-                        still += dot(abs(before - after) < 0.002, 1);
-                        low = min(low, min(min(after.x, after.y), min(after.z, after.w)));
-                        high = max(high, max(max(after.x, after.y), max(after.z, after.w)));
-                    }
-                    float speed = 0;
+                    float2 near[9], around = 0;
+                    float least = 1e9, moving = 0;
                     [unroll] for (int k = 0; k < 9; k++)
-                        speed = max(speed, l1(forwardFlow[clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1)].xy));
-                    float before = oldHeld[id.xy];
-                    float target = still == 0 ? 0 : high - low > 0.1 && speed > 1 ? 1 : before;
-                    heldOut[id.xy] = lerp(before, target, 0.125);
+                    {
+                        near[k] = backwardFlow[clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1) * HOLD_REACH, 0, int2(grid.xy) - 1)].xy;
+                        moving += l1(near[k]) > 1 ? 1 : 0;
+                    }
+                    [unroll] for (int m = 0; m < 9; m++)
+                    {
+                        float apart = 0;
+                        [unroll] for (int j = 0; j < 9; j++) apart += min(l1(near[m] - near[j]), 16.0);
+                        if (l1(near[m]) > 1 && apart < least)
+                        {
+                            least = apart;
+                            around = near[m];
+                        }
+                    }
+                    float still = 0, proof = 0;
+                    [unroll] for (int i = 0; i < 16; i++)
+                    {
+                        float2 p = (id.xy + (int2(i & 3, i >> 2) + args.xy * 0.5 + 0.25) * 0.25) * 4.0;
+                        float4 before = prevColor.GatherGreen(lin, p * work.zw), after = currColor.GatherGreen(lin, p * work.zw);
+                        float4 same = abs(before - after) < 0.002;
+                        float moved = prevColor.SampleLevel(lin, (p + around) * work.zw, 0).g;
+                        still += dot(same, 1);
+                        proof += dot(same * (abs(after - moved) > HOLD_CONTRAST), 1);
+                    }
+                    float held = oldHeld[id.xy];
+                    bool known = moving >= HOLD_MOVING && scene[uint2(0, 0)].y > HOLD_CAMERA;
+                    heldOut[id.xy] = known && proof >= HOLD_PROOF ? lerp(held, 1, HOLD_RISE) : still < 64 && moving > 0 ? lerp(held, 0, HOLD_FALL) : held;
                 }
 
                 #define SPREAD_LIMIT 1.5
-                #define HOLD_LEVEL 0.4
+                #define HOLD_LEVEL 0.25
 
                 float beyond(float2 p)
                 {
@@ -518,19 +653,19 @@ namespace Voidstrap.Integrations.FrameGeneration
                 [numthreads(8, 8, 1)]
                 void CSPlan(uint3 id : SV_DispatchThreadID)
                 {
-                    float t = args.x;
-                    if (cut[uint2(0, 0)] > 0.5)
+                    float t = moment(id.z);
+                    if (scene[uint2(0, 0)].x > 0.5)
                     {
-                        planOut[id.xy] = float4(0, 0, t < 0.5 ? 1 : 0, 0);
+                        planOut[id] = float4(0, 0, t < 0.5 ? 1 : 0, 0);
                         return;
                     }
-                    float2 v = motion[id.xy];
+                    float2 v = motion[id];
                     float2 x = (id.xy + 0.5) * 4.0;
                     float2 w = weights(x - t * v, x + (1 - t) * v, v, t);
                     float2 n[4], low = v, high = v;
                     [unroll] for (int k = 0; k < 4; k++)
                     {
-                        n[k] = motion[min(id.xy + uint2(k & 1, k >> 1), uint2(grid.xy) - 1)];
+                        n[k] = motion[uint3(min(id.xy + uint2(k & 1, k >> 1), uint2(grid.xy) - 1), id.z)];
                         low = min(low, n[k]);
                         high = max(high, n[k]);
                     }
@@ -546,13 +681,32 @@ namespace Voidstrap.Integrations.FrameGeneration
                     }
                     float4 h = held.GatherRed(lin, cellUv(x));
                     if (max(max(h.x, h.y), max(h.z, h.w)) > HOLD_LEVEL) careful = true;
-                    planOut[id.xy] = float4(v, w.x / (w.x + w.y), careful ? 2 : detail);
+                    planOut[id] = float4(v, w.x / (w.x + w.y), careful ? 2 : detail);
                 }
 
                 bool fixedAt(float2 p)
                 {
                     float3 d = abs(prevColor.SampleLevel(pnt, p * work.zw, 0).rgb - currColor.SampleLevel(pnt, p * work.zw, 0).rgb);
                     return max(d.r, max(d.g, d.b)) < 0.006;
+                }
+
+                float fixedAround(float2 p)
+                {
+                    float2 pixels;
+                    currColor.GetDimensions(pixels.x, pixels.y);
+                    float4 size = float4(pixels, 1 / pixels);
+                    float4 near = 0;
+                    [unroll] for (int k = 0; k < 4; k++)
+                    {
+                        float2 at = (floor(p * size.xy) + int2(k & 1, k >> 1) * 2) * size.zw;
+                        near = max(near, abs(prevColor.GatherGreen(lin, at) - currColor.GatherGreen(lin, at)) < 0.002);
+                    }
+                    return max(max(near.x, near.y), max(near.z, near.w));
+                }
+
+                float3 crossfade(float2 x, float t)
+                {
+                    return lerp(prevColor.SampleLevel(pnt, x * work.zw, 0).rgb, currColor.SampleLevel(pnt, x * work.zw, 0).rgb, t);
                 }
 
                 float3 blend(float2 x, float2 v, float share, float t, bool careful)
@@ -564,7 +718,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                         w *= 1.0 - saturate(2 * float2(beyond(a), beyond(c)));
                         if (held.SampleLevel(lin, cellUv(a), 0) > HOLD_LEVEL && fixedAt(a)) w.x *= 0.001;
                         if (held.SampleLevel(lin, cellUv(c), 0) > HOLD_LEVEL && fixedAt(c)) w.y *= 0.001;
-                        if (w.x + w.y < 1e-5) w = float2(1 - t, t);
+                        if (w.x + w.y < 0.002) return crossfade(x, t);
                         w /= w.x + w.y;
                     }
                     return prevColor.SampleLevel(lin, a * work.zw, 0).rgb * w.x + currColor.SampleLevel(lin, c * work.zw, 0).rgb * w.y;
@@ -584,27 +738,32 @@ namespace Voidstrap.Integrations.FrameGeneration
                     return dot(s, 1.0 / 12.0);
                 }
 
-                float4 PSInterpolate(VSOut inp) : SV_Target
+                bool holds(float2 uv)
                 {
-                    float t = args.x;
-                    float2 x = inp.uv * work.xy;
+                    return held.SampleLevel(lin, cellUv(uv * work.xy), 0) > HOLD_LEVEL && fixedAround(uv) > 0;
+                }
+
+                float3 generated(float2 uv, uint layer, bool moving)
+                {
+                    float t = moment(layer);
+                    float2 x = uv * work.xy;
                     float2 cell = x * 0.25 - 0.5;
                     int2 base = int2(floor(cell));
-                    float mode = plan.Load(int3(max(base, 0), 0)).w;
+                    float mode = plan.Load(int4(max(base, 0), layer, 0)).w;
                     [branch] if (mode == 0)
                     {
-                        float3 p = plan.SampleLevel(lin, cellUv(x), 0).xyz;
-                        return float4(blend(x, p.xy, p.z, t, false), 1);
+                        float3 p = plan.SampleLevel(lin, float3(cellUv(x), layer), 0).xyz;
+                        return blend(x, p.xy, p.z, t, false);
                     }
-                    if (mode > 1 && held.SampleLevel(lin, cellUv(x), 0) > HOLD_LEVEL && fixedAt(x))
-                        return currColor.SampleLevel(pnt, inp.uv, 0);
+                    [branch] if (!moving && mode > 1 && holds(uv))
+                        return crossfade(x, t);
                     float2 f = cell - base;
                     float3 v[4], one = 0, two = 0, mean = 0;
                     float w[4], top = -1, far = -1, share = 0;
                     [unroll] for (int k = 0; k < 4; k++)
                     {
                         int2 o = int2(k & 1, k >> 1);
-                        v[k] = plan.Load(int3(clamp(base + o, 0, int2(grid.xy) - 1), 0)).xyz;
+                        v[k] = plan.Load(int4(clamp(base + o, 0, int2(grid.xy) - 1), layer, 0)).xyz;
                         w[k] = (o.x ? f.x : 1 - f.x) * (o.y ? f.y : 1 - f.y);
                         mean += v[k] * w[k];
                         if (w[k] > top)
@@ -623,11 +782,29 @@ namespace Voidstrap.Integrations.FrameGeneration
                         }
                     }
                     [branch] if (far < SPREAD_LIMIT + 0.05 * l1(mean.xy))
-                        return float4(blend(x, mean.xy, mean.z, t, mode > 1), 1);
+                        return blend(x, mean.xy, mean.z, t, mode > 1);
                     [unroll] for (int m = 0; m < 4; m++)
                         share += l1(v[m].xy - one.xy) < l1(v[m].xy - two.xy) ? w[m] : 0;
                     float2 q = float2(share + 0.02, 1.02 - share) * exp(-32.0 * float2(mismatch(x, one.xy, t), mismatch(x, two.xy, t)));
-                    return float4((blend(x, one.xy, one.z, t, mode > 1) * q.x + blend(x, two.xy, two.z, t, mode > 1) * q.y) / (q.x + q.y), 1);
+                    return (blend(x, one.xy, one.z, t, mode > 1) * q.x + blend(x, two.xy, two.z, t, mode > 1) * q.y) / (q.x + q.y);
+                }
+
+                float4 PSInterpolate(VSOut inp) : SV_Target
+                {
+                    return float4(generated(inp.uv, 0, false), 1);
+                }
+
+                float4 PSMerge(VSOut inp) : SV_Target
+                {
+                    [branch] if (holds(inp.uv))
+                        return float4(crossfade(inp.uv * work.xy, args.z), args.y);
+                    float3 sum = 0;
+                    [loop] for (uint k = 0; k < uint(args.x); k++)
+                    {
+                        float3 c = generated(inp.uv, k, true);
+                        sum += c * c;
+                    }
+                    return float4(sqrt(sum / args.x), args.y);
                 }
                 """;
     }

@@ -449,7 +449,9 @@ public partial class ExtensionPage : UiPage
                 ? string.Format(Voidstrap.Resources.Strings.Ui_ReShade_Linux_DownloadFailed, error)
                 : !Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled
                     ? Voidstrap.Resources.Strings.Ui_ReShade_Linux_NotDownloaded
-                    : null;
+                    : Voidstrap.Integrations.RiShade.LinuxReShade.MissingEffects() is { Count: > 0 } missing
+                        ? Voidstrap.Resources.Strings.FlagSearch_NotFound + ": " + string.Join(", ", missing)
+                        : null;
         ReShadeLinuxStatus.Text = status ?? string.Empty;
         ReShadeLinuxStatus.Visibility = status != null ? Visibility.Visible : Visibility.Collapsed;
 
@@ -518,9 +520,9 @@ public partial class ExtensionPage : UiPage
         try
         {
             var s = App.Settings.Prop;
-            bool onSober = Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Sober;
-            RiShadeSoberUnsupported.IsOpen = onSober;
-            RiShadeSoberUnsupported.Visibility = onSober ? Visibility.Visible : Visibility.Collapsed;
+            bool unsupported = !Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.RuntimeSupported;
+            RiShadeSoberUnsupported.IsOpen = unsupported;
+            RiShadeSoberUnsupported.Visibility = unsupported ? Visibility.Visible : Visibility.Collapsed;
             List<RiShadeSkyOption> skies = Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.SkyOptions
                 .Select(pair => new RiShadeSkyOption(pair.Key, pair.Label))
                 .ToList();

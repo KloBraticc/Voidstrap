@@ -223,7 +223,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
                 .ConfigureAwait(true);
 
             _installed = state.Status == SoberInstallationStatus.Installed;
-            InstallationStatus = state.Message;
+            InstallationStatus = DescribeInstallation(state);
             RefreshRobloxState();
         }
         catch (Exception ex)
@@ -235,6 +235,17 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
         {
             RefreshUninstallState();
         }
+    }
+
+    private static string DescribeInstallation(SoberInstallationState state)
+    {
+        if (state.Scope is null)
+            return state.Message;
+        string text = string.Format(
+            state.Scope == "--user" ? Strings.Ui_LinuxLaunch_SoberForUser : Strings.Ui_LinuxLaunch_SoberForSystem,
+            state.Version is null ? "Sober" : "Sober " + state.Version
+        );
+        return state.HasSecondCopy ? text + "\n" + Strings.Ui_LinuxLaunch_SoberSecondCopy : text;
     }
 
     private void RefreshUninstallState()

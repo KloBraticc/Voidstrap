@@ -1,5 +1,8 @@
 using System.Collections.Concurrent;
+using System.Globalization;
 using System.Runtime.InteropServices;
+using System.Text.Json;
+using Voidstrap.Core;
 
 namespace Voidstrap.Platform.Linux;
 
@@ -81,6 +84,89 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
             return hotkey;
         hotkey.Dispose();
         return null;
+    }
+
+    public static string? FindPlasmaOwner(uint modifiers, uint key)
+    {
+        uint code = QtKey(key);
+        if (code == 0)
+            return null;
+        code |= ((modifiers & 1) != 0 ? 0x08000000u : 0) | ((modifiers & 2) != 0 ? 0x04000000u : 0)
+            | ((modifiers & 4) != 0 ? 0x02000000u : 0) | ((modifiers & 8) != 0 ? 0x10000000u : 0);
+        try
+        {
+            string? reply = CallPlasma("globalShortcutsByKey", "(ai)(i)", "4", code.ToString(CultureInfo.InvariantCulture), "0", "0", "0", "0");
+            if (reply is null)
+                return null;
+            using JsonDocument document = JsonDocument.Parse(reply);
+            JsonElement owners = document.RootElement.GetProperty("data")[0];
+            return owners.GetArrayLength() == 0 ? null : owners[0][1].GetString() + " (" + owners[0][3].GetString() + ")";
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or IndexOutOfRangeException)
+        {
+            return null;
+        }
+    }
+
+    public static void PausePlasmaShortcuts(bool pause)
+    {
+        if (_plasmaPaused == pause)
+            return;
+        _plasmaPaused = pause;
+        AppDomain.CurrentDomain.ProcessExit -= ResumePlasmaShortcuts;
+        if (pause)
+            AppDomain.CurrentDomain.ProcessExit += ResumePlasmaShortcuts;
+        if (UsesPlasma)
+            _plasmaCalls = _plasmaCalls.ContinueWith(_ => BlockPlasmaShortcuts(pause), TaskScheduler.Default);
+    }
+
+    public static void RestorePlasmaShortcuts()
+    {
+        if (UsesPlasma && File.Exists(PlasmaPauseMarker))
+            BlockPlasmaShortcuts(false);
+    }
+
+    private const int PlasmaExitWaitMilliseconds = 3000;
+
+    private static bool _plasmaPaused;
+
+    private static Task _plasmaCalls = Task.CompletedTask;
+
+    private static bool UsesPlasma =>
+        HostSystem.UsesLinuxHost
+        && (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? string.Empty).Contains("KDE", StringComparison.OrdinalIgnoreCase);
+
+    private static string PlasmaPauseMarker =>
+        Path.Combine(LinuxFlatpakHost.GetHostXdgDirectory("XDG_STATE_HOME", ".local", "state"), "voidstrap", "plasma-shortcuts-paused");
+
+    private static void ResumePlasmaShortcuts(object? sender, EventArgs e)
+    {
+        PausePlasmaShortcuts(false);
+        _plasmaCalls.Wait(PlasmaExitWaitMilliseconds);
+    }
+
+    private static void BlockPlasmaShortcuts(bool block)
+    {
+        try
+        {
+            string marker = PlasmaPauseMarker;
+            if (block)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(marker)!);
+                File.WriteAllText(marker, string.Empty);
+            }
+            if (CallPlasma("blockGlobalShortcuts", "b", block ? "true" : "false") is not null && !block)
+                File.Delete(marker);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    private static string? CallPlasma(string method, params string[] arguments)
+    {
+        if (!UsesPlasma)
+            return null;
+        return LinuxX11CompositorController.RunHostOutput(new SystemProcessService(), "busctl",
+            ["--user", "--json=short", "call", "org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel", method, .. arguments]);
     }
 
     internal static void ObserveError(nint display)
@@ -376,6 +462,18 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
             return 0;
         }
     }
+
+    private static uint QtKey(uint key) => key switch
+    {
+        >= 0x41 and <= 0x5A => key,
+        >= 0x70 and <= 0x87 => 0x01000030 + key - 0x70,
+        >= 0x60 and <= 0x69 => 0x20000030 + key - 0x60,
+        0x08 => 0x01000003, 0x09 => 0x01000001, 0x0D => 0x01000004, 0x1B => 0x01000000,
+        0x21 => 0x01000016, 0x22 => 0x01000017, 0x23 => 0x01000011,
+        0x24 => 0x01000010, 0x25 => 0x01000012, 0x26 => 0x01000013, 0x27 => 0x01000014,
+        0x28 => 0x01000015, 0x2D => 0x01000006, 0x2E => 0x01000007,
+        _ => (uint)KeySym(key)
+    };
 
     private static nuint KeySym(uint key) => key switch
     {

@@ -1984,29 +1984,8 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ئەڭ كونا</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ئەڭ ئۇزۇن زىيارەت</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ئىسمى ، ئۆرلىشى</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ئىسمى ، تۆۋەنلىشى</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>بارلىق مۇلازىمېتىرلار</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>جامائەت</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>شەخسىي</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>زاپاسلاندى</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>خاتىرىلەنمىدى</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ئۇلانمىنى كۆچۈرۈڭ</value>
@@ -2016,12 +1995,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>كۆرسىتىدىغان زىيارەت يوق.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامەلۇم</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>تەكشۈرۈلگەن: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxنى قوزغىتالمىدى.</value>
@@ -2911,8 +2884,17 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>رامكا ھاسىل قىلىش V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>ھەقىقىيلار ئارىسىدا ھاسىل قىلىنغان رامكىلارنى قوشىدۇ. ئازراق كىرگۈزۈشنى كېچىكتۈردى. Roblox ئاللىقاچان ئېكرانىڭىزدەك تېز ئىجرا بولۇۋاتقاندا ۋاقىتلىق توختايدۇ.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ئازراق كېچىكىش بىلەن تېخىمۇ راۋان ھەرىكەت. چەكلىمىسىز ئېكرانىڭىزنىڭ Hz سانىدىن ئاشىدۇ ۋە GPU نى كۆپرەك ئىشلىتىدۇ.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>تاقاق</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ئوچۇق</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ئوچۇق + چەكلىمىسىز</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ھاسىل قىلىنغان رامكىلارنى كۆرسەت</value>
@@ -2928,6 +2910,21 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>كۈچ</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>يېنىك</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>ئوتتۇراھال</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>كۈچلۈك</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>تولۇق</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>چەكلەنگەن</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ئۇنىڭ ئورنىغا تەقلىد قىلىڭ</value>
@@ -3222,6 +3219,24 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox فوكۇسلانغان ۋاقىتتا تولۇق سۈرئەت ، سىز چىقىرىۋېتىلگەندە ئىتتىرىلىدۇ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox نى ئۆزگەرتمەي Windows ئارقىلىق DirectX 12 دە ئىجرا قىلىدۇ. FPS كومپيۇتېرىڭىزغا باغلىق بولۇپ، DirectX 11 دىن تۆۋەن بولۇشى مۇمكىن، شۇڭا ھەر ئىككىسىنى سىناپ بېقىڭ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>بۇ كومپيۇتېر Roblox نى DirectX 12 دە ئىجرا قىلالمايدۇ. گرافىك كارتىسى، ئۇنىڭ قوزغاتقۇسى ياكى Windows نىڭ بۇ نەشرى قوللىمايدۇ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12 دە چۆكۈپ كەتتى، شۇڭا Voidstrap DirectX 12 نى تاقىدى.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 دە ئىجرا بولۇۋاتقاندا كومپيۇتېرىڭىز چۆكۈپ كەتتى ياكى توك ئۈزۈلۈپ قالدى، شۇڭا Voidstrap DirectX 12 نى تاقىدى.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12 سىز قوزغالدى، چۈنكى VR ياكى بۇ كومپيۇتېردىكى باشقا بىر تەڭشەك باشقا گرافىك ھالىتىنى تەلەپ قىلىدۇ.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ئالىي ئادەتتىكى</value>
@@ -9827,16 +9842,16 @@ Uptime: {1}
     <value>ئويناۋاتقاندا كومپوزىتورنى چەكلەڭ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox سايىلىغۇچلىرىغا تەگمەي Mocktail دا RiShade Vulkan كېيىنكى بىر تەرەپ قىلىش سايىلىغۇچلىرى، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرىنى ئىجرا قىلىدۇ.</value>
+    <value>Roblox سايىلىغۇچلىرىغا تەگمەي Sober / Mocktail دا RiShade Vulkan كېيىنكى بىر تەرەپ قىلىش سايىلىغۇچلىرى، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرىنى ئىجرا قىلىدۇ.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade سايىلىغۇچلىرى (Mocktail)</value>
+    <value>RiShade سايىلىغۇچلىرى</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail ئۈچۈن Vulkan كېيىنكى بىر تەرەپ قىلىش، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرى.</value>
+    <value>Sober / Mocktail ئۈچۈن Vulkan كېيىنكى بىر تەرەپ قىلىش، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرى.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade كېڭەيتمىسى Sober نى قوللىمايدۇ. RiShade سايىلىغۇچلىرىنى ئىشلىتىش ئۈچۈن ئويۇنچى ئىجرا مۇھىتىنى Mocktail غا ئالماشتۇرۇڭ.</value>
+    <value>RiShade سايىلىغۇچلىرىنى ئىشلىتىش ئۈچۈن ئويۇنچى ئىجرا مۇھىتىنى Sober / Mocktail غا ئالماشتۇرۇڭ.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ئاسمان ۋە ھاۋارايى</value>
@@ -9917,7 +9932,7 @@ Uptime: {1}
     <value>قۇتۇپ نۇرى</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox سايىلىغۇچلىرىغا تەگمەي Mocktail دا ئۆزىنىڭ Vulkan سايىلىغۇچ لىنىيىسىنى ئىشلىتىدۇ. Sober قوللىنىلمايدۇ.
+    <value>RiShade Roblox سايىلىغۇچلىرىغا تەگمەي Sober / Mocktail دا ئۆزىنىڭ Vulkan سايىلىغۇچ لىنىيىسىنى ئىشلىتىدۇ.
 
 RiShade نى قوزغىتامسىز؟</value>
   </data>
@@ -10234,7 +10249,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ۋە Mocktail دا Vulkan ئارقىلىق ھەقىقىي ReShade سايىلىغۇچلىرىنى ئىجرا قىلىدۇ، چوڭقۇرلۇقنى Roblox نىڭ رەسىم سىزىش باسقۇچلىرىدىن ئالىدۇ.</value>
+    <value>Sober، Rosemary ۋە Mocktail دا Vulkan ئارقىلىق ھەقىقىي ReShade سايىلىغۇچلىرىنى ئىجرا قىلىدۇ، چوڭقۇرلۇقنى Roblox نىڭ رەسىم سىزىش باسقۇچلىرىدىن ئالىدۇ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox نىڭ Vulkan رەسىم سىزىش باسقۇچلىرىغا ئۇلىنىپ swapchain رەسىملىرى بىلەن بىللە چوڭقۇرلۇق بۇففېرىنى ئالىدۇ، شۇڭا چوڭقۇرلۇق ئۈنۈملىرى Roblox سايىلىغۇچلىرىغا تەگمەي ئىشلەيدۇ.</value>
@@ -10252,7 +10267,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>ئۈنۈملەر</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>بەلگىلەنگەن ئۈنۈملەر Sober ياكى Mocktail كېيىنكى قېتىم قوزغالغاندا تاللانغان تەرتىپ بويىچە ئىشلەيدۇ.</value>
+    <value>بەلگىلەنگەن ئۈنۈملەر Sober، Rosemary ياكى Mocktail كېيىنكى قېتىم قوزغالغاندا تاللانغان تەرتىپ بويىچە ئىشلەيدۇ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>سايىلىغۇچ قىسقۇچىنى ئېچىش</value>
@@ -10273,7 +10288,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>ReShade Sober ۋە Mocktail دا ئىشلەيدۇ. ئويۇنچى ئىجرا مۇھىتىنى ئۇلارنىڭ بىرىگە ئالماشتۇرۇڭ.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ئوچۇق، RiShade بىلەن ReShade Mocktail دا بىللە ئىشلىيەلمەيدۇ، شۇڭا ReShade ئاتلاپ ئۆتۈلدى. RiShade نى ئېتىڭ ياكى Sober نى ئىشلىتىڭ.</value>
+    <value>RiShade ئوچۇق، RiShade بىلەن ReShade Sober / Mocktail دا بىللە ئىشلىيەلمەيدۇ، شۇڭا ReShade ئاتلاپ ئۆتۈلدى. RiShade نى ئېتىڭ.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ئىلھام ۋە ئىشەنچ</value>
@@ -11387,5 +11402,170 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ئاۋاز مىقدارى {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} قاچىلانمىغان. بۇ قېتىم {1} Roblox نى ئاچالايدۇ، {0} كۆڭۈلدىكى تاللاش بولۇپ قالىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} نى ئىشلىتىش</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ۋاقتىدا قوزغىلىپ بولالمىدى.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ئاخىرقى تاماملانغان قەدەم: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan قەۋىتى قاچىلانمىغان.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox بۇ ئۈنۈملەرسىز قوزغىلىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ئەسلى ھۆججەتنىڭ كۆپەيتىلمىسى ساقلىنىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>قاچىلانغان Roblox نىڭ بىر قىسمى ئەمەس</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ھۆججەتلىرىنى يۈكلىمەيدۇ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} بۇ ئىشلەتكۈچى ئۈچۈن قاچىلانغان</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} پۈتۈن سىستېما ئۈچۈن قاچىلانغان</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober نىڭ يەنە بىر نۇسخىسى قاچىلانغان، ئۇ ئىشلىتىلمەيدۇ.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ھەر بىر كادىرنى سىز كۆرۈشتىن سەل بۇرۇن چاشقىنەكنىڭ ئەڭ يېڭى ھەرىكىتى بويىچە بۇرايدۇ، شۇڭا كامېرا تېخىمۇ تېز ئىنكاس قايتۇرىدۇ. NVIDIA Reflex 2 نى بارلىق گرافىك كارتىلىرى ئۈچۈن قايتىدىن ياسايدۇ.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>كامېرا كېچىكىشىنى كۆرسەت</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>كامېرانىڭ چاشقىنىكىڭىزگە ئەگىشىشىگە قانچىلىك ۋاقىت كېتىدىغانلىقىنى Frame Warp بولمىغاندا ۋە بولغاندا كۆرسىتىدۇ.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>باشلاش تىزىملىكىگە قوشۇش</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ئويۇن قىسقا يوللىرىڭىز</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ئۈستەل يۈزىڭىز ۋە باشلاش تىزىملىكىدىكى ئويۇنلار، Roblox دىن مىقلانغانلىرىنىمۇ ئۆز ئىچىگە ئالىدۇ.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} نىڭ قىسقا يولى باشلاش تىزىملىكىڭىزگە قوشۇلدى.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ئىشلەتكۈچىلەر</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ئىشلەتكۈچىلىرىنى ئىزدە</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ئىشلەتكۈچى نامى ياكى كۆرسىتىلىدىغان نامنى كىرگۈزۈڭ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>مۇلازىمېتىر تەكشۈرۈلۈۋاتىدۇ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>مۇلازىمېتىر ئىشلەۋاتىدۇ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>مۇلازىمېتىر توشقان</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>مۇلازىمېتىر تاقالغان</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>زىيارەتلەر: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ئوينىغان ۋاقىت</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ھۆججەتلەر: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>خەت نۇسخىلىرى</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>مودېللار</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ئالماشتۇرۇلغان</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>رەسىمنىڭ ئەسلى چوڭلۇقىنى ساقلاش</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x ۋە @3x نەشرىنىمۇ ئالماشتۇرۇش</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>بۇ ھۆججەتكە {0} ھۆججىتى كېرەك.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} مودىمۇ بۇ ھۆججەتنى ئۆزگەرتىدۇ ۋە سىزنىڭ نەشرىڭىزدىن ئۈستۈن تۇرىدۇ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox ئۆزگەرتىلگەن نۇسخىغا پەرۋا قىلمايدۇ ياكى رەت قىلىدۇ، شۇڭا Voidstrap قوزغالغاندا بۇ ھۆججەتنى ئاتلاپ ئۆتىدۇ.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ھۆججەتلىرى تېپىلمىدى. Voidstrap ئارقىلىق Roblox نى بىر قېتىم قوزغىتىپ، ئاندىن يېڭىلاڭ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>تېز كىرىش</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox قا ئاللىبۇرۇن كىرگەن ئۈسكۈنىڭىزدە تىزىملىكتىن Quick Sign In نى ئېچىپ بۇ كودنى كىرگۈزۈڭ ياكى رەسىمنى سىكاننېرلاڭ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>باشقا ئۈسكۈنىڭىزنى كۈتۈۋاتىدۇ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} تېپىلدى. باشقا ئۈسكۈنىڭىزدە كىرىشنى جەزملەڭ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>كىرىش باشقا ئۈسكۈنىڭىزدە بىكار قىلىندى.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>خاتىرىلەر</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>مېنىڭ تەرتىپىم</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>تېخى خاتىرە يوق. Roblox تا ياكى Voidstrap كلىپچىسى بىلەن خاتىرىلەڭ، ۋىدىيولىرىڭىز بۇ يەردە كۆرۈنىدۇ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>تاللانغان ۋىدىيولار ئەخلەتخانىغا يۆتكەلسۇنمۇ؟ ۋىدىيولار: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>بۇ ۋىدىيو ئىشلىتىلىۋاتىدۇ. ئۇنى ئىشلىتىۋاتقان پروگراممىنى تاقاپ قايتا سىناڭ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} توپلىمى ئۆچۈرۈلسۇنمۇ؟ ۋىدىيولىرى كومپيۇتېرىڭىزدا قالىدۇ.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>مەزمۇن</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>بۇ تۈردىكى ھۆججەتنىڭ ئالدىن كۆرۈنۈشى يوق.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>بەزى شەكىللەرنى چۈشۈرگىلى بولمىدى، شۇڭا ئۇلارنىڭ ئورنىغا ساندۇق كۆرسىتىلدى.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ئۈچبۇلۇڭ: {0:N0}</value>
   </data>
 </root>

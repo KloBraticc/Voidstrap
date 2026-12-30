@@ -129,6 +129,14 @@ const ShaderData& Data() {
 
 bool Contains(std::string_view text, std::string_view part) { return text.find(part) != std::string_view::npos; }
 
+bool DrawsReflectedSky(std::string_view fragment_shader, bool depth_test) {
+  return !depth_test && Contains(fragment_shader, "Linear");
+}
+
+bool DrawsClassicStars(std::string_view vertex_shader, std::string_view fragment_shader) {
+  return vertex_shader == "StarsVS" && (fragment_shader == "StarsFS" || fragment_shader == "SkyFS");
+}
+
 bool SameAspectRatio(VkExtent2D a, VkExtent2D b) {
   if (a.width == 0 || a.height == 0 || b.width == 0 || b.height == 0) return false;
   const std::uint64_t left = static_cast<std::uint64_t>(a.width) * b.height;
@@ -190,6 +198,7 @@ struct Twin {
   std::string label;
   bool drawn = false;
   VkPipeline weather[3] = {};
+  std::uint64_t look_number = 0;
   bool rained = false;
   bool depth_said = false;
   bool light_said = false;
@@ -285,6 +294,7 @@ struct TwinPlan {
   std::uint32_t index = 0;
   std::vector<VkPipelineShaderStageCreateInfo> stages;
   std::vector<VkPipelineShaderStageCreateInfo> weather_stages[3];
+  std::uint64_t look_number = 0;
   VkPipelineLayout layout = VK_NULL_HANDLE;
   std::uint32_t set = 0;
   std::string label;
@@ -306,6 +316,9 @@ constexpr std::size_t kMostSetPictures = 1u << 16;
 constexpr std::size_t kTemplateSlots = 256;
 constexpr std::uint64_t kNoOffset = ~0ull;
 constexpr int kWaitsBeforeSaying = 240;
+constexpr std::size_t kKeptSlots = 4096;
+constexpr std::chrono::seconds kRetiredFor{5};
+constexpr const char* kEditedModule = "last pass ";
 
 struct TemplateSlot {
   std::atomic<std::uint64_t> key{0};
@@ -404,6 +417,52 @@ struct TracedValues {
   unsigned char copy[328] = {};
 };
 
+struct KeptStage {
+  std::string entry;
+  VkSpecializationInfo specialization{};
+  std::vector<VkSpecializationMapEntry> entries;
+  std::vector<unsigned char> data;
+};
+
+struct KeptPipeline {
+  VkDevice device = VK_NULL_HANDLE;
+  VkGraphicsPipelineCreateInfo info{};
+  std::vector<VkPipelineShaderStageCreateInfo> stages;
+  std::vector<KeptStage> stage_data;
+  VkPipelineVertexInputStateCreateInfo vertex_input{};
+  std::vector<VkVertexInputBindingDescription> vertex_bindings;
+  std::vector<VkVertexInputAttributeDescription> vertex_attributes;
+  VkPipelineInputAssemblyStateCreateInfo input_assembly{};
+  VkPipelineViewportStateCreateInfo viewport{};
+  std::vector<VkViewport> viewports;
+  std::vector<VkRect2D> scissors;
+  VkPipelineRasterizationStateCreateInfo rasterization{};
+  VkPipelineMultisampleStateCreateInfo multisample{};
+  std::vector<VkSampleMask> sample_mask;
+  VkPipelineDepthStencilStateCreateInfo depth_stencil{};
+  VkPipelineColorBlendStateCreateInfo blend{};
+  std::vector<VkPipelineColorBlendAttachmentState> blend_attachments;
+  VkPipelineDynamicStateCreateInfo dynamic{};
+  std::vector<VkDynamicState> dynamic_states;
+  std::uint64_t look_number = 0;
+  VkPipeline changed = VK_NULL_HANDLE;
+};
+
+struct Held {
+  VkDevice device = VK_NULL_HANDLE;
+  int count = 0;
+  bool let_go = false;
+};
+
+struct Retired {
+  std::chrono::steady_clock::time_point since;
+  VkDevice device = VK_NULL_HANDLE;
+  std::vector<VkPipeline> pipelines;
+  std::vector<VkShaderModule> modules;
+  std::vector<PostDevice> post;
+  std::vector<PostPictures> pictures;
+};
+
 struct Shaders {
   std::mutex mutex;
   bool trace = false;
@@ -422,6 +481,7 @@ struct Shaders {
   std::uint32_t map_size = kSkyMapSize;
   std::shared_future<std::shared_ptr<const SkyMaps>> maps;
   std::map<CodeKey, std::string> names;
+  std::unordered_map<std::uint64_t, std::string> meanings;
   std::unordered_map<std::uint64_t, std::string> modules;
   std::unordered_map<std::uint64_t, SetShape> set_layouts;
   std::unordered_map<std::uint64_t, LayoutInfo> layouts;
@@ -484,6 +544,12 @@ struct Shaders {
   std::set<std::uint64_t> own_views;
   std::set<std::uint64_t> shown_frames;
   std::uint64_t shown_steps = 0;
+  std::uint64_t look_number = 1;
+  std::unordered_map<std::uint64_t, std::unique_ptr<KeptPipeline>> kept;
+  std::unordered_map<std::uint64_t, Held> held_modules;
+  std::unordered_map<std::uint64_t, Held> held_layouts;
+  std::unordered_map<std::uint64_t, Held> held_passes;
+  std::vector<Retired> retired;
   int other_steps = 0;
 };
 
@@ -501,6 +567,9 @@ std::atomic<bool> g_join{false};
 std::atomic<bool> g_weather{false};
 std::atomic<bool> g_scene_watch{false};
 std::atomic<bool> g_in_game{true};
+std::atomic<bool> g_live{false};
+std::atomic<std::uint64_t> g_kept_bits[kKeptSlots / 64];
+std::mutex g_renew_mutex;
 std::atomic<bool> g_values{false};
 std::atomic<std::uint64_t> g_scene_layouts[kSceneLayoutSlots];
 std::atomic<std::uint64_t> g_twins{0};
@@ -627,9 +696,10 @@ VkShaderModule OwnModuleLocked(Shaders& state, VkDevice device, const std::strin
 VkShaderModule EditedModuleLocked(Shaders& state, VkDevice device, VkShaderModule plain, const LastPassShape& shape,
                                   const LastPassJoin& join, int weather, const std::string& label,
                                   LastPassDone* done) {
-  const std::string name = Format("last pass %llx %d%d %u%d%d%d", static_cast<unsigned long long>(Key(plain)),
-                                  shape.linear ? 1 : 0, shape.whole_view ? 1 : 0, join.set, join.history ? 1 : 0,
-                                  join.bloom ? 1 : 0, weather);
+  const std::string name = Format("%s%llx %llu %d%d %u%d%d%d", kEditedModule,
+                                  static_cast<unsigned long long>(Key(plain)),
+                                  static_cast<unsigned long long>(state.look_number), shape.linear ? 1 : 0,
+                                  shape.whole_view ? 1 : 0, join.set, join.history ? 1 : 0, join.bloom ? 1 : 0, weather);
   const auto key = std::make_pair(Key(device), name);
   const auto known = state.own_modules.find(key);
   if (known != state.own_modules.end()) {
@@ -898,6 +968,8 @@ std::string UploadMapsLocked(VkDevice device, VkQueue queue, std::uint32_t famil
   VkCommandBuffer commands = VK_NULL_HANDLE;
   result = RISHADE_VK_HOST(vkAllocateCommandBuffers)(device, &allocate, &commands);
   if (result != VK_SUCCESS || commands == VK_NULL_HANDLE) return failed("no command buffer", result);
+  result = RegisterWithLoader(device, commands);
+  if (result != VK_SUCCESS) return failed("the command buffer was not registered", result);
   VkCommandBufferBeginInfo begin{};
   begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
   begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
@@ -1208,7 +1280,7 @@ bool KeepSceneDepth(const Info& info, std::vector<Attachment>* kept) {
   {
     Shaders& state = State();
     std::lock_guard<std::mutex> lock(state.mutex);
-    if (!state.depth_wanted) return false;
+    if (!state.depth_wanted && !state.live_controls) return false;
     g_in_game.store(true, std::memory_order_release);
     SayOnceLocked(state, Format("weather: Roblox's scene keeps its depth picture for %s; it asked to drop it after "
                                 "drawing (%d samples)",
@@ -1518,6 +1590,7 @@ bool BeginJoinedDraw(VkCommandBuffer commands, JoinedDraw* draw) {
     recording->armed = VK_NULL_HANDLE;
     return false;
   }
+  if (state.live_controls && twin->second.look_number != state.look_number) return false;
   if ((g_secondary.load(std::memory_order_relaxed) & BloomBit(Key(commands))) != 0 &&
       state.secondary.count(Key(commands)) != 0) {
     SayOnceLocked(state, "shaders: bloom and motion blur stay off: Roblox draws its last step from a secondary "
@@ -1597,7 +1670,9 @@ bool BeginJoinedDraw(VkCommandBuffer commands, JoinedDraw* draw) {
                              twin->second.label);
   }
   draw->twin = pipeline;
-  draw->plain = recording->armed;
+  const auto kept = state.kept.find(Key(recording->armed));
+  draw->plain = kept != state.kept.end() && kept->second->changed != VK_NULL_HANDLE ? kept->second->changed
+                                                                                  : recording->armed;
   draw->layout = twin->second.layout;
   draw->pictures = set;
   draw->set = twin->second.set;
@@ -1788,8 +1863,39 @@ bool PlanTwinLocked(Shaders& state, VkDevice device, const VkGraphicsPipelineCre
   return true;
 }
 
+bool ChangesLiveLocked(const Shaders& state, const VkGraphicsPipelineCreateInfo& info) {
+  if (!state.live_controls || info.pStages == nullptr || info.pNext != nullptr || info.renderPass == VK_NULL_HANDLE) {
+    return false;
+  }
+  const auto chained = [](const auto* part) { return part != nullptr && part->pNext != nullptr; };
+  if (chained(info.pVertexInputState) || chained(info.pInputAssemblyState) || chained(info.pViewportState) ||
+      chained(info.pRasterizationState) || chained(info.pMultisampleState) || chained(info.pDepthStencilState) ||
+      chained(info.pColorBlendState) || chained(info.pDynamicState)) {
+    return false;
+  }
+  const std::string* vertex = nullptr;
+  const std::string* fragment = nullptr;
+  for (std::uint32_t s = 0; s < info.stageCount; ++s) {
+    if (info.pStages[s].pNext != nullptr) return false;
+    const auto module = state.modules.find(Key(info.pStages[s].module));
+    if (module == state.modules.end()) return false;
+    if (info.pStages[s].stage == VK_SHADER_STAGE_VERTEX_BIT) {
+      vertex = &module->second;
+    } else if (info.pStages[s].stage == VK_SHADER_STAGE_FRAGMENT_BIT) {
+      fragment = &module->second;
+    } else {
+      return false;
+    }
+  }
+  if (vertex == nullptr || fragment == nullptr) return false;
+  return IsLastPassShader(*fragment) || (*vertex == kClassicVertex && OneOf(*fragment, kClassicFragments)) ||
+         (*vertex == kAtmosphereVertex && OneOf(*fragment, kAtmosphereFragments)) ||
+         DrawsClassicStars(*vertex, *fragment) || (*vertex == "AdvSunVS" && *fragment == "AdvSunFS") ||
+         (*vertex == "AdvStarsVS" && *fragment == "AdvStarsFS");
+}
+
 void MakeTwins(VkDevice device, VkPipelineCache cache, std::uint32_t count, const VkGraphicsPipelineCreateInfo* plain,
-               const VkGraphicsPipelineCreateInfo* used, const VkPipeline* pipelines) {
+               const VkGraphicsPipelineCreateInfo* used, const VkPipeline* pipelines, bool renewing) {
   if (!g_join.load(std::memory_order_relaxed)) return;
   Shaders& state = State();
   std::vector<TwinPlan> plans;
@@ -1797,8 +1903,10 @@ void MakeTwins(VkDevice device, VkPipelineCache cache, std::uint32_t count, cons
     std::lock_guard<std::mutex> lock(state.mutex);
     for (std::uint32_t i = 0; i < count; ++i) {
       if (pipelines[i] == VK_NULL_HANDLE) continue;
+      if (!renewing && ChangesLiveLocked(state, plain[i])) continue;
       TwinPlan plan;
       plan.index = i;
+      plan.look_number = state.look_number;
       if (PlanTwinLocked(state, device, plain[i], used[i].pStages, &plan)) plans.push_back(std::move(plan));
     }
   }
@@ -1823,6 +1931,7 @@ void MakeTwins(VkDevice device, VkPipelineCache cache, std::uint32_t count, cons
     twin.layout = plan.layout;
     twin.set = plan.set;
     twin.label = plan.label;
+    twin.look_number = plan.look_number;
     VkResult result = VK_SUCCESS;
     VkResult weather_result = VK_SUCCESS;
     if (!plan.stages.empty()) twin.pipeline = make(plan.stages, &result);
@@ -1972,7 +2081,7 @@ std::unique_ptr<Replacement> PlanReplacementLocked(Shaders& state, VkDevice devi
     return replacement;
   }
 
-  const bool classic_bodies = vertex_name == "StarsVS" && fragment_name == "StarsFS";
+  const bool classic_bodies = DrawsClassicStars(vertex_name, fragment_name);
   const bool atmosphere_bodies = (vertex_name == "AdvSunVS" && fragment_name == "AdvSunFS") ||
                                  (vertex_name == "AdvStarsVS" && fragment_name == "AdvStarsFS");
   if (classic_bodies || atmosphere_bodies) {
@@ -2001,7 +2110,7 @@ std::unique_ptr<Replacement> PlanReplacementLocked(Shaders& state, VkDevice devi
   const bool own_sky = (vertex_name == kClassicVertex && OneOf(fragment_name, kClassicFragments)) ||
                        (vertex_name == kAtmosphereVertex && OneOf(fragment_name, kAtmosphereFragments));
   const auto watched = [&]() -> std::unique_ptr<Replacement> {
-    if (!own_sky || !depth_test || !unblended ||
+    if (!own_sky || DrawsReflectedSky(fragment_name, depth_test) || !unblended ||
         !(state.scene_on || state.fog_known || state.light_match.on || state.look.Joined())) {
       return nullptr;
     }
@@ -2095,7 +2204,7 @@ std::unique_ptr<Replacement> PlanReplacementLocked(Shaders& state, VkDevice devi
   replacement->pictures = pictures;
   replacement->picture_stages = picture_stages;
   replacement->scene_values = plan.globals;
-  replacement->main_view = depth_test;
+  replacement->main_view = !DrawsReflectedSky(fragment_name, depth_test);
   replacement->stages.assign(info.pStages, info.pStages + info.stageCount);
   replacement->values[0] = plan.rgbe ? 1 : 0;
   replacement->values[1] = plan.family == SkyFamily::kClassic ? (plan.vertex_colour ? 1 : 0) : (plan.linear ? 1 : 0);
@@ -2113,6 +2222,406 @@ std::unique_ptr<Replacement> PlanReplacementLocked(Shaders& state, VkDevice devi
   replacement->stages[fragment].pName = "main";
   replacement->stages[fragment].pSpecializationInfo = &replacement->specialization;
   return replacement;
+}
+
+void NoteReplacedLocked(Shaders& state, const Replacement& replacement, VkPipelineLayout layout, VkPipeline made) {
+  if (!replacement.shaders.empty()) {
+    SayOnceLocked(state, "shaders: " + replacement.shaders + " in " + replacement.label);
+  }
+  if (replacement.undrawn) {
+    SayOnceLocked(state, "sky: " + state.sky + " leaves " + replacement.label +
+                             " undrawn: Roblox lays it over the sky, which has its own sun, moon and stars");
+  }
+  if (!replacement.watch && !replacement.sky) return;
+  SkyPipeline pipeline;
+  pipeline.layout = layout;
+  pipeline.label = replacement.label;
+  pipeline.main_view = replacement.main_view;
+  if (replacement.watch) {
+    pipeline.watched = true;
+    pipeline.drawn = true;
+  } else {
+    pipeline.pictures = replacement.pictures;
+    pipeline.picture_stages = replacement.picture_stages;
+    pipeline.scene_values = replacement.scene_values;
+    SayOnceLocked(state, "sky: " + state.sky + " replaces " + pipeline.label);
+  }
+  state.sky_pipelines[Key(made)] = std::move(pipeline);
+}
+
+std::size_t KeptSlot(std::uint64_t key) { return static_cast<std::size_t>((key * 0x9E3779B97F4A7C15ull) >> 52); }
+
+bool MayBeKept(VkPipeline pipeline) {
+  const std::size_t slot = KeptSlot(Key(pipeline));
+  return (g_kept_bits[slot >> 6].load(std::memory_order_acquire) & (1ull << (slot & 63))) != 0;
+}
+
+void RebuildKeptBitsLocked(const Shaders& state) {
+  std::uint64_t bits[kKeptSlots / 64] = {};
+  for (const auto& kept : state.kept) {
+    const std::size_t slot = KeptSlot(kept.first);
+    bits[slot >> 6] |= 1ull << (slot & 63);
+  }
+  for (std::size_t i = 0; i < kKeptSlots / 64; ++i) g_kept_bits[i].store(bits[i], std::memory_order_release);
+}
+
+template <typename Item>
+const Item* CopyItems(const Item* from, std::uint32_t count, std::vector<Item>* to) {
+  if (from == nullptr || count == 0) return nullptr;
+  to->assign(from, from + count);
+  return to->data();
+}
+
+template <typename Item>
+const Item* CopyPart(const Item* from, Item* to) {
+  if (from == nullptr) return nullptr;
+  *to = *from;
+  return to;
+}
+
+std::unique_ptr<KeptPipeline> CopyPipeline(VkDevice device, const VkGraphicsPipelineCreateInfo& info) {
+  auto kept = std::make_unique<KeptPipeline>();
+  kept->device = device;
+  kept->info = info;
+  kept->info.flags &= ~static_cast<VkPipelineCreateFlags>(VK_PIPELINE_CREATE_DERIVATIVE_BIT |
+                                                          VK_PIPELINE_CREATE_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT |
+                                                          VK_PIPELINE_CREATE_EARLY_RETURN_ON_FAILURE_BIT);
+  kept->info.basePipelineHandle = VK_NULL_HANDLE;
+  kept->info.basePipelineIndex = -1;
+  kept->info.pTessellationState = nullptr;
+  kept->info.pStages = CopyItems(info.pStages, info.stageCount, &kept->stages);
+  kept->stage_data.resize(info.stageCount);
+  for (std::uint32_t s = 0; s < info.stageCount; ++s) {
+    KeptStage& data = kept->stage_data[s];
+    data.entry = info.pStages[s].pName;
+    kept->stages[s].pName = data.entry.c_str();
+    const VkSpecializationInfo* given = info.pStages[s].pSpecializationInfo;
+    if (given == nullptr) continue;
+    data.specialization = *given;
+    data.specialization.pMapEntries = CopyItems(given->pMapEntries, given->mapEntryCount, &data.entries);
+    const auto* bytes = static_cast<const unsigned char*>(given->pData);
+    if (bytes != nullptr) data.data.assign(bytes, bytes + given->dataSize);
+    data.specialization.pData = data.data.data();
+    kept->stages[s].pSpecializationInfo = &data.specialization;
+  }
+  if (CopyPart(info.pDynamicState, &kept->dynamic) != nullptr) {
+    kept->dynamic.pDynamicStates =
+        CopyItems(info.pDynamicState->pDynamicStates, info.pDynamicState->dynamicStateCount, &kept->dynamic_states);
+    kept->info.pDynamicState = &kept->dynamic;
+  }
+  const auto set_later = [&](VkDynamicState wanted) {
+    return std::find(kept->dynamic_states.begin(), kept->dynamic_states.end(), wanted) != kept->dynamic_states.end();
+  };
+  if (CopyPart(info.pVertexInputState, &kept->vertex_input) != nullptr) {
+    kept->vertex_input.pVertexBindingDescriptions =
+        CopyItems(info.pVertexInputState->pVertexBindingDescriptions,
+                  info.pVertexInputState->vertexBindingDescriptionCount, &kept->vertex_bindings);
+    kept->vertex_input.pVertexAttributeDescriptions =
+        CopyItems(info.pVertexInputState->pVertexAttributeDescriptions,
+                  info.pVertexInputState->vertexAttributeDescriptionCount, &kept->vertex_attributes);
+    kept->info.pVertexInputState = &kept->vertex_input;
+  }
+  kept->info.pInputAssemblyState = CopyPart(info.pInputAssemblyState, &kept->input_assembly);
+  if (CopyPart(info.pViewportState, &kept->viewport) != nullptr) {
+    kept->viewport.pViewports = set_later(VK_DYNAMIC_STATE_VIEWPORT)
+                                    ? nullptr
+                                    : CopyItems(info.pViewportState->pViewports, info.pViewportState->viewportCount,
+                                                &kept->viewports);
+    kept->viewport.pScissors = set_later(VK_DYNAMIC_STATE_SCISSOR)
+                                   ? nullptr
+                                   : CopyItems(info.pViewportState->pScissors, info.pViewportState->scissorCount,
+                                               &kept->scissors);
+    kept->info.pViewportState = &kept->viewport;
+  }
+  kept->info.pRasterizationState = CopyPart(info.pRasterizationState, &kept->rasterization);
+  if (CopyPart(info.pMultisampleState, &kept->multisample) != nullptr) {
+    kept->multisample.pSampleMask =
+        CopyItems(info.pMultisampleState->pSampleMask,
+                  (static_cast<std::uint32_t>(info.pMultisampleState->rasterizationSamples) + 31) / 32,
+                  &kept->sample_mask);
+    kept->info.pMultisampleState = &kept->multisample;
+  }
+  kept->info.pDepthStencilState = CopyPart(info.pDepthStencilState, &kept->depth_stencil);
+  if (CopyPart(info.pColorBlendState, &kept->blend) != nullptr) {
+    kept->blend.pAttachments = CopyItems(info.pColorBlendState->pAttachments, info.pColorBlendState->attachmentCount,
+                                         &kept->blend_attachments);
+    kept->info.pColorBlendState = &kept->blend;
+  }
+  return kept;
+}
+
+void HoldLocked(std::unordered_map<std::uint64_t, Held>* held, VkDevice device, std::uint64_t key) {
+  Held& one = (*held)[key];
+  one.device = device;
+  ++one.count;
+}
+
+bool ReleaseLocked(std::unordered_map<std::uint64_t, Held>* held, std::uint64_t key) {
+  const auto found = held->find(key);
+  if (found == held->end() || --found->second.count > 0) return false;
+  const bool let_go = found->second.let_go;
+  held->erase(found);
+  return let_go;
+}
+
+bool KeepForLater(std::unordered_map<std::uint64_t, Held> Shaders::*held, std::uint64_t key) {
+  if (!g_live.load(std::memory_order_acquire)) return false;
+  Shaders& state = State();
+  std::lock_guard<std::mutex> lock(state.mutex);
+  const auto found = (state.*held).find(key);
+  if (found == (state.*held).end()) return false;
+  found->second.let_go = true;
+  return true;
+}
+
+void MoveTwinLocked(const Twin& twin, Retired* gone) {
+  if (twin.pipeline != VK_NULL_HANDLE) gone->pipelines.push_back(twin.pipeline);
+  for (const VkPipeline extra : twin.weather) {
+    if (extra != VK_NULL_HANDLE) gone->pipelines.push_back(extra);
+  }
+}
+
+void DestroyRetired(Retired* gone) {
+  const PostVk host = HostPost();
+  for (const VkPipeline pipeline : gone->pipelines) RISHADE_VK_HOST(vkDestroyPipeline)(gone->device, pipeline, nullptr);
+  for (const VkShaderModule module : gone->modules) RISHADE_VK_HOST(vkDestroyShaderModule)(gone->device, module, nullptr);
+  for (PostPictures& pictures : gone->pictures) FreePostPictures(host, gone->device, &pictures);
+  for (PostDevice& post : gone->post) {
+    for (const VkPipelineLayout layout : post.layouts) {
+      RISHADE_VK_HOST(vkDestroyPipelineLayout)(gone->device, layout, nullptr);
+    }
+    FreePostShared(host, &post.shared);
+  }
+}
+
+void RetireLocked(Shaders& state, Retired gone) {
+  if (gone.pipelines.empty() && gone.modules.empty() && gone.post.empty() && gone.pictures.empty()) return;
+  gone.since = std::chrono::steady_clock::now();
+  state.retired.push_back(std::move(gone));
+}
+
+bool PostFitsLocked(const Shaders& state, const PostDevice& post) {
+  return post.refused.empty() && post.shared.history == (state.look.motion_blur > 0.0f) &&
+         post.shared.bloom == (state.look.bloom > 0.0f || state.look.Glow()) && post.shared.weather == state.scene_on;
+}
+
+void TurnLookLocked(Shaders& state) {
+  ++state.look_number;
+  std::map<VkDevice, Retired> gone;
+  for (const auto& twin : state.twins) MoveTwinLocked(twin.second, &gone[twin.second.device]);
+  state.twins.clear();
+  g_twins.store(0, std::memory_order_release);
+  for (auto it = state.own_modules.begin(); it != state.own_modules.end();) {
+    if (it->first.second.rfind(kEditedModule, 0) != 0) {
+      ++it;
+      continue;
+    }
+    if (it->second != VK_NULL_HANDLE) {
+      gone[reinterpret_cast<VkDevice>(static_cast<std::uintptr_t>(it->first.first))].modules.push_back(it->second);
+    }
+    it = state.own_modules.erase(it);
+  }
+  state.edited.clear();
+  bool fits = true;
+  for (const auto& post : state.post) fits = fits && (!post.second.tried || PostFitsLocked(state, post.second));
+  if (!fits) {
+    for (auto& joined : state.joined) gone[joined.second.device].pictures.push_back(std::move(joined.second.pictures));
+    state.joined.clear();
+    for (auto& post : state.post) {
+      gone[reinterpret_cast<VkDevice>(static_cast<std::uintptr_t>(post.first))].post.push_back(std::move(post.second));
+    }
+    state.post.clear();
+    state.join_layouts.clear();
+    state.pending.clear();
+    state.awaiting.clear();
+    g_pending.store(0, std::memory_order_release);
+    g_awaiting.store(0, std::memory_order_release);
+  }
+  for (auto& one : gone) {
+    one.second.device = one.first;
+    RetireLocked(state, std::move(one.second));
+  }
+}
+
+void RenewPipeline(VkPipeline plain) {
+  Shaders& state = State();
+  std::lock_guard<std::mutex> one_at_a_time(g_renew_mutex);
+  KeptPipeline* kept = nullptr;
+  std::unique_ptr<Replacement> replacement;
+  std::uint64_t number = 0;
+  {
+    std::lock_guard<std::mutex> lock(state.mutex);
+    const auto found = state.kept.find(Key(plain));
+    if (found == state.kept.end() || found->second->look_number == state.look_number) return;
+    kept = found->second.get();
+    number = state.look_number;
+    replacement = PlanReplacementLocked(state, kept->device, kept->info);
+  }
+  VkGraphicsPipelineCreateInfo used = kept->info;
+  VkPipeline made = VK_NULL_HANDLE;
+  VkResult result = VK_SUCCESS;
+  if (replacement != nullptr && !replacement->watch) {
+    used.pStages = replacement->stages.data();
+    result = RISHADE_VK_HOST(vkCreateGraphicsPipelines)(kept->device, VK_NULL_HANDLE, 1, &used, nullptr, &made);
+    if (result != VK_SUCCESS) {
+      if (made != VK_NULL_HANDLE) RISHADE_VK_HOST(vkDestroyPipeline)(kept->device, made, nullptr);
+      made = VK_NULL_HANDLE;
+      replacement.reset();
+      used = kept->info;
+    }
+  }
+  {
+    std::lock_guard<std::mutex> lock(state.mutex);
+    if (result != VK_SUCCESS) {
+      SayOnceLocked(state, Format("sky: the graphics driver refused a changed pipeline (result %d); Roblox's own "
+                                  "shaders are used for it",
+                                  static_cast<int>(result)));
+    }
+    Retired gone;
+    gone.device = kept->device;
+    if (kept->changed != VK_NULL_HANDLE) gone.pipelines.push_back(kept->changed);
+    const auto twin = state.twins.find(Key(plain));
+    if (twin != state.twins.end()) {
+      MoveTwinLocked(twin->second, &gone);
+      state.twins.erase(twin);
+      g_twins.store(BloomOfKeys(state.twins), std::memory_order_release);
+    }
+    RetireLocked(state, std::move(gone));
+    kept->changed = made;
+    kept->look_number = number;
+    state.sky_pipelines.erase(Key(plain));
+    if (replacement != nullptr) NoteReplacedLocked(state, *replacement, kept->info.layout, plain);
+    RebuildBloomLocked(state);
+  }
+  MakeTwins(kept->device, VK_NULL_HANDLE, 1, &kept->info, &used, &plain, true);
+}
+
+VkPipeline LivePipeline(VkPipeline pipeline) {
+  Shaders& state = State();
+  for (int turn = 0; turn < 2; ++turn) {
+    {
+      std::lock_guard<std::mutex> lock(state.mutex);
+      const auto found = state.kept.find(Key(pipeline));
+      if (found == state.kept.end()) return pipeline;
+      const KeptPipeline& kept = *found->second;
+      const bool waits = !state.sky.empty() && SkyUsesMaps(state.sky) && state.maps.valid() &&
+                         state.maps.wait_for(std::chrono::seconds(0)) != std::future_status::ready;
+      if (turn == 1 || waits || kept.look_number == state.look_number) {
+        return kept.changed != VK_NULL_HANDLE ? kept.changed : pipeline;
+      }
+    }
+    RenewPipeline(pipeline);
+  }
+  return pipeline;
+}
+
+void KeepPipelines(VkDevice device, std::uint32_t count, const VkGraphicsPipelineCreateInfo* infos,
+                   const VkPipeline* pipelines) {
+  std::vector<VkPipeline> kept;
+  {
+    Shaders& state = State();
+    std::lock_guard<std::mutex> lock(state.mutex);
+    for (std::uint32_t i = 0; i < count; ++i) {
+      if (pipelines[i] == VK_NULL_HANDLE || !ChangesLiveLocked(state, infos[i])) continue;
+      for (std::uint32_t s = 0; s < infos[i].stageCount; ++s) {
+        HoldLocked(&state.held_modules, device, Key(infos[i].pStages[s].module));
+      }
+      HoldLocked(&state.held_layouts, device, Key(infos[i].layout));
+      HoldLocked(&state.held_passes, device, Key(infos[i].renderPass));
+      state.kept[Key(pipelines[i])] = CopyPipeline(device, infos[i]);
+      kept.push_back(pipelines[i]);
+    }
+    if (kept.empty()) return;
+    RebuildKeptBitsLocked(state);
+  }
+  for (const VkPipeline pipeline : kept) LivePipeline(pipeline);
+}
+
+struct LetGo {
+  std::vector<VkShaderModule> modules;
+  VkPipelineLayout layout = VK_NULL_HANDLE;
+  VkRenderPass pass = VK_NULL_HANDLE;
+};
+
+LetGo ForgetKeptPipeline(VkPipeline pipeline) {
+  LetGo gone;
+  Shaders& state = State();
+  std::lock_guard<std::mutex> lock(state.mutex);
+  const auto found = state.kept.find(Key(pipeline));
+  if (found == state.kept.end()) return gone;
+  const KeptPipeline& kept = *found->second;
+  if (kept.changed != VK_NULL_HANDLE) RISHADE_VK_HOST(vkDestroyPipeline)(kept.device, kept.changed, nullptr);
+  for (const VkPipelineShaderStageCreateInfo& stage : kept.stages) {
+    if (ReleaseLocked(&state.held_modules, Key(stage.module))) gone.modules.push_back(stage.module);
+  }
+  if (ReleaseLocked(&state.held_layouts, Key(kept.info.layout))) gone.layout = kept.info.layout;
+  if (ReleaseLocked(&state.held_passes, Key(kept.info.renderPass))) gone.pass = kept.info.renderPass;
+  state.kept.erase(found);
+  RebuildKeptBitsLocked(state);
+  return gone;
+}
+
+template <typename Handle, typename Destroy>
+void DestroyHeldLocked(std::unordered_map<std::uint64_t, Held>* held, VkDevice device, Destroy destroy) {
+  for (auto it = held->begin(); it != held->end();) {
+    if (it->second.device != device) {
+      ++it;
+      continue;
+    }
+    if (it->second.let_go) destroy(device, reinterpret_cast<Handle>(static_cast<std::uintptr_t>(it->first)), nullptr);
+    it = held->erase(it);
+  }
+}
+
+void ForgetKeptDeviceLocked(Shaders& state, VkDevice device) {
+  for (auto it = state.kept.begin(); it != state.kept.end();) {
+    if (it->second->device != device) {
+      ++it;
+      continue;
+    }
+    if (it->second->changed != VK_NULL_HANDLE) RISHADE_VK_HOST(vkDestroyPipeline)(device, it->second->changed, nullptr);
+    it = state.kept.erase(it);
+  }
+  RebuildKeptBitsLocked(state);
+  for (auto it = state.retired.begin(); it != state.retired.end();) {
+    if (it->device != device) {
+      ++it;
+      continue;
+    }
+    DestroyRetired(&*it);
+    it = state.retired.erase(it);
+  }
+  DestroyHeldLocked<VkShaderModule>(&state.held_modules, device, RISHADE_VK_HOST(vkDestroyShaderModule));
+  DestroyHeldLocked<VkPipelineLayout>(&state.held_layouts, device, RISHADE_VK_HOST(vkDestroyPipelineLayout));
+  DestroyHeldLocked<VkRenderPass>(&state.held_passes, device, RISHADE_VK_HOST(vkDestroyRenderPass));
+}
+
+void SetWatchesLocked(Shaders& state) {
+  const bool live = state.live_controls;
+  const bool values = state.scene_on || state.fog_known || state.light_match.on;
+  g_fog_wanted.store(state.fog_known, std::memory_order_release);
+  g_values.store(values || live, std::memory_order_release);
+  g_weather.store(state.scene_on || live, std::memory_order_release);
+  g_scene_watch.store(values, std::memory_order_release);
+  g_join.store(state.look.Twinned() || state.scene_on || live, std::memory_order_release);
+  g_clock_wanted.store(!state.sky.empty() || live, std::memory_order_release);
+  g_live.store(live, std::memory_order_release);
+  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || state.look.Any() || live,
+                 std::memory_order_release);
+}
+
+void FindSceneNeedsLocked(Shaders& state) {
+  state.scene_on = state.weather != WeatherKind::kNone || state.look.Scene();
+  state.depth_wanted = state.weather_depth && (state.weather != WeatherKind::kNone || state.look.Depth());
+  state.fog_known = !state.sky.empty() && SkyUsesMaps(state.sky) && SkyFogColour(state.sky, state.fog);
+}
+
+void StartSkyMapsLocked(Shaders& state) {
+  if (state.sky.empty() || !SkyUsesMaps(state.sky) || state.maps.valid()) return;
+  const std::uint32_t size = state.map_size;
+  state.maps = std::async(std::launch::async, [size] {
+                 return std::make_shared<const SkyMaps>(GenerateSkyMaps(size));
+               }).share();
 }
 
 VkDescriptorSet PicturesFor(VkCommandBuffer commands, VkPipelineLayout layout) {
@@ -2557,7 +3066,7 @@ bool PlanSkyPipeline(std::string_view sky, std::string_view vertex_shader, std::
     plan->family = SkyFamily::kClassic;
     plan->vertex = "classic_vertex";
     plan->globals = !Contains(fragment_shader, "Linear");
-    plan->reflection = !depth_test;
+    plan->reflection = DrawsReflectedSky(fragment_shader, depth_test);
     plan->vertex_colour = plan->globals || Contains(fragment_shader, "VColor");
     kind = plan->globals ? "classic_globals" : "classic_plain";
   } else if (vertex_shader == kAtmosphereVertex && OneOf(fragment_shader, kAtmosphereFragments)) {
@@ -2565,7 +3074,8 @@ bool PlanSkyPipeline(std::string_view sky, std::string_view vertex_shader, std::
     plan->vertex = "adv_vertex";
     plan->globals = true;
     plan->params_in_fragment = true;
-    plan->reflection = !depth_test || Contains(fragment_shader, "Env");
+    plan->reflection =
+        DrawsReflectedSky(fragment_shader, depth_test) || (depth_test && Contains(fragment_shader, "Env"));
     plan->linear = Contains(fragment_shader, "Linear");
     kind = "adv";
   } else {
@@ -2755,6 +3265,7 @@ void ConfigureSkyShaders(const SkyOptions& options) {
   state.bind_orders.clear();
   state.sky.clear();
   state.names.clear();
+  state.meanings.clear();
   state.classic_changed.clear();
   state.atmosphere_changed.clear();
   state.start = std::chrono::steady_clock::now();
@@ -2791,9 +3302,13 @@ void ConfigureSkyShaders(const SkyOptions& options) {
         atmosphere_vertex = atmosphere_vertex || entry.name == kAtmosphereVertex;
         auto [name, inserted] = state.names.emplace(key, entry.name);
         if (!inserted) {
-          if (classic || atmosphere) name->second = entry.name;
+          if (classic || atmosphere) {
+            name->second = entry.name;
+            state.meanings[HashShaderMeaning(bytes.data() + entry.offset, entry.size)] = entry.name;
+          }
           continue;
         }
+        state.meanings.emplace(HashShaderMeaning(bytes.data() + entry.offset, entry.size), entry.name);
         if (!classic && !atmosphere) continue;
         std::vector<std::uint32_t> words(entry.size / 4);
         std::memcpy(words.data(), bytes.data() + entry.offset, words.size() * 4);
@@ -2819,6 +3334,7 @@ void ConfigureSkyShaders(const SkyOptions& options) {
       state.sky.clear();
       state.hide_interface = false;
       state.look = ShaderLook();
+      state.live_controls = false;
     } else if (!state.sky.empty()) {
       Log("sky: %s is chosen; Roblox's sky shaders are replaced when it builds its sky pipelines (%zu shaders known)",
           state.sky.c_str(), state.names.size());
@@ -2845,83 +3361,71 @@ void ConfigureSkyShaders(const SkyOptions& options) {
           SceneLookText(state.look).c_str());
     }
   }
-  state.scene_on = state.weather != WeatherKind::kNone || state.look.Scene();
-  state.depth_wanted = state.weather_depth && (state.weather != WeatherKind::kNone || state.look.Depth());
+  FindSceneNeedsLocked(state);
   state.set_buffers.clear();
   state.buffer_places.clear();
   state.memory_maps.clear();
   state.templates.clear();
   RebuildTemplatesLocked(state);
-  const bool fog = !state.sky.empty() && SkyUsesMaps(state.sky) && SkyFogColour(state.sky, state.fog);
-  g_fog_wanted.store(fog, std::memory_order_release);
-  state.fog_known = fog;
   if (options.light_match && !state.sky.empty() && SkyLightFor(state.sky, &state.light_match)) {
     Log("sky: the game's light is dimmed and tinted toward %s where it is brighter than that sky's light",
         state.sky.c_str());
   }
-  const bool rains = state.scene_on;
-  const bool lit = state.light_match.on;
-  g_values.store(fog || rains || lit, std::memory_order_release);
-  g_weather.store(rains, std::memory_order_release);
-  g_scene_watch.store(fog || rains || lit, std::memory_order_release);
   g_in_game.store(true, std::memory_order_release);
-  if (!state.sky.empty() && SkyUsesMaps(state.sky)) {
-    const std::uint32_t size = state.map_size;
-    state.maps = std::async(std::launch::async, [size] {
-                   return std::make_shared<const SkyMaps>(GenerateSkyMaps(size));
-                 }).share();
-  }
+  StartSkyMapsLocked(state);
   g_trace.store(state.trace, std::memory_order_release);
-  g_join.store(state.look.Twinned() || rains, std::memory_order_release);
-  g_clock_wanted.store(!state.sky.empty(), std::memory_order_release);
-  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || state.look.Any() || state.live_controls,
-                 std::memory_order_release);
+  SetWatchesLocked(state);
 }
 
 void UpdateSkyShaderLook(const ShaderLook& look) {
   Shaders& state = State();
   std::lock_guard<std::mutex> lock(state.mutex);
+  if (!state.live_controls) return;
+  const ShaderLook before = state.look;
+  const bool scene = state.scene_on;
+  const bool depth = state.depth_wanted;
   state.look = look;
-  state.scene_on = state.weather != WeatherKind::kNone || look.Scene();
-  state.depth_wanted = state.weather_depth && (state.weather != WeatherKind::kNone || look.Depth());
-  const bool fog = !state.sky.empty() && SkyUsesMaps(state.sky) && SkyFogColour(state.sky, state.fog);
-  state.fog_known = fog;
-  g_fog_wanted.store(fog, std::memory_order_release);
-  g_join.store(look.Twinned() || state.scene_on, std::memory_order_release);
-  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || look.Any() || state.live_controls,
-                 std::memory_order_release);
-  g_values.store(state.scene_on || state.light_match.on || fog, std::memory_order_release);
-  g_scene_watch.store(state.scene_on, std::memory_order_release);
+  FindSceneNeedsLocked(state);
+  SetWatchesLocked(state);
+  const bool same = before.sharpen == look.sharpen && before.vibrance == look.vibrance &&
+                    before.contrast == look.contrast && before.warmth == look.warmth &&
+                    before.vignette == look.vignette && before.bloom == look.bloom &&
+                    before.motion_blur == look.motion_blur && before.Glow() == look.Glow() &&
+                    scene == state.scene_on && depth == state.depth_wanted;
+  if (!same) TurnLookLocked(state);
 }
 
 void UpdateSkyShaderSky(std::string_view sky) {
   if (!sky.empty() && !IsSkyName(sky)) return;
   Shaders& state = State();
   std::lock_guard<std::mutex> lock(state.mutex);
-  if (state.sky == sky) return;
+  if (!state.live_controls || state.sky == sky) return;
   state.sky.assign(sky);
-  state.weather = state.names.empty() ? WeatherKind::kNone : WeatherKindFor(state.sky);
-  state.scene_on = state.weather != WeatherKind::kNone || state.look.Scene();
-  state.depth_wanted = state.weather_depth && (state.weather != WeatherKind::kNone || state.look.Depth());
-  state.fog_known = !state.sky.empty() && SkyUsesMaps(state.sky) && SkyFogColour(state.sky, state.fog);
+  state.weather = WeatherKindFor(state.sky);
   state.light_match = SkyLight();
-  if (!state.sky.empty() && SkyUsesMaps(state.sky)) {
-    const std::uint32_t size = state.map_size;
-    state.maps = std::async(std::launch::async, [size] {
-                   return std::make_shared<const SkyMaps>(GenerateSkyMaps(size));
-                 }).share();
-  } else {
-    state.maps = std::shared_future<std::shared_ptr<const SkyMaps>>();
+  FindSceneNeedsLocked(state);
+  StartSkyMapsLocked(state);
+  SetWatchesLocked(state);
+  TurnLookLocked(state);
+}
+
+void SweepSkyLeftovers() {
+  if (!g_live.load(std::memory_order_acquire)) return;
+  std::vector<Retired> gone;
+  {
+    Shaders& state = State();
+    std::lock_guard<std::mutex> lock(state.mutex);
+    const auto now = std::chrono::steady_clock::now();
+    for (auto it = state.retired.begin(); it != state.retired.end();) {
+      if (now - it->since < kRetiredFor) {
+        ++it;
+        continue;
+      }
+      gone.push_back(std::move(*it));
+      it = state.retired.erase(it);
+    }
   }
-  const bool values = state.scene_on || state.fog_known;
-  g_fog_wanted.store(state.fog_known, std::memory_order_release);
-  g_weather.store(state.scene_on, std::memory_order_release);
-  g_scene_watch.store(state.scene_on, std::memory_order_release);
-  g_values.store(values, std::memory_order_release);
-  g_join.store(state.look.Twinned() || state.scene_on, std::memory_order_release);
-  g_clock_wanted.store(!state.sky.empty(), std::memory_order_release);
-  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || state.look.Any() || state.live_controls,
-                 std::memory_order_release);
+  for (Retired& one : gone) DestroyRetired(&one);
 }
 
 void RememberSkyDevice(VkDevice device, VkPhysicalDevice physical_device,
@@ -2949,6 +3453,7 @@ void ForgetSkyDevice(VkDevice device) {
         ++it;
       }
     }
+    ForgetKeptDeviceLocked(state, device);
     state.sky_pipelines.clear();
     RebuildBloomLocked(state);
     state.pipeline_labels.clear();
@@ -3348,13 +3853,19 @@ RISHADE_SYSV VkResult rishade_vk_intercept_vkCreateShaderModule(VkDevice device,
   }
   const vk::CodeKey key{vk::HashShaderCode(pCreateInfo->pCode, pCreateInfo->codeSize),
                         static_cast<std::uint32_t>(pCreateInfo->codeSize)};
+  const std::uint64_t meaning = vk::HashShaderMeaning(pCreateInfo->pCode, pCreateInfo->codeSize);
   vk::Shaders& state = vk::State();
   std::lock_guard<std::mutex> lock(state.mutex);
-  const auto named = state.names.find(key);
-  if (named != state.names.end()) {
-    state.modules[vk::Key(*pShaderModule)] = named->second;
-    if ((state.look.Any() || state.weather != vk::WeatherKind::kNone) && vk::IsLastPassShader(named->second) &&
-        pCreateInfo->codeSize % 4 == 0) {
+  const std::string* name = nullptr;
+  if (const auto named = state.names.find(key); named != state.names.end()) {
+    name = &named->second;
+  } else if (const auto meant = state.meanings.find(meaning); meaning != 0 && meant != state.meanings.end()) {
+    name = &meant->second;
+  }
+  if (name != nullptr) {
+    state.modules[vk::Key(*pShaderModule)] = *name;
+    if ((state.look.Any() || state.weather != vk::WeatherKind::kNone || state.live_controls) &&
+        vk::IsLastPassShader(*name) && pCreateInfo->codeSize % 4 == 0) {
       state.last_pass_code[vk::Key(*pShaderModule)].assign(pCreateInfo->pCode,
                                                            pCreateInfo->pCode + pCreateInfo->codeSize / 4);
     }
@@ -3364,6 +3875,7 @@ RISHADE_SYSV VkResult rishade_vk_intercept_vkCreateShaderModule(VkDevice device,
 
 RISHADE_SYSV void rishade_vk_intercept_vkDestroyShaderModule(VkDevice device, VkShaderModule shaderModule,
                                                            const VkAllocationCallbacks*) {
+  if (vk::KeepForLater(&vk::Shaders::held_modules, vk::Key(shaderModule))) return;
   if (vk::g_active.load(std::memory_order_acquire)) {
     vk::Shaders& state = vk::State();
     std::lock_guard<std::mutex> lock(state.mutex);
@@ -3487,6 +3999,7 @@ RISHADE_SYSV VkResult rishade_vk_intercept_vkCreatePipelineLayout(VkDevice devic
 
 RISHADE_SYSV void rishade_vk_intercept_vkDestroyPipelineLayout(VkDevice device, VkPipelineLayout pipelineLayout,
                                                              const VkAllocationCallbacks*) {
+  if (vk::KeepForLater(&vk::Shaders::held_layouts, vk::Key(pipelineLayout))) return;
   if (vk::g_active.load(std::memory_order_acquire)) {
     vk::Shaders& state = vk::State();
     std::lock_guard<std::mutex> lock(state.mutex);
@@ -3536,6 +4049,7 @@ static VkResult MakeGraphicsPipelines(VkDevice device, VkPipelineCache pipelineC
           vk::Log("trace: pipeline %s", shape.c_str());
         }
       }
+      if (vk::ChangesLiveLocked(state, pCreateInfos[i])) continue;
       replacements[i] = vk::PlanReplacementLocked(state, device, pCreateInfos[i]);
       if (replacements[i] == nullptr) continue;
       if (infos.empty()) infos.assign(pCreateInfos, pCreateInfos + createInfoCount);
@@ -3551,7 +4065,9 @@ static VkResult MakeGraphicsPipelines(VkDevice device, VkPipelineCache pipelineC
         state.pipeline_labels[vk::Key(pPipelines[i])] = vk::PipelineNames(state, pCreateInfos[i]);
       }
     }
-    if (plain == VK_SUCCESS) vk::MakeTwins(device, pipelineCache, createInfoCount, pCreateInfos, pCreateInfos, pPipelines);
+    if (plain == VK_SUCCESS) {
+      vk::MakeTwins(device, pipelineCache, createInfoCount, pCreateInfos, pCreateInfos, pPipelines, false);
+    }
     return plain;
   }
   const VkResult result =
@@ -3572,40 +4088,15 @@ static VkResult MakeGraphicsPipelines(VkDevice device, VkPipelineCache pipelineC
   }
   std::unique_lock<std::mutex> lock(state.mutex);
   for (std::uint32_t i = 0; i < createInfoCount; ++i) {
-    if (replacements[i] != nullptr && !replacements[i]->shaders.empty() && pPipelines[i] != VK_NULL_HANDLE) {
-      vk::SayOnceLocked(state, "shaders: " + replacements[i]->shaders + " in " + replacements[i]->label);
+    if (pPipelines[i] == VK_NULL_HANDLE) continue;
+    if (state.trace) state.pipeline_labels[vk::Key(pPipelines[i])] = vk::PipelineNames(state, pCreateInfos[i]);
+    if (replacements[i] != nullptr) {
+      vk::NoteReplacedLocked(state, *replacements[i], pCreateInfos[i].layout, pPipelines[i]);
     }
-    if (replacements[i] != nullptr && replacements[i]->undrawn && pPipelines[i] != VK_NULL_HANDLE) {
-      vk::SayOnceLocked(state, "sky: " + state.sky + " leaves " + replacements[i]->label +
-                                   " undrawn: Roblox lays it over the sky, which has its own sun, moon and stars");
-    }
-    if (state.trace && pPipelines[i] != VK_NULL_HANDLE) {
-      state.pipeline_labels[vk::Key(pPipelines[i])] = vk::PipelineNames(state, pCreateInfos[i]);
-    }
-    if (replacements[i] != nullptr && replacements[i]->watch && pPipelines[i] != VK_NULL_HANDLE) {
-      vk::SkyPipeline seen;
-      seen.layout = pCreateInfos[i].layout;
-      seen.main_view = true;
-      seen.watched = true;
-      seen.drawn = true;
-      seen.label = replacements[i]->label;
-      state.sky_pipelines[vk::Key(pPipelines[i])] = std::move(seen);
-      continue;
-    }
-    if (replacements[i] == nullptr || !replacements[i]->sky || pPipelines[i] == VK_NULL_HANDLE) continue;
-    vk::SkyPipeline pipeline;
-    pipeline.layout = pCreateInfos[i].layout;
-    pipeline.pictures = replacements[i]->pictures;
-    pipeline.picture_stages = replacements[i]->picture_stages;
-    pipeline.scene_values = replacements[i]->scene_values;
-    pipeline.main_view = replacements[i]->main_view;
-    pipeline.label = replacements[i]->label;
-    vk::SayOnceLocked(state, "sky: " + state.sky + " replaces " + pipeline.label);
-    state.sky_pipelines[vk::Key(pPipelines[i])] = std::move(pipeline);
   }
   vk::RebuildBloomLocked(state);
   lock.unlock();
-  vk::MakeTwins(device, pipelineCache, createInfoCount, pCreateInfos, infos.data(), pPipelines);
+  vk::MakeTwins(device, pipelineCache, createInfoCount, pCreateInfos, infos.data(), pPipelines, false);
   return result;
 }
 
@@ -3615,15 +4106,27 @@ RISHADE_SYSV VkResult rishade_vk_intercept_vkCreateGraphicsPipelines(VkDevice de
                                                                    const VkAllocationCallbacks*,
                                                                    VkPipeline* pPipelines) {
   const VkResult result = MakeGraphicsPipelines(device, pipelineCache, createInfoCount, pCreateInfos, pPipelines);
+  if (result == VK_SUCCESS && vk::g_live.load(std::memory_order_acquire) && pCreateInfos != nullptr) {
+    vk::KeepPipelines(device, createInfoCount, pCreateInfos, pPipelines);
+  }
   if (result == VK_SUCCESS && vk::PresentStretchWanted()) {
     vk::NoteWindowSizePipelines(createInfoCount, pCreateInfos, pPipelines);
   }
   return result;
 }
 
+RISHADE_SYSV void rishade_vk_intercept_vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass,
+                                                         const VkAllocationCallbacks*);
+
 RISHADE_SYSV void rishade_vk_intercept_vkDestroyPipeline(VkDevice device, VkPipeline pipeline,
                                                        const VkAllocationCallbacks*) {
   vk::ForgetWindowSizePipeline(pipeline);
+  if (vk::MayBeKept(pipeline)) {
+    const vk::LetGo gone = vk::ForgetKeptPipeline(pipeline);
+    for (const VkShaderModule module : gone.modules) rishade_vk_intercept_vkDestroyShaderModule(device, module, nullptr);
+    if (gone.layout != VK_NULL_HANDLE) rishade_vk_intercept_vkDestroyPipelineLayout(device, gone.layout, nullptr);
+    if (gone.pass != VK_NULL_HANDLE) rishade_vk_intercept_vkDestroyRenderPass(device, gone.pass, nullptr);
+  }
   if ((vk::g_bloom.load(std::memory_order_acquire) & vk::BloomBit(vk::Key(pipeline))) != 0) {
     vk::Shaders& state = vk::State();
     std::lock_guard<std::mutex> lock(state.mutex);
@@ -3649,7 +4152,8 @@ RISHADE_SYSV void rishade_vk_intercept_vkDestroyPipeline(VkDevice device, VkPipe
 
 RISHADE_SYSV void rishade_vk_intercept_vkCmdBindPipeline(VkCommandBuffer commandBuffer,
                                                        VkPipelineBindPoint pipelineBindPoint, VkPipeline pipeline) {
-  RISHADE_VK_HOST(vkCmdBindPipeline)(commandBuffer, pipelineBindPoint, pipeline);
+  const bool live = pipelineBindPoint == VK_PIPELINE_BIND_POINT_GRAPHICS && vk::MayBeKept(pipeline);
+  RISHADE_VK_HOST(vkCmdBindPipeline)(commandBuffer, pipelineBindPoint, live ? vk::LivePipeline(pipeline) : pipeline);
   if (pipelineBindPoint != VK_PIPELINE_BIND_POINT_GRAPHICS) return;
   vk::NoteWindowSizeBind(commandBuffer, pipeline);
   if (vk::g_join.load(std::memory_order_relaxed)) vk::NoteBoundPipeline(commandBuffer, pipeline);
@@ -4238,6 +4742,7 @@ RISHADE_SYSV VkResult rishade_vk_intercept_vkCreateRenderPass2KHR(VkDevice devic
 
 RISHADE_SYSV void rishade_vk_intercept_vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass,
                                                          const VkAllocationCallbacks*) {
+  if (vk::KeepForLater(&vk::Shaders::held_passes, vk::Key(renderPass))) return;
   if (vk::g_trace.load(std::memory_order_relaxed)) {
     vk::Shaders& state = vk::State();
     std::lock_guard<std::mutex> lock(state.mutex);

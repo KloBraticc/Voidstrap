@@ -54,6 +54,7 @@ public static class PortFeatureInventory
 		Page("Global", "Global", "GBSEditorPage", FeatureId.RobloxPlayer),
 		Page("Mods", "Mods", "ModsPage", FeatureId.AssetInjection),
 		Page("News", "News", "NewsPage", null),
+		Page("Recordings", "Recordings", "RecordingsPage", null),
 		Page("Manager", "Manager", "DownloadsPage", FeatureId.RobloxPlayer),
 		Page("Extensions", "Extensions", "ExtensionPage", FeatureId.ExtensionNativeAssets),
 		Page("Shortcuts", "Shortcuts", "ShortcutsPage", FeatureId.ProtocolRegistration),

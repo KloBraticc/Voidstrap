@@ -31,6 +31,7 @@ internal static class AppPages
         new(typeof(FriendsPage), "Ui_Friends_Title", SymbolRegular.People24, "Friends") { Open = static window => window.ShowFriendsPage() },
         new(typeof(VoidstrapModsPage), "Ui_Nav_VoidstrapMods", SymbolRegular.PuzzlePiece24, "VoidstrapMods") { Open = static window => window.ShowVoidstrapModsPage() },
         new(typeof(ModPacksPage), "Ui_Mods_ModPacks", SymbolRegular.Box24, "ModPacks", "FindMods") { Open = static window => window.OpenModPacksPage() },
+        new(typeof(RecordingsPage), "Ui_Recordings_Title", SymbolRegular.Video24, "Recordings", "Videos", "Clips") { IsAvailable = OnWindows || OnLinuxHost, Open = static window => window.OpenRecordingsPage() },
         new(typeof(NewsPage), "Ui_Nav_News", SymbolRegular.News24, "News") { Open = static window => window.OpenNewsPage() },
         new(typeof(RobloxNewsPage), "Ui_Home_LatestRobloxNews", SymbolRegular.News24, "RobloxNews") { Open = static window => window.ShowRobloxNews() },
         new(typeof(ThemeEditorPage), "Ui_Theme_EditorTitle", SymbolRegular.Color24, "ThemeEditor") { Open = static window => window.OpenThemeEditorPage() },
@@ -45,6 +46,7 @@ internal static class AppPages
         SubPage(typeof(AdvancedFastFlagsPage), typeof(FastFlagsPage), "Ui_FastFlags_AdvancedFFlags", SymbolRegular.Flag24, "AdvancedFastFlags"),
         SubPage(typeof(OverlaysPage), typeof(ModsPage), "Ui_Mods_Overlays", SymbolRegular.WrenchScrewdriver20, "Overlays"),
         SubPage(typeof(ModGeneratorPage), typeof(ModsPage), "Ui_ModGen_ModGenerator", SymbolRegular.WrenchScrewdriver20, "ModGenerator"),
+        SubPage(typeof(ModExplorerPage), typeof(ModsPage), "Ui_Mods_ModExplorer", SymbolRegular.DocumentSearch24, "ModExplorer"),
         SubPage(typeof(EmoteManagerPage), typeof(ModsPage), "Ui_EmoteMgr_Title", SymbolRegular.WrenchScrewdriver20, "EmoteManager"),
         SubPage(typeof(KeybindingsPage), typeof(OverlaysPage), "Ui_Keybindings_Title", SymbolRegular.Keyboard24, "Keybindings"),
 

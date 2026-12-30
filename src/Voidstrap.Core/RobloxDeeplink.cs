@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Specialized;
+using System.Globalization;
 using System.Linq;
+using System.Web;
 using Voidstrap.Platform;
 
 namespace Voidstrap.Core;
@@ -41,7 +44,8 @@ public static class RobloxDeeplink
 			return TryConvertWebsiteLink(value, out deeplink);
 		}
 
-		string candidate = ExtractCandidate(value[index..]).Replace("&amp;", "&", StringComparison.OrdinalIgnoreCase);
+		char? quote = index > 0 && value[index - 1] is '"' or '\'' ? value[index - 1] : null;
+		string candidate = ExtractCandidate(value[index..], quote).Replace("&amp;", "&", StringComparison.OrdinalIgnoreCase);
 		if (candidate.StartsWith("roblox://placeId=", StringComparison.OrdinalIgnoreCase))
 			candidate = "roblox://experiences/start?" + candidate["roblox://".Length..];
 
@@ -58,13 +62,26 @@ public static class RobloxDeeplink
 			return false;
 		}
 
-		deeplink = parsed;
+		deeplink = ResolvePinnedShortcut(parsed);
 		return true;
 	}
 
-	private static string ExtractCandidate(string value)
+	private static Uri ResolvePinnedShortcut(Uri link)
 	{
-		int quote = value.IndexOfAny(['"', '\'']);
+		if (!link.Host.Equals("pinned_shortcut", StringComparison.OrdinalIgnoreCase))
+			return link;
+		NameValueCollection query = HttpUtility.ParseQueryString(link.Query);
+		if (!long.TryParse(query["placeId"], NumberStyles.None, CultureInfo.InvariantCulture, out long placeId) || placeId <= 0)
+			return link;
+		string origin = "PinnedShortcut";
+		if (query["location"] is { Length: > 0 and <= 32 } location && location.All(char.IsAsciiLetterOrDigit))
+			origin += "From" + location;
+		return new Uri($"roblox://experiences/start?placeId={placeId}&joinAttemptOrigin={origin}");
+	}
+
+	private static string ExtractCandidate(string value, char? openingQuote)
+	{
+		int quote = openingQuote is { } opening ? value.IndexOfAny(['"', opening]) : value.IndexOf('"');
 		if (quote >= 0)
 			value = value[..quote];
 		for (int i = 0; i < value.Length; i++)
@@ -83,7 +100,9 @@ public static class RobloxDeeplink
 	private static bool TryConvertWebsiteLink(string value, out Uri? deeplink)
 	{
 		deeplink = null;
-		string candidate = ExtractCandidate(value.Trim().Trim('"', '\''));
+		string trimmed = value.Trim();
+		char? quote = trimmed.Length > 0 && trimmed[0] is '"' or '\'' ? trimmed[0] : null;
+		string candidate = ExtractCandidate(quote is null ? trimmed : trimmed[1..], quote);
 		if (!Uri.TryCreate(candidate, UriKind.Absolute, out Uri? website) ||
 			website.Scheme != Uri.UriSchemeHttps ||
 			(!string.Equals(website.Host, "roblox.com", StringComparison.OrdinalIgnoreCase) &&

@@ -1984,29 +1984,8 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Omdala kunawo wonke</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ukuvakasha okude kakhulu</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Igama, liyakhuphuka</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Igama, eyehlayo</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Wonke amaseva</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Esidlangalaleni</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Okuyimfihlo</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Kugciniwe</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Akurekhodiwe</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopisha isixhumanisi</value>
@@ -2016,12 +1995,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Akukho ukuvakasha okuzoboniswa.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Akwaziwa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kuhloliwe: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ayikwazanga ukwethula i-Roblox.</value>
@@ -2911,8 +2884,17 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ukwakhiwa kozimele V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Ingeza ozimele abakhiqizwe phakathi kwangempela. Ingeza ukubambezeleka kokokufaka okuncane. Iyama okwesikhashana uma iRoblox isivele isebenza ngokushesha njengesikrini sakho.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Ukunyakaza okubushelelezi okwengeziwe nokubambezeleka okuncane. Akukho mkhawulo idlula ama-Hz esikrini sakho futhi isebenzisa i-GPU kakhulu.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Kuvaliwe</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Kuvuliwe</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Kuvuliwe + Akukho mkhawulo</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Bonisa ozimele abakhiqiziwe</value>
@@ -2928,6 +2910,21 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Amandla</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Kancane</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Maphakathi</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Kunamandla</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Okugcwele</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Ikhutshaziwe</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Lingisa esikhundleni salokho</value>
@@ -3222,6 +3219,24 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Isivinini esigcwele ngenkathi i-Roblox igxilile, idonsa kanzima ngenkathi ukhishwa.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Isebenzisa i-Roblox ku-DirectX 12 nge-Windows, ngaphandle kokushintsha i-Roblox. I-FPS incike ku-PC yakho futhi ingaba ngaphansi kune-DirectX 11, ngakho zama kokubili.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Le PC ayikwazi ukusebenzisa i-Roblox ku-DirectX 12. Ikhadi lezithombe, umshayeli walo noma le nguqulo ye-Windows ayikusekeli.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>I-Roblox iphahlazekile ku-DirectX 12, ngakho i-Voidstrap icishe i-DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>I-PC yakho iphahlazekile noma iphelelwe amandla ngenkathi i-Roblox isebenza ku-DirectX 12, ngakho i-Voidstrap icishe i-DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>I-Roblox iqale ngaphandle kwe-DirectX 12, ngoba i-VR noma esinye isilungiselelo kule PC sidinga imodi yezithombe ehlukile.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Okujwayelekile okuthuthukisiwe</value>
@@ -9825,16 +9840,16 @@ Isibonelo:
     <value>Khubaza isihlanganisi ngenkathi udlala</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Isebenzisa ama-shader okucubungula ngemuva e-RiShade Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ku-Mocktail ngaphandle kokuthinta ama-shader e-Roblox.</value>
+    <value>Isebenzisa ama-shader okucubungula ngemuva e-RiShade Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ku-Sober / Mocktail ngaphandle kokuthinta ama-shader e-Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ama-shader e-RiShade (Mocktail)</value>
+    <value>Ama-shader e-RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ukucubungula ngemuva kwe-Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ze-Mocktail.</value>
+    <value>Ukucubungula ngemuva kwe-Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ze-Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>I-Sober ayisekelwa yisandiso se-RiShade. Shintshela indawo yokusebenza yomdlali ku-Mocktail ukuze usebenzise ama-shader e-RiShade.</value>
+    <value>Shintshela indawo yokusebenza yomdlali ku-Sober / Mocktail ukuze usebenzise ama-shader e-RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Isibhakabhaka nesimo sezulu</value>
@@ -9915,7 +9930,7 @@ Isibonelo:
     <value>I-Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>I-RiShade isebenzisa ipayipi layo le-shader ye-Vulkan ku-Mocktail ngaphandle kokuthinta ama-shader e-Roblox. I-Sober ayisekelwa.
+    <value>I-RiShade isebenzisa ipayipi layo le-shader ye-Vulkan ku-Sober / Mocktail ngaphandle kokuthinta ama-shader e-Roblox.
 
 Vula i-RiShade?</value>
   </data>
@@ -10232,7 +10247,7 @@ Vula i-RiShade?</value>
     <value>{0}h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Isebenzisa ama-shader angempela e-ReShade ku-Sober naku-Mocktail nge-Vulkan, ngokujula okuthathwa ezigabeni zokudweba ze-Roblox.</value>
+    <value>Isebenzisa ama-shader angempela e-ReShade ku-Sober, ku-Rosemary naku-Mocktail nge-Vulkan, ngokujula okuthathwa ezigabeni zokudweba ze-Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>I-ReShade ixhuma ezigabeni zokudweba ze-Vulkan ze-Roblox futhi ithathe i-buffer yokujula kanye nezithombe ze-swapchain, ngakho imiphumela yokujula isebenza ngaphandle kokuthinta ama-shader e-Roblox.</value>
@@ -10250,7 +10265,7 @@ Vula i-RiShade?</value>
     <value>Imiphumela</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Imiphumela ekhethiwe isebenza ngokulandelana kokukhethwa uma i-Sober noma i-Mocktail iqala futhi.</value>
+    <value>Imiphumela ekhethiwe isebenza ngokulandelana kokukhethwa uma i-Sober, i-Rosemary noma i-Mocktail iqala futhi.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Vula ifolda yama-shader</value>
@@ -10271,7 +10286,7 @@ Vula i-RiShade?</value>
     <value>I-ReShade isebenza ku-Sober naku-Mocktail. Shintshela indawo yokusebenza yomdlali kwenye yazo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>I-RiShade ivuliwe, futhi i-RiShade ne-ReShade azikwazi ukusebenza ndawonye ku-Mocktail, ngakho i-ReShade yeqiwa. Vala i-RiShade noma usebenzise i-Sober.</value>
+    <value>I-RiShade ivuliwe, futhi i-RiShade ne-ReShade azikwazi ukusebenza ndawonye ku-Sober / Mocktail, ngakho i-ReShade yeqiwa. Vala i-RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ugqozi namakhredithi</value>
@@ -11385,5 +11400,170 @@ Vula i-RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ivolumu {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ayifakiwe. {1} ingavula i-Roblox kulokhu, futhi {0} ihlala iwukhetho lwakho oluzenzakalelayo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Sebenzisa {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>I-Mocktail ayiqedanga ukuqala ngesikhathi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Isinyathelo sokugcina esiqediwe: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Isendlalelo se-Vulkan se-{0} asifakiwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>I-Roblox izoqala ngaphandle kwaleyo miphumela.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Ikhophi yefayela lokuqala igciniwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>akuyona ingxenye ye-Roblox efakiwe</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>I-Roblox ayilayishi amafayela e-{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ifakelwe lo msebenzisi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ifakelwe isistimu yonke</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Enye ikhophi ye-Sober ifakiwe futhi ayisetshenziswa.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Iphendukisa uzimele ngamunye ngokunyakaza kwakamuva kwegundane lakho ngaphambi nje kokuba uwubone, ngakho ikhamera iphendula ngokushesha. Yakha kabusha i-NVIDIA Reflex 2 kuwo wonke amakhadi ezithombe.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Bonisa ukubambezeleka kwekhamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ibonisa ukuthi ikhamera ithatha isikhathi esingakanani ukulandela igundane lakho, ngaphandle kwe-Frame Warp nangayo.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Engeza kumenyu yokuQala</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Izinqamuleli zemidlalo yakho</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Imidlalo ekudeskithophu yakho nakumenyu yokuQala, kuhlanganise naleyo ephinwe ku-Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Isinqamuleli sika-{0} sengezwe kumenyu yakho yokuQala.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Abasebenzisi</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Sesha abasebenzisi be Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Thayipha igama lomsebenzisi noma igama elibonisiwe</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kuhlolwa iseva</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Iseva iyasebenza</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Iseva igcwele</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Iseva ivaliwe</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ukuvakasha: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Isikhathi sokudlala</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Amafayela: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Amafonti</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Amamodeli</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Okushintshiwe</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Gcina usayizi wokuqala wesithombe</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Shintsha nezinguqulo ze-@2x ne-@3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Leli fayela lidinga ifayela le-{0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Imod {0} nayo iyalishintsha leli fayela futhi iyayinqoba eyakho.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>IVoidstrap iyaleqa leli fayela uma iqala ngoba iRoblox ingaziba noma yenqabe ikhophi eshintshiwe.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Amafayela eRoblox awatholakalanga. Qala iRoblox kanye ngeVoidstrap, bese uvuselela.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Ukungena okusheshayo</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Kudivayisi osuvele ungene kuyo ku-Roblox, vula i-Quick Sign In kumenyu bese ufaka le khodi, noma uskene isithombe.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Kulindwe enye idivayisi yakho</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Kutholwe u-{0}. Qinisekisa ukungena kwenye idivayisi yakho.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Ukungena kukhanseliwe kwenye idivayisi yakho.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Okurekhodiwe</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ukuhleleka kwami</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Akukabikho okurekhodiwe. Rekhoda ku-Roblox noma nge-clipper ye-Voidstrap, amavidiyo akho azovela lapha.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Hambisa amavidiyo akhethiwe kuMgqomo Wokuvuselela? Amavidiyo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Le vidiyo iyasetshenziswa. Vala uhlelo oluyisebenzisayo bese uzama futhi.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Sula iqoqo {0}? Amavidiyo alo ahlala kukhompyutha yakho.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Okuqukethwe</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Lolu hlobo lwefayela alunakho ukubuka kuqala.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Ezinye izimo azikwazanga ukulandwa, ngakho kuboniswa amabhokisi esikhundleni sazo.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Onxantathu: {0:N0}</value>
   </data>
 </root>

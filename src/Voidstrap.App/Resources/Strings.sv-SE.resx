@@ -2046,29 +2046,8 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Äldsta</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Längsta besök</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Namn, stigande</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Namn, fallande</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Alla servrar</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Offentlig</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reserverad</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Inte registrerat</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiera länk</value>
@@ -2078,12 +2057,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Inga besök att visa.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Okänd</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrollerad: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Kunde inte starta Roblox.</value>
@@ -3093,8 +3066,17 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Bildrutegenerering V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Lägger till genererade bildrutor mellan de riktiga. Ger lite indatafördröjning. Pausar när Roblox redan körs lika snabbt som din skärm.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mjukare rörelser med lite fördröjning. Obegränsat går förbi din skärms Hz och använder mer av grafikkortet.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>På + Obegränsat</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Visa genererade bildrutor</value>
@@ -3110,6 +3092,21 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrka</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Svag</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Måttlig</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Stark</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Inaktiverad</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulera i stället</value>
@@ -3404,6 +3401,24 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Full hastighet när Roblox har fokus, begränsat när du byter bort.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Kör Roblox på DirectX 12 genom Windows utan att ändra Roblox. FPS beror på din dator och kan vara lägre än med DirectX 11, så prova båda.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Den här datorn kan inte köra Roblox på DirectX 12. Grafikkortet, dess drivrutin eller den här Windows-versionen stöder det inte.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox kraschade på DirectX 12, så Voidstrap stängde av DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Din dator kraschade eller blev strömlös medan Roblox kördes på DirectX 12, så Voidstrap stängde av DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox startade utan DirectX 12 eftersom VR eller en annan inställning på den här datorn behöver ett annat grafikläge.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Avancerat allmänt</value>
@@ -10132,16 +10147,16 @@ Exempel:
     <value>Inaktivera kompositör medan du spelar</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Kör RiShades Vulkan-efterbehandlingsshaders, djupeffekter och förinställningar för himmel/väder i Mocktail utan att röra Roblox shaders.</value>
+    <value>Kör RiShades Vulkan-efterbehandlingsshaders, djupeffekter och förinställningar för himmel/väder i Sober / Mocktail utan att röra Roblox shaders.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-shaders (Mocktail)</value>
+    <value>RiShade-shaders</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-efterbehandling, djupeffekter och förinställningar för himmel/väder för Mocktail.</value>
+    <value>Vulkan-efterbehandling, djupeffekter och förinställningar för himmel/väder för Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober stöds inte av RiShade-tillägget. Byt spelarens körmiljö till Mocktail för att använda RiShade-shaders.</value>
+    <value>Byt spelarens körmiljö till Sober / Mocktail för att använda RiShade-shaders.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himmel och väder</value>
@@ -10222,7 +10237,7 @@ Exempel:
     <value>Norrsken</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade använder sin Vulkan-shaderpipeline i Mocktail utan att röra Roblox shaders. Sober stöds inte.
+    <value>RiShade använder sin Vulkan-shaderpipeline i Sober / Mocktail utan att röra Roblox shaders.
 
 Aktivera RiShade?</value>
   </data>
@@ -10539,7 +10554,7 @@ Aktivera RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Kör riktiga ReShade-shaders i Sober och Mocktail via Vulkan, med djup från Roblox renderpass.</value>
+    <value>Kör riktiga ReShade-shaders i Sober, Rosemary och Mocktail via Vulkan, med djup från Roblox renderpass.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade kopplar in sig i Roblox Vulkan-renderpass och hämtar djupbufferten tillsammans med swapchain-bilderna, så djupeffekter fungerar utan att röra Roblox shaders.</value>
@@ -10557,7 +10572,7 @@ Aktivera RiShade?</value>
     <value>Effekter</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Markerade effekter körs i vald ordning nästa gång Sober eller Mocktail startar.</value>
+    <value>Markerade effekter körs i vald ordning nästa gång Sober, Rosemary eller Mocktail startar.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Öppna shadermappen</value>
@@ -10578,7 +10593,7 @@ Aktivera RiShade?</value>
     <value>ReShade körs i Sober och Mocktail. Byt spelarens körmiljö till en av dem.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade är på, och RiShade och ReShade kan inte köras tillsammans i Mocktail, så ReShade hoppas över. Stäng av RiShade eller använd Sober.</value>
+    <value>RiShade är på, och RiShade och ReShade kan inte köras tillsammans i Sober / Mocktail, så ReShade hoppas över. Stäng av RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration och krediter</value>
@@ -11692,5 +11707,170 @@ Aktivera RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volym {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} är inte installerat. {1} kan öppna Roblox den här gången, och {0} förblir ditt standardval.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Använd {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail hann inte starta klart i tid.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Senast slutförda steg: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-lagret {0} är inte installerat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox startar utan de effekterna.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>En kopia av originalfilen behålls.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ingår inte i installerade Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox läser inte in {0}-filer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} är installerat för den här användaren</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} är installerat för hela systemet</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>En annan kopia av Sober är installerad och används inte.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Vrider varje bildruta efter din senaste musrörelse precis innan du ser den, så att kameran reagerar snabbare. Återskapar NVIDIA Reflex 2 för alla grafikkort.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Visa kamerans fördröjning</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Visar hur lång tid det tar för kameran att följa din mus, utan och med Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Lägg till på Start-menyn</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Dina spelgenvägar</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Spel på skrivbordet och i Start-menyn, även de som har fästs från Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Genväg för {0} har lagts till på Start-menyn.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Användare</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Sök Roblox användare</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Skriv ett användarnamn eller visningsnamn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kontrollerar server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Servern är igång</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Servern är full</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Servern är stängd</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Besök: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Speltid</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Filer: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Typsnitt</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeller</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Ersatta</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Behåll bildens ursprungliga storlek</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Ersätt även @2x- och @3x-versionerna</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Den här filen behöver en {0}-fil.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modden {0} ändrar också den här filen och går före din version.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap hoppar över den här filen vid start eftersom Roblox skulle ignorera eller avvisa en ändrad kopia.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-filerna hittades inte. Starta Roblox en gång via Voidstrap och uppdatera sedan.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Snabb inloggning</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Öppna Quick Sign In i menyn på en enhet där du redan är inloggad på Roblox och ange koden, eller skanna bilden.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Väntar på din andra enhet</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Hittade {0}. Bekräfta inloggningen på din andra enhet.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Inloggningen avbröts på din andra enhet.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Inspelningar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Min ordning</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Inga inspelningar än. Spela in i Roblox eller med Voidstrap-klipparen så visas dina videor här.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Flytta de valda videorna till Papperskorgen? Videor: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Den här videon används. Stäng programmet som använder den och försök igen.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ta bort samlingen {0}? Videorna finns kvar på datorn.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Innehåll</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Den här filtypen har ingen förhandsvisning.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Vissa former kunde inte laddas ner, så lådor visas i stället.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trianglar: {0:N0}</value>
   </data>
 </root>

@@ -1445,7 +1445,7 @@ Viltu virkja prófunarham?</value>
     <value>Virkt</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Öryrkjar</value>
+    <value>Óvirkt</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Fundur og starfsemi</value>
@@ -1984,29 +1984,8 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Elst</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Lengstu heimsóknir</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nafn, hækkandi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nafn, lækkandi</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Allir netþjónar</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Opinber</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Einkamál</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Frátekið</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ekki skráð</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Afritaðu tengil</value>
@@ -2016,12 +1995,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Engar heimsóknir til að sýna.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Óþekkt</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Merkt: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Gat ekki ræst Roblox.</value>
@@ -2911,8 +2884,17 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Myndun ramma V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Bætir mynduðum ramma á milli raunverulegra. Bætir við smá innsláttartöf. Gerir hlé þegar Roblox keyrir nú þegar jafn hratt og skjárinn þinn.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mýkri hreyfing með smá töf. Ótakmarkað fer fram úr Hz skjásins þíns og notar meira af GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Slökkt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Kveikt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Kveikt + Ótakmarkað</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Sýna mynda ramma</value>
@@ -2928,6 +2910,21 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrkur</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Vægur</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Miðlungs</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Sterkur</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Fullur</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Óvirkt</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Herma í staðinn</value>
@@ -3222,6 +3219,24 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Fullur hraði á meðan Roblox er með fókus, inngjöf á meðan þú ert með flipann út.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Keyrir Roblox á DirectX 12 í gegnum Windows án þess að breyta Roblox. FPS fer eftir tölvunni þinni og getur verið lægra en með DirectX 11, svo prófaðu bæði.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Þessi tölva getur ekki keyrt Roblox á DirectX 12. Skjákortið, rekillinn fyrir það eða þessi útgáfa af Windows styður það ekki.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox hrundi á DirectX 12, svo Voidstrap slökkti á DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Tölvan þín hrundi eða missti rafmagn á meðan Roblox keyrði á DirectX 12, svo Voidstrap slökkti á DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ræstist án DirectX 12 af því að VR eða önnur stilling á þessari tölvu þarf annan grafíkham.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Háþróaður hershöfðingi</value>
@@ -9828,16 +9843,16 @@ Dæmi:
     <value>Slökktu á tónskáldi meðan þú spilar</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Mocktail án þess að snerta skyggja Roblox.</value>
+    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Sober / Mocktail án þess að snerta skyggja Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-skyggjar (Mocktail)</value>
+    <value>RiShade-skyggjar</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Mocktail.</value>
+    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade-viðbótin styður ekki Sober. Skiptu keyrsluumhverfi spilarans yfir í Mocktail til að nota RiShade-skyggja.</value>
+    <value>Skiptu keyrsluumhverfi spilarans yfir í Sober / Mocktail til að nota RiShade-skyggja.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himinn og veður</value>
@@ -9918,7 +9933,7 @@ Dæmi:
     <value>Norðurljós</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Mocktail án þess að snerta skyggja Roblox. Sober er ekki stutt.
+    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Sober / Mocktail án þess að snerta skyggja Roblox.
 
 Virkja RiShade?</value>
   </data>
@@ -10235,7 +10250,7 @@ Virkja RiShade?</value>
     <value>{0} klst</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir alvöru ReShade-skyggja í Sober og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
+    <value>Keyrir alvöru ReShade-skyggja í Sober, Rosemary og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade tengist Vulkan-birtingarumferðum Roblox og tekur dýptarbiðminnið ásamt swapchain-myndunum, svo dýptaráhrif virka án þess að snerta skyggja Roblox.</value>
@@ -10253,7 +10268,7 @@ Virkja RiShade?</value>
     <value>Áhrif</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valin áhrif keyra í valröð næst þegar Sober eða Mocktail ræsist.</value>
+    <value>Valin áhrif keyra í valröð næst þegar Sober, Rosemary eða Mocktail ræsist.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Opna skyggjamöppu</value>
@@ -10274,7 +10289,7 @@ Virkja RiShade?</value>
     <value>ReShade keyrir í Sober og Mocktail. Skiptu keyrsluumhverfi spilarans yfir í annað þeirra.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Mocktail, svo ReShade er sleppt. Slökktu á RiShade eða notaðu Sober.</value>
+    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Sober / Mocktail, svo ReShade er sleppt. Slökktu á RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Innblástur og inneign</value>
@@ -11388,5 +11403,170 @@ Virkja RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hljóðstyrkur {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} er ekki uppsett. {1} getur opnað Roblox í þetta sinn og {0} er áfram sjálfgefið.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Nota {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail náði ekki að ræsast í tæka tíð.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Síðasta skref sem lauk: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-lagið {0} er ekki uppsett.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ræsist án þessara áhrifa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Afrit af upprunalegu skránni er geymt.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ekki hluti af uppsettu Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox hleður ekki {0} skrám</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} er uppsett fyrir þennan notanda</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} er uppsett fyrir allt kerfið</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Annað eintak af Sober er uppsett og er ekki notað.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Snýr hverjum ramma eftir nýjustu músarhreyfingu þinni rétt áður en þú sérð hann, svo myndavélin bregst hraðar við. Endurgerir NVIDIA Reflex 2 fyrir öll skjákort.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Sýna töf myndavélar</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Sýnir hversu lengi myndavélin er að fylgja músinni þinni, án og með Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Bæta við upphafsvalmynd</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Leikjaflýtileiðirnar þínar</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Leikir á skjáborðinu þínu og í upphafsvalmyndinni, þar á meðal þeir sem voru festir úr Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Flýtileið fyrir {0} var bætt við upphafsvalmyndina þína.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Notendur</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Leita að Roblox notendum</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Sláðu inn notandanafn eða birtingarnafn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Athuga þjón</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Þjónn í gangi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Þjónn fullur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Þjónn lokaður</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Heimsóknir: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Spilatími</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Skrár: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Leturgerðir</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Líkön</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Skipt út</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Halda upprunalegri stærð myndar</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Skipta líka út @2x og @3x útgáfunum</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Þessi skrá þarf {0} skrá.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mótið {0} breytir líka þessari skrá og gengur fyrir þinni útgáfu.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap sleppir þessari skrá við ræsingu því Roblox myndi hunsa eða hafna breyttu afriti.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox skrárnar fundust ekki. Ræstu Roblox einu sinni í gegnum Voidstrap og endurnýjaðu svo.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Hraðinnskráning</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Í tæki þar sem þú ert þegar skráð(ur) inn á Roblox skaltu opna Quick Sign In í valmyndinni og slá inn þennan kóða, eða skanna myndina.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Beðið eftir hinu tækinu þínu</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} fannst. Staðfestu innskráninguna í hinu tækinu þínu.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Hætt var við innskráninguna í hinu tækinu þínu.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Upptökur</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mín röð</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Engar upptökur enn. Taktu upp í Roblox eða með Voidstrap klipparanum og myndböndin þín birtast hér.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Færa valin myndbönd í ruslafötuna? Myndbönd: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Þetta myndband er í notkun. Lokaðu forritinu sem notar það og reyndu aftur.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Eyða safninu {0}? Myndböndin verða áfram á tölvunni þinni.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Innihald</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Engin forskoðun er til fyrir þessa skráargerð.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Ekki tókst að sækja sum form, svo kassar eru sýndir í staðinn.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Þríhyrningar: {0:N0}</value>
   </data>
 </root>

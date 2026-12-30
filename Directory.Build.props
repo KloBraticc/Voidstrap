@@ -8,6 +8,10 @@
 		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(MSBuildProjectName)' == 'Voidstrap.Cross'">
+		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	</PropertyGroup>
+
 	<PropertyGroup Condition="$(MSBuildProjectName.EndsWith('_wpftmp'))">
 		<ProduceOnlyReferenceAssembly>true</ProduceOnlyReferenceAssembly>
 		<DebugType>none</DebugType>

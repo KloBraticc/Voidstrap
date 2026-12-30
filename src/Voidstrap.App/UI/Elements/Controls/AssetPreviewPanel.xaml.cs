@@ -31,10 +31,11 @@ namespace Voidstrap.UI.Elements.Controls;
 
 public partial class AssetPreviewPanel : UserControl
 {
-    private const int MaxModelParts = 2000;
-    private const int MaxModelMeshes = 128;
-    private const long MaxModelMeshBytes = 32L * 1024 * 1024;
     private const int MaxPreviewAudioBytes = 32 * 1024 * 1024;
+
+    private const double SideAngle = 0.5;
+
+    private const double WireWidth = 0.0015;
 
     private enum Mode
     {
@@ -44,6 +45,7 @@ public partial class AssetPreviewPanel : UserControl
         Audio,
         Animation,
         Text,
+        Contents,
     }
 
     private Mode _mode;
@@ -88,7 +90,7 @@ public partial class AssetPreviewPanel : UserControl
 
     private Point3D _lastMeshCenter;
 
-    private GeometryModel3D? _meshSolidModel;
+    private Model3D? _shownModel;
 
     private readonly Dictionary<string, Model3D> _rigParts = new Dictionary<string, Model3D>(StringComparer.Ordinal);
 
@@ -128,7 +130,9 @@ public partial class AssetPreviewPanel : UserControl
 
     private CancellationTokenSource? _previewCts;
 
-    private int _previewGeneration;
+    private IReadOnlyList<RbxmInstance>? _contents;
+
+    private double _wireWidth;
 
     public AssetPreviewPanel()
     {
@@ -190,56 +194,136 @@ public partial class AssetPreviewPanel : UserControl
         UpdateCamera();
     }
 
-    public void Preview(string title, byte[] data)
+    public void Preview(string title, byte[] data, string? clientRoot = null)
     {
         ClearPreview();
         TitleRun.Text = title ?? "";
         if (data == null || data.Length == 0)
         {
-            ShowPlaceholder("Nothing to preview.");
+            ShowPlaceholder(Strings.Ui_Preview_NotSupported);
             return;
         }
         AssetTypeInfo assetTypeInfo = AssetTypeDetector.Detect(data);
-        if (assetTypeInfo.IsImage)
-        {
+        if (assetTypeInfo.IsImage || AssetImage.IsDds(data))
             PreviewImage(data);
-        }
-        else if (assetTypeInfo.IsMesh)
-        {
-            PreviewMesh(data);
-        }
+        else if (assetTypeInfo.IsMesh || assetTypeInfo.Category == "Model")
+            _ = PreviewModelAsync(data, assetTypeInfo.IsMesh, clientRoot);
         else if (assetTypeInfo.Category == "Audio")
         {
             if (data.Length <= MaxPreviewAudioBytes)
                 PreviewAudio(data, assetTypeInfo.Extension);
             else
-                ShowPlaceholder("This audio is too large to preview.");
+                ShowPlaceholder(Strings.Ui_FileTooLargePreview);
         }
-        else if (assetTypeInfo.Category == "Model")
-        {
-            AnimationData? animationData = RobloxAnimationParser.Parse(data);
-            if (animationData != null && animationData.Keyframes.Count > 0)
-            {
-                PreviewAnimation(animationData);
-            }
-            else
-            {
-                ShowPlaceholder("3D model or CSG (no inline preview yet).");
-            }
-        }
-        else if (assetTypeInfo.Category == "Data")
-        {
+        else if (IsText(data))
             PreviewText(data);
-        }
         else
+            ShowPlaceholder(Strings.Ui_Preview_NotSupported);
+    }
+
+    private static bool IsText(byte[] data)
+    {
+        const int sample = 4096;
+        ReadOnlySpan<byte> start = data.AsSpan(0, Math.Min(sample, data.Length));
+        return !start.ContainsAnyInRange((byte)0, (byte)8) && Encoding.UTF8.GetString(start).Count(static letter => letter == '\uFFFD') <= 1;
+    }
+
+    private async Task PreviewModelAsync(byte[] data, bool isMesh, string? clientRoot)
+    {
+        const string LOG_IDENT = "AssetPreviewPanel::PreviewModelAsync";
+        CancellationTokenSource preview = _previewCts = new CancellationTokenSource();
+        CancellationToken token = preview.Token;
+        Busy.Visibility = Visibility.Visible;
+        try
         {
-            ShowPlaceholder("No preview available for this type.");
+            IReadOnlyList<RbxmInstance> contents = [];
+            AnimationData? animation = null;
+            ModelPreview? model = await Task.Run(
+                async () =>
+                {
+                    if (isMesh)
+                        return ModelPreviewBuilder.FromMesh(MeshParser.ParseTextured(data));
+                    contents = RbxmModelParser.ReadTree(data);
+                    ModelPreview? built = await ModelPreviewBuilder.BuildAsync(contents, clientRoot, token);
+                    if (built == null)
+                        animation = RobloxAnimationParser.Parse(data);
+                    return built;
+                },
+                token
+            );
+            if (token.IsCancellationRequested)
+                return;
+            _contents = contents.Count > 0 ? contents : null;
+            bool hasPicture = model != null || animation is { Keyframes.Count: > 0 };
+            ContentsButton.Visibility = hasPicture && _contents != null ? Visibility.Visible : Visibility.Collapsed;
+            if (model != null)
+                ShowModel(model);
+            else if (hasPicture)
+                PreviewAnimation(animation!);
+            else if (_contents != null)
+                ShowContents(true);
+            else
+                ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
         }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The model could not be shown: " + ex.Message);
+            if (!token.IsCancellationRequested)
+                ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
+        }
+        finally
+        {
+            if (!token.IsCancellationRequested)
+                Busy.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void ShowModel(ModelPreview model)
+    {
+        Rect3D bounds = model.Bounds;
+        _lastMeshCenter = new Point3D(bounds.X + bounds.SizeX / 2, bounds.Y + bounds.SizeY / 2, bounds.Z + bounds.SizeZ / 2);
+        double radius = Math.Max(0.001, new Vector3D(bounds.SizeX, bounds.SizeY, bounds.SizeZ).Length / 2);
+        double shape = ContentHost.ActualHeight > 0 ? Math.Max(1, ContentHost.ActualWidth / ContentHost.ActualHeight) : 1;
+        _shownModel = new Model3DGroup { Children = [model.Model], Transform = new TranslateTransform3D(-(Vector3D)_lastMeshCenter) };
+        MeshVisual.Content = _shownModel;
+        _lastMeshGeometry = model.Outline;
+        _wireWidth = radius * WireWidth;
+        _mode = Mode.Mesh;
+        _moveTimer.Start();
+        _defaultTargetY = 0.0;
+        _defaultDistance = radius * 2.6 * shape;
+        _defaultYaw = model.FrontAngle + SideAngle;
+        _defaultPitch = 0.18;
+        ResetView();
+        BuildGrid(-bounds.SizeY / 2, radius * 3, radius * 0.2);
+        BuildAxis(radius * 0.4);
+        Viewport.Visibility = Visibility.Visible;
+        MeshInfoText.Text = string.Format(Strings.Ui_Preview_Triangles, model.Triangles);
+        MeshInfoText.Visibility = Visibility.Visible;
+        MissingText.Visibility = model.HasMissingShapes ? Visibility.Visible : Visibility.Collapsed;
+        MeshControls.Visibility = Visibility.Visible;
+        HelpButton.Visibility = Visibility.Visible;
+    }
+
+    private void Contents_Click(object sender, RoutedEventArgs e) => ShowContents(ContentsView.Visibility != Visibility.Visible);
+
+    private void ShowContents(bool isShown)
+    {
+        if (_contents == null)
+            return;
+        if (isShown)
+            ContentsView.Show(_contents);
+        else
+            ContentsView.Clear();
+        ContentsView.Visibility = isShown ? Visibility.Visible : Visibility.Collapsed;
+        ContentsButton.Appearance = isShown ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        if (_mode == Mode.None)
+            _mode = Mode.Contents;
     }
 
     public void ClearPreview()
     {
-        _previewGeneration++;
         CancellationTokenSource? previewCts = _previewCts;
         _previewCts = null;
         if (previewCts != null)
@@ -261,7 +345,7 @@ public partial class AssetPreviewPanel : UserControl
         _anim = null;
         _rigParts.Clear();
         _lastMeshGeometry = null;
-        _meshSolidModel = null;
+        _shownModel = null;
         _gridModel = null;
         _axisModel = null;
         _targetX = 0.0;
@@ -276,6 +360,13 @@ public partial class AssetPreviewPanel : UserControl
         {
             WireframeItem.IsChecked = false;
         }
+        _contents = null;
+        ContentsView.Clear();
+        ContentsView.Visibility = Visibility.Collapsed;
+        ContentsButton.Appearance = ControlAppearance.Secondary;
+        ContentsButton.Visibility = Visibility.Collapsed;
+        MissingText.Visibility = Visibility.Collapsed;
+        Busy.Visibility = Visibility.Collapsed;
         Placeholder.Visibility = Visibility.Collapsed;
         ImageView.Visibility = Visibility.Collapsed;
         ImageView.Source = null;
@@ -308,35 +399,22 @@ public partial class AssetPreviewPanel : UserControl
 
     private void PreviewImage(byte[] data)
     {
+        const string LOG_IDENT = "AssetPreviewPanel::PreviewImage";
         try
         {
-            ImageSource? imageSource;
-            if (KtxDecoder.IsKtx(data))
+            if (AssetImage.Decode(data) is not { } picture)
             {
-                imageSource = KtxDecoder.DecodeToBitmap(data);
-                if (imageSource == null)
-                {
-                    ShowPlaceholder("Couldn't decode this KTX texture (unsupported GPU format).");
-                    return;
-                }
+                ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
+                return;
             }
-            else
-            {
-                using MemoryStream streamSource = new MemoryStream(data);
-                var bitmapImage = Voidstrap.Utility.SafeImaging.FromStream(streamSource);
-                if (bitmapImage != null && bitmapImage.CanFreeze)
-                {
-                    ((Freezable)bitmapImage).Freeze();
-                }
-                imageSource = bitmapImage;
-            }
-            ImageView.Source = imageSource;
+            ImageView.Source = picture;
             ImageView.Visibility = Visibility.Visible;
             _mode = Mode.Image;
         }
         catch (Exception ex)
         {
-            ShowPlaceholder("Couldn't decode image: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "The image could not be shown: " + ex.Message);
+            ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
         }
     }
 
@@ -351,192 +429,8 @@ public partial class AssetPreviewPanel : UserControl
         }
         catch
         {
-            ShowPlaceholder("Couldn't read text.");
+            ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
         }
-    }
-
-    private void PreviewMesh(byte[] data)
-    {
-        try
-        {
-            MeshModel meshModel = MeshParser.Parse(data);
-            if (meshModel.Positions.Count == 0 || meshModel.Indices.Count < 3)
-            {
-                ShowPlaceholder("No geometry in this mesh.");
-                return;
-            }
-            double num = double.MaxValue;
-            double num2 = double.MaxValue;
-            double num3 = double.MaxValue;
-            double num4 = double.MinValue;
-            double num5 = double.MinValue;
-            double num6 = double.MinValue;
-            Point3DCollection point3DCollection = new Point3DCollection(meshModel.Positions.Count);
-            foreach (Point3D position in meshModel.Positions)
-            {
-                point3DCollection.Add(position);
-                if (position.X < num)
-                {
-                    num = position.X;
-                }
-                if (position.X > num4)
-                {
-                    num4 = position.X;
-                }
-                if (position.Y < num2)
-                {
-                    num2 = position.Y;
-                }
-                if (position.Y > num5)
-                {
-                    num5 = position.Y;
-                }
-                if (position.Z < num3)
-                {
-                    num3 = position.Z;
-                }
-                if (position.Z > num6)
-                {
-                    num6 = position.Z;
-                }
-            }
-            Int32Collection int32Collection = new Int32Collection(meshModel.Indices.Count);
-            foreach (int index in meshModel.Indices)
-            {
-                int32Collection.Add(index);
-            }
-            Point3D lastMeshCenter = new Point3D((num + num4) / 2.0, (num2 + num5) / 2.0, (num3 + num6) / 2.0);
-            double num7 = Math.Max(num4 - num, Math.Max(num5 - num2, num6 - num3));
-            if (num7 <= 0.0 || double.IsNaN(num7) || double.IsInfinity(num7))
-            {
-                num7 = 1.0;
-            }
-            MeshGeometry3D meshGeometry3D = new MeshGeometry3D { Positions = point3DCollection, TriangleIndices = int32Collection };
-            MaterialGroup materialGroup = new MaterialGroup();
-            materialGroup.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(194, 194, 202))));
-            materialGroup.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(64, 64, 64)), 18.0));
-            _meshSolidModel = new GeometryModel3D
-            {
-                Geometry = meshGeometry3D,
-                Material = materialGroup,
-                BackMaterial = new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(96, 96, 102))),
-                Transform = new TranslateTransform3D(0.0 - lastMeshCenter.X, 0.0 - lastMeshCenter.Y, 0.0 - lastMeshCenter.Z),
-            };
-            MeshVisual.Content = _meshSolidModel;
-            _lastMeshGeometry = meshGeometry3D;
-            _lastMeshCenter = lastMeshCenter;
-            _mode = Mode.Mesh;
-            _moveTimer.Start();
-            _defaultTargetY = 0.0;
-            _defaultDistance = Math.Max(2.0, num7 * 2.2);
-            _defaultYaw = 0.5;
-            _defaultPitch = 0.18;
-            ResetView();
-            BuildGrid((0.0 - num7) * 0.55, num7 * 1.5, num7 / 10.0);
-            BuildAxis(num7 * 0.6);
-            Viewport.Visibility = Visibility.Visible;
-            MeshInfoText.Text = $"{meshModel.Positions.Count:N0} verts, {meshModel.FaceCount:N0} faces";
-            MeshInfoText.Visibility = Visibility.Visible;
-            MeshControls.Visibility = Visibility.Visible;
-            HelpButton.Visibility = Visibility.Visible;
-        }
-        catch (Exception ex)
-        {
-            ShowPlaceholder("Couldn't parse mesh: " + ex.Message);
-        }
-    }
-
-    private static MeshGeometry3D BuildBoxGeometry(double sx, double sy, double sz)
-    {
-        double num = Math.Max(0.01, sx / 2.0);
-        double num2 = Math.Max(0.01, sy / 2.0);
-        double num3 = Math.Max(0.01, sz / 2.0);
-        Point3DCollection positions = new Point3DCollection();
-        Int32Collection indices = new Int32Collection();
-        double x = 0.0 - num;
-        double x2 = num;
-        double y = 0.0 - num2;
-        double y2 = num2;
-        double z = 0.0 - num3;
-        double z2 = num3;
-        Quad(new Point3D(x, y, z2), new Point3D(x2, y, z2), new Point3D(x2, y2, z2), new Point3D(x, y2, z2));
-        Quad(new Point3D(x2, y, z), new Point3D(x, y, z), new Point3D(x, y2, z), new Point3D(x2, y2, z));
-        Quad(new Point3D(x2, y, z2), new Point3D(x2, y, z), new Point3D(x2, y2, z), new Point3D(x2, y2, z2));
-        Quad(new Point3D(x, y, z), new Point3D(x, y, z2), new Point3D(x, y2, z2), new Point3D(x, y2, z));
-        Quad(new Point3D(x, y2, z2), new Point3D(x2, y2, z2), new Point3D(x2, y2, z), new Point3D(x, y2, z));
-        Quad(new Point3D(x, y, z), new Point3D(x2, y, z), new Point3D(x2, y, z2), new Point3D(x, y, z2));
-        return new MeshGeometry3D { Positions = positions, TriangleIndices = indices };
-        void Quad(Point3D a, Point3D b, Point3D c, Point3D d)
-        {
-            int count = positions.Count;
-            positions.Add(a);
-            positions.Add(b);
-            positions.Add(c);
-            positions.Add(d);
-            indices.Add(count);
-            indices.Add(count + 1);
-            indices.Add(count + 2);
-            indices.Add(count);
-            indices.Add(count + 2);
-            indices.Add(count + 3);
-        }
-    }
-
-    private static MeshGeometry3D BuildScaledMeshGeometry(MeshModel mm, double sx, double sy, double sz)
-    {
-        double num = double.MaxValue;
-        double num2 = double.MaxValue;
-        double num3 = double.MaxValue;
-        double num4 = double.MinValue;
-        double num5 = double.MinValue;
-        double num6 = double.MinValue;
-        foreach (Point3D position in mm.Positions)
-        {
-            if (position.X < num)
-            {
-                num = position.X;
-            }
-            if (position.X > num4)
-            {
-                num4 = position.X;
-            }
-            if (position.Y < num2)
-            {
-                num2 = position.Y;
-            }
-            if (position.Y > num5)
-            {
-                num5 = position.Y;
-            }
-            if (position.Z < num3)
-            {
-                num3 = position.Z;
-            }
-            if (position.Z > num6)
-            {
-                num6 = position.Z;
-            }
-        }
-        double num7 = (num + num4) / 2.0;
-        double num8 = (num2 + num5) / 2.0;
-        double num9 = (num3 + num6) / 2.0;
-        double num10 = Math.Max(0.0001, num4 - num);
-        double num11 = Math.Max(0.0001, num5 - num2);
-        double num12 = Math.Max(0.0001, num6 - num3);
-        double num13 = sx / num10;
-        double num14 = sy / num11;
-        double num15 = sz / num12;
-        Point3DCollection point3DCollection = new Point3DCollection(mm.Positions.Count);
-        foreach (Point3D position2 in mm.Positions)
-        {
-            point3DCollection.Add(new Point3D((position2.X - num7) * num13, (position2.Y - num8) * num14, (position2.Z - num9) * num15));
-        }
-        Int32Collection int32Collection = new Int32Collection(mm.Indices.Count);
-        foreach (int index in mm.Indices)
-        {
-            int32Collection.Add(index);
-        }
-        return new MeshGeometry3D { Positions = point3DCollection, TriangleIndices = int32Collection };
     }
 
     private void PreviewAnimation(AnimationData anim)
@@ -716,7 +610,8 @@ public partial class AssetPreviewPanel : UserControl
         catch (Exception ex)
         {
             DisposeAudio();
-            ShowPlaceholder("Couldn't play audio: " + ex.Message);
+            App.Logger.WriteLine("AssetPreviewPanel::PreviewAudio", "The sound could not be played: " + ex.Message);
+            ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
         }
     }
 
@@ -980,6 +875,7 @@ public partial class AssetPreviewPanel : UserControl
         double num = _targetX + _distance * Math.Cos(_pitch) * Math.Sin(_yaw);
         double num2 = _targetY + _distance * Math.Sin(_pitch);
         double num3 = _targetZ + _distance * Math.Cos(_pitch) * Math.Cos(_yaw);
+        Camera.NearPlaneDistance = _distance * 0.01;
         Camera.Position = new Point3D(num, num2, num3);
         Camera.LookDirection = new Vector3D(_targetX - num, _targetY - num2, _targetZ - num3);
         Camera.UpDirection = new Vector3D(0.0, 1.0, 0.0);
@@ -1199,7 +1095,7 @@ public partial class AssetPreviewPanel : UserControl
         if (_mode == Mode.Mesh || _mode == Mode.Animation)
         {
             _distance *= ((e.Delta > 0) ? 0.9 : 1.11);
-            _distance = Math.Clamp(_distance, 0.5, 400.0);
+            _distance = Math.Clamp(_distance, _defaultDistance * 0.05, _defaultDistance * 20);
             UpdateCamera();
         }
     }
@@ -1315,22 +1211,21 @@ public partial class AssetPreviewPanel : UserControl
         else if (_wireframe)
         {
             MeshVisual.Content = null;
-            WireVisual.Content = BuildWireframe(_lastMeshGeometry, _lastMeshCenter);
+            WireVisual.Content = BuildWireframe(_lastMeshGeometry, _lastMeshCenter, _wireWidth);
         }
         else
         {
             WireVisual.Content = null;
-            MeshVisual.Content = _meshSolidModel;
+            MeshVisual.Content = _shownModel;
         }
     }
 
-    private static GeometryModel3D BuildWireframe(MeshGeometry3D mesh, Point3D center)
+    private static GeometryModel3D BuildWireframe(MeshGeometry3D mesh, Point3D center, double w)
     {
         Point3DCollection positions = new Point3DCollection();
         Int32Collection indices = new Int32Collection();
         Point3DCollection positions2 = mesh.Positions;
         Int32Collection triangleIndices = mesh.TriangleIndices;
-        double w = 0.012;
         int num = Math.Min(triangleIndices.Count, 60000);
         for (int i = 0; i + 2 < num; i += 3)
         {

@@ -1445,7 +1445,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ነቅቷል</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>ተሰናክሏል።</value>
+    <value>ተሰናክሏል</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>ክፍለ ጊዜ እና እንቅስቃሴ</value>
@@ -1984,29 +1984,8 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>በጣም የቆየ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ረጅሙ ጉብኝቶች</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ስም ፣ ወደ ላይ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ስም ፣ መውረድ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ሁሉም አገልጋዮች</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>የህዝብ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>የግል</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>የተያዘ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>አልተመዘገበም።</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>አገናኝ ቅዳ</value>
@@ -2016,12 +1995,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ምንም የሚታዩ ጉብኝቶች የሉም።</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ያልታወቀ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>የተረጋገጠ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxማስጀመር አልተቻለም።</value>
@@ -2911,8 +2884,17 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>የፍሬም ማመንጨት V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>በእውነተኛዎቹ መካከል የተፈጠሩ ፍሬሞችን ያክላል። ትንሽ የግቤት መዘግየት ይጨምራል። Roblox አስቀድሞ እንደ ማያ ገጽዎ በፍጥነት እየሰራ ከሆነ ለአፍታ ይቆማል።</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ትንሽ መዘግየት ያለው ይበልጥ ለስላሳ እንቅስቃሴ። ያልተገደበ ከማያ ገጽዎ Hz በላይ ይሄዳል እና ተጨማሪ GPU ይጠቀማል።</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ጠፍቷል</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>በርቷል</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>በርቷል + ያልተገደበ</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>የተፈጠሩ ፍሬሞችን አሳይ</value>
@@ -2928,6 +2910,21 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ጥንካሬ</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ቀላል</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>መካከለኛ</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ጠንካራ</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ሙሉ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ተሰናክሏል</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>በምትኩ አስመስለው</value>
@@ -3222,6 +3219,24 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox በሚያተኩርበት ጊዜ ሙሉ ፍጥነት፣ ታግዶ ሳሉ ስሮትልል።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Robloxን ሳይቀይር በWindows በኩል በDirectX 12 ላይ ያስኬደዋል። FPS በእርስዎ ፒሲ ላይ የሚወሰን ሲሆን ከDirectX 11 ያነሰ ሊሆን ይችላል፣ ስለዚህ ሁለቱንም ይሞክሩ።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ይህ ፒሲ Robloxን በDirectX 12 ላይ ማስኬድ አይችልም። ግራፊክስ ካርዱ፣ ድራይቨሩ ወይም ይህ የWindows ስሪት አይደግፈውም።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox በDirectX 12 ላይ ስለተበላሸ Voidstrap DirectX 12ን አጥፍቶታል።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox በDirectX 12 ላይ እየሰራ ሳለ ፒሲዎ ስለተበላሸ ወይም ኃይል ስለተቋረጠበት Voidstrap DirectX 12ን አጥፍቶታል።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>ቪአር ወይም በዚህ ፒሲ ላይ ያለ ሌላ ቅንብር የተለየ የግራፊክስ ሁነታ ስለሚፈልግ Roblox ያለ DirectX 12 ተጀምሯል።</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>የላቀ አጠቃላይ</value>
@@ -9827,16 +9842,16 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>በሚጫወቱበት ጊዜ አቀናባሪን ያሰናክሉ።</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>የRoblox ሼደሮችን ሳይነካ የRiShade Vulkan የድህረ-ሂደት ሼደሮችን፣ የጥልቀት ውጤቶችን እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮችን በMocktail ላይ ያሂዳል።</value>
+    <value>የRoblox ሼደሮችን ሳይነካ የRiShade Vulkan የድህረ-ሂደት ሼደሮችን፣ የጥልቀት ውጤቶችን እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮችን በSober / Mocktail ላይ ያሂዳል።</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ሼደሮች (Mocktail)</value>
+    <value>RiShade ሼደሮች</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>ለMocktail የVulkan ድህረ-ሂደት፣ የጥልቀት ውጤቶች እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮች።</value>
+    <value>ለSober / Mocktail የVulkan ድህረ-ሂደት፣ የጥልቀት ውጤቶች እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮች።</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober በRiShade ቅጥያ አይደገፍም። የRiShade ሼደሮችን ለመጠቀም የተጫዋቹን የአሂድ አካባቢ ወደ Mocktail ይቀይሩ።</value>
+    <value>የRiShade ሼደሮችን ለመጠቀም የተጫዋቹን የአሂድ አካባቢ ወደ Sober / Mocktail ይቀይሩ።</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ሰማይ እና የአየር ሁኔታ</value>
@@ -9917,7 +9932,7 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>አውሮራ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade የRoblox ሼደሮችን ሳይነካ በMocktail ላይ የVulkan ሼደር ሂደቱን ይጠቀማል። Sober አይደገፍም።
+    <value>RiShade የRoblox ሼደሮችን ሳይነካ በSober / Mocktail ላይ የVulkan ሼደር ሂደቱን ይጠቀማል።
 
 RiShade ይንቃ?</value>
   </data>
@@ -10234,7 +10249,7 @@ RiShade ይንቃ?</value>
     <value>{0}ሰ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>እውነተኛ የReShade ሼደሮችን በSober እና Mocktail በVulkan ያሂዳል፣ ጥልቀትን ከRoblox የማሳያ ደረጃዎች ይወስዳል።</value>
+    <value>እውነተኛ የReShade ሼደሮችን በSober፣ በRosemary እና Mocktail በVulkan ያሂዳል፣ ጥልቀትን ከRoblox የማሳያ ደረጃዎች ይወስዳል።</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ወደ Roblox የVulkan ማሳያ ደረጃዎች ይገባና የጥልቀት ቋትን ከswapchain ምስሎች ጋር ይወስዳል፣ ስለዚህ የጥልቀት ውጤቶች የRoblox ሼደሮችን ሳይነኩ ይሰራሉ።</value>
@@ -10252,7 +10267,7 @@ RiShade ይንቃ?</value>
     <value>ውጤቶች</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>የተመረጡ ውጤቶች በተመረጡበት ቅደም ተከተል Sober ወይም Mocktail በሚቀጥለው ሲጀምር ይሰራሉ።</value>
+    <value>የተመረጡ ውጤቶች በተመረጡበት ቅደም ተከተል Sober፣ Rosemary ወይም Mocktail በሚቀጥለው ሲጀምር ይሰራሉ።</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>የሼደር አቃፊን ክፈት</value>
@@ -10273,7 +10288,7 @@ RiShade ይንቃ?</value>
     <value>ReShade በSober እና Mocktail ይሰራል። ለመጠቀም የተጫዋች አሂድ አካባቢን ወደ አንዱ ይቀይሩ።</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade በርቷል፣ RiShade እና ReShade በMocktail አብረው መስራት አይችሉም፣ ስለዚህ ReShade ተዘሏል። RiShadeን ያጥፉ ወይም Soberን ይጠቀሙ።</value>
+    <value>RiShade በርቷል፣ RiShade እና ReShade በSober / Mocktail አብረው መስራት አይችሉም፣ ስለዚህ ReShade ተዘሏል። RiShadeን ያጥፉ።</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ተነሳሽነት እና ምስጋናዎች</value>
@@ -11387,5 +11402,170 @@ RiShade ይንቃ?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>የድምጽ መጠን {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} አልተጫነም። {1} በዚህ ጊዜ Robloxን ሊከፍት ይችላል፣ {0} ነባሪዎ ሆኖ ይቆያል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0}ን ተጠቀም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail በጊዜው መጀመሩን አልጨረሰም።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>የመጨረሻው የተጠናቀቀ ደረጃ፦ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>የ{0} Vulkan ንብርብር አልተጫነም።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ያለ እነዚያ ተጽዕኖዎች ይጀምራል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>የዋናው ፋይል ቅጂ ተቀምጧል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>የተጫነው Roblox አካል አይደለም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox የ{0} ፋይሎችን አይጭንም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ለዚህ ተጠቃሚ ተጭኗል</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ለመላው ስርዓት ተጭኗል</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>ሌላ የSober ቅጂ ተጭኗል፣ ግን ጥቅም ላይ አይውልም።</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>እያንዳንዱን ፍሬም ከማየትዎ በፊት በቅርብ የመዳፊት እንቅስቃሴዎ መሠረት ያዞራል፣ ስለዚህ ካሜራው በፍጥነት ምላሽ ይሰጣል። NVIDIA Reflex 2ን ለሁሉም ግራፊክስ ካርዶች እንደገና ይሠራል።</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>የካሜራ መዘግየትን አሳይ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ካሜራው መዳፊትዎን ለመከተል ምን ያህል ጊዜ እንደሚወስድ ያለ Frame Warp እና ከእሱ ጋር ያሳያል።</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ወደ ጀምር ምናሌ አክል</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>የእርስዎ የጨዋታ አቋራጮች</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>በዴስክቶፕዎ እና በጀምር ምናሌ ውስጥ ያሉ ጨዋታዎች፣ ከRoblox የተሰኩትንም ጨምሮ።</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>የ{0} አቋራጭ ወደ ጀምር ምናሌዎ ታክሏል።</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ተጠቃሚዎች</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>የRoblox ተጠቃሚዎችን ፈልግ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>የተጠቃሚ ስም ወይም የማሳያ ስም ይተይቡ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>አገልጋዩን በመፈተሽ ላይ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>አገልጋዩ እየሰራ ነው</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>አገልጋዩ ሞልቷል</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>አገልጋዩ ተዘግቷል</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ጉብኝቶች፦ {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>የተጫወቱበት ጊዜ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ፋይሎች፦ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ፊደላት</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ሞዴሎች</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>የተተኩ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>የመጀመሪያውን የምስል መጠን ጠብቅ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>የ@2x እና @3x ስሪቶችንም ተካ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ይህ ፋይል የ{0} ፋይል ይፈልጋል።</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} ሞድ ይህን ፋይልም ይቀይራል እና ከእርስዎ ስሪት ይቀድማል።</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox የተቀየረ ቅጂን ችላ ስለሚል ወይም ስለማይቀበል Voidstrap ሲጀምር ይህን ፋይል ይዘላል።</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>የRoblox ፋይሎች አልተገኙም። Roblox ን አንድ ጊዜ በVoidstrap ያስጀምሩ፣ ከዚያ ያድሱ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ፈጣን መግቢያ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>አስቀድመው ወደ Roblox በገቡበት መሣሪያ ላይ በምናሌው ውስጥ Quick Sign In ይክፈቱና ይህን ኮድ ያስገቡ ወይም ምስሉን ይቃኙ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ሌላውን መሣሪያዎን በመጠበቅ ላይ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ተገኝቷል። መግቢያውን በሌላው መሣሪያዎ ላይ ያረጋግጡ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>መግቢያው በሌላው መሣሪያዎ ላይ ተሰርዟል።</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ቅጂዎች</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>የእኔ ቅደም ተከተል</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>እስካሁን ምንም ቅጂ የለም። በRoblox ወይም በVoidstrap ክሊፐር ይቅረጹ፣ ቪዲዮዎችዎ እዚህ ይታያሉ።</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>የተመረጡትን ቪዲዮዎች ወደ ሪሳይክል ቢን ይውሰዱ? ቪዲዮዎች፦ {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ይህ ቪዲዮ በአገልግሎት ላይ ነው። የሚጠቀምበትን ፕሮግራም ይዝጉና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ስብስቡ {0} ይሰረዝ? ቪዲዮዎቹ በኮምፒውተርዎ ላይ ይቆያሉ።</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ይዘት</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ይህ የፋይል ዓይነት ቅድመ እይታ የለውም።</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>አንዳንድ ቅርጾችን ማውረድ አልተቻለም፣ ስለዚህ በምትካቸው ሳጥኖች ይታያሉ።</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ሦስት ማዕዘኖች፦ {0:N0}</value>
   </data>
 </root>

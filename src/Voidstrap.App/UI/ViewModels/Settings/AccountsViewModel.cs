@@ -39,6 +39,7 @@ namespace Voidstrap.UI.ViewModels.Settings
         public AccountsViewModel()
         {
             SignInCommand = new RelayCommand(() => _ = SignInAsync(false));
+            QuickSignInCommand = new RelayCommand(() => _ = QuickSignInAsync());
             SignUpCommand = new RelayCommand(() => _ = SignInAsync(true));
             ToggleImportCommand = new RelayCommand(() => ImportVisible = !ImportVisible);
             ImportCommand = new RelayCommand(() => _ = ImportAsync());
@@ -81,6 +82,7 @@ namespace Voidstrap.UI.ViewModels.Settings
         public ObservableCollection<OutfitRow> OutfitPage { get; } = new();
 
         public ICommand SignInCommand { get; }
+        public ICommand QuickSignInCommand { get; }
         public ICommand SignUpCommand { get; }
         public ICommand ToggleImportCommand { get; }
         public ICommand ImportCommand { get; }
@@ -435,6 +437,15 @@ namespace Voidstrap.UI.ViewModels.Settings
 #else
             await Task.CompletedTask;
 #endif
+        }
+
+        private async Task QuickSignInAsync()
+        {
+            if (_busy)
+                return;
+            string? cookie = Voidstrap.UI.Elements.Dialogs.QuickSignInDialog.Prompt(Application.Current.MainWindow);
+            if (!string.IsNullOrEmpty(cookie))
+                await SaveCookieAsync(cookie);
         }
 
         private async Task SignInThroughRobloxAsync()

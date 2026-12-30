@@ -1,616 +1,436 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
-using Voidstrap.Enums;
-using Voidstrap.Extensions;
 using Voidstrap.Integrations;
-using Voidstrap.Models.Entities;
-using Voidstrap.Utility;
+using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.UI.ViewModels.ContextMenu;
 
-public enum ServerHistorySortBy
-{
-    Latest,
-    Oldest,
-    MostPlayed,
-    NameAZ,
-    NameZA,
-}
-
-public class SortByOption
-{
-    public string Display { get; init; } = null!;
-    public ServerHistorySortBy Value { get; init; }
-
-    public override string ToString() => Display;
-}
-
-public class ServerTypeFilterOption
-{
-    public string Display { get; init; } = null!;
-    public ServerType? Value { get; init; }
-
-    public override string ToString() => Display;
-}
-
 internal sealed class ServerHistoryViewModel : NotifyPropertyChangedViewModel, IDisposable
 {
+    private const int SortLatest = 0;
+
+    private const int SortOldest = 1;
+
+    private const int SortPlayed = 2;
+
+    private const int SortName = 3;
+
+    private const int MaxChecksPerRound = 12;
+
+    private const int ReadAttempts = 5;
+
+    private static readonly TimeSpan ReadRetryDelay = TimeSpan.FromMilliseconds(150);
+
+    private static readonly TimeSpan DetailsTimeout = TimeSpan.FromSeconds(20);
+
+    private static readonly TimeSpan CheckAgainAfter = TimeSpan.FromMinutes(2);
+
     private readonly ActivityWatcher _activityWatcher;
-    private readonly SemaphoreSlim _loadGate = new SemaphoreSlim(1, 1);
-    private int _reloadPending;
-    private readonly CancellationTokenSource _lifetimeCts = new CancellationTokenSource();
+
+    private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
+
+    private readonly CancellationTokenSource _lifetime = new();
+
+    private readonly CancellationToken _token;
+
+    private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(30) };
+
+    private readonly Dictionary<string, HistoryVisit> _visits = new(StringComparer.Ordinal);
+
+    private readonly Dictionary<string, HistoryGame> _games = new(StringComparer.Ordinal);
+
+    private bool _isLoading;
+
+    private bool _reloadWanted;
+
+    private bool _isChecking;
+
+    private bool _isSignedOut;
+
+    private bool _hasLoaded;
 
     private bool _disposed;
-    private readonly CancellationToken _lifetimeToken;
-    private readonly SemaphoreSlim _statusGate = new(1, 1);
-    private int _nextStatusPlace;
-    private readonly DispatcherTimer _statusTimer = new() { Interval = TimeSpan.FromSeconds(60) };
 
-    private readonly string _historyFilePath = Paths.ServerHistory;
+    private string _error = "";
 
-    private const int MaxLoadedHistoryEntries = 500;
-    private const long MaxHistoryFileBytes = 8L * 1024 * 1024;
+    private string _searchText = "";
 
-    public List<ActivityData> GameHistory { get; private set; } = new List<ActivityData>();
+    private int _sortIndex;
 
-    public IEnumerable<ActivityData> Top10RecentHistory => GameHistory.Take(10);
+    private int _typeIndex;
 
-    public GenericTriState LoadState { get; private set; } = GenericTriState.Unknown;
+    public ObservableCollection<HistoryGame> Games { get; } = [];
 
-    public string Error { get; private set; } = string.Empty;
+    public ICommand RefreshCommand { get; }
 
-    public string EmptyText => HistoryText("Empty");
+    public ICommand CopyLinkCommand { get; }
 
-    public string CopyLinkText => HistoryText("CopyLink");
+    public ICommand RejoinCommand { get; }
+
+    public ICommand PlayCommand { get; }
 
     public ICommand CloseWindowCommand { get; }
 
-    public ICommand CopyDeeplinkCommand { get; }
-
-    public ICommand LaunchDeeplinkCommand { get; }
-
-    public ObservableCollection<SortByOption> SortOptions { get; } =
-        new ObservableCollection<SortByOption>
-        {
-            new SortByOption { Display = HistoryText("Latest"), Value = ServerHistorySortBy.Latest },
-            new SortByOption { Display = HistoryText("Oldest"), Value = ServerHistorySortBy.Oldest },
-            new SortByOption { Display = HistoryText("MostPlayed"), Value = ServerHistorySortBy.MostPlayed },
-            new SortByOption { Display = HistoryText("NameAscending"), Value = ServerHistorySortBy.NameAZ },
-            new SortByOption { Display = HistoryText("NameDescending"), Value = ServerHistorySortBy.NameZA },
-        };
-
-    public ObservableCollection<ServerTypeFilterOption> ServerTypeFilters { get; } =
-        new ObservableCollection<ServerTypeFilterOption>
-        {
-            new ServerTypeFilterOption { Display = HistoryText("AllServers"), Value = null },
-            new ServerTypeFilterOption { Display = HistoryText("Public"), Value = ServerType.Public },
-            new ServerTypeFilterOption { Display = HistoryText("Private"), Value = ServerType.Private },
-            new ServerTypeFilterOption { Display = HistoryText("Reserved"), Value = ServerType.Reserved },
-        };
-
-    public SortByOption SelectedSort
-    {
-        get => _selectedSort;
-        set
-        {
-            if (_selectedSort != value)
-            {
-                _selectedSort = value;
-                OnPropertyChanged(nameof(SelectedSort));
-                ApplyFilterAndSort();
-            }
-        }
-    }
-
-    public ServerTypeFilterOption SelectedServerTypeFilter
-    {
-        get => _selectedServerTypeFilter;
-        set
-        {
-            if (_selectedServerTypeFilter != value)
-            {
-                _selectedServerTypeFilter = value;
-                OnPropertyChanged(nameof(SelectedServerTypeFilter));
-                ApplyFilterAndSort();
-            }
-        }
-    }
-
-    public List<ActivityData> FilteredGameHistory { get; private set; } = new List<ActivityData>();
-
-    private SortByOption _selectedSort = null!;
-    private ServerTypeFilterOption _selectedServerTypeFilter = null!;
+    public Func<bool>? IsShown { get; set; }
 
     public event EventHandler? RequestCloseEvent;
 
     public ServerHistoryViewModel(ActivityWatcher activityWatcher)
     {
         _activityWatcher = activityWatcher ?? throw new ArgumentNullException(nameof(activityWatcher));
+        _token = _lifetime.Token;
+        RefreshCommand = new RelayCommand(Refresh);
+        CopyLinkCommand = new RelayCommand<HistoryVisit>(CopyLink);
+        RejoinCommand = new RelayCommand<HistoryVisit>(Rejoin);
+        PlayCommand = new RelayCommand<HistoryGame>(Play);
         CloseWindowCommand = new RelayCommand(RequestClose);
-        CopyDeeplinkCommand = new RelayCommand<ActivityData>(CopyDeeplinkToClipboard, CanCopyLink);
-        LaunchDeeplinkCommand = new RelayCommand<ActivityData>(LaunchDeeplink, CanRejoin);
-        _selectedSort = SortOptions[0];
-        _selectedServerTypeFilter = ServerTypeFilters[0];
-        _lifetimeToken = _lifetimeCts.SafeToken();
-        _activityWatcher.OnGameLeave += OnGameLeave;
-        _statusTimer.Tick += OnStatusTick;
-        _statusTimer.Start();
-        _ = LoadDataAsync(_lifetimeToken);
+        _activityWatcher.OnGameJoin += OnActivityChanged;
+        _activityWatcher.OnGameLeave += OnActivityChanged;
+        _timer.Tick += OnTimerTick;
+        _timer.Start();
+        _ = LoadAsync();
     }
 
-    private async void OnGameLeave(object? sender, EventArgs e)
+    public string SearchText
     {
-        try
+        get => _searchText;
+        set
         {
-            await LoadDataAsync(_lifetimeToken);
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("SortByOption::OnGameLeave", ex);
+            if (SetProperty(ref _searchText, value ?? ""))
+                ShowGames();
         }
     }
 
-    private async Task<List<ActivityData>> LoadHistoryFromFileAsync(CancellationToken token)
+    public int SortIndex
     {
-        for (int attempt = 0; ; attempt++)
+        get => _sortIndex;
+        set
         {
-            try
-            {
-                return await Task.Run(ReadHistoryFile, token);
-            }
-            catch (IOException) when (attempt < 4 && File.Exists(_historyFilePath))
-            {
-                await Task.Delay(150, token);
-            }
-            catch (IOException ex)
-            {
-                App.Logger.WriteException("ServerHistoryViewModel::LoadHistoryFromFile", ex);
-                return new();
-            }
+            if (SetProperty(ref _sortIndex, value))
+                ShowGames();
         }
     }
 
-    private List<ActivityData> ReadHistoryFile()
+    public int TypeIndex
     {
-        try
+        get => _typeIndex;
+        set
         {
-            if (!File.Exists(_historyFilePath))
-                return new();
-            FileInfo file = new(_historyFilePath);
-            if (file.Length <= 0 || file.Length > MaxHistoryFileBytes)
-                return new();
-            return JsonFile
-                .Deserialize<List<ActivityData>>(_historyFilePath, JsonOptions.Tolerant, MaxHistoryFileBytes)
-                .Where(HistoryPersister.IsWithinDesktopRetention)
-                .OrderByDescending(item => item.TimeJoined)
-                .Take(MaxLoadedHistoryEntries)
-                .ToList();
-        }
-        catch (IOException)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ServerHistoryViewModel::LoadHistoryFromFile", ex);
-            return new();
+            if (SetProperty(ref _typeIndex, value))
+                ShowGames();
         }
     }
 
-    private async Task LoadDataAsync(CancellationToken token)
+    public string Error
     {
-        bool gateHeld = false;
-        try
+        get => _error;
+        private set
         {
-            Interlocked.Exchange(ref _reloadPending, 1);
-            if (!await _loadGate.WaitAsync(0, token))
-                return;
-            gateHeld = true;
-            Interlocked.Exchange(ref _reloadPending, 0);
-            token.ThrowIfCancellationRequested();
-            SetLoadingState();
-            List<ActivityData> stored = await LoadHistoryFromFileAsync(token);
-            List<ActivityData> history;
-            lock (_activityWatcher.History)
-                history = _activityWatcher.History.ToList();
-            await Application.Current.Dispatcher.InvokeAsync(
-                () =>
-                {
-                    if (_disposed || token.IsCancellationRequested)
-                        return;
-                    MergeAndConsolidateHistory(stored.Concat(history));
-                    NotifyHistoryChanged();
-                    SetSuccessState();
-                },
-                DispatcherPriority.Background,
-                token
-            );
-            try
-            {
-                using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-                timeout.CancelAfter(TimeSpan.FromSeconds(20));
-                await UniverseDetails.FetchForEntriesAsync(GameHistory.ToArray(), timeout.Token);
-            }
-            catch (OperationCanceledException) when (token.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("ServerHistoryViewModel::FetchForEntries", ex);
-            }
-            token.ThrowIfCancellationRequested();
-            await Application.Current.Dispatcher.InvokeAsync(
-                (Action)
-                    delegate
-                    {
-                        if (token.IsCancellationRequested || _disposed)
-                            return;
-                        lock (_activityWatcher.History)
-                            history = _activityWatcher.History.ToList();
-                        MergeAndConsolidateHistory(history);
-                    },
-                DispatcherPriority.Background,
-                token
-            );
-            token.ThrowIfCancellationRequested();
-            await Application.Current.Dispatcher.InvokeAsync(
-                (Action)
-                    delegate
-                    {
-                        if (token.IsCancellationRequested || _disposed)
-                            return;
-                        NotifyHistoryChanged();
-                        SetSuccessState();
-                    },
-                DispatcherPriority.Background,
-                token
-            );
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception ex)
-        {
-            if (!_disposed)
-                HandleError(ex);
-        }
-        finally
-        {
-            if (gateHeld)
-            {
-                _loadGate.Release();
-                if (!_disposed && Interlocked.Exchange(ref _reloadPending, 0) == 1)
-                    _ = LoadDataAsync(_lifetimeToken);
-            }
+            if (SetProperty(ref _error, value))
+                NotifyState();
         }
     }
 
-    public Func<bool>? IsShown { get; set; }
+    public bool HasError => Error.Length > 0;
+
+    public bool IsBusy => !_hasLoaded && !HasError;
+
+    public bool IsEmpty => _hasLoaded && !HasError && Games.Count == 0;
 
     public void OnShown()
     {
         if (!_disposed)
-            _ = RefreshServerStatusesAsync();
+            _ = CheckServersAsync();
     }
 
-    private async void OnStatusTick(object? sender, EventArgs e)
+    private void OnActivityChanged(object? sender, EventArgs e) => _dispatcher.InvokeAsync(() => _ = LoadAsync());
+
+    private void OnTimerTick(object? sender, EventArgs e)
     {
-        try
-        {
-            if (IsShown?.Invoke() == true)
-                await RefreshServerStatusesAsync();
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("SortByOption::OnStatusTick", ex);
-        }
+        if (IsShown?.Invoke() == true)
+            _ = CheckServersAsync();
     }
 
-    private async Task RefreshServerStatusesAsync()
+    private void Refresh()
     {
-        bool acquired = false;
+        foreach (HistoryVisit visit in _visits.Values.Where(static visit => visit.CanCheck))
+            visit.SetCheck(ServerCheck.Unknown);
+        _isSignedOut = false;
+        _ = LoadAsync(checkAgain: true);
+    }
+
+    private async Task LoadAsync(bool checkAgain = false)
+    {
+        const string LOG_IDENT = "ServerHistoryViewModel::LoadAsync";
+        if (_disposed)
+            return;
+        if (_isLoading)
+        {
+            _reloadWanted = true;
+            return;
+        }
+        _isLoading = true;
         try
         {
-            if (_disposed || _lifetimeToken.IsCancellationRequested || !await _statusGate.WaitAsync(0, _lifetimeToken))
-                return;
-            acquired = true;
-            var places = FilteredGameHistory
-                .ToArray()
-                .Where(item => item.ServerType == ServerType.Public && !string.IsNullOrWhiteSpace(item.JobId))
-                .GroupBy(item => item.PlaceId)
-                .ToArray();
-            if (places.Length == 0)
-                return;
-            int start = (int)((uint)_nextStatusPlace % (uint)places.Length);
-            places = places.Skip(start).Concat(places.Take(start)).Take(2).ToArray();
-            using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeToken);
-            deadline.CancelAfter(TimeSpan.FromSeconds(20));
-            await Parallel.ForEachAsync(
-                places,
-                new ParallelOptions { MaxDegreeOfParallelism = 1, CancellationToken = deadline.Token },
-                async (place, token) =>
-                {
-                    Interlocked.Increment(ref _nextStatusPlace);
-                    Dictionary<string, bool?> statuses = await QueryServerStatusesAsync(
-                        App.HttpClient,
-                        place.Key,
-                        place.Select(item => item.JobId),
-                        token
-                    );
-                    await Application.Current.Dispatcher.InvokeAsync(
-                        () =>
-                        {
-                            if (_disposed)
-                                return;
-                            foreach (
-                                ActivityData item in GameHistory.Where(item =>
-                                    item.PlaceId == place.Key
-                                    && item.ServerType == ServerType.Public
-                                    && !string.IsNullOrWhiteSpace(item.JobId)
-                                )
-                            )
-                                item.SetServerStatus(statuses.GetValueOrDefault(item.JobId));
-                            ((IRelayCommand)LaunchDeeplinkCommand).NotifyCanExecuteChanged();
-                        },
-                        DispatcherPriority.Background,
-                        _lifetimeToken
-                    );
-                }
-            );
+            do
+            {
+                _reloadWanted = false;
+                List<ActivityData> stored = await ReadStoredAsync();
+                _token.ThrowIfCancellationRequested();
+                Merge(stored);
+                _hasLoaded = true;
+                Error = "";
+                ShowGames();
+                await LoadDetailsAsync();
+                _token.ThrowIfCancellationRequested();
+                Group();
+                ShowGames();
+            } while (_reloadWanted);
+            _ = LoadRegionsAsync();
+            _ = CheckServersAsync(checkAgain);
         }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException) when (_token.IsCancellationRequested) { }
         catch (Exception ex)
         {
+            App.Logger.WriteException(LOG_IDENT, ex);
             if (!_disposed)
-                App.Logger.WriteException("ServerHistoryViewModel::RefreshServerStatuses", ex);
+                Error = Strings.ContextMenu_GameHistory_LoadFailed;
         }
         finally
         {
-            if (acquired)
-                _statusGate.Release();
+            _isLoading = false;
         }
     }
 
-    private static async Task<Dictionary<string, bool?>> QueryServerStatusesAsync(
-        System.Net.Http.HttpClient client,
-        long placeId,
-        IEnumerable<string> jobIds,
-        CancellationToken token
-    )
+    private async Task<List<ActivityData>> ReadStoredAsync()
     {
-        Dictionary<string, bool?> statuses = jobIds
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(job => job, _ => (bool?)null, StringComparer.OrdinalIgnoreCase);
-        string cursor = string.Empty;
-        HashSet<string> cursors = new(StringComparer.Ordinal);
-        try
+        for (int attempt = 1; ; attempt++)
         {
-            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-            timeout.CancelAfter(TimeSpan.FromSeconds(10));
-            for (int page = 0; page < 10; page++)
+            try
             {
-                string url =
-                    $"https://games.roblox.com/v1/games/{placeId}/servers/Public?excludeFullGames=false&limit=100&sortOrder=Desc&cursor={Uri.EscapeDataString(cursor)}";
-                string json = await Http.GetStringBoundedAsync(client, url, 1024 * 1024, timeout.Token).ConfigureAwait(false);
-                using JsonDocument document = JsonDocument.Parse(json);
-                JsonElement root = document.RootElement;
-                if (
-                    !root.TryGetProperty("data", out JsonElement data)
-                    || data.ValueKind != JsonValueKind.Array
-                    || !root.TryGetProperty("nextPageCursor", out JsonElement next)
-                )
-                    return statuses;
-                foreach (JsonElement server in data.EnumerateArray())
-                {
-                    if (
-                        !server.TryGetProperty("id", out JsonElement id)
-                        || id.ValueKind != JsonValueKind.String
-                        || string.IsNullOrWhiteSpace(id.GetString())
-                    )
-                        return statuses;
-                    string jobId = id.GetString()!;
-                    if (statuses.ContainsKey(jobId))
-                        statuses[jobId] = true;
-                }
-                if (statuses.Values.All(value => value == true))
-                    return statuses;
-                if (next.ValueKind == JsonValueKind.Null)
-                {
-                    foreach (string job in statuses.Keys.ToArray())
-                        statuses[job] ??= false;
-                    return statuses;
-                }
-                if (
-                    next.ValueKind != JsonValueKind.String
-                    || string.IsNullOrWhiteSpace(next.GetString())
-                    || !cursors.Add(next.GetString()!)
-                )
-                    return statuses;
-                cursor = next.GetString()!;
+                return await Task.Run(HistoryPersister.ReadStored, _token);
+            }
+            catch (IOException) when (attempt < ReadAttempts)
+            {
+                await Task.Delay(ReadRetryDelay, _token);
             }
         }
-        catch (OperationCanceledException) when (!token.IsCancellationRequested) { }
-        catch (OperationCanceledException)
+    }
+
+    private void Merge(List<ActivityData> stored)
+    {
+        List<ActivityData> recorded;
+        lock (_activityWatcher.History)
+            recorded = [.. _activityWatcher.History];
+        ActivityData live = _activityWatcher.Data;
+        string? liveKey = _activityWatcher.InGame && live.PlaceId > 0 && live.TimeJoined != default ? PlayTimeStore.GetSessionKey(live) : null;
+        if (liveKey != null)
+            recorded.Add(live);
+        HashSet<string> kept = new(StringComparer.Ordinal);
+        foreach (ActivityData session in HistoryPersister.Merge(stored, recorded))
         {
-            throw;
+            string key = PlayTimeStore.GetSessionKey(session);
+            kept.Add(key);
+            if (!_visits.TryGetValue(key, out HistoryVisit? visit))
+                _visits[key] = visit = new HistoryVisit(session);
+            visit.Update(session, key == liveKey);
         }
-        catch (Http.RateLimitedException) { }
+        foreach (string old in _visits.Keys.Where(key => !kept.Contains(key)).ToList())
+            _visits.Remove(old);
+        Group();
+    }
+
+    private void Group()
+    {
+        List<IGrouping<string, HistoryVisit>> groups = _visits.Values.OrderByDescending(static visit => visit.Joined).GroupBy(GameKeyOf).ToList();
+        foreach (string old in _games.Keys.Except(groups.Select(static group => group.Key)).ToList())
+            _games.Remove(old);
+        foreach (IGrouping<string, HistoryVisit> group in groups)
+        {
+            if (!_games.TryGetValue(group.Key, out HistoryGame? game))
+                _games[group.Key] = game = new HistoryGame(group.Key);
+            game.Update(group.ToList());
+        }
+    }
+
+    private static string GameKeyOf(HistoryVisit visit)
+    {
+        long universeId = visit.Session.UniverseId;
+        if (universeId <= 0)
+            UniverseDetails.TryGetUniverseForPlace(visit.Session.PlaceId, out universeId);
+        return universeId > 0 ? "universe" + universeId : "place" + visit.Session.PlaceId;
+    }
+
+    private async Task LoadDetailsAsync()
+    {
+        const string LOG_IDENT = "ServerHistoryViewModel::LoadDetailsAsync";
+        try
+        {
+            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(_token);
+            timeout.CancelAfter(DetailsTimeout);
+            ActivityData[] sessions = _visits.Values.Select(static visit => visit.Session).ToArray();
+            await Task.Run(() => UniverseDetails.FetchForEntriesAsync(sessions, timeout.Token), timeout.Token);
+        }
+        catch (Exception ex) when (!_token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Some game details could not be loaded: " + ex.Message);
+        }
+    }
+
+    private async Task LoadRegionsAsync()
+    {
+        const string LOG_IDENT = "ServerHistoryViewModel::LoadRegionsAsync";
+        try
+        {
+            foreach (IGrouping<string, HistoryVisit> server in _visits.Values.Where(static visit => visit.Session.MachineAddressValid).GroupBy(static visit => visit.Session.MachineAddress).ToList())
+            {
+                ActivityData session = server.First().Session;
+                string? region = await Task.Run(() => session.QueryServerLocation(_token), _token);
+                _token.ThrowIfCancellationRequested();
+                foreach (HistoryVisit visit in server)
+                    visit.SetRegion(region);
+            }
+        }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteException("ServerHistoryViewModel::QueryServerStatuses", ex);
+            App.Logger.WriteException(LOG_IDENT, ex);
         }
-        return statuses;
     }
 
-    private static string HistoryText(string key) =>
-        Voidstrap.Resources.Strings.ResourceManager.GetString("ContextMenu.GameHistory." + key, Voidstrap.Resources.Strings.Culture) ?? key;
-
-    private static bool CanCopyLink(ActivityData? data) =>
-        data is { PlaceId: > 0 }
-        && data.ServerType != ServerType.Reserved
-        && (data.ServerType != ServerType.Private || !string.IsNullOrWhiteSpace(data.AccessCode));
-
-    private static bool CanRejoin(ActivityData? data) => CanCopyLink(data) && data?.ServerOnline != false;
-
-    private void MergeAndConsolidateHistory(IEnumerable<ActivityData> incoming)
+    private async Task CheckServersAsync(bool checkAgain = false)
     {
-        GameHistory = HistoryPersister.Merge(GameHistory, incoming);
-        foreach (ActivityData item in GameHistory)
-            item.ComputeDisplayTimes();
-    }
-
-    private void LaunchDeeplink(ActivityData? data)
-    {
-        if (!CanRejoin(data) || data == null)
-        {
+        const string LOG_IDENT = "ServerHistoryViewModel::CheckServersAsync";
+        if (_isChecking || _isSignedOut || _disposed || (!checkAgain && IsShown?.Invoke() != true))
             return;
-        }
+        _isChecking = true;
         try
         {
-            string voidstrapPath = Paths.LaunchExecutable;
-            ProcessStartInfo startInfo = new ProcessStartInfo
+            DateTime now = DateTime.UtcNow;
+            List<HistoryVisit> due = Games
+                .Select(static game => game.Latest)
+                .Concat(Games.Where(static game => game.IsExpanded).SelectMany(static game => game.EarlierVisits))
+                .Where(visit => visit.CanCheck && now - visit.CheckedAt > CheckAgainAfter)
+                .DistinctBy(static visit => visit.Session.JobId)
+                .Take(MaxChecksPerRound)
+                .ToList();
+            foreach (HistoryVisit visit in due)
+                visit.SetChecking();
+            foreach (HistoryVisit visit in due)
             {
-                FileName = voidstrapPath,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                WorkingDirectory = Path.GetDirectoryName(voidstrapPath) ?? "",
-            };
-            startInfo.ArgumentList.Add("-player");
-            startInfo.ArgumentList.Add(data.GetNativeJoinUri());
-            using Process? process = Process.Start(startInfo);
-            if (process != null)
-                RequestClose();
+                ActivityData session = visit.Session;
+                ServerCheck check = _isSignedOut
+                    ? ServerCheck.Unknown
+                    : await Task.Run(() => VoidstrapMatchmaker.CheckServerAsync(session.PlaceId, session.JobId, _token), _token);
+                _token.ThrowIfCancellationRequested();
+                _isSignedOut |= check == ServerCheck.NotSignedIn;
+                foreach (HistoryVisit same in _visits.Values.Where(other => other.CanCheck && other.Session.JobId == session.JobId))
+                    same.SetCheck(check);
+                visit.SetCheck(check);
+            }
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteException("ServerHistoryViewModel::LaunchDeeplink", ex);
-            Voidstrap.UI.Frontend.ShowMessageBox(HistoryText("LaunchFailed"), MessageBoxImage.Error);
+            App.Logger.WriteException(LOG_IDENT, ex);
+        }
+        finally
+        {
+            _isChecking = false;
         }
     }
 
-    private void CopyDeeplinkToClipboard(ActivityData? data)
+    public void OnExpanded() => _ = CheckServersAsync(checkAgain: true);
+
+    private void ShowGames()
     {
-        if (!CanCopyLink(data) || data == null)
-        {
+        if (_disposed)
             return;
+        string text = _searchText.Trim();
+        IEnumerable<HistoryGame> games = _games.Values.Where(game => game.Matches(text));
+        if (_typeIndex > 0)
+            games = games.Where(game => game.Visits.Any(visit => visit.Session.ServerType == (ServerType)(_typeIndex - 1)));
+        List<HistoryGame> wanted = (
+            _sortIndex switch
+            {
+                SortOldest => games.OrderBy(static game => game.Latest.Joined),
+                SortPlayed => games.OrderByDescending(static game => game.Played),
+                SortName => games.OrderBy(static game => game.Name, StringComparer.CurrentCultureIgnoreCase),
+                _ => games.OrderByDescending(static game => game.Latest.Joined),
+            }
+        ).ToList();
+        foreach (HistoryGame gone in Games.Except(wanted).ToList())
+            Games.Remove(gone);
+        for (int index = 0; index < wanted.Count; index++)
+        {
+            int current = Games.IndexOf(wanted[index]);
+            if (current < 0)
+                Games.Insert(index, wanted[index]);
+            else if (current != index)
+                Games.Move(current, index);
         }
+        NotifyState();
+    }
+
+    private void NotifyState()
+    {
+        OnPropertyChanged(nameof(HasError));
+        OnPropertyChanged(nameof(IsBusy));
+        OnPropertyChanged(nameof(IsEmpty));
+    }
+
+    private void Rejoin(HistoryVisit? visit)
+    {
+        if (visit is { CanRejoin: true })
+            Launch(visit.Session.GetNativeJoinUri());
+    }
+
+    private void Play(HistoryGame? game)
+    {
+        if (game != null)
+            Launch(LaunchInterceptor.BuildExperienceUri(game.StartPlaceId));
+    }
+
+    private void Launch(string uri)
+    {
+        if (LibraryViewModel.TryLaunchPlayer(uri))
+            RequestClose();
+        else
+            Error = Strings.ContextMenu_GameHistory_LaunchFailed;
+    }
+
+    private static void CopyLink(HistoryVisit? visit)
+    {
+        const string LOG_IDENT = "ServerHistoryViewModel::CopyLink";
+        if (visit == null)
+            return;
         try
         {
-            Voidstrap.Utility.ClipboardService.SetText(data.GetInviteDeeplink());
+            bool sameServer = visit.CanRejoin || visit.IsCurrent;
+            ClipboardService.SetText(sameServer ? visit.Session.GetInviteDeeplink() : App.GameInviteLink(visit.Session.PlaceId));
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("ServerHistoryViewModel::CopyDeeplinkToClipboard", ex);
+            App.Logger.WriteException(LOG_IDENT, ex);
         }
     }
 
-    private void NotifyHistoryChanged()
-    {
-        OnPropertyChanged(nameof(GameHistory));
-        OnPropertyChanged(nameof(Top10RecentHistory));
-        ApplyFilterAndSort();
-    }
-
-    private void ApplyFilterAndSort()
-    {
-        IEnumerable<ActivityData> source = GameHistory;
-        if (_selectedServerTypeFilter?.Value.HasValue == true)
-        {
-            ServerType filterType = _selectedServerTypeFilter.Value.Value;
-            source = source.Where((ActivityData x) => x.ServerType == filterType);
-        }
-        source = source.GroupBy(x => x.UniverseId > 0 ? -x.UniverseId : x.PlaceId).Select(group => group.OrderByDescending(x => x.TimeJoined).First());
-        source = (_selectedSort?.Value) switch
-        {
-            ServerHistorySortBy.Oldest => source.OrderBy((ActivityData x) => x.TimeJoined),
-            ServerHistorySortBy.MostPlayed => source.OrderByDescending(
-                (ActivityData x) => (x.TimeLeft ?? x.TimeJoined).ToUniversalTime() - x.TimeJoined.ToUniversalTime()
-            ),
-            ServerHistorySortBy.NameAZ => source.OrderBy((ActivityData x) => x.GameName),
-            ServerHistorySortBy.NameZA => source.OrderByDescending((ActivityData x) => x.GameName),
-            _ => source.OrderByDescending((ActivityData x) => x.TimeJoined),
-        };
-        FilteredGameHistory = source.ToList();
-        OnPropertyChanged(nameof(FilteredGameHistory));
-        if (!_disposed && IsShown?.Invoke() == true)
-            _ = RefreshServerStatusesAsync();
-    }
-
-    private void SetLoadingState()
-    {
-        RunOnUi(
-            delegate
-            {
-                LoadState = GenericTriState.Unknown;
-                OnPropertyChanged(nameof(LoadState));
-            }
-        );
-    }
-
-    private void SetSuccessState()
-    {
-        RunOnUi(
-            delegate
-            {
-                LoadState = GenericTriState.Successful;
-                OnPropertyChanged(nameof(LoadState));
-            }
-        );
-    }
-
-    private void HandleError(Exception ex)
-    {
-        App.Logger.WriteException("ServerHistoryViewModel::HandleError", ex);
-        RunOnUi(
-            delegate
-            {
-                Error = HistoryText("LoadFailed");
-                LoadState = GenericTriState.Failed;
-                OnPropertyChanged(nameof(Error));
-                OnPropertyChanged(nameof(LoadState));
-            }
-        );
-    }
-
-    private static void RunOnUi(Action action)
-    {
-        Dispatcher? dispatcher = Application.Current?.Dispatcher;
-        if (dispatcher == null || dispatcher.CheckAccess())
-            action();
-        else if (!dispatcher.HasShutdownStarted)
-            _ = dispatcher.InvokeAsync(action);
-    }
-
-    private void RequestClose()
-    {
-        this.RequestCloseEvent?.Invoke(this, EventArgs.Empty);
-    }
+    private void RequestClose() => RequestCloseEvent?.Invoke(this, EventArgs.Empty);
 
     public void Dispose()
     {
         if (_disposed)
-        {
             return;
-        }
         _disposed = true;
-        _activityWatcher.OnGameLeave -= OnGameLeave;
-        _statusTimer.Stop();
-        _statusTimer.Tick -= OnStatusTick;
-        _lifetimeCts.Cancel();
-        GameHistory = new List<ActivityData>();
-        FilteredGameHistory = new List<ActivityData>();
+        _activityWatcher.OnGameJoin -= OnActivityChanged;
+        _activityWatcher.OnGameLeave -= OnActivityChanged;
+        _timer.Stop();
+        _timer.Tick -= OnTimerTick;
+        _lifetime.Cancel();
+        _lifetime.Dispose();
         RequestCloseEvent = null;
         GC.SuppressFinalize(this);
     }

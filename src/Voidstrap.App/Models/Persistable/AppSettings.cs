@@ -64,7 +64,10 @@ namespace Voidstrap.Models.Persistable
         public int MotionBlurStrengthIndex { get; set; } = 0;
         public int MotionBlurCustomAmount { get; set; } = 100;
         public int FrameGenModeIndex { get; set; } = 0;
+        public bool FrameGenUnlimited { get; set; } = false;
         public bool FrameGenOverlayShow { get; set; } = false;
+        public bool FrameWarpEnabled { get; set; } = false;
+        public bool FrameWarpOverlayShow { get; set; } = false;
         public bool? FpsUnlockerEnabled { get; set; }
 
         [JsonIgnore]
@@ -288,6 +291,7 @@ namespace Voidstrap.Models.Persistable
         public int RobloxMemoryLimitMb { get; set; } = 4096;
         public bool ReduceMemoryOutOfFocus { get; set; } = false;
         public bool TasxOptimization { get; set; } = false;
+        public bool RobloxDirectX12 { get; set; } = false;
         public bool BackgroundUpdatesEnabled { get; set; } = true;
         public bool VoidNotify { get; set; } = true;
         public bool ShowServerDetailsUI { get; set; } = false;
@@ -603,6 +607,7 @@ namespace Voidstrap.Models.Persistable
         public bool RobloxCursorOverride { get; set; }
         public int RobloxCursorOverrideSize { get; set; } = 32;
         public bool RobloxCursorOverrideCentered { get; set; }
+        public int RobloxCursorOverrideRevision { get; set; }
 
         // Custom Integrations
         public ObservableCollection<CustomIntegration> CustomIntegrations { get; set; } = [];

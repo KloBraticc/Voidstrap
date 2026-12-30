@@ -10,7 +10,9 @@ namespace Voidstrap.Integrations.Overlays
     internal sealed class OverlayHud : IDisposable
     {
         public const int Width = 156;
-        public const int Height = 28;
+        public const int Height = LineHeight + NextLine;
+        private const int LineHeight = 28;
+        private const int NextLine = 20;
 
         private static readonly Rectangle Area = new(0, 0, Width, Height);
 
@@ -43,6 +45,7 @@ namespace Voidstrap.Integrations.Overlays
             if (text == _text)
                 return false;
             _text = text;
+            var box = new Rectangle(0, 0, Width, LineHeight + (text.AsSpan().Count('\n') * NextLine));
             using var bitmap = new Bitmap(Width, Height, PixelFormat.Format32bppArgb);
             using (Graphics graphics = Graphics.FromImage(bitmap))
             using (var font = new Font("Consolas", 16f, FontStyle.Regular, GraphicsUnit.Pixel))
@@ -50,8 +53,10 @@ namespace Voidstrap.Integrations.Overlays
             using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
             {
                 graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
+                graphics.Clear(Color.Transparent);
+                graphics.SetClip(box);
                 graphics.Clear(Color.FromArgb(190, 12, 13, 16));
-                graphics.DrawString(text, font, brush, Area, format);
+                graphics.DrawString(text, font, brush, box, format);
             }
 
             BitmapData pixels = bitmap.LockBits(Area, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);

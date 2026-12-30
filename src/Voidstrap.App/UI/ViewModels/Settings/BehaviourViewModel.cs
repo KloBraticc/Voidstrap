@@ -906,6 +906,34 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
         }
     }
 
+    public bool DirectX12
+    {
+        get => App.Settings.Prop.RobloxDirectX12;
+        set
+        {
+            if (App.Settings.Prop.RobloxDirectX12 == value)
+                return;
+            App.Settings.Prop.RobloxDirectX12 = value;
+            OnPropertyChanged(nameof(DirectX12));
+            _ = ApplyDirectX12Async();
+        }
+    }
+
+    public bool DirectX12Unsupported { get; private set; }
+
+    private async Task ApplyDirectX12Async()
+    {
+        string executable = new Voidstrap.AppData.RobloxPlayerData().ExecutablePath;
+        DirectX12Unsupported = DirectX12 && !await Task.Run(() => RobloxDirectX12.IsSupported(executable));
+        if (DirectX12Unsupported)
+        {
+            App.Settings.Prop.RobloxDirectX12 = false;
+            OnPropertyChanged(nameof(DirectX12));
+        }
+        OnPropertyChanged(nameof(DirectX12Unsupported));
+        await Task.Run(() => RobloxDirectX12.Prepare(executable));
+    }
+
     public bool LaunchRobloxWebsite
     {
         get { return false; }

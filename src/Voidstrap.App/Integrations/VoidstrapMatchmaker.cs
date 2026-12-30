@@ -1600,6 +1600,59 @@ public static class VoidstrapMatchmaker
         }
     }
 
+    public static async Task<ServerCheck> CheckServerAsync(long placeId, string? jobId, CancellationToken token = default)
+    {
+        const string CHECK_IDENT = LOG_IDENT + "::CheckServerAsync";
+        const int StatusEnded = 5;
+        const int StatusFull = 6;
+        if (placeId <= 0 || string.IsNullOrWhiteSpace(jobId))
+            return ServerCheck.Unknown;
+        string? cookie = RobloxAuthLauncher.TryGetRobloxSecurityCookie();
+        if (string.IsNullOrEmpty(cookie))
+            return ServerCheck.NotSignedIn;
+        try
+        {
+            int rateLimitVersion = Volatile.Read(ref _joinRateLimitVersion);
+            await PrimeCsrfAsync(placeId, cookie, rateLimitVersion, token).ConfigureAwait(false);
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                using HttpRequestMessage request = BuildJoinRequest(false, placeId, jobId, cookie);
+                using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+                using HttpResponseMessage? response = await SendJoinRequestAsync(request, rateLimitVersion, timeout).ConfigureAwait(false);
+                if (response == null)
+                    return ServerCheck.Unknown;
+                if (response.StatusCode == HttpStatusCode.Forbidden && response.Headers.TryGetValues("x-csrf-token", out IEnumerable<string>? values))
+                {
+                    _csrfToken = values.FirstOrDefault();
+                    continue;
+                }
+                if (response.StatusCode == HttpStatusCode.Unauthorized)
+                    return ServerCheck.NotSignedIn;
+                if (!response.IsSuccessStatusCode)
+                {
+                    LogProbeFailure(response.StatusCode);
+                    return ServerCheck.Unknown;
+                }
+                using JsonDocument? answer = await ReadJoinResponseAsync(response, timeout.Token).ConfigureAwait(false);
+                if (answer == null)
+                    return ServerCheck.Unknown;
+                if (HasJoinScript(answer.RootElement))
+                    return ServerCheck.Running;
+                return TryGetInt(answer.RootElement, "status") switch
+                {
+                    StatusEnded => ServerCheck.Ended,
+                    StatusFull => ServerCheck.Full,
+                    _ => ServerCheck.Unknown,
+                };
+            }
+        }
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(CHECK_IDENT, "The server could not be checked: " + ex.Message);
+        }
+        return ServerCheck.Unknown;
+    }
+
     private static bool _uptimeV2Missing = true;
 
     private static async Task<ServerStartLookup> AttemptServerStartAsync(

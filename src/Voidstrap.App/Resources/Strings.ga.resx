@@ -1445,7 +1445,7 @@ Ar mhaith leat mód tástála a chumasú?</value>
     <value>Cumasaithe</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>faoi mhíchumas</value>
+    <value>Díchumasaithe</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Seisiún agus gníomhaíocht</value>
@@ -1984,29 +1984,8 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Is sine</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Cuairteanna is faide</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Ainm, ardaitheach</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Ainm, íslitheach</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Gach freastalaithe</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Poiblí</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Príobháideach</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Curtha in áirithe</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Gan taifeadadh</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Cóipeáil an nasc</value>
@@ -2016,12 +1995,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Gan cuairteanna le taispeáint.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Anaithnid</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Seiceáilte: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Níorbh fhéidir Robloxa sheoladh .</value>
@@ -2911,8 +2884,17 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Giniúint fráma V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Cuireann sé frámaí ginte idir na cinn réadacha. Cuireann sé beagán moille ionchuir leis. Stopann sé go sealadach nuair atá Roblox ag rith chomh tapa le do scáileán cheana féin.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Gluaiseacht níos míne le beagán moille. Téann Gan teorainn thar Hz do scáileáin agus úsáideann sé níos mó GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>As</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Air</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Air + Gan teorainn</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Taispeáin frámaí ginte</value>
@@ -2928,6 +2910,21 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Neart</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Éadrom</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Measartha</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Láidir</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Iomlán</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Díchumasaithe</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Insamhail ina ionad sin</value>
@@ -3222,6 +3219,24 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Luas iomlán agus Roblox dírithe, throttled agus tú tabbed amach.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Ritheann sé Roblox ar DirectX 12 trí Windows, gan Roblox a athrú. Braitheann an FPS ar do ríomhaire agus d'fhéadfadh sé a bheith níos ísle ná le DirectX 11, mar sin bain triail as an dá cheann.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ní féidir leis an ríomhaire seo Roblox a rith ar DirectX 12. Ní thacaíonn an cárta grafaicí, a thiománaí nó an leagan seo de Windows leis.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Thuairteáil Roblox ar DirectX 12, mar sin mhúch Voidstrap DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Thuairteáil do ríomhaire nó chaill sé cumhacht agus Roblox ag rith ar DirectX 12, mar sin mhúch Voidstrap DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Thosaigh Roblox gan DirectX 12, mar go dteastaíonn mód grafaicí eile ó VR nó ó shocrú eile ar an ríomhaire seo.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ard-ghinearálta</value>
@@ -9828,16 +9843,16 @@ Sampla:
     <value>Díchumasaigh an cumadóir agus tú ag imirt</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ritheann sé scáthóirí iarphróiseála Vulkan RiShade, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire ar Mocktail gan scáthóirí Roblox a athrú.</value>
+    <value>Ritheann sé scáthóirí iarphróiseála Vulkan RiShade, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire ar Sober / Mocktail gan scáthóirí Roblox a athrú.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Scáthóirí RiShade (Mocktail)</value>
+    <value>Scáthóirí RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Iarphróiseáil Vulkan, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire do Mocktail.</value>
+    <value>Iarphróiseáil Vulkan, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire do Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ní thacaíonn an síneadh RiShade le Sober. Athraigh timpeallacht rite an imreora go Mocktail chun scáthóirí RiShade a úsáid.</value>
+    <value>Athraigh timpeallacht rite an imreora go Sober / Mocktail chun scáthóirí RiShade a úsáid.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Spéir agus aimsir</value>
@@ -9918,7 +9933,7 @@ Sampla:
     <value>Fáinne geal</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Úsáideann RiShade a phíblíne scáthóirí Vulkan ar Mocktail gan scáthóirí Roblox a athrú. Ní thacaítear le Sober.
+    <value>Úsáideann RiShade a phíblíne scáthóirí Vulkan ar Sober / Mocktail gan scáthóirí Roblox a athrú.
 
 Cumasaigh RiShade?</value>
   </data>
@@ -10235,7 +10250,7 @@ Cumasaigh RiShade?</value>
     <value>{0}u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ritheann sé fíor-scáthóirí ReShade in Sober agus Mocktail trí Vulkan, le doimhneacht ó phasanna rindreála Roblox.</value>
+    <value>Ritheann sé fíor-scáthóirí ReShade in Sober, Rosemary agus Mocktail trí Vulkan, le doimhneacht ó phasanna rindreála Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Ceanglaíonn ReShade le pasanna rindreála Vulkan Roblox agus faigheann sé an maolán doimhneachta in éineacht le híomhánna an swapchain, ionas go n-oibríonn maisíochtaí doimhneachta gan scáthóirí Roblox a athrú.</value>
@@ -10253,7 +10268,7 @@ Cumasaigh RiShade?</value>
     <value>Maisíochtaí</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ritheann maisíochtaí ticeáilte san ord a roghnaíodh iad an chéad uair eile a thosaíonn Sober nó Mocktail.</value>
+    <value>Ritheann maisíochtaí ticeáilte san ord a roghnaíodh iad an chéad uair eile a thosaíonn Sober, Rosemary nó Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Oscail fillteán na scáthóirí</value>
@@ -10274,7 +10289,7 @@ Cumasaigh RiShade?</value>
     <value>Ritheann ReShade in Sober agus Mocktail. Athraigh timpeallacht rite an imreora go ceann acu.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Tá RiShade air, agus ní féidir le RiShade agus ReShade rith le chéile in Mocktail, mar sin scipeáiltear ReShade. Múch RiShade nó úsáid Sober.</value>
+    <value>Tá RiShade air, agus ní féidir le RiShade agus ReShade rith le chéile in Sober / Mocktail, mar sin scipeáiltear ReShade. Múch RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspioráid agus creidmheasanna</value>
@@ -11388,5 +11403,170 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Airde fuaime {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Níl {0} suiteáilte. Is féidir le {1} Roblox a oscailt an uair seo, agus fanann {0} mar réamhshocrú agat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Úsáid {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Níor chríochnaigh Mocktail an tosú in am.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>An chéim dheireanach a críochnaíodh: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Níl an tsraith Vulkan {0} suiteáilte.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Tosóidh Roblox gan na héifeachtaí sin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Coinnítear cóip den chomhad bunaidh.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ní cuid den Roblox suiteáilte é</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Ní lódálann Roblox comhaid {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Tá {0} suiteáilte don úsáideoir seo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Tá {0} suiteáilte don chóras iomlán</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Tá cóip eile de Sober suiteáilte agus níl sí in úsáid.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Casann sé gach fráma de réir ghluaiseacht dheireanach do luiche díreach sula bhfeiceann tú é, agus mar sin freagraíonn an ceamara níos tapúla. Athchruthaíonn sé NVIDIA Reflex 2 do gach cárta grafaicí.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Taispeáin moill an cheamara</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Taispeánann sé cé chomh fada a thógann sé ar an gceamara do luch a leanúint, gan Frame Warp agus leis.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Cuir leis an roghchlár Tosaigh</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Do chuid aicearraí cluiche</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Cluichí ar do dheasc agus sa roghchlár Tosaigh, lena n-áirítear na cinn a pionnáladh ó Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Cuireadh aicearra le haghaidh {0} le do roghchlár Tosaigh.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Úsáideoirí</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Cuardaigh úsáideoirí Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Clóscríobh ainm úsáideora nó ainm taispeána</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Freastalaí á sheiceáil</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Freastalaí ag rith</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Freastalaí lán</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Freastalaí dúnta</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Cuairteanna: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Am imeartha</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Comhaid: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Clónna</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Samhlacha</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Athchurtha</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Coinnigh méid bunaidh na híomhá</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Athchuir na leaganacha @2x agus @3x freisin</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Teastaíonn comhad {0} don chomhad seo.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Athraíonn an mod {0} an comhad seo freisin agus tá tosaíocht aige ar do leagan.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Léimeann Voidstrap an comhad seo ag an tosú mar go ndéanfadh Roblox neamhaird de chóip athraithe nó go ndiúltódh sé di.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Níor aimsíodh comhaid Roblox. Tosaigh Roblox uair amháin trí Voidstrap, ansin athnuaigh.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Síniú isteach tapa</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ar ghléas ina bhfuil tú sínithe isteach i Roblox cheana, oscail Quick Sign In sa roghchlár agus iontráil an cód seo, nó scan an pictiúr.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Ag fanacht le do ghléas eile</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Aimsíodh {0}. Deimhnigh an síniú isteach ar do ghléas eile.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Cealaíodh an síniú isteach ar do ghléas eile.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Taifeadtaí</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>M'ord féin</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Níl aon taifeadtaí fós ann. Taifead in Roblox nó le gearrthóir Voidstrap agus feicfear do chuid físeán anseo.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Bog na físeáin roghnaithe go dtí an Bosca Athchúrsála? Físeáin: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Tá an físeán seo in úsáid. Dún an clár atá á úsáid agus bain triail eile as.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Scrios an bailiúchán {0}? Fanann a chuid físeán ar do ríomhaire.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Ábhar</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Níl aon réamhamharc ar an gcineál comhaid seo.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Níorbh fhéidir roinnt cruthanna a íoslódáil, mar sin taispeántar boscaí ina n-áit.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triantáin: {0:N0}</value>
   </data>
 </root>

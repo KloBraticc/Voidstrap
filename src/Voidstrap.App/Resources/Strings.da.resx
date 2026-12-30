@@ -1445,7 +1445,7 @@ Vil du aktivere testtilstand?</value>
     <value>Aktiveret</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Handicappet</value>
+    <value>Deaktiveret</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Session og aktivitet</value>
@@ -1984,29 +1984,8 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ældste</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Længste besøg</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Navn, stigende</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Navn, faldende</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Alle servere</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Offentlig</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reserveret</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ikke optaget</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiér link</value>
@@ -2016,12 +1995,6 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ingen besøg at vise.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ukendt</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Tjekket: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Kunne ikke starte Roblox.</value>
@@ -2911,8 +2884,17 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Billedgenerering V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Tilføjer genererede rammer mellem rigtige. Tilføjer en lille input forsinkelse. Holder pause, når Roblox allerede kører lige så hurtigt som din skærm.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mere jævne bevægelser med lidt forsinkelse. Ubegrænset går ud over din skærms Hz og bruger mere GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Fra</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Til</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Til + Ubegrænset</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Vis genererede rammer</value>
@@ -2928,6 +2910,21 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrke</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Mild</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Moderat</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Stærk</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Fuld</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Deaktiveret</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simuler i stedet</value>
@@ -3222,6 +3219,24 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Fuld fart, mens Roblox er fokuseret, droslet, mens du er fanget ud.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Kører Roblox på DirectX 12 gennem Windows uden at ændre Roblox. FPS afhænger af din pc og kan være lavere end med DirectX 11, så prøv begge dele.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Denne pc kan ikke køre Roblox på DirectX 12. Grafikkortet, dets driver eller denne Windows-version understøtter det ikke.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox gik ned på DirectX 12, så Voidstrap har slået DirectX 12 fra.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Din pc gik ned eller mistede strømmen, mens Roblox kørte på DirectX 12, så Voidstrap har slået DirectX 12 fra.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox startede uden DirectX 12, fordi VR eller en anden indstilling på denne pc kræver en anden grafiktilstand.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Avanceret Generelt</value>
@@ -9827,16 +9842,16 @@ Eksempel:
     <value>Deaktiver compositor under afspilning</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Kører RiShade Vulkan-efterbehandlingsshadere, dybdeeffekter og himmel-/vejrforudindstillinger i Mocktail uden at røre Roblox' shadere.</value>
+    <value>Kører RiShade Vulkan-efterbehandlingsshadere, dybdeeffekter og himmel-/vejrforudindstillinger i Sober / Mocktail uden at røre Roblox' shadere.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-shadere (Mocktail)</value>
+    <value>RiShade-shadere</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-efterbehandling, dybdeeffekter og himmel-/vejrforudindstillinger til Mocktail.</value>
+    <value>Vulkan-efterbehandling, dybdeeffekter og himmel-/vejrforudindstillinger til Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober understøttes ikke af RiShade-udvidelsen. Skift spillerens kørselsmiljø til Mocktail for at bruge RiShade-shadere.</value>
+    <value>Skift spillerens kørselsmiljø til Sober / Mocktail for at bruge RiShade-shadere.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himmel og vejr</value>
@@ -9917,7 +9932,7 @@ Eksempel:
     <value>Nordlys</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade bruger sin Vulkan-shaderpipeline i Mocktail uden at røre Roblox' shadere. Sober understøttes ikke.
+    <value>RiShade bruger sin Vulkan-shaderpipeline i Sober / Mocktail uden at røre Roblox' shadere.
 
 Aktivér RiShade?</value>
   </data>
@@ -10234,7 +10249,7 @@ Aktivér RiShade?</value>
     <value>{0} t</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Kører ægte ReShade-shadere i Sober og Mocktail via Vulkan, med dybde fra Roblox' renderpasses.</value>
+    <value>Kører ægte ReShade-shadere i Sober, Rosemary og Mocktail via Vulkan, med dybde fra Roblox' renderpasses.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade kobler sig på Roblox' Vulkan-renderpasses og henter dybdebufferen sammen med swapchain-billederne, så dybdeeffekter virker uden at røre Roblox' shadere.</value>
@@ -10252,7 +10267,7 @@ Aktivér RiShade?</value>
     <value>Effekter</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valgte effekter kører i den rækkefølge de blev valgt, næste gang Sober eller Mocktail starter.</value>
+    <value>Valgte effekter kører i den rækkefølge de blev valgt, næste gang Sober, Rosemary eller Mocktail starter.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Åbn shadermappe</value>
@@ -10273,7 +10288,7 @@ Aktivér RiShade?</value>
     <value>ReShade kører i Sober og Mocktail. Skift spillerens kørselsmiljø til et af dem.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade er slået til, og RiShade og ReShade kan ikke køre sammen i Mocktail, så ReShade springes over. Slå RiShade fra eller brug Sober.</value>
+    <value>RiShade er slået til, og RiShade og ReShade kan ikke køre sammen i Sober / Mocktail, så ReShade springes over. Slå RiShade fra.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration og kreditter</value>
@@ -11387,5 +11402,170 @@ Aktivér RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lydstyrke {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} er ikke installeret. {1} kan åbne Roblox denne gang, og {0} forbliver din standard.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Brug {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail blev ikke færdig med at starte i tide.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Sidste fuldførte trin: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-laget {0} er ikke installeret.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox starter uden disse effekter.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>En kopi af den oprindelige fil gemmes.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ikke en del af det installerede Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox indlæser ikke {0}-filer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} er installeret for denne bruger</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} er installeret for hele systemet</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>En anden kopi af Sober er installeret og bruges ikke.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Drejer hvert billede efter din seneste musebevægelse, lige før du ser det, så kameraet reagerer hurtigere. Genskaber NVIDIA Reflex 2 til alle grafikkort.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Vis kameraets forsinkelse</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Viser, hvor lang tid kameraet er om at følge din mus, uden og med Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Føj til menuen Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Dine spilgenveje</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Spil på dit skrivebord og i menuen Start, også dem der er fastgjort fra Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Genvej til {0} blev tilføjet til menuen Start.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Brugere</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Søg efter Roblox brugere</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Skriv et brugernavn eller vist navn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Tjekker server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server kører</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server fuld</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server lukket</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Besøg: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Spilletid</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Filer: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Skrifttyper</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeller</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Erstattet</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Behold billedets oprindelige størrelse</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Erstat også @2x- og @3x-versionerne</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Denne fil kræver en {0}-fil.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modden {0} ændrer også denne fil og vinder over din version.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap springer denne fil over ved start, fordi Roblox ville ignorere eller afvise en ændret kopi.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-filerne blev ikke fundet. Start Roblox én gang gennem Voidstrap, og opdater derefter.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Hurtigt login</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>På en enhed, hvor du allerede er logget ind på Roblox, skal du åbne Quick Sign In i menuen og indtaste denne kode eller scanne billedet.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Venter på din anden enhed</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Fandt {0}. Bekræft login på din anden enhed.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Login blev annulleret på din anden enhed.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Optagelser</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Min rækkefølge</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ingen optagelser endnu. Optag i Roblox eller med Voidstrap-klipperen, så vises dine videoer her.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Flyt de valgte videoer til Papirkurven? Videoer: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Denne video er i brug. Luk programmet, der bruger den, og prøv igen.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Slet samlingen {0}? Dens videoer bliver på din pc.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Indhold</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Denne filtype har ingen forhåndsvisning.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Nogle former kunne ikke hentes, så der vises kasser i stedet.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trekanter: {0:N0}</value>
   </data>
 </root>

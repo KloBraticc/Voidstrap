@@ -362,13 +362,18 @@ internal static partial class RobloxPlayerGuard
                 if (process.HasExited || process.StartTime.ToUniversalTime() != player.StartedUtc)
                     continue;
                 process.Kill();
-                await process.WaitForExitAsync(token).WaitAsync(CloseTimeout, token).ConfigureAwait(false);
+                if (!await RobloxProcesses.WaitForExitAsync(process, CloseTimeout, token).ConfigureAwait(false))
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Roblox process {player.ProcessId} did not close in time");
+                    closed = false;
+                    continue;
+                }
                 App.Logger.WriteLine(LOG_IDENT, $"Closed Roblox process {player.ProcessId}");
             }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
             {
             }
-            catch (Exception ex) when (ex is Win32Exception or TimeoutException or NotSupportedException)
+            catch (Exception ex) when (ex is Win32Exception or NotSupportedException)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Roblox process {player.ProcessId} could not be closed: {ex.Message}");
                 closed = false;

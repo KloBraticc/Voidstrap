@@ -35,7 +35,8 @@ Voidstrap changes:
 - Depth: the layer picks the depth buffer that matches the screen (Roblox
   creates several), keeps render passes from discarding it, and copies it
   into an R32F texture each frame. The copy resolves Roblox's 4x MSAA depth
-  and flips it upright (`VOIDSTRAP_RESHADE_DEPTH_FLIP=0` turns the flip off).
+  (`VOIDSTRAP_RESHADE_DEPTH_FLIP=1` turns it over for games that store it
+  upside down).
   Roblox uses an infinite reversed-Z projection, so the copy also rewrites
   depth to what ReShade.fxh's linearization expects; otherwise effects like
   SSR get wrong distances and slide as the camera tilts

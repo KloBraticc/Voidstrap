@@ -1984,29 +1984,8 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ເກົ່າແກ່ທີ່ສຸດ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ການຢ້ຽມຢາມດົນທີ່ສຸດ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ຊື່, ຕັ້ງຊັນຂຶ້ນ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ຊື່, ລົງ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ເຄື່ອງແມ່ຂ່າຍທັງຫມົດ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ສາທາລະນະ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ສ່ວນຕົວ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ສະຫງວນໄວ້</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ບໍ່ໄດ້ບັນທຶກ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ສຳເນົາລິ້ງ</value>
@@ -2016,12 +1995,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ບໍ່ມີການຢ້ຽມຢາມເພື່ອສະແດງ.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ບໍ່ຮູ້ຈັກ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ກວດແລ້ວ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>ບໍ່ສາມາດເປີດ Robloxໄດ້.</value>
@@ -2911,8 +2884,17 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ການຜະລິດກອບ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>ເພີ່ມກອບທີ່ສ້າງຂຶ້ນລະຫວ່າງຕົວທີ່ແທ້ຈິງ. ເພີ່ມການຊັກຊ້າການປ້ອນຂໍ້ມູນເລັກນ້ອຍ. ຢຸດຊົ່ວຄາວເມື່ອ Roblox ເຮັດວຽກໄວເທົ່າກັບໜ້າຈໍຂອງທ່ານແລ້ວ.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ການເຄື່ອນໄຫວລຽບຂຶ້ນ ມີຄວາມຊັກຊ້າເລັກນ້ອຍ. ບໍ່ຈຳກັດ ເກີນ Hz ຂອງໜ້າຈໍທ່ານ ແລະ ໃຊ້ GPU ຫຼາຍຂຶ້ນ.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ປິດ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ເປີດ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ເປີດ + ບໍ່ຈຳກັດ</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ສະແດງກອບທີ່ສ້າງຂຶ້ນ</value>
@@ -2928,6 +2910,21 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ຄວາມເຂັ້ມແຂງ</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ອ່ອນ</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>ປານກາງ</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ແຮງ</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ເຕັມທີ່</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ປິດໃຊ້</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ຈຳລອງແທນ</value>
@@ -3222,6 +3219,24 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>ຄວາມໄວເຕັມໃນຂະນະທີ່ Roblox ຖືກສຸມໃສ່, throttled ໃນຂະນະທີ່ທ່ານກໍາລັງ tabbed ອອກ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>ເປີດ Roblox ດ້ວຍ DirectX 12 ຜ່ານ Windows ໂດຍບໍ່ປ່ຽນແປງ Roblox. FPS ຂຶ້ນກັບຄອມພິວເຕີຂອງເຈົ້າ ແລະ ອາດຕ່ຳກວ່າ DirectX 11, ສະນັ້ນລອງໃຊ້ທັງສອງ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ຄອມພິວເຕີນີ້ບໍ່ສາມາດເປີດ Roblox ດ້ວຍ DirectX 12 ໄດ້. ບັດກາຟິກ, ໄດຣເວີຂອງມັນ ຫຼື Windows ເວີຊັນນີ້ບໍ່ຮອງຮັບ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ຂັດຂ້ອງໃນ DirectX 12, ສະນັ້ນ Voidstrap ຈຶ່ງປິດ DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>ຄອມພິວເຕີຂອງເຈົ້າຂັດຂ້ອງ ຫຼື ໄຟດັບ ໃນຂະນະທີ່ Roblox ເຮັດວຽກດ້ວຍ DirectX 12, ສະນັ້ນ Voidstrap ຈຶ່ງປິດ DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ເລີ່ມໂດຍບໍ່ໃຊ້ DirectX 12 ເພາະ VR ຫຼື ການຕັ້ງຄ່າອື່ນໃນຄອມພິວເຕີນີ້ຕ້ອງການໂໝດກາຟິກທີ່ຕ່າງກັນ.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ຂັ້ນສູງທົ່ວໄປ</value>
@@ -9828,16 +9843,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ປິດການໃຊ້ງານຕົວປະກອບໃນຂະນະທີ່ກຳລັງຫຼິ້ນ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>ແລ່ນ shader ປະມວນຜົນຫຼັງ RiShade Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.</value>
+    <value>ແລ່ນ shader ປະມວນຜົນຫຼັງ RiShade Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດໃນ Sober / Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>ການປະມວນຜົນຫຼັງ Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດສຳລັບ Mocktail.</value>
+    <value>ການປະມວນຜົນຫຼັງ Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດສຳລັບ Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>ສ່ວນຂະຫຍາຍ RiShade ບໍ່ຮອງຮັບ Sober. ປ່ຽນສະພາບແວດລ້ອມການແລ່ນຂອງຜູ້ຫຼິ້ນເປັນ Mocktail ເພື່ອໃຊ້ shader RiShade.</value>
+    <value>ປ່ຽນສະພາບແວດລ້ອມການແລ່ນຂອງຜູ້ຫຼິ້ນເປັນ Sober / Mocktail ເພື່ອໃຊ້ shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ທ້ອງຟ້າ ແລະ ສະພາບອາກາດ</value>
@@ -9918,7 +9933,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ແສງເໜືອ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ໃຊ້ທໍ່ shader Vulkan ຂອງຕົນໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox. ບໍ່ຮອງຮັບ Sober.
+    <value>RiShade ໃຊ້ທໍ່ shader Vulkan ຂອງຕົນໃນ Sober / Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.
 
 ເປີດໃຊ້ RiShade ບໍ?</value>
   </data>
@@ -10235,7 +10250,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>{0}ຊມ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ແລ່ນ shader ReShade ແທ້ໃນ Sober ແລະ Mocktail ຜ່ານ Vulkan ໂດຍເອົາຄວາມເລິກຈາກ render pass ຂອງ Roblox.</value>
+    <value>ແລ່ນ shader ReShade ແທ້ໃນ Sober, Rosemary ແລະ Mocktail ຜ່ານ Vulkan ໂດຍເອົາຄວາມເລິກຈາກ render pass ຂອງ Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ເຊື່ອມເຂົ້າກັບ render pass Vulkan ຂອງ Roblox ແລະເອົາ depth buffer ພ້ອມກັບຮູບ swapchain ເຮັດໃຫ້ເອັບເຟັກຄວາມເລິກເຮັດວຽກໂດຍບໍ່ແຕະ shader ຂອງ Roblox.</value>
@@ -10253,7 +10268,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ເອັບເຟັກ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ເອັບເຟັກທີ່ເລືອກຈະແລ່ນຕາມລຳດັບທີ່ເລືອກເມື່ອ Sober ຫຼື Mocktail ເລີ່ມຄັ້ງຕໍ່ໄປ.</value>
+    <value>ເອັບເຟັກທີ່ເລືອກຈະແລ່ນຕາມລຳດັບທີ່ເລືອກເມື່ອ Sober, Rosemary ຫຼື Mocktail ເລີ່ມຄັ້ງຕໍ່ໄປ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ເປີດໂຟນເດີ shader</value>
@@ -10274,7 +10289,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ReShade ແລ່ນໃນ Sober ແລະ Mocktail. ປ່ຽນສະພາບແວດລ້ອມຜູ້ຫຼິ້ນເປັນອັນໃດອັນໜຶ່ງ.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ເປີດຢູ່ ແລະ RiShade ກັບ ReShade ບໍ່ສາມາດແລ່ນນຳກັນໃນ Mocktail ຈຶ່ງຂ້າມ ReShade. ປິດ RiShade ຫຼືໃຊ້ Sober.</value>
+    <value>RiShade ເປີດຢູ່ ແລະ RiShade ກັບ ReShade ບໍ່ສາມາດແລ່ນນຳກັນໃນ Sober / Mocktail ຈຶ່ງຂ້າມ ReShade. ປິດ RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ແຮງບັນດານໃຈ ແລະສິນເຊື່ອ</value>
@@ -11388,5 +11403,170 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ລະດັບສຽງ {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>ບໍ່ໄດ້ຕິດຕັ້ງ {0}. ເທື່ອນີ້ {1} ສາມາດເປີດ Roblox ໄດ້ ແລະ {0} ຍັງເປັນຄ່າເລີ່ມຕົ້ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ໃຊ້ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ເລີ່ມຕົ້ນບໍ່ສຳເລັດທັນເວລາ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ຂັ້ນຕອນສຸດທ້າຍທີ່ສຳເລັດ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>ບໍ່ໄດ້ຕິດຕັ້ງຊັ້ນ Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ຈະເລີ່ມຕົ້ນໂດຍບໍ່ມີເອັບເຟັກເຫຼົ່ານັ້ນ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ສຳເນົາຂອງໄຟລ໌ຕົ້ນສະບັບຖືກເກັບໄວ້.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ບໍ່ແມ່ນສ່ວນໜຶ່ງຂອງ Roblox ທີ່ຕິດຕັ້ງໄວ້</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ບໍ່ໂຫຼດໄຟລ໌ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ຖືກຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ຖືກຕິດຕັ້ງສຳລັບທັງລະບົບ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>ມີ Sober ອີກສຳເນົາໜຶ່ງຕິດຕັ້ງຢູ່ ແລະ ບໍ່ໄດ້ຖືກໃຊ້.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ໝຸນແຕ່ລະເຟມຕາມການເຄື່ອນໄຫວເມົາສ໌ຫຼ້າສຸດຂອງທ່ານກ່ອນທີ່ທ່ານຈະເຫັນມັນ, ດັ່ງນັ້ນກ້ອງຈຶ່ງຕອບສະໜອງໄວຂຶ້ນ. ສ້າງ NVIDIA Reflex 2 ຂຶ້ນໃໝ່ສຳລັບບັດກາຟິກທຸກລຸ້ນ.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ສະແດງຄວາມຊັກຊ້າຂອງກ້ອງ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ສະແດງວ່າກ້ອງໃຊ້ເວລາດົນປານໃດເພື່ອຕາມເມົາສ໌ຂອງທ່ານ, ໂດຍບໍ່ມີ ແລະ ມີ Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ເພີ່ມໃສ່ເມນູເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ທາງລັດເກມຂອງທ່ານ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ເກມໃນໜ້າຈໍພື້ນໂຕະ ແລະ ເມນູເລີ່ມຕົ້ນຂອງທ່ານ, ລວມທັງເກມທີ່ປັກໝຸດຈາກ Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>ທາງລັດສຳລັບ {0} ໄດ້ຖືກເພີ່ມໃສ່ເມນູເລີ່ມຕົ້ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ຜູ້ໃຊ້</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ຄົ້ນຫາຜູ້ໃຊ້ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ພິມຊື່ຜູ້ໃຊ້ ຫຼືຊື່ສະແດງ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ກຳລັງກວດສອບເຊີບເວີ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ເຊີບເວີກຳລັງເຮັດວຽກ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ເຊີບເວີເຕັມ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ເຊີບເວີປິດແລ້ວ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ການເຂົ້າຫຼິ້ນ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ເວລາທີ່ຫຼິ້ນ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ໄຟລ໌: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ຟອນ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ໂມເດວ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ປ່ຽນແທນແລ້ວ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ຮັກສາຂະໜາດຮູບເດີມ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>ປ່ຽນແທນເວີຊັນ @2x ແລະ @3x ນຳ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ໄຟລ໌ນີ້ຕ້ອງການໄຟລ໌ {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>ມອດ {0} ກໍປ່ຽນໄຟລ໌ນີ້ ແລະ ມີຄວາມສຳຄັນກວ່າເວີຊັນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ຂ້າມໄຟລ໌ນີ້ຕອນເປີດ ເພາະ Roblox ຈະບໍ່ສົນໃຈ ຫຼື ປະຕິເສດສຳເນົາທີ່ປ່ຽນ.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>ບໍ່ພົບໄຟລ໌ Roblox. ເປີດ Roblox ຜ່ານ Voidstrap ໜຶ່ງຄັ້ງ ແລ້ວໂຫຼດໃໝ່.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ເຂົ້າສູ່ລະບົບດ່ວນ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ໃນອຸປະກອນທີ່ທ່ານເຂົ້າ Roblox ຢູ່ແລ້ວ, ເປີດ Quick Sign In ໃນເມນູ ແລ້ວໃສ່ລະຫັດນີ້ ຫຼື ສະແກນຮູບ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ກຳລັງລໍຖ້າອຸປະກອນອື່ນຂອງທ່ານ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>ພົບ {0}. ຢືນຢັນການເຂົ້າສູ່ລະບົບໃນອຸປະກອນອື່ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ການເຂົ້າສູ່ລະບົບຖືກຍົກເລີກໃນອຸປະກອນອື່ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ການບັນທຶກ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ລຳດັບຂອງຂ້ອຍ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ຍັງບໍ່ມີການບັນທຶກ. ບັນທຶກໃນ Roblox ຫຼື ດ້ວຍ clipper ຂອງ Voidstrap ແລ້ວວິດີໂອຂອງທ່ານຈະສະແດງຢູ່ນີ້.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ຍ້າຍວິດີໂອທີ່ເລືອກໄປຖັງຂີ້ເຫຍື້ອບໍ? ວິດີໂອ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ວິດີໂອນີ້ກຳລັງຖືກໃຊ້. ປິດໂປຣແກຣມທີ່ກຳລັງໃຊ້ມັນ ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ລຶບຊຸດ {0} ບໍ? ວິດີໂອຂອງມັນຍັງຢູ່ໃນ PC ຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ເນື້ອໃນ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ໄຟລ໌ປະເພດນີ້ບໍ່ມີຕົວຢ່າງ.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ບໍ່ສາມາດດາວໂຫຼດບາງຮູບຊົງໄດ້, ຈຶ່ງສະແດງກ່ອງແທນ.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ສາມຫຼ່ຽມ: {0:N0}</value>
   </data>
 </root>

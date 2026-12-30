@@ -134,7 +134,7 @@ internal static class ThemeTransition
         _systemTheme = current;
         if (previous == null || previous == current)
             return;
-        App.Logger?.WriteLine("ThemeTransition::FollowSystemTheme", "Windows switched to " + current + ", updating open windows");
+        App.Logger?.WriteLine("ThemeTransition::FollowSystemTheme", "The system switched to " + current + ", updating open windows");
         foreach (Voidstrap.UI.Elements.Base.WpfUiWindow window in Application.Current.Windows.OfType<Voidstrap.UI.Elements.Base.WpfUiWindow>().ToArray())
             Animate(window, window.ApplyTheme);
     }

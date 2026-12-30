@@ -1984,29 +1984,8 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Kongwe zaidi</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ziara ndefu zaidi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Jina, kupanda</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Jina, kushuka</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Seva zote</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Hadharani</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Imehifadhiwa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Haijarekodiwa</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Nakili kiungo</value>
@@ -2016,12 +1995,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Hakuna ziara za kuonyesha.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Haijulikani</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Imeangaliwa: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Haikuweza kuzindua Roblox.</value>
@@ -2911,8 +2884,17 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Uzalishaji wa fremu V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Huongeza fremu zinazozalishwa kati ya zile halisi. Huongeza ucheleweshaji kidogo wa ingizo. Husimama Roblox inapokuwa tayari inaendeshwa kwa kasi ya skrini yako.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mwendo laini zaidi wenye ucheleweshaji kidogo. Bila kikomo huvuka Hz za skrini yako na hutumia GPU zaidi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Imezimwa</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Imewashwa</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Imewashwa + Bila kikomo</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Onyesha fremu zilizoundwa</value>
@@ -2928,6 +2910,21 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Nguvu</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Hafifu</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Wastani</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Kali</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Kamili</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Imezimwa</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Iga badala yake</value>
@@ -3222,6 +3219,24 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Kasi kamili huku Roblox ikiwa imelenga, inasongwa huku ukitolewa.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Huendesha Roblox kwenye DirectX 12 kupitia Windows, bila kubadilisha Roblox. FPS inategemea kompyuta yako na inaweza kuwa chini kuliko kwa DirectX 11, kwa hivyo jaribu zote mbili.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Kompyuta hii haiwezi kuendesha Roblox kwenye DirectX 12. Haitumiki na kadi ya michoro, kiendeshi chake au toleo hili la Windows.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ilianguka kwenye DirectX 12, kwa hivyo Voidstrap imezima DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kompyuta yako ilianguka au kukosa umeme wakati Roblox ikiendeshwa kwenye DirectX 12, kwa hivyo Voidstrap imezima DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ilianza bila DirectX 12, kwa sababu VR au mpangilio mwingine kwenye kompyuta hii unahitaji hali tofauti ya michoro.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Jumla ya kina</value>
@@ -9823,16 +9838,16 @@ Mfano:
     <value>Zima mtunzi wakati wa kucheza</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Huendesha shader za uchakataji wa baadaye za RiShade Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwenye Mocktail bila kugusa shader za Roblox.</value>
+    <value>Huendesha shader za uchakataji wa baadaye za RiShade Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwenye Sober / Mocktail bila kugusa shader za Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader za RiShade (Mocktail)</value>
+    <value>Shader za RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Uchakataji wa baadaye wa Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwa Mocktail.</value>
+    <value>Uchakataji wa baadaye wa Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwa Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober haitumiki na kiendelezi cha RiShade. Badilisha mazingira ya utekelezaji wa mchezaji kuwa Mocktail ili kutumia shader za RiShade.</value>
+    <value>Badilisha mazingira ya utekelezaji wa mchezaji kuwa Sober / Mocktail ili kutumia shader za RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Anga na hali ya hewa</value>
@@ -9913,7 +9928,7 @@ Mfano:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade hutumia mfumo wake wa shader za Vulkan kwenye Mocktail bila kugusa shader za Roblox. Sober haitumiki.
+    <value>RiShade hutumia mfumo wake wa shader za Vulkan kwenye Sober / Mocktail bila kugusa shader za Roblox.
 
 Washa RiShade?</value>
   </data>
@@ -10230,7 +10245,7 @@ Washa RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Huendesha shader halisi za ReShade katika Sober na Mocktail kupitia Vulkan, kwa kina kutoka kwa hatua za uchoraji za Roblox.</value>
+    <value>Huendesha shader halisi za ReShade katika Sober, Rosemary na Mocktail kupitia Vulkan, kwa kina kutoka kwa hatua za uchoraji za Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hujiunga na hatua za uchoraji za Vulkan za Roblox na huchukua bafa ya kina pamoja na picha za swapchain, hivyo athari za kina hufanya kazi bila kugusa shader za Roblox.</value>
@@ -10248,7 +10263,7 @@ Washa RiShade?</value>
     <value>Athari</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Athari zilizochaguliwa huendeshwa kwa mpangilio zilivyochaguliwa Sober au Mocktail itakapoanza tena.</value>
+    <value>Athari zilizochaguliwa huendeshwa kwa mpangilio zilivyochaguliwa Sober, Rosemary au Mocktail itakapoanza tena.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fungua folda ya shader</value>
@@ -10269,7 +10284,7 @@ Washa RiShade?</value>
     <value>ReShade hufanya kazi katika Sober na Mocktail. Badilisha mazingira ya mchezaji kuwa mojawapo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Mocktail, hivyo ReShade imerukwa. Zima RiShade au tumia Sober.</value>
+    <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Sober / Mocktail, hivyo ReShade imerukwa. Zima RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Msukumo na mikopo</value>
@@ -11383,5 +11398,170 @@ Washa RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Sauti {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} haijasakinishwa. {1} inaweza kufungua Roblox safari hii, na {0} inabaki kuwa chaguomsingi lako.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Tumia {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail haikumaliza kuanza kwa wakati.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Hatua ya mwisho iliyokamilika: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Safu ya Vulkan ya {0} haijasakinishwa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox itaanza bila madoido hayo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Nakala ya faili asili inahifadhiwa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>si sehemu ya Roblox iliyosakinishwa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox haipakii faili za {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} imesakinishwa kwa mtumiaji huyu</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} imesakinishwa kwa mfumo mzima</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Nakala nyingine ya Sober imesakinishwa na haitumiki.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Hugeuza kila fremu kufuata mwendo wa mwisho wa kipanya chako kabla tu hujaiona, hivyo kamera hujibu haraka zaidi. Huunda upya NVIDIA Reflex 2 kwa kila kadi ya michoro.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Onyesha ucheleweshaji wa kamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Huonyesha muda ambao kamera huchukua kufuata kipanya chako, bila Frame Warp na ikiwa nayo.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ongeza kwenye menyu ya Anza</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Njia zako za mkato za michezo</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Michezo kwenye eneo lako la kazi na menyu ya Anza, ikiwemo iliyobandikwa kutoka Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Njia ya mkato ya {0} imeongezwa kwenye menyu yako ya Anza.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Watumiaji</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Tafuta watumiaji wa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Andika jina la mtumiaji au jina la kuonyesha</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Inakagua seva</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Seva inafanya kazi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Seva imejaa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Seva imefungwa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ziara: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Muda uliochezwa</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Faili: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fonti</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Miundo</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Zilizobadilishwa</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Weka ukubwa halisi wa picha</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Badilisha pia matoleo ya @2x na @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Faili hii inahitaji faili ya {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modi ya {0} pia inabadilisha faili hii na inashinda toleo lako.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap huruka faili hii wakati wa kuanza kwa sababu Roblox ingepuuza au kukataa nakala iliyobadilishwa.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Faili za Roblox hazikupatikana. Anzisha Roblox mara moja kupitia Voidstrap, kisha onyesha upya.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Kuingia haraka</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Kwenye kifaa ambacho tayari umeingia Roblox, fungua Quick Sign In kwenye menyu na uweke msimbo huu, au changanua picha.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Inasubiri kifaa chako kingine</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Imepata {0}. Thibitisha kuingia kwenye kifaa chako kingine.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kuingia kulighairiwa kwenye kifaa chako kingine.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Rekodi</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mpangilio wangu</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Bado hakuna rekodi. Rekodi ndani ya Roblox au kwa clipper ya Voidstrap na video zako zitaonekana hapa.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Hamisha video zilizochaguliwa hadi kwenye Pipa la Taka? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video hii inatumika. Funga programu inayoitumia kisha ujaribu tena.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Futa mkusanyiko {0}? Video zake zinabaki kwenye kompyuta yako.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Yaliyomo</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Aina hii ya faili haina onyesho la kukagua.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Baadhi ya maumbo hayakuweza kupakuliwa, kwa hiyo visanduku vinaonyeshwa badala yake.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Pembetatu: {0:N0}</value>
   </data>
 </root>

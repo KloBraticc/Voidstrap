@@ -848,13 +848,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
 
         if (!await WaitForNewRobloxAsync(existingPids, token).ConfigureAwait(false))
-        {
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                $"The successor did not start Roblox within {HandoffPollCount * HandoffPollIntervalMs / 1000}s, keeping the current session"
-            );
             return;
-        }
 
         try
         {
@@ -1087,6 +1081,10 @@ public sealed class ServerMatchmaker : IDisposable
             }
             catch { }
         }
+        App.Logger.WriteLine(
+            LOG_IDENT,
+            $"The successor did not start Roblox within {HandoffPollCount * HandoffPollIntervalMs / 1000}s, keeping the current session"
+        );
         return false;
     }
 

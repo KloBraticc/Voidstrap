@@ -294,6 +294,14 @@ public partial class App : Application
 
     public static bool RestartApplication(IReadOnlyList<string> arguments, bool closeRuntime = true)
     {
+        if (!StartApplication(arguments))
+            return false;
+        ExitForRestart(closeRuntime);
+        return true;
+    }
+
+    public static bool StartApplication(IReadOnlyList<string> arguments)
+    {
         try
         {
             if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxFlatpakHost.IsSandboxed)
@@ -301,10 +309,7 @@ public partial class App : Application
                 List<string> flatpakArguments = ["run", Voidstrap.Platform.Linux.LinuxFlatpakHost.CurrentApplicationId];
                 flatpakArguments.AddRange(arguments);
                 using Process? flatpakProcess = Voidstrap.Platform.Linux.LinuxFlatpakHost.Start(flatpakArguments);
-                if (flatpakProcess == null)
-                    return false;
-                ExitForRestart(closeRuntime);
-                return true;
+                return flatpakProcess != null;
             }
 
             string? executable = Voidstrap.Utility.Platform.UsesLinuxHost
@@ -333,16 +338,11 @@ public partial class App : Application
                 startInfo.ArgumentList.Add(argument);
             }
             using Process? process = Process.Start(startInfo);
-            if (process == null)
-            {
-                return false;
-            }
-            ExitForRestart(closeRuntime);
-            return true;
+            return process != null;
         }
         catch (Exception ex)
         {
-            Logger.WriteLine("App::RestartApplication", "Restart failed: " + ex.Message);
+            Logger.WriteLine("App::StartApplication", "Voidstrap could not start: " + ex.Message);
             return false;
         }
     }
@@ -1170,7 +1170,7 @@ public partial class App : Application
             && (LaunchSettings.RobloxLaunchMode == LaunchMode.Player || LaunchSettings.MenuFlag.Active);
         if (!LaunchSettings.WatcherFlag.Active && !headlessLaunch && !deferSettingsCleanup)
         {
-            LaunchHandler.CloseOtherInstances();
+            LaunchHandler.CloseOtherInstances(closeSessions: true);
         }
         LogResolvedPaths();
 
@@ -1407,6 +1407,12 @@ public partial class App : Application
 
     private static void DisableFocusVisuals()
     {
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            Current.Resources.Remove("DefaultControlFocusVisualStyle");
+            Current.Resources.Remove(SystemParameters.FocusVisualStyleKey);
+            return;
+        }
         if (_focusVisualsHandled || !Voidstrap.Utility.Platform.IsWindows)
         {
             return;
@@ -1883,6 +1889,7 @@ public partial class App : Application
                 return;
             _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(token);
             _ = CleanupTempAsync(token);
+            _ = Task.Run(Voidstrap.Platform.Linux.LinuxGlobalHotkey.RestorePlasmaShortcuts, token);
             _ = Task.Run(() => _ = Voidstrap.Utility.GpuInventory.HasNvidia, token);
             Voidstrap.Utility.LinuxRuntimeChoice.PrefetchRosemary();
         }

@@ -3,9 +3,9 @@
 		<ParameterGroup>
 			<Neutral ParameterType="System.String" Required="true" />
 			<Brotli ParameterType="System.Boolean" />
-			<KeysFile ParameterType="System.String" Required="true" />
-			<Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
-			<Destinations ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+			<KeysFile ParameterType="System.String" />
+			<Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
+			<Destinations ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
 		</ParameterGroup>
 		<Task>
 			<Using Namespace="System" />
@@ -33,7 +33,10 @@ Action<string, string> write = (path, text) =>
 	}
 };
 string[] keys = XDocument.Load(Neutral).Root.Elements("data").Select(data => (string)data.Attribute("name")).ToArray();
-write(KeysFile, string.Join("\0", keys));
+if (!string.IsNullOrEmpty(KeysFile))
+	write(KeysFile, string.Join("\0", keys));
+if (Sources == null)
+	return true;
 Parallel.For(0, Sources.Length, i =>
 {
 	var values = XDocument.Load(Sources[i].ItemSpec).Root.Elements("data")
@@ -58,9 +61,14 @@ Parallel.For(0, Sources.Length, i =>
 		</ItemGroup>
 	</Target>
 
-	<Target Name="PackTranslations" BeforeTargets="PrepareResourceNames" DependsOnTargets="ExcludeTranslatedStringsFromSatellites" Inputs="@(TranslatedStrings);$(MSBuildThisFileDirectory)Resources\Strings.resx" Outputs="@(TranslatedStrings->'$(TranslatedStringsDir)%(Filename).strings');$(TranslatedStringsDir)Strings.keys">
+	<Target Name="PackTranslationKeys" DependsOnTargets="ExcludeTranslatedStringsFromSatellites" Inputs="$(MSBuildThisFileDirectory)Resources\Strings.resx;$(MSBuildThisFileFullPath)" Outputs="$(TranslatedStringsDir)Strings.keys">
 		<MakeDir Directories="$(TranslatedStringsDir)" />
-		<PackTranslatedStrings Brotli="$(BrotliTranslatedStrings)" Neutral="$(MSBuildThisFileDirectory)Resources\Strings.resx" KeysFile="$(TranslatedStringsDir)Strings.keys" Sources="@(TranslatedStrings)" Destinations="@(TranslatedStrings->'$(TranslatedStringsDir)%(Filename).strings')" />
+		<PackTranslatedStrings Brotli="$(BrotliTranslatedStrings)" Neutral="$(MSBuildThisFileDirectory)Resources\Strings.resx" KeysFile="$(TranslatedStringsDir)Strings.keys" />
+	</Target>
+
+	<Target Name="PackTranslations" BeforeTargets="PrepareResourceNames" DependsOnTargets="PackTranslationKeys" Inputs="@(TranslatedStrings);$(MSBuildThisFileDirectory)Resources\Strings.resx;$(MSBuildThisFileFullPath)" Outputs="@(TranslatedStrings->'$(TranslatedStringsDir)%(Filename).strings')">
+		<MakeDir Directories="$(TranslatedStringsDir)" />
+		<PackTranslatedStrings Brotli="$(BrotliTranslatedStrings)" Neutral="$(MSBuildThisFileDirectory)Resources\Strings.resx" Sources="@(TranslatedStrings)" Destinations="@(TranslatedStrings->'$(TranslatedStringsDir)%(Filename).strings')" />
 	</Target>
 
 	<Target Name="EmbedTranslatedStrings" BeforeTargets="PrepareResourceNames" DependsOnTargets="PackTranslations">

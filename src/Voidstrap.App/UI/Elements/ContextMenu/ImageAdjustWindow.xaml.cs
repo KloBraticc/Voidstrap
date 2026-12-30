@@ -93,21 +93,14 @@ public partial class ImageAdjustWindow : UiWindow
 
     private void Save_Click(object sender, RoutedEventArgs e)
     {
-        string text = Path.Combine(Paths.Mods, _relativePath);
-        string? directoryName = Path.GetDirectoryName(text);
         try
         {
-            if (directoryName != null)
-            {
-                Directory.CreateDirectory(directoryName);
-            }
-            _currentBitmap.SavePng(text);
-            Frontend.ShowMessageBox("Image adjustments applied and saved to Mods!", MessageBoxImage.Asterisk);
+            FileReplacement.WriteImage(_relativePath, _currentBitmap);
             Close();
         }
         catch (Exception ex)
         {
-            Frontend.ShowMessageBox("Failed to save: " + ex.Message, MessageBoxImage.Hand);
+            Frontend.ShowMessageBox(string.Format(Strings.Ui_FailedToReplaceFile, ex.Message), MessageBoxImage.Hand);
         }
     }
 

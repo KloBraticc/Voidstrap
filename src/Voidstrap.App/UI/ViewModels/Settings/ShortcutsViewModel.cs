@@ -8,6 +8,10 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Media;
+using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Models.SettingTasks;
 using Voidstrap.Resources;
 using Voidstrap.Utility;
@@ -364,8 +368,51 @@ public class ShortcutsViewModel : NotifyPropertyChangedViewModel
         await LoadGameIconAsync(trimmed);
     }
 
+    public sealed record PinnedGameEntry(PinnedGame Game, ImageSource? Icon);
+
+    public IReadOnlyList<PinnedGameEntry> PinnedGameEntries { get; private set; } = [];
+
+    public bool HasPinnedGames => PinnedGameEntries.Count > 0;
+
+    public ICommand PlayPinnedGameCommand { get; }
+
+    public ICommand RemovePinnedGameCommand { get; }
+
+    public async Task LoadPinnedGamesAsync()
+    {
+        PinnedGameEntries = await Task.Run(static () =>
+            PinnedGames.Find().Select(static game => new PinnedGameEntry(game, SafeImaging.FromFile(game.IconPath, 40))).ToList()
+        );
+        OnPropertyChanged(nameof(PinnedGameEntries));
+        OnPropertyChanged(nameof(HasPinnedGames));
+    }
+
+    private static void PlayPinnedGame(PinnedGameEntry? entry)
+    {
+        if (entry != null && LibraryViewModel.TryLaunchPlayer(entry.Game.LaunchUri) && !LaunchHandler.ShouldKeepCurrentSettingsWindow())
+            Application.Current.Shutdown();
+    }
+
+    private async Task RemovePinnedGameAsync(PinnedGameEntry? entry)
+    {
+        if (entry == null)
+            return;
+        try
+        {
+            await PinnedGames.RemoveAsync(entry.Game);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException("ShortcutsViewModel::RemovePinnedGame", ex);
+            Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Warning);
+        }
+        await LoadPinnedGamesAsync();
+    }
+
     public ShortcutsViewModel()
     {
+        PlayPinnedGameCommand = new RelayCommand<PinnedGameEntry>(PlayPinnedGame);
+        RemovePinnedGameCommand = new AsyncRelayCommand<PinnedGameEntry>(RemovePinnedGameAsync);
         _ = LookupGameAsync(GameID, 0);
         LoadPrivateServerCode();
     }

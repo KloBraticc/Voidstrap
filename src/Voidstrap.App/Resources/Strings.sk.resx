@@ -1445,7 +1445,7 @@ Chcete povoliť testovací režim?</value>
     <value>Povolené</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Zakázané</value>
+    <value>Vypnuté</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Relácia a aktivita</value>
@@ -1984,29 +1984,8 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Najstaršie</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Najdlhšie návštevy</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Meno, vzostupne</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Meno, zostupne</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Všetky servery</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Verejné</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Súkromné</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervované</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nezaznamenané</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopírovať odkaz</value>
@@ -2016,12 +1995,6 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Žiadne návštevy na zobrazenie.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Neznámy</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Skontrolované: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Nepodarilo sa spustiť Roblox.</value>
@@ -2911,8 +2884,17 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generovanie snímok V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Pridáva vygenerované snímky medzi skutočné. Pridáva malé oneskorenie vstupu. Pozastaví sa, keď Roblox už beží rovnako rýchlo ako vaša obrazovka.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Plynulejší pohyb s malým oneskorením. Neobmedzené presahuje Hz vašej obrazovky a viac zaťažuje GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Vypnuté</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Zapnuté</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Zapnuté + Neobmedzené</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Zobraziť vygenerované snímky</value>
@@ -2928,6 +2910,21 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Pevnosť</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Mierna</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Stredná</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Silná</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Plná</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Vypnuté</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Namiesto toho simulujte</value>
@@ -3222,6 +3219,24 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Plná rýchlosť, keď je Roblox zaostrený, priškrtený, keď ste vysunutí.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Spustí Roblox na DirectX 12 cez Windows bez toho, aby sa Roblox menil. FPS závisí od vášho počítača a môže byť nižšie ako s DirectX 11, preto vyskúšajte oboje.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Tento počítač nedokáže spustiť Roblox na DirectX 12. Grafická karta, jej ovládač alebo táto verzia Windows to nepodporuje.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox na DirectX 12 spadol, preto Voidstrap DirectX 12 vypol.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Váš počítač spadol alebo prišiel o napájanie, keď Roblox bežal na DirectX 12, preto Voidstrap DirectX 12 vypol.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox sa spustil bez DirectX 12, pretože VR alebo iné nastavenie na tomto počítači vyžaduje iný grafický režim.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Pokročilý všeobecný</value>
@@ -9828,16 +9843,16 @@ Príklad:
     <value>Zakázať skladateľ počas hrania</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Spúšťa shadery na následné spracovanie RiShade Vulkan, efekty hĺbky a predvoľby oblohy/počasia v Mocktaile bez zásahu do shaderov Robloxu.</value>
+    <value>Spúšťa shadery na následné spracovanie RiShade Vulkan, efekty hĺbky a predvoľby oblohy/počasia v Sober / Mocktaile bez zásahu do shaderov Robloxu.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadery RiShade (Mocktail)</value>
+    <value>Shadery RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Následné spracovanie Vulkan, efekty hĺbky a predvoľby oblohy/počasia pre Mocktail.</value>
+    <value>Následné spracovanie Vulkan, efekty hĺbky a predvoľby oblohy/počasia pre Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Rozšírenie RiShade nepodporuje Sober. Ak chcete používať shadery RiShade, prepnite behové prostredie hráča na Mocktail.</value>
+    <value>Ak chcete používať shadery RiShade, prepnite behové prostredie hráča na Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Obloha a počasie</value>
@@ -9918,7 +9933,7 @@ Príklad:
     <value>Polárna žiara</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade používa svoj Vulkan shaderový reťazec v Mocktaile bez zásahu do shaderov Robloxu. Sober nie je podporovaný.
+    <value>RiShade používa svoj Vulkan shaderový reťazec v Sober / Mocktaile bez zásahu do shaderov Robloxu.
 
 Zapnúť RiShade?</value>
   </data>
@@ -10235,7 +10250,7 @@ Zapnúť RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Spúšťa skutočné shadery ReShade v Soberi a Mocktaile cez Vulkan s hĺbkou z vykresľovacích prechodov Robloxu.</value>
+    <value>Spúšťa skutočné shadery ReShade v Soberi, Rosemary a Mocktaile cez Vulkan s hĺbkou z vykresľovacích prechodov Robloxu.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade sa napojí na vykresľovacie prechody Vulkan v Robloxe a berie hĺbkový buffer spolu s obrázkami swapchainu, takže hĺbkové efekty fungujú bez zásahu do shaderov Robloxu.</value>
@@ -10253,7 +10268,7 @@ Zapnúť RiShade?</value>
     <value>Efekty</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Zaškrtnuté efekty bežia v poradí výberu pri ďalšom spustení Soberu alebo Mocktailu.</value>
+    <value>Zaškrtnuté efekty bežia v poradí výberu pri ďalšom spustení Soberu, Rosemary alebo Mocktailu.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Otvoriť priečinok shaderov</value>
@@ -10274,7 +10289,7 @@ Zapnúť RiShade?</value>
     <value>ReShade beží v Soberi a Mocktaile. Prepnite behové prostredie hráča na jedno z nich.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade je zapnutý a RiShade s ReShade nemôžu v Mocktaile bežať spolu, preto sa ReShade vynecháva. Vypnite RiShade alebo použite Sober.</value>
+    <value>RiShade je zapnutý a RiShade s ReShade nemôžu v Sober / Mocktaile bežať spolu, preto sa ReShade vynecháva. Vypnite RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inšpirácia a kredity</value>
@@ -11388,5 +11403,170 @@ Zapnúť RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hlasitosť {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nie je nainštalovaný. Tentoraz môže Roblox otvoriť {1} a {0} zostane predvolený.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Použiť {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail sa nestihol spustiť včas.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Posledný dokončený krok: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vrstva Vulkan {0} nie je nainštalovaná.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox sa spustí bez týchto efektov.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kópia pôvodného súboru zostáva zachovaná.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nie je súčasťou nainštalovaného Robloxu</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nenačítava súbory {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} je nainštalovaný pre tohto používateľa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} je nainštalovaný pre celý systém</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Je nainštalovaná ďalšia kópia Sober, ktorá sa nepoužíva.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Natočí každú snímku podľa vášho posledného pohybu myšou tesne predtým, než ju uvidíte, takže kamera reaguje rýchlejšie. Napodobňuje NVIDIA Reflex 2 pre každú grafickú kartu.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Zobraziť oneskorenie kamery</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Zobrazuje, ako dlho kamera potrebuje, aby nasledovala vašu myš, bez Frame Warp a s ním.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Pridať do ponuky Štart</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Vaše skratky hier</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Hry na ploche a v ponuke Štart vrátane tých, ktoré boli pripnuté z Robloxu.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Skratka na {0} bola pridaná do ponuky Štart.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Používatelia</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Hľadať používateľov Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Zadajte používateľské meno alebo zobrazované meno</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kontrola servera</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server beží</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server je plný</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server je zatvorený</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Návštevy: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Odohraný čas</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Súbory: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Písma</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modely</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Nahradené</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Zachovať pôvodnú veľkosť obrázka</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Nahradiť aj verzie @2x a @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Tento súbor potrebuje súbor {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} tiež mení tento súbor a má prednosť pred vašou verziou.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap tento súbor pri spustení preskočí, pretože Roblox by zmenenú kópiu ignoroval alebo odmietol.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Súbory Robloxu sa nenašli. Spustite Roblox raz cez Voidstrap a obnovte.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Rýchle prihlásenie</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Na zariadení, kde ste už prihlásení do Robloxu, otvorte v ponuke Quick Sign In a zadajte tento kód, alebo naskenujte obrázok.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Čaká sa na vaše druhé zariadenie</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Našiel sa {0}. Potvrďte prihlásenie na druhom zariadení.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Prihlásenie bolo na druhom zariadení zrušené.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Nahrávky</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Moje poradie</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Zatiaľ žiadne nahrávky. Nahrávajte v Robloxe alebo klipovačom Voidstrap a vaše videá sa objavia tu.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Presunúť vybraté videá do koša? Videá: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Toto video sa používa. Zatvorte program, ktorý ho používa, a skúste to znova.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Odstrániť kolekciu {0}? Jej videá zostanú vo vašom počítači.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Obsah</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Tento typ súboru nemá náhľad.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Niektoré tvary sa nepodarilo stiahnuť, preto sa namiesto nich zobrazujú kvádre.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trojuholníky: {0:N0}</value>
   </data>
 </root>

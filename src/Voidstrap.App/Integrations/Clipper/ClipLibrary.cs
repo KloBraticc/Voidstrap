@@ -1,10 +1,4 @@
 using System.Windows.Media.Imaging;
-#if CROSSPLAT
-using Voidstrap.Core;
-using Voidstrap.Platform;
-#else
-using Microsoft.VisualBasic.FileIO;
-#endif
 
 namespace Voidstrap.Integrations.Clipper;
 
@@ -43,7 +37,7 @@ internal static class ClipLibrary
 
     private static string RewindFolder => Path.Combine(Folder, ".rewind");
 
-    private static readonly string[] Extensions = [".mp4", ".mov", ".m4v"];
+    internal static readonly string[] Extensions = [".mp4", ".mov", ".m4v"];
 
     public static string NewPath(string? title, bool recording, DateTime time, string extension) =>
         FreePath(Folder, CleanTitle(title) + (recording ? "_Rec_" : "_") + time.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture), extension);
@@ -130,7 +124,7 @@ internal static class ClipLibrary
         try
         {
             if (File.Exists(path))
-                await Task.Run(() => TrashAsync(path)).ConfigureAwait(false);
+                await Task.Run(() => RecycleBin.SendAsync(path)).ConfigureAwait(false);
             File.Delete(ThumbnailPath(path));
             return true;
         }
@@ -187,7 +181,7 @@ internal static class ClipLibrary
         return cleaned.Length == 0 ? "Roblox" : cleaned;
     }
 
-    private static async Task<bool> TakePictureAsync(SavedClipInfo clip, string picture, long timeMs, int width, CancellationToken token)
+    internal static async Task<bool> TakePictureAsync(SavedClipInfo clip, string picture, long timeMs, int width, CancellationToken token)
     {
         const string LOG_IDENT = "ClipLibrary::TakePictureAsync";
         if (!await NativeClipper.PrepareAsync(token).ConfigureAwait(false))
@@ -220,27 +214,4 @@ internal static class ClipLibrary
             if (!names.Contains(Path.GetFileNameWithoutExtension(thumbnail.Name)))
                 thumbnail.Delete();
     }
-
-#if CROSSPLAT
-    private static async Task TrashAsync(string path)
-    {
-        SystemProcessService processes = new();
-        if (processes.FindExecutable("gio") is { } gio)
-        {
-            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(10));
-            OperationResult<ProcessExecution> result = await processes
-                .ExecuteAsync(new ProcessCommand(gio, ["trash", "--", path]), timeout.Token)
-                .ConfigureAwait(false);
-            if (result.Value?.ExitCode == 0)
-                return;
-        }
-        File.Delete(path);
-    }
-#else
-    private static Task TrashAsync(string path)
-    {
-        FileSystem.DeleteFile(path, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
-        return Task.CompletedTask;
-    }
-#endif
 }

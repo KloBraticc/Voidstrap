@@ -1445,7 +1445,7 @@ Urashaka gukora uburyo bwikizamini?</value>
     <value>Gushoboza</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Abamugaye</value>
+    <value>Byahagaritswe</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Isomo n'ibikorwa</value>
@@ -1984,29 +1984,8 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Umusaza</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Gusurwa cyane</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Izina, kuzamuka</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Izina, kumanuka</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Seriveri zose</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Rubanda</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Wenyine</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Yabitswe</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ntabwo byanditswe</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Gukoporora</value>
@@ -2016,12 +1995,6 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nta gusura kwerekana.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ntazwi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kugenzurwa: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ntushobora gutangiza Roblox.</value>
@@ -2911,8 +2884,17 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Gukora frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Ongeraho ama frame yakozwe hagati yukuri. Ongeraho gato gutinda kwinjiza. Ihagarara iyo Roblox isanzwe yihuta nka ecran yawe.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Kugenda kunoze kurushaho hamwe no gutinda gato. Nta mupaka irenga Hz za ecran yawe kandi ikoresha GPU nyinshi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Birazimye</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Birakora</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Birakora + Nta mupaka</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Erekana amakadiri yakozwe</value>
@@ -2928,6 +2910,21 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Imbaraga</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Byoroheje</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Biringaniye</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Bikomeye</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Byuzuye</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Byahagaritswe</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Wigane aho</value>
@@ -3222,6 +3219,24 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Umuvuduko wuzuye mugihe Roblox yibanze, ihindagurika mugihe uri hanze.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Ikoresha Roblox kuri DirectX 12 binyuze muri Windows, itahinduye Roblox. FPS iterwa na mudasobwa yawe kandi ishobora kuba hasi ugereranyije na DirectX 11, gerageza byombi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Iyi mudasobwa ntishobora gukoresha Roblox kuri DirectX 12. Ikarita ishushanya, porogaramu yayo cyangwa iyi verisiyo ya Windows ntibishyigikira.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox yahagaze bitunguranye kuri DirectX 12, nuko Voidstrap ifunga DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Mudasobwa yawe yahagaze bitunguranye cyangwa yabuze umuriro igihe Roblox yakoraga kuri DirectX 12, nuko Voidstrap ifunga DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox yatangiye idafite DirectX 12, kuko VR cyangwa irindi genamiterere kuri iyi mudasobwa rikeneye ubundi buryo bw'ibishushanyo.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Jenerali</value>
@@ -9828,16 +9843,16 @@ Urugero:
     <value>Hagarika uwahimbye mugihe ukina</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ikoresha shaders za RiShade Vulkan zo gutunganya nyuma, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Mocktail nta gukora ku ma shaders ya Roblox.</value>
+    <value>Ikoresha shaders za RiShade Vulkan zo gutunganya nyuma, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Sober / Mocktail nta gukora ku ma shaders ya Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders za RiShade (Mocktail)</value>
+    <value>Shaders za RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Gutunganya nyuma kwa Vulkan, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Mocktail.</value>
+    <value>Gutunganya nyuma kwa Vulkan, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Inyongera RiShade ntishyigikira Sober. Hindura aho umukinnyi akorera ube Mocktail kugira ngo ukoreshe shaders za RiShade.</value>
+    <value>Hindura aho umukinnyi akorera ube Sober / Mocktail kugira ngo ukoreshe shaders za RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ikirere n'ibihe</value>
@@ -9918,7 +9933,7 @@ Urugero:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ikoresha umuyoboro wayo wa shaders za Vulkan kuri Mocktail nta gukora ku ma shaders ya Roblox. Sober ntishyigikiwe.
+    <value>RiShade ikoresha umuyoboro wayo wa shaders za Vulkan kuri Sober / Mocktail nta gukora ku ma shaders ya Roblox.
 
 Gufungura RiShade?</value>
   </data>
@@ -10235,7 +10250,7 @@ Gufungura RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ikoresha shaders nyazo za ReShade muri Sober na Mocktail binyuze kuri Vulkan, ubujyakuzimu bukurwa mu ntambwe zo gushushanya za Roblox.</value>
+    <value>Ikoresha shaders nyazo za ReShade muri Sober, Rosemary na Mocktail binyuze kuri Vulkan, ubujyakuzimu bukurwa mu ntambwe zo gushushanya za Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade yifatanya n'intambwe zo gushushanya za Vulkan za Roblox ikafata ububiko bw'ubujyakuzimu hamwe n'amashusho ya swapchain, bityo ingaruka z'ubujyakuzimu zigakora nta gukora ku ma shaders ya Roblox.</value>
@@ -10253,7 +10268,7 @@ Gufungura RiShade?</value>
     <value>Ingaruka</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ingaruka zatoranyijwe zikora uko zatoranyijwe ubutaha Sober cyangwa Mocktail itangiye.</value>
+    <value>Ingaruka zatoranyijwe zikora uko zatoranyijwe ubutaha Sober, Rosemary cyangwa Mocktail itangiye.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fungura ububiko bwa shaders</value>
@@ -10274,7 +10289,7 @@ Gufungura RiShade?</value>
     <value>ReShade ikora muri Sober na Mocktail. Hindura aho umukinnyi akorera ube imwe muri zo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade irafunguye, kandi RiShade na ReShade ntibishobora gukorera hamwe muri Mocktail, bityo ReShade irasimbukwa. Zimya RiShade cyangwa ukoreshe Sober.</value>
+    <value>RiShade irafunguye, kandi RiShade na ReShade ntibishobora gukorera hamwe muri Sober / Mocktail, bityo ReShade irasimbukwa. Zimya RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Guhumeka no gutanga inguzanyo</value>
@@ -11388,5 +11403,170 @@ Gufungura RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ijwi {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ntiyashyizwemo. {1} ishobora gufungura Roblox kuri iyi nshuro, kandi {0} iguma ari yo isanzwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Koresha {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ntiyarangije gutangira ku gihe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Intambwe ya nyuma yarangiye: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Urwego rwa Vulkan {0} ntirwashyizwemo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox iratangira idafite izo ngaruka.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopi ya dosiye y'umwimerere irabikwa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>si igice cya Roblox yashyizwemo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ntifungura dosiye za {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} yashyiriwemo uyu ukoresha</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} yashyizwe muri sisitemu yose</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Indi kopi ya Sober yashyizwemo kandi ntikoreshwa.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Ihindura buri frame ikurikije uko imbeba yawe iheruka kugenda mbere gato y'uko uyibona, bityo kamera igasubiza vuba. Yongera kubaka NVIDIA Reflex 2 ku ikarita ishushanya iyo ari yo yose.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Erekana ubukererwe bwa kamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Yerekana igihe kamera ifata ngo ikurikire imbeba yawe, nta Frame Warp ndetse no hamwe na yo.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ongera muri menu Tangira</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Inzira ngufi z'imikino yawe</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Imikino iri kuri desktop yawe no muri menu Tangira, harimo n'iyometswe uvuye muri Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Inzira ngufi ya {0} yongewe muri menu Tangira yawe.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Abakoresha</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Shakisha abakoresha Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Andika izina ry'ukoresha cyangwa izina rigaragara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kugenzura seriveri</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Seriveri irakora</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Seriveri yuzuye</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Seriveri yafunzwe</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Gusura: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Igihe wakinnye</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Amadosiye: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Imyandikire</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Imideli</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Byasimbuwe</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Gumana ingano y'umwimerere y'ishusho</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Simbuza na verisiyo @2x na @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Iyi dosiye ikeneye dosiye ya {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} na yo ihindura iyi dosiye kandi irusha iyawe.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap isimbuka iyi dosiye mu gutangira kuko Roblox yakwirengagiza cyangwa ikanga kopi yahinduwe.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Amadosiye ya Roblox ntiyabonetse. Tangiza Roblox rimwe ukoresheje Voidstrap, hanyuma uvugurure.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Kwinjira vuba</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ku gikoresho wamaze kwinjiriramo muri Roblox, fungura Quick Sign In muri menu wandike iyi kode, cyangwa usikane ishusho.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Dutegereje ikindi gikoresho cyawe</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Habonetse {0}. Emeza kwinjira ku kindi gikoresho cyawe.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kwinjira byahagaritswe ku kindi gikoresho cyawe.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ibyafashwe</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Uko mbitondeka</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nta byafashwe birahari. Fata amashusho muri Roblox cyangwa ukoresheje clipper ya Voidstrap, videwo zawe zizagaragara hano.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Kwimurira videwo zatoranyijwe mu gatebo k'imyanda? Videwo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Iyi videwo irakoreshwa. Funga porogaramu iyikoresha wongere ugerageze.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Gusiba icyegeranyo {0}? Videwo zacyo ziguma kuri mudasobwa yawe.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Ibirimo</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ubu bwoko bwa dosiye ntibushobora kurebwa mbere.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Hari ishusho zimwe zitashoboye gukururwa, bityo herekanwa udusanduku mu mwanya wazo.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Mpandeshatu: {0:N0}</value>
   </data>
 </root>

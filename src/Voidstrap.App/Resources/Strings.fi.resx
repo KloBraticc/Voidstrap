@@ -2068,29 +2068,8 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Vanhimmat</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Pisimmät vierailut</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nimi, nouseva</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nimi, laskeva</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Kaikki palvelimet</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Julkinen</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Yksityinen</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Varattu</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ei tallennettu</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopioi linkki</value>
@@ -2100,12 +2079,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ei näytettäviä vierailuja.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Tuntematon</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Tarkistettu: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxia ei voitu käynnistää.</value>
@@ -3121,8 +3094,17 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ruutujen generointi V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Lisää generoituja ruutuja oikeiden väliin. Lisää hieman syöteviivettä. Pysähtyy, kun Roblox toimii jo yhtä nopeasti kuin näyttösi.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Sulavampi liike pienellä viiveellä. Rajoittamaton ylittää näyttösi hertsit ja kuormittaa näytönohjainta enemmän.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Päällä</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Päällä + Rajoittamaton</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Näytä generoidut ruudut</value>
@@ -3138,6 +3120,21 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Voimakkuus</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Lievä</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Kohtalainen</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Voimakas</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Täysi</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Pois käytöstä</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simuloi sen sijaan</value>
@@ -3432,6 +3429,24 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Täysi nopeus, kun Roblox on aktiivinen, rajoitettu, kun vaihdat muualle.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Suorittaa Robloxin DirectX 12:lla Windowsin kautta muuttamatta Robloxia. FPS riippuu tietokoneestasi ja voi olla matalampi kuin DirectX 11:llä, joten kokeile molempia.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Tämä tietokone ei voi suorittaa Robloxia DirectX 12:lla. Näytönohjain, sen ajuri tai tämä Windows-versio ei tue sitä.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox kaatui DirectX 12:lla, joten Voidstrap poisti DirectX 12:n käytöstä.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Tietokoneesi kaatui tai siitä katkesi virta, kun Roblox oli käynnissä DirectX 12:lla, joten Voidstrap poisti DirectX 12:n käytöstä.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox käynnistyi ilman DirectX 12:ta, koska VR tai jokin muu tämän tietokoneen asetus vaatii toisen grafiikkatilan.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Edistyneet yleiset</value>
@@ -10133,16 +10148,16 @@ Esimerkki:
     <value>Poista kompositori käytöstä pelaamisen aikana</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Suorittaa RiShaden Vulkan-jälkikäsittelyvarjostimia, syvyystehosteita ja taivas-/säämäärityksiä Mocktailissa koskematta Robloxin varjostimiin.</value>
+    <value>Suorittaa RiShaden Vulkan-jälkikäsittelyvarjostimia, syvyystehosteita ja taivas-/säämäärityksiä Sober / Mocktailissa koskematta Robloxin varjostimiin.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-varjostimet (Mocktail)</value>
+    <value>RiShade-varjostimet</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-jälkikäsittely, syvyystehosteet ja taivas-/säämääritykset Mocktailille.</value>
+    <value>Vulkan-jälkikäsittely, syvyystehosteet ja taivas-/säämääritykset Sober / Mocktailille.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade-laajennus ei tue Soberia. Vaihda pelaajan ajoympäristöksi Mocktail käyttääksesi RiShade-varjostimia.</value>
+    <value>Vaihda pelaajan ajoympäristöksi Sober / Mocktail käyttääksesi RiShade-varjostimia.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Taivas ja sää</value>
@@ -10223,7 +10238,7 @@ Esimerkki:
     <value>Revontulet</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade käyttää Vulkan-varjostinputkeaan Mocktailissa koskematta Robloxin varjostimiin. Soberia ei tueta.
+    <value>RiShade käyttää Vulkan-varjostinputkeaan Sober / Mocktailissa koskematta Robloxin varjostimiin.
 
 Otetaanko RiShade käyttöön?</value>
   </data>
@@ -10540,7 +10555,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>{0} t</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ajaa oikeita ReShade-varjostimia Soberissa ja Mocktailissa Vulkanin kautta, syvyys Robloxin renderöintivaiheista.</value>
+    <value>Ajaa oikeita ReShade-varjostimia Soberissa, Rosemaryssa ja Mocktailissa Vulkanin kautta, syvyys Robloxin renderöintivaiheista.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade kytkeytyy Robloxin Vulkan-renderöintivaiheisiin ja ottaa syvyyspuskurin swapchain-kuvien rinnalla, joten syvyystehosteet toimivat koskematta Robloxin varjostimiin.</value>
@@ -10558,7 +10573,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>Tehosteet</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valitut tehosteet toimivat valintajärjestyksessä Soberin tai Mocktailin seuraavalla käynnistyksellä.</value>
+    <value>Valitut tehosteet toimivat valintajärjestyksessä Soberin, Rosemaryn tai Mocktailin seuraavalla käynnistyksellä.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Avaa varjostinkansio</value>
@@ -10579,7 +10594,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>ReShade toimii Soberissa ja Mocktailissa. Vaihda pelaajan ajoympäristöksi jompikumpi.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade on päällä, eivätkä RiShade ja ReShade voi toimia yhdessä Mocktailissa, joten ReShade ohitetaan. Sammuta RiShade tai käytä Soberia.</value>
+    <value>RiShade on päällä, eivätkä RiShade ja ReShade voi toimia yhdessä Sober / Mocktailissa, joten ReShade ohitetaan. Sammuta RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiraatiota ja krediittejä</value>
@@ -11693,5 +11708,170 @@ Otetaanko RiShade käyttöön?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Äänenvoimakkuus {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ei ole asennettuna. {1} voi avata Robloxin tällä kertaa, ja {0} pysyy oletuksena.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Käytä: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ei käynnistynyt ajoissa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Viimeisin valmis vaihe: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-kerrosta {0} ei ole asennettu.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox käynnistyy ilman näitä tehosteita.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Alkuperäisen tiedoston kopio säilytetään.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ei kuulu asennettuun Robloxiin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ei lataa {0}-tiedostoja</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} on asennettu tälle käyttäjälle</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} on asennettu koko järjestelmään</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Toinen Sober-kopio on asennettuna, eikä sitä käytetä.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Kääntää jokaisen ruudun viimeisimmän hiiren liikkeesi mukaan juuri ennen kuin näet sen, joten kamera reagoi nopeammin. Toteuttaa NVIDIA Reflex 2:n uudelleen kaikille näytönohjaimille.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Näytä kameran viive</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Näyttää, kuinka kauan kameralla kestää seurata hiirtäsi ilman Frame Warpia ja sen kanssa.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Lisää Käynnistä-valikkoon</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Pelisi pikakuvakkeet</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Pelit työpöydälläsi ja Käynnistä-valikossa, myös Robloxista kiinnitetyt.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Kohteen {0} pikakuvake lisättiin Käynnistä-valikkoon.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Käyttäjät</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Hae Roblox käyttäjiä</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Kirjoita käyttäjänimi tai näyttönimi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Tarkistetaan palvelinta</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Palvelin käynnissä</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Palvelin täynnä</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Palvelin suljettu</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Käynnit: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Peliaika</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Tiedostot: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fontit</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mallit</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Korvatut</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Säilytä kuvan alkuperäinen koko</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Korvaa myös @2x- ja @3x-versiot</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Tämä tiedosto tarvitsee {0}-tiedoston.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modi {0} muuttaa myös tätä tiedostoa ja ohittaa sinun versiosi.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ohittaa tämän tiedoston käynnistyksessä, koska Roblox ei huomioisi muutettua kopiota tai hylkäisi sen.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Robloxin tiedostoja ei löytynyt. Käynnistä Roblox kerran Voidstrapin kautta ja päivitä.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Pikakirjautuminen</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Avaa laitteella, jolla olet jo kirjautunut Robloxiin, valikosta Quick Sign In ja anna tämä koodi tai skannaa kuva.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Odotetaan toista laitettasi</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Löytyi {0}. Vahvista kirjautuminen toisella laitteellasi.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kirjautuminen peruttiin toisella laitteellasi.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Tallenteet</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Oma järjestys</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ei vielä tallenteita. Tallenna Robloxissa tai Voidstrapin klipperillä, niin videosi näkyvät täällä.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Siirretäänkö valitut videot roskakoriin? Videot: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Tämä video on käytössä. Sulje sitä käyttävä ohjelma ja yritä uudelleen.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Poistetaanko kokoelma {0}? Sen videot jäävät tietokoneellesi.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Sisältö</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Tälle tiedostotyypille ei ole esikatselua.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Joitakin muotoja ei voitu ladata, joten niiden tilalla näytetään laatikoita.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Kolmiot: {0:N0}</value>
   </data>
 </root>

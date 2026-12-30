@@ -1984,29 +1984,8 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ഏറ്റവും പഴയത്</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ഏറ്റവും ദൈർഘ്യമേറിയ സന്ദർശനങ്ങൾ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>പേര്, ആരോഹണം</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>പേര്, അവരോഹണം</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>എല്ലാ സെർവറുകളും</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>പൊതു</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>സ്വകാര്യം</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>സംവരണം ചെയ്തു</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>രേഖപ്പെടുത്തിയിട്ടില്ല</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ലിങ്ക് പകർത്തുക</value>
@@ -2016,12 +1995,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>കാണിക്കാൻ സന്ദർശനങ്ങളൊന്നുമില്ല.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>അജ്ഞാതം</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>പരിശോധിച്ചത്: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxസമാരംഭിക്കാനായില്ല.</value>
@@ -2911,8 +2884,17 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ഫ്രെയിം ജനറേഷൻ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>യഥാർത്ഥമായവയ്ക്കിടയിൽ സൃഷ്ടിച്ച ഫ്രെയിമുകൾ ചേർക്കുന്നു. ഒരു ചെറിയ ഇൻപുട്ട് കാലതാമസം ചേർക്കുന്നു. Roblox ഇതിനകം നിങ്ങളുടെ സ്ക്രീനിന്റെ അത്ര വേഗത്തിൽ പ്രവർത്തിക്കുമ്പോൾ ഇത് താൽക്കാലികമായി നിർത്തുന്നു.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>അൽപ്പം കാലതാമസത്തോടെ കൂടുതൽ സുഗമമായ ചലനം. പരിധിയില്ലാത്തത് നിങ്ങളുടെ സ്ക്രീനിന്റെ Hz കടന്നുപോകുകയും കൂടുതൽ GPU ഉപയോഗിക്കുകയും ചെയ്യുന്നു.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ഓഫ്</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ഓൺ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ഓൺ + പരിധിയില്ലാത്തത്</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>സൃഷ്ടിച്ച ഫ്രെയിമുകൾ കാണിക്കുക</value>
@@ -2928,6 +2910,21 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ശക്തി</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>നേരിയത്</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>മിതമായത്</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ശക്തമായത്</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>പൂർണ്ണം</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>അപ്രാപ്തമാക്കി</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>പകരം അനുകരിക്കുക</value>
@@ -3222,6 +3219,24 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ഫോക്കസ് ചെയ്തിരിക്കുമ്പോൾ പൂർണ്ണ വേഗത, നിങ്ങളെ ടാബ് ചെയ്യുമ്പോൾ ത്രോട്ടിൽ ചെയ്യുന്നു.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox മാറ്റാതെ തന്നെ Windows വഴി അതിനെ DirectX 12 ൽ പ്രവർത്തിപ്പിക്കുന്നു. FPS നിങ്ങളുടെ പിസിയെ ആശ്രയിച്ചിരിക്കും, DirectX 11 നെക്കാൾ കുറവാകാനും ഇടയുണ്ട്, അതിനാൽ രണ്ടും പരീക്ഷിക്കുക.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ഈ പിസിക്ക് Roblox DirectX 12 ൽ പ്രവർത്തിപ്പിക്കാൻ കഴിയില്ല. ഗ്രാഫിക്സ് കാർഡോ അതിന്റെ ഡ്രൈവറോ ഈ Windows പതിപ്പോ ഇതിനെ പിന്തുണയ്ക്കുന്നില്ല.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 ൽ Roblox ക്രാഷായി, അതിനാൽ Voidstrap DirectX 12 ഓഫാക്കി.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>DirectX 12 ൽ Roblox പ്രവർത്തിക്കുമ്പോൾ നിങ്ങളുടെ പിസി ക്രാഷാകുകയോ വൈദ്യുതി നിലയ്ക്കുകയോ ചെയ്തു, അതിനാൽ Voidstrap DirectX 12 ഓഫാക്കി.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR നോ ഈ പിസിയിലെ മറ്റൊരു ക്രമീകരണത്തിനോ വ്യത്യസ്തമായ ഗ്രാഫിക്സ് മോഡ് ആവശ്യമുള്ളതിനാൽ Roblox DirectX 12 ഇല്ലാതെ ആരംഭിച്ചു.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>അഡ്വാൻസ്ഡ് ജനറൽ</value>
@@ -9828,16 +9843,16 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>പ്ലേ ചെയ്യുമ്പോൾ കമ്പോസിറ്റർ പ്രവർത്തനരഹിതമാക്കുക</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Mocktail-ൽ RiShade Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ് ഷേഡറുകൾ, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ എന്നിവ പ്രവർത്തിപ്പിക്കുന്നു.</value>
+    <value>Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Sober / Mocktail-ൽ RiShade Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ് ഷേഡറുകൾ, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ എന്നിവ പ്രവർത്തിപ്പിക്കുന്നു.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ഷേഡറുകൾ (Mocktail)</value>
+    <value>RiShade ഷേഡറുകൾ</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail-നായുള്ള Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ്, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ.</value>
+    <value>Sober / Mocktail-നായുള്ള Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ്, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade എക്സ്റ്റൻഷൻ Sober പിന്തുണയ്ക്കുന്നില്ല. RiShade ഷേഡറുകൾ ഉപയോഗിക്കാൻ പ്ലേയർ റൺടൈം Mocktail ആയി മാറ്റുക.</value>
+    <value>RiShade ഷേഡറുകൾ ഉപയോഗിക്കാൻ പ്ലേയർ റൺടൈം Sober / Mocktail ആയി മാറ്റുക.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ആകാശവും കാലാവസ്ഥയും</value>
@@ -9918,7 +9933,7 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>ധ്രുവദീപ്തി</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Mocktail-ൽ അതിന്റെ Vulkan ഷേഡർ പൈപ്പ്‌ലൈൻ ഉപയോഗിക്കുന്നു. Sober പിന്തുണയ്ക്കുന്നില്ല.
+    <value>RiShade, Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Sober / Mocktail-ൽ അതിന്റെ Vulkan ഷേഡർ പൈപ്പ്‌ലൈൻ ഉപയോഗിക്കുന്നു.
 
 RiShade ഓണാക്കണോ?</value>
   </data>
@@ -10235,7 +10250,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>{0}മ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober-ലും Mocktail-ലും Vulkan വഴി യഥാർത്ഥ ReShade ഷേഡറുകൾ പ്രവർത്തിപ്പിക്കുന്നു, Roblox-ന്റെ റെൻഡർ പാസുകളിൽ നിന്ന് ആഴം എടുത്ത്.</value>
+    <value>Sober-ലും Rosemary-ലും Mocktail-ലും Vulkan വഴി യഥാർത്ഥ ReShade ഷേഡറുകൾ പ്രവർത്തിപ്പിക്കുന്നു, Roblox-ന്റെ റെൻഡർ പാസുകളിൽ നിന്ന് ആഴം എടുത്ത്.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-ന്റെ Vulkan റെൻഡർ പാസുകളിൽ ബന്ധിച്ച് swapchain ചിത്രങ്ങളോടൊപ്പം ഡെപ്ത് ബഫർ എടുക്കുന്നു, അതിനാൽ Roblox ഷേഡറുകളിൽ തൊടാതെ ആഴ ഇഫക്റ്റുകൾ പ്രവർത്തിക്കുന്നു.</value>
@@ -10253,7 +10268,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>ഇഫക്റ്റുകൾ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>തിരഞ്ഞെടുത്ത ഇഫക്റ്റുകൾ Sober അല്ലെങ്കിൽ Mocktail അടുത്ത തവണ തുടങ്ങുമ്പോൾ തിരഞ്ഞെടുത്ത ക്രമത്തിൽ പ്രവർത്തിക്കുന്നു.</value>
+    <value>തിരഞ്ഞെടുത്ത ഇഫക്റ്റുകൾ Sober, Rosemary അല്ലെങ്കിൽ Mocktail അടുത്ത തവണ തുടങ്ങുമ്പോൾ തിരഞ്ഞെടുത്ത ക്രമത്തിൽ പ്രവർത്തിക്കുന്നു.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ഷേഡർ ഫോൾഡർ തുറക്കുക</value>
@@ -10274,7 +10289,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>ReShade Sober-ലും Mocktail-ലും പ്രവർത്തിക്കുന്നു. പ്ലേയർ റൺടൈം അവയിലൊന്നിലേക്ക് മാറ്റുക.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ഓണാണ്, RiShade-ഉം ReShade-ഉം Mocktail-ൽ ഒരുമിച്ച് പ്രവർത്തിക്കില്ല, അതിനാൽ ReShade ഒഴിവാക്കി. RiShade ഓഫാക്കുക അല്ലെങ്കിൽ Sober ഉപയോഗിക്കുക.</value>
+    <value>RiShade ഓണാണ്, RiShade-ഉം ReShade-ഉം Sober / Mocktail-ൽ ഒരുമിച്ച് പ്രവർത്തിക്കില്ല, അതിനാൽ ReShade ഒഴിവാക്കി. RiShade ഓഫാക്കുക.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>പ്രചോദനവും ക്രെഡിറ്റുകളും</value>
@@ -11388,5 +11403,170 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>വോളിയം {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. ഇത്തവണ {1} ഉപയോഗിച്ച് Roblox തുറക്കാം, {0} നിങ്ങളുടെ ഡിഫോൾട്ടായി തുടരും.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ഉപയോഗിക്കുക</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail കൃത്യസമയത്ത് ആരംഭിച്ചില്ല.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>അവസാനം പൂർത്തിയായ ഘട്ടം: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan ലെയർ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>ആ ഇഫക്റ്റുകളില്ലാതെ Roblox ആരംഭിക്കും.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>യഥാർത്ഥ ഫയലിന്റെ ഒരു പകർപ്പ് സൂക്ഷിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ഇൻസ്റ്റാൾ ചെയ്ത Roblox-ന്റെ ഭാഗമല്ല</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ഫയലുകൾ ലോഡ് ചെയ്യുന്നില്ല</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ഈ ഉപയോക്താവിനായി ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} മുഴുവൻ സിസ്റ്റത്തിനുമായി ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-ന്റെ മറ്റൊരു പകർപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്, അത് ഉപയോഗിക്കുന്നില്ല.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>നിങ്ങൾ കാണുന്നതിന് തൊട്ടുമുമ്പ് ഓരോ ഫ്രെയിമും നിങ്ങളുടെ ഏറ്റവും പുതിയ മൗസ് ചലനത്തിനനുസരിച്ച് തിരിക്കുന്നു, അതിനാൽ ക്യാമറ വേഗത്തിൽ പ്രതികരിക്കുന്നു. എല്ലാ ഗ്രാഫിക്സ് കാർഡുകൾക്കുമായി NVIDIA Reflex 2 പുനഃസൃഷ്ടിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ക്യാമറയുടെ കാലതാമസം കാണിക്കുക</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Frame Warp ഇല്ലാതെയും ഉള്ളപ്പോഴും ക്യാമറ നിങ്ങളുടെ മൗസിനെ പിന്തുടരാൻ എത്ര സമയമെടുക്കുന്നുവെന്ന് കാണിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ആരംഭ മെനുവിലേക്ക് ചേർക്കുക</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>നിങ്ങളുടെ ഗെയിം കുറുക്കുവഴികൾ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>നിങ്ങളുടെ ഡെസ്ക്ടോപ്പിലും ആരംഭ മെനുവിലുമുള്ള ഗെയിമുകൾ, Roblox ൽ നിന്ന് പിൻ ചെയ്തവ ഉൾപ്പെടെ.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} എന്നതിനുള്ള കുറുക്കുവഴി നിങ്ങളുടെ ആരംഭ മെനുവിൽ ചേർത്തു.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ഉപയോക്താക്കൾ</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ഉപയോക്താക്കളെ തിരയുക</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ഒരു ഉപയോക്തൃനാമമോ പ്രദർശന നാമമോ ടൈപ്പ് ചെയ്യുക</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>സെർവർ പരിശോധിക്കുന്നു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>സെർവർ പ്രവർത്തിക്കുന്നു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>സെർവർ നിറഞ്ഞു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>സെർവർ അടച്ചു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>സന്ദർശനങ്ങൾ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>കളിച്ച സമയം</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ഫയലുകൾ: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ഫോണ്ടുകൾ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>മോഡലുകൾ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>മാറ്റിയവ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ചിത്രത്തിന്റെ യഥാർത്ഥ വലുപ്പം നിലനിർത്തുക</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x, @3x പതിപ്പുകളും മാറ്റുക</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ഈ ഫയലിന് ഒരു {0} ഫയൽ വേണം.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} എന്ന മോഡും ഈ ഫയൽ മാറ്റുന്നു, അത് നിങ്ങളുടെ പതിപ്പിനെ മറികടക്കുന്നു.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>മാറ്റം വരുത്തിയ പകർപ്പ് Roblox അവഗണിക്കുകയോ നിരസിക്കുകയോ ചെയ്യുന്നതിനാൽ Voidstrap തുടങ്ങുമ്പോൾ ഈ ഫയൽ ഒഴിവാക്കുന്നു.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ഫയലുകൾ കണ്ടെത്തിയില്ല. Voidstrap വഴി ഒരിക്കൽ Roblox തുടങ്ങുക, എന്നിട്ട് പുതുക്കുക.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ദ്രുത സൈൻ ഇൻ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>നിങ്ങൾ ഇതിനകം Roblox ൽ സൈൻ ഇൻ ചെയ്ത ഉപകരണത്തിൽ, മെനുവിൽ Quick Sign In തുറന്ന് ഈ കോഡ് നൽകുക, അല്ലെങ്കിൽ ചിത്രം സ്കാൻ ചെയ്യുക.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിനായി കാത്തിരിക്കുന്നു</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} കണ്ടെത്തി. നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിൽ സൈൻ ഇൻ സ്ഥിരീകരിക്കുക.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിൽ സൈൻ ഇൻ റദ്ദാക്കി.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>റെക്കോർഡിംഗുകൾ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>എന്റെ ക്രമം</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ഇതുവരെ റെക്കോർഡിംഗുകളില്ല. Roblox ലോ Voidstrap ക്ലിപ്പർ ഉപയോഗിച്ചോ റെക്കോർഡ് ചെയ്യുക, നിങ്ങളുടെ വീഡിയോകൾ ഇവിടെ കാണാം.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത വീഡിയോകൾ റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റണോ? വീഡിയോകൾ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ഈ വീഡിയോ ഉപയോഗത്തിലാണ്. അത് ഉപയോഗിക്കുന്ന പ്രോഗ്രാം അടച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} ശേഖരം ഇല്ലാതാക്കണോ? അതിലെ വീഡിയോകൾ നിങ്ങളുടെ പിസിയിൽ തുടരും.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ഉള്ളടക്കം</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ഈ തരം ഫയലിന് പ്രിവ്യൂ ഇല്ല.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ചില രൂപങ്ങൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല, അതിനാൽ പകരം പെട്ടികൾ കാണിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ത്രികോണങ്ങൾ: {0:N0}</value>
   </data>
 </root>

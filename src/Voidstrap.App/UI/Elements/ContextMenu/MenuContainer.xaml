@@ -188,7 +188,22 @@
           </Grid>
         </HeaderedItemsControl.Header>
         <MenuItem Name="FrameGenMenuItem" Header="{resources:Loc Ui_Misc2_FrameGeneration}" IsCheckable="True" Click="FrameGenMenuItem_Click" />
+        <MenuItem Name="FrameGenUnlimitedMenuItem" Header="{resources:Loc Ui_Mods_FrameGeneration_Unlimited}" IsCheckable="True" Click="FrameGenUnlimitedMenuItem_Click" />
         <MenuItem Name="FrameGenOverlayMenuItem" Header="{resources:Loc Ui_Misc2_GeneratedFramesOverlay}" IsCheckable="True" Click="FrameGenOverlayMenuItem_Click" />
+      </MenuItem>
+      <MenuItem Name="FrameWarpParentMenuItem" Visibility="Collapsed">
+        <HeaderedItemsControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="Flash24" FontSize="18" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Mods_FrameWarp}" />
+          </Grid>
+        </HeaderedItemsControl.Header>
+        <MenuItem Name="FrameWarpMenuItem" Header="{resources:Loc Ui_Mods_FrameWarp}" IsCheckable="True" Click="FrameWarpMenuItem_Click" />
+        <MenuItem Name="FrameWarpOverlayMenuItem" Header="{resources:Loc Ui_Mods_ShowCameraLatency}" IsCheckable="True" Click="FrameWarpOverlayMenuItem_Click" />
       </MenuItem>
       <MenuItem Name="SpotifyParentMenuItem" Visibility="Collapsed">
         <HeaderedItemsControl.Header>
@@ -238,6 +253,18 @@
         </HeaderedItemsControl.Header>
       </MenuItem>
       <Separator />
+      <MenuItem Name="SettingsMenuItem" Visibility="Collapsed" Click="SettingsMenuItem_Click">
+        <HeaderedItemsControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="Settings24" FontSize="18" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Menu_Title}" />
+          </Grid>
+        </HeaderedItemsControl.Header>
+      </MenuItem>
       <MenuItem Click="CloseRobloxMenuItem_Click">
         <HeaderedItemsControl.Header>
           <Grid>

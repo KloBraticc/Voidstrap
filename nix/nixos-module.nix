@@ -31,7 +31,7 @@ in
     openRobloxLinks = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Open roblox:// and voidstrap:// links from the browser with Voidstrap.";
+      description = "Open roblox:// and voidstrap:// links from the browser with Voidstrap. The existing handler is kept when this is off.";
     };
   };
 
@@ -47,6 +47,8 @@ in
       extraPortals = lib.mkDefault [ pkgs.xdg-desktop-portal-gtk ];
       config.common.default = lib.mkDefault "*";
     };
+
+    environment.sessionVariables = lib.mkIf (!cfg.openRobloxLinks) { VOIDSTRAP_KEEP_LINK_HANDLERS = "1"; };
 
     xdg.mime.defaultApplications = lib.mkIf cfg.openRobloxLinks (lib.genAttrs schemes (_: desktopEntry));
   };

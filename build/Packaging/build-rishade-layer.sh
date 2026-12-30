@@ -50,6 +50,6 @@ for src in "${CPP_FILES[@]}"; do
   OBJS+=("$OBJDIR/$base.o")
 done
 
-"$CXX_COMPILER" -shared -fPIC -static-libstdc++ -static-libgcc -Wl,--build-id=none -o "$OUTPUT.tmp" "${OBJS[@]}" -lpthread -lz || { echo "rishade_layer: link failed"; rm -f "$OUTPUT.tmp"; exit 0; }
+"$CXX_COMPILER" -shared -fPIC -static-libstdc++ -static-libgcc -Wl,--build-id=none -Wl,-z,nodelete -o "$OUTPUT.tmp" "${OBJS[@]}" -lpthread -lz || { echo "rishade_layer: link failed"; rm -f "$OUTPUT.tmp"; exit 0; }
 mv -f "$OUTPUT.tmp" "$OUTPUT"
 echo "rishade_layer: built $(basename "$OUTPUT") for $RID"
