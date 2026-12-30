@@ -11800,4 +11800,16 @@ Activezi RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Ștergi colecția {0}? Videoclipurile ei rămân pe PC-ul tău.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Conținut</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Acest tip de fișier nu are previzualizare.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Unele forme nu au putut fi descărcate, așa că în locul lor sunt afișate cutii.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triunghiuri: {0:N0}</value>
+  </data>
 </root>

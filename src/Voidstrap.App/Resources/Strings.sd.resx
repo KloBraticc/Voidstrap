@@ -11494,4 +11494,16 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>مجموعو {0} حذف ڪجي؟ ان جون وڊيوز توهان جي ڪمپيوٽر تي رهنديون.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>مواد</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>هن قسم جي فائل جو ڪو به پيش نظارو ناهي.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ڪجهه شڪليون ڊائون لوڊ نه ٿي سگهيون، تنهن ڪري انهن جي جاءِ تي دٻا ڏيکاريا ويا آهن.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ٽڪنڊا: {0:N0}</value>
+  </data>
 </root>

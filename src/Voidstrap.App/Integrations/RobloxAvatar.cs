@@ -128,7 +128,7 @@ internal static partial class RobloxAvatar
 
     private static readonly ConcurrentDictionary<long, byte[]> AssetCache = new();
 
-    private static readonly ConcurrentDictionary<long, bool> RefusedAssets = new();
+    private static readonly ConcurrentDictionary<(long Id, bool HasLogin), bool> RefusedAssets = new();
 
     private static readonly Lock SceneGate = new();
 
@@ -628,7 +628,7 @@ internal static partial class RobloxAvatar
         const string LOG_IDENT = "RobloxAvatar::DownloadAssetAsync";
         if (AssetCache.TryGetValue(id, out byte[]? cached))
             return cached;
-        if (RefusedAssets.ContainsKey(id))
+        if (RefusedAssets.ContainsKey((id, !string.IsNullOrEmpty(cookie))))
             return null;
         string number = id.ToString(CultureInfo.InvariantCulture);
         string cachePath = AssetPath(number);
@@ -659,7 +659,7 @@ internal static partial class RobloxAvatar
             (byte[]? bytes, string? problem) = await TryFetchAssetAsync(id, cookie, token);
             if (bytes != null)
                 return bytes;
-            if (RefusedAssets.ContainsKey(id) || attempt == AssetRetryDelaysMs.Length)
+            if (RefusedAssets.ContainsKey((id, !string.IsNullOrEmpty(cookie))) || attempt == AssetRetryDelaysMs.Length)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "Asset " + id.ToString(CultureInfo.InvariantCulture) + " could not be downloaded: " + problem);
                 return null;
@@ -686,7 +686,7 @@ internal static partial class RobloxAvatar
         if (location == null)
         {
             if (refused)
-                RefusedAssets[id] = true;
+                RefusedAssets[(id, !string.IsNullOrEmpty(cookie))] = true;
             return (null, "it has no download location");
         }
         using CancellationTokenSource limit = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -811,7 +811,7 @@ internal static partial class RobloxAvatar
                 byte[]? bytes = await DownloadAssetAsync(id, cookie, inner);
                 if (bytes != null)
                     return bytes;
-                if (!RefusedAssets.ContainsKey(id))
+                if (!RefusedAssets.ContainsKey((id, !string.IsNullOrEmpty(cookie))))
                     complete = false;
                 if (!animations.Contains(id))
                     itemMissing = true;

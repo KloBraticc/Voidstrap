@@ -11494,4 +11494,16 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Да се избрише колекцијата {0}? Нејзините видеа остануваат на твојот компјутер.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Содржина</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Овој тип датотека нема преглед.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Некои форми не можеа да се преземат, па наместо нив се прикажуваат кутии.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Триаголници: {0:N0}</value>
+  </data>
 </root>

@@ -11494,4 +11494,16 @@ Virkja RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Eyða safninu {0}? Myndböndin verða áfram á tölvunni þinni.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Innihald</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Engin forskoðun er til fyrir þessa skráargerð.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Ekki tókst að sækja sum form, svo kassar eru sýndir í staðinn.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Þríhyrningar: {0:N0}</value>
+  </data>
 </root>

@@ -11493,4 +11493,16 @@ Aktivér RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Slet samlingen {0}? Dens videoer bliver på din pc.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Indhold</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Denne filtype har ingen forhåndsvisning.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Nogle former kunne ikke hentes, så der vises kasser i stedet.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trekanter: {0:N0}</value>
+  </data>
 </root>

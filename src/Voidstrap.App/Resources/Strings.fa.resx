@@ -11799,4 +11799,16 @@ RiShade فعال شود؟</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>مجموعه {0} حذف شود؟ ویدیوهای آن روی رایانه شما می‌مانند.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>محتوا</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>این نوع فایل پیش‌نمایش ندارد.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>بعضی شکل‌ها دانلود نشدند، برای همین به جای آن‌ها جعبه نشان داده می‌شود.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>مثلث‌ها: {0:N0}</value>
+  </data>
 </root>

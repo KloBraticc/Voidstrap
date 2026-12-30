@@ -11494,4 +11494,16 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Ջնջե՞լ {0} հավաքածուն։ Դրա տեսանյութերը կմնան ձեր համակարգչում։</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Բովանդակություն</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Այս տեսակի ֆայլը նախադիտում չունի։</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Որոշ ձևեր հնարավոր չեղավ ներբեռնել, ուստի դրանց փոխարեն ցուցադրվում են տուփեր։</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Եռանկյուններ՝ {0:N0}</value>
+  </data>
 </root>

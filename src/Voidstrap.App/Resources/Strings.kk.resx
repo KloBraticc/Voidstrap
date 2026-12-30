@@ -11496,4 +11496,16 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} жинағын жою керек пе? Бейнелері компьютеріңізде қалады.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Мазмұны</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Бұл файл түрінің алдын ала көрінісі жоқ.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Кейбір пішіндерді жүктеп алу мүмкін болмады, сондықтан олардың орнына қораптар көрсетіледі.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Үшбұрыштар: {0:N0}</value>
+  </data>
 </root>

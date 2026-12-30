@@ -75,7 +75,7 @@ internal static partial class AvatarAssembler
 
     private static readonly string[] RigFiles = ["characterR15DynamicHeadV2.rbxm", "characterR15.rbxm"];
 
-    private static readonly string[] MeshKeys = ["MeshId", "MeshID", "MeshContent"];
+    internal static readonly string[] MeshKeys = ["MeshId", "MeshID", "MeshContent"];
 
     private static readonly string[] TextureKeys = ["TextureID", "TextureId", "TextureContent"];
 
@@ -232,7 +232,7 @@ internal static partial class AvatarAssembler
         return name == "scale" && (result.X <= 0 || result.Y <= 0 || result.Z <= 0) ? new Vector3D(1, 1, 1) : result;
     }
 
-    private static string? FirstValue(RbxmInstance instance, string[] keys)
+    internal static string? FirstValue(RbxmInstance instance, string[] keys)
     {
         foreach (string key in keys)
             if (instance.Strings.TryGetValue(key, out string? value) && value.Length > 0)
@@ -240,7 +240,7 @@ internal static partial class AvatarAssembler
         return null;
     }
 
-    private static Vector3D MeshScale(RbxmInstance part) =>
+    internal static Vector3D MeshScale(RbxmInstance part) =>
         part.Vectors.TryGetValue("size", out Vector3D size) && part.Vectors.TryGetValue("InitialSize", out Vector3D initial) && initial.X > 1e-6 && initial.Y > 1e-6 && initial.Z > 1e-6
             ? new Vector3D(size.X / initial.X, size.Y / initial.Y, size.Z / initial.Z)
             : new Vector3D(1, 1, 1);
@@ -660,7 +660,7 @@ internal static partial class AvatarAssembler
         return normals;
     }
 
-    private static TexturedMesh ReadMesh(byte[] bytes) => ParsedMeshes.GetValue(bytes, data => new Lazy<TexturedMesh>(() => MeshParser.ParseTextured(data))).Value;
+    internal static TexturedMesh ReadMesh(byte[] bytes) => ParsedMeshes.GetValue(bytes, data => new Lazy<TexturedMesh>(() => MeshParser.ParseTextured(data))).Value;
 
     private static AvatarTexture? ReadTexture(byte[]? bytes) =>
         bytes == null || bytes.Length > MaxTextureBytes ? null : ParsedTextures.GetValue(bytes, data => new Lazy<AvatarTexture?>(() => Composite(data, null))).Value;
@@ -710,7 +710,7 @@ internal static partial class AvatarAssembler
         return Task.WhenAll(state.Assets.Select(asset => Task.Run(() => Load(asset), token)));
     }
 
-    private static string? TextureUri(RbxmInstance part) =>
+    internal static string? TextureUri(RbxmInstance part) =>
         (part.Children.FirstOrDefault(c => c.ClassName == "SurfaceAppearance") is RbxmInstance surface ? FirstValue(surface, SurfaceKeys) : null) ?? FirstValue(part, TextureKeys);
 
     private static async Task<Dictionary<string, AvatarClothing.Picture?>> LoadClothingAsync(
@@ -791,7 +791,7 @@ internal static partial class AvatarAssembler
         return AvatarTexture.Create(pixels, width, height);
     }
 
-    private static async Task<byte[]?> ResolveAsync(string? uri, string content, Func<long, CancellationToken, Task<byte[]?>> fetchAsset, CancellationToken token)
+    internal static async Task<byte[]?> ResolveAsync(string? uri, string content, Func<long, CancellationToken, Task<byte[]?>> fetchAsset, CancellationToken token)
     {
         if (string.IsNullOrWhiteSpace(uri))
             return null;

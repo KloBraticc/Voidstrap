@@ -11493,4 +11493,16 @@ RiShade açylsynmy?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} ýygyndysy pozulsynmy? Wideolary kompýuteriňizde galar.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Mazmuny</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Bu görnüşli faýlyň öňünden görnüşi ýok.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Käbir şekilleri ýükläp bolmady, şonuň üçin olaryň ýerine gutular görkezilýär.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Üçburçluklar: {0:N0}</value>
+  </data>
 </root>

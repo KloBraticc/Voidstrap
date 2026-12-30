@@ -11494,4 +11494,16 @@ Zapnúť RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Odstrániť kolekciu {0}? Jej videá zostanú vo vašom počítači.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Obsah</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Tento typ súboru nemá náhľad.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Niektoré tvary sa nepodarilo stiahnuť, preto sa namiesto nich zobrazujú kvádre.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trojuholníky: {0:N0}</value>
+  </data>
 </root>

@@ -11495,4 +11495,16 @@ Enable RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Delete the collection {0}? Its videos stay on your PC.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>This file type has no preview.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Some shapes could not be downloaded, so boxes are shown instead.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangles: {0:N0}</value>
+  </data>
 </root>

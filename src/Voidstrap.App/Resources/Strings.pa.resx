@@ -11494,4 +11494,16 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>ਸੰਗ੍ਰਹਿ {0} ਮਿਟਾਉਣਾ ਹੈ? ਇਸ ਦੀਆਂ ਵੀਡੀਓ ਤੁਹਾਡੇ ਪੀਸੀ ਤੇ ਰਹਿਣਗੀਆਂ।</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ਸਮੱਗਰੀ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ਇਸ ਕਿਸਮ ਦੀ ਫਾਈਲ ਦੀ ਕੋਈ ਝਲਕ ਨਹੀਂ ਹੈ।</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ਕੁਝ ਆਕਾਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ, ਇਸ ਲਈ ਉਹਨਾਂ ਦੀ ਥਾਂ ਡੱਬੇ ਦਿਖਾਏ ਗਏ ਹਨ।</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ਤਿਕੋਣ: {0:N0}</value>
+  </data>
 </root>

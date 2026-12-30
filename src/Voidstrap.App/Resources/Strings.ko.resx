@@ -11800,4 +11800,16 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} 모음을 삭제하시겠습니까? 동영상은 PC에 남아 있습니다.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>내용</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>이 파일 형식은 미리 볼 수 없습니다.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>일부 모양을 다운로드하지 못해 대신 상자로 표시합니다.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>삼각형: {0:N0}</value>
+  </data>
 </root>

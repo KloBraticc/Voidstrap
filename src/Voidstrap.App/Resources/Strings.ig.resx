@@ -11488,4 +11488,16 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Hichapụ nchịkọta {0}? Vidiyo ya na-anọ na kọmputa gị.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Ọdịnaya</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ụdị faịlụ a enweghị nlele.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Enweghị ike ibudata ụfọdụ ụdịdị, ya mere a na-egosi igbe n'ọnọdụ ha.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangul: {0:N0}</value>
+  </data>
 </root>

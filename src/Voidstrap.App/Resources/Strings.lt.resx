@@ -11800,4 +11800,16 @@ Pavyzdys:
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Ištrinti kolekciją {0}? Jos vaizdo įrašai lieka jūsų kompiuteryje.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Turinys</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Šio tipo failas neturi peržiūros.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Kai kurių formų nepavyko atsisiųsti, todėl vietoj jų rodomos dėžutės.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trikampiai: {0:N0}</value>
+  </data>
 </root>

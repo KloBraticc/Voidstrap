@@ -11494,4 +11494,16 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} ಸಂಗ್ರಹವನ್ನು ಅಳಿಸಬೇಕೇ? ಅದರ ವೀಡಿಯೊಗಳು ನಿಮ್ಮ ಪಿಸಿಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ವಿಷಯಗಳು</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ಈ ರೀತಿಯ ಫೈಲ್‌ಗೆ ಪೂರ್ವವೀಕ್ಷಣೆ ಇಲ್ಲ.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ಕೆಲವು ಆಕಾರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವುಗಳ ಬದಲು ಪೆಟ್ಟಿಗೆಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ತ್ರಿಕೋನಗಳು: {0:N0}</value>
+  </data>
 </root>

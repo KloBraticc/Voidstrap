@@ -11798,4 +11798,16 @@ I-enable ang RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Burahin ang koleksyong {0}? Mananatili sa PC mo ang mga video nito.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Nilalaman</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Walang preview ang ganitong uri ng file.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>May ilang hugis na hindi na-download, kaya mga kahon ang ipinapakita sa halip.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Mga tatsulok: {0:N0}</value>
+  </data>
 </root>

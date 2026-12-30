@@ -11494,4 +11494,16 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} ശേഖരം ഇല്ലാതാക്കണോ? അതിലെ വീഡിയോകൾ നിങ്ങളുടെ പിസിയിൽ തുടരും.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ഉള്ളടക്കം</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ഈ തരം ഫയലിന് പ്രിവ്യൂ ഇല്ല.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ചില രൂപങ്ങൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല, അതിനാൽ പകരം പെട്ടികൾ കാണിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ത്രികോണങ്ങൾ: {0:N0}</value>
+  </data>
 </root>

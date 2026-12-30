@@ -11489,4 +11489,16 @@ Bulela RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Hlakola pokello ea {0}? Livideo tsa eona li sala khomphuteng ea hau.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Dikahare</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Mofuta ona wa faele ha o na ponelopele.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Dibopeho tse ding di sitilwe ho jarollwa, kahoo ho bontshwa mabokose sebakeng sa tsona.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Dikgutlotharo: {0:N0}</value>
+  </data>
 </root>

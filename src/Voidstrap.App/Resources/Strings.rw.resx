@@ -11494,4 +11494,16 @@ Gufungura RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Gusiba icyegeranyo {0}? Videwo zacyo ziguma kuri mudasobwa yawe.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Ibirimo</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ubu bwoko bwa dosiye ntibushobora kurebwa mbere.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Hari ishusho zimwe zitashoboye gukururwa, bityo herekanwa udusanduku mu mwanya wazo.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Mpandeshatu: {0:N0}</value>
+  </data>
 </root>

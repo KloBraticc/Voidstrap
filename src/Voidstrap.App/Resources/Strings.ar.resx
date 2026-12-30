@@ -11799,4 +11799,16 @@
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>هل تريد حذف المجموعة {0}؟ ستبقى مقاطعها على جهازك.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>المحتويات</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>لا تتوفر معاينة لهذا النوع من الملفات.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>تعذّر تنزيل بعض الأشكال، لذلك تظهر مربعات بدلًا منها.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>المثلثات: {0:N0}</value>
+  </data>
 </root>

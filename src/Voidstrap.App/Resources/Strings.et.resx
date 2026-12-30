@@ -11493,4 +11493,16 @@ Kas lubada RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Kas kustutada kogu {0}? Selle videod jäävad sinu arvutisse.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Sisu</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Sellel failitüübil pole eelvaadet.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Mõnda kujundit ei saanud alla laadida, seega kuvatakse nende asemel kastid.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Kolmnurgad: {0:N0}</value>
+  </data>
 </root>

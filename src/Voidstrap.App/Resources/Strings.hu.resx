@@ -11800,4 +11800,16 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Törlöd a(z) {0} gyűjteményt? A videói a gépeden maradnak.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Tartalom</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ehhez a fájltípushoz nincs előnézet.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Néhány alakzatot nem sikerült letölteni, ezért helyettük dobozok láthatók.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Háromszögek: {0:N0}</value>
+  </data>
 </root>

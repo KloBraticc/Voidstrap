@@ -11493,4 +11493,16 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Διαγραφή της συλλογής {0}; Τα βίντεό της μένουν στον υπολογιστή σου.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Περιεχόμενα</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Δεν υπάρχει προεπισκόπηση για αυτόν τον τύπο αρχείου.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η λήψη ορισμένων σχημάτων, γι' αυτό εμφανίζονται κουτιά στη θέση τους.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Τρίγωνα: {0:N0}</value>
+  </data>
 </root>

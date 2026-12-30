@@ -66,6 +66,14 @@ public static partial class RbxmModelParser
                         else
                             instance.Strings[name] = property.Value;
                         break;
+                    case "ProtectedString":
+                        instance.Strings[name] = property.Value;
+                        break;
+                    case "BinaryString" when BinaryProperties.Contains(name):
+                        byte[] decoded = new byte[property.Value.Length];
+                        if (Convert.TryFromBase64String(property.Value, decoded, out int written) && written > 0)
+                            instance.Bytes[name] = decoded[..written];
+                        break;
                     case "Content":
                     case "ContentId":
                         instance.Strings[name] = (property.Element("url") ?? property.Element("uri"))?.Value ?? "";

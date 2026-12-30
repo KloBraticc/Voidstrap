@@ -11493,4 +11493,16 @@ Omogućiti RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Obrisati kolekciju {0}? Njeni videi ostaju na vašem računaru.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ova vrsta datoteke nema pregled.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Neki oblici se nisu mogli preuzeti, pa se umjesto njih prikazuju kutije.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trouglovi: {0:N0}</value>
+  </data>
 </root>

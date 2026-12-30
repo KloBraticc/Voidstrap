@@ -11494,4 +11494,16 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} सङ्ग्रह मेटाउने? यसका भिडियो तपाईंको पीसीमा रहनेछन्।</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>सामग्री</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>यस प्रकारको फाइलको पूर्वावलोकन छैन।</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>केही आकारहरू डाउनलोड गर्न सकिएन, त्यसैले तिनको सट्टा बाकसहरू देखाइएका छन्।</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>त्रिभुज: {0:N0}</value>
+  </data>
 </root>

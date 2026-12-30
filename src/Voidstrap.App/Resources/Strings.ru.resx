@@ -11800,4 +11800,16 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Удалить коллекцию {0}? Её видео останутся на Вашем ПК.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Содержимое</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Для этого типа файлов нет предпросмотра.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Некоторые формы не удалось скачать, поэтому вместо них показаны блоки.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Треугольники: {0:N0}</value>
+  </data>
 </root>

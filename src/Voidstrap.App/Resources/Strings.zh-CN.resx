@@ -11799,4 +11799,16 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>删除收藏集 {0}？其中的视频会保留在您的电脑上。</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>此类文件没有预览。</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>部分形状无法下载，因此以方块代替显示。</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>三角形：{0:N0}</value>
+  </data>
 </root>

@@ -11489,4 +11489,16 @@ Washa RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Futa mkusanyiko {0}? Video zake zinabaki kwenye kompyuta yako.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Yaliyomo</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Aina hii ya faili haina onyesho la kukagua.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Baadhi ya maumbo hayakuweza kupakuliwa, kwa hiyo visanduku vinaonyeshwa badala yake.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Pembetatu: {0:N0}</value>
+  </data>
 </root>

@@ -11800,4 +11800,16 @@ Włączyć RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Usunąć kolekcję {0}? Jej filmy zostaną na twoim komputerze.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Zawartość</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ten typ pliku nie ma podglądu.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Nie udało się pobrać niektórych kształtów, więc zamiast nich widać prostopadłościany.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trójkąty: {0:N0}</value>
+  </data>
 </root>

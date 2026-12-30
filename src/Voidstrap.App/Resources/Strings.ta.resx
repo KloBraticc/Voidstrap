@@ -11493,4 +11493,16 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} தொகுப்பை நீக்கவா? அதன் வீடியோக்கள் உங்கள் கணினியில் இருக்கும்.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>உள்ளடக்கம்</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>இந்த வகை கோப்பிற்கு முன்னோட்டம் இல்லை.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>சில வடிவங்களைப் பதிவிறக்க முடியவில்லை, எனவே அவற்றிற்குப் பதிலாக பெட்டிகள் காட்டப்படுகின்றன.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>முக்கோணங்கள்: {0:N0}</value>
+  </data>
 </root>

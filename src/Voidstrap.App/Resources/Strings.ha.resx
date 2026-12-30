@@ -11488,4 +11488,16 @@ A kunna RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>A goge tarin {0}? Bidiyoyinsa za su zauna a kwamfutarka.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Abubuwan ciki</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Babu samfoti ga irin wannan fayil.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Ba a iya sauke wasu siffofi ba, don haka ana nuna akwatuna a maimakonsu.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Alwatika: {0:N0}</value>
+  </data>
 </root>

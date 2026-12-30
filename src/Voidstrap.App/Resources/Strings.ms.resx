@@ -11800,4 +11800,16 @@ Dayakan RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Padam koleksi {0}? Videonya kekal pada PC anda.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Kandungan</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Jenis fail ini tiada pratonton.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Sesetengah bentuk tidak dapat dimuat turun, jadi kotak ditunjukkan sebagai ganti.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Segi tiga: {0:N0}</value>
+  </data>
 </root>

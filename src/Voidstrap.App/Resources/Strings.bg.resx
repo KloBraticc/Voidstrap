@@ -11799,4 +11799,16 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Изтриване на колекцията {0}? Видеоклиповете ѝ остават на компютъра ви.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Съдържание</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>За този тип файл няма визуализация.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Някои форми не можаха да бъдат изтеглени, затова вместо тях се показват кутии.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Триъгълници: {0:N0}</value>
+  </data>
 </root>

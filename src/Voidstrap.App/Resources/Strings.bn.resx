@@ -11493,4 +11493,16 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} সংগ্রহটি মুছবেন? এর ভিডিও আপনার পিসিতে থাকবে।</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>বিষয়বস্তু</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>এই ধরনের ফাইলের কোনো প্রিভিউ নেই।</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>কিছু আকৃতি ডাউনলোড করা যায়নি, তাই তার বদলে বাক্স দেখানো হচ্ছে।</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ত্রিভুজ: {0:N0}</value>
+  </data>
 </root>

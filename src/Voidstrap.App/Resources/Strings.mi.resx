@@ -11493,4 +11493,16 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Mukua te kohinga {0}? Ka noho tonu ōna ataata ki tō rorohiko.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Ngā ihirangi</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Kāore he arokite mō tēnei momo kōnae.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Kāore i taea ētahi āhua te tikiake, nō reira ka whakaaturia he pouaka hei whakakapi.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Tapatoru: {0:N0}</value>
+  </data>
 </root>

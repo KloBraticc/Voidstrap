@@ -11799,4 +11799,16 @@ Bật RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Xóa bộ sưu tập {0}? Các video vẫn còn trên máy của bạn.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Nội dung</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Loại tệp này không có bản xem trước.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Không tải xuống được một số hình khối nên các hộp được hiển thị thay thế.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Tam giác: {0:N0}</value>
+  </data>
 </root>

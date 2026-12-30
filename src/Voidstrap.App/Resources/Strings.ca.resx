@@ -11493,4 +11493,16 @@ Vols activar RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Voleu suprimir la col·lecció {0}? Els seus vídeos es queden al vostre PC.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Contingut</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Aquest tipus de fitxer no té previsualització.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>No s'han pogut baixar algunes formes, de manera que es mostren caixes al seu lloc.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangles: {0:N0}</value>
+  </data>
 </root>

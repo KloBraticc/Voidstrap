@@ -11494,4 +11494,16 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} संग्रह हटवायचा? त्यातील व्हिडिओ तुमच्या पीसीवर राहतील.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>सामग्री</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>या प्रकारच्या फाइलचे पूर्वावलोकन नाही.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>काही आकार डाउनलोड करता आले नाहीत, म्हणून त्याऐवजी चौकटी दाखवल्या आहेत.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>त्रिकोण: {0:N0}</value>
+  </data>
 </root>

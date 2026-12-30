@@ -11488,4 +11488,16 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>למחוק את האוסף {0}? הסרטונים שלו נשארים במחשב שלך.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>תוכן</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>אין תצוגה מקדימה לסוג הקובץ הזה.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>לא ניתן היה להוריד חלק מהצורות, ולכן מוצגות תיבות במקומן.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>משולשים: {0:N0}</value>
+  </data>
 </root>

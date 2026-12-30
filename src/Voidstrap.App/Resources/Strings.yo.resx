@@ -11489,4 +11489,16 @@ Apeere:
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Pa àkójọpọ̀ {0} rẹ́? Àwọn fídíò rẹ̀ yóò wà lórí kọ̀ǹpútà rẹ.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Àkóónú</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Irú fáìlì yìí kò ní àwòtẹ́lẹ̀.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>A kò lè gba àwọn ìrísí kan sílẹ̀, nítorí náà a fi àpótí hàn dípò wọn.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Onígun mẹ́ta: {0:N0}</value>
+  </data>
 </root>

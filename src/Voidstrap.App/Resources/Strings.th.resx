@@ -11799,4 +11799,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>ลบคอลเลกชัน {0} หรือไม่ วิดีโอยังคงอยู่ในพีซีของคุณ</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>เนื้อหา</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ไฟล์ประเภทนี้ไม่มีตัวอย่าง</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ดาวน์โหลดรูปทรงบางส่วนไม่ได้ จึงแสดงเป็นกล่องแทน</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>สามเหลี่ยม: {0:N0}</value>
+  </data>
 </root>

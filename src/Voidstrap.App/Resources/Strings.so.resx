@@ -11490,4 +11490,16 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Ma tirtirtaa ururinta {0}? Muuqaalladeedu waxay ku harayaan kombiyuutarkaaga.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Waxa ku jira</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Noocan faylka ma laha horudhac.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Qaabab qaarkood lama soo dejin karin, markaa sanduuqyo ayaa lagu beddelay.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Saddex xagal: {0:N0}</value>
+  </data>
 </root>

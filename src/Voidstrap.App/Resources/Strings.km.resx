@@ -11494,4 +11494,16 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>លុបបណ្តុំ {0}? វីដេអូរបស់វានៅតែមានក្នុងកុំព្យូទ័ររបស់អ្នក។</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>មាតិកា</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ប្រភេទឯកសារនេះមិនមានការមើលជាមុនទេ។</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>រូបរាងមួយចំនួនមិនអាចទាញយកបានទេ ដូច្នេះបង្ហាញប្រអប់ជំនួសវិញ។</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ត្រីកោណ៖ {0:N0}</value>
+  </data>
 </root>

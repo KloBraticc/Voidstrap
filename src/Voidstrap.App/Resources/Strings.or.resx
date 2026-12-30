@@ -11494,4 +11494,16 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} ସଂଗ୍ରହ ବିଲୋପ କରିବେ? ଏହାର ଭିଡିଓ ଆପଣଙ୍କ ପିସିରେ ରହିବ।</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ବିଷୟବସ୍ତୁ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ଏହି ପ୍ରକାର ଫାଇଲର ପୂର୍ବାବଲୋକନ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>କିଛି ଆକୃତି ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ, ତେଣୁ ତା ବଦଳରେ ବାକ୍ସ ଦେଖାଯାଉଛି।</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ତ୍ରିଭୁଜ: {0:N0}</value>
+  </data>
 </root>

@@ -11495,4 +11495,16 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} kolleksiyası silinsin? Videoları kompüterinizdə qalacaq.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Məzmun</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Bu fayl növünün önizləməsi yoxdur.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Bəzi formaları endirmək mümkün olmadı, ona görə onların yerinə qutular göstərilir.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Üçbucaqlar: {0:N0}</value>
+  </data>
 </root>

@@ -11494,4 +11494,16 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Scrios an bailiúchán {0}? Fanann a chuid físeán ar do ríomhaire.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Ábhar</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Níl aon réamhamharc ar an gcineál comhaid seo.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Níorbh fhéidir roinnt cruthanna a íoslódáil, mar sin taispeántar boscaí ina n-áit.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triantáin: {0:N0}</value>
+  </data>
 </root>

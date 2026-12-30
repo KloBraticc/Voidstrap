@@ -11496,4 +11496,16 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} жыйнагы өчүрүлсүнбү? Видеолору компьютериңизде калат.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Мазмуну</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Бул файл түрүнүн алдын ала көрүнүшү жок.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Айрым формаларды жүктөп алуу мүмкүн болгон жок, ошондуктан алардын ордуна кутулар көрсөтүлөт.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Үч бурчтуктар: {0:N0}</value>
+  </data>
 </root>

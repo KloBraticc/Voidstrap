@@ -11493,4 +11493,16 @@ Vula i-RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Cima ingqokelela {0}? Iividiyo zayo zihlala kwikhompyutha yakho.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Okuqulathiweyo</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Olu hlobo lwefayile alunawo umboniso kwangaphambili.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Ezinye iimilo azikwazanga ukukhutshelwa, ngoko kuboniswa iibhokisi endaweni yazo.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Oonxantathu: {0:N0}</value>
+  </data>
 </root>

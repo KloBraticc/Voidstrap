@@ -11493,4 +11493,16 @@ Aktiveer RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Vee die versameling {0} uit? Sy video's bly op jou rekenaar.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Inhoud</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Hierdie lêertipe het geen voorskou nie.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Sommige vorms kon nie afgelaai word nie, daarom word blokke gewys.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Driehoeke: {0:N0}</value>
+  </data>
 </root>

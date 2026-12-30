@@ -621,6 +621,10 @@ namespace Voidstrap.Resources {
         public static string Ui_ModExplorer_Covered => ResourceManager.GetString("Ui.ModExplorer.Covered", resourceCulture);
         public static string Ui_ModExplorer_Skipped => ResourceManager.GetString("Ui.ModExplorer.Skipped", resourceCulture);
         public static string Ui_ModExplorer_NoRoblox => ResourceManager.GetString("Ui.ModExplorer.NoRoblox", resourceCulture);
+        public static string Ui_Preview_Contents => ResourceManager.GetString("Ui.Preview.Contents", resourceCulture);
+        public static string Ui_Preview_NotSupported => ResourceManager.GetString("Ui.Preview.NotSupported", resourceCulture);
+        public static string Ui_Preview_MissingShapes => ResourceManager.GetString("Ui.Preview.MissingShapes", resourceCulture);
+        public static string Ui_Preview_Triangles => ResourceManager.GetString("Ui.Preview.Triangles", resourceCulture);
         public static string Ui_Recordings_Title => ResourceManager.GetString("Ui.Recordings.Title", resourceCulture);
         public static string Ui_Recordings_Custom => ResourceManager.GetString("Ui.Recordings.Custom", resourceCulture);
         public static string Ui_Recordings_Empty => ResourceManager.GetString("Ui.Recordings.Empty", resourceCulture);

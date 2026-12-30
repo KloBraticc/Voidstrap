@@ -11494,4 +11494,16 @@ Iespējot RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Dzēst kolekciju {0}? Tās video paliek tavā datorā.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Saturs</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Šim faila tipam nav priekšskatījuma.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Dažas formas neizdevās lejupielādēt, tāpēc to vietā tiek rādītas kastes.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trijstūri: {0:N0}</value>
+  </data>
 </root>

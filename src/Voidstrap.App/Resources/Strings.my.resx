@@ -11493,4 +11493,16 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} စုစည်းမှုကို ဖျက်မလား။ ၎င်း၏ဗီဒီယိုများ သင့်ကွန်ပျူတာတွင် ကျန်ရှိမည်။</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ပါဝင်သည့်အရာများ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ဤဖိုင်အမျိုးအစားအတွက် အစမ်းကြည့်ရှုမှု မရှိပါ။</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ပုံသဏ္ဌာန်အချို့ကို ဒေါင်းလုဒ်မလုပ်နိုင်သဖြင့် ၎င်းတို့အစား သေတ္တာများကို ပြထားသည်။</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>တြိဂံများ: {0:N0}</value>
+  </data>
 </root>

@@ -11494,4 +11494,16 @@ Activar RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Eliminar a colección {0}? Os seus vídeos quedan no teu PC.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Contido</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Este tipo de ficheiro non ten vista previa.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Non se puideron descargar algunhas formas, polo que se mostran caixas no seu lugar.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triángulos: {0:N0}</value>
+  </data>
 </root>

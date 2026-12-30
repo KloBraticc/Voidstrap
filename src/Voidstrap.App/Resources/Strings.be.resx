@@ -11493,4 +11493,16 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Выдаліць калекцыю {0}? Яе відэа застануцца на вашым ПК.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Змесціва</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Для гэтага тыпу файлаў няма папярэдняга прагляду.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Некаторыя формы не ўдалося спампаваць, таму замест іх паказаны блокі.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Трохвугольнікі: {0:N0}</value>
+  </data>
 </root>

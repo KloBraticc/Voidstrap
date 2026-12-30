@@ -11494,4 +11494,16 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Të fshihet koleksioni {0}? Videot e tij mbeten në kompjuterin tuaj.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Përmbajtja</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ky lloj skedari nuk ka shikim paraprak.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Disa forma nuk u shkarkuan dot, prandaj në vend të tyre shfaqen kuti.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trekëndësha: {0:N0}</value>
+  </data>
 </root>

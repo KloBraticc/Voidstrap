@@ -11493,4 +11493,16 @@ RiShade ይንቃ?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>ስብስቡ {0} ይሰረዝ? ቪዲዮዎቹ በኮምፒውተርዎ ላይ ይቆያሉ።</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ይዘት</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ይህ የፋይል ዓይነት ቅድመ እይታ የለውም።</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>አንዳንድ ቅርጾችን ማውረድ አልተቻለም፣ ስለዚህ በምትካቸው ሳጥኖች ይታያሉ።</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ሦስት ማዕዘኖች፦ {0:N0}</value>
+  </data>
 </root>

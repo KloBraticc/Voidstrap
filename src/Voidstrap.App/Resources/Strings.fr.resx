@@ -11798,4 +11798,16 @@ Activer RiShade ?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Supprimer la collection {0} ? Ses vidéos restent sur votre PC.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Contenu</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ce type de fichier n'a pas d'aperçu.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Certaines formes n'ont pas pu être téléchargées, des boîtes s'affichent donc à la place.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangles : {0:N0}</value>
+  </data>
 </root>

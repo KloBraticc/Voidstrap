@@ -11496,4 +11496,16 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} цуглуулгыг устгах уу? Видеонууд нь таны компьютерт үлдэнэ.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Агуулга</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Энэ төрлийн файлыг урьдчилан харах боломжгүй.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Зарим хэлбэрийг татаж чадсангүй, тиймээс оронд нь хайрцаг харуулж байна.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Гурвалжин: {0:N0}</value>
+  </data>
 </root>

@@ -11494,4 +11494,16 @@ Omogočim RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Izbrišem zbirko {0}? Njeni videoposnetki ostanejo v vašem računalniku.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Vsebina</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ta vrsta datoteke nima predogleda.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Nekaterih oblik ni bilo mogoče prenesti, zato so namesto njih prikazane škatle.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trikotniki: {0:N0}</value>
+  </data>
 </root>

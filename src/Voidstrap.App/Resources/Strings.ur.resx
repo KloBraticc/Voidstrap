@@ -11493,4 +11493,16 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>مجموعہ {0} حذف کریں؟ اس کی ویڈیوز آپ کے پی سی پر رہیں گی۔</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>مواد</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>اس قسم کی فائل کا پیش منظر نہیں ہے۔</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>کچھ شکلیں ڈاؤن لوڈ نہیں ہو سکیں، اس لیے ان کی جگہ ڈبے دکھائے گئے ہیں۔</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>مثلث: {0:N0}</value>
+  </data>
 </root>

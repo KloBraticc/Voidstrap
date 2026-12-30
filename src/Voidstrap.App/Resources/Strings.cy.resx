@@ -11493,4 +11493,16 @@ Galluogi RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Dileu'r casgliad {0}? Mae ei fideos yn aros ar eich cyfrifiadur.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Cynnwys</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Nid oes rhagolwg ar gyfer y math hwn o ffeil.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Nid oedd modd lawrlwytho rhai siapiau, felly dangosir blychau yn eu lle.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trionglau: {0:N0}</value>
+  </data>
 </root>

@@ -11494,4 +11494,16 @@ Tixgħel RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Tħassar il-kollezzjoni {0}? Il-vidjos tagħha jibqgħu fuq il-PC tiegħek.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Kontenut</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Dan it-tip ta' fajl m'għandux previżjoni.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Xi forom ma setgħux jitniżżlu, għalhekk minflok jintwerew kaxxi.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trijangoli: {0:N0}</value>
+  </data>
 </root>

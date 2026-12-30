@@ -11496,4 +11496,16 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Обрисати колекцију {0}? Њени видео снимци остају на вашем рачунару.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ова врста датотеке нема преглед.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Неки облици нису могли да се преузму, па се уместо њих приказују кутије.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Троуглови: {0:N0}</value>
+  </data>
 </root>

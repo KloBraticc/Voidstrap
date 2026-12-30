@@ -11800,4 +11800,16 @@ Aktifkan RiShade?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Hapus koleksi {0}? Videonya tetap ada di PC Anda.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Isi</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Jenis file ini tidak memiliki pratinjau.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Beberapa bentuk tidak dapat diunduh, jadi kotak ditampilkan sebagai gantinya.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Segitiga: {0:N0}</value>
+  </data>
 </root>

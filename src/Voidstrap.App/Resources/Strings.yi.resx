@@ -11493,4 +11493,16 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>אויסמעקן די זאַמלונג {0}? אירע ווידעאָס בלײַבן אויף אײַער קאָמפּיוטער.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>אינהאַלט</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>דער טיפּ טעקע האָט נישט קיין פאָרויסקוק.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>עטלעכע פאָרמען האָט מען נישט געקענט אַראָפּלאָדן, דעריבער ווערן אָנשטאָט זיי געוויזן קעסטלעך.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>דרײַעקן: {0:N0}</value>
+  </data>
 </root>

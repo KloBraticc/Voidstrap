@@ -11493,4 +11493,16 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} توپلىمى ئۆچۈرۈلسۇنمۇ؟ ۋىدىيولىرى كومپيۇتېرىڭىزدا قالىدۇ.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>مەزمۇن</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>بۇ تۈردىكى ھۆججەتنىڭ ئالدىن كۆرۈنۈشى يوق.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>بەزى شەكىللەرنى چۈشۈرگىلى بولمىدى، شۇڭا ئۇلارنىڭ ئورنىغا ساندۇق كۆرسىتىلدى.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ئۈچبۇلۇڭ: {0:N0}</value>
+  </data>
 </root>

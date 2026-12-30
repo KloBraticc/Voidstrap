@@ -11800,4 +11800,16 @@ RiShade inschakelen?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>De verzameling {0} verwijderen? De video's blijven op je pc staan.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Inhoud</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Dit bestandstype heeft geen voorbeeld.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Sommige vormen konden niet worden gedownload, dus worden er blokken getoond.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Driehoeken: {0:N0}</value>
+  </data>
 </root>

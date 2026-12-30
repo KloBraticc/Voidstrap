@@ -11494,4 +11494,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>ລຶບຊຸດ {0} ບໍ? ວິດີໂອຂອງມັນຍັງຢູ່ໃນ PC ຂອງທ່ານ.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ເນື້ອໃນ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ໄຟລ໌ປະເພດນີ້ບໍ່ມີຕົວຢ່າງ.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ບໍ່ສາມາດດາວໂຫຼດບາງຮູບຊົງໄດ້, ຈຶ່ງສະແດງກ່ອງແທນ.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ສາມຫຼ່ຽມ: {0:N0}</value>
+  </data>
 </root>

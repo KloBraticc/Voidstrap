@@ -11493,4 +11493,16 @@ Ekzemplo:
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>Ĉu forigi la kolekton {0}? Ĝiaj videoj restas en via komputilo.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Enhavo</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ĉi tiu dosiertipo ne havas antaŭrigardon.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Iuj formoj ne povis esti elŝutitaj, do anstataŭe montriĝas skatoloj.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trianguloj: {0:N0}</value>
+  </data>
 </root>

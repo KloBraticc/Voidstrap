@@ -11493,4 +11493,16 @@ RiShade gaitu?</value>
   <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
     <value>{0} bilduma ezabatu? Bere bideoak zure ordenagailuan geratzen dira.</value>
   </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Edukia</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Fitxategi mota honek ez du aurrebistarik.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Forma batzuk ezin izan dira deskargatu, eta kutxak erakusten dira haien ordez.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangeluak: {0:N0}</value>
+  </data>
 </root>

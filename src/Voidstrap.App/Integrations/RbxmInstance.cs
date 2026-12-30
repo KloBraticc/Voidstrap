@@ -21,6 +21,8 @@ public sealed class RbxmInstance
 
     public Dictionary<string, double> Numbers { get; } = new(StringComparer.Ordinal);
 
+    public Dictionary<string, byte[]> Bytes { get; } = new(StringComparer.Ordinal);
+
     public RbxmInstance? Child(string name) => Children.FirstOrDefault(c => c.Name == name);
 
     public IEnumerable<RbxmInstance> Descendants()
