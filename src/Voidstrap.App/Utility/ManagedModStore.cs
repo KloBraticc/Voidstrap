@@ -470,7 +470,7 @@ internal static class ManagedModStore
             );
             if (target == null)
                 return lines;
-            List<string> files = [];
+            HashSet<string> contested = new(StringComparer.OrdinalIgnoreCase);
             Dictionary<string, ManagedModLibraryEntry> winners = new(StringComparer.OrdinalIgnoreCase);
             foreach (
                 ManagedModLibraryEntry entry in library
@@ -480,8 +480,8 @@ internal static class ManagedModStore
             {
                 foreach (string path in entry.RelativePaths.Where(target.RelativePaths.Contains))
                 {
-                    if (!winners.TryAdd(path, entry) && !files.Contains(path, StringComparer.OrdinalIgnoreCase))
-                        files.Add(path);
+                    if (!winners.TryAdd(path, entry))
+                        contested.Add(path);
                 }
             }
             foreach (ManagedModLibraryEntry other in library)
@@ -499,7 +499,7 @@ internal static class ManagedModStore
                             + (other.AppliedOnTop ? " and is applied on top of it" : "")
                     );
             }
-            files.Sort(StringComparer.OrdinalIgnoreCase);
+            List<string> files = [.. contested.Order(StringComparer.OrdinalIgnoreCase)];
             lines.AddRange(files.Take(MaximumConflictPaths).Select(path => path.Replace('\\', '/') + " → " + winners[path].Record.Name));
             if (files.Count > MaximumConflictPaths)
                 lines.Add("+" + (files.Count - MaximumConflictPaths));

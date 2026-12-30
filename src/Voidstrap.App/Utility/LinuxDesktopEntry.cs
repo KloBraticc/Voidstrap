@@ -1114,6 +1114,8 @@ internal static class LinuxDesktopEntry
     private static Dictionary<string, string> ReadDefaultApplications(string path)
     {
         Dictionary<string, string> defaults = new(StringComparer.Ordinal);
+        if (!File.Exists(path))
+            return defaults;
         try
         {
             bool inDefaults = false;

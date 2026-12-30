@@ -110,7 +110,6 @@ public static class LinuxFontCatalog
 
 	private static readonly FieldInfo? LockField = typeof(ProGPU.Text.FontApi).GetField("s_cachedSystemFontsLock", BindingFlags.NonPublic | BindingFlags.Static);
 
-	// The renderer reads its font files one by one, this fills the same catalog in the same order on every core
 	private static void ScanSystemFonts()
 	{
 		try
