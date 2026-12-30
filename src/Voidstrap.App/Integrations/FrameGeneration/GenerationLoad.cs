@@ -3,13 +3,14 @@ namespace Voidstrap.Integrations.FrameGeneration
     internal sealed class GenerationLoad
     {
         private const int MostOwed = 2;
-        private const double MostMissed = 2;
-        private const double ForgivenPerMs = 0.0025;
+        private const double MostMissedMs = 33;
+        private const double ForgivenShare = 0.04;
         private const double LongestOwedMs = 200;
         private const double TogetherMs = 1;
         private const double TrialMs = 250;
         private const double LongestTrialMs = 1500;
         private const double SlowMs = 200;
+        private const double UsualWaitMs = 12;
         private const double ShortestHoldMs = 4000;
         private const double LongestHoldMs = 60000;
         private const double ShortestPauseMs = 1000;
@@ -18,7 +19,8 @@ namespace Voidstrap.Integrations.FrameGeneration
         private const double StableMs = 5000;
 
         private int _owed;
-        private double _missed;
+        private int _allowed = MostOwed;
+        private double _missedMs;
         private double _missedAtMs;
         private double _capturedAtMs;
         private double _owedSinceMs;
@@ -39,7 +41,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         {
             Proven = false;
             _owed = 0;
-            _missed = 0;
+            _missedMs = 0;
             _startedAtMs = nowMs;
             _behindAtMs = nowMs;
             _slowSinceMs = nowMs;
@@ -49,25 +51,26 @@ namespace Voidstrap.Integrations.FrameGeneration
         public void Resume(double nowMs)
         {
             _owed = 0;
-            _missed = 0;
+            _missedMs = 0;
             _startedAtMs = _behindAtMs = _slowSinceMs = nowMs;
         }
 
-        public void FrameCaptured(double nowMs)
+        public void FrameCaptured(double nowMs, double intervalMs, double delayMs)
         {
             bool together = nowMs - _capturedAtMs < TogetherMs;
             _capturedAtMs = nowMs;
+            _allowed = intervalMs > 0 ? Math.Max(MostOwed, (int)Math.Ceiling(delayMs / intervalMs) + 1) : MostOwed;
             if (together && _owed > 0)
                 return;
             if (_owed == 0)
                 _owedSinceMs = nowMs;
-            if (_owed < MostOwed)
+            if (_owed < _allowed)
             {
                 _owed++;
                 return;
             }
-            double forgiven = Math.Max(0, _missed - (nowMs - _missedAtMs) * ForgivenPerMs);
-            _missed = nowMs - _owedSinceMs < LongestOwedMs ? forgiven + 1 : MostMissed;
+            double forgivenMs = Math.Max(0, _missedMs - (nowMs - _missedAtMs) * ForgivenShare);
+            _missedMs = nowMs - _owedSinceMs < LongestOwedMs ? forgivenMs + intervalMs : double.PositiveInfinity;
             _missedAtMs = nowMs;
         }
 
@@ -78,22 +81,30 @@ namespace Voidstrap.Integrations.FrameGeneration
                 _owed--;
         }
 
-        public bool KeepsUp(double nowMs)
+        public bool KeepsUp(double nowMs, double intervalMs)
         {
             if (Proven)
-                return _missed < MostMissed;
-            if (_owed > 1)
+                return _missedMs < Math.Max(MostMissedMs, intervalMs * 2);
+            if (_owed >= _allowed)
                 _behindAtMs = nowMs;
-            _missed = 0;
+            _missedMs = 0;
             Proven = nowMs - _behindAtMs >= TrialMs;
             return nowMs - _startedAtMs < LongestTrialMs;
         }
 
+        public bool TakeSlow(double nowMs, double waitMs, double intervalMs)
+        {
+            if (waitMs <= Math.Max(intervalMs * 1.5, UsualWaitMs))
+                _slowSinceMs = nowMs;
+            if (nowMs - _slowSinceMs < SlowMs)
+                return false;
+            _slowSinceMs = nowMs;
+            return true;
+        }
+
         public void Adapt(double nowMs, double waitMs, double intervalMs, int mostStep)
         {
-            if (waitMs <= intervalMs * 1.5)
-                _slowSinceMs = nowMs;
-            else if (nowMs - _slowSinceMs >= SlowMs)
+            if (TakeSlow(nowMs, waitMs, intervalMs))
                 Reduce(nowMs, mostStep);
             if (Step == 1 || nowMs < _easeAtMs || waitMs > intervalMs * 1.1)
                 return;

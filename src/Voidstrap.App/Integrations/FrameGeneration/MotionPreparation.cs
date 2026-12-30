@@ -20,6 +20,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             (MotionShaders.Interpolation, "CSHold", "cs_5_0"),
             (MotionShaders.Interpolation, "CSScene", "cs_5_0"),
             (MotionShaders.Interpolation, "PSInterpolate", "ps_5_0"),
+            (MotionShaders.Interpolation, "PSMerge", "ps_5_0"),
             (MotionShaders.Interpolation, "VSMain", "vs_5_0"),
         ];
         private static readonly Lazy<Task> _task = new(() => Task.Run(() => Compile("Motion", Shaders)));

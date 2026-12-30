@@ -6,12 +6,16 @@ namespace Voidstrap.Integrations.Overlays
 {
     internal sealed partial class ProcessGpuTime
     {
+        private const int NodeStatistics = 5;
         private const int ProcessNodeStatistics = 6;
         private const int MostNodes = 64;
         private const double TicksPerMs = 10000;
 
         private readonly uint _adapterLow;
         private readonly int _adapterHigh;
+        private readonly long[] _ownTicks = new long[MostNodes];
+        private readonly long[] _allTicks = new long[MostNodes];
+        private long _idleReadAt;
 
         [StructLayout(LayoutKind.Explicit, Size = 808)]
         private struct QueryStatistics
@@ -55,19 +59,41 @@ namespace Voidstrap.Integrations.Overlays
             long ticks = 0;
             for (int node = 0; node < MostNodes; node++)
             {
-                var statistics = new QueryStatistics
-                {
-                    Type = ProcessNodeStatistics,
-                    AdapterLow = _adapterLow,
-                    AdapterHigh = _adapterHigh,
-                    Process = GetCurrentProcess(),
-                    Node = node,
-                };
-                if (D3DKMTQueryStatistics(ref statistics) != 0)
+                if (!TryRead(ProcessNodeStatistics, node, out long running))
                     return node == 0 ? double.NaN : ticks / TicksPerMs;
-                ticks += statistics.RunningTime;
+                ticks += running;
             }
             return ticks / TicksPerMs;
+        }
+
+        public double ReadIdle()
+        {
+            double passed = _idleReadAt == 0 ? 0 : Stopwatch.GetElapsedTime(_idleReadAt).TotalMilliseconds * TicksPerMs;
+            _idleReadAt = Stopwatch.GetTimestamp();
+            long most = 0;
+            double busy = double.NaN;
+            for (int node = 0; node < MostNodes && TryRead(ProcessNodeStatistics, node, out long own) && TryRead(NodeStatistics, node, out long all); node++)
+            {
+                if (own - _ownTicks[node] > most)
+                    (most, busy) = (own - _ownTicks[node], (all - _allTicks[node]) / passed);
+                (_ownTicks[node], _allTicks[node]) = (own, all);
+            }
+            return passed > 0 ? Math.Clamp(1 - busy, 0, 1) : double.NaN;
+        }
+
+        private bool TryRead(int type, int node, out long runningTime)
+        {
+            var statistics = new QueryStatistics
+            {
+                Type = type,
+                AdapterLow = _adapterLow,
+                AdapterHigh = _adapterHigh,
+                Process = type == ProcessNodeStatistics ? GetCurrentProcess() : IntPtr.Zero,
+                Node = node,
+            };
+            bool read = D3DKMTQueryStatistics(ref statistics) == 0;
+            runningTime = statistics.RunningTime;
+            return read;
         }
     }
 }
