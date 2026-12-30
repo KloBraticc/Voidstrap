@@ -29,6 +29,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 #define SAME 0.01
                 #define WAKE 0.015
                 #define BLOCK 8
+                #define TRIES 4
 
                 cbuffer Hud : register(b2)
                 {
@@ -198,21 +199,25 @@ namespace Voidstrap.Integrations.FrameWarp
                             uint round = uint(place.w);
                             [branch] if (calm < 0.5 && (!held || s.doubt > 0.4) && offWorld > ODD && offSign > ODD)
                             {
-                                int2 n = int2(id.xy) + ways[(round / 5 + round) % 4] * (1 << (round % 5));
-                                [branch] if (all(n >= 0) && all(n < int2(shape.xy)) && awake[uint2(n) / BLOCK] > 0)
+                                [loop] for (uint k = 0; k < TRIES; k++)
                                 {
-                                    Sums other = unpacked(learned[slot(n)]);
-                                    float4 o = solved(other);
-                                    float3 awayOther = outside(o, c, low.rgb, high.rgb);
-                                    if (other.lead > SURE * 1.5 && other.doubt < 0.3 && most(awayOther) < ALIKE)
+                                    int2 n = int2(id.xy) + ways[(round / 5 + round + k) % 4] * (1 << ((round + k * 2) % 5));
+                                    [branch] if (all(n >= 0) && all(n < int2(shape.xy)) && awake[uint2(n) / BLOCK] > 0)
                                     {
-                                        s = other;
-                                        s.count = min(s.count, 6);
-                                        s.doubt = 0;
-                                        s.lead = SURE * 1.5;
-                                        g = o;
-                                        awaySign = awayOther;
-                                        offSign = most(awayOther);
+                                        Sums other = unpacked(learned[slot(n)]);
+                                        float4 o = solved(other);
+                                        float3 awayOther = outside(o, c, low.rgb, high.rgb);
+                                        if (other.lead > SURE * 1.5 && other.doubt < 0.3 && most(awayOther) < ALIKE)
+                                        {
+                                            s = other;
+                                            s.count = min(s.count, 6);
+                                            s.doubt = 0;
+                                            s.lead = SURE * 1.5;
+                                            g = o;
+                                            awaySign = awayOther;
+                                            offSign = most(awayOther);
+                                            break;
+                                        }
                                     }
                                 }
                             }

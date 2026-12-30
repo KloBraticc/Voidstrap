@@ -54,6 +54,7 @@ namespace Voidstrap.Integrations.Overlays
         private double _warpHeldLogMs = double.NegativeInfinity;
         private double _arrivedMs;
         private double _pairStartMs;
+        private double _spanMs;
 
         private bool HasEffects => _aaAttached || _mbAttached;
 
@@ -156,7 +157,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void ResetWarp()
         {
-            _servedMs = _paintedForMs = _analyseAtMs = _tookMs = _paintMs = _warpHoldMs = 0;
+            _servedMs = _paintedForMs = _analyseAtMs = _tookMs = _paintMs = _warpHoldMs = _spanMs = 0;
             if (_warp == null)
                 return;
             HideWarp();
@@ -219,7 +220,10 @@ namespace Voidstrap.Integrations.Overlays
                 if (steering)
                     PaintNext();
                 if (_timeline.Generating && (!steering || _warpOutput == null))
+                {
+                    KeepTimes(false);
                     GenerateAhead(NextShownMs() - SteerLeadMs - WorkMs);
+                }
                 if (Warping)
                     AnalyseNewest();
                 MeasureWarp();
@@ -289,6 +293,8 @@ namespace Voidstrap.Integrations.Overlays
                 _warp!.Tracker.Saw(frame.CapturedMs);
                 if (!_timeline.Generating)
                     ObserveFrame(frame.CapturedMs);
+                else if (_timesOnly)
+                    _timeline.AddFrame(frame.CapturedMs, QpcMs);
                 else if (!AddHistory(frame))
                 {
                     frame.Dispose();
@@ -429,10 +435,10 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (_interpolator == null)
                 return;
+            _timeline.Resume();
+            KeepTimes(_timeline.Generating);
             UpdateMode();
             _load.Resume(QpcMs);
-            while (_historyCount > _timeline.Count)
-                DropOldestImage();
         }
 
         private void PaintNext()
@@ -477,9 +483,17 @@ namespace Voidstrap.Integrations.Overlays
                 return FramePlace.At(newest.CapturedMs);
             if (!_timeline.TryPlan(1, shownMs + _paintMs - _timeline.SlotMs, out _, out double position))
                 return null;
-            while (_historyCount > _timeline.Count)
-                DropOldestImage();
-            return new FramePlace(_history[0]!.CapturedMs, _history[1]!.CapturedMs, position);
+            return new FramePlace(_timeline.FromMs, _timeline.ToMs, position);
+        }
+
+        private void KeepTimes(bool on)
+        {
+            if (!_timeline.Lengthen(on))
+                return;
+            _timesOnly = on;
+            _historyCount = 0;
+            _analyzed = 0;
+            _lastReal = null;
         }
 
         private void CopyNewest()
@@ -509,10 +523,14 @@ namespace Voidstrap.Integrations.Overlays
             if (!CopyWithEffects(frame, image))
                 return;
             _warp.Tracker.Expected = _look!.Sensitivity * RadiansPerCount;
-            _pairStartMs = frame.CapturedMs - _warp.AnalysedMs < LookTracker.LongestGapMs ? _warp.AnalysedMs + now - _arrivedMs : double.NaN;
+            double span = frame.CapturedMs - _warp.AnalysedMs;
+            _pairStartMs = span < LookTracker.LongestGapMs ? _warp.AnalysedMs + now - _arrivedMs : double.NaN;
             if (!_warp.Push(HasEffects ? _raw!.Read : image.Read, frame.CapturedMs))
                 return;
             _context!.Flush();
+            if (span < LookTracker.LongestGapMs)
+                _spanMs += (span - _spanMs) * TookPace;
+            _timeline.Spread(_spanMs);
             _pushedMs = now;
             _analyseAtMs = now + _warpLoad!.Effort.GapMs;
         }

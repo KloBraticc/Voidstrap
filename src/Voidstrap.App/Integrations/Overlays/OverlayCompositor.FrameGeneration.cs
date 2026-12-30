@@ -32,6 +32,7 @@ namespace Voidstrap.Integrations.Overlays
         private int _historyCount;
         private int _analyzed;
         private bool _redraw;
+        private bool _timesOnly;
         private bool _frameGenFailed;
         private readonly List<double> _gpuTimes = [];
         private double _gpuWindowStartMs;
@@ -146,6 +147,7 @@ namespace Voidstrap.Integrations.Overlays
                 _history[i] = null;
             }
             _historyCount = 0;
+            _timesOnly = false;
             _analyzed = 0;
             _lastReal = null;
             if (_onScreen != _output && _onScreen != _readoutImage)

@@ -19,6 +19,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public OutputImage Front { get; }
 
+        public double OldMs { get; set; }
+
         public double FrameMs { get; set; }
 
         public float Share { get; set; }

@@ -26,6 +26,12 @@ namespace Voidstrap.Integrations.FrameWarp
 
             #define WIDEST 1.5
             #define USUAL 0.17
+            #define BENT 0.03
+            #define VEILED 0.03
+            #define RIM 0.03
+            #define EDGE 0.96
+            #define SOFTER 0.5
+            #define SOFTEST 0.12
 
             SamplerState lin : register(s0);
             Texture2D<float4> now : register(t0);
@@ -92,6 +98,20 @@ namespace Voidstrap.Integrations.FrameWarp
                 return lagX.xyz * u.x + lagY.xyz * u.y + lagZ.xyz + near * lagSlide.xyz;
             }
 
+            float4 continued(float2 p, float2 middle, float far)
+            {
+                float2 away = (p - middle) / middle, reach = abs(away);
+                float2 e = middle + (p - middle) * EDGE / max(max(reach.x, reach.y), 1);
+                float2 along = (reach.x > reach.y ? float2(0, 1) : float2(1, 0)) * (min(far * SOFTER, SOFTEST * size.y) + 2);
+                float4 sum = 0;
+                [unroll] for (int k = -4; k <= 4; k++)
+                {
+                    float4 c = fill.SampleLevel(lin, clamp(e + along * k * 0.5, 2, size.xy - 2) * beyond.xy + beyond.zw, 0);
+                    if (all(isfinite(c))) sum += float4(c.rgb * c.a, c.a) * (5 - abs(k));
+                }
+                return sum.a > 0.5 ? float4(sum.rgb / sum.a, 1) : 0;
+            }
+
             float2 given(float2 over, float2 across)
             {
                 return over <= 0 ? 1e6 : 1 / max(over, min(over * WIDEST, across * USUAL));
@@ -124,7 +144,8 @@ namespace Voidstrap.Integrations.FrameWarp
                     float mu = (1 + b.z) / max(a.z, 0.05);
                     float2 wish = middle + focal * (mu * a.xy - b.xy) - q;
                     float2 give = (1 - exp(-min(low * given(-wish - behindLow, size.xy), 30))) * (1 - exp(-min(high * given(wish - behindHigh, size.xy), 30)));
-                    p = q + give * wish;
+                    float2 past = max(max(-wish - behindLow, wish - behindHigh), 0);
+                    p = q + (1 - (1 - give) * min(1, BENT * size.x / max(past, 1))) * wish;
                 }
 
                 if (!all(isfinite(p))) p = q;
@@ -135,7 +156,9 @@ namespace Voidstrap.Integrations.FrameWarp
                     held = middle + focal * v.xy / max(v.z, 0.05);
                     if (!all(isfinite(held))) held = p;
                 }
-                float2 inner = min(p, size.xy - p), turned = size.xy - abs(size.xy - abs(p));
+                float2 inner = min(p, size.xy - p), turned = clamp(size.xy - abs(size.xy - abs(p)), 0.5, size.xy - 0.5);
+                float2 past = max(-inner, 0), ray = (p - middle) / focal;
+                float beyondEdge = length(past) * (1 + dot(u, u)) / (1 + dot(ray, ray)), veil = smoothstep(0, VEILED * size.x, beyondEdge);
                 float clear = visible(matteNow, turned);
                 if (!isfinite(clear)) clear = 0;
                 float seen = clear * saturate(min(inner.x, inner.y) * 0.25);
@@ -165,10 +188,16 @@ namespace Voidstrap.Integrations.FrameWarp
                 {
                     float2 uv = held * beyond.xy + beyond.zw;
                     float4 behind = plate.SampleLevel(lin, uv, 0), filled = fill.SampleLevel(lin, uv, 0);
-                    float known = isfinite(behind.a) && all(isfinite(behind.rgb)) ? smoothstep(0.1, 0.2, behind.a) : 0;
+                    float2 rim = saturate(min(uv, 1 - uv) / RIM);
+                    float known = isfinite(behind.a) && all(isfinite(behind.rgb)) ? smoothstep(0.1, 0.2, behind.a) * rim.x * rim.y : 0;
                     float filledKnown = isfinite(filled.a) && all(isfinite(filled.rgb)) ? smoothstep(0.05, 0.2, filled.a) : 0;
                     float3 background = c;
                     if (filledKnown > 0) background = lerp(background, filled.rgb, filledKnown * (1 - clear));
+                    [branch] if (veil > 0)
+                    {
+                        float4 further = continued(p, middle, beyondEdge);
+                        background = lerp(background, further.rgb, further.a * veil);
+                    }
                     if (known > 0) background = lerp(background, behind.rgb / max(behind.a, 0.01), known);
                     c = lerp(c, background, hidden);
                 }
