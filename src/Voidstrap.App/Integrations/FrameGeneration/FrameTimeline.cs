@@ -10,6 +10,8 @@ namespace Voidstrap.Integrations.FrameGeneration
         private const double LongestGapMs = 250;
         private const double LongestPairMs = 170;
         private const double LongestIntervalMs = 105;
+        private const double SteadyRefreshes = 0.03;
+        private const double MostEarly = 0.8;
 
         private readonly double[] _frames = new double[LongCapacity];
         private readonly double[] _captures = new double[LongCapacity];
@@ -212,8 +214,18 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         private double NextDelay(double elapsed)
         {
-            double wanted = WantedDelay();
+            double wanted = MeetRealFrames(WantedDelay());
             return _delayMs == 0 ? wanted : Math.Clamp(wanted, _delayMs - elapsed * 0.02, _delayMs + elapsed * 0.08);
+        }
+
+        private double MeetRealFrames(double delay)
+        {
+            double refreshes = IntervalMs / RefreshMs;
+            if (_kept != Capacity || Math.Abs(refreshes - Math.Round(refreshes)) > SteadyRefreshes)
+                return delay;
+            double early = (SlotMs - delay - _frames[Count - 1]) / RefreshMs;
+            early -= Math.Floor(early);
+            return delay + (early < MostEarly ? early : early - 1) * RefreshMs;
         }
 
         private double WantedDelay()
