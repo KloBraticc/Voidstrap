@@ -9,10 +9,13 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly NativeObject _worldPicture;
         private readonly NativeObject _frontPicture;
         private readonly Layer _base;
-        private readonly Layer _world;
         private readonly Layer _front;
+        private readonly List<Layer> _worlds = [];
         private WarpOutput? _used;
+        private int _width;
+        private int _height;
         private int _margin;
+        private int _shown;
 
         public WarpScreen(IntPtr window)
         {
@@ -23,9 +26,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 _worldPicture = Compositor.CreatePicture();
                 _frontPicture = Compositor.CreatePicture();
                 _base = Compositor.AddLayer(_picture);
-                _world = Compositor.AddLayer(_worldPicture);
                 _front = Compositor.AddLayer(_frontPicture);
-                _world.Show(false);
+                AddWorld();
                 _front.Show(false);
                 Use(null);
             }
@@ -40,11 +42,11 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public void Resize(int width, int height, int margin)
         {
-            _margin = margin;
+            (_width, _height, _margin) = (width, height, margin);
             _base.Resize(width, height);
-            _world.Resize(width + margin * 2, height + margin * 2);
             _front.Resize(width, height);
-            _world.Turn(Matrix4x4.CreateTranslation(-margin, -margin, 0));
+            foreach (Layer world in _worlds)
+                Fit(world);
         }
 
         public void Show(bool visible) => Compositor.Show(visible);
@@ -58,12 +60,42 @@ namespace Voidstrap.Integrations.FrameWarp
             _used = output;
             LayerCompositor.Fill(_worldPicture, output?.World.Surface(Compositor));
             LayerCompositor.Fill(_frontPicture, output?.Front.Surface(Compositor));
-            _world.Show(output != null);
             _front.Show(output != null);
-            _world.Turn(Matrix4x4.CreateTranslation(-_margin, -_margin, 0));
+            ShowWorlds(output != null ? 1 : 0);
+            _worlds[0].Turn(Matrix4x4.CreateTranslation(-_margin, -_margin, 0));
         }
 
-        public void Turn(Matrix4x4 transform) => _world.Turn(Matrix4x4.CreateTranslation(-_margin, -_margin, 0) * transform);
+        public void Turn(ReadOnlySpan<Matrix4x4> transforms)
+        {
+            while (_worlds.Count < transforms.Length)
+                AddWorld();
+            Matrix4x4 place = Matrix4x4.CreateTranslation(-_margin, -_margin, 0);
+            for (int i = 0; i < transforms.Length; i++)
+                _worlds[i].Turn(place * transforms[i]);
+            ShowWorlds(transforms.Length);
+        }
+
+        private void ShowWorlds(int count)
+        {
+            for (int i = Math.Min(count, _shown); i < Math.Max(count, _shown); i++)
+                _worlds[i].Show(i < count);
+            _shown = count;
+        }
+
+        private void AddWorld()
+        {
+            Layer world = Compositor.AddLayer(_worldPicture, _front);
+            world.Show(false);
+            world.Fade(1f / (_worlds.Count + 1));
+            _worlds.Add(world);
+            Fit(world);
+        }
+
+        private void Fit(Layer world)
+        {
+            world.Resize(_width + _margin * 2, _height + _margin * 2);
+            world.Turn(Matrix4x4.CreateTranslation(-_margin, -_margin, 0));
+        }
 
         public void Dispose() => Compositor.Dispose();
     }

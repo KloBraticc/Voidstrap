@@ -31,6 +31,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const int LearningLooks = 6;
         private const double SameFrameMs = 0.01;
         private const double PoorCost = 1.5;
+        private const double MomentPixels = 0.75;
 
         private readonly FrameWarper _warper;
         private readonly WarpPainter _painter;
@@ -200,8 +201,25 @@ namespace Voidstrap.Integrations.FrameWarp
                 return Matrix4x4.Identity;
             Hold(output.FrameMs, nowMs);
             LookAngles lead = Led(output.FrameMs, nowMs);
-            Vector3 shift = Bounded(_tracker.Turn(lead - output.Aim));
             _tracker.Note(FramePlace.At(output.FrameMs), nowMs, lead);
+            return Turned(output, lead);
+        }
+
+        public int Rest(WarpOutput output, double nowMs, double spanMs, Span<Matrix4x4> rests)
+        {
+            rests[0] = Rest(output, nowMs);
+            if (rests.Length == 1 || !Ready || !Knows(output))
+                return 1;
+            double moved = _tracker.Turn(Led(output.FrameMs, nowMs) - Led(output.FrameMs, nowMs - spanMs)).Length() * Focal;
+            int count = double.IsFinite(moved) ? (int)Math.Clamp(Math.Ceiling(moved / MomentPixels), 1, rests.Length) : 1;
+            for (int i = 1; i < count; i++)
+                rests[i] = Turned(output, Led(output.FrameMs, nowMs - spanMs * i / count));
+            return count;
+        }
+
+        private Matrix4x4 Turned(WarpOutput output, LookAngles lead)
+        {
+            Vector3 shift = Bounded(_tracker.Turn(lead - output.Aim));
             float angle = shift.Length(), focal = (float)output.Focal, x = _width * 0.5f, y = _height * 0.5f;
             Quaternion turn = angle > 0 ? Quaternion.CreateFromAxisAngle(-shift / angle, angle) : Quaternion.Identity;
             Matrix4x4 rotation = Matrix4x4.CreateFromQuaternion(turn);

@@ -40,6 +40,9 @@ namespace Voidstrap.Integrations.FrameWarp
         public void Set(int slot, IntPtr value) =>
             Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, IntPtr, int>)this[slot])(_address, value));
 
+        public void Set(int slot, IntPtr value, IntPtr other) =>
+            Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, IntPtr, IntPtr, int>)this[slot])(_address, value, other));
+
         public void Call(int slot) => Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, int>)this[slot])(_address));
 
         public void Dispose()

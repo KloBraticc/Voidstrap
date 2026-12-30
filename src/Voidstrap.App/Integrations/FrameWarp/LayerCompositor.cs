@@ -72,14 +72,17 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public void Show(bool visible) => _root.Show(visible);
 
-        public Layer AddLayer(NativeObject brush)
+        public Layer AddLayer(NativeObject brush, Layer? above = null)
         {
             using NativeObject sprite = _compositor.Get(22), paint = brush.As(BrushId);
             sprite.Set(7, paint.Address);
             NativeObject visual = sprite.As(VisualId);
             var layer = Own(new Layer(visual));
             visual.Set(11, HardEdges);
-            _layers.Set(9, visual.Address);
+            if (above == null)
+                _layers.Set(9, visual.Address);
+            else
+                _layers.Set(10, visual.Address, above.Address);
             return layer;
         }
 
