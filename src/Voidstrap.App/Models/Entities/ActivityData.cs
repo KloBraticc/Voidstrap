@@ -140,9 +140,9 @@ public class ActivityData
     public string GetInviteDeeplink(bool launchData = true)
     {
         string text = App.GameInviteLink(PlaceId);
-        if (ServerType == ServerType.Private && !string.IsNullOrEmpty(AccessCode))
-            text += "&accessCode=" + Uri.EscapeDataString(AccessCode);
-        else if (ServerType != ServerType.Private && !string.IsNullOrEmpty(JobId))
+        if (ServerType != ServerType.Public)
+            return text;
+        if (!string.IsNullOrEmpty(JobId))
             text += "&gameInstanceId=" + Uri.EscapeDataString(JobId);
         if (launchData && !string.IsNullOrEmpty(RPCLaunchData))
         {

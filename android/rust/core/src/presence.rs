@@ -329,7 +329,7 @@ pub fn game(settings: &Value, data: &Value, game: &Value, account: &Value, flag_
     let place = opt_long(data, "placeId", 0);
     let job = opt_str(data, "jobId", "");
     let mut buttons = Vec::new();
-    if on(settings, "joining") && (kind == "PUBLIC" || (kind == "RESERVED" && !launch.is_empty())) && !job.is_empty() {
+    if on(settings, "joining") && kind == "PUBLIC" && !job.is_empty() {
         let mut link = format!("https://www.roblox.com/games/start?placeId={place}&gameInstanceId={job}");
         if !launch.is_empty() {
             link += &format!("&launchData={}", crate::net::uri_encode(&launch));
