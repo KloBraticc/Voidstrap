@@ -1889,6 +1889,7 @@ public partial class App : Application
                 return;
             _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(token);
             _ = CleanupTempAsync(token);
+            _ = Task.Run(Voidstrap.Platform.Linux.LinuxGlobalHotkey.RestorePlasmaShortcuts, token);
             _ = Task.Run(() => _ = Voidstrap.Utility.GpuInventory.HasNvidia, token);
             Voidstrap.Utility.LinuxRuntimeChoice.PrefetchRosemary();
         }

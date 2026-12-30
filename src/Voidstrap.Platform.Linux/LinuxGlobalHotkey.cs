@@ -116,17 +116,54 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
         AppDomain.CurrentDomain.ProcessExit -= ResumePlasmaShortcuts;
         if (pause)
             AppDomain.CurrentDomain.ProcessExit += ResumePlasmaShortcuts;
-        _ = CallPlasma("blockGlobalShortcuts", "b", pause ? "true" : "false");
+        if (UsesPlasma)
+            _plasmaCalls = _plasmaCalls.ContinueWith(_ => BlockPlasmaShortcuts(pause), TaskScheduler.Default);
     }
+
+    public static void RestorePlasmaShortcuts()
+    {
+        if (UsesPlasma && File.Exists(PlasmaPauseMarker))
+            BlockPlasmaShortcuts(false);
+    }
+
+    private const int PlasmaExitWaitMilliseconds = 3000;
 
     private static bool _plasmaPaused;
 
-    private static void ResumePlasmaShortcuts(object? sender, EventArgs e) => PausePlasmaShortcuts(false);
+    private static Task _plasmaCalls = Task.CompletedTask;
+
+    private static bool UsesPlasma =>
+        HostSystem.UsesLinuxHost
+        && (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? string.Empty).Contains("KDE", StringComparison.OrdinalIgnoreCase);
+
+    private static string PlasmaPauseMarker =>
+        Path.Combine(LinuxFlatpakHost.GetHostXdgDirectory("XDG_STATE_HOME", ".local", "state"), "voidstrap", "plasma-shortcuts-paused");
+
+    private static void ResumePlasmaShortcuts(object? sender, EventArgs e)
+    {
+        PausePlasmaShortcuts(false);
+        _plasmaCalls.Wait(PlasmaExitWaitMilliseconds);
+    }
+
+    private static void BlockPlasmaShortcuts(bool block)
+    {
+        try
+        {
+            string marker = PlasmaPauseMarker;
+            if (block)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(marker)!);
+                File.WriteAllText(marker, string.Empty);
+            }
+            if (CallPlasma("blockGlobalShortcuts", "b", block ? "true" : "false") is not null && !block)
+                File.Delete(marker);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
 
     private static string? CallPlasma(string method, params string[] arguments)
     {
-        if (!HostSystem.UsesLinuxHost
-            || !(Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? string.Empty).Contains("KDE", StringComparison.OrdinalIgnoreCase))
+        if (!UsesPlasma)
             return null;
         return LinuxX11CompositorController.RunHostOutput(new SystemProcessService(), "busctl",
             ["--user", "--json=short", "call", "org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel", method, .. arguments]);

@@ -118,7 +118,7 @@ public partial class KeybindingsEditor : UserControl
         Suspend(entry, true);
         if (Window.GetWindow(this) is { } window)
         {
-            window.Deactivated -= OnWindowDeactivated;
+            _recordingWindow = window;
             window.Deactivated += OnWindowDeactivated;
         }
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -213,6 +213,7 @@ public partial class KeybindingsEditor : UserControl
 
     private void StopRecording()
     {
+        ReleaseRecordingWindow();
         if (_recording == null)
             return;
         Suspend(_recording, false);
@@ -220,6 +221,15 @@ public partial class KeybindingsEditor : UserControl
             Voidstrap.Platform.Linux.LinuxGlobalHotkey.PausePlasmaShortcuts(false);
         _recording.IsRecording = false;
         _recording = null;
+    }
+
+    private Window? _recordingWindow;
+
+    private void ReleaseRecordingWindow()
+    {
+        if (_recordingWindow != null)
+            _recordingWindow.Deactivated -= OnWindowDeactivated;
+        _recordingWindow = null;
     }
 
     private void OnWindowDeactivated(object? sender, EventArgs e) => StopRecording();
