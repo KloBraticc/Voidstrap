@@ -3104,7 +3104,7 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
     <value>Generowanie klatek V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Dodaje wygenerowane klatki pomiędzy prawdziwymi. Lekko zwiększa opóźnienie sterowania. Wstrzymuje się, gdy Roblox działa już tak szybko jak twój ekran. Włączone + Bez limitu nie wstrzymuje się z tego powodu. Tworzy więcej klatek, niż twój ekran ma Hz, i łączy je w każdym obrazie, więc ruch wygląda płynniej. Bardziej obciąża twoją kartę graficzną i dodaje trochę więcej opóźnienia.</value>
+    <value>Płynniejszy ruch z niewielkim opóźnieniem. Tryb „Bez limitu” wykracza poza Hz twojego ekranu i bardziej obciąża GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Wyłączone</value>

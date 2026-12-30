@@ -2885,7 +2885,7 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
     <value>Ṣiṣẹda fireemu V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Ṣafikun awọn fireemu ti ipilẹṣẹ laarin awọn gidi. Ṣe afikun idaduro titẹ sii diẹ. O duro fun igba diẹ nigbati Roblox ba ti n ṣiṣẹ ni iyara bi iboju rẹ. Tan-an + Kolopin kì í dúró nítorí ìyẹn. Ó ń ṣe awọn fireemu ju iye Hz iboju rẹ lọ, ó sì ń da wọn pọ̀ sínú àwòrán kọ̀ọ̀kan, nítorí náà ìṣípòpadà máa ń dán mọ́rán sí i. Ó ń lo káàdì àwòrán rẹ púpọ̀ sí i, ó sì ń fi ìdádúró díẹ̀ sí i kún un.</value>
+    <value>Ìṣípòpadà tó dán mọ́rán sí i pẹ̀lú ìdádúró díẹ̀. Kolopin kọjá Hz iboju rẹ, ó sì ń lo GPU púpọ̀ sí i.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Paa</value>

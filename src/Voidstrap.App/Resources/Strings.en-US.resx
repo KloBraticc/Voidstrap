@@ -3192,7 +3192,7 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
     <value>Frame generation V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Adds generated frames between real ones. Adds a little input delay. Pauses while Roblox already runs as fast as your screen. On + Unlimited does not pause for that. It makes more frames than your screen has Hz and merges them into every picture, so movement looks smoother. It uses more of your graphics card and adds a little more delay.</value>
+    <value>Smoother motion with a little delay. Unlimited goes past your screen's Hz and uses more GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Off</value>

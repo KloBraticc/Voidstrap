@@ -2885,7 +2885,7 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
     <value>Myndun ramma V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Bætir mynduðum ramma á milli raunverulegra. Bætir við smá innsláttartöf. Gerir hlé þegar Roblox keyrir nú þegar jafn hratt og skjárinn þinn. Kveikt + Ótakmarkað gerir ekki hlé vegna þess. Það býr til fleiri ramma en skjárinn þinn hefur Hz og sameinar þá í hverja mynd, þannig að hreyfing lítur mýkri út. Það notar meira af skjákortinu þínu og bætir við aðeins meiri töf.</value>
+    <value>Mýkri hreyfing með smá töf. Ótakmarkað fer fram úr Hz skjásins þíns og notar meira af GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Slökkt</value>

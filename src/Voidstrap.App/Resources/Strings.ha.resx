@@ -2885,7 +2885,7 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
     <value>Samar da firam V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Yana ƙara firam ɗin da aka samar tsakanin ainihin. Yana ƙara ɗan jinkirin shigarwa. Yana dakatawa yayin da Roblox ya riga yana aiki da sauri kamar allonku. Kunna + Mara iyaka ba ya dakatawa saboda haka. Yana yin firam fiye da adadin Hz na allonku kuma yana haɗa su a kowane hoto, don haka motsi ya fi santsi. Yana ƙara amfani da katin zanen ku kuma yana ƙara ɗan ƙarin jinkiri.</value>
+    <value>Motsi mai santsi tare da ɗan jinkiri. Mara iyaka yana wuce Hz na allonku kuma yana amfani da GPU sosai.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Kashe</value>

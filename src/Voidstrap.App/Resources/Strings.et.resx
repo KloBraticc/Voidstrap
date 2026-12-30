@@ -2885,7 +2885,7 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
     <value>Raami genereerimine V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Lisab loodud kaadrid päris kaadrite vahele. Lisab väikese sisestusviivituse. Peatub, kui Roblox töötab juba sama kiiresti kui teie ekraan. Sees + Piiramatu ei peatu selle pärast. See loob rohkem kaadreid, kui teie ekraanil on Hz, ja ühendab need igasse pilti, nii et liikumine näeb sujuvam välja. See kasutab rohkem teie graafikakaarti ja lisab veidi rohkem viivitust.</value>
+    <value>Sujuvam liikumine väikese viivitusega. Piiramatu ületab teie ekraani Hz ja kasutab rohkem GPU-d.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Väljas</value>

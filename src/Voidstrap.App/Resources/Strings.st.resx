@@ -2885,7 +2885,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>Ho hlahisa foreimi V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>E eketsa liforeimi tse hlahisitsoeng lipakeng tsa tsa 'nete. E eketsa tieho e nyane ea ho kenya. E emisa ha Roblox e se e ntse e sebetsa ka potlako joalo ka skrine sa hau. E butsoe + Ha e na moeli ha e eme ka lebaka la seo. E etsa liforeimi tse ngata ho feta Hz ea skrine sa hau 'me e li kopanya setšoantšong se seng le se seng, kahoo motsamao o shebahala o le boreleli ho feta. E sebelisa karete ea hau ea litšoantšo haholoanyane 'me e eketsa tieho e nyane hape.</value>
+    <value>Motsamao o boreleli ho feta ka tieho e nyane. Ha e na moeli e feta Hz ea skrine sa hau 'me e sebelisa GPU haholoanyane.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>E tima</value>

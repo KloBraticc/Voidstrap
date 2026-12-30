@@ -2885,7 +2885,7 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
     <value>Kadr yaratish V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Haqiqiy ramkalar orasiga yaratilgan ramkalarni qo'shadi. Bir oz kiritish kechikishini qo'shadi. Roblox allaqachon ekraningiz kabi tez ishlayotganda to'xtab turadi. Yoqilgan + Cheksiz buning uchun toʻxtamaydi. U ekraningiz Hz sonidan koʻproq ramka yaratadi va ularni har bir tasvirda birlashtiradi, shuning uchun harakat silliqroq koʻrinadi. U videokartangizdan koʻproq foydalanadi va yana biroz kechikish qoʻshadi.</value>
+    <value>Biroz kechikish bilan silliqroq harakat. Cheksiz ekraningiz Hz sonidan oshadi va koʻproq GPU ishlatadi.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Oʻchirilgan</value>

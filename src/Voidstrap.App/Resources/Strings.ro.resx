@@ -3092,7 +3092,7 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
     <value>Generare de cadre V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Adaugă cadre generate între cele reale. Adaugă o mică întârziere la comenzi. Se întrerupe cât timp Roblox rulează deja la fel de repede ca ecranul tău. Pornit + Nelimitat nu se oprește din acest motiv. Creează mai multe cadre decât Hz are ecranul tău și le îmbină în fiecare imagine, așa că mișcarea arată mai fluidă. Folosește mai mult placa ta video și adaugă puțin mai multă întârziere.</value>
+    <value>Mișcare mai fluidă cu o mică întârziere. Nelimitat depășește Hz ecranului tău și folosește mai mult placa video.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Oprit</value>

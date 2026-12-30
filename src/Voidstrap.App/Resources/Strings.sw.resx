@@ -2885,7 +2885,7 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
     <value>Uzalishaji wa fremu V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Huongeza fremu zinazozalishwa kati ya zile halisi. Huongeza ucheleweshaji kidogo wa ingizo. Husimama Roblox inapokuwa tayari inaendeshwa kwa kasi ya skrini yako. Imewashwa + Bila kikomo haisimami kwa sababu hiyo. Hutengeneza fremu nyingi kuliko Hz za skrini yako na kuziunganisha katika kila picha, hivyo mwendo unaonekana laini zaidi. Hutumia zaidi kadi yako ya michoro na huongeza ucheleweshaji kidogo zaidi.</value>
+    <value>Mwendo laini zaidi wenye ucheleweshaji kidogo. Bila kikomo huvuka Hz za skrini yako na hutumia GPU zaidi.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Imezimwa</value>

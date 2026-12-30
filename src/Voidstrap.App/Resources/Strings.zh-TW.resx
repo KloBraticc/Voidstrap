@@ -3101,7 +3101,7 @@
     <value>影格生成 V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>在真實影格之間加入生成的影格。會稍微增加輸入延遲。當 Roblox 的執行速度已經和你的螢幕一樣快時會暫停。「開 + 無限」不會因此暫停。它會產生多於你螢幕 Hz 的影格，並把它們合併到每次畫面中，讓動作看起來更流暢。它會使用更多顯示卡效能，並再增加一點延遲。</value>
+    <value>畫面動作更流暢，延遲略有增加。「無限」會超過你螢幕的 Hz，並使用更多 GPU。</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>關</value>

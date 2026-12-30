@@ -2884,7 +2884,7 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
     <value>Hangahanga anga V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Ka taapirihia nga papa i hangaia i waenga i nga mea tuturu. Ka taapirihia he wa roa whakauru. Ka okioki i te wā e rite ana te tere o Roblox ki tō mata. Kāore a Kā + Mutunga kore e okioki mō tērā. Ka hangaia e ia he papa nui ake i te Hz o tō mata, ā, ka hanumitia ki ia pikitia, nō reira he māeneene ake te neke. He nui ake tāna whakamahi i tō kāri whakairoiro, ā, ka tāpiri i tētahi roa iti anō.</value>
+    <value>He māeneene ake te neke me te iti o te roa. Ka hipa a Mutunga kore i te Hz o tō mata, ā, he nui ake te whakamahi i te GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Weto</value>

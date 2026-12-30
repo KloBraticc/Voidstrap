@@ -3110,7 +3110,7 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
     <value>프레임 생성 V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>실제 프레임 사이에 생성된 프레임을 추가합니다. 입력 지연이 약간 늘어납니다. Roblox가 이미 화면만큼 빠르게 실행되는 동안에는 일시 중지됩니다. 켜기 + 무제한은 그 때문에 멈추지 않습니다. 화면의 Hz보다 많은 프레임을 만들어 매 화면에 합치므로 움직임이 더 부드러워 보입니다. 그래픽 카드를 더 많이 사용하고 지연이 조금 더 늘어납니다.</value>
+    <value>약간의 지연으로 움직임이 더 부드러워집니다. 무제한은 화면의 Hz를 넘어서며 GPU를 더 많이 사용합니다.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>끄기</value>

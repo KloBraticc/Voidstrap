@@ -2885,7 +2885,7 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
     <value>Raamgenerasie V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Voeg gegenereerde rame tussen regte by. Voeg 'n bietjie invoervertraging by. Onderbreek terwyl Roblox reeds so vinnig soos jou skerm loop. Aan + Onbeperk wag nie daarvoor nie. Dit maak meer rame as wat jou skerm Hz het en smelt hulle in elke beeld saam, sodat beweging gladder lyk. Dit gebruik meer van jou grafiese kaart en voeg 'n bietjie meer vertraging by.</value>
+    <value>Gladder beweging met 'n bietjie vertraging. Onbeperk gaan verby jou skerm se Hz en gebruik meer GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Af</value>

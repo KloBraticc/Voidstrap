@@ -2885,7 +2885,7 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
     <value>Cynhyrchu fframiau V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Yn ychwanegu fframiau a gynhyrchir rhwng rhai go iawn. Yn ychwanegu ychydig o oedi mewnbwn. Mae'n oedi pan fydd Roblox eisoes yn rhedeg mor gyflym â'ch sgrin. Nid yw Ymlaen + Diderfyn yn oedi am hynny. Mae'n creu mwy o fframiau na'r Hz sydd gan eich sgrin ac yn eu cyfuno ym mhob llun, felly mae symudiad yn edrych yn llyfnach. Mae'n defnyddio mwy o'ch cerdyn graffeg ac yn ychwanegu ychydig mwy o oedi.</value>
+    <value>Symudiad llyfnach gydag ychydig o oedi. Mae Diderfyn yn mynd y tu hwnt i Hz eich sgrin ac yn defnyddio mwy o'r GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>I ffwrdd</value>

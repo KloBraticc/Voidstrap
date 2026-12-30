@@ -2885,7 +2885,7 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
     <value>Kadr döretmek V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Hakykylaryň arasynda döredilen ramkalary goşýar. Biraz giriş gijikdirmesini goşýar. Roblox eýýäm ekranyňyz ýaly çalt işleýän bolsa, säginýär. Açyk + Çäksiz munuň üçin säginmeýär. Ol ekranyňyzyň Hz sanyndan köp ramka döredýär we olary her suratda birleşdirýär, şonuň üçin hereket has ýumşak görünýär. Ol grafik kartyňyzy has köp ulanýar we ýene biraz gijikdirme goşýar.</value>
+    <value>Azajyk gijikdirme bilen has ýumşak hereket. Çäksiz ekranyňyzyň Hz sanyndan geçýär we has köp GPU ulanýar.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Öçük</value>

@@ -3104,7 +3104,7 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
     <value>Generiranje sličica V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Dodaje generirane sličice između stvarnih. Malo povećava kašnjenje unosa. Pauzira se dok Roblox već radi brzinom tvog zaslona. Uključeno + Neograničeno se zbog toga ne pauzira. Stvara više sličica nego što tvoj zaslon ima Hz i spaja ih u svaku sliku, pa pokret izgleda glađe. Više koristi tvoju grafičku karticu i dodaje malo više kašnjenja.</value>
+    <value>Glađi pokret uz malo kašnjenja. Neograničeno prelazi Hz tvog zaslona i više koristi GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Isključeno</value>

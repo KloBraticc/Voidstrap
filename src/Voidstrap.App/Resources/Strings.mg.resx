@@ -2885,7 +2885,7 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
     <value>Famoronana Frame V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Mampisy frame novokarina eo anelanelan'ny tena izy. Manampy fahatarana kely ny fampidirana. Miato izy rehefa efa mandeha haingana toy ny efijerinao i Roblox. Tsy miato noho izany ny Mandeha + Tsy misy fetra. Mamorona frame maro kokoa noho ny Hz ananan'ny efijerinao izy ary mampifangaro azy ireo ao anatin'ny sary tsirairay, ka malefaka kokoa ny fihetsehana. Mampiasa bebe kokoa ny karatra sarinao izy ary manampy fahatarana kely fanampiny.</value>
+    <value>Fihetsehana malefaka kokoa miaraka amin'ny fahatarana kely. Mihoatra ny Hz an'ny efijerinao ny Tsy misy fetra ary mampiasa GPU bebe kokoa.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Maty</value>

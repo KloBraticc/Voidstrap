@@ -2885,7 +2885,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>Fotograma sortzea V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Sortutako fotogramak gehitzen ditu errealen artean. Sarrerako atzerapen txiki bat gehitzen du. Pausatu egiten da Roblox dagoeneko zure pantaila bezain azkar dabilenean. Aktibatuta + Mugagabea ez da horregatik pausatzen. Zure pantailak dituen Hz baino fotograma gehiago sortzen ditu eta irudi bakoitzean batzen ditu, mugimendua leunagoa ikus dadin. Zure txartel grafikoa gehiago erabiltzen du eta atzerapen pixka bat gehiago gehitzen du.</value>
+    <value>Mugimendu leunagoa atzerapen txiki batekin. Mugagabea zure pantailaren Hz-etatik haratago doa eta GPU gehiago erabiltzen du.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Desaktibatuta</value>

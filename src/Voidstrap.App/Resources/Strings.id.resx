@@ -3068,7 +3068,7 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
     <value>Pembuatan frame V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Menambahkan frame buatan di antara frame asli. Sedikit menambah jeda input. Berhenti sementara saat Roblox sudah berjalan secepat layar Anda. Nyala + Tak terbatas tidak berhenti karena itu. Mode ini membuat lebih banyak frame daripada Hz layar Anda dan menggabungkannya ke setiap gambar, sehingga gerakan terlihat lebih halus. Mode ini lebih banyak memakai kartu grafis Anda dan menambah sedikit lagi jeda.</value>
+    <value>Gerakan lebih halus dengan sedikit jeda. Tak terbatas melampaui Hz layar Anda dan memakai lebih banyak GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Mati</value>

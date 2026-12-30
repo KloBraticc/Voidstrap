@@ -2885,7 +2885,7 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
     <value>Ustvarjanje sličic V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Doda ustvarjene okvirje med prave. Doda majhno zakasnitev vnosa. Začasno se ustavi, ko Roblox že deluje tako hitro kot vaš zaslon. Vklopljeno + Neomejeno se zaradi tega ne ustavi. Ustvari več okvirjev, kot ima vaš zaslon Hz, in jih združi v vsaki sliki, zato je gibanje videti bolj gladko. Bolj uporablja vašo grafično kartico in doda še malo zakasnitve.</value>
+    <value>Bolj gladko gibanje z malo zakasnitve. Neomejeno preseže Hz vašega zaslona in bolj obremeni GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Izklopljeno</value>

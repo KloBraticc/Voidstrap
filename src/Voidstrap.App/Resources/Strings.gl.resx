@@ -2885,7 +2885,7 @@ Escribe a frase exacta que se mostra a continuación para aceptar estas restrici
     <value>Xeración de cadros V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Engade marcos xerados entre os reais. Engade un pequeno atraso de entrada. Ponse en pausa cando Roblox xa vai tan rápido como a túa pantalla. Activado + Ilimitado non se pausa por iso. Crea máis marcos que os Hz da túa pantalla e fusiónaos en cada imaxe, polo que o movemento vese máis fluído. Usa máis a túa tarxeta gráfica e engade un pouco máis de atraso.</value>
+    <value>Movemento máis fluído cun pequeno atraso. Ilimitado supera os Hz da túa pantalla e usa máis a GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Desactivado</value>

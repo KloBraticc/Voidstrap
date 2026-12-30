@@ -3110,7 +3110,7 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
     <value>フレーム生成 V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>実際のフレームの間に生成フレームを追加します。入力遅延が少し増えます。Roblox がすでに画面と同じ速さで動いている間は一時停止します。「オン + 無制限」はそのためには停止しません。画面の Hz を超えるフレームを生成し、それらを毎回の表示に合成するので、動きがより滑らかに見えます。グラフィックカードの使用量が増え、遅延もさらに少し増えます。</value>
+    <value>少しの遅延で動きがより滑らかになります。「無制限」は画面の Hz を超えますが、GPU の使用量が増えます。</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>オフ</value>

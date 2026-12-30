@@ -2885,7 +2885,7 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
     <value>Giniúint fráma V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Cuireann sé frámaí ginte idir na cinn réadacha. Cuireann sé beagán moille ionchuir leis. Stopann sé go sealadach nuair atá Roblox ag rith chomh tapa le do scáileán cheana féin. Ní stopann Air + Gan teorainn dá bharr sin. Déanann sé níos mó frámaí ná mar atá Hz ag do scáileán agus cumascann sé iad i ngach pictiúr, mar sin breathnaíonn gluaiseacht níos míne. Úsáideann sé níos mó de do chárta grafaicí agus cuireann sé beagán níos mó moille leis.</value>
+    <value>Gluaiseacht níos míne le beagán moille. Téann Gan teorainn thar Hz do scáileáin agus úsáideann sé níos mó GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>As</value>

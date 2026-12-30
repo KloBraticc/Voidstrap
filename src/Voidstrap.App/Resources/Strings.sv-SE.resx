@@ -3067,7 +3067,7 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
     <value>Bildrutegenerering V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Lägger till genererade bildrutor mellan de riktiga. Ger lite indatafördröjning. Pausar när Roblox redan körs lika snabbt som din skärm. På + Obegränsat pausar inte för det. Det skapar fler bildrutor än din skärm har Hz och slår ihop dem i varje bild, så att rörelser ser mjukare ut. Det använder mer av ditt grafikkort och ger lite mer fördröjning.</value>
+    <value>Mjukare rörelser med lite fördröjning. Obegränsat går förbi din skärms Hz och använder mer av grafikkortet.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Av</value>

@@ -3095,7 +3095,7 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
     <value>Generación de fotogramas V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Añade fotogramas generados entre los reales. Añade un poco de retraso de entrada. Se pausa cuando Roblox ya va tan rápido como tu pantalla. Activado + Ilimitado no se pausa por eso. Crea más fotogramas que los Hz de tu pantalla y los fusiona en cada imagen, así el movimiento se ve más fluido. Usa más tu tarjeta gráfica y añade un poco más de retraso.</value>
+    <value>Movimiento más fluido con un poco de retraso. Ilimitado supera los Hz de tu pantalla y usa más la GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Desactivado</value>

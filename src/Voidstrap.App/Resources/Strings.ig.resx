@@ -2885,7 +2885,7 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
     <value>Mmepụta frame V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Na-agbakwụnye okpokolo agba emepụtara n'etiti ndị dị adị. Na-agbakwụnye ntakịrị oge ntinye. Ọ na-akwụsịtụ mgbe Roblox na-agbadị ọsọ ka ihuenyo gị. Gbanye + Enweghị oke anaghị akwụsịtụ maka nke ahụ. Ọ na-emepụta okpokolo agba karịa Hz nke ihuenyo gị ma na-ejikọta ha n'ime foto ọ bụla, ya mere mmegharị na-adị nro karịa. Ọ na-eji kaadị eserese gị eme ihe karịa ma na-agbakwụnye ntakịrị oge ọzọ.</value>
+    <value>Mmegharị dị nro karịa nke nwere ntakịrị igbu oge. Enweghị oke gafere Hz nke ihuenyo gị ma na-eji GPU karịa.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Gbanyụọ</value>

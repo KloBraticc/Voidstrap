@@ -2885,7 +2885,7 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
     <value>Ukuveliswa kwesakhelo V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Yongeza izakhelo ezenziweyo phakathi kwezo zokwenyani. Yongeza ulibaziseko oluncinane. Iyanqumama xa iRoblox sele ibaleka ngokukhawuleza njengesikrini sakho. Ivuliwe + Akukho mda ayinqumami ngenxa yoko. Yenza izakhelo ezininzi kuneHz yesikrini sakho ize izidibanise kumfanekiso ngamnye, ngoko ke intshukumo ibonakala igudile ngakumbi. Isebenzisa ngakumbi ikhadi lakho legraphics kwaye yongeza ulibaziseko oluncinane ngakumbi.</value>
+    <value>Intshukumo egudileyo ngakumbi enolibaziseko oluncinane. Akukho mda idlula iHz yesikrini sakho kwaye isebenzisa iGPU ngakumbi.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Icimile</value>

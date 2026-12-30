@@ -2885,7 +2885,7 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
     <value>Gjenerimi i kornizave V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Shton korniza të krijuara midis atyre reale. Shton një vonesë të vogël të hyrjes. Ndalet përkohësisht kur Roblox punon tashmë aq shpejt sa ekrani juaj. Aktiv + I pakufizuar nuk ndalet për këtë. Krijon më shumë korniza sesa ka Hz ekrani juaj dhe i bashkon në çdo pamje, kështu që lëvizja duket më e rrjedhshme. Përdor më shumë kartën tuaj grafike dhe shton edhe pak vonesë.</value>
+    <value>Lëvizje më e rrjedhshme me pak vonesë. I pakufizuar kalon Hz e ekranit tuaj dhe përdor më shumë GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Joaktiv</value>

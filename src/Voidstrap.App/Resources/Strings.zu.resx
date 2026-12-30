@@ -2885,7 +2885,7 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
     <value>Ukwakhiwa kozimele V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Ingeza ozimele abakhiqizwe phakathi kwangempela. Ingeza ukubambezeleka kokokufaka okuncane. Iyama okwesikhashana uma iRoblox isivele isebenza ngokushesha njengesikrini sakho. Kuvuliwe + Akukho mkhawulo akumi ngenxa yalokho. Yenza ozimele abaningi kunama-Hz esikrini sakho futhi ibahlanganise esithombeni ngasinye, ngakho ukunyakaza kubukeka kubushelelezi kakhulu. Isebenzisa kakhulu ikhadi lakho lehluzo futhi yengeza okunye ukubambezeleka okuncane.</value>
+    <value>Ukunyakaza okubushelelezi okwengeziwe nokubambezeleka okuncane. Akukho mkhawulo idlula ama-Hz esikrini sakho futhi isebenzisa i-GPU kakhulu.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Kuvaliwe</value>

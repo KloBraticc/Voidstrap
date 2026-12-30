@@ -2885,7 +2885,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>የፍሬም ማመንጨት V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>በእውነተኛዎቹ መካከል የተፈጠሩ ፍሬሞችን ያክላል። ትንሽ የግቤት መዘግየት ይጨምራል። Roblox አስቀድሞ እንደ ማያ ገጽዎ በፍጥነት እየሰራ ከሆነ ለአፍታ ይቆማል። በርቷል + ያልተገደበ ለዚያ አይቆምም። ማያ ገጽዎ ካለው Hz በላይ ፍሬሞችን ይሠራል እና በእያንዳንዱ ምስል ውስጥ ያዋህዳቸዋል፣ ስለዚህ እንቅስቃሴው ይበልጥ ለስላሳ ይመስላል። የግራፊክስ ካርድዎን የበለጠ ይጠቀማል እና ትንሽ ተጨማሪ መዘግየት ይጨምራል።</value>
+    <value>ትንሽ መዘግየት ያለው ይበልጥ ለስላሳ እንቅስቃሴ። ያልተገደበ ከማያ ገጽዎ Hz በላይ ይሄዳል እና ተጨማሪ GPU ይጠቀማል።</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>ጠፍቷል</value>

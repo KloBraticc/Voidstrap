@@ -2885,7 +2885,7 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
     <value>Ġenerazzjoni tal-qafas V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Iżżid frejms iġġenerati bejn dawk reali. Iżżid ftit dewmien tad-dħul. Tieqaf meta Roblox diġà jaħdem b'ħeffa daqs l-iskrin tiegħek. Mixgħul + Bla limitu ma jieqafx għal dan. Joħloq aktar frejms mill-Hz tal-iskrin tiegħek u jgħaqqadhom f'kull stampa, u għalhekk il-moviment jidher aktar lixx. Juża aktar il-karta grafika tiegħek u jżid ftit aktar dewmien.</value>
+    <value>Moviment aktar lixx bi ftit dewmien. Bla limitu imur lil hinn mill-Hz tal-iskrin tiegħek u juża aktar GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Mitfi</value>

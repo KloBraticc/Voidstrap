@@ -2885,7 +2885,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
     <value>Gukora frame V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Ongeraho ama frame yakozwe hagati yukuri. Ongeraho gato gutinda kwinjiza. Ihagarara iyo Roblox isanzwe yihuta nka ecran yawe. Birakora + Nta mupaka ntihagarara kubera ibyo. Ikora ama frame menshi kurusha Hz za ecran yawe ikayahuriza muri buri shusho, bityo kugenda kukagaragara neza kurushaho. Ikoresha cyane ikarita y'amashusho yawe kandi yongeraho gutinda gato.</value>
+    <value>Kugenda kunoze kurushaho hamwe no gutinda gato. Nta mupaka irenga Hz za ecran yawe kandi ikoresha GPU nyinshi.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Birazimye</value>

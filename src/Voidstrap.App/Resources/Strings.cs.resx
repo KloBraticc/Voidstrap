@@ -3092,7 +3092,7 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
     <value>Generování snímků V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Přidá generované snímky mezi skutečné. Mírně zvýší zpoždění vstupu. Pozastaví se, když Roblox už běží stejně rychle jako vaše obrazovka. Zapnuto + Neomezeně se kvůli tomu nepozastaví. Vytváří více snímků, než kolik má vaše obrazovka Hz, a spojuje je do každého obrazu, takže pohyb vypadá plynuleji. Více vytěžuje vaši grafickou kartu a přidává o něco větší zpoždění.</value>
+    <value>Plynulejší pohyb s malým zpožděním. Neomezeně překračuje Hz vaší obrazovky a více vytěžuje GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Vypnuto</value>

@@ -3101,7 +3101,7 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
     <value>Kare üretimi V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Gerçek kareler arasına üretilmiş kareler ekler. Biraz giriş gecikmesi ekler. Roblox zaten ekranınız kadar hızlı çalışırken duraklar. Açık + Sınırsız bunun için duraklamaz. Ekranınızın Hz değerinden daha fazla kare üretir ve bunları her görüntüde birleştirir, böylece hareket daha akıcı görünür. Ekran kartınızı daha fazla kullanır ve biraz daha gecikme ekler.</value>
+    <value>Biraz gecikmeyle daha akıcı hareket. Sınırsız, ekranınızın Hz değerini aşar ve daha fazla GPU kullanır.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Kapalı</value>

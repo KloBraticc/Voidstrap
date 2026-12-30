@@ -2885,7 +2885,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>Generació de fotogrames V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Afegeix fotogrames generats entre fotogrames reals. Afegeix un petit retard d'entrada. Es posa en pausa mentre Roblox ja va tan ràpid com la vostra pantalla. Activat + Il·limitat no es posa en pausa per això. Crea més fotogrames que els Hz de la vostra pantalla i els fusiona en cada imatge, de manera que el moviment es veu més fluid. Utilitza més la vostra targeta gràfica i afegeix una mica més de retard.</value>
+    <value>Moviment més fluid amb una mica de retard. Il·limitat supera els Hz de la vostra pantalla i fa servir més la GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Desactivat</value>

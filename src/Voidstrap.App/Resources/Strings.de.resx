@@ -3043,7 +3043,7 @@ Gib den unten angezeigten Satz genau ein, um diese Einschränkungen zu akzeptier
     <value>Bildgenerierung V2.0.0</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
-    <value>Fügt generierte Bilder zwischen echte ein. Erhöht die Eingabeverzögerung leicht. Pausiert, solange Roblox bereits so schnell läuft wie dein Bildschirm. An + Unbegrenzt macht dafür keine Pause. Es erzeugt mehr Bilder, als dein Bildschirm Hz hat, und verschmilzt sie bei jeder Bildschirmaktualisierung, sodass Bewegungen flüssiger aussehen. Es beansprucht deine Grafikkarte stärker und erhöht die Verzögerung noch etwas.</value>
+    <value>Flüssigere Bewegung mit etwas Verzögerung. Unbegrenzt geht über die Hz deines Bildschirms hinaus und braucht mehr GPU.</value>
   </data>
   <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
     <value>Aus</value>
