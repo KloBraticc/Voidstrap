@@ -433,11 +433,29 @@ private:
 			inst.write(spirv);
 		}
 
+		std::unordered_set<spv::Id> removed_ids;
+		for (const function_blocks &function : _functions_blocks)
+		{
+			const auto definition = std::find_if(function.declaration.instructions.begin(), function.declaration.instructions.end(),
+				[](const spirv_instruction &inst) { return inst.op == spv::OpFunction; });
+			if (definition == function.declaration.instructions.end() ||
+				std::find(functions_to_remove.begin(), functions_to_remove.end(), definition->result) == functions_to_remove.end())
+				continue;
+
+			for (const spirv_basic_block *block : { &function.declaration, &function.variables, &function.definition })
+				for (const spirv_instruction &inst : block->instructions)
+					if (inst.result != 0)
+						removed_ids.insert(inst.result);
+		}
+
 		// All annotation instructions
 		for (spirv_instruction inst : _annotations.instructions)
 		{
 			if (inst.op == spv::OpDecorate)
 			{
+				if (removed_ids.count(inst.operands[0]) != 0)
+					continue;
+
 				// Remove all decorations targeting any of the interface variables for non-matching entry points
 				if (std::find(variables_to_remove.begin(), variables_to_remove.end(), inst.operands[0]) != variables_to_remove.end())
 					continue;
@@ -568,10 +586,24 @@ private:
 			if (info.rows == 1)
 				return elem_type_id;
 
-			type_id =
-				add_instruction(spv::OpTypeMatrix, 0, _types_and_constants)
-					.add(elem_type_id)
-					.add(info.rows);
+			if (info.is_floating_point())
+			{
+				type_id =
+					add_instruction(spv::OpTypeMatrix, 0, _types_and_constants)
+						.add(elem_type_id)
+						.add(info.rows);
+			}
+			else
+			{
+				const spv::Id row_count_id = emit_constant(info.rows);
+
+				type_id =
+					add_instruction(spv::OpTypeArray, 0, _types_and_constants)
+						.add(elem_type_id)
+						.add(row_count_id);
+
+				add_decoration(type_id, spv::DecorationArrayStride, { 16u });
+			}
 		}
 		else if (info.is_vector())
 		{
@@ -704,18 +736,25 @@ private:
 		const spv::Id return_type_id = convert_type(info.return_type);
 		assert(return_type_id != 0);
 
-		std::vector<spv::Id> param_type_ids;
-		param_type_ids.reserve(info.param_types.size());
+		std::vector<spv::Id> signature = { return_type_id };
+		signature.reserve(info.param_types.size() + 1);
 		for (const type &param_type : info.param_types)
-			param_type_ids.push_back(convert_type(param_type, true));
+			signature.push_back(convert_type(param_type, true));
 
-		spirv_instruction &inst = add_instruction(spv::OpTypeFunction, 0, _types_and_constants)
-			.add(return_type_id)
-			.add(param_type_ids.begin(), param_type_ids.end());
+		const spv::Id type_id = find_or_add_function_type(signature);
+		_function_type_lookup.push_back({ info, type_id });
 
-		_function_type_lookup.push_back({ info, inst });
+		return type_id;
+	}
+	spv::Id find_or_add_function_type(const std::vector<spv::Id> &signature)
+	{
+		if (const auto existing = std::find_if(_types_and_constants.instructions.begin(), _types_and_constants.instructions.end(),
+				[&signature](const spirv_instruction &inst) { return inst.op == spv::OpTypeFunction && inst.operands == signature; });
+			existing != _types_and_constants.instructions.end())
+			return existing->result;
 
-		return inst;
+		return add_instruction(spv::OpTypeFunction, 0, _types_and_constants)
+			.add(signature.begin(), signature.end());
 	}
 	spv::Id convert_image_type(type info, spv::ImageFormat format = spv::ImageFormatUnknown)
 	{
@@ -1135,7 +1174,7 @@ private:
 
 			add_member_decoration(_global_ubo_type, member_index, spv::DecorationOffset, { info.offset });
 
-			if (info.type.is_matrix())
+			if (info.type.is_matrix() && info.type.is_floating_point())
 			{
 				// Read matrices in column major layout, even though they are actually row major, to avoid transposing them on every access (since SPIR-V uses column matrices)
 				// TODO: This technically only works with square matrices
@@ -1236,6 +1275,44 @@ private:
 		return res;
 	}
 
+	bool is_integer_varying(const type &varying_type, const std::string &semantic, shader_type stype)
+	{
+		return varying_type.is_boolean() && !varying_type.is_array() && semantic_to_builtin(semantic, stype) == spv::BuiltInMax;
+	}
+	spv::Id load_varying(spv::Id variable, const type &varying_type, const std::string &semantic, shader_type stype)
+	{
+		if (!is_integer_varying(varying_type, semantic, stype))
+			return add_instruction(spv::OpLoad, convert_type(varying_type))
+				.add(variable);
+
+		type integer_type = varying_type;
+		integer_type.base = type::t_uint;
+		const spv::Id zero = emit_constant(integer_type, 0u);
+		const spv::Id value = add_instruction(spv::OpLoad, convert_type(integer_type))
+			.add(variable);
+		return add_instruction(spv::OpINotEqual, convert_type(varying_type))
+			.add(value)
+			.add(zero);
+	}
+	void store_varying(spv::Id variable, spv::Id value, const type &varying_type, const std::string &semantic, shader_type stype)
+	{
+		if (is_integer_varying(varying_type, semantic, stype))
+		{
+			type integer_type = varying_type;
+			integer_type.base = type::t_uint;
+			const spv::Id one = emit_constant(integer_type, 1u);
+			const spv::Id zero = emit_constant(integer_type, 0u);
+			value = add_instruction(spv::OpSelect, convert_type(integer_type))
+				.add(value)
+				.add(one)
+				.add(zero);
+		}
+
+		add_instruction_without_result(spv::OpStore)
+			.add(variable)
+			.add(value);
+	}
+
 	void define_entry_point(function &func) override
 	{
 		assert(!func.unique_name.empty() && func.unique_name[0] == 'F');
@@ -1284,7 +1361,10 @@ private:
 		};
 
 		const auto create_varying_variable = [this, &inputs_and_outputs, &position_variable, &point_size_variable, stype = func.type](const type &param_type, const std::string &semantic, spv::StorageClass storage, int a = 0) {
-			const spv::Id variable = define_variable({}, param_type, nullptr, storage);
+			type variable_type = param_type;
+			if (is_integer_varying(param_type, semantic, stype))
+				variable_type.base = type::t_uint;
+			const spv::Id variable = define_variable({}, variable_type, nullptr, storage);
 
 			if (const spv::BuiltIn builtin = semantic_to_builtin(semantic, stype);
 				builtin != spv::BuiltInMax)
@@ -1347,9 +1427,7 @@ private:
 						{
 							const spv::Id input_var = create_varying_variable(member.type, member.semantic, spv::StorageClassInput, a);
 
-							param_value =
-								add_instruction(spv::OpLoad, convert_type(member.type))
-									.add(input_var);
+							param_value = load_varying(input_var, member.type, member.semantic, func.type);
 							struct_element_ids.push_back(param_value);
 						}
 
@@ -1371,9 +1449,7 @@ private:
 				{
 					const spv::Id input_var = create_varying_variable(param.type, param.semantic, spv::StorageClassInput);
 
-					param_value =
-						add_instruction(spv::OpLoad, convert_type(param.type))
-							.add(input_var);
+					param_value = load_varying(input_var, param.type, param.semantic, func.type);
 				}
 
 				add_instruction_without_result(spv::OpStore)
@@ -1446,9 +1522,8 @@ private:
 									.add(element_value)
 									.add(member_index);
 
-							add_instruction_without_result(spv::OpStore)
-								.add(inputs_and_outputs[inputs_and_outputs_index++])
-								.add(member_value);
+							const member_type &member = struct_definition.member_list[member_index];
+							store_varying(inputs_and_outputs[inputs_and_outputs_index++], member_value, member.type, member.semantic, func.type);
 						}
 					}
 				}
@@ -1458,9 +1533,7 @@ private:
 					if (param.type.has(type::q_in))
 						inputs_and_outputs_index += 1;
 
-					add_instruction_without_result(spv::OpStore)
-						.add(inputs_and_outputs[inputs_and_outputs_index++])
-						.add(value);
+					store_varying(inputs_and_outputs[inputs_and_outputs_index++], value, param.type, param.semantic, func.type);
 				}
 			}
 			else
@@ -1493,18 +1566,14 @@ private:
 						.add(call_result)
 						.add(member_index);
 
-				add_instruction_without_result(spv::OpStore)
-					.add(result_var)
-					.add(member_result);
+				store_varying(result_var, member_result, member.type, member.semantic, func.type);
 			}
 		}
 		else if (!func.return_type.is_void())
 		{
 			const spv::Id result_var = create_varying_variable(func.return_type, func.return_semantic, spv::StorageClassOutput);
 
-			add_instruction_without_result(spv::OpStore)
-				.add(result_var)
-				.add(call_result);
+			store_varying(result_var, call_result, func.return_type, func.return_semantic, func.type);
 		}
 
 		// Add code to flip the output vertically
@@ -1704,7 +1773,37 @@ private:
 					result = emit_construct(exp.location, op.to, args);
 				}
 
-				if (op.from.is_boolean())
+				if (op.to.is_matrix() && op.to.rows > 1 && !op.from.is_vector())
+				{
+					if (op.from.base == op.to.base)
+						break;
+
+					type from_row_type = op.to;
+					from_row_type.base = op.from.base;
+					from_row_type.rows = op.to.cols;
+					from_row_type.cols = 1;
+					type to_row_type = from_row_type;
+					to_row_type.base = op.to.base;
+
+					std::vector<spv::Id> rows;
+					rows.reserve(op.to.rows);
+					for (unsigned int row = 0; row < op.to.rows; ++row)
+					{
+						const spv::Id row_value = add_instruction(spv::OpCompositeExtract, convert_type(from_row_type))
+							.add(result)
+							.add(row);
+
+						expression row_exp;
+						row_exp.reset_to_rvalue(exp.location, row_value, from_row_type);
+						row_exp.add_cast_operation(to_row_type);
+						rows.push_back(emit_load(row_exp, false));
+					}
+
+					result =
+						add_instruction(spv::OpCompositeConstruct, convert_type(op.to))
+							.add(rows.begin(), rows.end());
+				}
+				else if (op.from.is_boolean())
 				{
 					const spv::Id true_constant = emit_constant(op.to, 1);
 					const spv::Id false_constant = emit_constant(op.to, 0);
@@ -2111,6 +2210,32 @@ private:
 
 		add_location(loc, *_current_block_data);
 
+		if (res_type.is_matrix() && res_type.rows != 1)
+		{
+			type row_type = res_type;
+			row_type.rows = res_type.cols;
+			row_type.cols = 1;
+
+			std::vector<spv::Id> rows;
+			rows.reserve(res_type.rows);
+			for (unsigned int row = 0; row < res_type.rows; ++row)
+			{
+				const spv::Id row_value = add_instruction(spv::OpCompositeExtract, convert_type(row_type))
+					.add(val)
+					.add(row);
+				const spv::Id row_result = add_instruction(spv_op, convert_type(row_type))
+					.add(row_value);
+
+				if (res_type.has(type::q_precise))
+					add_decoration(row_result, spv::DecorationNoContraction);
+
+				rows.push_back(row_result);
+			}
+
+			return add_instruction(spv::OpCompositeConstruct, convert_type(res_type))
+				.add(rows.begin(), rows.end());
+		}
+
 		spirv_instruction &inst = add_instruction(spv_op, convert_type(res_type));
 		inst.add(val); // Operand
 
@@ -2266,6 +2391,103 @@ private:
 
 		return inst;
 	}
+	spv::Id offset_coordinates(const expression &sampler, spv::Id coordinates, spv::Id offset, spv::Id lod)
+	{
+		const type scalar_float = { type::t_float, 1, 1 }, scalar_int = { type::t_int, 1, 1 };
+		const type vector_float = { type::t_float, 2, 1 }, vector_int = { type::t_int, 2, 1 };
+
+		add_capability(spv::CapabilityImageQuery);
+
+		if (lod == 0)
+		{
+			const spv::Id levels = add_instruction(spv::OpImageQueryLod, convert_type(vector_float))
+				.add(sampler.base)
+				.add(coordinates);
+			lod = add_instruction(spv::OpCompositeExtract, convert_type(scalar_float))
+				.add(levels)
+				.add(0u);
+		}
+
+		const spv::Id image = add_instruction(spv::OpImage, convert_image_type(sampler.type))
+			.add(sampler.base);
+		const spv::Id level_count = add_instruction(spv::OpImageQueryLevels, convert_type(scalar_int))
+			.add(image);
+		const spv::Id last_level = add_instruction(spv::OpISub, convert_type(scalar_int))
+			.add(level_count)
+			.add(emit_constant(scalar_int, 1));
+		const spv::Id nearest = add_instruction(spv::OpExtInst, convert_type(scalar_float))
+			.add(_glsl_ext)
+			.add(spv::GLSLstd450RoundEven)
+			.add(lod);
+		const spv::Id nearest_level = add_instruction(spv::OpConvertFToS, convert_type(scalar_int))
+			.add(nearest);
+		const spv::Id level = add_instruction(spv::OpExtInst, convert_type(scalar_int))
+			.add(_glsl_ext)
+			.add(spv::GLSLstd450SClamp)
+			.add(nearest_level)
+			.add(emit_constant(scalar_int, 0))
+			.add(last_level);
+		const spv::Id size = add_instruction(spv::OpImageQuerySizeLod, convert_type(vector_int))
+			.add(image)
+			.add(level);
+		const spv::Id size_float = add_instruction(spv::OpConvertSToF, convert_type(vector_float))
+			.add(size);
+		const spv::Id offset_float = add_instruction(spv::OpConvertSToF, convert_type(vector_float))
+			.add(offset);
+		const spv::Id distance = add_instruction(spv::OpFDiv, convert_type(vector_float))
+			.add(offset_float)
+			.add(size_float);
+		return add_instruction(spv::OpFAdd, convert_type(vector_float))
+			.add(coordinates)
+			.add(distance);
+	}
+
+	void specialize_storage_parameter(id function, size_t index, const type &storage_type, spv::ImageFormat format)
+	{
+		const auto blocks = std::find_if(_functions_blocks.begin(), _functions_blocks.end(), [function](const function_blocks &candidate) {
+			return std::any_of(candidate.declaration.instructions.begin(), candidate.declaration.instructions.end(),
+				[function](const spirv_instruction &inst) { return inst.op == spv::OpFunction && inst.result == function; });
+		});
+		if (blocks == _functions_blocks.end())
+			return;
+
+		spirv_instruction *definition = nullptr;
+		std::vector<spirv_instruction *> parameters;
+		for (spirv_instruction &inst : blocks->declaration.instructions)
+		{
+			if (inst.op == spv::OpFunction)
+				definition = &inst;
+			else if (inst.op == spv::OpFunctionParameter)
+				parameters.push_back(&inst);
+		}
+		if (definition == nullptr || index >= parameters.size())
+			return;
+
+		spirv_instruction &parameter = *parameters[index];
+		if (!_storage_lookup.emplace(parameter.result, std::make_pair(spv::StorageClassUniformConstant, format)).second)
+			return;
+		parameter.type = convert_type(storage_type, true, spv::StorageClassUniformConstant, format);
+
+		std::vector<spv::Id> signature = { convert_type(blocks->return_type) };
+		for (const spirv_instruction *inst : parameters)
+			signature.push_back(inst->type);
+		definition->operands[1] = find_or_add_function_type(signature);
+
+		const spv::Id value_type = convert_type(storage_type, false, spv::StorageClassUniformConstant, format);
+		std::vector<std::pair<id, size_t>> forwarded;
+		for (spirv_instruction &inst : blocks->definition.instructions)
+		{
+			if (inst.op == spv::OpLoad && inst.operands[0] == parameter.result)
+				inst.type = value_type;
+			else if (inst.op == spv::OpFunctionCall)
+				for (size_t i = 1; i < inst.operands.size(); ++i)
+					if (inst.operands[i] == parameter.result)
+						forwarded.emplace_back(inst.operands[0], i - 1);
+		}
+		for (const auto &[callee, argument] : forwarded)
+			specialize_storage_parameter(callee, argument, storage_type, format);
+	}
+
 	id   emit_call(const location &loc, id function, const type &res_type, const std::vector<expression> &args) override
 	{
 #ifndef NDEBUG
@@ -2273,6 +2495,15 @@ private:
 			assert(arg.chain.empty() && arg.base != 0);
 #endif
 		add_location(loc, *_current_block_data);
+
+		for (size_t i = 0; i < args.size(); ++i)
+		{
+			if (!args[i].type.is_storage())
+				continue;
+			if (const auto it = _storage_lookup.find(args[i].base);
+				it != _storage_lookup.end() && it->second.second != spv::ImageFormatUnknown)
+				specialize_storage_parameter(function, i, args[i].type, it->second.second);
+		}
 
 		// https://www.khronos.org/registry/spir-v/specs/unified1/SPIRV.html#OpFunctionCall
 		spirv_instruction &inst = add_instruction(spv::OpFunctionCall, convert_type(res_type));

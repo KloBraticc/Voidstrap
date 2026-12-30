@@ -701,7 +701,7 @@ public static partial class LinuxX11CompositorController
 			? RunHostSucceeded(processes, "sh", ["-c", "command -v \"$1\" >/dev/null 2>&1", "sh", command])
 			: processes.FindExecutable(command) is not null;
 
-	private static string? RunHostOutput(SystemProcessService processes, string fileName, IReadOnlyList<string> arguments)
+	internal static string? RunHostOutput(SystemProcessService processes, string fileName, IReadOnlyList<string> arguments)
 	{
 		if (!LinuxFlatpakHost.TryCreateHostCommand(processes, fileName, arguments, out ProcessCommand command))
 			return null;

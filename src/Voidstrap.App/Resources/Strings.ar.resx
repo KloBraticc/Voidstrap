@@ -10133,16 +10133,16 @@
     <value>تعطيل الملحن أثناء اللعب</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>يشغّل مظللات RiShade للمعالجة اللاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة على Mocktail دون المساس بمظللات Roblox.</value>
+    <value>يشغّل مظللات RiShade للمعالجة اللاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة على Sober / Mocktail دون المساس بمظللات Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>مظللات RiShade (Mocktail)</value>
+    <value>مظللات RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>معالجة لاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة لـ Mocktail.</value>
+    <value>معالجة لاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة لـ Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>إضافة RiShade لا تدعم Sober. بدّل بيئة تشغيل اللاعب إلى Mocktail لاستخدام مظللات RiShade.</value>
+    <value>بدّل بيئة تشغيل اللاعب إلى Sober / Mocktail لاستخدام مظللات RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>السماء والطقس</value>
@@ -10223,7 +10223,7 @@
     <value>الشفق القطبي</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>يستخدم RiShade مسار مظللات Vulkan الخاص به على Mocktail دون المساس بمظللات Roblox. لا يدعم Sober.
+    <value>يستخدم RiShade مسار مظللات Vulkan الخاص به على Sober / Mocktail دون المساس بمظللات Roblox.
 
 هل تريد تفعيل RiShade؟</value>
   </data>
@@ -10540,7 +10540,7 @@
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>يشغّل مظللات ReShade الحقيقية في Sober وMocktail عبر Vulkan، مع التقاط العمق من مراحل عرض Roblox.</value>
+    <value>يشغّل مظللات ReShade الحقيقية في Sober وRosemary وMocktail عبر Vulkan، مع التقاط العمق من مراحل عرض Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>يرتبط ReShade بمراحل عرض Vulkan في Roblox ويلتقط مخزن العمق مع صور سلسلة التبديل، فتعمل تأثيرات العمق دون المساس بمظللات Roblox.</value>
@@ -10558,7 +10558,7 @@
     <value>التأثيرات</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>تعمل التأثيرات المحددة بترتيب اختيارها عند تشغيل Sober أو Mocktail التالي.</value>
+    <value>تعمل التأثيرات المحددة بترتيب اختيارها عند تشغيل Sober أو Rosemary أو Mocktail التالي.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>فتح مجلد المظللات</value>
@@ -10579,7 +10579,7 @@
     <value>يعمل ReShade في Sober وMocktail. بدّل بيئة تشغيل اللاعب إلى أحدهما لاستخدامه.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Mocktail، لذا تم تخطي ReShade. أوقف RiShade أو استخدم Sober.</value>
+    <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Sober / Mocktail، لذا تم تخطي ReShade. أوقف RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>الإلهام والاعتمادات</value>
@@ -11693,6 +11693,42 @@
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>مستوى الصوت {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} غير مثبت. يمكن لـ {1} فتح Roblox هذه المرة، ويبقى {0} خيارك الافتراضي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>استخدام {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>لم يكتمل بدء Mocktail في الوقت المحدد.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>آخر خطوة مكتملة: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>طبقة Vulkan ‏{0} غير مثبتة.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>سيبدأ Roblox بدون هذه التأثيرات.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>تم الاحتفاظ بنسخة من الملف الأصلي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ليس جزءًا من Roblox المثبت</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>لا يحمّل Roblox ملفات {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} مثبت لهذا المستخدم</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} مثبت للنظام بأكمله</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>توجد نسخة أخرى مثبتة من Sober وهي غير مستخدمة.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

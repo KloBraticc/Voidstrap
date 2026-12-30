@@ -178,6 +178,8 @@ public class JsonManager<T>
         }
     }
 
+    private long _saveWarnedAt = -10000;
+
     public virtual void Save()
     {
         try
@@ -188,10 +190,13 @@ public class JsonManager<T>
         {
             App.Logger.WriteLine(LOG_IDENT_CLASS + "::Save", "Failed to save");
             App.Logger.WriteException(LOG_IDENT_CLASS + "::Save", ex);
+            if (Environment.TickCount64 - _saveWarnedAt < 10000)
+                return;
             Frontend.ShowMessageBox(
                 string.Format(Strings.Bootstrapper_JsonManagerSaveFailed, ClassName, ex.Message),
                 MessageBoxImage.Exclamation
             );
+            _saveWarnedAt = Environment.TickCount64;
         }
     }
 

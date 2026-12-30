@@ -9827,16 +9827,16 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
     <value>ကစားနေစဉ် တေးစုကို ပိတ်ပါ။</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox shader များကို မထိဘဲ Mocktail တွင် RiShade Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက် shader များ၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များကို လုပ်ဆောင်သည်။</value>
+    <value>Roblox shader များကို မထိဘဲ Sober / Mocktail တွင် RiShade Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက် shader များ၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များကို လုပ်ဆောင်သည်။</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade Shader များ (Mocktail)</value>
+    <value>RiShade Shader များ</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail အတွက် Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက်၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များ။</value>
+    <value>Sober / Mocktail အတွက် Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက်၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များ။</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade extension သည် Sober ကို မပံ့ပိုးပါ။ RiShade shader များကို အသုံးပြုရန် ကစားသူ runtime ကို Mocktail သို့ ပြောင်းပါ။</value>
+    <value>RiShade shader များကို အသုံးပြုရန် ကစားသူ runtime ကို Sober / Mocktail သို့ ပြောင်းပါ။</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ကောင်းကင်နှင့် ရာသီဥတု</value>
@@ -9917,7 +9917,7 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
     <value>ဝင်ရိုးစွန်းအလင်း</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade သည် Roblox shader များကို မထိဘဲ Mocktail တွင် ၎င်း၏ Vulkan shader pipeline ကို အသုံးပြုသည်။ Sober ကို မပံ့ပိုးပါ။
+    <value>RiShade သည် Roblox shader များကို မထိဘဲ Sober / Mocktail တွင် ၎င်း၏ Vulkan shader pipeline ကို အသုံးပြုသည်။
 
 RiShade ကို ဖွင့်မလား?</value>
   </data>
@@ -10234,7 +10234,7 @@ RiShade ကို ဖွင့်မလား?</value>
     <value>{0}န</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox ၏ render pass များမှ အနက်ကိုယူပြီး Vulkan မှတစ်ဆင့် Sober နှင့် Mocktail တွင် ReShade shader အစစ်များကို လုပ်ဆောင်သည်။</value>
+    <value>Roblox ၏ render pass များမှ အနက်ကိုယူပြီး Vulkan မှတစ်ဆင့် Sober, Rosemary နှင့် Mocktail တွင် ReShade shader အစစ်များကို လုပ်ဆောင်သည်။</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade သည် Roblox ၏ Vulkan render pass များနှင့်ချိတ်ဆက်ပြီး swapchain ပုံများနှင့်အတူ depth buffer ကိုယူသဖြင့် Roblox shader များကို မထိဘဲ အနက်အကျိုးသက်ရောက်မှုများ အလုပ်လုပ်သည်။</value>
@@ -10252,7 +10252,7 @@ RiShade ကို ဖွင့်မလား?</value>
     <value>အကျိုးသက်ရောက်မှုများ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>အမှန်ခြစ်ထားသော အကျိုးသက်ရောက်မှုများသည် Sober သို့မဟုတ် Mocktail နောက်တစ်ကြိမ်စတင်သည့်အခါ ရွေးချယ်သည့်အစီအစဉ်အတိုင်း လုပ်ဆောင်သည်။</value>
+    <value>အမှန်ခြစ်ထားသော အကျိုးသက်ရောက်မှုများသည် Sober, Rosemary သို့မဟုတ် Mocktail နောက်တစ်ကြိမ်စတင်သည့်အခါ ရွေးချယ်သည့်အစီအစဉ်အတိုင်း လုပ်ဆောင်သည်။</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>shader ဖိုင်တွဲကိုဖွင့်ပါ</value>
@@ -10273,7 +10273,7 @@ RiShade ကို ဖွင့်မလား?</value>
     <value>ReShade သည် Sober နှင့် Mocktail တွင် အလုပ်လုပ်သည်။ ကစားသူ runtime ကို ၎င်းတို့ထဲမှ တစ်ခုသို့ ပြောင်းပါ။</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ဖွင့်ထားပြီး RiShade နှင့် ReShade သည် Mocktail တွင် အတူမလုပ်ဆောင်နိုင်သဖြင့် ReShade ကိုကျော်လိုက်သည်။ RiShade ကိုပိတ်ပါ သို့မဟုတ် Sober ကိုသုံးပါ။</value>
+    <value>RiShade ဖွင့်ထားပြီး RiShade နှင့် ReShade သည် Sober / Mocktail တွင် အတူမလုပ်ဆောင်နိုင်သဖြင့် ReShade ကိုကျော်လိုက်သည်။ RiShade ကိုပိတ်ပါ။</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration နှင့် credits များ</value>
@@ -11387,6 +11387,42 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>အသံအတိုးအကျယ် {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ကို ထည့်သွင်းမထားပါ။ ဒီတစ်ကြိမ် {1} ဖြင့် Roblox ကို ဖွင့်နိုင်ပြီး {0} သည် သင့်မူရင်းအဖြစ် ဆက်ရှိမည်။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ကို သုံးရန်</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail သည် အချိန်မီ စတင်မှု မပြီးပါ။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>နောက်ဆုံးပြီးသော အဆင့်: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan အလွှာကို ထည့်သွင်းမထားပါ။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox သည် ထိုအကျိုးသက်ရောက်မှုများမပါဘဲ စတင်မည်။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>မူရင်းဖိုင်၏ မိတ္တူကို သိမ်းထားသည်။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ထည့်သွင်းထားသော Roblox ၏ အစိတ်အပိုင်း မဟုတ်ပါ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox သည် {0} ဖိုင်များကို မဖွင့်ပါ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ကို ဤအသုံးပြုသူအတွက် ထည့်သွင်းထားသည်</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ကို စနစ်တစ်ခုလုံးအတွက် ထည့်သွင်းထားသည်</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober နောက်ထပ်မိတ္တူတစ်ခု ထည့်သွင်းထားပြီး အသုံးမပြုပါ။</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

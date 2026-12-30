@@ -9827,16 +9827,16 @@ Voorbeeld:
     <value>Deaktiveer samesteller terwyl jy speel</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Voer RiShade Vulkan-naverwerkingskakeerders, diepte-effekte en lug-/weervoorinstellings op Mocktail uit sonder om Roblox-skakeerders aan te raak.</value>
+    <value>Voer RiShade Vulkan-naverwerkingskakeerders, diepte-effekte en lug-/weervoorinstellings op Sober / Mocktail uit sonder om Roblox-skakeerders aan te raak.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-skakeerders (Mocktail)</value>
+    <value>RiShade-skakeerders</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-naverwerking, diepte-effekte en lug-/weervoorinstellings vir Mocktail.</value>
+    <value>Vulkan-naverwerking, diepte-effekte en lug-/weervoorinstellings vir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober word nie deur die RiShade-uitbreiding ondersteun nie. Skakel die speler-looptyd na Mocktail om RiShade-skakeerders te gebruik.</value>
+    <value>Skakel die speler-looptyd na Sober / Mocktail om RiShade-skakeerders te gebruik.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Lug en weer</value>
@@ -9917,7 +9917,7 @@ Voorbeeld:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade gebruik sy Vulkan-skakeerderpyplyn op Mocktail sonder om Roblox-skakeerders aan te raak. Sober word nie ondersteun nie.
+    <value>RiShade gebruik sy Vulkan-skakeerderpyplyn op Sober / Mocktail sonder om Roblox-skakeerders aan te raak.
 
 Aktiveer RiShade?</value>
   </data>
@@ -10234,7 +10234,7 @@ Aktiveer RiShade?</value>
     <value>{0}u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Voer egte ReShade-skakeerders in Sober en Mocktail deur Vulkan uit, met diepte uit Roblox se weergawegange.</value>
+    <value>Voer egte ReShade-skakeerders in Sober, Rosemary en Mocktail deur Vulkan uit, met diepte uit Roblox se weergawegange.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade haak in Roblox se Vulkan-weergawegange en vang die dieptebuffer saam met die ruilkettingbeelde, sodat diepte-effekte werk sonder om Roblox se skakeerders aan te raak.</value>
@@ -10252,7 +10252,7 @@ Aktiveer RiShade?</value>
     <value>Effekte</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Gemerkte effekte loop in die volgorde waarin hulle gekies is, die volgende keer wat Sober of Mocktail begin.</value>
+    <value>Gemerkte effekte loop in die volgorde waarin hulle gekies is, die volgende keer wat Sober, Rosemary of Mocktail begin.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Maak skakeerdergids oop</value>
@@ -10273,7 +10273,7 @@ Aktiveer RiShade?</value>
     <value>ReShade loop in Sober en Mocktail. Skakel die speler-looptyd na een van hulle om dit te gebruik.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade is aan, en RiShade en ReShade kan nie saam in Mocktail loop nie, so ReShade word oorgeslaan. Skakel RiShade af of gebruik Sober.</value>
+    <value>RiShade is aan, en RiShade en ReShade kan nie saam in Sober / Mocktail loop nie, so ReShade word oorgeslaan. Skakel RiShade af.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasie en krediete</value>
@@ -11387,6 +11387,42 @@ Aktiveer RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} is nie geïnstalleer nie. {1} kan Roblox hierdie keer oopmaak, en {0} bly jou verstek.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Gebruik {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail het nie betyds klaar begin nie.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Laaste voltooide stap: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Die Vulkan-laag {0} is nie geïnstalleer nie.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox sal sonder daardie effekte begin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>'n Kopie van die oorspronklike lêer word behou.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nie deel van die geïnstalleerde Roblox nie</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox laai nie {0}-lêers nie</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} is vir hierdie gebruiker geïnstalleer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} is vir die hele stelsel geïnstalleer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Nog 'n kopie van Sober is geïnstalleer en word nie gebruik nie.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

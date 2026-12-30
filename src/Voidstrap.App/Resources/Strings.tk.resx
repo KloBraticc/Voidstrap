@@ -9827,16 +9827,16 @@ Mysal:
     <value>Oýnaýarka kompozitory öçüriň</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox şeýderlerine degmezden Mocktail-de RiShade Vulkan soňky işleme şeýderlerini, çuňluk effektlerini we asman/howa öňünden sazlamalaryny işledýär.</value>
+    <value>Roblox şeýderlerine degmezden Sober / Mocktail-de RiShade Vulkan soňky işleme şeýderlerini, çuňluk effektlerini we asman/howa öňünden sazlamalaryny işledýär.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade şeýderleri (Mocktail)</value>
+    <value>RiShade şeýderleri</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail üçin Vulkan soňky işleme, çuňluk effektleri we asman/howa öňünden sazlamalary.</value>
+    <value>Sober / Mocktail üçin Vulkan soňky işleme, çuňluk effektleri we asman/howa öňünden sazlamalary.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade giňeltmesi Sober-i goldamaýar. RiShade şeýderlerini ulanmak üçin oýunçynyň işleýiş gurşawyny Mocktail-e geçiriň.</value>
+    <value>RiShade şeýderlerini ulanmak üçin oýunçynyň işleýiş gurşawyny Sober / Mocktail-e geçiriň.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Asman we howa</value>
@@ -9917,7 +9917,7 @@ Mysal:
     <value>Demirgazyk şapagy</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox şeýderlerine degmezden Mocktail-de öz Vulkan şeýder liniýasyny ulanýar. Sober goldanmaýar.
+    <value>RiShade Roblox şeýderlerine degmezden Sober / Mocktail-de öz Vulkan şeýder liniýasyny ulanýar.
 
 RiShade açylsynmy?</value>
   </data>
@@ -10234,7 +10234,7 @@ RiShade açylsynmy?</value>
     <value>{0} sag</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober we Mocktail-de Vulkan arkaly hakyky ReShade şeýderlerini işledýär, çuňlugy Roblox-yň render geçişlerinden alýar.</value>
+    <value>Sober, Rosemary we Mocktail-de Vulkan arkaly hakyky ReShade şeýderlerini işledýär, çuňlugy Roblox-yň render geçişlerinden alýar.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-yň Vulkan render geçişlerine birigýär we çuňluk buferini swapchain suratlary bilen bile alýar, şonuň üçin çuňluk effektleri Roblox şeýderlerine degmezden işleýär.</value>
@@ -10252,7 +10252,7 @@ RiShade açylsynmy?</value>
     <value>Effektler</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Bellenen effektler Sober ýa-da Mocktail indiki gezek başlananda saýlanan tertipde işleýär.</value>
+    <value>Bellenen effektler Sober, Rosemary ýa-da Mocktail indiki gezek başlananda saýlanan tertipde işleýär.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Şeýder bukjasyny aç</value>
@@ -10273,7 +10273,7 @@ RiShade açylsynmy?</value>
     <value>ReShade Sober we Mocktail-de işleýär. Oýunçynyň işleýiş gurşawyny olaryň birine geçiriň.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade açyk, RiShade bilen ReShade Mocktail-de bile işläp bilmeýär, şonuň üçin ReShade geçilýär. RiShade-i öçüriň ýa-da Sober ulanyň.</value>
+    <value>RiShade açyk, RiShade bilen ReShade Sober / Mocktail-de bile işläp bilmeýär, şonuň üçin ReShade geçilýär. RiShade-i öçüriň.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ylham we karzlar</value>
@@ -11387,6 +11387,42 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ses {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} gurnalmady. Bu gezek {1} Roblox-y açyp biler, {0} bolsa adaty saýlaw bolup galar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ulan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail wagtynda işe girizilmedi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Soňky tamamlanan ädim: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan gatlagy gurnalmady.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox şol effektler bolmazdan başlar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Asyl faýlyň nusgasy saklanýar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>gurnalan Roblox-yň bölegi däl</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} faýllaryny ýüklemeýär</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} bu ulanyjy üçin gurnalan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} tutuş ulgam üçin gurnalan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-iň başga bir nusgasy gurnalan, ol ulanylmaýar.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

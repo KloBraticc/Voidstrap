@@ -9822,16 +9822,16 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>השבת את הקומפוזיטור בזמן משחק</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>מריץ שיידרים של עיבוד לאחר RiShade Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר ב-Mocktail בלי לגעת בשיידרים של Roblox.</value>
+    <value>מריץ שיידרים של עיבוד לאחר RiShade Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר ב-Sober / Mocktail בלי לגעת בשיידרים של Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>שיידרים של RiShade ‏(Mocktail)</value>
+    <value>שיידרים של RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>עיבוד לאחר Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר עבור Mocktail.</value>
+    <value>עיבוד לאחר Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר עבור Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>התוסף RiShade אינו תומך ב-Sober. החלף את סביבת הריצה של השחקן ל-Mocktail כדי להשתמש בשיידרים של RiShade.</value>
+    <value>החלף את סביבת הריצה של השחקן ל-Sober / Mocktail כדי להשתמש בשיידרים של RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>שמיים ומזג אוויר</value>
@@ -9912,7 +9912,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>זוהר קוטבי</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade משתמש בצינור השיידרים של Vulkan שלו ב-Mocktail בלי לגעת בשיידרים של Roblox. אין תמיכה ב-Sober.
+    <value>RiShade משתמש בצינור השיידרים של Vulkan שלו ב-Sober / Mocktail בלי לגעת בשיידרים של Roblox.
 
 להפעיל את RiShade?</value>
   </data>
@@ -10229,7 +10229,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>{0} ש׳</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>מריץ שיידרים אמיתיים של ReShade ב-Sober וב-Mocktail דרך Vulkan, עם עומק ממעברי הרינדור של Roblox.</value>
+    <value>מריץ שיידרים אמיתיים של ReShade ב-Sober, ב-Rosemary וב-Mocktail דרך Vulkan, עם עומק ממעברי הרינדור של Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade מתחבר למעברי הרינדור של Vulkan ב-Roblox ולוקח את מאגר העומק יחד עם תמונות ה-swapchain, כך שאפקטי עומק עובדים בלי לגעת בשיידרים של Roblox.</value>
@@ -10247,7 +10247,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>אפקטים</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>אפקטים מסומנים פועלים לפי סדר הבחירה בהפעלה הבאה של Sober או Mocktail.</value>
+    <value>אפקטים מסומנים פועלים לפי סדר הבחירה בהפעלה הבאה של Sober, Rosemary או Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>פתח את תיקיית השיידרים</value>
@@ -10268,7 +10268,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>ReShade פועל ב-Sober וב-Mocktail. החלף את סביבת הריצה של השחקן לאחד מהם.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade מופעל, ו-RiShade ו-ReShade לא יכולים לפעול יחד ב-Mocktail, לכן ReShade מדולג. כבה את RiShade או השתמש ב-Sober.</value>
+    <value>RiShade מופעל, ו-RiShade ו-ReShade לא יכולים לפעול יחד ב-Sober / Mocktail, לכן ReShade מדולג. כבה את RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>השראה וקרדיטים</value>
@@ -11382,6 +11382,42 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>עוצמת קול {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} לא מותקן. {1} יכול לפתוח את Roblox הפעם, ו-{0} נשאר ברירת המחדל שלך.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>שימוש ב-{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail לא סיים להיפתח בזמן.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>השלב האחרון שהושלם: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>שכבת Vulkan ‏{0} לא מותקנת.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ייפתח בלי האפקטים האלה.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>עותק של הקובץ המקורי נשמר.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>לא חלק מ-Roblox המותקן</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox לא טוען קובצי {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} מותקן עבור המשתמש הזה</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} מותקן עבור כל המערכת</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>מותקן עותק נוסף של Sober שאינו בשימוש.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

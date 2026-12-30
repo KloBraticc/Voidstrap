@@ -10133,16 +10133,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ปิดการใช้งานผู้แต่งขณะเล่น</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>เรียกใช้ shader ประมวลผลภายหลัง Vulkan ของ RiShade เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศบน Mocktail โดยไม่แตะต้อง shader ของ Roblox</value>
+    <value>เรียกใช้ shader ประมวลผลภายหลัง Vulkan ของ RiShade เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศบน Sober / Mocktail โดยไม่แตะต้อง shader ของ Roblox</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>การประมวลผลภายหลัง Vulkan เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศสำหรับ Mocktail</value>
+    <value>การประมวลผลภายหลัง Vulkan เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศสำหรับ Sober / Mocktail</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>ส่วนขยาย RiShade ไม่รองรับ Sober เปลี่ยนรันไทม์ผู้เล่นเป็น Mocktail เพื่อใช้ shader ของ RiShade</value>
+    <value>เปลี่ยนรันไทม์ผู้เล่นเป็น Sober / Mocktail เพื่อใช้ shader ของ RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ท้องฟ้าและสภาพอากาศ</value>
@@ -10223,7 +10223,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>แสงเหนือ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ใช้ไปป์ไลน์ shader Vulkan ของตนบน Mocktail โดยไม่แตะต้อง shader ของ Roblox ไม่รองรับ Sober
+    <value>RiShade ใช้ไปป์ไลน์ shader Vulkan ของตนบน Sober / Mocktail โดยไม่แตะต้อง shader ของ Roblox
 
 เปิดใช้ RiShade หรือไม่?</value>
   </data>
@@ -10540,7 +10540,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>{0} ชม.</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>เรียกใช้ shader ReShade จริงใน Sober และ Mocktail ผ่าน Vulkan โดยใช้ความลึกจาก render pass ของ Roblox</value>
+    <value>เรียกใช้ shader ReShade จริงใน Sober, Rosemary และ Mocktail ผ่าน Vulkan โดยใช้ความลึกจาก render pass ของ Roblox</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade เชื่อมเข้ากับ render pass Vulkan ของ Roblox และดึง depth buffer มาพร้อมภาพ swapchain เอฟเฟกต์ความลึกจึงทำงานได้โดยไม่แตะ shader ของ Roblox</value>
@@ -10558,7 +10558,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>เอฟเฟกต์</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>เอฟเฟกต์ที่เลือกจะทำงานตามลำดับที่เลือกเมื่อ Sober หรือ Mocktail เริ่มครั้งถัดไป</value>
+    <value>เอฟเฟกต์ที่เลือกจะทำงานตามลำดับที่เลือกเมื่อ Sober, Rosemary หรือ Mocktail เริ่มครั้งถัดไป</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>เปิดโฟลเดอร์ shader</value>
@@ -10579,7 +10579,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ReShade ทำงานใน Sober และ Mocktail เปลี่ยนรันไทม์ผู้เล่นเป็นอย่างใดอย่างหนึ่ง</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade เปิดอยู่ และ RiShade กับ ReShade ทำงานพร้อมกันใน Mocktail ไม่ได้ จึงข้าม ReShade ปิด RiShade หรือใช้ Sober</value>
+    <value>RiShade เปิดอยู่ และ RiShade กับ ReShade ทำงานพร้อมกันใน Sober / Mocktail ไม่ได้ จึงข้าม ReShade ปิด RiShade</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>แรงบันดาลใจและเครดิต</value>
@@ -11693,6 +11693,42 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ระดับเสียง {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้ง {0} ครั้งนี้ {1} เปิด Roblox ได้ และ {0} ยังคงเป็นค่าเริ่มต้นของคุณ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ใช้ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail เริ่มทำงานไม่เสร็จทันเวลา</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ขั้นตอนล่าสุดที่เสร็จสิ้น: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้งเลเยอร์ Vulkan {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox จะเริ่มโดยไม่มีเอฟเฟกต์เหล่านั้น</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>สำเนาของไฟล์ต้นฉบับจะถูกเก็บไว้</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ไม่ได้เป็นส่วนหนึ่งของ Roblox ที่ติดตั้งไว้</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ไม่โหลดไฟล์ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>ติดตั้ง {0} สำหรับผู้ใช้นี้แล้ว</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>ติดตั้ง {0} สำหรับทั้งระบบแล้ว</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>มี Sober อีกชุดหนึ่งติดตั้งอยู่และไม่ได้ใช้งาน</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

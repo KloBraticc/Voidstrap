@@ -3,8 +3,8 @@
 // Copies the game's depth buffer into a single
 // sampled R32F image that ReShade effects read as their DEPTH texture.
 //
-// Roblox stores its depth upside down relative to the final image, so rows
-// are flipped here once and every effect sees upright depth.
+// FLIP_Y turns the rows over for games that store their depth upside down.
+// Roblox stores it upright.
 //
 // Roblox also uses an infinite reversed-Z projection (depth = near / distance).
 // ReShade.fxh linearizes depth for a regular reversed projection with its near

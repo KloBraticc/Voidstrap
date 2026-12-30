@@ -134,6 +134,17 @@ public sealed record LinuxRuntimeConfigurationPaths(
 	}
 }
 
+public sealed record LinuxSkippedAsset(string RelativePath, string? UnsupportedExtension)
+{
+	public override string ToString() =>
+		RelativePath
+		+ " ("
+		+ (UnsupportedExtension is null
+			? "missing from the installed Roblox package and outside its asset folders"
+			: "Roblox does not load " + UnsupportedExtension + " files")
+		+ ")";
+}
+
 public sealed partial class LinuxRuntimeConfiguration
 {
 	private const string ClientSettingsRelativePath = "ClientSettings/ClientAppSettings.json";
@@ -193,7 +204,13 @@ public sealed partial class LinuxRuntimeConfiguration
 		"wineroot"
 	};
 
-	public IReadOnlyList<string> SkippedAssets { get; private set; } = [];
+	private const string DamagedVinegarCode = "VinegarConfigurationDamaged";
+
+	public IReadOnlyList<LinuxSkippedAsset> SkippedAssets { get; private set; } = [];
+
+	public string? DamagedConfigurationFile { get; private set; }
+
+	public string? RetainedConfigurationFile { get; private set; }
 
 	public string? AssetWarning { get; private set; }
 
@@ -388,7 +405,7 @@ public sealed partial class LinuxRuntimeConfiguration
 
 			if (assetIndex is not null && sourceAssets.Count > 0)
 			{
-				List<string> skippedAssets = [];
+				List<LinuxSkippedAsset> skippedAssets = [];
 				List<string> addedAssets = [];
 				OperationResult<List<SourceAsset>> mappedResult = MapToPackageAssets(sourceAssets, assetIndex, skippedAssets, addedAssets);
 				SkippedAssets = skippedAssets;
@@ -656,11 +673,17 @@ public sealed partial class LinuxRuntimeConfiguration
 				options.NativeConfiguration,
 				cancellationToken).ConfigureAwait(false);
 			if (!settingsResult.Succeeded)
+			{
+				DamagedConfigurationFile = settingsResult.Failure?.Code == DamagedVinegarCode ? configurationFile : null;
 				return settingsResult;
+			}
 
 			OperationResult flagsResult = await MergeVinegarFlagsAsync(configurationFile, flagManifestFile, options.UseFastFlagManager, cancellationToken).ConfigureAwait(false);
 			if (!flagsResult.Succeeded)
+			{
+				DamagedConfigurationFile = flagsResult.Failure?.Code == DamagedVinegarCode ? configurationFile : null;
 				return flagsResult;
+			}
 
 			return await SynchronizeAssetsAsync(
 				targetDirectory,
@@ -675,6 +698,39 @@ public sealed partial class LinuxRuntimeConfiguration
 		finally
 		{
 			PreparationLock.Release();
+		}
+	}
+
+	public OperationResult ResetDamagedConfiguration()
+	{
+		if (DamagedConfigurationFile is not { } damaged)
+			return OperationResult.Fail("LinuxConfigurationNotDamaged", "No damaged runtime configuration was found");
+		try
+		{
+			RetainedConfigurationFile = RetainDamagedFile(damaged);
+			File.Delete(damaged);
+			DamagedConfigurationFile = null;
+			return OperationResult.Success();
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return OperationResult.Fail("LinuxConfigurationResetFailed", "The damaged configuration could not be set aside: " + ex.Message);
+		}
+	}
+
+	private static string RetainDamagedFile(string configurationFile)
+	{
+		for (int index = 0; ; index++)
+		{
+			string retained = configurationFile + ".invalid" + (index == 0 ? string.Empty : "." + index.ToString(CultureInfo.InvariantCulture));
+			if (File.Exists(retained))
+			{
+				if (File.ReadAllBytes(retained).AsSpan().SequenceEqual(File.ReadAllBytes(configurationFile)))
+					return retained;
+				continue;
+			}
+			File.Copy(configurationFile, retained);
+			return retained;
 		}
 	}
 
@@ -746,7 +802,7 @@ public sealed partial class LinuxRuntimeConfiguration
 				}
 				else
 				{
-					File.Copy(configurationFile, configurationFile + ".invalid", true);
+					RetainedConfigurationFile = RetainDamagedFile(configurationFile);
 					soberConfiguration = new JsonObject();
 				}
 			}
@@ -1069,7 +1125,7 @@ public sealed partial class LinuxRuntimeConfiguration
 				if (candidate is not TableSyntax table || !IsTable(table, tableParts))
 					continue;
 				if (section is not null)
-					return OperationResult<string>.Fail("VinegarConfigurationInvalid", "The Vinegar configuration contains more than one " + tableName + " table");
+					return OperationResult<string>.Fail(DamagedVinegarCode, "The Vinegar configuration contains more than one " + tableName + " table");
 				section = table;
 			}
 
@@ -1121,7 +1177,7 @@ public sealed partial class LinuxRuntimeConfiguration
 		}
 		catch (TomlException ex)
 		{
-			return OperationResult<string>.Fail("VinegarConfigurationInvalid", "The Vinegar configuration is invalid: " + ex.Message);
+			return OperationResult<string>.Fail(DamagedVinegarCode, "The Vinegar configuration is invalid: " + ex.Message);
 		}
 	}
 
@@ -1427,7 +1483,7 @@ public sealed partial class LinuxRuntimeConfiguration
 			List<SourceAsset> sourceAssets = mergedResult.Value;
 			if (assetIndex is not null)
 			{
-				List<string> skippedAssets = [];
+				List<LinuxSkippedAsset> skippedAssets = [];
 				List<string> addedAssets = [];
 				OperationResult<List<SourceAsset>> mappedResult = MapToPackageAssets(sourceAssets, assetIndex, skippedAssets, addedAssets);
 				SkippedAssets = skippedAssets;
@@ -1712,6 +1768,9 @@ public sealed partial class LinuxRuntimeConfiguration
 		return false;
 	}
 
+	private static string? FindUnsupportedExtension(string relativePath) =>
+		NonAssetExtensions.FirstOrDefault(candidate => relativePath.EndsWith(candidate, StringComparison.OrdinalIgnoreCase));
+
 	internal static bool IsAdditiveAsset(string relativePath)
 	{
 		if (string.IsNullOrWhiteSpace(relativePath))
@@ -1732,12 +1791,12 @@ public sealed partial class LinuxRuntimeConfiguration
 		return false;
 	}
 
-	internal static OperationResult<List<SourceAsset>> MapToPackageAssets(List<SourceAsset> sourceAssets, SoberApkAssetIndex assetIndex, List<string>? skipped)
+	internal static OperationResult<List<SourceAsset>> MapToPackageAssets(List<SourceAsset> sourceAssets, SoberApkAssetIndex assetIndex, List<LinuxSkippedAsset>? skipped)
 	{
 		return MapToPackageAssets(sourceAssets, assetIndex, skipped, null);
 	}
 
-	internal static OperationResult<List<SourceAsset>> MapToPackageAssets(List<SourceAsset> sourceAssets, SoberApkAssetIndex assetIndex, List<string>? skipped, List<string>? added)
+	internal static OperationResult<List<SourceAsset>> MapToPackageAssets(List<SourceAsset> sourceAssets, SoberApkAssetIndex assetIndex, List<LinuxSkippedAsset>? skipped, List<string>? added)
 	{
 		Dictionary<string, (SourceAsset Asset, string Origin, bool Exact, bool Additive)> claimed = new(StringComparer.OrdinalIgnoreCase);
 		List<SourceAsset> displaced = [];
@@ -1752,7 +1811,7 @@ public sealed partial class LinuxRuntimeConfiguration
 					return OperationResult<List<SourceAsset>>.Fail(resolved.Failure!.Code, resolved.Failure.Message, resolved.Failure.State);
 				if (!IsAdditiveAsset(asset.RelativePath))
 				{
-					skipped?.Add(asset.RelativePath);
+					skipped?.Add(new LinuxSkippedAsset(asset.RelativePath, FindUnsupportedExtension(asset.RelativePath)));
 					continue;
 				}
 
@@ -2144,9 +2203,12 @@ public sealed partial class LinuxRuntimeConfiguration
 	private static OperationResult EnsureContainedDirectorySafety(string root, string directory)
 	{
 		string relative = NormalizeRelativePath(Path.GetRelativePath(root, directory));
-		OperationResult<string> contained = ResolveContainedPath(root, relative);
-		if (!contained.Succeeded)
-			return OperationResult.Fail(contained.Failure!.Code, contained.Failure.Message, contained.Failure.State);
+		if (relative != ".")
+		{
+			OperationResult<string> contained = ResolveContainedPath(root, relative);
+			if (!contained.Succeeded)
+				return OperationResult.Fail(contained.Failure!.Code, contained.Failure.Message, contained.Failure.State);
+		}
 		OperationResult existingSafety = ValidateExistingAncestors(root, directory);
 		if (!existingSafety.Succeeded)
 			return existingSafety;

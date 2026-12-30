@@ -59,15 +59,16 @@ CPP_FILES=(
 C_FILES=(stb_image.c stb_image_resize.c)
 
 JOBS="$(nproc 2>/dev/null || echo 4)"
+CACHE="$(command -v ccache || true)"
 compile() {
   local src="$1" obj="$OBJDIR/$(echo "$1" | tr '/' '_').o"
   case "$src" in
-    *.c) "$C_COMPILER" $CFLAGS -c -o "$obj" "$S/$src" ;;
-    *) "$CXX_COMPILER" $CXXFLAGS -c -o "$obj" "$S/$src" ;;
+    *.c) $CACHE "$C_COMPILER" $CFLAGS -c -o "$obj" "$S/$src" ;;
+    *) $CACHE "$CXX_COMPILER" $CXXFLAGS -c -o "$obj" "$S/$src" ;;
   esac || { echo "reshade_overlay: $src failed"; return 1; }
 }
 export -f compile
-export OBJDIR S CFLAGS CXXFLAGS C_COMPILER CXX_COMPILER
+export CACHE OBJDIR S CFLAGS CXXFLAGS C_COMPILER CXX_COMPILER
 printf '%s\n' "${CPP_FILES[@]}" "${C_FILES[@]}" | xargs -P "$JOBS" -I{} bash -c 'compile "$@"' _ {} || exit 0
 
 "$CXX_COMPILER" -shared -fPIC -static-libstdc++ -static-libgcc -Wl,--build-id=none -Wl,--exclude-libs,ALL -Wl,-z,nodelete -o "$OUTPUT.tmp" "$OBJDIR"/*.o -lX11 -lXi -lpthread -lm || { echo "reshade_overlay: link failed"; rm -f "$OUTPUT.tmp"; exit 0; }

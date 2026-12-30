@@ -632,7 +632,7 @@ public static partial class LinuxRosemary
 		{
 			foreach ((string name, string value) in environment)
 			{
-				if (name.StartsWith("ROSEMARY_", StringComparison.Ordinal) || name is "VK_DRIVER_FILES" or "SDL_VIDEO_DRIVER" or "VK_ADD_LAYER_PATH" or "VK_INSTANCE_LAYERS" or "VOIDSTRAP_OVERLAY_SHM")
+				if (name.StartsWith("ROSEMARY_", StringComparison.Ordinal) || name is "VK_DRIVER_FILES" or "SDL_VIDEO_DRIVER" or "VK_ADD_LAYER_PATH" or "VK_INSTANCE_LAYERS" or "VK_LOADER_LAYERS_ENABLE" or "VKBASALT_CONFIG_FILE" or "VOIDSTRAP_RESHADE_DIR" or "VOIDSTRAP_OVERLAY_SHM")
 					info.Environment[name] = value;
 			}
 		}

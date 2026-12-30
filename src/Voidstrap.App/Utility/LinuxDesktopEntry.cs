@@ -88,7 +88,9 @@ internal static class LinuxDesktopEntry
             {
                 RepairManagedShortcuts(launchPath);
                 RemoveSupersededEntries();
-                Refresh();
+                if (!File.Exists(Path.Combine(ApplicationsDirectory, "mimeinfo.cache")))
+                    RunQuiet("update-desktop-database", HostVisiblePath(ApplicationsDirectory));
+                RegisterSchemeHandlers();
                 return;
             }
         }
@@ -1085,13 +1087,48 @@ internal static class LinuxDesktopEntry
     {
         RunQuiet("update-desktop-database", HostVisiblePath(ApplicationsDirectory));
         RunQuiet("gtk-update-icon-cache", "-f", "-t", IconRootDirectory);
+        RegisterSchemeHandlers();
+    }
+
+    private static void RegisterSchemeHandlers()
+    {
+        string configDirectory = ResolveXdgDirectory("XDG_CONFIG_HOME", ".config");
         try
         {
-            Directory.CreateDirectory(ResolveXdgDirectory("XDG_CONFIG_HOME", ".config"));
+            Directory.CreateDirectory(configDirectory);
         }
         catch { }
+        if (Environment.GetEnvironmentVariable("VOIDSTRAP_KEEP_LINK_HANDLERS") == "1")
+        {
+            App.Logger?.WriteLine("LinuxDesktopEntry::Refresh", "The current Roblox link handler is kept because VOIDSTRAP_KEEP_LINK_HANDLERS is set");
+            return;
+        }
+        Dictionary<string, string> defaults = ReadDefaultApplications(Path.Combine(configDirectory, "mimeapps.list"));
         foreach (string scheme in SchemeHandlers)
-            RunQuiet("xdg-mime", "default", EntryFileName, scheme);
+        {
+            if (defaults.GetValueOrDefault(scheme) != EntryFileName)
+                RunQuiet("xdg-mime", "default", EntryFileName, scheme);
+        }
+    }
+
+    private static Dictionary<string, string> ReadDefaultApplications(string path)
+    {
+        Dictionary<string, string> defaults = new(StringComparer.Ordinal);
+        if (!File.Exists(path))
+            return defaults;
+        try
+        {
+            bool inDefaults = false;
+            foreach (string line in File.ReadLines(path))
+            {
+                if (line.StartsWith('['))
+                    inDefaults = line.StartsWith("[Default Applications]", StringComparison.Ordinal);
+                else if (inDefaults && line.IndexOf('=') is > 0 and int separator)
+                    defaults.TryAdd(line[..separator].Trim(), line[(separator + 1)..].Trim().TrimEnd(';'));
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        return defaults;
     }
 
     private static readonly string[] SchemeHandlers =

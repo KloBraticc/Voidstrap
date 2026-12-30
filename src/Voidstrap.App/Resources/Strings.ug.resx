@@ -9827,16 +9827,16 @@ Uptime: {1}
     <value>ئويناۋاتقاندا كومپوزىتورنى چەكلەڭ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox سايىلىغۇچلىرىغا تەگمەي Mocktail دا RiShade Vulkan كېيىنكى بىر تەرەپ قىلىش سايىلىغۇچلىرى، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرىنى ئىجرا قىلىدۇ.</value>
+    <value>Roblox سايىلىغۇچلىرىغا تەگمەي Sober / Mocktail دا RiShade Vulkan كېيىنكى بىر تەرەپ قىلىش سايىلىغۇچلىرى، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرىنى ئىجرا قىلىدۇ.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade سايىلىغۇچلىرى (Mocktail)</value>
+    <value>RiShade سايىلىغۇچلىرى</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail ئۈچۈن Vulkan كېيىنكى بىر تەرەپ قىلىش، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرى.</value>
+    <value>Sober / Mocktail ئۈچۈن Vulkan كېيىنكى بىر تەرەپ قىلىش، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرى.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade كېڭەيتمىسى Sober نى قوللىمايدۇ. RiShade سايىلىغۇچلىرىنى ئىشلىتىش ئۈچۈن ئويۇنچى ئىجرا مۇھىتىنى Mocktail غا ئالماشتۇرۇڭ.</value>
+    <value>RiShade سايىلىغۇچلىرىنى ئىشلىتىش ئۈچۈن ئويۇنچى ئىجرا مۇھىتىنى Sober / Mocktail غا ئالماشتۇرۇڭ.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ئاسمان ۋە ھاۋارايى</value>
@@ -9917,7 +9917,7 @@ Uptime: {1}
     <value>قۇتۇپ نۇرى</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox سايىلىغۇچلىرىغا تەگمەي Mocktail دا ئۆزىنىڭ Vulkan سايىلىغۇچ لىنىيىسىنى ئىشلىتىدۇ. Sober قوللىنىلمايدۇ.
+    <value>RiShade Roblox سايىلىغۇچلىرىغا تەگمەي Sober / Mocktail دا ئۆزىنىڭ Vulkan سايىلىغۇچ لىنىيىسىنى ئىشلىتىدۇ.
 
 RiShade نى قوزغىتامسىز؟</value>
   </data>
@@ -10234,7 +10234,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ۋە Mocktail دا Vulkan ئارقىلىق ھەقىقىي ReShade سايىلىغۇچلىرىنى ئىجرا قىلىدۇ، چوڭقۇرلۇقنى Roblox نىڭ رەسىم سىزىش باسقۇچلىرىدىن ئالىدۇ.</value>
+    <value>Sober، Rosemary ۋە Mocktail دا Vulkan ئارقىلىق ھەقىقىي ReShade سايىلىغۇچلىرىنى ئىجرا قىلىدۇ، چوڭقۇرلۇقنى Roblox نىڭ رەسىم سىزىش باسقۇچلىرىدىن ئالىدۇ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox نىڭ Vulkan رەسىم سىزىش باسقۇچلىرىغا ئۇلىنىپ swapchain رەسىملىرى بىلەن بىللە چوڭقۇرلۇق بۇففېرىنى ئالىدۇ، شۇڭا چوڭقۇرلۇق ئۈنۈملىرى Roblox سايىلىغۇچلىرىغا تەگمەي ئىشلەيدۇ.</value>
@@ -10252,7 +10252,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>ئۈنۈملەر</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>بەلگىلەنگەن ئۈنۈملەر Sober ياكى Mocktail كېيىنكى قېتىم قوزغالغاندا تاللانغان تەرتىپ بويىچە ئىشلەيدۇ.</value>
+    <value>بەلگىلەنگەن ئۈنۈملەر Sober، Rosemary ياكى Mocktail كېيىنكى قېتىم قوزغالغاندا تاللانغان تەرتىپ بويىچە ئىشلەيدۇ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>سايىلىغۇچ قىسقۇچىنى ئېچىش</value>
@@ -10273,7 +10273,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>ReShade Sober ۋە Mocktail دا ئىشلەيدۇ. ئويۇنچى ئىجرا مۇھىتىنى ئۇلارنىڭ بىرىگە ئالماشتۇرۇڭ.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ئوچۇق، RiShade بىلەن ReShade Mocktail دا بىللە ئىشلىيەلمەيدۇ، شۇڭا ReShade ئاتلاپ ئۆتۈلدى. RiShade نى ئېتىڭ ياكى Sober نى ئىشلىتىڭ.</value>
+    <value>RiShade ئوچۇق، RiShade بىلەن ReShade Sober / Mocktail دا بىللە ئىشلىيەلمەيدۇ، شۇڭا ReShade ئاتلاپ ئۆتۈلدى. RiShade نى ئېتىڭ.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ئىلھام ۋە ئىشەنچ</value>
@@ -11387,6 +11387,42 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ئاۋاز مىقدارى {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} قاچىلانمىغان. بۇ قېتىم {1} Roblox نى ئاچالايدۇ، {0} كۆڭۈلدىكى تاللاش بولۇپ قالىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} نى ئىشلىتىش</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ۋاقتىدا قوزغىلىپ بولالمىدى.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ئاخىرقى تاماملانغان قەدەم: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan قەۋىتى قاچىلانمىغان.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox بۇ ئۈنۈملەرسىز قوزغىلىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ئەسلى ھۆججەتنىڭ كۆپەيتىلمىسى ساقلىنىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>قاچىلانغان Roblox نىڭ بىر قىسمى ئەمەس</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ھۆججەتلىرىنى يۈكلىمەيدۇ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} بۇ ئىشلەتكۈچى ئۈچۈن قاچىلانغان</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} پۈتۈن سىستېما ئۈچۈن قاچىلانغان</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober نىڭ يەنە بىر نۇسخىسى قاچىلانغان، ئۇ ئىشلىتىلمەيدۇ.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

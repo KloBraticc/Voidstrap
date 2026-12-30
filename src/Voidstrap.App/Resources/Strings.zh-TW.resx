@@ -10135,16 +10135,16 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>播放時禁用合成器</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>在 Mocktail 上執行 RiShade Vulkan 後製著色器、深度效果與天空/天氣預設，不更動 Roblox 的著色器。</value>
+    <value>在 Sober / Mocktail 上執行 RiShade Vulkan 後製著色器、深度效果與天空/天氣預設，不更動 Roblox 的著色器。</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade 著色器 (Mocktail)</value>
+    <value>RiShade 著色器</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>適用於 Mocktail 的 Vulkan 後製、深度效果與天空/天氣預設。</value>
+    <value>適用於 Sober / Mocktail 的 Vulkan 後製、深度效果與天空/天氣預設。</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade 擴充功能不支援 Sober。請將玩家執行環境切換為 Mocktail 以使用 RiShade 著色器。</value>
+    <value>請將玩家執行環境切換為 Sober / Mocktail 以使用 RiShade 著色器。</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>天空與天氣</value>
@@ -10225,7 +10225,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>極光</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade 在 Mocktail 上使用其 Vulkan 著色器管線，不更動 Roblox 的著色器。不支援 Sober。
+    <value>RiShade 在 Sober / Mocktail 上使用其 Vulkan 著色器管線，不更動 Roblox 的著色器。
 
 啟用 RiShade？</value>
   </data>
@@ -10542,7 +10542,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>{0}時</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>透過 Vulkan 在 Sober 與 Mocktail 中執行真正的 ReShade 著色器，並從 Roblox 的算繪階段取得深度。</value>
+    <value>透過 Vulkan 在 Sober、Rosemary 與 Mocktail 中執行真正的 ReShade 著色器，並從 Roblox 的算繪階段取得深度。</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade 掛接 Roblox 的 Vulkan 算繪階段，與交換鏈影像一起取得深度緩衝，因此深度效果無需更動 Roblox 的著色器即可運作。</value>
@@ -10560,7 +10560,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>效果</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>勾選的效果會在 Sober 或 Mocktail 下次啟動時依選擇順序執行。</value>
+    <value>勾選的效果會在 Sober、Rosemary 或 Mocktail 下次啟動時依選擇順序執行。</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>開啟著色器資料夾</value>
@@ -10581,7 +10581,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>ReShade 可在 Sober 與 Mocktail 中執行。請將玩家執行環境切換為其中之一。</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade 已開啟，而 RiShade 與 ReShade 無法在 Mocktail 中同時執行，因此略過 ReShade。請關閉 RiShade 或使用 Sober。</value>
+    <value>RiShade 已開啟，而 RiShade 與 ReShade 無法在 Sober / Mocktail 中同時執行，因此略過 ReShade。請關閉 RiShade。</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>靈感和學分</value>
@@ -11695,6 +11695,42 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>音量 {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>未安裝 {0}。這次可以用 {1} 開啟 Roblox,{0} 仍是您的預設選項。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>使用 {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail 未能及時完成啟動。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>最後完成的步驟:{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>未安裝 {0} Vulkan 層。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox 將在沒有這些效果的情況下啟動。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>原始檔案的副本會保留。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>不屬於已安裝的 Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox 不會載入 {0} 檔案</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} 已為此使用者安裝</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} 已為整個系統安裝</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>還安裝了另一份 Sober,未被使用。</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

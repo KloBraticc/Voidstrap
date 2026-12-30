@@ -9828,16 +9828,16 @@ Sampla:
     <value>Díchumasaigh an cumadóir agus tú ag imirt</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ritheann sé scáthóirí iarphróiseála Vulkan RiShade, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire ar Mocktail gan scáthóirí Roblox a athrú.</value>
+    <value>Ritheann sé scáthóirí iarphróiseála Vulkan RiShade, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire ar Sober / Mocktail gan scáthóirí Roblox a athrú.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Scáthóirí RiShade (Mocktail)</value>
+    <value>Scáthóirí RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Iarphróiseáil Vulkan, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire do Mocktail.</value>
+    <value>Iarphróiseáil Vulkan, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire do Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ní thacaíonn an síneadh RiShade le Sober. Athraigh timpeallacht rite an imreora go Mocktail chun scáthóirí RiShade a úsáid.</value>
+    <value>Athraigh timpeallacht rite an imreora go Sober / Mocktail chun scáthóirí RiShade a úsáid.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Spéir agus aimsir</value>
@@ -9918,7 +9918,7 @@ Sampla:
     <value>Fáinne geal</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Úsáideann RiShade a phíblíne scáthóirí Vulkan ar Mocktail gan scáthóirí Roblox a athrú. Ní thacaítear le Sober.
+    <value>Úsáideann RiShade a phíblíne scáthóirí Vulkan ar Sober / Mocktail gan scáthóirí Roblox a athrú.
 
 Cumasaigh RiShade?</value>
   </data>
@@ -10235,7 +10235,7 @@ Cumasaigh RiShade?</value>
     <value>{0}u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ritheann sé fíor-scáthóirí ReShade in Sober agus Mocktail trí Vulkan, le doimhneacht ó phasanna rindreála Roblox.</value>
+    <value>Ritheann sé fíor-scáthóirí ReShade in Sober, Rosemary agus Mocktail trí Vulkan, le doimhneacht ó phasanna rindreála Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Ceanglaíonn ReShade le pasanna rindreála Vulkan Roblox agus faigheann sé an maolán doimhneachta in éineacht le híomhánna an swapchain, ionas go n-oibríonn maisíochtaí doimhneachta gan scáthóirí Roblox a athrú.</value>
@@ -10253,7 +10253,7 @@ Cumasaigh RiShade?</value>
     <value>Maisíochtaí</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ritheann maisíochtaí ticeáilte san ord a roghnaíodh iad an chéad uair eile a thosaíonn Sober nó Mocktail.</value>
+    <value>Ritheann maisíochtaí ticeáilte san ord a roghnaíodh iad an chéad uair eile a thosaíonn Sober, Rosemary nó Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Oscail fillteán na scáthóirí</value>
@@ -10274,7 +10274,7 @@ Cumasaigh RiShade?</value>
     <value>Ritheann ReShade in Sober agus Mocktail. Athraigh timpeallacht rite an imreora go ceann acu.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Tá RiShade air, agus ní féidir le RiShade agus ReShade rith le chéile in Mocktail, mar sin scipeáiltear ReShade. Múch RiShade nó úsáid Sober.</value>
+    <value>Tá RiShade air, agus ní féidir le RiShade agus ReShade rith le chéile in Sober / Mocktail, mar sin scipeáiltear ReShade. Múch RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspioráid agus creidmheasanna</value>
@@ -11388,6 +11388,42 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Airde fuaime {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Níl {0} suiteáilte. Is féidir le {1} Roblox a oscailt an uair seo, agus fanann {0} mar réamhshocrú agat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Úsáid {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Níor chríochnaigh Mocktail an tosú in am.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>An chéim dheireanach a críochnaíodh: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Níl an tsraith Vulkan {0} suiteáilte.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Tosóidh Roblox gan na héifeachtaí sin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Coinnítear cóip den chomhad bunaidh.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ní cuid den Roblox suiteáilte é</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Ní lódálann Roblox comhaid {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Tá {0} suiteáilte don úsáideoir seo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Tá {0} suiteáilte don chóras iomlán</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Tá cóip eile de Sober suiteáilte agus níl sí in úsáid.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

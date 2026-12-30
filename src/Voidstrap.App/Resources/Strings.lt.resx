@@ -10134,16 +10134,16 @@ Pavyzdys:
     <value>Žaidžiant išjungti kompozitorių</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Paleidžia RiShade Vulkan papildomo apdorojimo šešėliuoklius, gylio efektus ir dangaus/orų išankstines nuostatas Mocktail, nekeičiant Roblox šešėliuoklių.</value>
+    <value>Paleidžia RiShade Vulkan papildomo apdorojimo šešėliuoklius, gylio efektus ir dangaus/orų išankstines nuostatas Sober / Mocktail, nekeičiant Roblox šešėliuoklių.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade šešėliuokliai (Mocktail)</value>
+    <value>RiShade šešėliuokliai</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan papildomas apdorojimas, gylio efektai ir dangaus/orų išankstinės nuostatos Mocktail.</value>
+    <value>Vulkan papildomas apdorojimas, gylio efektai ir dangaus/orų išankstinės nuostatos Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade plėtinys nepalaiko Sober. Norėdami naudoti RiShade šešėliuoklius, perjunkite žaidėjo vykdymo aplinką į Mocktail.</value>
+    <value>Norėdami naudoti RiShade šešėliuoklius, perjunkite žaidėjo vykdymo aplinką į Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Dangus ir orai</value>
@@ -10224,7 +10224,7 @@ Pavyzdys:
     <value>Pašvaistė</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade naudoja savo Vulkan šešėliuoklių konvejerį Mocktail, nekeisdamas Roblox šešėliuoklių. Sober nepalaikomas.
+    <value>RiShade naudoja savo Vulkan šešėliuoklių konvejerį Sober / Mocktail, nekeisdamas Roblox šešėliuoklių.
 
 Įjungti RiShade?</value>
   </data>
@@ -10541,7 +10541,7 @@ Pavyzdys:
     <value>{0} val</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Paleidžia tikrus ReShade šešėliuoklius Sober ir Mocktail per Vulkan, gylį imdamas iš Roblox atvaizdavimo etapų.</value>
+    <value>Paleidžia tikrus ReShade šešėliuoklius Sober, Rosemary ir Mocktail per Vulkan, gylį imdamas iš Roblox atvaizdavimo etapų.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade prisijungia prie Roblox Vulkan atvaizdavimo etapų ir paima gylio buferį kartu su swapchain vaizdais, todėl gylio efektai veikia nekeičiant Roblox šešėliuoklių.</value>
@@ -10559,7 +10559,7 @@ Pavyzdys:
     <value>Efektai</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Pažymėti efektai veikia pasirinkimo tvarka kitą kartą paleidus Sober arba Mocktail.</value>
+    <value>Pažymėti efektai veikia pasirinkimo tvarka kitą kartą paleidus Sober, Rosemary arba Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Atidaryti šešėliuoklių aplanką</value>
@@ -10580,7 +10580,7 @@ Pavyzdys:
     <value>ReShade veikia Sober ir Mocktail. Perjunkite žaidėjo vykdymo aplinką į vieną iš jų.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade įjungtas, o RiShade ir ReShade negali veikti kartu Mocktail, todėl ReShade praleidžiamas. Išjunkite RiShade arba naudokite Sober.</value>
+    <value>RiShade įjungtas, o RiShade ir ReShade negali veikti kartu Sober / Mocktail, todėl ReShade praleidžiamas. Išjunkite RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Įkvėpimas ir kreditai</value>
@@ -11694,6 +11694,42 @@ Pavyzdys:
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Garsumas {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} neįdiegta. Šį kartą Roblox gali atverti {1}, o {0} lieka numatytoji parinktis.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Naudoti {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nespėjo pasileisti laiku.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Paskutinis baigtas žingsnis: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan sluoksnis {0} neįdiegtas.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox pasileis be šių efektų.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Išsaugoma pradinio failo kopija.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nėra įdiegto Roblox dalis</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox neįkelia {0} failų</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} įdiegta šiam naudotojui</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} įdiegta visai sistemai</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Įdiegta dar viena Sober kopija, kuri nenaudojama.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

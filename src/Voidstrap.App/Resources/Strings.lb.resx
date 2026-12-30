@@ -9828,16 +9828,16 @@ Beispill:
     <value>Desaktivéiere Compositor beim Spillen</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Féiert RiShade Vulkan-Nobeaarbechtungsshader, Déifteffekter a Himmel-/Wiedervirastellungen op Mocktail aus, ouni d'Roblox-Shader ze beréieren.</value>
+    <value>Féiert RiShade Vulkan-Nobeaarbechtungsshader, Déifteffekter a Himmel-/Wiedervirastellungen op Sober / Mocktail aus, ouni d'Roblox-Shader ze beréieren.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-Shader (Mocktail)</value>
+    <value>RiShade-Shader</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-Nobeaarbechtung, Déifteffekter a Himmel-/Wiedervirastellungen fir Mocktail.</value>
+    <value>Vulkan-Nobeaarbechtung, Déifteffekter a Himmel-/Wiedervirastellungen fir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober gëtt vun der RiShade-Erweiderung net ënnerstëtzt. Wiesselt d'Spiller-Laafzäitëmfeld op Mocktail, fir RiShade-Shader ze benotzen.</value>
+    <value>Wiesselt d'Spiller-Laafzäitëmfeld op Sober / Mocktail, fir RiShade-Shader ze benotzen.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himmel a Wieder</value>
@@ -9918,7 +9918,7 @@ Beispill:
     <value>Polarliicht</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade benotzt seng Vulkan-Shader-Pipeline op Mocktail, ouni d'Roblox-Shader ze beréieren. Sober gëtt net ënnerstëtzt.
+    <value>RiShade benotzt seng Vulkan-Shader-Pipeline op Sober / Mocktail, ouni d'Roblox-Shader ze beréieren.
 
 RiShade aktivéieren?</value>
   </data>
@@ -10235,7 +10235,7 @@ RiShade aktivéieren?</value>
     <value>{0} St</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Féiert richteg ReShade-Shader a Sober a Mocktail iwwer Vulkan aus, mat Déift aus de Renderduerchgäng vu Roblox.</value>
+    <value>Féiert richteg ReShade-Shader a Sober, Rosemary a Mocktail iwwer Vulkan aus, mat Déift aus de Renderduerchgäng vu Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hänkt sech an d'Vulkan-Renderduerchgäng vu Roblox a gräift den Déiftebuffer zesumme mat de Swapchain-Biller of, sou datt Déifteffekter funktionéieren ouni d'Roblox-Shader ze beréieren.</value>
@@ -10253,7 +10253,7 @@ RiShade aktivéieren?</value>
     <value>Effekter</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ugekräizt Effekter lafen an der gewielter Reiefolleg um nächste Start vu Sober oder Mocktail.</value>
+    <value>Ugekräizt Effekter lafen an der gewielter Reiefolleg um nächste Start vu Sober, Rosemary oder Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Shader-Dossier opmaachen</value>
@@ -10274,7 +10274,7 @@ RiShade aktivéieren?</value>
     <value>ReShade leeft a Sober a Mocktail. Wiesselt d'Spiller-Laafzäitëmfeld op ee vun hinnen.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ass un, a RiShade an ReShade kënnen net zesummen a Mocktail lafen, dofir gëtt ReShade iwwersprongen. Schalt RiShade aus oder benotzt Sober.</value>
+    <value>RiShade ass un, a RiShade an ReShade kënnen net zesummen a Sober / Mocktail lafen, dofir gëtt ReShade iwwersprongen. Schalt RiShade aus.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiratioun a Kreditter</value>
@@ -11388,6 +11388,42 @@ RiShade aktivéieren?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lautstäerkt {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ass net installéiert. {1} kann Roblox dës Kéier opmaachen, an {0} bleift däi Standard.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} benotzen</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail gouf net mat Zäit fäerdeg gestart.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Leschte fäerdege Schrëtt: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>D'Vulkan-Schicht {0} ass net installéiert.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox start ouni dës Effekter.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Eng Kopie vun der Originaldatei gëtt behalen.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>net Deel vum installéierte Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox lued keng {0}-Dateien</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ass fir dëse Benotzer installéiert</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ass fir de ganze System installéiert</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Eng aner Kopie vu Sober ass installéiert a gëtt net benotzt.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

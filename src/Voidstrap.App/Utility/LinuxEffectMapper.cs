@@ -43,7 +43,7 @@ internal static class LinuxEffectMapper
             ? Voidstrap.Integrations.RiShade.LinuxReShade.EnabledEffectPaths()
             : Array.Empty<string>();
 
-        return new LinuxEffectOptions(
+        LinuxEffectOptions options = new(
             Enabled: soberSharpen || MapAntiAliasing() is not null || MapFrameGenMultiplier() > 1 || homepageShader is not null || reshadeEffects.Count > 0 || overlayDirectory is not null,
             AntiAliasing: MapAntiAliasing(),
             AntiAliasingUltra: AntiAliasingSettings.MethodIndex is 2 or 4,
@@ -59,6 +59,17 @@ internal static class LinuxEffectMapper
             DepthCapture: App.Settings.Prop.LinuxReShadeDepth,
             OverlayLayerDirectory: overlayDirectory,
             ReShade: usesReShade);
+        if (!LinuxRuntimeChoice.PlayerUsesRosemary)
+            return options;
+        return options with
+        {
+            Enabled = usesReShade,
+            AntiAliasing = null,
+            Sharpening = false,
+            HomepageShader = null,
+            HomepageMediaPath = null,
+            FrameGenMultiplier = 0
+        };
     }
 
     public static string? MapAntiAliasing()

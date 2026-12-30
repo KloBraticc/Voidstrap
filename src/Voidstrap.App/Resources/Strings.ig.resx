@@ -9822,16 +9822,16 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Gbanyụọ onye na-ede ihe mgbe ị na-egwu egwu</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Na-agba ihe nkwụnye mmezi Vulkan nke RiShade, mmetụta omimi na ntọala eluigwe/ihu igwe na Mocktail na-emetụghị ihe nkwụnye Roblox.</value>
+    <value>Na-agba ihe nkwụnye mmezi Vulkan nke RiShade, mmetụta omimi na ntọala eluigwe/ihu igwe na Sober / Mocktail na-emetụghị ihe nkwụnye Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ihe nkwụnye RiShade (Mocktail)</value>
+    <value>Ihe nkwụnye RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mmezi Vulkan, mmetụta omimi na ntọala eluigwe/ihu igwe maka Mocktail.</value>
+    <value>Mmezi Vulkan, mmetụta omimi na ntọala eluigwe/ihu igwe maka Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ndọtị RiShade anaghị akwado Sober. Gbanwee gburugburu ọrụ onye egwuregwu ka ọ bụrụ Mocktail iji jiri ihe nkwụnye RiShade.</value>
+    <value>Gbanwee gburugburu ọrụ onye egwuregwu ka ọ bụrụ Sober / Mocktail iji jiri ihe nkwụnye RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Eluigwe na ihu igwe</value>
@@ -9912,7 +9912,7 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade na-eji usoro ihe nkwụnye Vulkan ya na Mocktail na-emetụghị ihe nkwụnye Roblox. Akwadoghị Sober.
+    <value>RiShade na-eji usoro ihe nkwụnye Vulkan ya na Sober / Mocktail na-emetụghị ihe nkwụnye Roblox.
 
 Mee ka RiShade rụọ ọrụ?</value>
   </data>
@@ -10229,7 +10229,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>{0}e</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Na-agba ezigbo ihe nkwụnye ReShade na Sober na Mocktail site na Vulkan, ya na omimi sitere na usoro nsere Roblox.</value>
+    <value>Na-agba ezigbo ihe nkwụnye ReShade na Sober, Rosemary na Mocktail site na Vulkan, ya na omimi sitere na usoro nsere Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade na-ejikọ na usoro nsere Vulkan nke Roblox ma were ebe nchekwa omimi ya na onyonyo swapchain, ka mmetụta omimi rụọ ọrụ na-emetụghị ihe nkwụnye Roblox.</value>
@@ -10247,7 +10247,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>Mmetụta</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mmetụta akara na-agba n'usoro a họọrọ ha mgbe Sober ma ọ bụ Mocktail malitere ọzọ.</value>
+    <value>Mmetụta akara na-agba n'usoro a họọrọ ha mgbe Sober, Rosemary ma ọ bụ Mocktail malitere ọzọ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Mepee nchekwa ihe nkwụnye</value>
@@ -10268,7 +10268,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>ReShade na-arụ ọrụ na Sober na Mocktail. Gbanwee gburugburu ọrụ onye egwuregwu gaa n'otu n'ime ha.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade ma ọ bụ jiri Sober.</value>
+    <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Sober / Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Mkpali na kredit</value>
@@ -11382,6 +11382,42 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Olu {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Etinyeghị {0}. {1} nwere ike imepe Roblox oge a, {0} ka ga-abụ nke ndabara gị.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Jiri {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail amalitechaghị n'oge.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Usoro ikpeazụ emechara: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Etinyeghị oyi akwa Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ga-amalite na-enweghị mmetụta ndị ahụ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Edebere otu nnomi nke faịlụ mbụ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>esoghị na Roblox etinyere</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox anaghị ebu faịlụ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Etinyere {0} maka onye ọrụ a</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Etinyere {0} maka sistemụ dum</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Etinyere nnomi Sober ọzọ, a naghị eji ya.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

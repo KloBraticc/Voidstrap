@@ -9828,16 +9828,16 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Оневозможете го композиторот додека играте</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Извршува RiShade Vulkan шејдери за дополнителна обработка, ефекти на длабочина и претходно поставени небо/време на Mocktail без да ги менува шејдерите на Roblox.</value>
+    <value>Извршува RiShade Vulkan шејдери за дополнителна обработка, ефекти на длабочина и претходно поставени небо/време на Sober / Mocktail без да ги менува шејдерите на Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade шејдери (Mocktail)</value>
+    <value>RiShade шејдери</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan дополнителна обработка, ефекти на длабочина и претходно поставени небо/време за Mocktail.</value>
+    <value>Vulkan дополнителна обработка, ефекти на длабочина и претходно поставени небо/време за Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Проширувањето RiShade не го поддржува Sober. Префрлете ја околината за извршување на играчот на Mocktail за да ги користите RiShade шејдерите.</value>
+    <value>Префрлете ја околината за извршување на играчот на Sober / Mocktail за да ги користите RiShade шејдерите.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Небо и време</value>
@@ -9918,7 +9918,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Поларна светлина</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade го користи својот Vulkan цевковод за шејдери на Mocktail без да ги менува шејдерите на Roblox. Sober не е поддржан.
+    <value>RiShade го користи својот Vulkan цевковод за шејдери на Sober / Mocktail без да ги менува шејдерите на Roblox.
 
 Да се овозможи RiShade?</value>
   </data>
@@ -10235,7 +10235,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>{0} ч</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Извршува вистински ReShade шејдери во Sober и Mocktail преку Vulkan, со длабочина од рендер поминувањата на Roblox.</value>
+    <value>Извршува вистински ReShade шејдери во Sober, Rosemary и Mocktail преку Vulkan, со длабочина од рендер поминувањата на Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade се закачува на Vulkan рендер поминувањата на Roblox и го зема баферот за длабочина заедно со swapchain сликите, па ефектите на длабочина работат без менување на шејдерите на Roblox.</value>
@@ -10253,7 +10253,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Ефекти</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Означените ефекти работат по редоследот на избор при следното стартување на Sober или Mocktail.</value>
+    <value>Означените ефекти работат по редоследот на избор при следното стартување на Sober, Rosemary или Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Отвори папка со шејдери</value>
@@ -10274,7 +10274,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>ReShade работи во Sober и Mocktail. Префрлете ја околината на играчот на една од нив.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade е вклучен, а RiShade и ReShade не можат да работат заедно во Mocktail, па ReShade се прескокнува. Исклучете го RiShade или користете Sober.</value>
+    <value>RiShade е вклучен, а RiShade и ReShade не можат да работат заедно во Sober / Mocktail, па ReShade се прескокнува. Исклучете го RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Инспирација и кредити</value>
@@ -11388,6 +11388,42 @@ Voidstrap ја проверува секоја датотека во библи�
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Јачина на звук {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не е инсталиран. Овојпат {1} може да го отвори Roblox, а {0} останува стандарден.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Користи {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не се стартуваше навреме.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Последен завршен чекор: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Слојот Vulkan {0} не е инсталиран.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ќе се стартува без тие ефекти.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Се чува копија од оригиналната датотека.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не е дел од инсталираниот Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не вчитува датотеки {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} е инсталиран за овој корисник</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} е инсталиран за целиот систем</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Инсталирана е уште една копија од Sober и не се користи.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

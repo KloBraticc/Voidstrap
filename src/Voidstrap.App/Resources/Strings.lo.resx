@@ -9828,16 +9828,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ປິດການໃຊ້ງານຕົວປະກອບໃນຂະນະທີ່ກຳລັງຫຼິ້ນ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>ແລ່ນ shader ປະມວນຜົນຫຼັງ RiShade Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.</value>
+    <value>ແລ່ນ shader ປະມວນຜົນຫຼັງ RiShade Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດໃນ Sober / Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>ການປະມວນຜົນຫຼັງ Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດສຳລັບ Mocktail.</value>
+    <value>ການປະມວນຜົນຫຼັງ Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດສຳລັບ Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>ສ່ວນຂະຫຍາຍ RiShade ບໍ່ຮອງຮັບ Sober. ປ່ຽນສະພາບແວດລ້ອມການແລ່ນຂອງຜູ້ຫຼິ້ນເປັນ Mocktail ເພື່ອໃຊ້ shader RiShade.</value>
+    <value>ປ່ຽນສະພາບແວດລ້ອມການແລ່ນຂອງຜູ້ຫຼິ້ນເປັນ Sober / Mocktail ເພື່ອໃຊ້ shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ທ້ອງຟ້າ ແລະ ສະພາບອາກາດ</value>
@@ -9918,7 +9918,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ແສງເໜືອ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ໃຊ້ທໍ່ shader Vulkan ຂອງຕົນໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox. ບໍ່ຮອງຮັບ Sober.
+    <value>RiShade ໃຊ້ທໍ່ shader Vulkan ຂອງຕົນໃນ Sober / Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.
 
 ເປີດໃຊ້ RiShade ບໍ?</value>
   </data>
@@ -10235,7 +10235,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>{0}ຊມ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ແລ່ນ shader ReShade ແທ້ໃນ Sober ແລະ Mocktail ຜ່ານ Vulkan ໂດຍເອົາຄວາມເລິກຈາກ render pass ຂອງ Roblox.</value>
+    <value>ແລ່ນ shader ReShade ແທ້ໃນ Sober, Rosemary ແລະ Mocktail ຜ່ານ Vulkan ໂດຍເອົາຄວາມເລິກຈາກ render pass ຂອງ Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ເຊື່ອມເຂົ້າກັບ render pass Vulkan ຂອງ Roblox ແລະເອົາ depth buffer ພ້ອມກັບຮູບ swapchain ເຮັດໃຫ້ເອັບເຟັກຄວາມເລິກເຮັດວຽກໂດຍບໍ່ແຕະ shader ຂອງ Roblox.</value>
@@ -10253,7 +10253,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ເອັບເຟັກ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ເອັບເຟັກທີ່ເລືອກຈະແລ່ນຕາມລຳດັບທີ່ເລືອກເມື່ອ Sober ຫຼື Mocktail ເລີ່ມຄັ້ງຕໍ່ໄປ.</value>
+    <value>ເອັບເຟັກທີ່ເລືອກຈະແລ່ນຕາມລຳດັບທີ່ເລືອກເມື່ອ Sober, Rosemary ຫຼື Mocktail ເລີ່ມຄັ້ງຕໍ່ໄປ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ເປີດໂຟນເດີ shader</value>
@@ -10274,7 +10274,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ReShade ແລ່ນໃນ Sober ແລະ Mocktail. ປ່ຽນສະພາບແວດລ້ອມຜູ້ຫຼິ້ນເປັນອັນໃດອັນໜຶ່ງ.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ເປີດຢູ່ ແລະ RiShade ກັບ ReShade ບໍ່ສາມາດແລ່ນນຳກັນໃນ Mocktail ຈຶ່ງຂ້າມ ReShade. ປິດ RiShade ຫຼືໃຊ້ Sober.</value>
+    <value>RiShade ເປີດຢູ່ ແລະ RiShade ກັບ ReShade ບໍ່ສາມາດແລ່ນນຳກັນໃນ Sober / Mocktail ຈຶ່ງຂ້າມ ReShade. ປິດ RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ແຮງບັນດານໃຈ ແລະສິນເຊື່ອ</value>
@@ -11388,6 +11388,42 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ລະດັບສຽງ {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>ບໍ່ໄດ້ຕິດຕັ້ງ {0}. ເທື່ອນີ້ {1} ສາມາດເປີດ Roblox ໄດ້ ແລະ {0} ຍັງເປັນຄ່າເລີ່ມຕົ້ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ໃຊ້ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ເລີ່ມຕົ້ນບໍ່ສຳເລັດທັນເວລາ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ຂັ້ນຕອນສຸດທ້າຍທີ່ສຳເລັດ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>ບໍ່ໄດ້ຕິດຕັ້ງຊັ້ນ Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ຈະເລີ່ມຕົ້ນໂດຍບໍ່ມີເອັບເຟັກເຫຼົ່ານັ້ນ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ສຳເນົາຂອງໄຟລ໌ຕົ້ນສະບັບຖືກເກັບໄວ້.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ບໍ່ແມ່ນສ່ວນໜຶ່ງຂອງ Roblox ທີ່ຕິດຕັ້ງໄວ້</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ບໍ່ໂຫຼດໄຟລ໌ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ຖືກຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ຖືກຕິດຕັ້ງສຳລັບທັງລະບົບ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>ມີ Sober ອີກສຳເນົາໜຶ່ງຕິດຕັ້ງຢູ່ ແລະ ບໍ່ໄດ້ຖືກໃຊ້.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

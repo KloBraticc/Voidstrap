@@ -9828,16 +9828,16 @@ Urugero:
     <value>Hagarika uwahimbye mugihe ukina</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ikoresha shaders za RiShade Vulkan zo gutunganya nyuma, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Mocktail nta gukora ku ma shaders ya Roblox.</value>
+    <value>Ikoresha shaders za RiShade Vulkan zo gutunganya nyuma, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Sober / Mocktail nta gukora ku ma shaders ya Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders za RiShade (Mocktail)</value>
+    <value>Shaders za RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Gutunganya nyuma kwa Vulkan, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Mocktail.</value>
+    <value>Gutunganya nyuma kwa Vulkan, ingaruka z'ubujyakuzimu n'igenamiterere ry'ikirere/ibihe kuri Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Inyongera RiShade ntishyigikira Sober. Hindura aho umukinnyi akorera ube Mocktail kugira ngo ukoreshe shaders za RiShade.</value>
+    <value>Hindura aho umukinnyi akorera ube Sober / Mocktail kugira ngo ukoreshe shaders za RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ikirere n'ibihe</value>
@@ -9918,7 +9918,7 @@ Urugero:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ikoresha umuyoboro wayo wa shaders za Vulkan kuri Mocktail nta gukora ku ma shaders ya Roblox. Sober ntishyigikiwe.
+    <value>RiShade ikoresha umuyoboro wayo wa shaders za Vulkan kuri Sober / Mocktail nta gukora ku ma shaders ya Roblox.
 
 Gufungura RiShade?</value>
   </data>
@@ -10235,7 +10235,7 @@ Gufungura RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ikoresha shaders nyazo za ReShade muri Sober na Mocktail binyuze kuri Vulkan, ubujyakuzimu bukurwa mu ntambwe zo gushushanya za Roblox.</value>
+    <value>Ikoresha shaders nyazo za ReShade muri Sober, Rosemary na Mocktail binyuze kuri Vulkan, ubujyakuzimu bukurwa mu ntambwe zo gushushanya za Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade yifatanya n'intambwe zo gushushanya za Vulkan za Roblox ikafata ububiko bw'ubujyakuzimu hamwe n'amashusho ya swapchain, bityo ingaruka z'ubujyakuzimu zigakora nta gukora ku ma shaders ya Roblox.</value>
@@ -10253,7 +10253,7 @@ Gufungura RiShade?</value>
     <value>Ingaruka</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ingaruka zatoranyijwe zikora uko zatoranyijwe ubutaha Sober cyangwa Mocktail itangiye.</value>
+    <value>Ingaruka zatoranyijwe zikora uko zatoranyijwe ubutaha Sober, Rosemary cyangwa Mocktail itangiye.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fungura ububiko bwa shaders</value>
@@ -10274,7 +10274,7 @@ Gufungura RiShade?</value>
     <value>ReShade ikora muri Sober na Mocktail. Hindura aho umukinnyi akorera ube imwe muri zo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade irafunguye, kandi RiShade na ReShade ntibishobora gukorera hamwe muri Mocktail, bityo ReShade irasimbukwa. Zimya RiShade cyangwa ukoreshe Sober.</value>
+    <value>RiShade irafunguye, kandi RiShade na ReShade ntibishobora gukorera hamwe muri Sober / Mocktail, bityo ReShade irasimbukwa. Zimya RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Guhumeka no gutanga inguzanyo</value>
@@ -11388,6 +11388,42 @@ Gufungura RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ijwi {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ntiyashyizwemo. {1} ishobora gufungura Roblox kuri iyi nshuro, kandi {0} iguma ari yo isanzwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Koresha {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ntiyarangije gutangira ku gihe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Intambwe ya nyuma yarangiye: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Urwego rwa Vulkan {0} ntirwashyizwemo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox iratangira idafite izo ngaruka.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopi ya dosiye y'umwimerere irabikwa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>si igice cya Roblox yashyizwemo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ntifungura dosiye za {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} yashyiriwemo uyu ukoresha</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} yashyizwe muri sisitemu yose</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Indi kopi ya Sober yashyizwemo kandi ntikoreshwa.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

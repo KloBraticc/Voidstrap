@@ -148,6 +148,7 @@ internal static partial class LinuxStartup
         if (IsConfiguredForThisProcess())
         {
             TextFontInstaller.EnsureRuntimeFallbacks();
+            Voidstrap.UI.LinuxFontCatalog.Warm();
             _activeStage = NormaliseStage(Environment.GetEnvironmentVariable(GpuRetryFlag));
             ApplyStageLibraries();
             _supervised = Environment.GetEnvironmentVariable(SupervisedFlag) == "1";

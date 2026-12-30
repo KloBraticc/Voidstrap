@@ -10134,16 +10134,16 @@ Primjer:
     <value>Onemogući kompozitor tijekom reprodukcije</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Pokreće RiShade Vulkan sjenčače za naknadnu obradu, efekte dubine i unaprijed postavljene postavke neba/vremena u Mocktailu bez diranja Roblox sjenčača.</value>
+    <value>Pokreće RiShade Vulkan sjenčače za naknadnu obradu, efekte dubine i unaprijed postavljene postavke neba/vremena u Sober / Mocktailu bez diranja Roblox sjenčača.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade sjenčači (Mocktail)</value>
+    <value>RiShade sjenčači</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan naknadna obrada, efekti dubine i unaprijed postavljene postavke neba/vremena za Mocktail.</value>
+    <value>Vulkan naknadna obrada, efekti dubine i unaprijed postavljene postavke neba/vremena za Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Proširenje RiShade ne podržava Sober. Prebacite okruženje igrača na Mocktail da biste koristili RiShade sjenčače.</value>
+    <value>Prebacite okruženje igrača na Sober / Mocktail da biste koristili RiShade sjenčače.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Nebo i vrijeme</value>
@@ -10224,7 +10224,7 @@ Primjer:
     <value>Polarna svjetlost</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade koristi svoj Vulkan cjevovod sjenčača u Mocktailu bez diranja Roblox sjenčača. Sober nije podržan.
+    <value>RiShade koristi svoj Vulkan cjevovod sjenčača u Sober / Mocktailu bez diranja Roblox sjenčača.
 
 Omogućiti RiShade?</value>
   </data>
@@ -10541,7 +10541,7 @@ Omogućiti RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Pokreće prave ReShade sjenčače u Soberu i Mocktailu kroz Vulkan, s dubinom iz Roblox prolaza iscrtavanja.</value>
+    <value>Pokreće prave ReShade sjenčače u Soberu, Rosemaryju i Mocktailu kroz Vulkan, s dubinom iz Roblox prolaza iscrtavanja.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se kači na Roblox Vulkan prolaze iscrtavanja i uzima međuspremnik dubine zajedno sa swapchain slikama, pa efekti dubine rade bez diranja Roblox sjenčača.</value>
@@ -10559,7 +10559,7 @@ Omogućiti RiShade?</value>
     <value>Efekti</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Označeni efekti rade redoslijedom odabira pri sljedećem pokretanju Sobera ili Mocktaila.</value>
+    <value>Označeni efekti rade redoslijedom odabira pri sljedećem pokretanju Sobera, Rosemaryja ili Mocktaila.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Otvori mapu sjenčača</value>
@@ -10580,7 +10580,7 @@ Omogućiti RiShade?</value>
     <value>ReShade radi u Soberu i Mocktailu. Prebacite okruženje igrača na jedno od njih.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade je uključen, a RiShade i ReShade ne mogu raditi zajedno u Mocktailu, pa je ReShade preskočen. Isključite RiShade ili koristite Sober.</value>
+    <value>RiShade je uključen, a RiShade i ReShade ne mogu raditi zajedno u Sober / Mocktailu, pa je ReShade preskočen. Isključite RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiracija i zasluge</value>
@@ -11694,6 +11694,42 @@ Omogućiti RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Glasnoća {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nije instaliran. {1} ovaj put može otvoriti Roblox, a {0} ostaje zadani odabir.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Koristi {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail se nije pokrenuo na vrijeme.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Posljednji dovršeni korak: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan sloj {0} nije instaliran.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox će se pokrenuti bez tih efekata.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopija izvorne datoteke je sačuvana.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nije dio instaliranog Robloxa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ne učitava {0} datoteke</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} je instaliran za ovog korisnika</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} je instaliran za cijeli sustav</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Instalirana je još jedna kopija Sobera i ne koristi se.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

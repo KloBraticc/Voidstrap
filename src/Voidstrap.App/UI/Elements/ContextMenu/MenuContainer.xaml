@@ -253,6 +253,18 @@
         </HeaderedItemsControl.Header>
       </MenuItem>
       <Separator />
+      <MenuItem Name="SettingsMenuItem" Visibility="Collapsed" Click="SettingsMenuItem_Click">
+        <HeaderedItemsControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="Settings24" FontSize="18" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Menu_Title}" />
+          </Grid>
+        </HeaderedItemsControl.Header>
+      </MenuItem>
       <MenuItem Click="CloseRobloxMenuItem_Click">
         <HeaderedItemsControl.Header>
           <Grid>

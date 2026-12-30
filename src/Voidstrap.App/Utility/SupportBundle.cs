@@ -35,6 +35,7 @@ internal static class SupportBundle
         Redactor redactor = Redactor.Create();
         List<FileInfo> logs = await Task.Run(CollectLogs, token).ConfigureAwait(false);
         CrashRecords crashes = await Task.Run(ReadCrashRecords, token).ConfigureAwait(false);
+        string runtime = await DescribeLinuxRuntimeAsync(token).ConfigureAwait(false);
 
         string fileName = "Voidstrap support " + DateTime.Now.ToString("yyyyMMdd HHmm", CultureInfo.InvariantCulture) + ".zip";
         Exception? lastError = null;
@@ -43,7 +44,7 @@ internal static class SupportBundle
             try
             {
                 string target = Path.Combine(folder, fileName);
-                await WriteZipAsync(target, logs, crashes, redactor, token).ConfigureAwait(false);
+                await WriteZipAsync(target, logs, crashes, runtime, redactor, token).ConfigureAwait(false);
                 App.Logger.WriteLine(LOG_IDENT, "Support file created with " + logs.Count + " log(s)");
                 return target;
             }
@@ -81,6 +82,7 @@ internal static class SupportBundle
         string target,
         List<FileInfo> logs,
         CrashRecords crashes,
+        string runtime,
         Redactor redactor,
         CancellationToken token
     )
@@ -102,7 +104,7 @@ internal static class SupportBundle
                             Add(zip, "logs/" + log.Name, text);
                         }
                         Add(zip, CrashFileName, redactor.Apply(crashes.Text));
-                        Add(zip, "README.txt", redactor.Apply(BuildSummary(logs, logTexts, crashes)));
+                        Add(zip, "README.txt", redactor.Apply(BuildSummary(logs, logTexts, crashes, runtime)));
                     },
                     token
                 )
@@ -328,7 +330,62 @@ internal static class SupportBundle
         );
     }
 
-    private static string BuildSummary(List<FileInfo> logs, List<string> logTexts, CrashRecords crashes)
+    private static async Task<string> DescribeLinuxRuntimeAsync(CancellationToken token)
+    {
+        if (!Platform.UsesLinuxHost)
+            return "";
+        List<string> lines = [];
+        try
+        {
+            Voidstrap.Platform.Linux.LinuxInstallationInfo package = await Voidstrap.Platform.Linux.LinuxInstallationUpdates
+                .DetectAsync(new Voidstrap.Core.SystemProcessService(), Paths.Process, token)
+                .ConfigureAwait(false);
+            lines.Add("Package " + package.Kind + ", scope " + package.Scope);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            lines.Add("The package type could not be read: " + ex.Message);
+        }
+        string player = LinuxRuntimeChoice.PlayerRuntime;
+        if (LinuxRuntimeChoice.PlayerUsesRosemary)
+        {
+            lines.Add("Player runtime " + player + ", version " + (Voidstrap.Platform.Linux.LinuxRosemary.InstalledRuntimeVersion ?? "unknown"));
+        }
+        else if (Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost host)
+        {
+            host.SelectPlayerRuntime(player, App.Settings.Prop.MocktailExecutablePath);
+            lines.Add(await DescribeRuntimeAsync("Player runtime", host.PlayerRuntime, token).ConfigureAwait(false));
+            lines.Add(await DescribeRuntimeAsync("Studio runtime", host.StudioRuntime, token).ConfigureAwait(false));
+        }
+        return string.Join(Environment.NewLine, lines);
+    }
+
+    private static async Task<string> DescribeRuntimeAsync(
+        string label,
+        Voidstrap.Platform.IRobloxRuntimeProvider provider,
+        CancellationToken token
+    )
+    {
+        try
+        {
+            Voidstrap.Platform.RuntimeInstallation installation = await provider.FindInstallationAsync(token).ConfigureAwait(false);
+            return label
+                + " "
+                + installation.Provider
+                + ", "
+                + (
+                    installation.Capability.IsAvailable
+                        ? "version " + (string.IsNullOrWhiteSpace(installation.Version) ? "unknown" : installation.Version)
+                        : installation.Capability.Reason
+                );
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return label + " could not be read: " + ex.Message;
+        }
+    }
+
+    private static string BuildSummary(List<FileInfo> logs, List<string> logTexts, CrashRecords crashes, string runtime)
     {
         StringBuilder text = new();
         text.AppendLine("VOIDSTRAP SUPPORT FILE");
@@ -339,6 +396,8 @@ internal static class SupportBundle
         text.AppendLine("Voidstrap " + App.Version + (string.IsNullOrWhiteSpace(commit) ? "" : " (commit " + commit + ")"));
         foreach (string line in LogDiagnostics.EnvironmentLines())
             text.AppendLine(line);
+        if (runtime.Length > 0)
+            text.AppendLine(runtime);
         text.AppendLine();
         text.AppendLine("WHAT WENT WRONG RECENTLY");
         List<string> findings = new();
@@ -376,6 +435,16 @@ internal static class SupportBundle
                     + " time(s)"
                     + (stuck > 0 ? ", and " + stuck + " of those lasted over 5 seconds" : "")
                     + ". Search the logs for UiFreeze."
+            );
+        int rosemaryCrashes = Regex.Matches(all, "Rosemary closed unexpectedly with code").Count;
+        int rosemaryExits = Regex.Matches(all, "Rosemary closed normally with code").Count;
+        if (rosemaryCrashes > 0)
+            findings.Add(
+                "Rosemary crashed after launch "
+                    + rosemaryCrashes
+                    + " time(s) and closed normally "
+                    + rosemaryExits
+                    + " time(s). Search the logs for ReportRosemaryCrash."
             );
         if (crashes.Count > 0)
             findings.Add(
@@ -462,7 +531,32 @@ internal static class SupportBundle
             {
                 App.Logger.WriteLine(LOG_IDENT, "Saved account names could not be read for redaction: " + ex.Message);
             }
-            redactor._rules.Add((new Regex(@"\.ROBLOSECURITY[^\s;""']*", RegexOptions.IgnoreCase), "[removed cookie]"));
+            redactor._rules.Add((new Regex(@"\.ROBLOSECURITY(?:[""']?\s*[:=]\s*[""']?)?[^\s;""']*", RegexOptions.IgnoreCase), "[removed cookie]"));
+            redactor._rules.Add((new Regex(@"_\|WARNING:-DO-NOT-SHARE-THIS[^\s;""']*", RegexOptions.IgnoreCase), "[removed cookie]"));
+            redactor._rules.Add((new Regex(@"\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}", RegexOptions.IgnoreCase), "$1 [removed]"));
+            redactor._rules.Add((new Regex(@"\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+"), "[removed token]"));
+            redactor._rules.Add((new Regex(@"\b(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{16,}"), "[removed token]"));
+            redactor._rules.Add(
+                (
+                    new Regex(
+                        @"((?:access|refresh|id|session|auth|csrf|xsrf|api)[_-]?(?:token|key))([""']?\s*[:=]\s*[""']?)[^\s&;,""']+",
+                        RegexOptions.IgnoreCase
+                    ),
+                    "$1$2[removed]"
+                )
+            );
+            redactor._rules.Add(
+                (
+                    new Regex(
+                        @"((?:privateServer)?linkCode|(?:reservedServer)?accessCode)([""']?\s*(?:[:=]|%3D|%253D)\s*[""']?)[^\s&;,%+""']+",
+                        RegexOptions.IgnoreCase
+                    ),
+                    "$1$2[removed]"
+                )
+            );
+            redactor._rules.Add(
+                (new Regex(@"(share(?:-links)?(?:\?|%3F)(?:[^\s""']*?(?:&|%26))?code(?:=|%3D))[^\s&%+""']+", RegexOptions.IgnoreCase), "$1[removed]")
+            );
             redactor._rules.Add(
                 (
                     new Regex(

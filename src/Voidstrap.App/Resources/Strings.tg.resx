@@ -9829,16 +9829,16 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Композиторро ҳангоми бозӣ хомӯш кунед</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Бе дахл ба шейдерҳои Roblox дар Mocktail шейдерҳои коркарди баъдии RiShade Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаворо иҷро мекунад.</value>
+    <value>Бе дахл ба шейдерҳои Roblox дар Sober / Mocktail шейдерҳои коркарди баъдии RiShade Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаворо иҷро мекунад.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шейдерҳои RiShade (Mocktail)</value>
+    <value>Шейдерҳои RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Коркарди баъдии Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаво барои Mocktail.</value>
+    <value>Коркарди баъдии Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаво барои Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Васеъкунии RiShade Sober-ро дастгирӣ намекунад. Барои истифодаи шейдерҳои RiShade муҳити иҷрои бозингарро ба Mocktail иваз кунед.</value>
+    <value>Барои истифодаи шейдерҳои RiShade муҳити иҷрои бозингарро ба Sober / Mocktail иваз кунед.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Осмон ва обу ҳаво</value>
@@ -9919,7 +9919,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Шафақи қутбӣ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade бе дахл ба шейдерҳои Roblox дар Mocktail қубури шейдерҳои Vulkan-и худро истифода мебарад. Sober дастгирӣ намешавад.
+    <value>RiShade бе дахл ба шейдерҳои Roblox дар Sober / Mocktail қубури шейдерҳои Vulkan-и худро истифода мебарад.
 
 RiShade фаъол карда шавад?</value>
   </data>
@@ -10236,7 +10236,7 @@ RiShade фаъол карда шавад?</value>
     <value>{0} с</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Дар Sober ва Mocktail тавассути Vulkan шейдерҳои ҳақиқии ReShade-ро иҷро мекунад ва амиқиро аз гузаришҳои рендери Roblox мегирад.</value>
+    <value>Дар Sober, Rosemary ва Mocktail тавассути Vulkan шейдерҳои ҳақиқии ReShade-ро иҷро мекунад ва амиқиро аз гузаришҳои рендери Roblox мегирад.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ба гузаришҳои рендери Vulkan-и Roblox пайваст шуда, буфери амиқиро бо тасвирҳои swapchain мегирад, бинобар ин эффектҳои амиқӣ бе дахл ба шейдерҳои Roblox кор мекунанд.</value>
@@ -10254,7 +10254,7 @@ RiShade фаъол карда шавад?</value>
     <value>Эффектҳо</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Эффектҳои қайдшуда дар оғози навбатии Sober ё Mocktail бо тартиби интихоб кор мекунанд.</value>
+    <value>Эффектҳои қайдшуда дар оғози навбатии Sober, Rosemary ё Mocktail бо тартиби интихоб кор мекунанд.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Кушодани ҷузвдони шейдерҳо</value>
@@ -10275,7 +10275,7 @@ RiShade фаъол карда шавад?</value>
     <value>ReShade дар Sober ва Mocktail кор мекунад. Муҳити иҷрои бозингарро ба яке аз онҳо иваз кунед.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade фаъол аст ва RiShade бо ReShade дар Mocktail якҷоя кор карда наметавонанд, бинобар ин ReShade гузаронида мешавад. RiShade-ро хомӯш кунед ё Sober-ро истифода баред.</value>
+    <value>RiShade фаъол аст ва RiShade бо ReShade дар Sober / Mocktail якҷоя кор карда наметавонанд, бинобар ин ReShade гузаронида мешавад. RiShade-ро хомӯш кунед.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Илҳом ва кредитҳо</value>
@@ -11389,6 +11389,42 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Баландии овоз {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} насб нашудааст. Ин дафъа {1} метавонад Roblox-ро кушояд ва {0} пешфарз мемонад.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Истифодаи {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail сари вақт оғоз нашуд.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Қадами охирини анҷомёфта: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Қабати Vulkan {0} насб нашудааст.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox бе ин эффектҳо оғоз мешавад.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Нусхаи файли аслӣ нигоҳ дошта мешавад.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>қисми Roblox-и насбшуда нест</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox файлҳои {0}-ро бор намекунад</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} барои ин корбар насб шудааст</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} барои тамоми система насб шудааст</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Нусхаи дигари Sober насб шудааст ва истифода намешавад.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

@@ -9822,16 +9822,16 @@ Misali:
     <value>Kashe mahaɗa yayin wasa</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Yana gudanar da shaders na sarrafawa bayan RiShade Vulkan, tasirin zurfi da saitunan sama/yanayi a kan Mocktail ba tare da taɓa shaders na Roblox ba.</value>
+    <value>Yana gudanar da shaders na sarrafawa bayan RiShade Vulkan, tasirin zurfi da saitunan sama/yanayi a kan Sober / Mocktail ba tare da taɓa shaders na Roblox ba.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders na RiShade (Mocktail)</value>
+    <value>Shaders na RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Sarrafawa bayan Vulkan, tasirin zurfi da saitunan sama/yanayi don Mocktail.</value>
+    <value>Sarrafawa bayan Vulkan, tasirin zurfi da saitunan sama/yanayi don Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ƙarin RiShade ba ya goyon bayan Sober. Canja yanayin gudanarwar ɗan wasa zuwa Mocktail don amfani da shaders na RiShade.</value>
+    <value>Canja yanayin gudanarwar ɗan wasa zuwa Sober / Mocktail don amfani da shaders na RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Sama da yanayi</value>
@@ -9912,7 +9912,7 @@ Misali:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade yana amfani da hanyar shaders ɗinsa na Vulkan a kan Mocktail ba tare da taɓa shaders na Roblox ba. Ba a goyon bayan Sober.
+    <value>RiShade yana amfani da hanyar shaders ɗinsa na Vulkan a kan Sober / Mocktail ba tare da taɓa shaders na Roblox ba.
 
 A kunna RiShade?</value>
   </data>
@@ -10229,7 +10229,7 @@ A kunna RiShade?</value>
     <value>{0}a</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Yana gudanar da ainihin shaders na ReShade a Sober da Mocktail ta Vulkan, da zurfi daga matakan zana Roblox.</value>
+    <value>Yana gudanar da ainihin shaders na ReShade a Sober, Rosemary da Mocktail ta Vulkan, da zurfi daga matakan zana Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade yana haɗuwa da matakan zana Vulkan na Roblox kuma yana ɗaukar ma'ajiyar zurfi tare da hotunan swapchain, don haka tasirin zurfi yana aiki ba tare da taɓa shaders na Roblox ba.</value>
@@ -10247,7 +10247,7 @@ A kunna RiShade?</value>
     <value>Tasiri</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Tasirin da aka zaɓa suna aiki a tsarin da aka zaɓe su idan Sober ko Mocktail ya sake farawa.</value>
+    <value>Tasirin da aka zaɓa suna aiki a tsarin da aka zaɓe su idan Sober, Rosemary ko Mocktail ya sake farawa.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buɗe babban fayil na shaders</value>
@@ -10268,7 +10268,7 @@ A kunna RiShade?</value>
     <value>ReShade yana aiki a Sober da Mocktail. Canja yanayin ɗan wasa zuwa ɗaya daga cikinsu.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Mocktail ba, don haka an tsallake ReShade. Kashe RiShade ko yi amfani da Sober.</value>
+    <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Sober / Mocktail ba, don haka an tsallake ReShade. Kashe RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ilham da daraja</value>
@@ -11382,6 +11382,42 @@ A kunna RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ƙarar sauti {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Ba a shigar da {0} ba. {1} zai iya buɗe Roblox a wannan karon, kuma {0} zai ci gaba da zama na asali.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Yi amfani da {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail bai gama farawa a kan lokaci ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Mataki na ƙarshe da aka kammala: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Ba a shigar da layin Vulkan na {0} ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox zai fara ba tare da waɗannan tasirin ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>An adana kwafin ainihin fayil ɗin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ba ya cikin Roblox da aka shigar</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ba ya loda fayilolin {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>An shigar da {0} don wannan mai amfani</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>An shigar da {0} don dukan tsarin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>An shigar da wani kwafin Sober kuma ba a amfani da shi.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

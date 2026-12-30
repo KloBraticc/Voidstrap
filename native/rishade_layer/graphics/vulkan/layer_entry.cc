@@ -5,6 +5,7 @@
 #include "graphics/vulkan/sky_shaders.h"
 #include "graphics/vulkan/vulkan_host_headers.h"
 
+#include <atomic>
 #include <cstdlib>
 #include <chrono>
 #include <cstdio>
@@ -121,6 +122,7 @@ namespace rishade::vulkan {
 namespace {
 
 std::mutex g_dispatch_mutex;
+std::atomic<PFN_vkSetDeviceLoaderData> g_set_loader_data{nullptr};
 HostDispatch g_host{};
 std::unordered_map<void*, PFN_vkGetInstanceProcAddr> g_gipa_by_instance;
 std::unordered_map<void*, PFN_vkDestroyInstance> g_destroy_instance;
@@ -188,6 +190,7 @@ void ReloadLiveLook() {
   std::lock_guard<std::mutex> guard(g_live_config_mutex);
   if (g_live_config_checked.time_since_epoch().count() != 0 && now - g_live_config_checked < std::chrono::milliseconds(150)) return;
   g_live_config_checked = now;
+  SweepSkyLeftovers();
   std::ifstream file(path, std::ios::binary);
   if (!file) return;
   std::string contents((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
@@ -197,6 +200,7 @@ void ReloadLiveLook() {
   std::string line;
   std::string spec;
   std::string sky;
+  bool reflect_everything = false;
   while (std::getline(lines, line)) {
     const std::size_t equal = line.find('=');
     if (equal == std::string::npos) continue;
@@ -206,18 +210,20 @@ void ReloadLiveLook() {
       sky = value;
       continue;
     }
+    if (key == "reflecteverything") {
+      reflect_everything = value == "1";
+      continue;
+    }
     if (value == "0") continue;
     if (!spec.empty()) spec += ',';
     spec += key + '=' + value;
   }
   UpdateSkyShaderSky(sky);
   ShaderStrengths strengths{};
-  if (spec.empty()) {
-    UpdateSkyShaderLook(ShaderLookFrom(strengths));
-    return;
-  }
-  if (!ParseShaderSpec(spec.c_str(), &strengths)) return;
-  UpdateSkyShaderLook(ShaderLookFrom(strengths));
+  if (!spec.empty() && !ParseShaderSpec(spec.c_str(), &strengths)) return;
+  ShaderLook look = ShaderLookFrom(strengths);
+  look.reflect_everything = reflect_everything;
+  UpdateSkyShaderLook(look);
 }
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerCreateImage(VkDevice device, const VkImageCreateInfo* pCreateInfo,
@@ -463,9 +469,16 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerCreateDevice(VkPhysicalDevice physicalDevice
     Trace("vkCreateDevice could not resolve the next layer");
     return VK_ERROR_INITIALIZATION_FAILED;
   }
+  PFN_vkSetDeviceLoaderData set_loader_data = nullptr;
+  for (auto* link = reinterpret_cast<const VkLayerDeviceCreateInfo*>(pCreateInfo->pNext); link;
+       link = reinterpret_cast<const VkLayerDeviceCreateInfo*>(link->pNext)) {
+    if (link->sType == VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO && link->function == VK_LOADER_DATA_CALLBACK)
+      set_loader_data = link->u.pfnSetDeviceLoaderData;
+  }
   VkResult res = create(physicalDevice, pCreateInfo, pAllocator, pDevice);
   Trace(res == VK_SUCCESS ? "downstream vkCreateDevice succeeded" : "downstream vkCreateDevice failed");
   if (res != VK_SUCCESS) return res;
+  g_set_loader_data.store(set_loader_data, std::memory_order_release);
 
 #define LOAD_DEV(field, name) g_host.field = reinterpret_cast<decltype(g_host.field)>(gdpa(*pDevice, name))
   LOAD_DEV(GetDeviceProcAddr, "vkGetDeviceProcAddr");
@@ -565,6 +578,12 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerCreateDevice(VkPhysicalDevice physicalDevice
   return res;
 }
 
+}
+
+VkResult RegisterWithLoader(VkDevice device, VkCommandBuffer commands) {
+  if (const auto set = g_set_loader_data.load(std::memory_order_acquire)) return set(device, commands);
+  *reinterpret_cast<void**>(commands) = *reinterpret_cast<void**>(device);
+  return VK_SUCCESS;
 }
 
 HostDispatch* GetHostDispatch() {

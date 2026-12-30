@@ -2076,25 +2076,25 @@ IMPLEMENT_INTRINSIC_SPIRV(tex2D, 0, {
 		return res;
 	})
 IMPLEMENT_INTRINSIC_SPIRV(tex2D, 1, {
-	// Non-constant offset operand needs extended capability
-	if (!args[2].is_constant)
-		add_capability(spv::CapabilityImageGatherExtended);
-
 	type res_vector_type = res_type;
 	res_vector_type.rows = 4;
 
-	const spv::Id res = add_instruction(spv::OpImageSampleImplicitLod, convert_type(res_vector_type))
+	const spv::Id coordinates = args[2].is_constant ? args[1].base : offset_coordinates(args[0], args[1].base, args[2].base, 0);
+
+	spirv_instruction &res = add_instruction(spv::OpImageSampleImplicitLod, convert_type(res_vector_type))
 		.add(args[0].base)
-		.add(args[1].base)
-		.add(args[2].is_constant ? spv::ImageOperandsConstOffsetMask : spv::ImageOperandsOffsetMask)
-		.add(args[2].base);
+		.add(coordinates);
+	if (args[2].is_constant)
+		res.add(spv::ImageOperandsConstOffsetMask)
+			.add(args[2].base);
+	const spv::Id res_id = res;
 	if (res_type.rows == 1)
 		return
 		add_instruction(spv::OpCompositeExtract, convert_type(res_type))
-			.add(res)
+			.add(res_id)
 			.add(0u);
 	else
-		return res;
+		return res_id;
 	})
 
 // ret tex3D(s, coords)
@@ -2647,9 +2647,6 @@ IMPLEMENT_INTRINSIC_SPIRV(tex2Dlod, 0, {
 		return res;
 	})
 IMPLEMENT_INTRINSIC_SPIRV(tex2Dlod, 1, {
-	if (!args[2].is_constant)
-		add_capability(spv::CapabilityImageGatherExtended);
-
 	const spv::Id xy = add_instruction(spv::OpVectorShuffle, convert_type({ type::t_float, 2, 1 }))
 		.add(args[1].base)
 		.add(args[1].base)
@@ -2662,19 +2659,23 @@ IMPLEMENT_INTRINSIC_SPIRV(tex2Dlod, 1, {
 	type res_vector_type = res_type;
 	res_vector_type.rows = 4;
 
-	const spv::Id res = add_instruction(spv::OpImageSampleExplicitLod, convert_type(res_vector_type))
+	const spv::Id coordinates = args[2].is_constant ? xy : offset_coordinates(args[0], xy, args[2].base, lod);
+
+	spirv_instruction &res = add_instruction(spv::OpImageSampleExplicitLod, convert_type(res_vector_type))
 		.add(args[0].base)
-		.add(xy)
-		.add(spv::ImageOperandsLodMask | (args[2].is_constant ? spv::ImageOperandsConstOffsetMask : spv::ImageOperandsOffsetMask))
-		.add(lod)
-		.add(args[2].base);
+		.add(coordinates)
+		.add(args[2].is_constant ? spv::ImageOperandsLodMask | spv::ImageOperandsConstOffsetMask : spv::ImageOperandsLodMask)
+		.add(lod);
+	if (args[2].is_constant)
+		res.add(args[2].base);
+	const spv::Id res_id = res;
 	if (res_type.rows == 1)
 		return
 		add_instruction(spv::OpCompositeExtract, convert_type(res_type))
-			.add(res)
+			.add(res_id)
 			.add(0u);
 	else
-		return res;
+		return res_id;
 	})
 
 // ret tex3Dlod(s, coords)

@@ -9824,16 +9824,16 @@ Tusaale:
     <value>Dami curiyaha marka aad ciyaareyso</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Wuxuu ku shaqeeyaa shaders-ka habaynta dambe ee RiShade Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada Mocktail adigoon taaban shaders-ka Roblox.</value>
+    <value>Wuxuu ku shaqeeyaa shaders-ka habaynta dambe ee RiShade Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada Sober / Mocktail adigoon taaban shaders-ka Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders-ka RiShade (Mocktail)</value>
+    <value>Shaders-ka RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Habaynta dambe ee Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada ee Mocktail.</value>
+    <value>Habaynta dambe ee Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada ee Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Kordhinta RiShade ma taageerto Sober. U beddel deegaanka shaqaynta ciyaaryahanka Mocktail si aad u isticmaasho shaders-ka RiShade.</value>
+    <value>U beddel deegaanka shaqaynta ciyaaryahanka Sober / Mocktail si aad u isticmaasho shaders-ka RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cirka iyo cimilada</value>
@@ -9914,7 +9914,7 @@ Tusaale:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade wuxuu isticmaalaa dhuumaha shaders-ka Vulkan ee Mocktail isagoon taaban shaders-ka Roblox. Sober lama taageero.
+    <value>RiShade wuxuu isticmaalaa dhuumaha shaders-ka Vulkan ee Sober / Mocktail isagoon taaban shaders-ka Roblox.
 
 Ma la shidaa RiShade?</value>
   </data>
@@ -10231,7 +10231,7 @@ Ma la shidaa RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Wuxuu ku shaqeeyaa shaders-ka dhabta ah ee ReShade gudaha Sober iyo Mocktail iyadoo loo marayo Vulkan, isagoo qoto-dheerida ka qaadaya marxaladaha sawir-samaynta Roblox.</value>
+    <value>Wuxuu ku shaqeeyaa shaders-ka dhabta ah ee ReShade gudaha Sober, Rosemary iyo Mocktail iyadoo loo marayo Vulkan, isagoo qoto-dheerida ka qaadaya marxaladaha sawir-samaynta Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade wuxuu ku xirmaa marxaladaha sawir-samaynta Vulkan ee Roblox oo wuxuu qaataa kaydka qoto-dheerida iyo sawirada swapchain, sidaas darteed saamaynta qoto-dheerida waxay shaqeysaa iyadoon la taaban shaders-ka Roblox.</value>
@@ -10249,7 +10249,7 @@ Ma la shidaa RiShade?</value>
     <value>Saamaynta</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Saamaynta la calaamadeeyay waxay u shaqeeyaan sida loo doortay marka xigta ee Sober ama Mocktail bilaabmo.</value>
+    <value>Saamaynta la calaamadeeyay waxay u shaqeeyaan sida loo doortay marka xigta ee Sober, Rosemary ama Mocktail bilaabmo.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fur galka shaders-ka</value>
@@ -10270,7 +10270,7 @@ Ma la shidaa RiShade?</value>
     <value>ReShade wuxuu ku shaqeeyaa Sober iyo Mocktail. U beddel deegaanka ciyaaryahanka mid ka mid ah.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade waa shidan yahay, RiShade iyo ReShade si wada jir ah ugama shaqeyn karaan Mocktail, sidaas darteed ReShade waa laga boodayaa. Dami RiShade ama isticmaal Sober.</value>
+    <value>RiShade waa shidan yahay, RiShade iyo ReShade si wada jir ah ugama shaqeyn karaan Sober / Mocktail, sidaas darteed ReShade waa laga boodayaa. Dami RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Dhiirigelin iyo credits</value>
@@ -11384,6 +11384,42 @@ Ma la shidaa RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Codka {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} lama rakibin. {1} ayaa markan furi kara Roblox, {0}na wuxuu ahaanayaa kaaga caadiga ah.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Isticmaal {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail waqtigii loogu talagalay kuma bilaaban.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Tallaabadii ugu dambaysay ee dhammaatay: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Lakabka Vulkan ee {0} lama rakibin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox wuxuu bilaaban doonaa iyada oo aan lahayn saamaynahaas.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Nuqul ka mid ah faylka asalka ah waa la hayaa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>kama mid aha Roblox ee la rakibay</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ma soo raro faylasha {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} waxaa loo rakibay isticmaalahan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} waxaa loo rakibay nidaamka oo dhan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Nuqul kale oo Sober ah ayaa rakiban, lamana isticmaalo.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

@@ -9828,16 +9828,16 @@ Shembull:
     <value>Çaktivizo kompozitorin gjatë lojës</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ekzekuton shaderat e përpunimit pasues Vulkan të RiShade, efektet e thellësisë dhe paracaktimet e qiellit/motit në Mocktail pa prekur shaderat e Roblox.</value>
+    <value>Ekzekuton shaderat e përpunimit pasues Vulkan të RiShade, efektet e thellësisë dhe paracaktimet e qiellit/motit në Sober / Mocktail pa prekur shaderat e Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaderat RiShade (Mocktail)</value>
+    <value>Shaderat RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Përpunim pasues Vulkan, efekte thellësie dhe paracaktime të qiellit/motit për Mocktail.</value>
+    <value>Përpunim pasues Vulkan, efekte thellësie dhe paracaktime të qiellit/motit për Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober nuk mbështetet nga shtesa RiShade. Kalo mjedisin e ekzekutimit të lojtarit në Mocktail për të përdorur shaderat RiShade.</value>
+    <value>Kalo mjedisin e ekzekutimit të lojtarit në Sober / Mocktail për të përdorur shaderat RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Qielli dhe moti</value>
@@ -9918,7 +9918,7 @@ Shembull:
     <value>Aurorë</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade përdor kanalin e vet të shaderave Vulkan në Mocktail pa prekur shaderat e Roblox. Sober nuk mbështetet.
+    <value>RiShade përdor kanalin e vet të shaderave Vulkan në Sober / Mocktail pa prekur shaderat e Roblox.
 
 Të aktivizohet RiShade?</value>
   </data>
@@ -10235,7 +10235,7 @@ Të aktivizohet RiShade?</value>
     <value>{0} o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ekzekuton shadera të vërtetë ReShade në Sober dhe Mocktail përmes Vulkan, me thellësi nga kalimet e renderimit të Roblox.</value>
+    <value>Ekzekuton shadera të vërtetë ReShade në Sober, Rosemary dhe Mocktail përmes Vulkan, me thellësi nga kalimet e renderimit të Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade lidhet me kalimet e renderimit Vulkan të Roblox dhe merr buferin e thellësisë bashkë me imazhet e swapchain, kështu efektet e thellësisë punojnë pa prekur shaderat e Roblox.</value>
@@ -10253,7 +10253,7 @@ Të aktivizohet RiShade?</value>
     <value>Efektet</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Efektet e shënuara ekzekutohen sipas radhës së zgjedhjes në nisjen e ardhshme të Sober ose Mocktail.</value>
+    <value>Efektet e shënuara ekzekutohen sipas radhës së zgjedhjes në nisjen e ardhshme të Sober, Rosemary ose Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Hap dosjen e shaderave</value>
@@ -10274,7 +10274,7 @@ Të aktivizohet RiShade?</value>
     <value>ReShade punon në Sober dhe Mocktail. Kalo mjedisin e lojtarit në njërin prej tyre.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade është aktiv, dhe RiShade e ReShade nuk mund të punojnë bashkë në Mocktail, ndaj ReShade kapërcehet. Çaktivizo RiShade ose përdor Sober.</value>
+    <value>RiShade është aktiv, dhe RiShade e ReShade nuk mund të punojnë bashkë në Sober / Mocktail, ndaj ReShade kapërcehet. Çaktivizo RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Frymëzimi dhe kreditet</value>
@@ -11388,6 +11388,42 @@ Të aktivizohet RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volumi {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nuk është i instaluar. Këtë herë {1} mund ta hapë Roblox, dhe {0} mbetet i parazgjedhur.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Përdor {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nuk e përfundoi nisjen në kohë.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Hapi i fundit i përfunduar: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Shtresa Vulkan {0} nuk është e instaluar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox do të niset pa këto efekte.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Ruhet një kopje e skedarit origjinal.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nuk është pjesë e Roblox të instaluar</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nuk ngarkon skedarë {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} është i instaluar për këtë përdorues</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} është i instaluar për të gjithë sistemin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Është e instaluar një kopje tjetër e Sober që nuk përdoret.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
