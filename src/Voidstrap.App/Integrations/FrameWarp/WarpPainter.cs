@@ -32,6 +32,7 @@ namespace Voidstrap.Integrations.FrameWarp
             public Vector4 LagSlide;
             public Vector4 LagEdge;
             public Vector4 Flow;
+            public Vector4 Canvas;
         }
 
         private readonly MotionGpu _gpu;
@@ -70,7 +71,8 @@ namespace Voidstrap.Integrations.FrameWarp
             Vector2 cells,
             Vector2 flow,
             ID3D11RenderTargetView world,
-            ID3D11RenderTargetView front
+            ID3D11RenderTargetView front,
+            ID3D11RenderTargetView surround
         )
         {
             WarpView view = now.View;
@@ -111,6 +113,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 LagSlide = new Vector4(centre - Vector3.Transform(centre, late), 0),
                 LagEdge = lagOver,
                 Flow = new Vector4(flow, then.View != null && share is > 0 and < 1 ? 1 : 0, 0),
+                Canvas = new Vector4(1, margin, margin, 0),
             };
             ID3D11DeviceContext context = _gpu.Context;
             context.UpdateSubresource(paint, _constants);
@@ -122,6 +125,10 @@ namespace Voidstrap.Integrations.FrameWarp
             context.VSSetShader(_vertexShader);
             _gpu.SetPixelInputs(view.Clean.Read, (then.View ?? view).Clean.Read, view.Matte.Read, (then.View ?? view).Matte.Read, view.Near.Read, view.Plate.Read, view.Fill.Read, view.Around.Read, view.Flow.Read);
             Draw(_worldShader, world, width + margin * 2, height + margin * 2);
+            var around = Backdrop.Around(width, height);
+            paint.Canvas = new Vector4(Backdrop.Shrink, around.MarginX, around.MarginY, 0);
+            context.UpdateSubresource(paint, _constants);
+            Draw(_worldShader, surround, around.PixelWidth, around.PixelHeight);
             _gpu.SetPixelInputs(shown.Image, shown.View.Clean.Read, view.Matte.Read, (then.View ?? view).Matte.Read, view.Clean.Read, (then.View ?? view).Clean.Read, shown.View.Matte.Read, null, view.Flow.Read);
             Draw(_frontShader, front, width, height);
             _gpu.SetPixelInputs();

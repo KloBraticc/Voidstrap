@@ -12,12 +12,16 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             World = new OutputImage(factory, device, width + margin * 2, height + margin * 2, 2, AlphaMode.Premultiplied);
             Front = new OutputImage(factory, device, width, height, 2, AlphaMode.Premultiplied);
+            var around = Backdrop.Around(width, height);
+            Back = new OutputImage(factory, device, around.PixelWidth, around.PixelHeight, 2, AlphaMode.Premultiplied);
             _mark = new GpuMark(device);
         }
 
         public OutputImage World { get; }
 
         public OutputImage Front { get; }
+
+        public OutputImage Back { get; }
 
         public double FrameMs { get; set; }
 
@@ -47,6 +51,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             World.Chain.Present(0, PresentFlags.None);
             Front.Chain.Present(0, PresentFlags.None);
+            Back.Chain.Present(0, PresentFlags.None);
             _mark.Send();
             Fresh = true;
         }
@@ -54,6 +59,7 @@ namespace Voidstrap.Integrations.FrameWarp
         public void Dispose()
         {
             _mark.Dispose();
+            Back.Dispose();
             Front.Dispose();
             World.Dispose();
         }

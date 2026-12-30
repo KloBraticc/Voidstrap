@@ -23,6 +23,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 float4 lagSlide;
                 float4 lagEdge;
                 float4 flow;
+                float4 canvas;
             };
 
             #define WIDEST 1.5
@@ -147,9 +148,9 @@ namespace Voidstrap.Integrations.FrameWarp
 
             float4 PSPaint(float4 pos : SV_Position) : SV_Target
             {
-                float focal = view.x, share = view.y, margin = view.z;
+                float focal = view.x, share = view.y;
                 bool both = view.w > 0, late = lagX.w > 0;
-                float2 q = pos.xy - margin, middle = size.xy * 0.5;
+                float2 q = pos.xy * canvas.x - canvas.yz, middle = size.xy * 0.5;
                 float2 u = (q - middle) / (focal * backX.w);
                 float3 a = backX.xyz * u.x + backY.xyz * u.y + backZ.xyz;
                 float2 along = saturate(q * size.zw), high = max(size.xy - q, 0) + 0.001, low = max(q, 0) + 0.001;

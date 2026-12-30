@@ -11,20 +11,22 @@ namespace Voidstrap.Integrations.FrameWarp
         private const int FramesPerSearch = 3;
         private const double LeastShift = 0.05;
         private const float WidestShift = 0.7f;
-        private const double MostUnseen = 0.25;
-        private const double Untouched = 0.6;
-        private const double MostHeldMs = 60;
-        private const double SlowCatch = 0.04;
-        private const double QuickCatch = 0.4;
-        private const double SteadyMs = 60;
-        private const int Halvings = 9;
+        private const double MostUnseen = 0.3;
+        private const double Room = 0.8;
+        private const double MostHeldMs = 120;
+        private const double Giving = 0.4;
+        private const double Catching = 0.15;
+        private const double LongestPassMs = 20;
+        private const double AgeMs = 150;
         private const double RushFrom = 0.25;
         private const double RushFull = 0.7;
         private const double RushMs = 40;
         private const double CalmMs = 200;
+        private const double FastMs = 80;
+        private const float MostRest = 0.25f;
         private const float WidestRoll = 0.5f;
         private const double PaceMs = 8;
-        private const float UsualNear = 0.7f;
+        private const float UsualNear = 0.4f;
         private const double LongestRest = 0.3;
         private const double RestParallax = 1.5;
         private const double SeenTurn = 1.5;
@@ -45,10 +47,11 @@ namespace Voidstrap.Integrations.FrameWarp
         private double _analysedMs;
         private double _heldMs;
         private double _heldAtMs;
-        private double _hurriedMs;
         private double _rush;
         private double _paintedAtMs;
         private double _paintedMs;
+        private double _pace;
+        private double _age;
         private int _untilSearch;
         private int _newest;
         private int _known;
@@ -102,7 +105,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _tracker.Restart(0);
             _untilSearch = 0;
             _known = _learned = 0;
-            _heldMs = _rush = _paintedMs = 0;
+            _heldMs = _rush = _paintedMs = _pace = _age = 0;
             _epoch++;
             for (int i = 0; i < _pictures.Length; i++)
             {
@@ -185,7 +188,7 @@ namespace Voidstrap.Integrations.FrameWarp
             LookAngles aim = Aim(now.View.FrameMs, nowMs, leadMs);
             if (last != null && Knows(last) && last.FrameMs == now.View.FrameMs && last.Share == share && _tracker.Turn(aim - last.Aim).Length() * Focal < Math.Min(margin * LongestRest, RestParallax / Math.Max(_orbit.Centre.Length(), LeastShift)))
                 return false;
-            _painter.Paint(now, then, share, Bounded(_tracker.Turn(aim)), Vector3.Zero, _orbit.Centre, (float)now.View.Focal, _width, _height, margin, _warper.Cells, _warper.FlowPixels, output.World.Target, output.Front.Target);
+            _painter.Paint(now, then, share, Bounded(_tracker.Turn(aim)), Vector3.Zero, _orbit.Centre, (float)now.View.Focal, _width, _height, margin, _warper.Cells, _warper.FlowPixels, output.World.Target, output.Front.Target, output.Back.Target);
             (output.FrameMs, output.Share, output.Aim, output.Epoch, output.Focal) = (now.View.FrameMs, share, aim, _epoch, now.View.Focal);
             return true;
         }
@@ -220,6 +223,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private Matrix4x4 Turned(WarpOutput output, LookAngles lead)
         {
             Vector3 shift = Bounded(_tracker.Turn(lead - output.Aim));
+            shift *= Math.Min(1, MostRest / Math.Max(shift.Length(), MostRest));
             float angle = shift.Length(), focal = (float)output.Focal, x = _width * 0.5f, y = _height * 0.5f;
             Quaternion turn = angle > 0 ? Quaternion.CreateFromAxisAngle(-shift / angle, angle) : Quaternion.Identity;
             Matrix4x4 rotation = Matrix4x4.CreateFromQuaternion(turn);
@@ -276,22 +280,13 @@ namespace Voidstrap.Integrations.FrameWarp
             if (!Ready)
                 return;
             var frame = FramePlace.At(frameMs);
-            double passed = Math.Clamp(nowMs - _heldAtMs, 0, PaceMs), size = Size(_tracker.Ahead(frame, nowMs)), needed = 0;
+            double passed = Math.Clamp(nowMs - _heldAtMs, 0, LongestPassMs), fade = Math.Exp(-passed / FastMs), age = nowMs - frameMs + _tracker.LagMs;
+            LookAngles moved = _tracker.Ahead(frame, nowMs) - _tracker.Ahead(frame, nowMs - PaceMs);
             _heldAtMs = nowMs;
-            if (size > Untouched)
-            {
-                double most = Untouched + (1 - Untouched) * Math.Tanh((size - Untouched) / (1 - Untouched)), high = MostHeldMs;
-                for (int i = 0; i < Halvings; i++)
-                {
-                    double middle = (needed + high) / 2;
-                    if (Size(_tracker.Ahead(frame, nowMs - middle)) > most)
-                        needed = middle;
-                    else
-                        high = middle;
-                }
-                _hurriedMs = nowMs;
-            }
-            _heldMs = Math.Max(needed, _heldMs - passed * (nowMs - _hurriedMs < SteadyMs ? SlowCatch : QuickCatch));
+            _pace = Math.Max(Size(moved) / PaceMs, _pace * fade);
+            _age = Math.Max(age, age + (_age - age) * Math.Exp(-passed / AgeMs));
+            double wanted = _pace > 0 ? Math.Clamp(_age - Room / _pace, 0, MostHeldMs) : 0;
+            _heldMs = wanted > _heldMs ? Math.Min(wanted, _heldMs + passed * Giving) : Math.Max(wanted, _heldMs - passed * Catching);
         }
 
         private double Hurried(double timeMs, double newestMs, double nowMs)
