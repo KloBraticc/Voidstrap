@@ -1984,9 +1984,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Iň köne</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Iň uzak sapar</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Ady, ýokarlanýan</value>
   </data>
@@ -2005,9 +2002,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Goragly</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Recordedazga alynmady</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Baglanyşygy göçüriň</value>
   </data>
@@ -2016,12 +2010,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Görkezmek üçin sapar ýok.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Näbelli</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Barlanyldy: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxişledip bolmady.</value>
@@ -11438,5 +11426,23 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Ulanyjy adyny ýa-da görkezilýän ady ýazyň</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Serwer barlanýar</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serwer işleýär</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serwer doly</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serwer ýapyk</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Girişler: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oýnalan wagt</value>
   </data>
 </root>

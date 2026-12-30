@@ -1984,9 +1984,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Hynaf</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ymweliadau hiraf</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Enw, esgyn</value>
   </data>
@@ -2005,9 +2002,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Wedi'i gadw</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Heb ei gofnodi</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copïo dolen</value>
   </data>
@@ -2016,12 +2010,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Dim ymweliadau i ddangos.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Anhysbys</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Wedi'i wirio: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Methu lansio Roblox.</value>
@@ -11438,5 +11426,23 @@ Galluogi RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Teipiwch enw defnyddiwr neu enw arddangos</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Yn gwirio'r gweinydd</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Gweinydd yn rhedeg</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Gweinydd yn llawn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Gweinydd ar gau</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ymweliadau: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Amser chwarae</value>
   </data>
 </root>

@@ -1984,9 +1984,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Vanim</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Pikimad külastused</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Nimi, tõusev</value>
   </data>
@@ -2005,9 +2002,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Reserveeritud</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ei salvestatud</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopeeri link</value>
   </data>
@@ -2016,12 +2010,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Näidata pole külastusi.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Tundmatu</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrollitud: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxei saanud käivitada.</value>
@@ -11438,5 +11426,23 @@ Kas lubada RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Sisesta kasutajanimi või kuvatav nimi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Serveri kontrollimine</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server töötab</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server on täis</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server on suletud</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Külastused: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Mängitud aeg</value>
   </data>
 </root>

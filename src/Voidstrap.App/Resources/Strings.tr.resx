@@ -2074,9 +2074,6 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>En eski</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>En uzun ziyaretler</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Ad, artan</value>
   </data>
@@ -2095,9 +2092,6 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Ayrılmış</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Kaydedilmedi</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Bağlantıyı kopyala</value>
   </data>
@@ -2106,12 +2100,6 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Gösterilecek ziyaret yok.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Bilinmiyor</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrol edildi: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox başlatılamadı.</value>
@@ -11744,5 +11732,23 @@ RiShade etkinleştirilsin mi?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Bir kullanıcı adı veya görünen ad yazın</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Sunucu kontrol ediliyor</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Sunucu çalışıyor</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Sunucu dolu</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Sunucu kapandı</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ziyaret: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oynama süresi</value>
   </data>
 </root>

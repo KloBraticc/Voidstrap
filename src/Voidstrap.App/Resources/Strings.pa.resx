@@ -1984,9 +1984,6 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ਸਭ ਤੋਂ ਪੁਰਾਣਾ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ਸਭ ਤੋਂ ਲੰਬੇ ਦੌਰੇ</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>ਨਾਮ, ਚੜ੍ਹਦਾ</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>ਰਾਖਵਾਂ</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ਦਰਜ ਨਹੀਂ ਹੈ</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ਲਿੰਕ ਕਾਪੀ ਕਰੋ</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ਦਿਖਾਉਣ ਲਈ ਕੋਈ ਮੁਲਾਕਾਤਾਂ ਨਹੀਂ ਹਨ।</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ਅਗਿਆਤ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ਜਾਂਚਿਆ ਗਿਆ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxਨੂੰ ਲਾਂਚ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</value>
@@ -11439,5 +11427,23 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>ਵਰਤੋਂਕਾਰ ਨਾਮ ਜਾਂ ਡਿਸਪਲੇ ਨਾਮ ਟਾਈਪ ਕਰੋ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ਸਰਵਰ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ਸਰਵਰ ਚੱਲ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ਸਰਵਰ ਭਰਿਆ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ਸਰਵਰ ਬੰਦ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ਫੇਰੀਆਂ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ਖੇਡਣ ਦਾ ਸਮਾਂ</value>
   </data>
 </root>

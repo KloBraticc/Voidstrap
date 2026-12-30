@@ -1984,9 +1984,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ចាស់ជាងគេ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ការទស្សនាយូរបំផុត។</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>ឈ្មោះ, ឡើង</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>កក់ទុក</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>មិនបានកត់ត្រាទេ។</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ចម្លងតំណ</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>គ្មានការចូលមើលដើម្បីបង្ហាញទេ។</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>មិនស្គាល់</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>បានពិនិត្យ៖ {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>មិនអាចបើកដំណើរការ Robloxបានទេ។</value>
@@ -11439,5 +11427,23 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>វាយឈ្មោះអ្នកប្រើប្រាស់ ឬឈ្មោះបង្ហាញ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>កំពុងពិនិត្យម៉ាស៊ីនមេ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេកំពុងដំណើរការ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេពេញ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេបានបិទ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ការចូលលេង៖ {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>រយៈពេលលេង</value>
   </data>
 </root>

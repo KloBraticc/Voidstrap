@@ -2047,9 +2047,6 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Terlama</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Kunjungan terlama</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Nama, naik</value>
   </data>
@@ -2068,9 +2065,6 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Dicadangkan</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Tidak tercatat</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Salin tautan</value>
   </data>
@@ -2079,12 +2073,6 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Tidak ada kunjungan untuk ditampilkan.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Tidak diketahui</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Diperiksa: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Tidak dapat meluncurkan Roblox.</value>
@@ -11745,5 +11733,23 @@ Aktifkan RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Ketik nama pengguna atau nama tampilan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Memeriksa server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server berjalan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server penuh</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server ditutup</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Kunjungan: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Waktu bermain</value>
   </data>
 </root>

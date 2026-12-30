@@ -2077,9 +2077,6 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Najstarije</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Najdulji posjeti</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Naziv, uzlazno</value>
   </data>
@@ -2098,9 +2095,6 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Rezervirani</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nije zabilježeno</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiraj poveznicu</value>
   </data>
@@ -2109,12 +2103,6 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nema posjeta za prikaz.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Nepoznato</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Provjereno: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Nije moguće pokrenuti Roblox.</value>
@@ -11745,5 +11733,23 @@ Omogućiti RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Upiši korisničko ime ili prikazano ime</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Provjera poslužitelja</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Poslužitelj radi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Poslužitelj je pun</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Poslužitelj je zatvoren</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Posjeti: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Vrijeme igranja</value>
   </data>
 </root>

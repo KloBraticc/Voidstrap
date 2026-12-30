@@ -2074,9 +2074,6 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Най-стари</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Най-дълги посещения</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Име, възходящо</value>
   </data>
@@ -2095,9 +2092,6 @@
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Резервиран</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Не е записано</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Копиране на връзката</value>
   </data>
@@ -2106,12 +2100,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Няма посещения за показване.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Неизвестно</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Проверено: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox не можа да бъде стартиран.</value>
@@ -11744,5 +11732,23 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Въведете потребителско име или показвано име</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Проверка на сървъра</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сървърът работи</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сървърът е пълен</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сървърът е затворен</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Посещения: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Изиграно време</value>
   </data>
 </root>

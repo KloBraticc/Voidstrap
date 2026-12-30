@@ -1984,9 +1984,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>အသက်အကြီးဆုံး</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>အကြာဆုံးလည်ပတ်မှု</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>အမည်၊ ကြီးလိုက်</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>လက်ဝယ်ရှိတယ်။</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>မှတ်တမ်းတင်မထားပါဘူး။</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>လင့်ခ်ကို ကူးယူပါ။</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ပြသရန် လာရောက်ခြင်း မရှိပါ။</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>မသိ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>စစ်ဆေးထားသည်- {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxကို ဖွင့်၍မရပါ။</value>
@@ -11438,5 +11426,23 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>အသုံးပြုသူအမည် သို့မဟုတ် ပြသမည့်အမည်ကို ရိုက်ထည့်ပါ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ဆာဗာကို စစ်ဆေးနေသည်</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ဆာဗာ အလုပ်လုပ်နေသည်</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ဆာဗာ ပြည့်နေသည်</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ဆာဗာ ပိတ်သွားပြီ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ဝင်ရောက်မှု- {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ကစားချိန်</value>
   </data>
 </root>

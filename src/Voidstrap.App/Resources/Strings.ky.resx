@@ -1984,9 +1984,6 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Эң эски</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Эң узак сапарлар</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Аты-жөнү, жогорулоо</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Резервге коюлган</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Жазылган эмес</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Шилтемени көчүрүү</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows кийинки сертификатты жок кылууну ыраст
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Көрсөтүү үчүн баруулар жок.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Белгисиз</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Текшерилди: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxишке киргизилген жок.</value>
@@ -11441,5 +11429,23 @@ RiShade күйгүзүлсүнбү?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Колдонуучу атын же көрсөтүлгөн атын териңиз</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Сервер текшерилүүдө</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер иштеп жатат</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер толук</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер жабык</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Кирүүлөр: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ойногон убакыт</value>
   </data>
 </root>

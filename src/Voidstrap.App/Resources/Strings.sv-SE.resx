@@ -2046,9 +2046,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Äldsta</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Längsta besök</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Namn, stigande</value>
   </data>
@@ -2067,9 +2064,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Reserverad</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Inte registrerat</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiera länk</value>
   </data>
@@ -2078,12 +2072,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Inga besök att visa.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Okänd</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrollerad: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Kunde inte starta Roblox.</value>
@@ -11743,5 +11731,23 @@ Aktivera RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Skriv ett användarnamn eller visningsnamn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kontrollerar server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Servern är igång</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Servern är full</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Servern är stängd</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Besök: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Speltid</value>
   </data>
 </root>

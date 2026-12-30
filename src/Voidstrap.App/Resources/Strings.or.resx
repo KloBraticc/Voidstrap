@@ -1984,9 +1984,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ପୁରାତନ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ଦୀର୍ଘତମ ପରିଦର୍ଶନ |</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>ନାମ, ଆରୋହଣ</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>ସଂରକ୍ଷିତ</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ରେକର୍ଡ ହୋଇନାହିଁ |</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ଲିଙ୍କ୍ କପି କରନ୍ତୁ |</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ଦେଖାଇବାକୁ କୌଣସି ପରିଦର୍ଶନ ନାହିଁ |</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ଅଜ୍ଞାତ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ଯାଞ୍ଚ କରାଯାଇଛି: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxଲଞ୍ଚ କରିପାରିଲା ନାହିଁ |</value>
@@ -11439,5 +11427,23 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>ଉପଯୋଗକର୍ତ୍ତା ନାମ କିମ୍ବା ପ୍ରଦର୍ଶନ ନାମ ଟାଇପ କରନ୍ତୁ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ସର୍ଭର ଯାଞ୍ଚ ହେଉଛି</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ସର୍ଭର ଚାଲୁଛି</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ସର୍ଭର ପୂର୍ଣ୍ଣ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ସର୍ଭର ବନ୍ଦ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ପରିଦର୍ଶନ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ଖେଳିବା ସମୟ</value>
   </data>
 </root>

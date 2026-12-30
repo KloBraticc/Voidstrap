@@ -1984,9 +1984,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ყველაზე ძველი</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ყველაზე გრძელი ვიზიტები</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>სახელი, აღმავალი</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>დაცულია</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>არ არის ჩაწერილი</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>დააკოპირეთ ბმული</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>საჩვენებელი ვიზიტები არ არის.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>უცნობი</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>შემოწმებულია: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox-ის გაშვება ვერ მოხერხდა.</value>
@@ -11439,5 +11427,23 @@ Uptime: {1}
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>შეიყვანეთ მომხმარებლის სახელი ან საჩვენებელი სახელი</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>სერვერის შემოწმება</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>სერვერი მუშაობს</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>სერვერი სავსეა</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>სერვერი დახურულია</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ვიზიტები: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>თამაშის დრო</value>
   </data>
 </root>

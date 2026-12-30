@@ -1984,9 +1984,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>L-eqdem</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>L-itwal żjarat</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Isem, axxendenti</value>
   </data>
@@ -2005,9 +2002,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Riżervat</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Mhux irreġistrat</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Ikkopja l-link</value>
   </data>
@@ -2016,12 +2010,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ebda żjarat x'juri.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Mhux magħruf</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Iċċekkjat: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ma setgħetx tniedi Roblox.</value>
@@ -11439,5 +11427,23 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Ikteb isem tal-utent jew isem li jintwera</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Qed jiġi ċċekkjat is-server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Is-server qed jaħdem</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Is-server mimli</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Is-server magħluq</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Żjarat: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ħin milgħub</value>
   </data>
 </root>

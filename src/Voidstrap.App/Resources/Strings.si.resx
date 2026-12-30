@@ -1984,9 +1984,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>පැරණිම</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>දීර්ඝතම චාරිකා</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>නම, ආරෝහණ</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>වෙන් කර ඇත</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>පටිගත කර නැත</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>සබැඳිය පිටපත් කරන්න</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>පෙන්වීමට පැමිණීම් නැත.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>නොදන්නා</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>පරීක්ෂා කරන ලදී: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxදියත් කිරීමට නොහැකි විය.</value>
@@ -11439,5 +11427,23 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>පරිශීලක නාමයක් හෝ දර්ශන නාමයක් ටයිප් කරන්න</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>සේවාදායකය පරීක්ෂා කරමින්</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>සේවාදායකය ක්‍රියාත්මකයි</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>සේවාදායකය පිරී ඇත</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>සේවාදායකය වසා ඇත</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>පැමිණීම්: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ක්‍රීඩා කළ කාලය</value>
   </data>
 </root>

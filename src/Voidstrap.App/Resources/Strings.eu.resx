@@ -1984,9 +1984,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Zaharrena</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Bisita luzeenak</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Izena, goranzkoa</value>
   </data>
@@ -2005,9 +2002,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Erreserbatuta</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Grabatu gabe</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiatu esteka</value>
   </data>
@@ -2016,12 +2010,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ez dago bisitarik erakusteko.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ezezaguna</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Egiaztatuta: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ezin izan da Robloxabiarazi.</value>
@@ -11438,5 +11426,23 @@ RiShade gaitu?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Idatzi erabiltzaile izena edo bistaratzeko izena</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Zerbitzaria egiaztatzen</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Zerbitzaria martxan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Zerbitzaria beteta</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Zerbitzaria itxita</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Bisitak: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Jokatutako denbora</value>
   </data>
 </root>

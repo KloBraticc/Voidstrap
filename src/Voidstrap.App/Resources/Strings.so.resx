@@ -1984,9 +1984,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ugu da'da weyn</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Booqashooyinka ugu dheer</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Magaca, kor u kaca</value>
   </data>
@@ -2005,9 +2002,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>La xafiday</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Lama duubin</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Koobiga isku xirka</value>
   </data>
@@ -2016,12 +2010,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ma jiraan booqashooyin lagu muujiyo</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Lama garanayo</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>La hubiyay: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Lama bilaabi karo Roblox.</value>
@@ -11435,5 +11423,23 @@ Ma la shidaa RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Qor magaca isticmaalaha ama magaca muuqda</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Waa la hubinayaa serverka</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serverku wuu shaqaynayaa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serverku waa buuxaa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serverku waa xiran yahay</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Booqashooyin: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Waqtiga ciyaarta</value>
   </data>
 </root>

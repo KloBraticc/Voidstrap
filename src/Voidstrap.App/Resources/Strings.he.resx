@@ -1984,9 +1984,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>הכי ותיק</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>הביקורים הארוכים ביותר</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>שם, עולה</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>שָׁמוּר</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>לא מוקלט</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>העתק קישור</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>אין ביקורים להראות.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>לֹא יְדוּעַ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>מסומן: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>לא ניתן להפעיל את Roblox.</value>
@@ -11433,5 +11421,23 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>הקלד שם משתמש או שם תצוגה</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>בודק את השרת</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>השרת פועל</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>השרת מלא</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>השרת סגור</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ביקורים: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>זמן משחק</value>
   </data>
 </root>

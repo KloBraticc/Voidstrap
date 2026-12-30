@@ -2083,9 +2083,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>古い順</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>滞在時間が長い順</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>名前 (昇順)</value>
   </data>
@@ -2104,9 +2101,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>予約済み</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>記録なし</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>リンクをコピー</value>
   </data>
@@ -2115,12 +2109,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>表示する訪問履歴はありません。</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>不明</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>確認日時: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox を起動できませんでした。</value>
@@ -11745,5 +11733,23 @@ RiShade を有効にしますか?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>ユーザー名または表示名を入力してください</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>サーバーを確認中</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>サーバー稼働中</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>サーバー満員</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>サーバー終了</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>訪問回数: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>プレイ時間</value>
   </data>
 </root>

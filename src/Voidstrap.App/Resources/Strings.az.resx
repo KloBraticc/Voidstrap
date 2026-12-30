@@ -1984,9 +1984,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ən köhnə</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ən uzun səfərlər</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Ad, yüksələn</value>
   </data>
@@ -2005,9 +2002,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Qorunur</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Qeydə alınmayıb</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Linki kopyalayın</value>
   </data>
@@ -2016,12 +2010,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Göstərmək üçün ziyarət yoxdur.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Naməlum</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Yoxlanılıb: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxişə salına bilmədi.</value>
@@ -11440,5 +11428,23 @@ RiShade aktiv edilsin?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>İstifadəçi adı və ya görünən ad yazın</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Server yoxlanılır</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server işləyir</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server doludur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server bağlanıb</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ziyarətlər: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oynanılan vaxt</value>
   </data>
 </root>

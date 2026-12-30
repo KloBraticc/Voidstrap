@@ -1984,9 +1984,6 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Endala kakhulu</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Olona tyelelo lude</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Igama, ukunyuka</value>
   </data>
@@ -2005,9 +2002,6 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Igciniwe</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ayibhalwanga</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Khuphela ikhonkco</value>
   </data>
@@ -2016,12 +2010,6 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Akukho tyelelo lunokuboniswa.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Akwaziwa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ijongiwe: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ayikwazanga ukumisela i-Roblox.</value>
@@ -11438,5 +11426,23 @@ Vula i-RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Chwetheza igama lomsebenzisi okanye igama eliboniswayo</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kuhlolwa iseva</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Iseva iyasebenza</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Iseva igcwele</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Iseva ivaliwe</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Utyelelo: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ixesha lokudlala</value>
   </data>
 </root>

@@ -1984,9 +1984,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Elst</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Lengstu heimsóknir</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Nafn, hækkandi</value>
   </data>
@@ -2005,9 +2002,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Frátekið</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ekki skráð</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Afritaðu tengil</value>
   </data>
@@ -2016,12 +2010,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Engar heimsóknir til að sýna.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Óþekkt</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Merkt: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Gat ekki ræst Roblox.</value>
@@ -11439,5 +11427,23 @@ Virkja RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Sláðu inn notandanafn eða birtingarnafn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Athuga þjón</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Þjónn í gangi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Þjónn fullur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Þjónn lokaður</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Heimsóknir: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Spilatími</value>
   </data>
 </root>

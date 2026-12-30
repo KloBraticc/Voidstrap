@@ -1983,9 +1983,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Tawhito rawa</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Nga haerenga roa rawa atu</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Ingoa, piki</value>
   </data>
@@ -2004,9 +2001,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Kua rahuitia</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Kaore i tuhia</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Tārua hono</value>
   </data>
@@ -2015,12 +2009,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Karekau he haerenga hei whakaatu.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Kaore i te mohiotia</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kua tohua: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Kāore i taea te whakarewa Roblox.</value>
@@ -11438,5 +11426,23 @@ Whakahohe i a RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Patohia he ingoa kaiwhakamahi, he ingoa whakaatu rānei</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>E arowhai ana i te tūmau</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Kei te rere te tūmau</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Kua kī te tūmau</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Kua kati te tūmau</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Toronga: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Wā tākaro</value>
   </data>
 </root>

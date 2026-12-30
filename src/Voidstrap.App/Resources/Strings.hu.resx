@@ -2080,9 +2080,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Legrégebbi</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Leghosszabb látogatások</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Név, növekvő</value>
   </data>
@@ -2101,9 +2098,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Fenntartott</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nincs rögzítve</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Hivatkozás másolása</value>
   </data>
@@ -2112,12 +2106,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nincs megjeleníthető látogatás.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ismeretlen</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ellenőrizve: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Nem sikerült elindítani a Robloxot.</value>
@@ -11745,5 +11733,23 @@ Bekapcsolod a RiShade-et?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Írj be egy felhasználónevet vagy megjelenített nevet</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Szerver ellenőrzése</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>A szerver fut</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>A szerver tele van</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>A szerver bezárt</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Látogatások: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Játékidő</value>
   </data>
 </root>

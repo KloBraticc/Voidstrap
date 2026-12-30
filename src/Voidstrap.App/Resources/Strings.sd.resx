@@ -1984,9 +1984,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>پراڻو</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ڊگهو دورو</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>نالو ، چڙهڻ</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>رکيل</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>رڪارڊ ٿيل نه آهي</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>لنڪ ڪاپي ڪريو</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ڏيکارڻ لاء ڪوبه دورو.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>اڻڄاتل</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>چيڪ ڪيو ويو: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxلانچ نه ٿي سگھيو.</value>
@@ -11439,5 +11427,23 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>استعمال ڪندڙ جو نالو يا ڏيکاءُ جو نالو لکو</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>سرور جانچي رهيو آهي</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>سرور هلي رهيو آهي</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>سرور ڀريل آهي</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>سرور بند آهي</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>دورا: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>کيڏڻ جو وقت</value>
   </data>
 </root>

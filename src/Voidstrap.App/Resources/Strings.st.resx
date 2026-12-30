@@ -1984,9 +1984,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ea khale ka ho fetisisa</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ketelo e telele ka ho fetisisa</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Lebitso, ho nyoloha</value>
   </data>
@@ -2005,9 +2002,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Reserved</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ha ea tlalehoa</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopitsa sehokelo</value>
   </data>
@@ -2016,12 +2010,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ha hona maeto a ka hlahang.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Tse sa tsejoeng</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>E hlahlojoa: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ha e khone ho qala Roblox.</value>
@@ -11434,5 +11422,23 @@ Bulela RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Ngola lebitso la mosebedisi kapa lebitso le bontshwang</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>E hlahloba seva</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Seva e ea sebetsa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Seva e tletse</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Seva e koetsoe</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Maeto: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Nako ea ho bapala</value>
   </data>
 </root>

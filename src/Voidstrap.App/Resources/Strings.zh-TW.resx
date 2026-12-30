@@ -2074,9 +2074,6 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>最舊</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>停留最久</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>名稱遞增</value>
   </data>
@@ -2095,9 +2092,6 @@
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>保留</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>未記錄</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>複製連結</value>
   </data>
@@ -2106,12 +2100,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>沒有可顯示的造訪紀錄。</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>未知</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>檢查時間：{0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>無法啟動 Roblox。</value>
@@ -11746,5 +11734,23 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>輸入使用者名稱或顯示名稱</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>正在檢查伺服器</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>伺服器運作中</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>伺服器已滿</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>伺服器已關閉</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>遊玩次數：{0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>遊玩時間</value>
   </data>
 </root>

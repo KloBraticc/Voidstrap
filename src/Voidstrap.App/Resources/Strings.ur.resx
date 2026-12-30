@@ -1984,9 +1984,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>قدیم ترین</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>طویل ترین دورے</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>نام، صعودی</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>محفوظ</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ریکارڈ نہیں کیا گیا۔</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>لنک کاپی کریں۔</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>دکھانے کے لیے کوئی وزٹ نہیں۔</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامعلوم</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>چیک کیا گیا: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxلانچ نہیں ہو سکا۔</value>
@@ -11438,5 +11426,23 @@ RiShade فعال کریں؟</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>صارف نام یا ڈسپلے نام ٹائپ کریں</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>سرور چیک ہو رہا ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>سرور چل رہا ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>سرور بھرا ہوا ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>سرور بند ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>دورے: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>کھیلنے کا وقت</value>
   </data>
 </root>

@@ -1984,9 +1984,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Më e vjetra</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Vizitat më të gjata</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Emri, në rritje</value>
   </data>
@@ -2005,9 +2002,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Rezervuar</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>I pa regjistruar</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopjo lidhjen</value>
   </data>
@@ -2016,12 +2010,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nuk ka vizita për të shfaqur.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>E panjohur</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrolluar: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox nuk mund të nisej.</value>
@@ -11439,5 +11427,23 @@ Të aktivizohet RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Shkruani një emër përdoruesi ose emër të shfaqur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Po kontrollohet serveri</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serveri është aktiv</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serveri është plot</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serveri është mbyllur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Vizita: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Koha e lojës</value>
   </data>
 </root>

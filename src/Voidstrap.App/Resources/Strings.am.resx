@@ -1984,9 +1984,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>በጣም የቆየ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ረጅሙ ጉብኝቶች</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>ስም ፣ ወደ ላይ</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>የተያዘ</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>አልተመዘገበም።</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>አገናኝ ቅዳ</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ምንም የሚታዩ ጉብኝቶች የሉም።</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ያልታወቀ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>የተረጋገጠ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxማስጀመር አልተቻለም።</value>
@@ -11438,5 +11426,23 @@ RiShade ይንቃ?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>የተጠቃሚ ስም ወይም የማሳያ ስም ይተይቡ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>አገልጋዩን በመፈተሽ ላይ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>አገልጋዩ እየሰራ ነው</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>አገልጋዩ ሞልቷል</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>አገልጋዩ ተዘግቷል</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ጉብኝቶች፦ {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>የተጫወቱበት ጊዜ</value>
   </data>
 </root>

@@ -2110,9 +2110,6 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>قدیمی‌ترین</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>طولانی‌ترین بازدید</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>نام، صعودی</value>
   </data>
@@ -2131,9 +2128,6 @@
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>رزروشده</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ثبت نشده</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>کپی پیوند</value>
   </data>
@@ -2142,12 +2136,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>بازدیدی برای نمایش وجود ندارد.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامشخص</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>بررسی‌شده: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>اجرای Roblox ممکن نشد.</value>
@@ -11744,5 +11732,23 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>نام کاربری یا نام نمایشی را وارد کنید</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>در حال بررسی سرور</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>سرور فعال است</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>سرور پر است</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>سرور بسته شده</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>بازدیدها: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>زمان بازی</value>
   </data>
 </root>

@@ -2065,9 +2065,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Cele mai vechi</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Cele mai lungi vizite</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Nume, crescător</value>
   </data>
@@ -2083,9 +2080,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Rezervat</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Neînregistrat</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copiază linkul</value>
   </data>
@@ -2094,12 +2088,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nicio vizită de afișat.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Necunoscut</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Verificat: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox nu a putut fi lansat.</value>
@@ -11745,5 +11733,23 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Scrie un nume de utilizator sau un nume afișat</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Se verifică serverul</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server activ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server plin</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server închis</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Vizite: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Timp jucat</value>
   </data>
 </root>

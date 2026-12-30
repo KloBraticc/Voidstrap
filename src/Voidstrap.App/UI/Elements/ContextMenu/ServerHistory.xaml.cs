@@ -52,6 +52,8 @@ public partial class ServerHistory : WpfUiWindow
             _viewModel.OnShown();
     }
 
+    private void Visits_Expanded(object sender, RoutedEventArgs e) => _viewModel.OnExpanded();
+
     private void ViewModel_RequestClose(object? sender, EventArgs e)
     {
         Close();

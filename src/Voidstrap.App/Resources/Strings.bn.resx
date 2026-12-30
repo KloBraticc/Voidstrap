@@ -1984,9 +1984,6 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>প্রাচীনতম</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>দীর্ঘতম পরিদর্শন</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>নাম, আরোহী</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>সংরক্ষিত</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>রেকর্ড করা হয়নি</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>লিঙ্ক কপি করুন</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>দেখানোর জন্য কোন ভিজিট নেই।</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>অজানা</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>চেক করা হয়েছে: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox চালু করা যায়নি।</value>
@@ -11438,5 +11426,23 @@ RiShade চালু করবেন?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>একটি ব্যবহারকারীর নাম বা প্রদর্শন নাম লিখুন</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>সার্ভার পরীক্ষা করা হচ্ছে</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>সার্ভার চলছে</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>সার্ভার পূর্ণ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>সার্ভার বন্ধ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ভিজিট: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>খেলার সময়</value>
   </data>
 </root>

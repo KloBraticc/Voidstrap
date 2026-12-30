@@ -2068,9 +2068,6 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Más antiguos</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Visitas más largas</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Nombre, ascendente</value>
   </data>
@@ -2089,9 +2086,6 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Reservado</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>No registrado</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copiar enlace</value>
   </data>
@@ -2100,12 +2094,6 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>No hay visitas para mostrar.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Desconocido</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Comprobado: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>No se pudo iniciar Roblox.</value>
@@ -11744,5 +11732,23 @@ Ejemplo:
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Escribe un nombre de usuario o un nombre visible</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Comprobando servidor</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Servidor activo</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Servidor lleno</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Servidor cerrado</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Visitas: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Tiempo jugado</value>
   </data>
 </root>

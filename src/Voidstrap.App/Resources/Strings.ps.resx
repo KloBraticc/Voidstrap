@@ -1984,9 +1984,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>زوړ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>تر ټولو اوږده لیدنې</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>نوم، پورته کېدل</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>ساتل شوی</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>نه ثبت شوی</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>لینک کاپي کړئ</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>د ښودلو لپاره هیڅ لیدنه نشته.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامعلوم</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>چک شوی: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxنه شو پیل کولی</value>
@@ -11439,5 +11427,23 @@ RiShade فعال شي؟</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>د کارن نوم یا د ښودنې نوم ولیکئ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>سرور کتل کېږي</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>سرور روان دی</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>سرور ډک دی</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>سرور بند دی</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>لیدنې: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>د لوبې وخت</value>
   </data>
 </root>

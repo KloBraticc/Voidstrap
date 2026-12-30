@@ -1984,9 +1984,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ամենահին</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ամենաերկար այցելությունները</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Անունը, աճող</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Վերապահված է</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Չի գրանցված</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Պատճենել հղումը</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Այցելություններ չկան:</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Անհայտ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ստուգված՝ {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Չհաջողվեց գործարկել Roblox-ը:</value>
@@ -11439,5 +11427,23 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Մուտքագրեք օգտանուն կամ ցուցադրվող անուն</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Սերվերը ստուգվում է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Սերվերն աշխատում է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Սերվերը լի է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Սերվերը փակ է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Այցեր՝ {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Խաղացած ժամանակ</value>
   </data>
 </root>

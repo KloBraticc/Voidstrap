@@ -1984,9 +1984,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ئەڭ كونا</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ئەڭ ئۇزۇن زىيارەت</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>ئىسمى ، ئۆرلىشى</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>زاپاسلاندى</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>خاتىرىلەنمىدى</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ئۇلانمىنى كۆچۈرۈڭ</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>كۆرسىتىدىغان زىيارەت يوق.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامەلۇم</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>تەكشۈرۈلگەن: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxنى قوزغىتالمىدى.</value>
@@ -11438,5 +11426,23 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>ئىشلەتكۈچى نامى ياكى كۆرسىتىلىدىغان نامنى كىرگۈزۈڭ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>مۇلازىمېتىر تەكشۈرۈلۈۋاتىدۇ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>مۇلازىمېتىر ئىشلەۋاتىدۇ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>مۇلازىمېتىر توشقان</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>مۇلازىمېتىر تاقالغان</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>زىيارەتلەر: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ئوينىغان ۋاقىت</value>
   </data>
 </root>

@@ -1984,9 +1984,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ഏറ്റവും പഴയത്</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ഏറ്റവും ദൈർഘ്യമേറിയ സന്ദർശനങ്ങൾ</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>പേര്, ആരോഹണം</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>സംവരണം ചെയ്തു</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>രേഖപ്പെടുത്തിയിട്ടില്ല</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ലിങ്ക് പകർത്തുക</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>കാണിക്കാൻ സന്ദർശനങ്ങളൊന്നുമില്ല.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>അജ്ഞാതം</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>പരിശോധിച്ചത്: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxസമാരംഭിക്കാനായില്ല.</value>
@@ -11439,5 +11427,23 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>ഒരു ഉപയോക്തൃനാമമോ പ്രദർശന നാമമോ ടൈപ്പ് ചെയ്യുക</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>സെർവർ പരിശോധിക്കുന്നു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>സെർവർ പ്രവർത്തിക്കുന്നു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>സെർവർ നിറഞ്ഞു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>സെർവർ അടച്ചു</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>സന്ദർശനങ്ങൾ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>കളിച്ച സമയം</value>
   </data>
 </root>

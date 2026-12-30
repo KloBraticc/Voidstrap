@@ -2104,9 +2104,6 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>الأقدم</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>الأطول زيارة</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>الاسم، تصاعديًا</value>
   </data>
@@ -2125,9 +2122,6 @@
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>محجوز</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>غير مسجّل</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>نسخ الرابط</value>
   </data>
@@ -2136,12 +2130,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>لا توجد زيارات لعرضها.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>غير معروف</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>تم الفحص: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>تعذّر تشغيل Roblox.</value>
@@ -11744,5 +11732,23 @@
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>اكتب اسم مستخدم أو اسم العرض</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>جارٍ فحص الخادم</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>الخادم يعمل</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>الخادم ممتلئ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>الخادم مغلق</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>الزيارات: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>وقت اللعب</value>
   </data>
 </root>

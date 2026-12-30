@@ -1984,9 +1984,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Nke kacha ochie</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Nleta kacha ogologo</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Aha, na-arịgo</value>
   </data>
@@ -2005,9 +2002,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Echekwara</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Edekọghị ya</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Detuo njikọ</value>
   </data>
@@ -2016,12 +2010,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Enweghị nleta igosi.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Amaghi ama</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Achọpụtara: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Enweghị ike ịmalite Roblox.</value>
@@ -11433,5 +11421,23 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Pịnye aha njirimara ma ọ bụ aha ngosi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Na-enyocha ihe nkesa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Ihe nkesa na-arụ ọrụ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Ihe nkesa juru</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Ihe nkesa mechiri</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Nleta: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oge egwuregwu</value>
   </data>
 </root>

@@ -1984,9 +1984,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ເກົ່າແກ່ທີ່ສຸດ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ການຢ້ຽມຢາມດົນທີ່ສຸດ</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>ຊື່, ຕັ້ງຊັນຂຶ້ນ</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>ສະຫງວນໄວ້</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ບໍ່ໄດ້ບັນທຶກ</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ສຳເນົາລິ້ງ</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ບໍ່ມີການຢ້ຽມຢາມເພື່ອສະແດງ.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ບໍ່ຮູ້ຈັກ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ກວດແລ້ວ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>ບໍ່ສາມາດເປີດ Robloxໄດ້.</value>
@@ -11439,5 +11427,23 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>ພິມຊື່ຜູ້ໃຊ້ ຫຼືຊື່ສະແດງ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ກຳລັງກວດສອບເຊີບເວີ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ເຊີບເວີກຳລັງເຮັດວຽກ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ເຊີບເວີເຕັມ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ເຊີບເວີປິດແລ້ວ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ການເຂົ້າຫຼິ້ນ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ເວລາທີ່ຫຼິ້ນ</value>
   </data>
 </root>

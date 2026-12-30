@@ -1984,9 +1984,6 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Oudste</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Langste besoeke</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Naam, stygend</value>
   </data>
@@ -2005,9 +2002,6 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Voorbehou</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nie aangeteken nie</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopieer skakel</value>
   </data>
@@ -2016,12 +2010,6 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Geen besoeke om te wys nie.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Onbekend</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Gekontroleer: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Kon nie Robloxbegin nie.</value>
@@ -11438,5 +11426,23 @@ Aktiveer RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Tik 'n gebruikersnaam of vertoonnaam</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kontroleer tans bediener</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Bediener loop</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Bediener vol</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Bediener gesluit</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Besoeke: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Tyd gespeel</value>
   </data>
 </root>

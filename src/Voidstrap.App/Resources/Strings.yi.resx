@@ -1984,9 +1984,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>אָולדאַסט</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>לאָנגעסט וויזיץ</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>נאָמען, ארויף</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>רעזערווירט</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ניט רעקאָרדעד</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>קאָפּי לינק</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>קיין וויזיץ צו ווייַזן.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>אומבאַקאַנט</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>אָפּגעשטעלט: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>קען נישט קאַטער Roblox.</value>
@@ -11438,5 +11426,23 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>שרייבט אַ באַניצער נאָמען אָדער ווײַז נאָמען</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>קאָנטראָלירט סערווער</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>סערווער לויפֿט</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>סערווער פֿול</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>סערווער פֿאַרמאַכט</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>באַזוכן: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>שפּיל צײַט</value>
   </data>
 </root>

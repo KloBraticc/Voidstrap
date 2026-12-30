@@ -2071,9 +2071,6 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>เก่าที่สุด</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>เข้าเล่นนานที่สุด</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>ชื่อ จากน้อยไปมาก</value>
   </data>
@@ -2092,9 +2089,6 @@
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>สงวนไว้</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ไม่ได้บันทึก</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>คัดลอกลิงก์</value>
   </data>
@@ -2103,12 +2097,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ไม่มีการเข้าเล่นที่จะแสดง</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ไม่ทราบ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ตรวจสอบเมื่อ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>ไม่สามารถเปิด Roblox ได้</value>
@@ -11744,5 +11732,23 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>พิมพ์ชื่อผู้ใช้หรือชื่อที่แสดง</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบเซิร์ฟเวอร์</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>เซิร์ฟเวอร์กำลังทำงาน</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>เซิร์ฟเวอร์เต็ม</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ปิดแล้ว</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>จำนวนครั้งที่เข้า: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>เวลาที่เล่น</value>
   </data>
 </root>

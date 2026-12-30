@@ -1984,9 +1984,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Самы стары</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Самыя працяглыя візіты</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Імя, па ўзрастанні</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Зарэзерваваны</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Не запісана</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Скапіраваць спасылку</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Няма наведванняў для паказу.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Невядомы</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Праверана: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Не атрымалася запусціць Roblox.</value>
@@ -11438,5 +11426,23 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Увядзіце імя карыстальніка або адлюстраванае імя</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Праверка сервера</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер працуе</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер запоўнены</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер закрыты</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Наведванні: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Час гульні</value>
   </data>
 </root>

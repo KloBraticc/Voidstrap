@@ -1984,9 +1984,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>El més antic</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Visites més llargues</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Nom, ascendent</value>
   </data>
@@ -2005,9 +2002,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Reservat</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>No gravat</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copia l'enllaç</value>
   </data>
@@ -2016,12 +2010,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>No hi ha visites per mostrar.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Desconegut</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Verificat: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>No s'ha pogut iniciar Roblox.</value>
@@ -11438,5 +11426,23 @@ Vols activar RiShade?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Escriu un nom d'usuari o un nom visible</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>S'està comprovant el servidor</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Servidor en marxa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Servidor ple</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Servidor tancat</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Visites: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Temps jugat</value>
   </data>
 </root>

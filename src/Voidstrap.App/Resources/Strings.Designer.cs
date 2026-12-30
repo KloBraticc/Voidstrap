@@ -8196,6 +8196,18 @@ namespace Voidstrap.Resources {
         public static string Ui_VoidstrapMods_ModInformation => ResourceManager.GetString("Ui.VoidstrapMods.ModInformation", resourceCulture);
         public static string Ui_VoidstrapMods_Trust => ResourceManager.GetString("Ui.VoidstrapMods.Trust", resourceCulture);
         public static string Ui_VoidstrapMods_ByAuthor => ResourceManager.GetString("Ui.VoidstrapMods.ByAuthor", resourceCulture);
+        public static string ContextMenu_GameHistory_Latest => ResourceManager.GetString("ContextMenu.GameHistory.Latest", resourceCulture);
+        public static string ContextMenu_GameHistory_Oldest => ResourceManager.GetString("ContextMenu.GameHistory.Oldest", resourceCulture);
+        public static string ContextMenu_GameHistory_AllServers => ResourceManager.GetString("ContextMenu.GameHistory.AllServers", resourceCulture);
+        public static string ContextMenu_GameHistory_Empty => ResourceManager.GetString("ContextMenu.GameHistory.Empty", resourceCulture);
+        public static string ContextMenu_GameHistory_CopyLink => ResourceManager.GetString("ContextMenu.GameHistory.CopyLink", resourceCulture);
+        public static string ContextMenu_GameHistory_LaunchFailed => ResourceManager.GetString("ContextMenu.GameHistory.LaunchFailed", resourceCulture);
+        public static string ContextMenu_GameHistory_Checking => ResourceManager.GetString("ContextMenu.GameHistory.Checking", resourceCulture);
+        public static string ContextMenu_GameHistory_Running => ResourceManager.GetString("ContextMenu.GameHistory.Running", resourceCulture);
+        public static string ContextMenu_GameHistory_Full => ResourceManager.GetString("ContextMenu.GameHistory.Full", resourceCulture);
+        public static string ContextMenu_GameHistory_Ended => ResourceManager.GetString("ContextMenu.GameHistory.Ended", resourceCulture);
+        public static string ContextMenu_GameHistory_Visits => ResourceManager.GetString("ContextMenu.GameHistory.Visits", resourceCulture);
+        public static string ContextMenu_GameHistory_TimePlayed => ResourceManager.GetString("ContextMenu.GameHistory.TimePlayed", resourceCulture);
         public static string ContextMenu_GameHistory_LoadFailed => ResourceManager.GetString("ContextMenu.GameHistory.LoadFailed", resourceCulture);
 
         public static string Ui_VoidstrapMods_LibraryInstall {

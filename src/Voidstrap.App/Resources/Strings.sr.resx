@@ -1984,9 +1984,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Најстарији</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Најдуже посете</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Име, растуће</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Резервисано</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Није забележено</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Копирај везу</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Нема посета за приказ.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Непознато</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Проверено: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Није могуће покренути Roblox.</value>
@@ -11441,5 +11429,23 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Унесите корисничко име или приказано име</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Провера сервера</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер ради</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер је пун</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер је затворен</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Посете: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Време играња</value>
   </data>
 </root>

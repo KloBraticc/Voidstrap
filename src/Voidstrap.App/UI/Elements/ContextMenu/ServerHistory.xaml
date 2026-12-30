@@ -1,4 +1,29 @@
-﻿<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.ContextMenu.ServerHistory" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Voidstrap.UI.Elements.ContextMenu" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels.ContextMenu" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:enums="clr-namespace:Voidstrap.Enums" xmlns:util="clr-namespace:Voidstrap.Utility" Title="{resources:Loc ContextMenu_GameHistory_Title}" MinWidth="640" MinHeight="420" Width="820" Height="600" ExtendsContentIntoTitleBar="True" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+﻿<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.ContextMenu.ServerHistory" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Voidstrap.UI.Elements.ContextMenu" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels.ContextMenu" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:util="clr-namespace:Voidstrap.Utility" Title="{resources:Loc ContextMenu_GameHistory_Title}" MinWidth="560" MinHeight="420" Width="820" Height="640" ExtendsContentIntoTitleBar="True" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+  <Window.Resources>
+    <BooleanToVisibilityConverter x:Key="WhenTrue" />
+    <DataTemplate x:Key="ServerStatus" DataType="{x:Type models:HistoryVisit}">
+      <Border Padding="8,3" CornerRadius="10" Background="{DynamicResource ControlFillColorSecondaryBrush}" Visibility="{Binding HasStatus, Converter={StaticResource WhenTrue}}">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="Dot" Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource TextFillColorTertiaryBrush}" />
+          <TextBlock FontSize="12" Text="{Binding StatusText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        </StackPanel>
+      </Border>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding IsRunning}" Value="True">
+          <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+          <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding IsFull}" Value="True">
+          <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource SystemFillColorCautionBrush}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding IsEnded}" Value="True">
+          <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+  </Window.Resources>
   <Window.InputBindings>
     <KeyBinding Key="Escape" Command="{Binding CloseWindowCommand}" />
   </Window.InputBindings>
@@ -21,111 +46,97 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
-      <TextBlock Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc ContextMenu_GameHistory_Description}" TextTrimming="CharacterEllipsis" />
-      <ComboBox Grid.Column="1" Margin="0,0,8,0" MinWidth="130" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort, Mode=TwoWay}" DisplayMemberPath="Display" />
-      <ComboBox Grid.Column="2" MinWidth="130" ItemsSource="{Binding ServerTypeFilters}" SelectedItem="{Binding SelectedServerTypeFilter, Mode=TwoWay}" DisplayMemberPath="Display" />
+      <ui:TextBox MinWidth="140" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_Pages_SearchGames}" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+      <ComboBox Grid.Column="1" Margin="8,0,0,0" MinWidth="130" SelectedIndex="{Binding SortIndex, Mode=TwoWay}">
+        <ComboBoxItem Content="{resources:Loc ContextMenu_GameHistory_Latest}" />
+        <ComboBoxItem Content="{resources:Loc ContextMenu_GameHistory_Oldest}" />
+        <ComboBoxItem Content="{resources:Loc ContextMenu_GameHistory_TimePlayed}" />
+        <ComboBoxItem Content="{resources:Loc Common_Name}" />
+      </ComboBox>
+      <ComboBox Grid.Column="2" Margin="8,0,0,0" MinWidth="130" SelectedIndex="{Binding TypeIndex, Mode=TwoWay}">
+        <ComboBoxItem Content="{resources:Loc ContextMenu_GameHistory_AllServers}" />
+        <ComboBoxItem Content="{resources:Loc Enums_ServerType_Public}" />
+        <ComboBoxItem Content="{resources:Loc Enums_ServerType_Private}" />
+        <ComboBoxItem Content="{resources:Loc Enums_ServerType_Reserved}" />
+      </ComboBox>
+      <ui:Button Grid.Column="3" Width="36" Height="36" Margin="8,0,0,0" Padding="0" Icon="ArrowClockwise24" ToolTip="{resources:Loc Common_Refresh}" AutomationProperties.Name="{resources:Loc Common_Refresh}" Command="{Binding RefreshCommand}" />
     </Grid>
-    <TextBlock Grid.Row="2" Margin="20,8" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCriticalBrush}" Text="{Binding Error}">
-      <FrameworkElement.Style>
-        <Style TargetType="{x:Type TextBlock}">
-          <Setter Property="Visibility" Value="Collapsed" />
-          <Style.Triggers>
-            <DataTrigger Value="{x:Static enums:GenericTriState.Failed}" Binding="{Binding LoadState}">
-              <Setter Property="Visibility" Value="Visible" />
-            </DataTrigger>
-          </Style.Triggers>
-        </Style>
-      </FrameworkElement.Style>
-    </TextBlock>
-    <ui:ProgressRing Grid.Row="2" Margin="0,24" HorizontalAlignment="Center" VerticalAlignment="Top" IsIndeterminate="True">
-      <FrameworkElement.Style>
-        <Style TargetType="{x:Type ui:ProgressRing}">
-          <Setter Property="Visibility" Value="Collapsed" />
-          <Style.Triggers>
-            <MultiDataTrigger>
-              <MultiDataTrigger.Conditions>
-                <Condition Binding="{Binding LoadState}" Value="{x:Static enums:GenericTriState.Unknown}" />
-                <Condition Binding="{Binding FilteredGameHistory.Count}" Value="0" />
-              </MultiDataTrigger.Conditions>
-              <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-          </Style.Triggers>
-        </Style>
-      </FrameworkElement.Style>
-    </ui:ProgressRing>
-    <TextBlock Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding EmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-      <TextBlock.Style>
-        <Style TargetType="TextBlock">
-          <Setter Property="Visibility" Value="Collapsed" />
-          <Style.Triggers>
-            <MultiDataTrigger>
-              <MultiDataTrigger.Conditions>
-                <Condition Binding="{Binding LoadState}" Value="{x:Static enums:GenericTriState.Successful}" />
-                <Condition Binding="{Binding FilteredGameHistory.Count}" Value="0" />
-              </MultiDataTrigger.Conditions>
-              <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-          </Style.Triggers>
-        </Style>
-      </TextBlock.Style>
-    </TextBlock>
-    <ListView Grid.Row="2" Margin="8,0,4,8" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" ItemsSource="{Binding FilteredGameHistory}">
-      <ItemsControl.ItemContainerStyle>
-        <Style TargetType="{x:Type ListViewItem}">
-          <Setter Property="Margin" Value="0,0,12,0" />
-          <Setter Property="Focusable" Value="False" />
-          <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-          <Setter Property="Template">
-            <Setter.Value>
-              <ControlTemplate TargetType="{x:Type ListViewItem}">
-                <Border x:Name="Row" Padding="14,12" SnapsToDevicePixels="True" Background="Transparent" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
-                  <ContentPresenter />
-                </Border>
-                <ControlTemplate.Triggers>
-                  <Trigger Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
-                  </Trigger>
-                </ControlTemplate.Triggers>
-              </ControlTemplate>
-            </Setter.Value>
-          </Setter>
-        </Style>
-      </ItemsControl.ItemContainerStyle>
-      <ItemsControl.ItemTemplate>
-        <DataTemplate>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="80" />
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Border Width="80" Height="80" VerticalAlignment="Top" CornerRadius="8" ClipToBounds="True" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+    <ui:ProgressRing Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource WhenTrue}}" />
+    <TextBlock Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_GameHistory_Empty}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding IsEmpty, Converter={StaticResource WhenTrue}}" />
+    <DockPanel Grid.Row="2">
+      <ui:InfoBar DockPanel.Dock="Top" Margin="20,0,20,10" Padding="12,8" IsOpen="True" IsClosable="False" Severity="Error" Message="{Binding Error}" Visibility="{Binding HasError, Converter={StaticResource WhenTrue}}" />
+      <TextBlock DockPanel.Dock="Bottom" Margin="20,8,20,12" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc ContextMenu_GameHistory_Description}" />
+      <ListView Margin="20,0,6,0" Background="Transparent" BorderThickness="0" Focusable="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" ItemsSource="{Binding Games}">
+        <ItemsControl.ItemContainerStyle>
+          <Style TargetType="{x:Type ListViewItem}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                  <Border Margin="0,0,14,8" Padding="14,12" CornerRadius="8" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                    <ContentPresenter />
+                  </Border>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+        </ItemsControl.ItemContainerStyle>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="{x:Type models:HistoryGame}">
+            <StackPanel>
               <Grid>
-                <Image util:DynamicRenderSystem.LazyImageSource="{Binding UniverseDetails.Thumbnail.ImageUrl}" Stretch="UniformToFill" />
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Width="64" Height="64" VerticalAlignment="Center" CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                  <Grid>
+                    <ui:SymbolIcon Symbol="Games24" FontSize="26" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" Stretch="UniformToFill" />
+                  </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                  <TextBlock FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                  <TextBlock Margin="0,1,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Creator}" Visibility="{Binding HasCreator, Converter={StaticResource WhenTrue}}" />
+                  <TextBlock Margin="0,6,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Latest.FullDetailText}" ToolTip="{Binding Latest.FullDetailText}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                  <ContentControl HorizontalAlignment="Right" Focusable="False" Content="{Binding Latest}" ContentTemplate="{StaticResource ServerStatus}" />
+                  <StackPanel Margin="0,8,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                    <ui:Button Width="34" Height="34" Margin="0,0,6,0" Padding="0" Icon="Link24" ToolTip="{resources:Loc ContextMenu_GameHistory_CopyLink}" AutomationProperties.Name="{resources:Loc ContextMenu_GameHistory_CopyLink}" Command="{Binding DataContext.CopyLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding Latest}" />
+                    <ui:Button Height="34" Margin="0,0,6,0" Padding="12,0" Icon="Play24" Content="{resources:Loc Ui_Pages_Play}" Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" />
+                    <ui:Button Height="34" Padding="12,0" Appearance="Primary" Icon="ArrowEnterLeft24" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.RejoinCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding Latest}" Visibility="{Binding Latest.CanRejoin, Converter={StaticResource WhenTrue}}" />
+                  </StackPanel>
+                </StackPanel>
               </Grid>
-            </Border>
-            <StackPanel Grid.Column="1" Margin="16,0,12,0" VerticalAlignment="Center">
-              <TextBlock FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding GameName}" ToolTip="{Binding GameName}" />
-              <TextBlock Margin="0,3,0,0" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding GameHistoryDescription}" />
-              <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                <ui:SymbolIcon Margin="0,0,5,0" VerticalAlignment="Center" FontSize="14" Symbol="Globe24" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding ServerStatus}" ToolTip="{Binding ServerStatusCheckedAt}" />
-              </StackPanel>
+              <Expander Margin="0,10,0,0" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" Expanded="Visits_Expanded" Header="{Binding VisitsText}" Visibility="{Binding HasEarlierVisits, Converter={StaticResource WhenTrue}}">
+                <ItemsControl ItemsSource="{Binding EarlierVisits}" Focusable="False">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type models:HistoryVisit}">
+                      <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FullDetailText}" ToolTip="{Binding FullDetailText}" />
+                        <ContentControl Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Focusable="False" Content="{Binding}" ContentTemplate="{StaticResource ServerStatus}" />
+                        <ui:Button Grid.Column="2" Width="30" Height="30" Margin="8,0,0,0" Padding="0" Icon="Link24" ToolTip="{resources:Loc ContextMenu_GameHistory_CopyLink}" AutomationProperties.Name="{resources:Loc ContextMenu_GameHistory_CopyLink}" Command="{Binding DataContext.CopyLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" />
+                        <ui:Button Grid.Column="3" Height="30" Margin="6,0,0,0" Padding="10,0" FontSize="12" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.RejoinCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" IsEnabled="{Binding CanRejoin}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Expander>
             </StackPanel>
-            <StackPanel Grid.Column="2" VerticalAlignment="Center">
-              <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <ui:SymbolIcon Margin="0,0,4,0" VerticalAlignment="Center" FontSize="13" Symbol="Clock16" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Text="{Binding DisplayTimeJoined}" />
-              </StackPanel>
-              <StackPanel Margin="0,12,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
-                <ui:Button Height="34" Margin="0,0,6,0" Padding="12,0" Appearance="Secondary" Icon="Link24" Content="{Binding DataContext.CopyLinkText, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.CopyDeeplinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
-                <ui:Button Height="34" Padding="12,0" Appearance="Primary" Icon="Play24" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.LaunchDeeplinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
-              </StackPanel>
-            </StackPanel>
-          </Grid>
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
-    </ListView>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ListView>
+    </DockPanel>
   </Grid>
 </base:WpfUiWindow>

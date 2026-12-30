@@ -1984,9 +1984,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Plej malnova</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Plej longaj vizitoj</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Nomo, supreniranta</value>
   </data>
@@ -2005,9 +2002,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Rezervita</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ne registrita</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiu ligilon</value>
   </data>
@@ -2016,12 +2010,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Neniuj vizitoj por montri.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Nekonata</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrolita: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ne eblis lanĉi Roblox.</value>
@@ -11438,5 +11426,23 @@ Ekzemplo:
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Tajpu uzantnomon aŭ montratan nomon</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kontrolas servilon</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Servilo funkcias</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Servilo plena</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Servilo fermita</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Vizitoj: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ludita tempo</value>
   </data>
 </root>

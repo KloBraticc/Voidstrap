@@ -1984,9 +1984,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Atijọ julọ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Awọn abẹwo to gun julọ</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Orukọ, goke</value>
   </data>
@@ -2005,9 +2002,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Ni ipamọ</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ko ṣe igbasilẹ</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Daakọ ọna asopọ</value>
   </data>
@@ -2016,12 +2010,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ko si awọn abẹwo lati ṣafihan.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Aimọ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ṣayẹwo: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ko le ṣe ifilọlẹ Roblox.</value>
@@ -11434,5 +11422,23 @@ Apeere:
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Tẹ orúkọ olùmúlò tàbí orúkọ ìfihàn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Ń ṣàyẹ̀wò olupin</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Olupin ń ṣiṣẹ́</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Olupin ti kún</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Olupin ti pa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Àbẹ̀wò: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Àkókò eré</value>
   </data>
 </root>

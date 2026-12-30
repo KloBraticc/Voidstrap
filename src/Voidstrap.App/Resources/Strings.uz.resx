@@ -1984,9 +1984,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Eng qadimgi</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Eng uzoq tashriflar</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Ism, ko'tarilish</value>
   </data>
@@ -2005,9 +2002,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Zaxiralangan</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Yozib olinmagan</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Havolani nusxalash</value>
   </data>
@@ -2016,12 +2010,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Koʻrish uchun tashriflar yoʻq.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Noma'lum</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Tekshirildi: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxishga tushirilmadi.</value>
@@ -11440,5 +11428,23 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Foydalanuvchi nomi yoki ko‘rinadigan nomni kiriting</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Server tekshirilmoqda</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server ishlayapti</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server to‘la</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server yopilgan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Tashriflar: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>O‘ynalgan vaqt</value>
   </data>
 </root>

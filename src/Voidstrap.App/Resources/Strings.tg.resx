@@ -1984,9 +1984,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>қадимтарин</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Боздидҳои тӯлонӣ</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Ном, боло</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Захира карда шудааст</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Сабт карда нашудааст</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Истиноди нусхабардорӣ</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Боздидҳо барои нишон додан нест.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Номаълум</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Санҷида шуд: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxоғоз карда нашуд.</value>
@@ -11440,5 +11428,23 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Номи корбар ё номи намоишӣ ворид кунед</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Санҷиши сервер</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер кор мекунад</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер пур аст</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер баста аст</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Боздидҳо: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Вақти бозӣ</value>
   </data>
 </root>

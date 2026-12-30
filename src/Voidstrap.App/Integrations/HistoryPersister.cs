@@ -256,6 +256,9 @@ public static class PlayTimeStore
 public sealed class HistoryPersister : IDisposable
 {
     private const int MaxHistoryEntries = 100;
+
+    private const long MaxHistoryBytes = 16 * 1024 * 1024;
+
     private static readonly TimeSpan DesktopHistoryRetention = TimeSpan.FromDays(5);
 
     private const string LOG_IDENT = "HistoryPersister";
@@ -281,6 +284,18 @@ public sealed class HistoryPersister : IDisposable
         _activityWatcher.OnGameLeave += OnActivityChanged;
         _activityWatcher.OnGameJoin += OnActivityChanged;
         _liveTimer = new Timer(OnLiveTick, null, TimeSpan.FromMinutes(10.0), TimeSpan.FromMinutes(10.0));
+    }
+
+    internal static List<ActivityData> ReadStored()
+    {
+        if (!File.Exists(Paths.ServerHistory))
+            return [];
+        return JsonFile
+            .Deserialize<List<ActivityData>>(Paths.ServerHistory, JsonOptions.Tolerant, MaxHistoryBytes)
+            .Where(IsWithinDesktopRetention)
+            .OrderByDescending(static session => session.TimeJoined)
+            .Take(MaxHistoryEntries)
+            .ToList();
     }
 
     public static bool IsWithinDesktopRetention(ActivityData? activity)
@@ -484,6 +499,7 @@ public sealed class HistoryPersister : IDisposable
         bool acquired = false;
         try
         {
+            _activityWatcher.FinishSession();
             acquired = _saveLock.Wait(TimeSpan.FromSeconds(2));
             if (acquired)
                 SaveHistoryCoreAsync(CancellationToken.None).ConfigureAwait(false).GetAwaiter().GetResult();

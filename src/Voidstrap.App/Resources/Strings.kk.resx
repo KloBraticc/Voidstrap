@@ -1984,9 +1984,6 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ең ескі</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ең ұзақ сапарлар</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Атау, өсу</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Резервтелген</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Жазылмаған</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Сілтемені көшіру</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows келесіде сертификатты жоюды растауды с
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Көрсетілетін кірулер жоқ.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Белгісіз</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Тексерілді: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxіске қосылмады.</value>
@@ -11441,5 +11429,23 @@ RiShade қосылсын ба?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Пайдаланушы атын немесе көрсетілетін атын енгізіңіз</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Сервер тексерілуде</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер жұмыс істеп тұр</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер толы</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер жабық</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Кірулер: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ойнаған уақыт</value>
   </data>
 </root>

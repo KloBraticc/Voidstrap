@@ -1984,9 +1984,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>అతి పురాతనమైనది</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>సుదీర్ఘ సందర్శనలు</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>పేరు, ఆరోహణ</value>
   </data>
@@ -2005,9 +2002,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>రిజర్వ్ చేయబడింది</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>నమోదు కాలేదు</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>లింక్ని కాపీ చేయండి</value>
   </data>
@@ -2016,12 +2010,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>చూపించడానికి సందర్శనలు లేవు.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>తెలియదు</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>తనిఖీ చేయబడింది: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxని ప్రారంభించడం సాధ్యపడలేదు.</value>
@@ -11438,5 +11426,23 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>వినియోగదారు పేరు లేదా ప్రదర్శన పేరు టైప్ చేయండి</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>సర్వర్ తనిఖీ అవుతోంది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>సర్వర్ నడుస్తోంది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>సర్వర్ నిండింది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>సర్వర్ మూసివేయబడింది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>సందర్శనలు: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ఆడిన సమయం</value>
   </data>
 </root>

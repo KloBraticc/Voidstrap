@@ -2110,9 +2110,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Seniausi</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ilgiausi apsilankymai</value>
-  </data>
   <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
     <value>Pavadinimas, didėjančiai</value>
   </data>
@@ -2131,9 +2128,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
     <value>Rezervuotas</value>
   </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Neįrašyta</value>
-  </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopijuoti nuorodą</value>
   </data>
@@ -2142,12 +2136,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nėra apsilankymų.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Nežinoma</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Patikrinta: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Nepavyko paleisti Roblox.</value>
@@ -11745,5 +11733,23 @@ Pavyzdys:
   </data>
   <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
     <value>Įveskite naudotojo vardą arba rodomą vardą</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Tikrinamas serveris</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serveris veikia</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serveris pilnas</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serveris uždarytas</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Apsilankymai: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Žaista laiko</value>
   </data>
 </root>
