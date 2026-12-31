@@ -62,6 +62,8 @@ public sealed partial class NewsPost : ObservableObject
 
     public string YearText => ParsedDate?.Year.ToString(CultureInfo.CurrentCulture) ?? string.Empty;
 
+    public bool HasImage => !string.IsNullOrWhiteSpace(Image);
+
     public bool HasLinks => Links.Count > 0;
 
     public bool HasVotes => !string.IsNullOrEmpty(Id);

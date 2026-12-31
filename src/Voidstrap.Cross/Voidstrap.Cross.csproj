@@ -376,9 +376,6 @@
 		<Resource Visible="false" Include="..\Voidstrap.App\Resources\CommunityMods\*.png">
 			<Link>Resources\CommunityMods\%(Filename)%(Extension)</Link>
 		</Resource>
-		<Resource Visible="false" Include="..\Voidstrap.App\Resources\NewsScenes\*.jpg">
-			<Link>Resources\NewsScenes\%(Filename)%(Extension)</Link>
-		</Resource>
 		<Resource Visible="false" Include="..\Voidstrap.App\Resources\Fonts\NotoSansThai-VariableFont_wdth,wght.ttf;..\Voidstrap.App\Resources\Fonts\Rubik-VariableFont_wght.ttf">
 			<Link>Resources\Fonts\%(Filename)%(Extension)</Link>
 		</Resource>
