@@ -50,12 +50,7 @@ public partial class AddKeystrokeThemeDialog : WpfUiWindow
     private void CreateTheme()
     {
         string name = ThemeNameBox.Text.Trim();
-        string? error =
-            name.Length == 0 ? Strings.Ui_Keystrokes_AddTheme_ErrorEmpty
-            : name.EndsWith('.') ? Strings.Ui_Keystrokes_AddTheme_ErrorWindowsReserved
-            : !KeystrokeThemeManager.IsValidName(name) ? Strings.Ui_Keystrokes_AddTheme_ErrorInvalid
-            : KeystrokeThemeManager.GetAllThemeNames().Contains(name, StringComparer.OrdinalIgnoreCase) ? Strings.Ui_Keystrokes_AddTheme_ErrorExists
-            : null;
+        string? error = KeystrokeThemeManager.FindNameError(name);
         if (error == null && !KeystrokeThemeManager.SaveCustomTheme(KeystrokeThemeManager.GetTheme(TemplateComboBox.SelectedItem as string).Clone(name)))
             error = Strings.Ui_Keystrokes_AddTheme_ErrorSaveFailed;
 

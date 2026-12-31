@@ -212,14 +212,13 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
     {
         if (CompileNow() is { } error && Frontend.ShowMessageBox(error, MessageBoxImage.Warning, MessageBoxButton.OKCancel) != MessageBoxResult.OK)
             return;
-        string? name = PromptSaveAsName(KeystrokeThemeManager.GetUniqueName(_themeName + " copy"));
-        if (name == null)
-            return;
-        SaveAs(name);
+        if (PromptSaveAsName() is { } name)
+            SaveAs(name);
     }
 
-    private string? PromptSaveAsName(string initial)
+    private string? PromptSaveAsName()
     {
+        string initial = KeystrokeThemeManager.GetUniqueName(_themeName);
         while (true)
         {
             TextInputDialog dialog = new(Strings.SettingsProfiles_Name, initial)
@@ -231,13 +230,7 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
             if (!dialog.Confirmed)
                 return null;
             string name = dialog.Value.Trim();
-            string? error =
-                name.Length == 0 ? Strings.Ui_Keystrokes_AddTheme_ErrorEmpty
-                : name.EndsWith('.') ? Strings.Ui_Keystrokes_AddTheme_ErrorWindowsReserved
-                : !KeystrokeThemeManager.IsValidName(name) ? Strings.Ui_Keystrokes_AddTheme_ErrorInvalid
-                : KeystrokeThemeManager.GetAllThemeNames().Contains(name, StringComparer.OrdinalIgnoreCase) ? Strings.Ui_Keystrokes_AddTheme_ErrorExists
-                : null;
-            if (error == null)
+            if (KeystrokeThemeManager.FindNameError(name) is not { } error)
                 return name;
             Frontend.ShowMessageBox(error, MessageBoxImage.Warning);
             initial = name;
@@ -246,38 +239,15 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
 
     private void SaveAs(string name)
     {
-        const string LOG_IDENT = "KeystrokeThemeEditorWindow::SaveAs";
-
         string code = CodeEditor.Text;
-        string sourceDirectory = _themeDirectory;
-        string targetDirectory = KeystrokeThemeManager.GetThemeFolder(name);
-        if (!KeystrokeThemeManager.SaveCustomTheme(new KeystrokeTheme { Name = name, XmlSource = code }))
+        if (!KeystrokeThemeManager.SaveCustomTheme(new KeystrokeTheme { Name = name, XmlSource = code }, _themeDirectory))
         {
             Frontend.ShowMessageBox(Strings.Ui_Keystrokes_AddTheme_ErrorSaveFailed, MessageBoxImage.Hand);
             return;
         }
-        try
-        {
-            if (Directory.Exists(sourceDirectory) && !string.Equals(Path.GetFullPath(sourceDirectory), Path.GetFullPath(targetDirectory), StringComparison.OrdinalIgnoreCase))
-            {
-                Directory.CreateDirectory(targetDirectory);
-                foreach (string source in Directory.EnumerateFiles(sourceDirectory, "*", SearchOption.AllDirectories))
-                {
-                    string relative = Path.GetRelativePath(sourceDirectory, source);
-                    if (relative.Equals("Theme.xml", StringComparison.OrdinalIgnoreCase) || relative.Equals("Theme.json", StringComparison.OrdinalIgnoreCase) || relative.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase))
-                        continue;
-                    string target = Path.Combine(targetDirectory, relative);
-                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                    File.Copy(source, target, overwrite: true);
-                }
-            }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "The theme assets could not be copied: " + ex.Message);
-        }
+        KeystrokeThemeLook.Store(name, new());
         _themeName = name;
-        _themeDirectory = targetDirectory;
+        _themeDirectory = KeystrokeThemeManager.GetThemeFolder(name);
         _selectOnSave = false;
         _savedCode = code;
         UpdateThemeHeading();

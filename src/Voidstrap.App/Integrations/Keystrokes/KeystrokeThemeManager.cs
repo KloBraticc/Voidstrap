@@ -154,6 +154,13 @@ internal static class KeystrokeThemeManager
         && name[^1] is not (' ' or '.')
         && PathValidator.IsFileNameValid(name) == PathValidator.ValidationResult.Ok;
 
+    public static string? FindNameError(string name) =>
+        name.Length == 0 ? Strings.Ui_Keystrokes_AddTheme_ErrorEmpty
+        : name.EndsWith('.') ? Strings.Ui_Keystrokes_AddTheme_ErrorWindowsReserved
+        : !IsValidName(name) ? Strings.Ui_Keystrokes_AddTheme_ErrorInvalid
+        : GetAllThemeNames().Contains(name, StringComparer.OrdinalIgnoreCase) ? Strings.Ui_Keystrokes_AddTheme_ErrorExists
+        : null;
+
     public static string GetUniqueName(string name)
     {
         IReadOnlyList<string> taken = GetAllThemeNames();
@@ -206,7 +213,7 @@ internal static class KeystrokeThemeManager
         NotifyThemeChanged();
     }
 
-    public static bool SaveCustomTheme(KeystrokeTheme theme)
+    public static bool SaveCustomTheme(KeystrokeTheme theme, string? imagesFrom = null)
     {
         const string LOG_IDENT = "KeystrokeThemeManager::SaveCustomTheme";
 
@@ -219,6 +226,7 @@ internal static class KeystrokeThemeManager
             {
                 string folder = GetThemeFolder(theme.Name);
                 Directory.CreateDirectory(folder);
+                CopyThemeImages(imagesFrom, folder);
                 string partial = Path.Combine(folder, ThemeFileName + ".tmp");
                 File.WriteAllText(partial, theme.GetXml());
                 File.Move(partial, Path.Combine(folder, ThemeFileName), overwrite: true);
@@ -233,6 +241,21 @@ internal static class KeystrokeThemeManager
             NotifyThemeChanged();
         NotifyThemesChanged();
         return true;
+    }
+
+    private static void CopyThemeImages(string? source, string folder)
+    {
+        if (!Directory.Exists(source) || Path.GetFullPath(source).Equals(Path.GetFullPath(folder), StringComparison.OrdinalIgnoreCase))
+            return;
+        foreach (string file in Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories))
+        {
+            string relative = Path.GetRelativePath(source, file);
+            if (relative is ThemeFileName or LegacyFileName or ThemeFileName + ".tmp")
+                continue;
+            string target = Path.Combine(folder, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            File.Copy(file, target, overwrite: true);
+        }
     }
 
     public static bool DeleteCustomTheme(string name)
