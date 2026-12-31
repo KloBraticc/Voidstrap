@@ -1,0 +1,16 @@
+<linker>
+	<assembly fullname="Jint">
+		<attribute fullname="System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute">
+			<argument>ILLink</argument>
+			<argument>IL2026</argument>
+			<property name="Scope">module</property>
+		</attribute>
+	</assembly>
+	<assembly fullname="System.Management">
+		<attribute fullname="System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute">
+			<argument>ILLink</argument>
+			<argument>IL2026</argument>
+			<property name="Scope">module</property>
+		</attribute>
+	</assembly>
+</linker>

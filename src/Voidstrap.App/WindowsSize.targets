@@ -1,0 +1,30 @@
+<Project>
+	<PropertyGroup>
+		<TrimmedLibraries>;Azure.Core;Concentus;Concentus.Oggfile;ICSharpCode.SharpZipLib;Markdig;Microsoft.Bcl.AsyncInterfaces;Microsoft.Diagnostics.NETCore.Client;Microsoft.Diagnostics.Runtime;Microsoft.Extensions.Configuration.Abstractions;Microsoft.Extensions.DependencyInjection.Abstractions;Microsoft.Extensions.Diagnostics.Abstractions;Microsoft.Extensions.FileProviders.Abstractions;Microsoft.Extensions.Hosting.Abstractions;Microsoft.Extensions.Logging.Abstractions;Microsoft.Extensions.Options;Microsoft.Extensions.Primitives;Microsoft.ML.OnnxRuntime;Microsoft.Security.AntiSSRF;NAudio;NAudio.Core;NAudio.Midi;NAudio.Wasapi;NAudio.WinMM;Openize.Drako;SharpGen.Runtime.COM;System.ClientModel;System.Numerics.Tensors;Tomlyn;Vortice.D3DCompiler;Vortice.Direct2D1;Vortice.Direct3D11;Vortice.DirectComposition;Vortice.DirectX;Vortice.DXGI;Vortice.Mathematics;Vortice.MediaFoundation;ZstdSharp;</TrimmedLibraries>
+	</PropertyGroup>
+
+	<Target Name="FindTrimmedLibraries" DependsOnTargets="_ComputeManagedAssemblyToLink">
+		<PropertyGroup>
+			<TrimmedLibraryFolder>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'trimmed'))</TrimmedLibraryFolder>
+		</PropertyGroup>
+		<ItemGroup>
+			<TrimmedLibrary Include="@(ManagedAssemblyToLink)" Condition="$(TrimmedLibraries.Contains(';%(Filename);'))" TrimMode="link" TrimmerSingleWarn="false" />
+			<WholeLibrary Include="@(ManagedAssemblyToLink)" Exclude="@(TrimmedLibrary)" TrimMode="copy" TrimmerSingleWarn="true" RootMode="all" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="TrimLibraries" DependsOnTargets="FindTrimmedLibraries" Inputs="@(TrimmedLibrary);@(WholeLibrary);@(ReferencePath);$(MSBuildThisFileFullPath);$(MSBuildThisFileDirectory)WindowsTrim.xml" Outputs="$(TrimmedLibraryFolder)trimmed.stamp">
+		<RemoveDir Directories="$(TrimmedLibraryFolder)" />
+		<ILLink AssemblyPaths="@(TrimmedLibrary);@(WholeLibrary)" ReferenceAssemblyPaths="@(ReferencePath);$(MSBuildThisFileDirectory)..\..\external\WindowsSdkTrimmed\Microsoft.Windows.SDK.NET.dll" RootAssemblyNames="@(WholeLibrary)" OutputDirectory="$(TrimmedLibraryFolder)" SingleWarn="true" ExtraArgs="--link-attributes &quot;$(MSBuildThisFileDirectory)WindowsTrim.xml&quot;" NoWarn="IL2104;IL2121" TreatWarningsAsErrors="true" />
+		<Delete Files="@(WholeLibrary->'$(TrimmedLibraryFolder)%(Filename)%(Extension)')" />
+		<Touch Files="$(TrimmedLibraryFolder)trimmed.stamp" AlwaysCreate="true" />
+	</Target>
+
+	<Target Name="PublishTrimmedLibraries" AfterTargets="ILLink" DependsOnTargets="TrimLibraries" Condition="'$(Configuration)' == 'Release' And '$(PublishSingleFile)' == 'true'">
+		<ItemGroup>
+			<TrimmedFile Include="@(TrimmedLibrary->'$(TrimmedLibraryFolder)%(Filename)%(Extension)')" />
+			<ResolvedFileToPublish Remove="@(TrimmedLibrary)" />
+			<ResolvedFileToPublish Include="@(TrimmedFile)" Condition="Exists('%(Identity)')" />
+		</ItemGroup>
+	</Target>
+</Project>

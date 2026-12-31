@@ -398,6 +398,7 @@
 	</PropertyGroup>
 
 	<Import Project="Strings.targets" />
+	<Import Project="WindowsSize.targets" />
 
 	<ItemGroup>
 		<None Include="..\..\external\VoidRender\prebuilt\win-x64\voidrender.dll" Link="voidrender.dll" Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
