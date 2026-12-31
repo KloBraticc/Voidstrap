@@ -9,7 +9,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class ModExplorerPage : UiPage
 {
-    private const long MaxPreviewBytes = 32L * 1024 * 1024;
+    private const long MaxPreviewBytes = 128L * 1024 * 1024;
 
     private readonly ModExplorerViewModel _viewModel = new();
 
@@ -91,7 +91,10 @@ public partial class ModExplorerPage : UiPage
         StopPreview();
         _previewedPath = path;
         if (path == null)
+        {
+            Preview.ShowInfo(Strings.Ui_Misc2_SelectAnAssetToPreviewIt);
             return;
+        }
         CancellationTokenSource preview = _previewCts = new CancellationTokenSource();
         CancellationToken token = preview.Token;
         try

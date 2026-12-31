@@ -68,6 +68,26 @@ public static class AssetTypeDetector
                 IsImage = true
             };
         }
+        if (Match(0, new byte[4] { 82, 73, 70, 70 }) && Match(8, new byte[4] { 87, 65, 86, 69 }))
+        {
+            return new AssetTypeInfo
+            {
+                Type = "WAV audio",
+                Category = "Audio",
+                Extension = ".wav",
+                IsImage = false
+            };
+        }
+        if (Match(0, new byte[4] { 102, 76, 97, 67 }))
+        {
+            return new AssetTypeInfo
+            {
+                Type = "FLAC audio",
+                Category = "Audio",
+                Extension = ".flac",
+                IsImage = false
+            };
+        }
         if (Match(0, new byte[4] { 79, 103, 103, 83 }))
         {
             return new AssetTypeInfo

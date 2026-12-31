@@ -11567,13 +11567,25 @@ Washa RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Yaliyomo</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Aina hii ya faili haina onyesho la kukagua.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Faili hii ni tupu.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Baadhi ya maumbo hayakuweza kupakuliwa, kwa hiyo visanduku vinaonyeshwa badala yake.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Pembetatu: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Andika ili kujaribu fonti hii</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Herufi: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shader: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Data ghafi, inaonyesha {0} kati ya {1}</value>
   </data>
 </root>

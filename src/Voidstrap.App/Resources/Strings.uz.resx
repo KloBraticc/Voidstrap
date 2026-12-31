@@ -11573,13 +11573,25 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Tarkibi</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Bu turdagi faylni oldindan koʻrib boʻlmaydi.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Bu fayl boʻsh.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Ayrim shakllarni yuklab olib boʻlmadi, shuning uchun ularning oʻrniga qutilar koʻrsatilmoqda.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Uchburchaklar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Bu shriftni sinash uchun yozing</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Belgilar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Sheyderlar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Xom maʼlumot, {1} dan {0} koʻrsatilmoqda</value>
   </data>
 </root>

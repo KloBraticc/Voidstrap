@@ -11880,13 +11880,25 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>内容</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>この種類のファイルにはプレビューがありません。</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>このファイルは空です。</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>一部の形状をダウンロードできなかったため、代わりに箱を表示しています。</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>三角形: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>入力してこのフォントを試せます</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>文字数: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>シェーダー: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>生データ、{1} 中 {0} を表示しています</value>
   </data>
 </root>

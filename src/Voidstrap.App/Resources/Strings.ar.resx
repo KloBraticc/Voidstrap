@@ -11879,13 +11879,25 @@
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>المحتويات</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>لا تتوفر معاينة لهذا النوع من الملفات.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>هذا الملف فارغ.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>تعذّر تنزيل بعض الأشكال، لذلك تظهر مربعات بدلًا منها.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>المثلثات: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>اكتب لتجربة هذا الخط</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>الأحرف: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>المظللات: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>بيانات خام، يُعرض {0} من {1}</value>
   </data>
 </root>

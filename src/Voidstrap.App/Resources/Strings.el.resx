@@ -11573,13 +11573,25 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Περιεχόμενα</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Δεν υπάρχει προεπισκόπηση για αυτόν τον τύπο αρχείου.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Αυτό το αρχείο είναι κενό.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Δεν ήταν δυνατή η λήψη ορισμένων σχημάτων, γι' αυτό εμφανίζονται κουτιά στη θέση τους.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Τρίγωνα: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Πληκτρολογήστε για να δοκιμάσετε αυτή τη γραμματοσειρά</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Χαρακτήρες: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Σκιαστές: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Ακατέργαστα δεδομένα, εμφανίζονται {0} από {1}</value>
   </data>
 </root>

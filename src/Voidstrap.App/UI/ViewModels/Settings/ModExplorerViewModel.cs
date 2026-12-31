@@ -268,6 +268,7 @@ public sealed class ModExplorerViewModel : NotifyPropertyChangedViewModel, IDisp
         if (SelectedFile is not { } file || IsSkipped(file))
             return;
         string types = file.IsEditableImage ? "*.png;*.jpg;*.jpeg;*.bmp;*.webp;*.gif"
+            : file.Kind == RobloxFileKind.Font ? "*.ttf;*.otf;*.ttc"
             : file.Extension == ".ogg" ? "*.ogg;*.mp3;*.wav;*.flac;*.m4a;*.aac"
             : "*" + file.Extension;
         OpenFileDialog dialog = new() { Title = string.Format(Strings.Ui_SelectReplacementFor, file.Name), Filter = types + "|" + types + DialogTypes };

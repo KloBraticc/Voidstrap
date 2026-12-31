@@ -11878,13 +11878,25 @@ Activer RiShade ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Contenu</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ce type de fichier n'a pas d'aperçu.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ce fichier est vide.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Certaines formes n'ont pas pu être téléchargées, des boîtes s'affichent donc à la place.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triangles : {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Écrivez pour essayer cette police</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Caractères : {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shaders : {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Données brutes, {0} affichés sur {1}</value>
   </data>
 </root>

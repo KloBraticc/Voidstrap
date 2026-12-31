@@ -11879,13 +11879,25 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Sisältö</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Tälle tiedostotyypille ei ole esikatselua.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Tämä tiedosto on tyhjä.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Joitakin muotoja ei voitu ladata, joten niiden tilalla näytetään laatikoita.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Kolmiot: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Kokeile fonttia kirjoittamalla</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Merkit: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Varjostimet: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Raakadata, näytetään {0} / {1}</value>
   </data>
 </root>

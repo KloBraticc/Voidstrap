@@ -11574,13 +11574,25 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Содржина</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Овој тип датотека нема преглед.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Оваа датотека е празна.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Некои форми не можеа да се преземат, па наместо нив се прикажуваат кутии.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Триаголници: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Внесете текст за да го испробате фонтот</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Знаци: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Шејдери: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Необработени податоци, прикажани {0} од {1}</value>
   </data>
 </root>

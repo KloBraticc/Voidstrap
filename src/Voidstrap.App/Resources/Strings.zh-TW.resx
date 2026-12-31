@@ -11879,13 +11879,25 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>內容</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>這類檔案沒有預覽。</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>這個檔案是空的。</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>部分形狀無法下載，因此以方塊代替顯示。</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>三角形：{0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>輸入文字來試用這個字型</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>字元：{0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>著色器：{0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>原始資料，顯示 {1} 中的 {0}</value>
   </data>
 </root>

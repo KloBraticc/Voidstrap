@@ -11574,13 +11574,25 @@ Iespējot RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Saturs</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Šim faila tipam nav priekšskatījuma.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Šis fails ir tukšs.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Dažas formas neizdevās lejupielādēt, tāpēc to vietā tiek rādītas kastes.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trijstūri: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Rakstiet, lai izmēģinātu šo fontu</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Rakstzīmes: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Ēnotāji: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Neapstrādāti dati, rāda {0} no {1}</value>
   </data>
 </root>

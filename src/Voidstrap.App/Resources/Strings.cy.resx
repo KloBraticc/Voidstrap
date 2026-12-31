@@ -11573,13 +11573,25 @@ Galluogi RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Cynnwys</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Nid oes rhagolwg ar gyfer y math hwn o ffeil.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Mae'r ffeil hon yn wag.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Nid oedd modd lawrlwytho rhai siapiau, felly dangosir blychau yn eu lle.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trionglau: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Teipiwch i roi cynnig ar y ffont hwn</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Nodau: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Arlliwyddion: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Data crai, yn dangos {0} o {1}</value>
   </data>
 </root>

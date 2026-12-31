@@ -11878,13 +11878,25 @@ Aktivera RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Innehåll</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Den här filtypen har ingen förhandsvisning.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Den här filen är tom.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Vissa former kunde inte laddas ner, så lådor visas i stället.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trianglar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Skriv för att prova typsnittet</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Tecken: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shaders: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Rådata, visar {0} av {1}</value>
   </data>
 </root>

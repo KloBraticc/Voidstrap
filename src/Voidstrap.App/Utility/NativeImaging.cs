@@ -1,6 +1,4 @@
-using System;
 using System.Runtime.InteropServices;
-using System.Threading;
 
 namespace Voidstrap.Utility;
 
@@ -100,6 +98,9 @@ internal static partial class NativeImaging
         out nuint resultLength
     );
 
+    [LibraryImport(Library, EntryPoint = "vi_texture_decode")]
+    private static unsafe partial int TextureDecode(byte* data, nuint length, uint format, uint width, uint height, byte* pixels, nuint pixelsLength);
+
     [LibraryImport(Library, EntryPoint = "vi_free")]
     private static partial void Free(IntPtr pixels, nuint length);
 
@@ -113,7 +114,7 @@ internal static partial class NativeImaging
             int resolved;
             try
             {
-                resolved = Version() >= 7 ? StateReady : StateMissing;
+                resolved = Version() >= 8 ? StateReady : StateMissing;
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
@@ -180,6 +181,27 @@ internal static partial class NativeImaging
             if (picture != IntPtr.Zero)
                 DecodeClose(picture);
         }
+    }
+
+    public static unsafe bool TryDecodeBlocks(ReadOnlySpan<byte> bytes, BlockFormat format, int width, int height, out byte[] pixels)
+    {
+        const string LOG_IDENT = "NativeImaging::TryDecodeBlocks";
+        pixels = [];
+        long expected = (long)width * height * 4;
+        if (bytes.IsEmpty || width <= 0 || height <= 0 || expected > Array.MaxLength || !IsAvailable)
+            return false;
+        byte[] decoded = GC.AllocateUninitializedArray<byte>((int)expected);
+        int status;
+        fixed (byte* data = bytes)
+        fixed (byte* output = decoded)
+            status = TextureDecode(data, (nuint)bytes.Length, (uint)format, (uint)width, (uint)height, output, (nuint)decoded.Length);
+        if (status != StatusOk)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, $"A {format} texture could not be decoded, status {status}");
+            return false;
+        }
+        pixels = decoded;
+        return true;
     }
 
     public static unsafe bool TryResizeBgra(

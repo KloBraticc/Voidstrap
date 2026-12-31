@@ -11574,13 +11574,25 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Përmbajtja</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ky lloj skedari nuk ka shikim paraprak.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ky skedar është bosh.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Disa forma nuk u shkarkuan dot, prandaj në vend të tyre shfaqen kuti.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trekëndësha: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Shkruaj për të provuar këtë font</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Karaktere: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Hijezues: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Të dhëna të papërpunuara, shfaqen {0} nga {1}</value>
   </data>
 </root>

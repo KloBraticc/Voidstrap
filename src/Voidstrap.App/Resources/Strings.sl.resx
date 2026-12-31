@@ -11574,13 +11574,25 @@ Omogočim RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Vsebina</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ta vrsta datoteke nima predogleda.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ta datoteka je prazna.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Nekaterih oblik ni bilo mogoče prenesti, zato so namesto njih prikazane škatle.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trikotniki: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Vpišite besedilo in preizkusite to pisavo</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Znaki: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Senčilniki: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Neobdelani podatki, prikazano {0} od {1}</value>
   </data>
 </root>

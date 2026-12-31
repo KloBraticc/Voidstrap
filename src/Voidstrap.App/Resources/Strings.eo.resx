@@ -11573,13 +11573,25 @@ Ekzemplo:
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Enhavo</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ĉi tiu dosiertipo ne havas antaŭrigardon.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ĉi tiu dosiero estas malplena.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Iuj formoj ne povis esti elŝutitaj, do anstataŭe montriĝas skatoloj.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trianguloj: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Tajpu por provi ĉi tiun tiparon</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Signoj: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Ombrigiloj: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Krudaj datumoj, montriĝas {0} el {1}</value>
   </data>
 </root>

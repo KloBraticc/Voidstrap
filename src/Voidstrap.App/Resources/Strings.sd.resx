@@ -11574,13 +11574,25 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>مواد</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>هن قسم جي فائل جو ڪو به پيش نظارو ناهي.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>هي فائل خالي آهي.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>ڪجهه شڪليون ڊائون لوڊ نه ٿي سگهيون، تنهن ڪري انهن جي جاءِ تي دٻا ڏيکاريا ويا آهن.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ٽڪنڊا: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>هي فونٽ آزمائڻ لاءِ ٽائيپ ڪريو</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>اکر: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>شيڊر: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>ڪچو ڊيٽا، {1} مان {0} ڏيکاريو پيو وڃي</value>
   </data>
 </root>
