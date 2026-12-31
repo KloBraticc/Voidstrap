@@ -11906,4 +11906,13 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Ham veri, {1} içinden {0} gösteriliyor</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox duyuruları: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Görüntülenme: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Yanıt: {0}</value>
+  </data>
 </root>

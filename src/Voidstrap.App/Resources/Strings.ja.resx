@@ -11907,4 +11907,13 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>生データ、{1} 中 {0} を表示しています</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox のお知らせ: {0} 件</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>閲覧数: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>返信: {0}</value>
+  </data>
 </root>

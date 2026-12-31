@@ -197,7 +197,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,14,0" VerticalAlignment="Bottom" IsHitTestVisible="False">
-                            <TextBlock Text="{Binding CardTitle}"
+                            <TextBlock Text="{Binding Title}"
                                                        FontSize="17"
                                                        FontWeight="Bold"
                                                        MaxHeight="44"

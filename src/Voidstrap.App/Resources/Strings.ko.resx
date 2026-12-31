@@ -11907,4 +11907,13 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>원시 데이터, {1} 중 {0} 표시 중</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox 공지: {0}개</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>조회수: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>답글: {0}</value>
+  </data>
 </root>

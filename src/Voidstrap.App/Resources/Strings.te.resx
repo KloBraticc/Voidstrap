@@ -11600,4 +11600,13 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>ముడి డేటా, {1} లో {0} చూపబడుతోంది</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox ప్రకటనలు: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>వీక్షణలు: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>ప్రత్యుత్తరాలు: {0}</value>
+  </data>
 </root>

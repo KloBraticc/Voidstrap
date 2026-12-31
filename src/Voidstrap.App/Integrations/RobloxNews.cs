@@ -17,6 +17,12 @@ internal static class RobloxNews
 
     private const string TopicUrl = "https://devforum.roblox.com/t/";
 
+    private const string SummaryHeading = "Key Takeaways";
+
+    private static readonly Regex EmojiCode = new(":[a-z][a-z0-9_+-]*:", RegexOptions.CultureInvariant);
+
+    private static readonly Regex TopicTag = new("^topic-\\d+$", RegexOptions.CultureInvariant);
+
     private static readonly TimeSpan CacheAge = TimeSpan.FromMinutes(30);
 
     public sealed class NewsPost
@@ -50,6 +56,12 @@ internal static class RobloxNews
     public static string Image(string? imageUrl, int width) => DiskImageCache.Resolve(Thumbnail(imageUrl, width), "News");
 
     public static Task<List<NewsPost>> GetAllAsync(CancellationToken token) => GetAllAsync(CacheAge, token);
+
+    public static Task<List<NewsPost>> RefreshAllAsync(CancellationToken token)
+    {
+        GitHubCache.ForgetFailures();
+        return GetAllAsync(TimeSpan.Zero, token);
+    }
 
     public static async Task<List<NewsPost>> GetLatestSavedAsync(int count, CancellationToken token)
     {
@@ -98,17 +110,35 @@ internal static class RobloxNews
         };
     }
 
+    public static string DateLabel(DateTime created)
+    {
+        if (created == DateTime.MinValue)
+            return string.Empty;
+        DateTime local = created.ToLocalTime();
+        int days = (DateTime.Now.Date - local.Date).Days;
+        return days switch
+        {
+            <= 0 => Strings.Library_Today,
+            1 => Strings.Library_Yesterday,
+            < 7 => string.Format(CultureInfo.CurrentCulture, Strings.Stats_Ring_DaysAgo, days),
+            _ => local.ToString("D", CultureInfo.CurrentCulture),
+        };
+    }
+
+    private static string CleanText(string? text) =>
+        Regex.Replace(EmojiCode.Replace(WebUtility.HtmlDecode(text ?? string.Empty), " "), "\\s+", " ").Trim();
+
     private static string CleanTitle(string? title)
     {
-        string value = (title ?? string.Empty).Trim();
+        string value = CleanText(title);
         return value.Length <= 90 ? value : value[..89].TrimEnd() + "...";
     }
 
     private static string CleanSummary(string? excerpt)
     {
-        string value = (excerpt ?? string.Empty).Replace('\n', ' ').Replace('\r', ' ').Trim();
-        while (value.Contains("  ", StringComparison.Ordinal))
-            value = value.Replace("  ", " ", StringComparison.Ordinal);
+        string value = CleanText(excerpt);
+        if (value.StartsWith(SummaryHeading, StringComparison.OrdinalIgnoreCase))
+            value = value[SummaryHeading.Length..].TrimStart(' ', ':');
         return value.Length <= 150 ? value : value[..149].TrimEnd() + "...";
     }
 
@@ -126,11 +156,11 @@ internal static class RobloxNews
 
     private static string ResolveTag(List<JsonElement>? tags)
     {
-        string? tag = tags?.Select(TagName).FirstOrDefault(entry => !string.IsNullOrWhiteSpace(entry) && !entry.Equals("featured", StringComparison.OrdinalIgnoreCase));
+        string? tag = tags?.Select(TagName).FirstOrDefault(entry => !string.IsNullOrWhiteSpace(entry) && !entry.Equals("featured", StringComparison.OrdinalIgnoreCase) && !TopicTag.IsMatch(entry));
         if (string.IsNullOrWhiteSpace(tag))
             return string.Empty;
         string[] words = tag.Replace('-', ' ').Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        return string.Join(' ', words.Select(word => Acronyms.Contains(word, StringComparer.OrdinalIgnoreCase)
+        return string.Join(' ', words.Select(word => word.Equals("apis", StringComparison.OrdinalIgnoreCase) ? "APIs" : Acronyms.Contains(word, StringComparer.OrdinalIgnoreCase)
             ? word.ToUpperInvariant()
             : char.ToUpper(word[0], CultureInfo.InvariantCulture) + word[1..]));
     }

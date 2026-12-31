@@ -11600,4 +11600,13 @@ Galluogi RiShade?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Data crai, yn dangos {0} o {1}</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Cyhoeddiadau Roblox: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Wedi'i weld: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Atebion: {0}</value>
+  </data>
 </root>

@@ -11601,4 +11601,13 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Sonraí amha, {0} as {1} á thaispeáint</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Fógraí Roblox: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Amharcanna: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Freagraí: {0}</value>
+  </data>
 </root>

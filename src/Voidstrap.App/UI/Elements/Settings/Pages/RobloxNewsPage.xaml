@@ -27,6 +27,11 @@ xmlns:resources="clr-namespace:Voidstrap.Resources"
                        FontSize="12.5"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <ui:ProgressRing Width="16"
+                                 Height="16"
+                                 Margin="0,0,10,0"
+                                 IsIndeterminate="True"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                 <ui:Button Content="{resources:Loc ContextMenu_ServerBrowser_Refresh}"
                            Icon="ArrowSync24"
                            Appearance="Secondary"
@@ -43,11 +48,29 @@ xmlns:resources="clr-namespace:Voidstrap.Resources"
         <TextBlock Grid.Row="1"
                    Text="{resources:Loc Ui_Misc2_LoadingTheLatestRobloxAnnouncements}"
                    FontSize="14"
-                   Margin="0,26,0,0"
+                   Margin="0,48,28,0"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Top"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                   Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                   Visibility="{Binding ShowLoading, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+        <StackPanel Grid.Row="1"
+                    Margin="0,48,28,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Visibility="{Binding ShowError, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ui:SymbolIcon Symbol="News24"
+                           FontSize="40"
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+            <TextBlock Text="{resources:Loc Ui_AnnouncementsUnreachable}"
+                       Margin="0,10,0,0"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+        </StackPanel>
 
         <ui:DynamicScrollViewer Grid.Row="1"
                                 VerticalScrollBarVisibility="Auto"
@@ -78,6 +101,19 @@ xmlns:resources="clr-namespace:Voidstrap.Resources"
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
+                                <Border Width="178"
+                                        Height="104"
+                                        Margin="10"
+                                        CornerRadius="8"
+                                        Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                        Visibility="{Binding HasImage, Converter={StaticResource InvertBoolToVis}}">
+                                    <ui:SymbolIcon Symbol="News24"
+                                                   FontSize="26"
+                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                </Border>
+
                                 <Border x:Name="PostImageHost"
                                         Width="178"
                                         Height="104"
@@ -93,12 +129,6 @@ xmlns:resources="clr-namespace:Voidstrap.Resources"
                                             </ImageBrush.RelativeTransform>
                                         </ImageBrush>
                                     </Border.Background>
-                                    <ui:SymbolIcon Symbol="News24"
-                                                   FontSize="26"
-                                                   Opacity="0.3"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center"
-                                                   Visibility="{Binding HasImage, Converter={StaticResource InvertBoolToVis}}"/>
                                 </Border>
 
                                 <ui:ProgressRing Width="24"
@@ -128,7 +158,7 @@ xmlns:resources="clr-namespace:Voidstrap.Resources"
                                                    FontWeight="SemiBold"
                                                    Margin="8,0,0,0"
                                                    VerticalAlignment="Center"
-                                                   Foreground="{StaticResource AccentColorSecondaryBrush}"/>
+                                                   Foreground="{DynamicResource SystemAccentColorSecondaryBrush}"/>
                                     </StackPanel>
                                     <TextBlock Text="{Binding Title}"
                                                FontSize="15.5"
@@ -159,7 +189,7 @@ xmlns:resources="clr-namespace:Voidstrap.Resources"
                                         VerticalAlignment="Center">
                                     <ui:SymbolIcon Symbol="ArrowRight24"
                                                    FontSize="10"
-                                                   Foreground="White"
+                                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                    HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"/>
                                 </Border>
@@ -167,7 +197,7 @@ xmlns:resources="clr-namespace:Voidstrap.Resources"
                         </Border>
                         <DataTemplate.Triggers>
                             <Trigger SourceName="PostRow" Property="IsMouseOver" Value="True">
-                                <Setter TargetName="PostRow" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                <Setter TargetName="PostRow" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
                             </Trigger>
                             <EventTrigger SourceName="PostRow" RoutedEvent="Border.MouseEnter">
                                 <BeginStoryboard>

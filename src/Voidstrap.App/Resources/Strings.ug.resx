@@ -11600,4 +11600,13 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>خام سانلىق مەلۇمات، {1} دىن {0} كۆرسىتىلىۋاتىدۇ</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox ئۇقتۇرۇشلىرى: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>كۆرۈلۈشى: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>جاۋابلار: {0}</value>
+  </data>
 </root>

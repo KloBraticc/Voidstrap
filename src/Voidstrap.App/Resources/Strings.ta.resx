@@ -11600,4 +11600,13 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>மூலத் தரவு, {1} இல் {0} காட்டப்படுகிறது</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox அறிவிப்புகள்: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>பார்வைகள்: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>பதில்கள்: {0}</value>
+  </data>
 </root>

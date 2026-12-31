@@ -11601,4 +11601,13 @@ Gufungura RiShade?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Amakuru y'umwimerere, herekanwa {0} kuri {1}</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Amatangazo ya Roblox: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Ababirebye: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Ibisubizo: {0}</value>
+  </data>
 </root>

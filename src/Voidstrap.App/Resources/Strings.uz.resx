@@ -11600,4 +11600,13 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Xom maʼlumot, {1} dan {0} koʻrsatilmoqda</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox eʼlonlari: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Koʻrishlar: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Javoblar: {0}</value>
+  </data>
 </root>

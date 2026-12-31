@@ -11601,4 +11601,13 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>ಕಚ್ಚಾ ಡೇಟಾ, {1} ರಲ್ಲಿ {0} ತೋರಿಸಲಾಗುತ್ತಿದೆ</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox ಪ್ರಕಟಣೆಗಳು: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>ವೀಕ್ಷಣೆಗಳು: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>ಪ್ರತ್ಯುತ್ತರಗಳು: {0}</value>
+  </data>
 </root>

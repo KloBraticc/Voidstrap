@@ -12,7 +12,7 @@ using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.ViewModels.Settings
 {
-    internal sealed class RobloxNewsEntry
+    internal sealed record RobloxNewsEntry
     {
         public long Id { get; init; }
 
@@ -26,41 +26,18 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         public string? ImageUrl { get; init; }
 
-        public int Views { get; init; }
+        public string DateLabel { get; init; } = string.Empty;
 
-        public int Replies { get; init; }
-
-        public DateTime Created { get; init; }
+        public string StatsLabel { get; init; } = string.Empty;
 
         public bool HasImage => !string.IsNullOrEmpty(ImageUrl);
 
         public Visibility TagVisibility => string.IsNullOrEmpty(Tag) ? Visibility.Collapsed : Visibility.Visible;
 
-        public string DateLabel
+        public static string BuildStats(int views, int replies)
         {
-            get
-            {
-                if (Created == DateTime.MinValue)
-                    return string.Empty;
-                DateTime local = Created.ToLocalTime();
-                double days = Math.Floor((DateTime.Now.Date - local.Date).TotalDays);
-                if (days <= 0)
-                    return "Today";
-                if (days == 1)
-                    return "Yesterday";
-                if (days < 7)
-                    return $"{days:0} days ago";
-                return local.ToString("MMMM d, yyyy", CultureInfo.CurrentCulture);
-            }
-        }
-
-        public string StatsLabel
-        {
-            get
-            {
-                string views = Format(Views) + (Views == 1 ? " view" : " views");
-                return Replies > 0 ? views + "  •  " + Format(Replies) + (Replies == 1 ? " reply" : " replies") : views;
-            }
+            string label = string.Format(CultureInfo.CurrentCulture, Strings.Ui_RobloxNews_Views, Format(views));
+            return replies > 0 ? label + "  •  " + string.Format(CultureInfo.CurrentCulture, Strings.Ui_RobloxNews_Replies, Format(replies)) : label;
         }
 
         private static string Format(int value)
@@ -74,7 +51,8 @@ namespace Voidstrap.UI.ViewModels.Settings
     internal sealed class RobloxNewsViewModel : NotifyPropertyChangedViewModel
     {
         private readonly ObservableCollection<RobloxNewsEntry> _posts = new();
-        private bool _isLoading = true;
+        private bool _isLoading;
+        private bool _hasLoaded;
         private string _status = string.Empty;
 
         public RobloxNewsViewModel()
@@ -95,10 +73,21 @@ namespace Voidstrap.UI.ViewModels.Settings
         public bool IsLoading
         {
             get => _isLoading;
-            private set { _isLoading = value; OnPropertyChanged(nameof(IsLoading)); OnPropertyChanged(nameof(HasPosts)); }
+            private set
+            {
+                _isLoading = value;
+                OnPropertyChanged(nameof(IsLoading));
+                OnPropertyChanged(nameof(HasPosts));
+                OnPropertyChanged(nameof(ShowLoading));
+                OnPropertyChanged(nameof(ShowError));
+            }
         }
 
-        public bool HasPosts => !_isLoading && _posts.Count > 0;
+        public bool HasPosts => _posts.Count > 0;
+
+        public bool ShowLoading => _isLoading && _posts.Count == 0;
+
+        public bool ShowError => _hasLoaded && !_isLoading && _posts.Count == 0;
 
         public string Status
         {
@@ -108,44 +97,49 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         public async Task LoadAsync(bool force)
         {
-            if (_posts.Count > 0 && !force)
+            const string LOG_IDENT = "RobloxNewsViewModel::LoadAsync";
+            if (_isLoading)
                 return;
 
-            IsLoading = _posts.Count == 0;
+            IsLoading = true;
             try
             {
-                List<RobloxNews.NewsPost> source = await RobloxNews.GetAllAsync(CancellationToken.None).ConfigureAwait(true);
-                List<RobloxNewsEntry> entries = source.Select(post => new RobloxNewsEntry
-                {
-                    Id = post.Id,
-                    Title = post.Title,
-                    Summary = post.Summary,
-                    Url = post.Url,
-                    Tag = post.Tag,
-                    ImageUrl = string.IsNullOrEmpty(post.ImageUrl) ? null : RobloxNews.Image(post.ImageUrl, 420),
-                    Views = post.Views,
-                    Replies = post.Replies,
-                    Created = post.Created
-                }).ToList();
-
-                _posts.Clear();
-                foreach (RobloxNewsEntry entry in entries)
-                    _posts.Add(entry);
-
-                Status = entries.Count == 0
-                    ? "No announcements could be loaded right now."
-                    : entries.Count + (entries.Count == 1 ? " announcement" : " announcements") + " from the Roblox announcements feed";
+                List<RobloxNews.NewsPost> source = force
+                    ? await RobloxNews.RefreshAllAsync(CancellationToken.None).ConfigureAwait(true)
+                    : await RobloxNews.GetAllAsync(CancellationToken.None).ConfigureAwait(true);
+                if (source.Count > 0)
+                    Show(source);
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("RobloxNewsViewModel::LoadAsync", ex);
-                Status = Strings.Ui_AnnouncementsUnreachable;
+                App.Logger.WriteException(LOG_IDENT, ex);
             }
             finally
             {
+                _hasLoaded = true;
                 IsLoading = false;
-                OnPropertyChanged(nameof(HasPosts));
             }
+        }
+
+        private void Show(List<RobloxNews.NewsPost> source)
+        {
+            List<RobloxNewsEntry> entries = source.Select(post => new RobloxNewsEntry
+            {
+                Id = post.Id,
+                Title = post.Title,
+                Summary = post.Summary,
+                Url = post.Url,
+                Tag = post.Tag,
+                ImageUrl = string.IsNullOrEmpty(post.ImageUrl) ? null : RobloxNews.Image(post.ImageUrl, 420),
+                DateLabel = RobloxNews.DateLabel(post.Created),
+                StatsLabel = RobloxNewsEntry.BuildStats(post.Views, post.Replies)
+            }).ToList();
+            Status = string.Format(CultureInfo.CurrentCulture, Strings.Ui_RobloxNews_Count, entries.Count);
+            if (_posts.SequenceEqual(entries))
+                return;
+            _posts.Clear();
+            foreach (RobloxNewsEntry entry in entries)
+                _posts.Add(entry);
         }
 
         private static void OpenPost(RobloxNewsEntry? entry)

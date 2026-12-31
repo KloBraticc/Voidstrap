@@ -11598,4 +11598,13 @@ Vula i-RiShade?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Idatha ekrwada, kuboniswa i-{0} kwi-{1}</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Izaziso zeRoblox: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Ukubukelwa: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Iimpendulo: {0}</value>
+  </data>
 </root>

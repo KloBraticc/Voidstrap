@@ -11601,4 +11601,13 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Өңделмеген деректер, {1} ішінен {0} көрсетілуде</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox хабарландырулары: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Қаралым: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Жауаптар: {0}</value>
+  </data>
 </root>

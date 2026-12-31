@@ -11601,4 +11601,13 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Необработени податоци, прикажани {0} од {1}</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Објави од Roblox: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Прегледи: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Одговори: {0}</value>
+  </data>
 </root>

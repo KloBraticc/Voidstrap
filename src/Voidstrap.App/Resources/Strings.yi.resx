@@ -11600,4 +11600,13 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>רויע דאַטן, געוויזן {0} פֿון {1}</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox מודעות: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>געזען: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>ענטפערס: {0}</value>
+  </data>
 </root>

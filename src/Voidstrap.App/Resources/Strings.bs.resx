@@ -11600,4 +11600,13 @@ Omogućiti RiShade?</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>Sirovi podaci, prikazano {0} od {1}</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox obavijesti: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>Pregledi: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>Odgovori: {0}</value>
+  </data>
 </root>

@@ -349,37 +349,7 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public Visibility TagVisibility => string.IsNullOrEmpty(Tag) ? Visibility.Collapsed : Visibility.Visible;
 
-        public string CardTitle
-        {
-            get
-            {
-                string value = Title.Trim();
-                if (value.Length <= 44)
-                    return value;
-                int cut = value.LastIndexOf(' ', 43);
-                if (cut < 24)
-                    cut = 43;
-                return value[..cut].TrimEnd(' ', ',', ':', ';');
-            }
-        }
-
-        public string DateLabel
-        {
-            get
-            {
-                if (Created == DateTime.MinValue)
-                    return "roblox announcement";
-                DateTime local = Created.ToLocalTime();
-                double days = Math.Floor((DateTime.Now.Date - local.Date).TotalDays);
-                if (days <= 0)
-                    return "today";
-                if (days == 1)
-                    return "yesterday";
-                if (days < 7)
-                    return $"{days:0} days ago";
-                return local.ToString("MMMM d, yyyy").ToLowerInvariant();
-            }
-        }
+        public string DateLabel => Created == DateTime.MinValue ? Strings.Ui_Misc2_RobloxNews : RobloxNews.DateLabel(Created);
     }
 
     internal sealed class CatalogItemEntry

@@ -11600,4 +11600,13 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Preview.RawData" xml:space="preserve">
     <value>خام ڈیٹا، {1} میں سے {0} دکھایا جا رہا ہے</value>
   </data>
+  <data name="Ui.RobloxNews.Count" xml:space="preserve">
+    <value>Roblox کے اعلانات: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Views" xml:space="preserve">
+    <value>ملاحظات: {0}</value>
+  </data>
+  <data name="Ui.RobloxNews.Replies" xml:space="preserve">
+    <value>جوابات: {0}</value>
+  </data>
 </root>
