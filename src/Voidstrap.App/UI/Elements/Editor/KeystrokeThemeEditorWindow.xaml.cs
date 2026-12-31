@@ -4,6 +4,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.UI.Elements.Base;
+using Voidstrap.UI.Elements.Dialogs;
 
 namespace Voidstrap.UI.Elements.Editor;
 
@@ -11,11 +12,12 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
 {
     private const string ImageFilter = "Image Files (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp|All Files (*.*)|*.*";
 
-    private readonly string _themeName;
-    private readonly string _themeDirectory;
-    private readonly bool _selectOnSave;
+    private string _themeName;
+    private string _themeDirectory;
+    private bool _selectOnSave;
     private readonly DispatcherTimer _compileTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private string _savedCode;
+    private bool _deleted;
 
     public KeystrokeThemeEditorWindow(string themeName)
     {
@@ -28,8 +30,8 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
         _themeDirectory = KeystrokeThemeManager.GetThemeFolder(_themeName);
         _savedCode = KeystrokeThemeLook.Apply(theme.GetXml(), KeystrokeThemeLook.For(theme.Name));
 
-        Title = $"{Strings.Ui_Keystrokes_Editor_Title}: {_themeName}";
-        TitleBarControl.Title = Title;
+        UpdateThemeHeading();
+        UpdateThemeActions();
         ReferenceView.Text = KeystrokeXmlTemplates.Reference;
         CodeEditor.Text = _savedCode;
 
@@ -52,6 +54,13 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
         CodeEditor.TextChanged -= OnCodeEditorTextChanged;
         CodeEditor.TextArea.Caret.PositionChanged -= OnCaretPositionChanged;
         TryPad.View.Dispose();
+    }
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        if (Owner is { Topmost: true })
+            Topmost = true;
+        base.OnSourceInitialized(e);
     }
 
     private void OnCodeEditorTextChanged(object? sender, EventArgs e)
@@ -138,6 +147,20 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
 
     private void EditorSettings_Click(object sender, RoutedEventArgs e) => new EditorSettingsWindow().ShowOwnedDialog();
 
+    private void UpdateThemeHeading()
+    {
+        Title = $"{Strings.Ui_Keystrokes_Editor_Title}: {_themeName}";
+        TitleBarControl.Title = Title;
+        EditorThemeNameText.Text = _themeName;
+    }
+
+    private void UpdateThemeActions()
+    {
+        bool custom = KeystrokeThemeManager.IsCustom(_themeName);
+        DeleteThemeButton.IsEnabled = custom;
+        DeleteThemeMenuItem.IsEnabled = custom;
+    }
+
     private bool SaveCode()
     {
         string code = CodeEditor.Text;
@@ -147,6 +170,9 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
         KeystrokeThemeLook.Store(_themeName, new());
         if (_selectOnSave)
             KeystrokeThemeManager.ActivateTheme(_themeName);
+        else
+            KeystrokeThemeManager.NotifyThemeChanged();
+        UpdateThemeActions();
         return true;
     }
 
@@ -162,8 +188,74 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
 
     private void OnSaveClicked(object sender, RoutedEventArgs e) => TrySave();
 
+    private void OnSaveAsClicked(object sender, RoutedEventArgs e)
+    {
+        if (CompileNow() is { } error && Frontend.ShowMessageBox(error, MessageBoxImage.Warning, MessageBoxButton.OKCancel) != MessageBoxResult.OK)
+            return;
+        if (PromptSaveAsName() is { } name)
+            SaveAs(name);
+    }
+
+    private string? PromptSaveAsName()
+    {
+        string initial = KeystrokeThemeManager.GetUniqueName(_themeName);
+        while (true)
+        {
+            TextInputDialog dialog = new(Strings.SettingsProfiles_Name, initial)
+            {
+                Title = Strings.Ui_Keystrokes_Editor_SaveAs,
+                MaxLength = 80,
+            };
+            dialog.ShowOwnedDialog();
+            if (!dialog.Confirmed)
+                return null;
+            string name = dialog.Value.Trim();
+            if (KeystrokeThemeManager.FindNameError(name) is not { } error)
+                return name;
+            Frontend.ShowMessageBox(error, MessageBoxImage.Warning);
+            initial = name;
+        }
+    }
+
+    private void SaveAs(string name)
+    {
+        string code = CodeEditor.Text;
+        if (!KeystrokeThemeManager.SaveCustomTheme(new KeystrokeTheme { Name = name, XmlSource = code }, _themeDirectory))
+        {
+            Frontend.ShowMessageBox(Strings.Ui_Keystrokes_AddTheme_ErrorSaveFailed, MessageBoxImage.Hand);
+            return;
+        }
+        KeystrokeThemeLook.Store(name, new());
+        _themeName = name;
+        _themeDirectory = KeystrokeThemeManager.GetThemeFolder(name);
+        _selectOnSave = false;
+        _savedCode = code;
+        UpdateThemeHeading();
+        UpdateThemeActions();
+        KeystrokeThemeManager.ActivateTheme(name);
+        CompileNow();
+    }
+
+    private void OnDeleteClicked(object sender, RoutedEventArgs e)
+    {
+        if (!KeystrokeThemeManager.IsCustom(_themeName))
+            return;
+        string prompt = string.Format(Strings.Ui_Keystrokes_DeleteConfirm, _themeName);
+        if (Frontend.ShowMessageBox(prompt, MessageBoxImage.Question, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+            return;
+        if (!KeystrokeThemeManager.DeleteCustomTheme(_themeName))
+        {
+            Frontend.ShowMessageBox(Strings.Ui_Keystrokes_Editor_DeleteFailed, MessageBoxImage.Hand);
+            return;
+        }
+        _deleted = true;
+        Close();
+    }
+
     private void OnWindowClosing(object? sender, CancelEventArgs e)
     {
+        if (_deleted)
+            return;
         if (CodeEditor.Text == _savedCode)
             return;
         MessageBoxResult answer = Frontend.ShowMessageBox(Strings.Ui_Keystrokes_Editor_UnsavedPrompt, MessageBoxImage.Question, MessageBoxButton.YesNoCancel);

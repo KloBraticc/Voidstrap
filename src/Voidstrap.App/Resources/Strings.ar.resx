@@ -6660,6 +6660,18 @@
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>محرر موضوع ضربات المفاتيح</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>الخصائص</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>اختر مفتاحًا أو عنصرًا، ثم عدّل خصائصه.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>حفظ باسم</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>فشل في حذف السمة.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>ضوابط الموضوع</value>
   </data>
@@ -10942,6 +10954,9 @@
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>إظهار أو إخفاء ضغطات المفاتيح</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>إعادة تعيين إحصائيات ضغطات المفاتيح</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>إظهار أو إخفاء Music Island</value>

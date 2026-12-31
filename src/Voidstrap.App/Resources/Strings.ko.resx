@@ -6660,6 +6660,18 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>키 입력 테마 편집기</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>속성</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>키 또는 요소를 선택한 다음 속성을 편집하십시오.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>다른 이름으로 저장</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>테마를 삭제하지 못했습니다.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>테마 컨트롤</value>
   </data>
@@ -10943,6 +10955,9 @@ RiShade를 사용하시겠습니까?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>키 입력 표시 또는 숨기기</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>키 입력 통계 초기화</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island 표시 또는 숨기기</value>

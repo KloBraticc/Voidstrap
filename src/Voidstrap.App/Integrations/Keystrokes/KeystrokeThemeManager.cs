@@ -115,6 +115,8 @@ internal static class KeystrokeThemeManager
 
     public static event Action? ActiveThemeChanged;
 
+    public static event Action? ThemesChanged;
+
     public static IReadOnlyList<KeystrokeTheme> GetBuiltInThemes() => BuiltIns;
 
     public static IReadOnlyList<string> GetCustomThemeNames()
@@ -151,6 +153,13 @@ internal static class KeystrokeThemeManager
         !string.IsNullOrWhiteSpace(name)
         && name[^1] is not (' ' or '.')
         && PathValidator.IsFileNameValid(name) == PathValidator.ValidationResult.Ok;
+
+    public static string? FindNameError(string name) =>
+        name.Length == 0 ? Strings.Ui_Keystrokes_AddTheme_ErrorEmpty
+        : name.EndsWith('.') ? Strings.Ui_Keystrokes_AddTheme_ErrorWindowsReserved
+        : !IsValidName(name) ? Strings.Ui_Keystrokes_AddTheme_ErrorInvalid
+        : GetAllThemeNames().Contains(name, StringComparer.OrdinalIgnoreCase) ? Strings.Ui_Keystrokes_AddTheme_ErrorExists
+        : null;
 
     public static string GetUniqueName(string name)
     {
@@ -195,6 +204,8 @@ internal static class KeystrokeThemeManager
         ActiveThemeChanged?.Invoke();
     }
 
+    public static void NotifyThemesChanged() => ThemesChanged?.Invoke();
+
     public static void ActivateTheme(string name)
     {
         App.Settings.Prop.KeystrokesThemeName = name;
@@ -202,7 +213,7 @@ internal static class KeystrokeThemeManager
         NotifyThemeChanged();
     }
 
-    public static bool SaveCustomTheme(KeystrokeTheme theme)
+    public static bool SaveCustomTheme(KeystrokeTheme theme, string? imagesFrom = null)
     {
         const string LOG_IDENT = "KeystrokeThemeManager::SaveCustomTheme";
 
@@ -215,6 +226,7 @@ internal static class KeystrokeThemeManager
             {
                 string folder = GetThemeFolder(theme.Name);
                 Directory.CreateDirectory(folder);
+                CopyThemeImages(imagesFrom, folder);
                 string partial = Path.Combine(folder, ThemeFileName + ".tmp");
                 File.WriteAllText(partial, theme.GetXml());
                 File.Move(partial, Path.Combine(folder, ThemeFileName), overwrite: true);
@@ -227,7 +239,23 @@ internal static class KeystrokeThemeManager
         }
         if (IsActive(theme.Name))
             NotifyThemeChanged();
+        NotifyThemesChanged();
         return true;
+    }
+
+    private static void CopyThemeImages(string? source, string folder)
+    {
+        if (!Directory.Exists(source) || Path.GetFullPath(source).Equals(Path.GetFullPath(folder), StringComparison.OrdinalIgnoreCase))
+            return;
+        foreach (string file in Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories))
+        {
+            string relative = Path.GetRelativePath(source, file);
+            if (relative is ThemeFileName or LegacyFileName or ThemeFileName + ".tmp")
+                continue;
+            string target = Path.Combine(folder, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            File.Copy(file, target, overwrite: true);
+        }
     }
 
     public static bool DeleteCustomTheme(string name)
@@ -252,6 +280,7 @@ internal static class KeystrokeThemeManager
         KeystrokeThemeLook.Store(name, new());
         if (IsActive(name))
             ActivateTheme(DefaultThemeName);
+        NotifyThemesChanged();
         return true;
     }
 
@@ -280,6 +309,7 @@ internal static class KeystrokeThemeManager
         KeystrokeThemeLook.Store(newName, look);
         if (IsActive(oldName))
             ActivateTheme(newName);
+        NotifyThemesChanged();
         return true;
     }
 
@@ -342,6 +372,7 @@ internal static class KeystrokeThemeManager
             }
         }
         importedName = name;
+        NotifyThemesChanged();
         return true;
     }
 

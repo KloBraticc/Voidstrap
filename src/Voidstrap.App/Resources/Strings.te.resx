@@ -6354,6 +6354,18 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>కీస్ట్రోక్స్ థీమ్ ఎడిటర్</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>లక్షణాలు</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>ఒక కీ లేదా మూలకాన్ని ఎంచుకుని, దాని లక్షణాలను సవరించండి.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>ఇలా సేవ్ చేయండి</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>థీమ్ను తొలగించడంలో విఫలమైంది.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>థీమ్ నియంత్రణలు</value>
   </data>
@@ -10636,6 +10648,9 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>నొక్కిన కీలను చూపించు లేదా దాచు</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>కీస్ట్రోక్ గణాంకాలను రీసెట్ చేయండి</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Islandను చూపించు లేదా దాచు</value>

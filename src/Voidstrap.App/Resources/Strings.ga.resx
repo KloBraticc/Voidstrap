@@ -6354,6 +6354,18 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Eagarthóir Téama Keystrokes</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Airíonna</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Roghnaigh eochair nó eilimint, ansin cuir a hairíonna in eagar.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Sábháil mar</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Theip ar scriosadh an téama.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Rialuithe Téama</value>
   </data>
@@ -10637,6 +10649,9 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Taispeáin nó folaigh eochairbhuillí</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Athshocraigh staitisticí eochairbhuillí</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Taispeáin nó folaigh Music Island</value>

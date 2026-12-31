@@ -6660,6 +6660,18 @@ Virhe: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Näppäinpainallusten teemaeditori</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Ominaisuudet</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Valitse näppäin tai elementti ja muokkaa sen ominaisuuksia.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Tallenna nimellä</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Teeman poistaminen epäonnistui.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Teeman säätimet</value>
   </data>
@@ -10942,6 +10954,9 @@ Otetaanko RiShade käyttöön?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Näytä tai piilota näppäinpainallukset</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Nollaa näppäinpainallusten tilastot</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Näytä tai piilota Music Island</value>

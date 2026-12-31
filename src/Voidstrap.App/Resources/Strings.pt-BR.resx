@@ -6660,6 +6660,18 @@ Erro: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Editor de temas de teclas</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Propriedades</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Escolha uma tecla ou um elemento e edite as propriedades.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Salvar como</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Falha ao excluir o tema.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Controles de tema</value>
   </data>
@@ -10943,6 +10955,9 @@ Ativar o RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Mostrar ou ocultar as teclas pressionadas</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Redefinir as estatísticas de teclas</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Mostrar ou ocultar o Music Island</value>

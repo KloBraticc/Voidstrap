@@ -6348,6 +6348,18 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Editan Jigon Maɓalli</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Siffofi</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Zaɓi maɓalli ko abu, sannan ka gyara siffofinsa.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Ajiye azaman</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>An kasa share jigon.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Gudanar da Jigo</value>
   </data>
@@ -10631,6 +10643,9 @@ A kunna RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Nuna ko ɓoye maɓallan maɓalli</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Sake saita ƙididdigar maɓallai</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Nuna ko ɓoye Music Island</value>

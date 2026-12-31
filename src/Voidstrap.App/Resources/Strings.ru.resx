@@ -6660,6 +6660,18 @@ Voidstrap не смог записать в папку рабочего стол
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Редактор тем нажатий клавиш</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Свойства</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Выберите клавишу или элемент, затем измените его свойства.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Сохранить как</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Не удалось удалить тему.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Элементы управления темой</value>
   </data>
@@ -10943,6 +10955,9 @@ Voidstrap блокирует программы, другие папки и Ва
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Показать или скрыть нажатия клавиш</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Сбросить статистику нажатий клавиш</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Показать или скрыть Music Island</value>

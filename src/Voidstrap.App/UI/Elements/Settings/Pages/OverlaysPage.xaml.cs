@@ -1,6 +1,8 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
+using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.UI.Elements.ContextMenu;
 using Wpf.Ui.Controls;
@@ -67,6 +69,10 @@ public partial class OverlaysPage : UiPage, ISubPageHost
         DataContext ??= new ModsViewModel();
         CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairSettingsChanged;
         CrosshairPresetStore.Instance.SettingsChanged += OnCrosshairSettingsChanged;
+        KeystrokeThemeManager.ActiveThemeChanged -= OnKeystrokeThemeChanged;
+        KeystrokeThemeManager.ActiveThemeChanged += OnKeystrokeThemeChanged;
+        KeystrokeThemeManager.ThemesChanged -= OnKeystrokeThemeChanged;
+        KeystrokeThemeManager.ThemesChanged += OnKeystrokeThemeChanged;
         if (DataContext is ModsViewModel crosshairViewModel && !crosshairViewModel.IsApplyingCrosshair)
             crosshairViewModel.ReloadCrosshairFromSettings();
         _keystrokes.Refresh();
@@ -143,6 +149,8 @@ public partial class OverlaysPage : UiPage, ISubPageHost
     private void OnOverlaysPageUnloaded(object sender, RoutedEventArgs e)
     {
         CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairSettingsChanged;
+        KeystrokeThemeManager.ActiveThemeChanged -= OnKeystrokeThemeChanged;
+        KeystrokeThemeManager.ThemesChanged -= OnKeystrokeThemeChanged;
         _keystrokes.PropertyChanged -= OnKeystrokesChanged;
         _clipper.Deactivate();
         ClipperInlineSettings.KeybindRequested -= OnClipperKeybindRequested;
@@ -163,6 +171,32 @@ public partial class OverlaysPage : UiPage, ISubPageHost
         }
         if (DataContext is ModsViewModel viewModel && !viewModel.IsApplyingCrosshair)
             viewModel.ReloadCrosshairFromSettings();
+    }
+
+    private void OnKeystrokeThemeChanged()
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(new Action(OnKeystrokeThemeChanged));
+            return;
+        }
+        if (!IsLoaded)
+            return;
+        _keystrokes.Refresh();
+        SyncKeystrokeThemeSelector();
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(SyncKeystrokeThemeSelector));
+    }
+
+    private void SyncKeystrokeThemeSelector()
+    {
+        if (KeystrokeThemeSelector is not { } picker)
+            return;
+        string selected = _keystrokes.SelectedTheme;
+        if (picker.SelectedIndex >= 0 && string.Equals(picker.SelectedItem as string, selected, StringComparison.Ordinal))
+            return;
+        int index = picker.Items.IndexOf(selected);
+        if (index >= 0)
+            picker.SelectedIndex = index;
     }
 
     private void SaveCrosshairPreset_Click(object sender, RoutedEventArgs e)

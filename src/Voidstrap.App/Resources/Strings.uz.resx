@@ -6354,6 +6354,18 @@ xatosi: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Klaviatura bosish uchun mavzu muharriri</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Xususiyatlar</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Tugma yoki elementni tanlang, so‘ng uning xususiyatlarini tahrirlang.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Boshqacha saqlash</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Mavzuni o‘chirib bo‘lmadi.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Mavzuni boshqarish</value>
   </data>
@@ -10636,6 +10648,9 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Bosilgan tugmalarni ko‘rsatish yoki yashirish</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Tugma bosishlari statistikasini nolga tushirish</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island’ni ko‘rsatish yoki yashirish</value>

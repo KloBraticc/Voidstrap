@@ -61,6 +61,7 @@ public partial class KeybindingsEditor : UserControl
                 Catalog("Clock", "SessionKeybindings.ToggleClock"),
                 new(CrosshairId, "SessionKeybindings.ToggleCrosshair", CrosshairDefault, App.Settings.Prop.CrosshairShortcut ?? CrosshairDefault),
                 Catalog("Keystrokes", "SessionKeybindings.ToggleKeystrokes"),
+                Catalog(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.ResetStatisticsCommand, "SessionKeybindings.ResetKeystrokeStatistics"),
                 Catalog("Music island", "SessionKeybindings.ToggleMusicIsland"),
                 new(ClipperSaveId, "Ui.Clipper.SaveClip", ClipperService.DefaultShortcut, ClipperService.SaveShortcut),
                 new(ClipperRecordId, "Ui.Clipper.ToggleRecordingShortcut", ClipperService.DefaultShortcut, ClipperService.RecordShortcut),

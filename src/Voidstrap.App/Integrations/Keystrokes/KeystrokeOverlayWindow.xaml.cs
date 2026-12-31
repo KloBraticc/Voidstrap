@@ -8,6 +8,8 @@ namespace Voidstrap.Integrations.Keystrokes;
 
 public partial class KeystrokeOverlayWindow : Window
 {
+    public const string ResetStatisticsCommand = "Reset keystroke statistics";
+
     private const int ThemeReloadMilliseconds = 500;
     private const int ExtendedStyleIndex = -20;
     private const int ClickThroughStyle = 0x20 | 0x80 | 0x08000000;
@@ -64,6 +66,13 @@ public partial class KeystrokeOverlayWindow : Window
     }
 
     public static void CloseAll() => RunOnUi(CloseCore);
+
+    public static void ResetStatistics()
+    {
+        App.Settings.Prop.KeystrokesStatisticsReset++;
+        App.Settings.SaveDeferred();
+        Reconcile();
+    }
 
     private static bool RunOnUi(Action action)
     {

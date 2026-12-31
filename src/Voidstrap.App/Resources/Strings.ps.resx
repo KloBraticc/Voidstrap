@@ -6354,6 +6354,18 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>د کیسټروکس تھیم ایډیټر</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>ځانګړتیاوې</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>یوه کیلي یا توکی وټاکئ، بیا یې ځانګړتیاوې سم کړئ.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>په بل نوم خوندي کړئ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>د موضوع په حذف کولو کې پاتې راغلل.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>د موضوع کنټرولونه</value>
   </data>
@@ -10637,6 +10649,9 @@ RiShade فعال شي؟</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>کېکاږل شوې کیلي ښکاره یا پټ کړئ</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>د کیلي وهلو احصایې بیا تنظیم کړئ</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island ښکاره یا پټ کړئ</value>

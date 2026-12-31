@@ -6354,6 +6354,18 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>קיסטראָוקס טים עדיטאָר</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>אייגנשאַפֿטן</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>קלײַבט אויס אַ קלאַוויש אָדער עלעמענט, און רעדאַקטירט דערנאָך די אייגנשאַפֿטן.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>אָפּהיטן ווי</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>עס איז נישט געלונגען אויסצומעקן די טעמע.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>טעמע קאָנטראָלס</value>
   </data>
@@ -10636,6 +10648,9 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>ווײַזן אָדער באַהאַלטן געדריקטע קלאַווישן</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>צוריקשטעלן די סטאַטיסטיק פֿון געדריקטע קלאַווישן</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>ווײַזן אָדער באַהאַלטן Music Island</value>

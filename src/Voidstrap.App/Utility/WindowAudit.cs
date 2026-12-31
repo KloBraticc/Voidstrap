@@ -5,6 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.ViewModels.Settings;
@@ -167,6 +168,8 @@ internal static partial class WindowAudit
         AuditKeystrokeThemes();
         AuditKeystrokeTelemetry();
         AuditKeystrokeTrailTicker();
+        AuditKeystrokeStylePort();
+        AuditKeystrokeEditorAndControls();
         AuditPlacement();
         AuditOwnedDialogs();
         AuditDownloadBindings();
@@ -3157,6 +3160,607 @@ internal static partial class WindowAudit
         timer.Tick -= onTick;
         Pump(80);
         return opened;
+    }
+
+    private static void AuditKeystrokeStylePort()
+    {
+        AppSettings settings = App.Settings.Prop;
+        string previousTheme = settings.KeystrokesThemeName;
+        string auditThemeName = "Keystroke style audit " + Guid.NewGuid().ToString("N")[..8];
+        Window? editorProbe = null;
+        Window? settingsProbe = null;
+        List<string> failures = [];
+        void Check(string name, bool condition)
+        {
+            if (!condition)
+                failures.Add(name);
+        }
+        try
+        {
+            KeystrokeThemeManager.ActivateTheme(KeystrokeThemeManager.DefaultThemeName);
+            editorProbe = new Voidstrap.UI.Elements.Overlay.SessionOverlayLayoutEditor
+            {
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+            };
+            editorProbe.Show();
+            Pump(200);
+            if (editorProbe.FindName("TabKeystrokes") is RadioButton keystrokesTab)
+                keystrokesTab.IsChecked = true;
+            Pump(120);
+            StackPanel? inspector = editorProbe.FindName("KeystrokesInspector") as StackPanel;
+            Border? generalCard = editorProbe.FindName("KeystrokesGeneralCard") as Border;
+            Border? styleRow = editorProbe.FindName("KeystrokesStyleRow") as Border;
+            ComboBox? editorPicker = editorProbe.FindName("KeystrokesStylePicker") as ComboBox;
+            Check(
+                "studio-bound",
+                inspector?.Visibility == Visibility.Visible
+                    && editorPicker != null
+                    && editorPicker.Items.Count == KeystrokeThemeManager.GetAllThemeNames().Count
+                    && string.Equals(editorPicker.SelectedItem as string, KeystrokeThemeManager.DefaultThemeName, StringComparison.Ordinal)
+            );
+            Check(
+                "studio-row",
+                inspector != null
+                    && generalCard != null
+                    && styleRow != null
+                    && editorPicker != null
+                    && ReferenceEquals(generalCard.Parent, inspector)
+                    && generalCard.IsAncestorOf(editorPicker)
+                    && generalCard.IsAncestorOf(styleRow)
+                    && ReferenceEquals(styleRow.Style, editorProbe.FindResource("LastRow"))
+                    && styleRow.Parent is StackPanel styleRows
+                    && styleRows.Children.IndexOf(styleRow) == styleRows.Children.Count - 1
+            );
+
+            Voidstrap.UI.Elements.Settings.Pages.OverlaysPage page = new();
+            settingsProbe = new Window
+            {
+                Width = 980,
+                Height = 760,
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStyle = WindowStyle.None,
+                Content = page,
+            };
+            settingsProbe.Show();
+            Pump(200);
+            ComboBox? settingsPicker = page.FindName("KeystrokeThemeSelector") as ComboBox;
+            KeystrokesViewModel? keystrokes =
+                (page.FindName("KeystrokesCard") as FrameworkElement)?.DataContext as KeystrokesViewModel;
+            Check(
+                "settings-initial",
+                settingsPicker != null
+                    && string.Equals(settingsPicker.SelectedItem as string, KeystrokeThemeManager.DefaultThemeName, StringComparison.Ordinal)
+                    && settingsPicker.SelectedIndex >= 0
+                    && keystrokes != null
+            );
+
+            if (editorPicker != null)
+            {
+                editorPicker.SelectedItem = "Fluent Dark";
+                Pump(150);
+                Check("studio-applies", settings.KeystrokesThemeName == "Fluent Dark" && KeystrokeThemeManager.ActiveTheme.Name == "Fluent Dark");
+                Check(
+                    "settings-follows",
+                    string.Equals(settingsPicker?.SelectedItem as string, "Fluent Dark", StringComparison.Ordinal)
+                        && settingsPicker?.SelectedIndex >= 0
+                        && keystrokes?.ThemeName == "Fluent Dark"
+                );
+            }
+            if (settingsPicker != null)
+            {
+                settingsPicker.SelectedItem = "Fluent Light";
+                Pump(150);
+                Check(
+                    "studio-follows",
+                    string.Equals(editorPicker?.SelectedItem as string, "Fluent Light", StringComparison.Ordinal)
+                        && editorPicker?.SelectedIndex >= 0
+                        && settings.KeystrokesThemeName == "Fluent Light"
+                        && KeystrokeThemeManager.ActiveTheme.Name == "Fluent Light"
+                );
+            }
+
+            KeystrokeTheme customTheme = KeystrokeThemeManager.GetTheme("Fluent Dark").Clone(auditThemeName);
+            bool created = KeystrokeThemeManager.SaveCustomTheme(customTheme);
+            Pump(150);
+            Check(
+                "theme-list-grows",
+                created
+                    && editorPicker != null
+                    && editorPicker.Items.Contains(auditThemeName)
+                    && settingsPicker != null
+                    && settingsPicker.Items.Contains(auditThemeName)
+                    && settingsPicker.SelectedIndex >= 0
+                    && editorPicker.Items.Count == KeystrokeThemeManager.GetAllThemeNames().Count
+            );
+            if (created && editorPicker != null)
+            {
+                editorPicker.SelectedItem = auditThemeName;
+                Pump(150);
+                Check("custom-applies", settings.KeystrokesThemeName == auditThemeName);
+                KeystrokeThemeManager.DeleteCustomTheme(auditThemeName);
+                Pump(150);
+                if (keystrokes != null)
+                {
+                    typeof(KeystrokesViewModel)
+                        .GetMethod("ReadTheme", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .Invoke(keystrokes, null);
+                    Pump(80);
+                }
+                Check(
+                    "delete-falls-back",
+                    settings.KeystrokesThemeName == KeystrokeThemeManager.DefaultThemeName
+                        && string.Equals(editorPicker.SelectedItem as string, KeystrokeThemeManager.DefaultThemeName, StringComparison.Ordinal)
+                        && editorPicker.SelectedIndex >= 0
+                        && string.Equals(settingsPicker?.SelectedItem as string, KeystrokeThemeManager.DefaultThemeName, StringComparison.Ordinal)
+                        && settingsPicker?.SelectedIndex >= 0
+                        && !string.IsNullOrEmpty(settingsPicker?.Text)
+                        && !editorPicker.Items.Contains(auditThemeName)
+                );
+            }
+
+            Emit(
+                failures.Count == 0
+                    ? "keystroke style port audit: PASS, Studio lists the existing Overlay style names, applies a selection, follows Settings changes, and both pickers stay visibly on the fallback preset when a custom theme is saved or deleted"
+                    : "keystroke style port audit: FAIL, " + string.Join(", ", failures)
+            );
+        }
+        catch (Exception ex)
+        {
+            Emit($"keystroke style port audit: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
+        }
+        finally
+        {
+            try
+            {
+                settingsProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                editorProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                if (KeystrokeThemeManager.IsCustom(auditThemeName))
+                    KeystrokeThemeManager.DeleteCustomTheme(auditThemeName);
+            }
+            catch { }
+            try
+            {
+                if (KeystrokeThemeManager.GetAllThemeNames().Contains(previousTheme, StringComparer.OrdinalIgnoreCase))
+                    KeystrokeThemeManager.ActivateTheme(previousTheme);
+            }
+            catch { }
+        }
+    }
+
+    private static void AuditKeystrokeEditorAndControls()
+    {
+        AppSettings settings = App.Settings.Prop;
+        OverlayLayoutSettings layout = settings.OverlayLayout ??= new();
+        string previousTheme = settings.KeystrokesThemeName;
+        double previousHorizontal = layout.KeystrokesHorizontal;
+        double previousVertical = layout.KeystrokesVertical;
+        int previousStatisticsReset = settings.KeystrokesStatisticsReset;
+        bool previousKeystrokesEnabled = settings.KeystrokesOverlayEnabled;
+        string suffix = Guid.NewGuid().ToString("N")[..8];
+        string sourceTheme = "Keystroke editor audit " + suffix;
+        string savedAsTheme = sourceTheme + " copy";
+        Window? studioProbe = null;
+        Window? editorProbe = null;
+        Window? ownerProbe = null;
+        Window? ownedEditor = null;
+        Window? chainProbe = null;
+        Window? plainOwnerProbe = null;
+        Window? plainOwnedEditor = null;
+        Window? plainChainProbe = null;
+        List<string> failures = [];
+        void Check(string name, bool condition)
+        {
+            if (!condition)
+                failures.Add(name);
+        }
+        KeybindingEntry? FindResetEntry(Voidstrap.UI.Elements.Controls.KeybindingsEditor editor)
+        {
+            if (editor.FindName("Groups") is not ItemsControl groups)
+                return null;
+            return (groups.ItemsSource as IEnumerable<KeybindingGroup>)
+                ?.SelectMany(group => group.Entries)
+                .FirstOrDefault(entry => entry.Id == KeystrokeOverlayWindow.ResetStatisticsCommand);
+        }
+        try
+        {
+            Voidstrap.UI.Elements.Controls.KeybindingsEditor sharedBindings = new();
+            KeybindingEntry? resetEntry = FindResetEntry(sharedBindings);
+            Voidstrap.UI.Elements.Settings.Pages.KeybindingsPage settingsKeybindings = new();
+            Voidstrap.UI.Elements.Overlay.SessionKeybindingsWindow studioKeybindings = new();
+            Check(
+                "keybind-entry",
+                resetEntry != null
+                    && resetEntry.TextKey == "SessionKeybindings.ResetKeystrokeStatistics"
+                    && resetEntry.Command == Strings.SessionKeybindings_ResetKeystrokeStatistics
+            );
+            Check(
+                "keybind-both-surfaces",
+                settingsKeybindings.Content is Voidstrap.UI.Elements.Controls.KeybindingsEditor settingsEditor
+                    && FindResetEntry(settingsEditor) != null
+                    && studioKeybindings.FindName("Editor") is Voidstrap.UI.Elements.Controls.KeybindingsEditor studioEditor
+                    && FindResetEntry(studioEditor) != null
+            );
+            studioKeybindings.Close();
+
+            settings.KeystrokesStatisticsReset = previousStatisticsReset;
+            KeystrokeOverlayWindow.ResetStatistics();
+            Check("reset-helper", settings.KeystrokesStatisticsReset == previousStatisticsReset + 1);
+
+            layout.KeystrokesHorizontal = 25;
+            layout.KeystrokesVertical = 75;
+            settings.KeystrokesOverlayEnabled = true;
+            KeystrokeThemeManager.ActivateTheme(KeystrokeThemeManager.DefaultThemeName);
+            studioProbe = new Voidstrap.UI.Elements.Overlay.SessionOverlayLayoutEditor
+            {
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+            };
+            studioProbe.Show();
+            Pump(200);
+            if (studioProbe.FindName("TabKeystrokes") is RadioButton keystrokesTab)
+                keystrokesTab.IsChecked = true;
+            Pump(120);
+            Slider? horizontalSlider = studioProbe.FindName("KeystrokesHorizontalSlider") as Slider;
+            Slider? verticalSlider = studioProbe.FindName("KeystrokesVerticalSlider") as Slider;
+            Check(
+                "studio-position",
+                horizontalSlider != null
+                    && verticalSlider != null
+                    && horizontalSlider.Minimum == 0
+                    && horizontalSlider.Maximum == 100
+                    && verticalSlider.Minimum == 0
+                    && verticalSlider.Maximum == 100
+                    && horizontalSlider.Value == 25
+                    && verticalSlider.Value == 75
+                    && (studioProbe.FindName("KeystrokesHorizontalText") as TextBlock)?.Text == "25%"
+                    && (studioProbe.FindName("KeystrokesVerticalText") as TextBlock)?.Text == "75%"
+            );
+            Check(
+                "studio-keys-to-show-removed",
+                studioProbe.FindName("KeystrokesShowKeysToggle") == null
+                    && studioProbe.FindName("KeystrokesShowMouseToggle") == null
+                    && studioProbe.FindName("KeystrokesShowSpaceToggle") == null
+                    && studioProbe.FindName("KeystrokesShowCpsToggle") == null
+                    && studioProbe.FindName("KeystrokesStatisticsRow") == null
+            );
+            Border? stageKeystrokes = (studioProbe.FindName("StageCanvas") as Canvas)
+                ?.Children.OfType<Border>()
+                .FirstOrDefault(border =>
+                    border.Tag is Voidstrap.UI.Elements.Overlay.OverlayStudioLayer layer
+                    && layer == Voidstrap.UI.Elements.Overlay.OverlayStudioLayer.Keystrokes
+                );
+            Wpf.Ui.Controls.ToggleSwitch? keystrokesEnable = studioProbe.FindName("KeystrokesEnableToggle") as Wpf.Ui.Controls.ToggleSwitch;
+            Check("studio-enabled-visible", stageKeystrokes?.Visibility == Visibility.Visible && keystrokesEnable != null);
+            if (keystrokesEnable != null)
+            {
+                keystrokesEnable.IsChecked = false;
+                Pump(120);
+                Check(
+                    "studio-disabled-hidden",
+                    !settings.KeystrokesOverlayEnabled
+                        && stageKeystrokes?.Visibility == Visibility.Collapsed
+                );
+                keystrokesEnable.IsChecked = true;
+                Pump(120);
+                Check("studio-enabled-shown-again", settings.KeystrokesOverlayEnabled && stageKeystrokes?.Visibility == Visibility.Visible);
+            }
+            if (horizontalSlider != null && verticalSlider != null)
+            {
+                horizontalSlider.Value = 40;
+                verticalSlider.Value = 60;
+                Pump(120);
+                Check(
+                    "studio-position-applies",
+                    layout.SafeKeystrokesHorizontal == 40
+                        && layout.SafeKeystrokesVertical == 60
+                        && (studioProbe.FindName("KeystrokesHorizontalText") as TextBlock)?.Text == "40%"
+                    && (studioProbe.FindName("KeystrokesVerticalText") as TextBlock)?.Text == "60%"
+                );
+            }
+            string? captureDirectory = Environment.GetEnvironmentVariable("VOIDSTRAP_AUDIT_EDITOR_CAPTURE");
+            if (!string.IsNullOrWhiteSpace(captureDirectory))
+            {
+                Directory.CreateDirectory(captureDirectory);
+                CaptureScreen(studioProbe, Path.Combine(captureDirectory, "keystroke-studio.png"));
+            }
+            studioProbe.Close();
+            studioProbe = null;
+            Pump(80);
+
+            editorProbe = new Voidstrap.UI.Elements.Editor.KeystrokeThemeEditorWindow(KeystrokeThemeManager.DefaultThemeName)
+            {
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStartupLocation = WindowStartupLocation.Manual,
+            };
+            editorProbe.Show();
+            Pump(250);
+            Button? deleteButton = editorProbe.FindName("DeleteThemeButton") as Button;
+            MenuItem? deleteMenuItem = editorProbe.FindName("DeleteThemeMenuItem") as MenuItem;
+            Check(
+                "editor-builtin-actions",
+                deleteButton is { IsEnabled: false }
+                    && deleteMenuItem is { IsEnabled: false }
+                    && editorProbe.FindName("SaveAsThemeButton") is Button
+                    && editorProbe.FindName("EditorThemeNameText") is TextBlock builtInHeading
+                    && builtInHeading.Text.StartsWith("Voidstrap (Default)", StringComparison.Ordinal)
+            );
+            Check("editor-key-capture", editorProbe.FindName("InputButton") is Button { Focusable: true });
+            if (!string.IsNullOrWhiteSpace(captureDirectory))
+                CaptureScreen(editorProbe, Path.Combine(captureDirectory, "keystroke-editor.png"));
+            editorProbe.Close();
+            editorProbe = null;
+            Pump(80);
+
+            bool createdSource = KeystrokeThemeManager.SaveCustomTheme(new KeystrokeTheme { Name = sourceTheme, XmlSource = KeystrokeXmlTemplates.Classic });
+            string sourceDirectory = KeystrokeThemeManager.GetThemeFolder(sourceTheme);
+            string assetName = "audit-asset.txt";
+            if (createdSource)
+            {
+                Directory.CreateDirectory(sourceDirectory);
+                File.WriteAllText(Path.Combine(sourceDirectory, assetName), "audit");
+            }
+            Check("editor-source", createdSource);
+            editorProbe = new Voidstrap.UI.Elements.Editor.KeystrokeThemeEditorWindow(sourceTheme)
+            {
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStartupLocation = WindowStartupLocation.Manual,
+            };
+            editorProbe.Show();
+            Pump(250);
+            deleteButton = editorProbe.FindName("DeleteThemeButton") as Button;
+            deleteMenuItem = editorProbe.FindName("DeleteThemeMenuItem") as MenuItem;
+            Check(
+                "editor-custom-actions",
+                deleteButton is { IsEnabled: true }
+                    && deleteMenuItem is { IsEnabled: true }
+                    && editorProbe.FindName("EditorThemeNameText") is TextBlock customHeading
+                    && customHeading.Text == sourceTheme
+            );
+
+            MethodInfo? saveAs = typeof(Voidstrap.UI.Elements.Editor.KeystrokeThemeEditorWindow).GetMethod(
+                "SaveAs",
+                BindingFlags.Instance | BindingFlags.NonPublic
+            );
+            bool invokedSaveAs = false;
+            if (saveAs != null && createdSource)
+            {
+                saveAs.Invoke(editorProbe, [savedAsTheme]);
+                invokedSaveAs = true;
+            }
+            Pump(200);
+            Check(
+                "save-as-created",
+                invokedSaveAs
+                    && KeystrokeThemeManager.IsCustom(savedAsTheme)
+                    && KeystrokeThemeManager.IsCustom(sourceTheme)
+                    && File.Exists(Path.Combine(KeystrokeThemeManager.GetThemeFolder(savedAsTheme), assetName))
+            );
+            Check("save-as-active", settings.KeystrokesThemeName == savedAsTheme && KeystrokeThemeManager.ActiveTheme.Name == savedAsTheme);
+            Check(
+                "save-as-heading",
+                editorProbe.Title.EndsWith(": " + savedAsTheme, StringComparison.Ordinal)
+                    && editorProbe.FindName("EditorThemeNameText") is TextBlock savedAsHeading
+                    && savedAsHeading.Text == savedAsTheme
+            );
+            Check(
+                "save-as-actions",
+                editorProbe.FindName("DeleteThemeButton") is Button { IsEnabled: true }
+                    && editorProbe.FindName("DeleteThemeMenuItem") is MenuItem { IsEnabled: true }
+            );
+            editorProbe.Close();
+            editorProbe = null;
+            Pump(80);
+
+            ownerProbe = new Window
+            {
+                Title = "Keystroke editor overlay owner audit",
+                Width = 420,
+                Height = 300,
+                Left = -4000,
+                Top = -4000,
+                Topmost = true,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStyle = WindowStyle.None,
+            };
+            ownerProbe.Show();
+            Pump(120);
+            nint ownerHandle = new System.Windows.Interop.WindowInteropHelper(ownerProbe).Handle;
+            OverlayDiagnostics.RegisterOverlayHandle(ownerHandle);
+            chainProbe = new Window
+            {
+                Owner = ownerProbe,
+                Title = "Overlay owner chain audit",
+                Width = 200,
+                Height = 120,
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStyle = WindowStyle.None,
+            };
+            chainProbe.Show();
+            Pump(120);
+            nint chainHandle = new System.Windows.Interop.WindowInteropHelper(chainProbe).Handle;
+            Check("owned-window-chain", !Voidstrap.Utility.Platform.IsWindows || OverlayDiagnostics.IsOverlayHandle(chainHandle));
+            chainProbe.Close();
+            chainProbe = null;
+            ownedEditor = new Voidstrap.UI.Elements.Editor.KeystrokeThemeEditorWindow(KeystrokeThemeManager.DefaultThemeName)
+            {
+                Owner = ownerProbe,
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStartupLocation = WindowStartupLocation.Manual,
+            };
+            ownedEditor.Show();
+            Pump(200);
+            nint ownedEditorHandle = new System.Windows.Interop.WindowInteropHelper(ownedEditor).Handle;
+            bool ownedEditorRegistered = OverlayDiagnostics.IsOverlayHandle(ownedEditorHandle);
+            ownedEditor.Close();
+            ownedEditor = null;
+            Pump(80);
+            Check(
+                "editor-overlay-owner",
+                !Voidstrap.Utility.Platform.IsWindows || ownedEditorRegistered && !OverlayDiagnostics.IsOverlayHandle(ownedEditorHandle)
+            );
+            OverlayDiagnostics.UnregisterOverlayHandle(ownerHandle);
+            ownerProbe.Close();
+            ownerProbe = null;
+
+            plainOwnerProbe = new Window
+            {
+                Title = "Keystroke editor settings owner audit",
+                Width = 420,
+                Height = 300,
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStyle = WindowStyle.None,
+            };
+            plainOwnerProbe.Show();
+            Pump(120);
+            plainChainProbe = new Window
+            {
+                Owner = plainOwnerProbe,
+                Title = "Plain owner chain audit",
+                Width = 200,
+                Height = 120,
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStyle = WindowStyle.None,
+            };
+            plainChainProbe.Show();
+            Pump(120);
+            nint plainChainHandle = new System.Windows.Interop.WindowInteropHelper(plainChainProbe).Handle;
+            Check("plain-window-chain", !OverlayDiagnostics.IsOverlayHandle(plainChainHandle));
+            plainChainProbe.Close();
+            plainChainProbe = null;
+            plainOwnedEditor = new Voidstrap.UI.Elements.Editor.KeystrokeThemeEditorWindow(KeystrokeThemeManager.DefaultThemeName)
+            {
+                Owner = plainOwnerProbe,
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStartupLocation = WindowStartupLocation.Manual,
+            };
+            plainOwnedEditor.Show();
+            Pump(200);
+            nint plainEditorHandle = new System.Windows.Interop.WindowInteropHelper(plainOwnedEditor).Handle;
+            Check("editor-settings-owner", !OverlayDiagnostics.IsOverlayHandle(plainEditorHandle));
+            plainOwnedEditor.Close();
+            plainOwnedEditor = null;
+            plainOwnerProbe.Close();
+            plainOwnerProbe = null;
+            Pump(80);
+
+            Emit(
+                failures.Count == 0
+                    ? "keystroke editor and controls audit: PASS, keybind present in both surfaces, statistics reset helper works, Studio has 0-100 position sliders and no Keys to show card, editor Save as creates/copies/activates a custom theme, Delete availability follows custom state, Studio owned editor joins the overlay focus surface and Settings owned editor does not"
+                    : "keystroke editor and controls audit: FAIL, " + string.Join(", ", failures)
+            );
+        }
+        catch (Exception ex)
+        {
+            Emit($"keystroke editor and controls audit: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
+        }
+        finally
+        {
+            try
+            {
+                studioProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                editorProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                ownedEditor?.Close();
+            }
+            catch { }
+            try
+            {
+                chainProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                ownerProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                plainOwnedEditor?.Close();
+            }
+            catch { }
+            try
+            {
+                plainChainProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                plainOwnerProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                if (KeystrokeThemeManager.IsCustom(savedAsTheme))
+                    KeystrokeThemeManager.DeleteCustomTheme(savedAsTheme);
+            }
+            catch { }
+            try
+            {
+                if (KeystrokeThemeManager.IsCustom(sourceTheme))
+                    KeystrokeThemeManager.DeleteCustomTheme(sourceTheme);
+            }
+            catch { }
+            settings.KeystrokesStatisticsReset = previousStatisticsReset;
+            settings.KeystrokesOverlayEnabled = previousKeystrokesEnabled;
+            layout.KeystrokesHorizontal = previousHorizontal;
+            layout.KeystrokesVertical = previousVertical;
+            App.Settings.SaveDeferred();
+            try
+            {
+                KeystrokeThemeManager.ActivateTheme(
+                    KeystrokeThemeManager.GetAllThemeNames().Contains(previousTheme, StringComparer.OrdinalIgnoreCase)
+                        ? previousTheme
+                        : KeystrokeThemeManager.DefaultThemeName
+                );
+            }
+            catch { }
+            KeystrokeOverlayWindow.Reconcile();
+        }
     }
 
     private static void AuditKeystrokeThemes()

@@ -405,8 +405,7 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
 
     private void ResetLook() => ChangeLook(new());
 
-    private void ResetStatistics() =>
-        Set(Settings.KeystrokesStatisticsReset, Settings.KeystrokesStatisticsReset + 1, static count => Settings.KeystrokesStatisticsReset = count);
+    private void ResetStatistics() => KeystrokeOverlayWindow.ResetStatistics();
 
     private void RaiseLook()
     {

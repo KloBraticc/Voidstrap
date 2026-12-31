@@ -6354,6 +6354,18 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Keystrokes ٿيم ايڊيٽر</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>خاصيتون</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>ڪا ڪي يا عنصر چونڊيو، پوءِ ان جون خاصيتون ايڊٽ ڪريو.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>هن طور محفوظ ڪريو</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>موضوع کي ختم ڪرڻ ۾ ناڪام ٿيو.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>موضوع ڪنٽرول</value>
   </data>
@@ -10637,6 +10649,9 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>دٻايل ڪيز ڏيکاريو يا لڪايو</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>ڪي اسٽروڪ جا انگ اکر ري سيٽ ڪريو</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island ڏيکاريو يا لڪايو</value>

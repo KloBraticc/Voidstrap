@@ -111,7 +111,7 @@
 
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/overlays/#keystrokes" Header="{resources:Loc Ui_Keystrokes_Theme}" Description="{resources:Loc Ui_Keystrokes_ThemeDescription}">
             <StackPanel Orientation="Horizontal">
-              <ComboBox MinWidth="210" Padding="10,5" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" />
+              <ComboBox x:Name="KeystrokeThemeSelector" MinWidth="210" Padding="10,5" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" />
               <ui:Button Margin="8,0,0,0" Icon="DesktopEdit24" Content="{resources:Loc Ui_Appearance_OpenEditor}" VerticalAlignment="Center" Command="{Binding EditThemeCommand}" />
             </StackPanel>
           </controls:OptionControl>

@@ -15,6 +15,7 @@ using Voidstrap.Models.Persistable;
 using Voidstrap.Resources;
 using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Dialogs;
+using Voidstrap.UI.Elements.Editor;
 using Voidstrap.UI.Elements.Settings.Search;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Common;
@@ -256,6 +257,8 @@ public partial class SessionOverlayLayoutEditor : Window
         _ready = true;
         LoadAllControls();
         CrosshairPresetStore.Instance.SettingsChanged += OnCrosshairStoreChanged;
+        KeystrokeThemeManager.ActiveThemeChanged += OnKeystrokeThemeChanged;
+        KeystrokeThemeManager.ThemesChanged += OnKeystrokeThemeChanged;
         RefreshPresetPickerState();
         ActiveInstance = this;
         SelectLayer(OverlayStudioLayer.Readout);
@@ -337,6 +340,8 @@ public partial class SessionOverlayLayoutEditor : Window
         NotificationSettings.AppearanceChanged -= NotificationSettings_AppearanceChanged;
         MusicSettings.SettingsChanged -= MusicSettings_SettingsChanged;
         CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairStoreChanged;
+        KeystrokeThemeManager.ActiveThemeChanged -= OnKeystrokeThemeChanged;
+        KeystrokeThemeManager.ThemesChanged -= OnKeystrokeThemeChanged;
         MusicSettings.CompletePendingChanges();
         SessionDock.ActiveInstance?.CloseTool(SessionOverlayPresetSaveWindow.ToolKey);
         SessionDock.ActiveInstance?.CloseTool(SessionOverlayPresetSaveWindow.CrosshairToolKey);
@@ -506,14 +511,12 @@ public partial class SessionOverlayLayoutEditor : Window
             RefreshKeystrokesMacInputRow();
 
             MusicSettings.RefreshFromSettings();
-            KeystrokesShowKeysToggle.IsChecked = prop.KeystrokesShowKeys;
-            KeystrokesShowMouseToggle.IsChecked = prop.KeystrokesShowMouseButtons;
-            KeystrokesShowSpaceToggle.IsChecked = prop.KeystrokesShowSpaceAndShift;
-            KeystrokesShowCpsToggle.IsChecked = prop.KeystrokesShowCps;
-            KeystrokesStatisticsRow.Visibility = KeystrokeThemeLook.HasStatistics(KeystrokeThemeManager.ActiveTheme.GetXml()) ? Visibility.Visible : Visibility.Collapsed;
             KeystrokesScaleSlider.Value = Math.Round(layout.SafeKeystrokesScale * 100);
             KeystrokesOpacitySlider.Value = Math.Round(layout.SafeKeystrokesOpacity * 100);
             KeystrokesEdgeSlider.Value = Math.Round(layout.SafeKeystrokesEdgeSpacing);
+            KeystrokesHorizontalSlider.Value = Math.Round(layout.SafeKeystrokesHorizontal);
+            KeystrokesVerticalSlider.Value = Math.Round(layout.SafeKeystrokesVertical);
+            RefreshKeystrokeStylePicker();
 
             UpdateValueLabels();
             NotificationSettings.RefreshFromSettings();
@@ -553,6 +556,8 @@ public partial class SessionOverlayLayoutEditor : Window
         KeystrokesScaleText.Text = ((int)Math.Round(KeystrokesScaleSlider.Value)).ToString(inv) + "%";
         KeystrokesOpacityText.Text = ((int)Math.Round(KeystrokesOpacitySlider.Value)).ToString(inv) + "%";
         KeystrokesEdgeText.Text = ((int)Math.Round(KeystrokesEdgeSlider.Value)).ToString(inv) + " px";
+        KeystrokesHorizontalText.Text = ((int)Math.Round(KeystrokesHorizontalSlider.Value)).ToString(inv) + "%";
+        KeystrokesVerticalText.Text = ((int)Math.Round(KeystrokesVerticalSlider.Value)).ToString(inv) + "%";
     }
 
     private void SelectLayer(OverlayStudioLayer layer)
@@ -704,6 +709,7 @@ public partial class SessionOverlayLayoutEditor : Window
         Canvas.SetTop(_stageCrosshairWrapper, Math.Clamp(cTop, 0, Math.Max(0, stageH - _stageCrosshairWrapper.DesiredSize.Height)));
 
         SessionLiveOverlayCanvasWindow.ApplyExactKeystrokesConfiguration(_stageKeystrokesHost, stageScale);
+        _stageKeystrokesWrapper.Visibility = App.Settings.Prop.KeystrokesOverlayEnabled ? Visibility.Visible : Visibility.Collapsed;
         _stageKeystrokesWrapper.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         double kGap = layout.SafeKeystrokesEdgeSpacing * stageScale;
         double kMinX = kGap;
@@ -1842,27 +1848,57 @@ public partial class SessionOverlayLayoutEditor : Window
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
     }
 
+    private void RefreshKeystrokeStylePicker()
+    {
+        IReadOnlyList<string> names = KeystrokeThemeManager.GetAllThemeNames();
+        if (KeystrokesStylePicker.ItemsSource is not IReadOnlyList<string> shown || !shown.SequenceEqual(names))
+            KeystrokesStylePicker.ItemsSource = names;
+        KeystrokesStylePicker.SelectedItem =
+            names.FirstOrDefault(static name => name.Equals(App.Settings.Prop.KeystrokesThemeName, StringComparison.OrdinalIgnoreCase))
+            ?? KeystrokeThemeManager.DefaultThemeName;
+    }
+
+    private void KeystrokesStyle_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_ready && !_loading && KeystrokesStylePicker.SelectedItem is string style)
+            KeystrokeThemeManager.ActivateTheme(style);
+    }
+
+    private void OnKeystrokeThemeChanged()
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(new Action(OnKeystrokeThemeChanged));
+            return;
+        }
+        if (_closed || _loading)
+            return;
+        LoadAllControls();
+        LayoutStagePreview();
+        _screenDragWindow?.RefreshFromEditor(_selectedLayer);
+    }
+
+    private void EditKeystrokesStyle_Click(object sender, RoutedEventArgs e)
+    {
+        KeystrokeThemeEditorWindow editor = new(KeystrokesStylePicker.SelectedItem as string ?? KeystrokeThemeManager.DefaultThemeName);
+        Window? owner = Window.GetWindow(StageCanvas);
+        if (owner is { IsVisible: true } && new System.Windows.Interop.WindowInteropHelper(owner).Handle != IntPtr.Zero)
+            editor.Owner = owner;
+        else
+            editor.Topmost = true;
+        editor.ShowOwnedDialog();
+    }
+
     private void KeystrokesControl_Changed(object sender, RoutedEventArgs e)
     {
         if (!_ready || _loading)
             return;
         AppSettings prop = App.Settings.Prop;
         prop.KeystrokesOverlayEnabled = KeystrokesEnableToggle.IsChecked == true;
-        prop.KeystrokesShowKeys = KeystrokesShowKeysToggle.IsChecked == true;
-        prop.KeystrokesShowMouseButtons = KeystrokesShowMouseToggle.IsChecked == true;
-        prop.KeystrokesShowSpaceAndShift = KeystrokesShowSpaceToggle.IsChecked == true;
-        prop.KeystrokesShowCps = KeystrokesShowCpsToggle.IsChecked == true;
         KeystrokeOverlayWindow.Reconcile();
         SaveEditorSettingsDeferred();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
-    }
-
-    private void ResetKeystrokesStatistics_Click(object sender, RoutedEventArgs e)
-    {
-        App.Settings.Prop.KeystrokesStatisticsReset++;
-        KeystrokeOverlayWindow.Reconcile();
-        SaveEditorSettingsDeferred();
     }
 
     private void KeystrokesSlider_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -1873,6 +1909,10 @@ public partial class SessionOverlayLayoutEditor : Window
         layout.KeystrokesScale = Math.Round(KeystrokesScaleSlider.Value) / 100.0;
         layout.KeystrokesOpacity = Math.Round(KeystrokesOpacitySlider.Value) / 100.0;
         layout.KeystrokesEdgeSpacing = Math.Round(KeystrokesEdgeSlider.Value);
+        if (ReferenceEquals(sender, KeystrokesHorizontalSlider))
+            layout.KeystrokesHorizontal = Math.Round(KeystrokesHorizontalSlider.Value);
+        if (ReferenceEquals(sender, KeystrokesVerticalSlider))
+            layout.KeystrokesVertical = Math.Round(KeystrokesVerticalSlider.Value);
         UpdateValueLabels();
         KeystrokeOverlayWindow.Reconcile();
         SaveEditorSettingsDeferred();

@@ -6352,6 +6352,18 @@ Iphutha: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Umhleli Wetimu Yezinkinobho Zokhiye</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Izici</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Khetha ukhiye noma into, bese uhlela izici zayo.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Londoloza njenge</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Yehlulekile ukususa itimu.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Izilawuli Zetimu</value>
   </data>
@@ -10632,6 +10644,9 @@ Vula i-RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Bonisa noma fihla izinkinobho ezicindezelwe</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Setha kabusha izibalo zezinkinobho ezicindezelwe</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Bonisa noma fihla i-Music Island</value>

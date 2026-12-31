@@ -6354,6 +6354,18 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>የቁልፍ ጭነቶች ገጽታ አርታዒ</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>ባህሪያት</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>ቁልፍ ወይም አካል ይምረጡ፣ ከዚያ ባህሪያቱን ያርትዑ።</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>አስቀምጥ እንደ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>ገጽታውን መሰረዝ አልተሳካም።</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>የገጽታ መቆጣጠሪያዎች</value>
   </data>
@@ -10636,6 +10648,9 @@ RiShade ይንቃ?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>የቁልፍ ጭነቶችን አሳይ ወይም ደብቅ</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>የቁልፍ ጭነት ስታቲስቲክስን ዳግም አስጀምር</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island አሳይ ወይም ደብቅ</value>

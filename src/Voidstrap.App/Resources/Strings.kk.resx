@@ -6354,6 +6354,18 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Пернелерді басу тақырып өңдегіші</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Сипаттар</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Пернені немесе элементті таңдап, оның сипаттарын өңдеңіз.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Басқаша сақтау</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Тақырыпты жою мүмкін болмады.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Тақырыпты басқару элементтері</value>
   </data>
@@ -10637,6 +10649,9 @@ RiShade қосылсын ба?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Перне басуларын көрсету немесе жасыру</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Перне басулары статистикасын нөлдеу</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Show or hide Music Island</value>

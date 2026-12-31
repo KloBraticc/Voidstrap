@@ -6660,6 +6660,18 @@ Voidstrap не можа да запише в папката на работни�
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Редактор на теми за натискане на клавиши</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Свойства</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Изберете клавиш или елемент, след това редактирайте свойствата му.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Запазване като</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Неуспешно изтриване на темата.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Контроли на темата</value>
   </data>
@@ -10942,6 +10954,9 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Показване или скриване на натискания на клавиши</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Нулиране на статистиката за натиснатите клавиши</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Показване или скриване на Music Island</value>

@@ -6348,6 +6348,18 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Kihariri cha Mandhari ya Vibonyezo</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Sifa</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Chagua kitufe au kipengele, kisha uhariri sifa zake.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Hifadhi kama</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Imeshindwa kufuta mandhari.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Vidhibiti vya Mandhari</value>
   </data>
@@ -10630,6 +10642,9 @@ Washa RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Onyesha au ficha vitufe vilivyobonyezwa</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Weka upya takwimu za vitufe vilivyobonyezwa</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Onyesha au ficha Music Island</value>

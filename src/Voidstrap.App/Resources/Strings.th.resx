@@ -6660,6 +6660,18 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>ตัวแก้ไขธีมการกดแป้นพิมพ์</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>คุณสมบัติ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>เลือกปุ่มหรือองค์ประกอบ แล้วแก้ไขคุณสมบัติ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>บันทึกเป็น</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>ไม่สามารถลบธีมได้</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>การควบคุมธีม</value>
   </data>
@@ -10942,6 +10954,9 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>แสดงหรือซ่อนปุ่มที่กด</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>รีเซ็ตสถิติการกดแป้นพิมพ์</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>แสดงหรือซ่อน Music Island</value>

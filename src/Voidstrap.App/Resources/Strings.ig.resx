@@ -6348,6 +6348,18 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Ihe ndezi isiokwu igodo igodo</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Njirimara</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Họrọ igodo ma ọ bụ ihe, wee dezie njirimara ya.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Chekwa dị ka</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Enweghị ike ihichapụ isiokwu ahụ.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Njikwa isiokwu</value>
   </data>
@@ -10631,6 +10643,9 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Gosi ma ọ bụ zoo igodo igodo</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Tọgharịa ọnụ ọgụgụ igodo</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Gosi ma ọ bụ zoo Music Island</value>

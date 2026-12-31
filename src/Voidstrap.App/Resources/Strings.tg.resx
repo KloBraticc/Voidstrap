@@ -6354,6 +6354,18 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Муҳаррири мавзӯъҳои клавиатура</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Хосиятҳо</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Тугма ё унсурро интихоб кунед ва сипас хосиятҳои онро таҳрир кунед.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Захира кардан ҳамчун</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Нест кардани мавзӯъ муяссар нашуд.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Назорати мавзӯъ</value>
   </data>
@@ -10636,6 +10648,9 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Нишон додан ё пинҳон кардани тугмаҳои пахшшуда</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Аз нав танзим кардани омори пахши тугмаҳо</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Нишон додан ё пинҳон кардани Music Island</value>

@@ -6348,6 +6348,18 @@ Voidstrap ko le kọ si folda tabili.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Olootu Akori Keystrokes</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Àwọn ohun ìní</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Yan bọ́tìnì tàbí ohun kan, lẹ́yìn náà ṣàtúnṣe àwọn ohun ìní rẹ̀.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Fipamọ́ bí</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Kùnà láti pa àkòrí náà rẹ́.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Awọn iṣakoso Akori</value>
   </data>
@@ -10630,6 +10642,9 @@ Apeere:
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Ṣàfihàn tàbí fi àwọn bọ́tìnì tí a tẹ̀ pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Tún ìṣirò títẹ bọ́tìnì tò</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Ṣàfihàn tàbí fi Music Island pamọ́</value>
