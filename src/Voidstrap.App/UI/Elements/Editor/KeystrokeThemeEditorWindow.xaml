@@ -12,7 +12,44 @@
                   Closing="OnWindowClosing"
                   Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
   <FrameworkElement.Resources>
-    <ResourceDictionary Source="/Voidstrap;component/UI/Elements/Editor/VisualStudioTheme.xaml" />
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Voidstrap;component/UI/Elements/Editor/VisualStudioTheme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="EditorCard" TargetType="Border">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14" />
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+      </Style>
+      <Style x:Key="EditorSectionHeader" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      </Style>
+      <Style x:Key="EditorHint" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      </Style>
+      <Style x:Key="EditorFieldLabel" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      </Style>
+      <Style x:Key="EditorFieldBox" TargetType="TextBox">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="EditorFieldButton" TargetType="Button">
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
   </FrameworkElement.Resources>
   <Grid>
     <Grid.RowDefinitions>
@@ -25,149 +62,183 @@
     <ui:TitleBar x:Name="TitleBarControl" Icon="pack://application:,,,/Voidstrap.png"
                  Title="{resources:Loc Ui_Keystrokes_Editor_Title}" Grid.Row="0" Padding="8" />
 
-    <DockPanel Grid.Row="1" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
-      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="4,2">
-        <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Ui_EditorSettings_Title}" Click="EditorSettings_Click"><ui:SymbolIcon Symbol="Settings24" FontSize="15" /></Button>
-        <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Common_Save}" Click="OnSaveClicked"><ui:SymbolIcon Symbol="Save24" FontSize="15" /></Button>
-        <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Ui_Keystrokes_Editor_Revert}" Click="OnRevertClicked"><ui:SymbolIcon Symbol="ArrowUndo24" FontSize="15" /></Button>
-        <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Ui_Mcp_Connect}" Click="OnConnectAiClicked"><ui:SymbolIcon Symbol="PlugConnected24" FontSize="15" /></Button>
-      </StackPanel>
-      <Menu Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="12.5">
-        <MenuItem Header="{resources:Loc Ui_VsEditor_File}">
-          <MenuItem Header="{resources:Loc Common_Save}" Click="OnSaveClicked" />
-          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_Revert}" Click="OnRevertClicked" />
-          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_AddImage}" Click="OnAddImageClicked" />
-          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_OpenFolder}" Click="OnOpenFolderClicked" />
-          <MenuItem Header="{resources:Loc Ui_Mcp_Connect}" Click="OnConnectAiClicked" />
-          <Separator />
-          <MenuItem Header="{resources:Loc Common_Close}" Click="OnCloseClicked" />
-        </MenuItem>
-        <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_Examples}">
-          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleClassic}" Tag="Classic" Click="OnExampleClicked" />
-          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleMinimal}" Tag="Minimal" Click="OnExampleClicked" />
-          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Tag="Mouse" Click="OnExampleClicked" />
-          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Tag="Cps" Click="OnExampleClicked" />
-        </MenuItem>
-      </Menu>
-    </DockPanel>
+    <Border Grid.Row="1" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,1">
+      <DockPanel Margin="6,4">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Ui_EditorSettings_Title}" Click="EditorSettings_Click"><ui:SymbolIcon Symbol="Settings24" FontSize="15" /></Button>
+          <Border Width="1" Margin="6,5" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+          <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Common_Save}" Click="OnSaveClicked"><ui:SymbolIcon Symbol="Save24" FontSize="15" /></Button>
+          <Button x:Name="SaveAsThemeButton" Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Ui_Keystrokes_Editor_SaveAs}" Click="OnSaveAsClicked"><ui:SymbolIcon Symbol="SaveCopy24" FontSize="15" /></Button>
+          <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Ui_Keystrokes_Editor_Revert}" Click="OnRevertClicked"><ui:SymbolIcon Symbol="ArrowUndo24" FontSize="15" /></Button>
+          <Button x:Name="DeleteThemeButton" Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Common_Delete}" Click="OnDeleteClicked" IsEnabled="False"><ui:SymbolIcon Symbol="Delete24" FontSize="15" /></Button>
+          <Border Width="1" Margin="6,5" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+          <Button Style="{StaticResource VsToolButton}" ToolTip="{resources:Loc Ui_Mcp_Connect}" Click="OnConnectAiClicked"><ui:SymbolIcon Symbol="PlugConnected24" FontSize="15" /></Button>
+        </StackPanel>
+        <Menu Background="Transparent" Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="12.5" VerticalAlignment="Center">
+          <MenuItem Header="{resources:Loc Ui_VsEditor_File}">
+            <MenuItem Header="{resources:Loc Common_Save}" Click="OnSaveClicked" />
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_SaveAs}" Click="OnSaveAsClicked" />
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_Revert}" Click="OnRevertClicked" />
+            <Separator />
+            <MenuItem x:Name="DeleteThemeMenuItem" Header="{resources:Loc Common_Delete}" Click="OnDeleteClicked" IsEnabled="False" />
+            <Separator />
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_AddImage}" Click="OnAddImageClicked" />
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_OpenFolder}" Click="OnOpenFolderClicked" />
+            <MenuItem Header="{resources:Loc Ui_Mcp_Connect}" Click="OnConnectAiClicked" />
+            <Separator />
+            <MenuItem Header="{resources:Loc Common_Close}" Click="OnCloseClicked" />
+          </MenuItem>
+          <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_Examples}">
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleClassic}" Tag="Classic" Click="OnExampleClicked" />
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleMinimal}" Tag="Minimal" Click="OnExampleClicked" />
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Tag="Mouse" Click="OnExampleClicked" />
+            <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Tag="Cps" Click="OnExampleClicked" />
+          </MenuItem>
+        </Menu>
+      </DockPanel>
+    </Border>
 
-    <Grid Grid.Row="2">
+    <Grid Grid.Row="2" Margin="12,10,12,12">
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" MinWidth="380" />
-        <ColumnDefinition Width="4" />
-        <ColumnDefinition Width="420" MinWidth="280" />
+        <ColumnDefinition Width="*" MinWidth="420" />
+        <ColumnDefinition Width="6" />
+        <ColumnDefinition Width="460" MinWidth="300" />
       </Grid.ColumnDefinitions>
 
-      <TabControl>
-        <TabItem Header="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}">
+      <TabControl Background="Transparent" BorderThickness="0" Padding="0">
+        <TabItem Header="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}" Padding="14,7" FontSize="13">
           <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel x:Name="VisualPanel" Margin="12" Width="440" HorizontalAlignment="Left">
-              <WrapPanel Margin="0,0,0,8">
-                <ui:Button Tag="Key" Margin="0,0,6,6" Icon="Add24" Content="{resources:Loc Ui_Keystrokes_Editor_Key}" Click="OnAddPart" />
-                <ui:Button Tag="MouseCircle" Margin="0,0,6,6" Icon="Add24" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Click="OnAddPart" />
-                <ui:Button Tag="CpsText" Margin="0,0,6,6" Icon="Add24" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Click="OnAddPart" />
-              </WrapPanel>
-              <ComboBox x:Name="PartPicker" AutomationProperties.Name="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}" SelectionChanged="OnPartChanged" />
-              <WrapPanel x:Name="PartActions" Margin="0,8,0,0">
-                <Button Margin="0,0,6,0" Content="{resources:Loc Ui_Appearance_MoveUp}" Click="OnMovePartUp" />
-                <Button Margin="0,0,6,0" Content="{resources:Loc Ui_Appearance_MoveDown}" Click="OnMovePartDown" />
-                <Button x:Name="ResetPartButton" Margin="0,0,6,0" Content="{resources:Loc Common_Reset}" Click="OnResetPart" />
-                <Button Content="{resources:Loc Common_Delete}" Click="OnDeletePart" />
-              </WrapPanel>
-              <StackPanel x:Name="FieldRows" Margin="0,16,0,0">
-                <DockPanel Tag="Input" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Keystrokes_Editor_Key}" />
-                  <Button x:Name="InputButton" MinWidth="120" HorizontalAlignment="Left" Click="OnInputClicked" PreviewKeyDown="OnInputKeyDown" PreviewMouseDown="OnInputMouseDown" LostKeyboardFocus="OnInputLostFocus" />
-                </DockPanel>
-                <DockPanel Tag="Text" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Keystrokes_Editor_KeyLabel}" />
-                  <TextBox AutomationProperties.Name="{resources:Loc Ui_Keystrokes_Editor_KeyLabel}" TextChanged="OnFieldTextChanged" />
-                </DockPanel>
-                <DockPanel Tag="Width" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Accounts_Avatar_Width}" />
-                  <TextBox AutomationProperties.Name="{resources:Loc Accounts_Avatar_Width}" TextChanged="OnFieldTextChanged" />
-                </DockPanel>
-                <DockPanel Tag="Height" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Accounts_Avatar_Height}" />
-                  <TextBox AutomationProperties.Name="{resources:Loc Accounts_Avatar_Height}" TextChanged="OnFieldTextChanged" />
-                </DockPanel>
-                <DockPanel Tag="Size" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Mods_Size}" />
-                  <TextBox AutomationProperties.Name="{resources:Loc Ui_Mods_Size}" TextChanged="OnFieldTextChanged" />
-                </DockPanel>
-                <DockPanel Tag="FontSize" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Mods_Size}" />
-                  <TextBox AutomationProperties.Name="{resources:Loc Ui_Mods_Size}" TextChanged="OnFieldTextChanged" />
-                </DockPanel>
-                <controls:ColorSwatchButton Tag="Background" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_KeyColor}" ValueChanged="OnColorChanged" />
-                <controls:ColorSwatchButton Tag="PressedBackground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_PressedColor}" ValueChanged="OnColorChanged" />
-                <controls:ColorSwatchButton Tag="DotFill" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_Editor_DotColor}" ValueChanged="OnColorChanged" />
-                <controls:ColorSwatchButton Tag="Foreground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_EditorSettings_TextColor}" ValueChanged="OnColorChanged" />
-                <controls:ColorSwatchButton Tag="PressedForeground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_PressedTextColor}" ValueChanged="OnColorChanged" />
-                <controls:ColorSwatchButton Tag="BorderBrush" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_BorderColor}" ValueChanged="OnColorChanged" />
-                <DockPanel Tag="CornerRadius" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Appearance_CornerRoundness}" />
-                  <Slider x:Name="RadiusSlider" Minimum="0" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="{resources:Loc Ui_Appearance_CornerRoundness}" ValueChanged="OnRadiusChanged" />
-                </DockPanel>
-                <DockPanel Tag="Image" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_EditorSettings_Image}" />
-                  <Button Tag="Image" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
-                  <Button Tag="Image" Margin="6,0,0,0" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
-                  <TextBlock x:Name="ImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                </DockPanel>
-                <DockPanel Tag="PressedImage" Margin="0,0,0,8">
-                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Keystrokes_Editor_PressedImage}" />
-                  <Button Tag="PressedImage" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
-                  <Button Tag="PressedImage" Margin="6,0,0,0" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
-                  <TextBlock x:Name="PressedImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                </DockPanel>
-              </StackPanel>
+            <StackPanel x:Name="VisualPanel" Margin="4,12,10,12">
+              <TextBlock x:Name="EditorThemeNameText" FontSize="20" FontWeight="SemiBold"
+                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Margin="0,4,0,0" Style="{StaticResource EditorHint}" Text="{resources:Loc Ui_Keystrokes_ThemeDescription}" />
+
+              <Border Style="{StaticResource EditorCard}" Margin="0,12,0,0">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource EditorSectionHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}" />
+                  <TextBlock Margin="0,4,0,10" Style="{StaticResource EditorHint}" Text="{resources:Loc Ui_Keystrokes_Editor_PickHint}" />
+                  <WrapPanel>
+                    <ui:Button Tag="Key" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Keystrokes_Editor_Key}" Click="OnAddPart" />
+                    <ui:Button Tag="MouseCircle" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Click="OnAddPart" />
+                    <ui:Button Tag="CpsText" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Click="OnAddPart" />
+                  </WrapPanel>
+                  <ComboBox x:Name="PartPicker" Margin="0,4,0,0" Height="34" Padding="10,4"
+                            AutomationProperties.Name="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}" SelectionChanged="OnPartChanged" />
+                  <WrapPanel x:Name="PartActions" Margin="0,10,0,0">
+                    <ui:Button Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Appearance_MoveUp}" Click="OnMovePartUp" />
+                    <ui:Button Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Appearance_MoveDown}" Click="OnMovePartDown" />
+                    <ui:Button x:Name="ResetPartButton" Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Common_Reset}" Click="OnResetPart" />
+                    <ui:Button Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Common_Delete}" Click="OnDeletePart" />
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Style="{StaticResource EditorCard}" Margin="0,10,0,0">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource EditorSectionHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_Properties}" />
+                  <StackPanel x:Name="FieldRows" Margin="0,12,0,0">
+                    <DockPanel Tag="Input" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Keystrokes_Editor_Key}" />
+                      <ui:Button x:Name="InputButton" MinWidth="120" HorizontalAlignment="Left" Appearance="Secondary" Padding="12,4" Focusable="False" Click="OnInputClicked" PreviewKeyDown="OnInputKeyDown" PreviewMouseDown="OnInputMouseDown" LostKeyboardFocus="OnInputLostFocus" />
+                    </DockPanel>
+                    <DockPanel Tag="Text" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Keystrokes_Editor_KeyLabel}" />
+                      <TextBox Style="{StaticResource EditorFieldBox}" AutomationProperties.Name="{resources:Loc Ui_Keystrokes_Editor_KeyLabel}" TextChanged="OnFieldTextChanged" />
+                    </DockPanel>
+                    <DockPanel Tag="Width" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Accounts_Avatar_Width}" />
+                      <TextBox Style="{StaticResource EditorFieldBox}" AutomationProperties.Name="{resources:Loc Accounts_Avatar_Width}" TextChanged="OnFieldTextChanged" />
+                    </DockPanel>
+                    <DockPanel Tag="Height" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Accounts_Avatar_Height}" />
+                      <TextBox Style="{StaticResource EditorFieldBox}" AutomationProperties.Name="{resources:Loc Accounts_Avatar_Height}" TextChanged="OnFieldTextChanged" />
+                    </DockPanel>
+                    <DockPanel Tag="Size" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Mods_Size}" />
+                      <TextBox Style="{StaticResource EditorFieldBox}" AutomationProperties.Name="{resources:Loc Ui_Mods_Size}" TextChanged="OnFieldTextChanged" />
+                    </DockPanel>
+                    <DockPanel Tag="FontSize" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Mods_Size}" />
+                      <TextBox Style="{StaticResource EditorFieldBox}" AutomationProperties.Name="{resources:Loc Ui_Mods_Size}" TextChanged="OnFieldTextChanged" />
+                    </DockPanel>
+                    <controls:ColorSwatchButton Tag="Background" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_KeyColor}" ValueChanged="OnColorChanged" />
+                    <controls:ColorSwatchButton Tag="PressedBackground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_PressedColor}" ValueChanged="OnColorChanged" />
+                    <controls:ColorSwatchButton Tag="DotFill" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_Editor_DotColor}" ValueChanged="OnColorChanged" />
+                    <controls:ColorSwatchButton Tag="Foreground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_EditorSettings_TextColor}" ValueChanged="OnColorChanged" />
+                    <controls:ColorSwatchButton Tag="PressedForeground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_PressedTextColor}" ValueChanged="OnColorChanged" />
+                    <controls:ColorSwatchButton Tag="BorderBrush" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_BorderColor}" ValueChanged="OnColorChanged" />
+                    <DockPanel Tag="CornerRadius" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Appearance_CornerRoundness}" />
+                      <Slider x:Name="RadiusSlider" Minimum="0" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="{resources:Loc Ui_Appearance_CornerRoundness}" ValueChanged="OnRadiusChanged" />
+                    </DockPanel>
+                    <DockPanel Tag="Image" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_EditorSettings_Image}" />
+                      <ui:Button Tag="Image" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
+                      <ui:Button Tag="Image" Margin="6,0,0,0" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
+                      <TextBlock x:Name="ImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </DockPanel>
+                    <DockPanel Tag="PressedImage" Margin="0,0,0,8">
+                      <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Keystrokes_Editor_PressedImage}" />
+                      <ui:Button Tag="PressedImage" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
+                      <ui:Button Tag="PressedImage" Margin="6,0,0,0" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
+                      <TextBlock x:Name="PressedImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </DockPanel>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
             </StackPanel>
           </ScrollViewer>
         </TabItem>
-        <TabItem Header="{resources:Loc Ui_Keystrokes_Editor_ThemeCode}">
-          <avalonedit:TextEditor x:Name="CodeEditor"
-                             controls:CodeEditorBehavior.Language=".xml"
-                             Style="{StaticResource NewTextEditor}"
-                             FontFamily="JetBrains Mono, Cascadia Mono, Consolas"
-                             FontSize="13"
-                             ShowLineNumbers="True"
-                             HorizontalScrollBarVisibility="Auto"
-                             VerticalScrollBarVisibility="Auto" />
+        <TabItem Header="{resources:Loc Ui_Keystrokes_Editor_ThemeCode}" Padding="14,7" FontSize="13">
+          <Border Margin="4,12,10,10" Style="{StaticResource EditorCard}" Padding="0">
+            <avalonedit:TextEditor x:Name="CodeEditor"
+                                   controls:CodeEditorBehavior.Language=".xml"
+                                   Style="{StaticResource NewTextEditor}"
+                                   FontFamily="JetBrains Mono, Cascadia Mono, Consolas"
+                                   FontSize="13"
+                                   ShowLineNumbers="True"
+                                   HorizontalScrollBarVisibility="Auto"
+                                   VerticalScrollBarVisibility="Auto" />
+          </Border>
         </TabItem>
       </TabControl>
 
-      <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource CardStrokeColorDefaultBrush}" />
+      <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="{DynamicResource CardStrokeColorDefaultBrush}" />
 
-      <Grid Grid.Column="2">
+      <Grid Grid.Column="2" Margin="4,12,0,12">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
           <RowDefinition Height="*" />
-          <RowDefinition Height="4" />
+          <RowDefinition Height="6" />
           <RowDefinition Height="Auto" />
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock Style="{StaticResource VsPaneHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_Preview}" />
-        <controls:KeystrokeTryPad x:Name="TryPad" Grid.Row="1" />
+        <TextBlock Margin="4,0,0,6" Style="{StaticResource VsPaneHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_Preview}" />
+        <Border Grid.Row="1" Style="{StaticResource EditorCard}" Padding="4">
+          <controls:KeystrokeTryPad x:Name="TryPad" />
+        </Border>
 
-        <GridSplitter Grid.Row="2" Height="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource CardStrokeColorDefaultBrush}" />
+        <GridSplitter Grid.Row="2" Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource CardStrokeColorDefaultBrush}" />
 
-        <TextBlock Grid.Row="3" Style="{StaticResource VsPaneHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_Reference}" />
-        <avalonedit:TextEditor x:Name="ReferenceView" Grid.Row="4" IsReadOnly="True" Style="{StaticResource NewTextEditor}"
-                               FontFamily="JetBrains Mono, Cascadia Mono, Consolas" FontSize="11.5"
-                               HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+        <TextBlock Grid.Row="3" Margin="4,0,0,6" Style="{StaticResource VsPaneHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_Reference}" />
+        <Border Grid.Row="4" Style="{StaticResource EditorCard}" Padding="0">
+          <avalonedit:TextEditor x:Name="ReferenceView" IsReadOnly="True" Style="{StaticResource NewTextEditor}"
+                                 FontFamily="JetBrains Mono, Cascadia Mono, Consolas" FontSize="11.5"
+                                 HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+        </Border>
       </Grid>
     </Grid>
 
-    <Border Grid.Row="3" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="10,3">
+    <Border Grid.Row="3" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="12,5">
       <Grid>
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <TextBlock x:Name="StatusText" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_VsEditor_Ready}" />
-        <TextBlock x:Name="CaretText" Grid.Column="1" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock x:Name="CaretText" Grid.Column="1" Margin="12,0,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
       </Grid>
     </Border>
   </Grid>

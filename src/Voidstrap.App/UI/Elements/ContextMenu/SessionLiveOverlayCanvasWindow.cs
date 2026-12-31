@@ -1429,6 +1429,7 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         Canvas.SetTop(_crosshairWrapper, Math.Clamp(cTop, 0, Math.Max(0, stageH - _crosshairWrapper.DesiredSize.Height)));
 
         ApplyExactKeystrokesConfiguration(_keystrokesHost, 1.0);
+        _keystrokesWrapper.Visibility = App.Settings.Prop.KeystrokesOverlayEnabled ? Visibility.Visible : Visibility.Collapsed;
         MeasureBox(_keystrokesWrapper);
         double kGap = layout.SafeKeystrokesEdgeSpacing;
         double kMinX = kGap;

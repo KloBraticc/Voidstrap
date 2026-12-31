@@ -20,6 +20,7 @@ namespace Voidstrap.Integrations.Overlays
         private const uint SWP_NOMOVE = 0x0002;
         private const uint SWP_NOACTIVATE = 0x0010;
         private const uint SWP_NOOWNERZORDER = 0x0200;
+        private const uint GW_OWNER = 4;
         private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
         private static readonly object _handleLock = new object();
         private static readonly System.Collections.Generic.HashSet<IntPtr> _registeredHandles =
@@ -159,13 +160,26 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (handle == IntPtr.Zero)
                 return false;
-            foreach (IntPtr overlay in Volatile.Read(ref _overlayHandles))
+            IntPtr[] overlays = Volatile.Read(ref _overlayHandles);
+            foreach (IntPtr overlay in overlays)
                 if (
                     overlay == handle
                     || Voidstrap.Utility.Platform.UsesLinuxHost
                         && Voidstrap.Platform.Linux.LinuxWindowInterop.IsSameOrDescendantWindow(handle, overlay)
                 )
                     return true;
+            if (!Voidstrap.Utility.Platform.IsWindows)
+                return false;
+            IntPtr current = handle;
+            for (int depth = 0; depth < 8; depth++)
+            {
+                current = GetWindow(current, GW_OWNER);
+                if (current == IntPtr.Zero)
+                    return false;
+                foreach (IntPtr overlay in overlays)
+                    if (overlay == current)
+                        return true;
+            }
             return false;
         }
 
@@ -431,6 +445,9 @@ namespace Voidstrap.Integrations.Overlays
         [LibraryImport("user32.dll", EntryPoint = "IsWindow")]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static partial bool NativeIsWindow(IntPtr hwnd);
+
+        [LibraryImport("user32.dll", EntryPoint = "GetWindow")]
+        private static partial IntPtr GetWindow(IntPtr hwnd, uint command);
 
         private static int? GetWindowLong(IntPtr hwnd, int index)
         {

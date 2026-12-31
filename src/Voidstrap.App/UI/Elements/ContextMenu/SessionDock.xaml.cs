@@ -311,6 +311,7 @@ public partial class SessionDock : Window
             case "Clock": RunQuickToggle("quick:clock"); break;
             case "Crosshair": RunQuickToggle("quick:crosshair"); break;
             case "Keystrokes": RunQuickToggle("quick:keystrokes"); break;
+            case KeystrokeOverlayWindow.ResetStatisticsCommand: KeystrokeOverlayWindow.ResetStatistics(); break;
             case "Music island": RunQuickToggle("quick:music"); break;
             case "Previous track": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Previous); break;
             case "Play / pause": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.PlayPause); break;
