@@ -68,6 +68,19 @@ internal static class Filesystem
         return contents.ToArray();
     }
 
+    internal static void WritePrivateFile(string filePath, string contents)
+    {
+        FileStreamOptions options = new() { Mode = FileMode.Create, Access = FileAccess.Write };
+        if (!OperatingSystem.IsWindows())
+        {
+            options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+            if (File.Exists(filePath))
+                File.SetUnixFileMode(filePath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+        }
+        using FileStream stream = new(filePath, options);
+        stream.Write(System.Text.Encoding.UTF8.GetBytes(contents));
+    }
+
     internal static async Task ReplacePrivateFileAsync(string filePath, byte[] contents)
     {
         const string LOG_IDENT = "Filesystem::ReplacePrivateFileAsync";

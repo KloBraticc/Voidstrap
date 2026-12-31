@@ -528,9 +528,7 @@ public static partial class RobloxCookie
             Directory.CreateDirectory(Path.GetDirectoryName(outputDatPath)!);
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
-                File.WriteAllText(outputDatPath, SecurityCookieName + "=" + cookie + ";");
-                if (!OperatingSystem.IsWindows())
-                    File.SetUnixFileMode(outputDatPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                Filesystem.WritePrivateFile(outputDatPath, SecurityCookieName + "=" + cookie + ";");
             }
             else
             {
@@ -574,9 +572,7 @@ public static partial class RobloxCookie
                     ? source[..match.Groups[1].Index] + newCookie + source[(match.Groups[1].Index + match.Groups[1].Length)..]
                     : source.TrimEnd() + (source.Length == 0 || source.TrimEnd().EndsWith(';') ? "" : ";") + ".ROBLOSECURITY=" + newCookie;
                 Directory.CreateDirectory(Path.GetDirectoryName(outputDatPath)!);
-                File.WriteAllText(outputDatPath, updated);
-                if (!OperatingSystem.IsWindows())
-                    File.SetUnixFileMode(outputDatPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                Filesystem.WritePrivateFile(outputDatPath, updated);
                 return string.Equals(ExtractCookieFromDat(outputDatPath), newCookie, StringComparison.Ordinal);
             }
             using JsonDocument jsonDocument = JsonDocument.Parse(ReadLoginText(templateDatPath));
