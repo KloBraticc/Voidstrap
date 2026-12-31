@@ -300,7 +300,7 @@
                   <ui:Button Grid.Column="1" Margin="12,0,0,0" Content="{resources:Loc Ui_Mods_Skybox_ChooseImage}" Icon="ImageAdd24" ToolTip="{resources:Loc Ui_Mods_Skybox_PickHelp}" Command="{Binding ChooseSkyboxImagesCommand}" Visibility="{Binding SkyboxIsCustom, Converter={StaticResource BooleanToVisibilityConverter}}" />
                   <ComboBox Grid.Column="2" Width="220" Margin="12,0,0,0" Padding="10,5,10,5" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_Skybox_Title}" ItemsSource="{Binding Skyboxes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding SelectedSkybox, Mode=TwoWay}" />
                 </Grid>
-                <controls:SkyboxPreviewControl Height="160" Margin="0,12,0,0" PackName="{Binding SelectedSkybox}" ReloadKey="{Binding SkyboxPreviewVersion}" Visibility="{Binding SkyboxSelected, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <controls:SkyboxPreviewControl Height="320" Margin="0,12,0,0" PackName="{Binding SelectedSkybox}" ReloadKey="{Binding SkyboxPreviewVersion}" Visibility="{Binding SkyboxSelected, Converter={StaticResource BooleanToVisibilityConverter}}" />
               </StackPanel>
             </ui:Card>
             <controls:OptionControl Header="{resources:Loc Ui_Mods_FontManager}" Description="{resources:Loc Ui_Mods_UseALocalFontOrUse}">
