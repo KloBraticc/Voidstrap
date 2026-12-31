@@ -30,96 +30,85 @@ Do not open a public issue for security problems. Follow the [security policy](S
 
 ## Contributing code
 
+### Quick start
+
+1. [Fork the repository](https://github.com/KloBraticc/Voidstrap/fork), clone your fork and create a branch.
+2. Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). Most changes need nothing else.
+3. Make your change, then check it from the repository root:
+
+   ```
+   dotnet build build/Check.proj
+   ```
+
+   This one command checks the Windows app and the Linux and macOS app on any system, usually in under a minute. The pull request runs the same command, so when it passes on your computer it passes there too. The first run also downloads the submodules for you.
+4. Open a pull request, say what it changes and how you tested it, and add a screenshot if it changes how something looks.
+
+You can also start without installing anything: [open Voidstrap in a codespace](https://codespaces.new/KloBraticc/Voidstrap) and run the same command there.
+
+### Running your change
+
+| System | Command |
+| --- | --- |
+| Windows | `dotnet run --project src/Voidstrap.App` |
+| Linux and macOS | `dotnet run --project src/Voidstrap.Cross` |
+| Android, from the `android` folder | `./gradlew installDirectDebug` |
+
+These builds use the same settings folder as an installed Voidstrap, but they never replace the installed app.
+
+Rust is optional on Windows while you develop: without it the app uses slower built in helpers and cannot record clips. Linux needs [Rust](https://rustup.rs) and a C compiler. See [Building](README.md#building) for release builds and packages.
+
+### Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `src/Voidstrap.App` | The desktop app for every system |
+| `src/Voidstrap.Cross` | The project that builds that app for Linux and macOS |
+| `src/Voidstrap.Core`, `src/Voidstrap.Platform.*` | Shared logic and the parts for each system |
+| `android` | The Android app |
+| `native` | Rust and C++ helpers |
+| `build/Packaging` | Installers and packages |
+
+### Text and translations
+
+Add new text to `src/Voidstrap.App/Resources/Strings.resx` in English. That is all you have to do: the build creates the matching `Strings` property, and other languages show the English text until it is translated. In XAML use `{resources:Loc Key_Name}`, so the text follows the language of the app.
+
+To improve a translation, edit `Strings.<language>.resx` in the same folder. Keep placeholders such as `{0}` as they are. The check tells you when one is missing.
+
+### Code style
+
+* Match the style of the code around your change.
+* Do not add code comments. Use clear names instead to keep the code clean, and please keep profanity out.
+* Fix warnings instead of suppressing them.
+* Do not use dashes in UI text or log messages to prevent them from looking ugly. Dashes may be used when necessary or when there is no better alternative.
+* Use named methods for event handlers and unsubscribe them when the object is cleaned up. Stop and dispose timers the same way.
+* Reuse a single static `HttpClient`, pass a `CancellationToken` to background loops, and use `await Task.Delay` instead of `Thread.Sleep`.
+* Use `[LibraryImport]` for native calls, not `[DllImport]`.
+* A new desktop feature must work on Linux or be hidden there with the platform visibility helpers.
+* On Android, request only the permissions a feature needs, do not load code at runtime, and keep matchmaker and Roblox login code in `android/app/src/direct`.
+
 ### Using AI tools
 
 AI is allowed here and always will be, including for new contributors. Get familiar with the codebase before changing things. Use AI to help you learn and work, then read the whole diff, understand it, and test it before sending it. You're responsible for your changes and should be able to explain what they do and why.
 
 The same review and checks apply to everyone. Read [AGENTS.md](AGENTS.md) for more on this. [CLAUDE.md](CLAUDE.md) links to that same file.
 
-### Setting up
+## How the checks work
 
-Follow the [Building](README.md#building) section of the README to install the requirements and build the apps.
+A pull request only runs the checks for the files it changes.
 
-Clone with submodules, or run `git submodule update --init --recursive` in an existing checkout. The shared desktop application lives in `src/Voidstrap.App`; `src/Voidstrap.Cross` compiles it for Linux and macOS. Platform projects live under `src/Voidstrap.Platform.*` and `src/Voidstrap.Desktop.*`. The Android application is in `android`, and native libraries are in `native`.
+| Check | Runs when you change | See the same result with |
+| --- | --- | --- |
+| Checks | `src`, `external` | `dotnet build build/Check.proj` |
+| Android | `android` | `./gradlew assembleDebug lintPlayDebug lintDirectDebug` in `android` |
+| Native code | `native` | `cargo check` and `cargo test` in the folder of the crate |
+| Preview | `src/Voidstrap.Desktop*` | `dotnet build build/Check.proj -p:Only=Extras` |
+| Packages | `build/Packaging` | The package scripts in that folder |
 
-### Workflow
+Errors show up directly on the changed lines of the pull request. A check that fails for another reason, such as a network problem, can be started again with **Re-run failed jobs**, which then builds everything from scratch.
 
-1. Fork the repository and create a branch from `main`.
-2. Make your change. Keep each pull request focused on one fix or feature.
-3. Check that it builds cleanly with the commands below.
-4. Open a pull request against `main` that explains what changed, why, and how you tested it. Add screenshots for UI changes.
+The checks are fast because they start from the last good build of `main` and only compile what changed. Every night the same checks run from scratch, save a fresh starting point, and then **Packages** builds and installs every package and runs the self test of the app on macOS. Maintainers can start any of them from the **Actions** tab.
 
-Use the pull request template to explain the problem, resulting behavior, and checks you actually ran. Link the issue when one exists. Mark unfinished work as a draft, and describe any platform or hardware you could not test.
-
-Workflows run according to the changed paths. Desktop changes normally run **Desktop validation**; Android changes run **Android validation**. Documentation-only changes may not need an application build. All applicable checks must pass before a maintainer merges the pull request.
-
-Reviewers may request changes or ask for reproduction details. Keep follow-up commits focused, respond to the feedback, and avoid repeatedly tagging maintainers. The repository bot does not approve or merge pull requests.
-
-### Checking your change
-
-Run the checks relevant to the files you changed. A successful build on one operating system does not establish that the feature works on every platform.
-
-Windows desktop application, from the repository root:
-
-```powershell
-dotnet build Voidstrap.sln -c Debug -warnaserror
-```
-
-Linux or macOS shared desktop application, from the repository root:
-
-```bash
-dotnet build src/Voidstrap.Cross/Voidstrap.Cross.csproj -c Debug -warnaserror
-```
-
-The full solution requires Windows. Follow the [platform build instructions](README.md#building) for native toolchains, runtime dependencies, and packaging.
-
-Android app, from the `android` folder (on Windows, use `.\gradlew.bat`):
-
-```bash
-./gradlew assemble lintPlayRelease lintDirectRelease
-```
-
-For native archive changes, also run the affected Cargo tests. On Windows, use the MSVC target:
-
-```powershell
-cargo test --manifest-path native/voidpkg/Cargo.toml --locked --target x86_64-pc-windows-msvc --target-dir "$env:TEMP\VoidstrapTests\voidpkg"
-```
-
-On Linux, omit the Windows target and place `--target-dir` outside the checkout.
-
-### Code style
-
-* Match the style of the code around your change.
-* Do not add code comments. Use clear names instead to keep the code clean, and please keep profanity out.
-* The build must have zero warnings. Fix warnings instead of suppressing them.
-* Put text that users see in `src/Voidstrap.App/Resources/Strings.resx` instead of hardcoding it. Do not use dashes in UI text or log messages to prevent them from looking ugly. Dashes may be used when necessary or when there is no better alternative.
-* Use named methods for event handlers and unsubscribe them when the object is cleaned up. Stop and dispose timers the same way.
-* Reuse a single static `HttpClient`, pass a `CancellationToken` to background loops, and use `await Task.Delay` instead of `Thread.Sleep`.
-* Use `[LibraryImport]` for native calls, not `[DllImport]`.
-* Put shared behavior in the shared application code. A new desktop feature must work on Linux or be hidden there with the platform visibility helpers.
-* Keep secrets, generated build output, temporary projects, and personal configuration out of commits.
-
-### Android changes
-
-* Request only the permissions a feature needs.
-* Do not obfuscate code, load code at runtime, or run encoded shell commands.
-* Keep matchmaker and Roblox login code out of the `play` flavor. CI fails the build if it finds them there.
-
-## Translations
-
-The English source strings are in `src/Voidstrap.App/Resources/Strings.resx`. Translations are in the matching `Strings.<language>.resx` files beside it. Keep placeholders, line breaks, and file-filter patterns intact. Do not replace an existing translation with an empty value.
-
-When adding visible desktop text, add the resource property and all shipped translations in the same change. Use the localization binding so the text changes when the user switches languages. Maintainers synchronize accepted language changes with Crowdin.
-
-## Repository automation
-
-The **Community triage** workflow adds platform labels to issue forms and labels pull requests by the files they change. It uses repository metadata; it does not run code from a pull request.
-
-For a recognized bug or feature form with empty required sections, it posts one specific request for details. Later edits update that same comment. When those details are supplied, it resolves the request and removes the information label it added. Logs and screenshots remain optional. Freeform reports are left for human review.
-
-The bot does not post welcome messages, repeatedly remind people, close inactive issues, assign reviewers, approve changes, or merge pull requests. It also skips closed or locked reports. Maintainers can add `automation: off` to exclude an issue or pull request. Platform labels are managed automatically; unrelated labels and human comments are preserved.
-
-To inspect its decisions without changing an issue, maintainers can run **Community triage** from the repository's **Actions** tab and enter an issue or pull request number. Manual runs only produce a dry-run summary in the workflow log.
+The **Community** bot labels issues and pull requests and asks once when a report is missing details. It does not approve, merge or close pull requests, except when an account imitates the maintainer. Maintainers can add `automation: off` to leave an issue or pull request alone.
 
 ## License
 

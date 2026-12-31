@@ -480,7 +480,7 @@ Connected clients can change app settings and files. Review their actions and pr
 
 ## Contributing
 
-Bug reports, translation updates, documentation fixes, and code contributions are welcome. Before getting started, read the [contributing guidelines](CONTRIBUTING.md).
+Bug reports, translation updates, documentation fixes, and code contributions are welcome. The [contributing guide](CONTRIBUTING.md) gets you from a fresh clone to a pull request with one command.
 
 ## Inspiration & Credits
 

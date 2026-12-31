@@ -1,19 +1,7 @@
-## What changed
+## What does this change?
 
-Describe the change.
+Say what it does and why. Link the issue it fixes, for example `Fixes #36`.
 
-## Why
+## How did you test it?
 
-Explain the reason, and link the issue it fixes, for example `Closes #36`.
-
-## How it was tested
-
-List what you ran or checked.
-
-## Checklist
-
-- [ ] I ran the relevant checks from the contributing guide and listed the results above
-- [ ] I described any affected platform or hardware I could not test
-- [ ] No code comments were added, and new UI text is in `Strings.resx`
-- [ ] Screenshots or recordings are attached when the appearance or interaction changed
-- [ ] I followed the [contributing guide](https://github.com/KloBraticc/Voidstrap/blob/main/CONTRIBUTING.md)
+Say what you tried and on which system. Add a screenshot or recording if it changes how something looks.

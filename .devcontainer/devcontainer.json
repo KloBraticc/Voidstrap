@@ -1,0 +1,13 @@
+{
+  "name": "Voidstrap",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {}
+  },
+  "postCreateCommand": "dotnet build build/Check.proj",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-dotnettools.csdevkit", "rust-lang.rust-analyzer"]
+    }
+  }
+}
