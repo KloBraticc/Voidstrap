@@ -160,6 +160,9 @@ public partial class App : Application
 
     public static string Version { get; set; } = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0.0";
 
+    private static readonly bool IsDebugBuild =
+        Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyConfigurationAttribute>()?.Configuration == "Debug";
+
     public const int TaskbarProgressMaximum = 100;
 
     public static readonly Logger Logger = new();
@@ -1270,7 +1273,7 @@ public partial class App : Application
         long languageStarted = Stopwatch.GetTimestamp();
         InitializeLanguage();
         LinuxUiPerformance.Duration("Language", languageStarted);
-        if (!LaunchSettings.BypassUpdateCheck)
+        if (!LaunchSettings.BypassUpdateCheck && !IsDebugBuild)
         {
             long upgradeStarted = Stopwatch.GetTimestamp();
             try
