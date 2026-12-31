@@ -599,9 +599,15 @@ internal static class LiveLanguageRefresher
         return Branding.Apply(translate ? TranslationService.Translate(source, lang) : source);
     }
 
+    private static bool IsUserData(DependencyObject target, DependencyProperty property)
+    {
+        return target is FrameworkElement { Parent: DataGridCell { IsReadOnly: false } }
+            || BindingOperations.GetBinding(target, property)?.Mode is BindingMode.TwoWay or BindingMode.OneWayToSource;
+    }
+
     private static void ApplyDependencyText(DependencyObject target, DependencyProperty property, bool on, string lang)
     {
-        if (target.GetValue(property) is not string current)
+        if (target.GetValue(property) is not string current || IsUserData(target, property))
         {
             return;
         }
