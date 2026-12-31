@@ -9475,7 +9475,9 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>גלייך</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap קען נישט ענדיקן ינסטאָלינג אויף דעם אָרט.{0}
+    <value>Voidstrap קען נישט ענדיקן ינסטאָלינג אויף דעם אָרט.
+
+{0}
 
 קלייַבן אַ אַנדערש טעקע און פּרובירן ווידער.</value>
   </data>
@@ -9720,7 +9722,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>מויז סענסיטיוויטי</value>
   </data>
   <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
-    <value>ווי פיל מויז באַוועגונג טראַנזלייץ ​​צו רעכט שטעקן דעפלעקטיאָן. העכער = פאַסטער אַפּאַראַט.</value>
+    <value>ווי פיל מויז באַוועגונג טראַנזלייץ צו רעכט שטעקן דעפלעקטיאָן. העכער = פאַסטער אַפּאַראַט.</value>
   </data>
   <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
     <value>באַשטעטיק צו דיפאָלץ</value>

@@ -9476,7 +9476,9 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ତତକ୍ଷଣାତ୍</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ଏହି ଅବସ୍ଥାନରେ ସଂସ୍ଥାପନ ଶେଷ କରିପାରିବ ନାହିଁ |{0}
+    <value>Voidstrap ଏହି ଅବସ୍ଥାନରେ ସଂସ୍ଥାପନ ଶେଷ କରିପାରିବ ନାହିଁ |
+
+{0}
 
 ଏକ ଭିନ୍ନ ଫୋଲ୍ଡର୍ ବାଛ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କର |</value>
   </data>

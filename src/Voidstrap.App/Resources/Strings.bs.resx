@@ -9475,7 +9475,9 @@ Instalirati SteamVR sada?</value>
     <value>Odmah</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap nije mogao završiti instalaciju na ovoj lokaciji.{0}
+    <value>Voidstrap nije mogao završiti instalaciju na ovoj lokaciji.
+
+{0}
 
 Odaberite drugi folder i pokušajte ponovo.</value>
   </data>

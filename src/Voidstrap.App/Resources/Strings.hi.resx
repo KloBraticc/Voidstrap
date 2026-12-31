@@ -9209,7 +9209,7 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>डिवाइस प्रोफ़ाइल</value>
   </data>
   <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
-    <value>डिवाइस Roblox का मानना ​​है कि यह चालू है।</value>
+    <value>डिवाइस Roblox का मानना है कि यह चालू है।</value>
   </data>
   <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
     <value>हेडलेस मोड</value>
@@ -9476,7 +9476,9 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>तुरंत</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap इस स्थान पर स्थापित करना समाप्त नहीं कर सका।{0}
+    <value>Voidstrap इस स्थान पर स्थापित करना समाप्त नहीं कर सका।
+
+{0}
 
 कोई भिन्न फ़ोल्डर चुनें और पुनः प्रयास करें.</value>
   </data>

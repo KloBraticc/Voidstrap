@@ -9781,7 +9781,9 @@ Asennetaan SteamVR nyt?</value>
     <value>Välitön</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ei voinut viimeistellä asennusta tähän paikkaan.{0}
+    <value>Voidstrap ei voinut viimeistellä asennusta tähän paikkaan.
+
+{0}
 
 Valitse toinen kansio ja yritä uudelleen.</value>
   </data>

@@ -9475,7 +9475,9 @@ Uptime: {1}
     <value>دەرھال</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap بۇ ئورۇنغا قاچىلاشنى تاماملىيالمىدى.{0}
+    <value>Voidstrap بۇ ئورۇنغا قاچىلاشنى تاماملىيالمىدى.
+
+{0}
 
 باشقا ھۆججەت قىسقۇچنى تاللاڭ ۋە قايتا سىناڭ.</value>
   </data>

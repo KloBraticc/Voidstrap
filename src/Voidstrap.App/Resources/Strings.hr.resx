@@ -9782,7 +9782,9 @@ Instalirati SteamVR sada?</value>
     <value>Odmah</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap nije mogao dovršiti instalaciju na ovu lokaciju.{0}
+    <value>Voidstrap nije mogao dovršiti instalaciju na ovu lokaciju.
+
+{0}
 
 Odaberite drugu mapu i pokušajte ponovno.</value>
   </data>

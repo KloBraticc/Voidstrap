@@ -9470,7 +9470,9 @@ Hametraka SteamVR izao?</value>
     <value>avy hatrany</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap tsy nahavita ny fametrahana ity toerana ity.{0}
+    <value>Voidstrap tsy nahavita ny fametrahana ity toerana ity.
+
+{0}
 
 Mifidiana lahatahiry hafa ary andramo indray.</value>
   </data>

@@ -9476,7 +9476,9 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>سمدستي</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap نشي کولی پدې ځای کې نصب کول پای ته ورسوي.{0}
+    <value>Voidstrap نشي کولی پدې ځای کې نصب کول پای ته ورسوي.
+
+{0}
 
 یو بل فولډر غوره کړئ او بیا هڅه وکړئ.</value>
   </data>

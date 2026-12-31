@@ -9476,7 +9476,9 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
     <value>तत्काल</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap यस स्थानमा स्थापना गर्न सकिएन।{0}
+    <value>Voidstrap यस स्थानमा स्थापना गर्न सकिएन।
+
+{0}
 
 फरक फोल्डर छान्नुहोस् र फेरि प्रयास गर्नुहोस्।</value>
   </data>

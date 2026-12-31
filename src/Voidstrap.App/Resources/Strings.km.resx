@@ -9323,7 +9323,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ការបង្ហាញ DPI ខ្ពស់។</value>
   </data>
   <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
-    <value>បង្ហាញ​នៅ​កម្រិត​បង្ហាញ​ពេញ​សម្រាប់​លទ្ធផល​ច្បាស់​ជាង​មុន​នៅ​លើ​អេក្រង់ DPI ខ្ពស់។</value>
+    <value>បង្ហាញនៅកម្រិតបង្ហាញពេញសម្រាប់លទ្ធផលច្បាស់ជាងមុននៅលើអេក្រង់ DPI ខ្ពស់។</value>
   </data>
   <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
     <value>បណ្តាញ</value>
@@ -9476,7 +9476,9 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ភ្លាមៗ</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap មិនអាចបញ្ចប់ការដំឡើងទៅទីតាំងនេះបានទេ។{0}
+    <value>Voidstrap មិនអាចបញ្ចប់ការដំឡើងទៅទីតាំងនេះបានទេ។
+
+{0}
 
 ជ្រើសរើសថតផ្សេង ហើយព្យាយាមម្តងទៀត។</value>
   </data>
@@ -9676,13 +9678,13 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ការចងគន្លឹះ</value>
   </data>
   <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
-    <value>គូសផែនទីក្តារចុចទៅនឹងប៊ូតុងឧបករណ៍បញ្ជា។ ចុច​ឈ្មោះ​គន្លឹះ​មួយ​បន្ទាប់​មក​ចុច​គ្រាប់​ចុច​ដែល​ចង់​បាន​ដើម្បី​ចង​ឡើង​វិញ​។ សោ​ដែល​មិន​បាន​ផ្គូផ្គង​ត្រូវ​បាន​ទប់ស្កាត់​ដើម្បី​ការពារ​ការ​ប៉ះទង្គិច​ការ​បញ្ចូល​ចម្រុះ។</value>
+    <value>គូសផែនទីក្តារចុចទៅនឹងប៊ូតុងឧបករណ៍បញ្ជា។ ចុចឈ្មោះគន្លឹះមួយបន្ទាប់មកចុចគ្រាប់ចុចដែលចង់បានដើម្បីចងឡើងវិញ។ សោដែលមិនបានផ្គូផ្គងត្រូវបានទប់ស្កាត់ដើម្បីការពារការប៉ះទង្គិចការបញ្ចូលចម្រុះ។</value>
   </data>
   <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
     <value>ចុចបន្ទាប់មកចុចគ្រាប់ចុចដែលអ្នកចង់ចង</value>
   </data>
   <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
-    <value>ដក​ចំណង​នេះ​ចេញ</value>
+    <value>ដកចំណងនេះចេញ</value>
   </data>
   <data name="DoubleMovement.AddBinding" xml:space="preserve">
     <value>+ បន្ថែមការចង</value>
@@ -9694,7 +9696,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ការចងកណ្ដុរ និងរមូរ</value>
   </data>
   <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
-    <value>ប៊ូតុងកណ្ដុរ និងរមូរត្រូវបានរារាំងពី Roblox និងបានគូសផែនទីទៅប៊ូតុងឧបករណ៍បញ្ជា។ ចលនាកណ្តុរជំរុញដំបងអាណាឡូកត្រឹមត្រូវសម្រាប់កាមេរ៉ា។ រមូរ​បង្ក​ឱ្យ​មាន​ជីពចរ​ខ្លី 50ms ។</value>
+    <value>ប៊ូតុងកណ្ដុរ និងរមូរត្រូវបានរារាំងពី Roblox និងបានគូសផែនទីទៅប៊ូតុងឧបករណ៍បញ្ជា។ ចលនាកណ្តុរជំរុញដំបងអាណាឡូកត្រឹមត្រូវសម្រាប់កាមេរ៉ា។ រមូរបង្កឱ្យមានជីពចរខ្លី 50ms ។</value>
   </data>
   <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
     <value>ចុចខាងឆ្វេង</value>
@@ -9721,7 +9723,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ភាពរសើបរបស់កណ្តុរ</value>
   </data>
   <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
-    <value>តើ​ចលនា​កណ្ដុរ​ប៉ុន្មាន​ប្រែ​ទៅ​ជា​ការ​ផ្លាត​ដំបង​ស្ដាំ។ ខ្ពស់ជាង = កាមេរ៉ាលឿនជាងមុន។</value>
+    <value>តើចលនាកណ្ដុរប៉ុន្មានប្រែទៅជាការផ្លាតដំបងស្ដាំ។ ខ្ពស់ជាង = កាមេរ៉ាលឿនជាងមុន។</value>
   </data>
   <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
     <value>កំណត់ឡើងវិញទៅលំនាំដើម</value>
@@ -10658,7 +10660,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>បង្កើនកម្រិតសំឡេង</value>
   </data>
   <data name="SessionKeybindings.Mute" xml:space="preserve">
-    <value>បិទ​សំឡេង ឬ​បិទ​សំឡេង</value>
+    <value>បិទសំឡេង ឬបិទសំឡេង</value>
   </data>
   <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
     <value>ពង្រីក ឬបង្រួម Music Island</value>
@@ -10697,7 +10699,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>{0} កំពុងប្រើដោយកម្មវិធីផ្សេងរួចហើយ។</value>
   </data>
   <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
-    <value>{0} ត្រូវ​បាន​ប្រើ​រួច​ហើយ​ដោយ {1} ។</value>
+    <value>{0} ត្រូវបានប្រើរួចហើយដោយ {1} ។</value>
   </data>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
     <value>ផ្លូវកាត់តន្ត្រីនៅខាងក្រៅហ្គេម</value>

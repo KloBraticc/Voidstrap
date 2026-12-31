@@ -9782,7 +9782,9 @@ Pasang SteamVR sekarang?</value>
     <value>serta merta</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap tidak dapat menyelesaikan pemasangan ke lokasi ini.{0}
+    <value>Voidstrap tidak dapat menyelesaikan pemasangan ke lokasi ini.
+
+{0}
 
 Pilih folder lain dan cuba lagi.</value>
   </data>

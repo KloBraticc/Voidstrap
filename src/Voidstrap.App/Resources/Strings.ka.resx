@@ -9476,7 +9476,9 @@ Uptime: {1}
     <value>დაუყოვნებლივ</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap-მა ვერ დაასრულა ინსტალაცია ამ ადგილას.{0}
+    <value>Voidstrap-მა ვერ დაასრულა ინსტალაცია ამ ადგილას.
+
+{0}
 
 აირჩიეთ სხვა საქაღალდე და სცადეთ ხელახლა.</value>
   </data>

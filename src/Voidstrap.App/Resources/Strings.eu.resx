@@ -9475,7 +9475,9 @@ SteamVR instalatu orain?</value>
     <value>Berehala</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ezin izan da kokapen honetan instalatzen amaitu.{0}
+    <value>Voidstrap ezin izan da kokapen honetan instalatzen amaitu.
+
+{0}
 
 Aukeratu beste karpeta bat eta saiatu berriro.</value>
   </data>

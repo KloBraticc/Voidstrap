@@ -9782,7 +9782,9 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>すぐに</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap はこの場所へのインストールを完了できませんでした。{0}
+    <value>Voidstrap はこの場所へのインストールを完了できませんでした。
+
+{0}
 
 別のフォルダーを選択して、もう一度試してください。</value>
   </data>

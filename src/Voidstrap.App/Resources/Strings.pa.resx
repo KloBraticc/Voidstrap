@@ -9476,7 +9476,9 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਤੁਰੰਤ</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ਇਸ ਟਿਕਾਣੇ 'ਤੇ ਸਥਾਪਤ ਕਰਨਾ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਿਆ।{0}
+    <value>Voidstrap ਇਸ ਟਿਕਾਣੇ 'ਤੇ ਸਥਾਪਤ ਕਰਨਾ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਿਆ।
+
+{0}
 
 ਕੋਈ ਵੱਖਰਾ ਫੋਲਡਰ ਚੁਣੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
   </data>

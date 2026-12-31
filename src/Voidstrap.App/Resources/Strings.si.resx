@@ -9476,7 +9476,9 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>වහාම</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap මෙම ස්ථානයට ස්ථාපනය කිරීම අවසන් කළ නොහැකි විය.{0}
+    <value>Voidstrap මෙම ස්ථානයට ස්ථාපනය කිරීම අවසන් කළ නොහැකි විය.
+
+{0}
 
 වෙනත් ෆෝල්ඩරයක් තෝරා නැවත උත්සාහ කරන්න.</value>
   </data>

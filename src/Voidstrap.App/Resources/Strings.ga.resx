@@ -9476,7 +9476,9 @@ Suiteáil SteamVR anois?</value>
     <value>Láithreach</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Níorbh fhéidir le Voidstrap an suiteáil sa suíomh seo a chríochnú.{0}
+    <value>Níorbh fhéidir le Voidstrap an suiteáil sa suíomh seo a chríochnú.
+
+{0}
 
 Roghnaigh fillteán eile agus bain triail eile as.</value>
   </data>

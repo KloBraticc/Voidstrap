@@ -9644,7 +9644,7 @@ Instalați SteamVR acum?</value>
     <value>Gazdă proxy</value>
   </data>
   <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
-    <value>Adresă proxy fixă ​​fără http://. Lăsați gol pentru a dezactiva.</value>
+    <value>Adresă proxy fixă fără http://. Lăsați gol pentru a dezactiva.</value>
   </data>
   <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
     <value>Port proxy</value>
@@ -9782,7 +9782,9 @@ Instalați SteamVR acum?</value>
     <value>Imediat</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap nu a putut finaliza instalarea în această locație.{0}
+    <value>Voidstrap nu a putut finaliza instalarea în această locație.
+
+{0}
 
 Alegeți un alt dosar și încercați din nou.</value>
   </data>

@@ -9476,7 +9476,9 @@ Settu upp SteamVR núna?</value>
     <value>Strax</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap gat ekki klárað uppsetningu á þessum stað.{0}
+    <value>Voidstrap gat ekki klárað uppsetningu á þessum stað.
+
+{0}
 
 Veldu aðra möppu og reyndu aftur.</value>
   </data>

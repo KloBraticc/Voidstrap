@@ -9476,7 +9476,9 @@ Vai instalēt SteamVR tūlīt?</value>
     <value>Tūlītēja</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap nevarēja pabeigt instalēšanu šajā vietā.{0}
+    <value>Voidstrap nevarēja pabeigt instalēšanu šajā vietā.
+
+{0}
 
 Izvēlieties citu mapi un mēģiniet vēlreiz.</value>
   </data>

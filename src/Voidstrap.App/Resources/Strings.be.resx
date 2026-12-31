@@ -9262,7 +9262,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Шматструменны рэндэрынг</value>
   </data>
   <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
-    <value>Выкарыстоўвайце кожнае фізічнае ядро ​​працэсара для візуалізацыі і чэргаў планавальніка Roblox.</value>
+    <value>Выкарыстоўвайце кожнае фізічнае ядро працэсара для візуалізацыі і чэргаў планавальніка Roblox.</value>
   </data>
   <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
     <value>Работнікі фізікі</value>
@@ -9277,7 +9277,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Жорсткая аператыўная памяць для Roblox. Выключана азначае адсутнасць абмежаванняў.</value>
   </data>
   <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
-    <value>Гульнявы ​​рэжым Feral</value>
+    <value>Гульнявы рэжым Feral</value>
   </data>
   <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
     <value>Папрасіце GameMode павысіць прадукцыйнасць падчас працы Roblox.</value>
@@ -9475,7 +9475,9 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Неадкладны</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap не можа завяршыць усталёўку ў гэта месца.{0}
+    <value>Voidstrap не можа завяршыць усталёўку ў гэта месца.
+
+{0}
 
 Выберыце іншую папку і паўтарыце спробу.</value>
   </data>
@@ -9681,7 +9683,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Пстрыкніце, а затым націсніце клавішу, якую вы хочаце прывязаць</value>
   </data>
   <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
-    <value>Выдаліце ​​​​гэтую прывязку</value>
+    <value>Выдаліце гэтую прывязку</value>
   </data>
   <data name="DoubleMovement.AddBinding" xml:space="preserve">
     <value>+ Дадаць прывязку</value>

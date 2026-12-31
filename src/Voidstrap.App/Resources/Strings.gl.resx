@@ -9476,7 +9476,9 @@ Instalar SteamVR agora?</value>
     <value>Inmediato</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap non puido rematar a instalación nesta localización.{0}
+    <value>Voidstrap non puido rematar a instalación nesta localización.
+
+{0}
 
 Escolle un cartafol diferente e téntao de novo.</value>
   </data>

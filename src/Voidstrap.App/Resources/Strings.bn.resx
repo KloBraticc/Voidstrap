@@ -9475,7 +9475,9 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>তাৎক্ষণিক</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap এই অবস্থানে ইনস্টল করা শেষ করতে পারেনি৷{0}
+    <value>Voidstrap এই অবস্থানে ইনস্টল করা শেষ করতে পারেনি৷
+
+{0}
 
 একটি ভিন্ন ফোল্ডার চয়ন করুন এবং আবার চেষ্টা করুন.</value>
   </data>

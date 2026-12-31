@@ -9782,7 +9782,9 @@ Veikimo laikas: {1}
     <value>Nedelsiant</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap nepavyko baigti diegti šioje vietoje.{0}
+    <value>Voidstrap nepavyko baigti diegti šioje vietoje.
+
+{0}
 
 Pasirinkite kitą aplanką ir bandykite dar kartą.</value>
   </data>

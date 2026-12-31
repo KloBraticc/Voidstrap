@@ -9568,7 +9568,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Багатопотоковий рендеринг</value>
   </data>
   <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
-    <value>Використовуйте кожне фізичне ядро ​​процесора для черги візуалізації та планувальника Roblox.</value>
+    <value>Використовуйте кожне фізичне ядро процесора для черги візуалізації та планувальника Roblox.</value>
   </data>
   <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
     <value>Працівники фізики</value>
@@ -9781,7 +9781,9 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>негайно</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap не вдалося завершити встановлення в цьому місці.{0}
+    <value>Voidstrap не вдалося завершити встановлення в цьому місці.
+
+{0}
 
 Виберіть іншу папку та повторіть спробу.</value>
   </data>

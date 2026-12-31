@@ -9470,7 +9470,9 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>מִיָדִי</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap לא הצליח לסיים את ההתקנה במיקום זה.{0}
+    <value>Voidstrap לא הצליח לסיים את ההתקנה במיקום זה.
+
+{0}
 
 בחר תיקיה אחרת ונסה שוב.</value>
   </data>

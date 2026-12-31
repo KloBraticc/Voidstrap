@@ -9780,7 +9780,9 @@ Installer SteamVR maintenant ?</value>
     <value>Immédiat</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap n'a ​​pas pu terminer l'installation à cet emplacement.{0}
+    <value>Voidstrap n'a pas pu terminer l'installation à cet emplacement.
+
+{0}
 
 Choisissez un autre dossier et réessayez.</value>
   </data>
@@ -9791,19 +9793,19 @@ Choisissez un autre dossier et réessayez.</value>
     <value>Installation de Sober</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>Mocktail n'a ​​pas pu être installé</value>
+    <value>Mocktail n'a pas pu être installé</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
-    <value>Mocktail n'a ​​pas pu être installé : {0}</value>
+    <value>Mocktail n'a pas pu être installé : {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>Rosemary n'a ​​pas pu être installé</value>
+    <value>Rosemary n'a pas pu être installé</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
-    <value>Rosemary n'a ​​pas pu être installé : {0}</value>
+    <value>Rosemary n'a pas pu être installé : {0}</value>
   </data>
   <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
-    <value>Sober n'a ​​pas pu être installé : {0}</value>
+    <value>Sober n'a pas pu être installé : {0}</value>
   </data>
   <data name="Menu.Sober.Action.Install" xml:space="preserve">
     <value>Installer</value>
@@ -9836,7 +9838,7 @@ Choisissez un autre dossier et réessayez.</value>
     <value>Installation de Sober, cela peut prendre quelques minutes...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>Sober n'a ​​pas pu être installé</value>
+    <value>Sober n'a pas pu être installé</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
     <value>Sober n'est pas encore installé. Le téléchargement installe maintenant Sober puis Roblox</value>
@@ -9845,16 +9847,16 @@ Choisissez un autre dossier et réessayez.</value>
     <value>Roblox {0} est téléchargé et prêt à jouer</value>
   </data>
   <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
-    <value>Roblox n'a ​​pas encore été téléchargé dans Sober. Il se télécharge lors de votre premier lancement, ou téléchargez-le maintenant</value>
+    <value>Roblox n'a pas encore été téléchargé dans Sober. Il se télécharge lors de votre premier lancement, ou téléchargez-le maintenant</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
     <value>Ouverture de Sober pour télécharger Roblox</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>Roblox n'a ​​pas terminé le téléchargement. Terminez la configuration dans la fenêtre Sober, puis réessayez</value>
+    <value>Roblox n'a pas terminé le téléchargement. Terminez la configuration dans la fenêtre Sober, puis réessayez</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
-    <value>Sober n'a ​​pas pu être détecté : {0}</value>
+    <value>Sober n'a pas pu être détecté : {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
     <value>Supprimer Sober et toutes ses données ? Roblox devra être téléchargé à nouveau.</value>
@@ -9866,7 +9868,7 @@ Choisissez un autre dossier et réessayez.</value>
     <value>Sober a été supprimé.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>Sober n'a ​​pas pu être supprimé</value>
+    <value>Sober n'a pas pu être supprimé</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Passez en mode bureau pour ajouter Roblox et Voidstrap à votre bibliothèque Steam, Steam doit se fermer un instant pendant que sa bibliothèque est mise à jour.</value>

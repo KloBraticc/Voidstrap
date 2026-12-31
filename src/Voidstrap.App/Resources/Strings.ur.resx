@@ -9448,7 +9448,7 @@ SteamVR ابھی انسٹال کریں؟</value>
     <value>Voidstrap Linux سیشن اور ڈسپلے</value>
   </data>
   <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
-    <value>اختیاری کمانڈ کا سابقہ ​​جیسے mangohud یا gamemoderun لانچ کرتے وقت Mocktail کے سامنے رکھا جاتا ہے۔</value>
+    <value>اختیاری کمانڈ کا سابقہ جیسے mangohud یا gamemoderun لانچ کرتے وقت Mocktail کے سامنے رکھا جاتا ہے۔</value>
   </data>
   <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
     <value>روشنی</value>
@@ -9475,7 +9475,9 @@ SteamVR ابھی انسٹال کریں؟</value>
     <value>فوری</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap اس مقام پر انسٹال کرنا مکمل نہیں کر سکا۔{0}
+    <value>Voidstrap اس مقام پر انسٹال کرنا مکمل نہیں کر سکا۔
+
+{0}
 
 ایک مختلف فولڈر منتخب کریں اور دوبارہ کوشش کریں۔</value>
   </data>

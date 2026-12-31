@@ -9442,7 +9442,7 @@ Installeer SteamVR nou?</value>
     <value>Lae Latency Frame Pacing</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
-    <value>Gebruik Mailbox triple buffering sonder VSync stalling en beperk NVIDIA vooraf gelewerde raam toustaan ​​tot 1 raam.</value>
+    <value>Gebruik Mailbox triple buffering sonder VSync stalling en beperk NVIDIA vooraf gelewerde raam toustaan tot 1 raam.</value>
   </data>
   <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
     <value>Voidstrap Linux Sessie en vertoon</value>
@@ -9475,7 +9475,9 @@ Installeer SteamVR nou?</value>
     <value>Onmiddellik</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap kon nie klaar installeer na hierdie ligging nie.{0}
+    <value>Voidstrap kon nie klaar installeer na hierdie ligging nie.
+
+{0}
 
 Kies 'n ander vouer en probeer weer.</value>
   </data>

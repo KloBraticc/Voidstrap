@@ -7468,7 +7468,7 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>አዶ ፋይሎች (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.ዚፕ</value>
+    <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
     <value>ያ ፋይል ትክክለኛ የ.ico አዶ አይደለም።</value>
@@ -9475,7 +9475,9 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>ወዲያውኑ</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ወደዚህ ቦታ መጫኑን መጨረስ አልቻለም።{0}
+    <value>Voidstrap ወደዚህ ቦታ መጫኑን መጨረስ አልቻለም።
+
+{0}
 
 የተለየ አቃፊ ይምረጡ እና እንደገና ይሞክሩ።</value>
   </data>

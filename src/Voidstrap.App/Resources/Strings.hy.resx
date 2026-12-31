@@ -9476,7 +9476,9 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Անմիջապես</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap-ը չկարողացավ ավարտել տեղադրումը այս վայրում:{0}
+    <value>Voidstrap-ը չկարողացավ ավարտել տեղադրումը այս վայրում:
+
+{0}
 
 Ընտրեք մեկ այլ պանակ և նորից փորձեք:</value>
   </data>
@@ -9568,7 +9570,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Ձեր Steam գրադարանում Roblox և Voidstrap ավելացնելու համար անցեք Desktop Mode-ին, Steam-ը պետք է մի պահ փակվի, մինչ իր գրադարանը թարմացվի:</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
-    <value>Ավելացնում է Roblox և Voidstrap ձեր Steam գրադարանին գեղարվեստական ​​գործերով, որպեսզի դրանք բացվեն Game Mode-ից SteamOS-ում և Steam Deck-ում:</value>
+    <value>Ավելացնում է Roblox և Voidstrap ձեր Steam գրադարանին գեղարվեստական գործերով, որպեսզի դրանք բացվեն Game Mode-ից SteamOS-ում և Steam Deck-ում:</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
     <value>Մատչելիության հասանելիությունը պատրաստ է: Snap Tap-ը փոխում է միայն զուգակցված ստեղները, երբ Roblox-ը կենտրոնացված է:</value>

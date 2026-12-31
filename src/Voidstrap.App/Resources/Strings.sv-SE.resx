@@ -9543,7 +9543,7 @@ Installera SteamVR nu?</value>
     <value>Byt till OpenGL om din GPU inte har någon fungerande Vulkan-drivrutin.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
-    <value>Gräns ​​för bildhastighet</value>
+    <value>Gräns för bildhastighet</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
     <value>Lämna på Standard för att låta Roblox egna inställningar bestämma.</value>
@@ -9780,7 +9780,9 @@ Installera SteamVR nu?</value>
     <value>Omedelbar</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap kunde inte slutföra installationen på den här platsen.{0}
+    <value>Voidstrap kunde inte slutföra installationen på den här platsen.
+
+{0}
 
 Välj en annan mapp och försök igen.</value>
   </data>

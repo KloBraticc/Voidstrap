@@ -9475,7 +9475,9 @@ Tāuta SteamVR ināianei?</value>
     <value>Inamata</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Kaore i taea e Voidstrap te whakaoti i te whakaurunga ki tenei waahi.{0}
+    <value>Kaore i taea e Voidstrap te whakaoti i te whakaurunga ki tenei waahi.
+
+{0}
 
 Tīpakohia he kōpaki kē ka ngana anō.</value>
   </data>

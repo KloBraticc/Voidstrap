@@ -9475,7 +9475,9 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>உடனடியாக</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap இந்த இடத்தில் நிறுவுவதை முடிக்க முடியவில்லை.{0}
+    <value>Voidstrap இந்த இடத்தில் நிறுவுவதை முடிக்க முடியவில்லை.
+
+{0}
 
 வேறு கோப்புறையைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.</value>
   </data>

@@ -9781,7 +9781,9 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>即时</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap 无法完成到此位置的安装。{0}
+    <value>Voidstrap 无法完成到此位置的安装。
+
+{0}
 
 选择一个不同的文件夹并重试。</value>
   </data>

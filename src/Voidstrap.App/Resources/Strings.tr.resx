@@ -9610,13 +9610,13 @@ SteamVR şimdi kurulsun mu?</value>
     <value>Pencere genişliği</value>
   </data>
   <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
-    <value>Piksel cinsinden başlangıç ​​genişliği.</value>
+    <value>Piksel cinsinden başlangıç genişliği.</value>
   </data>
   <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
     <value>Pencere yüksekliği</value>
   </data>
   <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
-    <value>Piksel cinsinden başlangıç ​​yüksekliği.</value>
+    <value>Piksel cinsinden başlangıç yüksekliği.</value>
   </data>
   <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
     <value>Pencere başlığı</value>
@@ -9781,7 +9781,9 @@ SteamVR şimdi kurulsun mu?</value>
     <value>Hemen</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap bu konuma yüklemeyi tamamlayamadı.{0}
+    <value>Voidstrap bu konuma yüklemeyi tamamlayamadı.
+
+{0}
 
 Farklı bir klasör seçip tekrar deneyin.</value>
   </data>

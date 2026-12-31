@@ -9475,7 +9475,9 @@ Kas installida SteamVR kohe?</value>
     <value>Vahetu</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ei saanud sellesse asukohta installimist lõpetada.{0}
+    <value>Voidstrap ei saanud sellesse asukohta installimist lõpetada.
+
+{0}
 
 Valige mõni muu kaust ja proovige uuesti.</value>
   </data>

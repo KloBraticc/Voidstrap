@@ -9476,7 +9476,9 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>ഉടനടി</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ഈ ലൊക്കേഷനിലേക്ക് ഇൻസ്റ്റാൾ ചെയ്യുന്നത് പൂർത്തിയാക്കാൻ കഴിഞ്ഞില്ല.{0}
+    <value>Voidstrap ഈ ലൊക്കേഷനിലേക്ക് ഇൻസ്റ്റാൾ ചെയ്യുന്നത് പൂർത്തിയാക്കാൻ കഴിഞ്ഞില്ല.
+
+{0}
 
 മറ്റൊരു ഫോൾഡർ തിരഞ്ഞെടുത്ത് വീണ്ടും ശ്രമിക്കുക.</value>
   </data>

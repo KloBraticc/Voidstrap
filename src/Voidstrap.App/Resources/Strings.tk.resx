@@ -9475,7 +9475,9 @@ Indi SteamVR guruň?</value>
     <value>Derrew</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap bu ýere gurnamagy gutaryp bilmedi.{0}
+    <value>Voidstrap bu ýere gurnamagy gutaryp bilmedi.
+
+{0}
 
 Başga bukjany saýlaň we gaýtadan synanyşyň.</value>
   </data>

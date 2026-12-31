@@ -9568,7 +9568,7 @@ Voidstrap блокира програми, други папки и Вашия �
     <value>Многонишково изобразяване</value>
   </data>
   <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
-    <value>Използвайте всяко физическо ядро ​​на процесора за опашките за изобразяване и планиране на Roblox.</value>
+    <value>Използвайте всяко физическо ядро на процесора за опашките за изобразяване и планиране на Roblox.</value>
   </data>
   <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
     <value>Работници по физика</value>
@@ -9781,7 +9781,9 @@ Voidstrap блокира програми, други папки и Вашия �
     <value>Незабавно</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap не можа да завърши инсталирането на това местоположение.{0}
+    <value>Voidstrap не можа да завърши инсталирането на това местоположение.
+
+{0}
 
 Изберете друга папка и опитайте отново.</value>
   </data>

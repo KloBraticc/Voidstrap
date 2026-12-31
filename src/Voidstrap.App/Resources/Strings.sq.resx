@@ -9476,7 +9476,9 @@ Të instalohet SteamVR tani?</value>
     <value>E menjëhershme</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap nuk mund ta përfundonte instalimin në këtë vendndodhje.{0}
+    <value>Voidstrap nuk mund ta përfundonte instalimin në këtë vendndodhje.
+
+{0}
 
 Zgjidh një dosje tjetër dhe provo sërish.</value>
   </data>

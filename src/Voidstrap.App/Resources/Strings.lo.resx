@@ -9140,7 +9140,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ຢຸດການສະແດງຕົວຢ່າງຄຳຕິຊົມແລ້ວ.</value>
   </data>
   <data name="Ui.Controller.SelectPreset" xml:space="preserve">
-    <value>ເລືອກ​ຄໍາ​ຄິດ​ເຫັນ​ທີ່​ຕັ້ງ​ໄວ້​ລ່ວງ​ຫນ້າ​ເພື່ອ​ເບິ່ງ​ຕົວ​ຢ່າງ​.</value>
+    <value>ເລືອກຄໍາຄິດເຫັນທີ່ຕັ້ງໄວ້ລ່ວງຫນ້າເພື່ອເບິ່ງຕົວຢ່າງ.</value>
   </data>
   <data name="Ui.Controller.NoController" xml:space="preserve">
     <value>ບໍ່ມີ USB DualSense ທີ່ສາມາດໃຊ້ໄດ້. ເຊື່ອມຕໍ່ມັນແລະປິດເຄື່ອງມືຄວບຄຸມອື່ນໆຖ້າມັນບໍ່ຫວ່າງ.</value>
@@ -9476,7 +9476,9 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ທັນທີ</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ບໍ່ສາມາດສຳເລັດການຕິດຕັ້ງໃສ່ສະຖານທີ່ນີ້ໄດ້.{0}
+    <value>Voidstrap ບໍ່ສາມາດສຳເລັດການຕິດຕັ້ງໃສ່ສະຖານທີ່ນີ້ໄດ້.
+
+{0}
 
 ເລືອກໂຟນເດີອື່ນແລ້ວລອງໃໝ່ອີກຄັ້ງ.</value>
   </data>
@@ -9676,7 +9678,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ການຜູກມັດກະແຈ</value>
   </data>
   <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
-    <value>ແຜນທີ່ປຸ່ມແປ້ນພິມໄປຫາປຸ່ມຄວບຄຸມ. ຄລິກ​ໃສ່​ຊື່​ທີ່​ສໍາ​ຄັນ​ຈາກ​ນັ້ນ​ກົດ​ປຸ່ມ​ທີ່​ຕ້ອງ​ການ​ເພື່ອ rebind​. ກະແຈທີ່ບໍ່ມີແຜນທີ່ຖືກບລັອກໄວ້ເພື່ອປ້ອງກັນການຂັດກັນການປ້ອນຂໍ້ມູນແບບປະສົມ.</value>
+    <value>ແຜນທີ່ປຸ່ມແປ້ນພິມໄປຫາປຸ່ມຄວບຄຸມ. ຄລິກໃສ່ຊື່ທີ່ສໍາຄັນຈາກນັ້ນກົດປຸ່ມທີ່ຕ້ອງການເພື່ອ rebind. ກະແຈທີ່ບໍ່ມີແຜນທີ່ຖືກບລັອກໄວ້ເພື່ອປ້ອງກັນການຂັດກັນການປ້ອນຂໍ້ມູນແບບປະສົມ.</value>
   </data>
   <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
     <value>ກົດຫຼັງຈາກນັ້ນກົດປຸ່ມທີ່ທ່ານຕ້ອງການຜູກມັດ</value>
@@ -10505,7 +10507,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ເງິນອຸດໜູນພຣີມຽມ</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
-    <value>ການ​ຈ່າຍ​ເງິນ​ການ​ພົວ​ພັນ​</value>
+    <value>ການຈ່າຍເງິນການພົວພັນ</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ການຈ່າຍເງິນການມີສ່ວນຮ່ວມຂອງກຸ່ມ</value>

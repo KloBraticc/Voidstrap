@@ -9476,7 +9476,9 @@ Shyiramo SteamVR ubungubu?</value>
     <value>Ako kanya</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ntishobora kurangiza gushira aha hantu.{0}
+    <value>Voidstrap ntishobora kurangiza gushira aha hantu.
+
+{0}
 
 Toranya ubundi bubiko hanyuma ugerageze.</value>
   </data>

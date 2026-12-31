@@ -9470,7 +9470,9 @@ Wụnye SteamVR ugbu a?</value>
     <value>Ngwa ngwa</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap enweghị ike imecha wụnye na ebe a.{0}
+    <value>Voidstrap enweghị ike imecha wụnye na ebe a.
+
+{0}
 
 Họrọ folda dị iche wee nwaa ọzọ.</value>
   </data>

@@ -9476,7 +9476,9 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Веднаш</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap не можеше да заврши со инсталирањето на оваа локација.{0}
+    <value>Voidstrap не можеше да заврши со инсталирањето на оваа локација.
+
+{0}
 
 Изберете друга папка и обидете се повторно.</value>
   </data>
@@ -9553,7 +9555,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Sober не може да се открие: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>Да се ​​отстрани Sober и сите негови податоци? Roblox ќе треба повторно да се преземе.</value>
+    <value>Да се отстрани Sober и сите негови податоци? Roblox ќе треба повторно да се преземе.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
     <value>Се отстранува Sober...</value>

@@ -9476,7 +9476,9 @@ Nainštalovať SteamVR teraz?</value>
     <value>Okamžité</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap nemohol dokončiť inštaláciu do tohto umiestnenia.{0}
+    <value>Voidstrap nemohol dokončiť inštaláciu do tohto umiestnenia.
+
+{0}
 
 Vyberte iný priečinok a skúste to znova.</value>
   </data>

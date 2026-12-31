@@ -9476,7 +9476,9 @@ Namestite SteamVR zdaj?</value>
     <value>Takoj</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ni mogel dokončati namestitve na to lokacijo.{0}
+    <value>Voidstrap ni mogel dokončati namestitve na to lokacijo.
+
+{0}
 
 Izberite drugo mapo in poskusite znova.</value>
   </data>
@@ -9843,7 +9845,7 @@ primer:
     <value>X11 nadzor skladatelja</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
-    <value>Obidite ali začasno onemogočite sestavljalnik X11 med izvajanjem Roblox in ga obnovite ob izhodu. Obvod na okno se izogne ​​napakam pri prikazu na več monitorjih in hibridnih nastavitvah GPU.</value>
+    <value>Obidite ali začasno onemogočite sestavljalnik X11 med izvajanjem Roblox in ga obnovite ob izhodu. Obvod na okno se izogne napakam pri prikazu na več monitorjih in hibridnih nastavitvah GPU.</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
     <value>Izključeno</value>

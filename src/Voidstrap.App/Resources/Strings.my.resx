@@ -9475,7 +9475,9 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
     <value>ချက်ချင်း</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ကို ဤနေရာသို့ ထည့်သွင်းခြင်း မပြီးဆုံးနိုင်ပါ။{0}
+    <value>Voidstrap ကို ဤနေရာသို့ ထည့်သွင်းခြင်း မပြီးဆုံးနိုင်ပါ။
+
+{0}
 
 အခြားဖိုင်တွဲတစ်ခုကို ရွေးပြီး ထပ်စမ်းကြည့်ပါ။</value>
   </data>

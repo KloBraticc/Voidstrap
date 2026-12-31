@@ -9475,7 +9475,9 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Αμεσος</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Το Voidstrap δεν μπόρεσε να ολοκληρώσει την εγκατάσταση σε αυτήν την τοποθεσία.{0}
+    <value>Το Voidstrap δεν μπόρεσε να ολοκληρώσει την εγκατάσταση σε αυτήν την τοποθεσία.
+
+{0}
 
 Επιλέξτε διαφορετικό φάκελο και δοκιμάστε ξανά.</value>
   </data>

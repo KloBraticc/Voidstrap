@@ -9782,7 +9782,9 @@ Installare SteamVR adesso?</value>
     <value>Immediato</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Impossibile completare l'installazione di Voidstrap in questa posizione.{0}
+    <value>Impossibile completare l'installazione di Voidstrap in questa posizione.
+
+{0}
 
 Scegli una cartella diversa e riprova.</value>
   </data>

@@ -9475,7 +9475,9 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>వెంటనే</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ఈ స్థానానికి ఇన్‌స్టాల్ చేయడాన్ని పూర్తి చేయలేకపోయింది.{0}
+    <value>Voidstrap ఈ స్థానానికి ఇన్‌స్టాల్ చేయడాన్ని పూర్తి చేయలేకపోయింది.
+
+{0}
 
 వేరే ఫోల్డర్‌ని ఎంచుకుని, మళ్లీ ప్రయత్నించండి.</value>
   </data>

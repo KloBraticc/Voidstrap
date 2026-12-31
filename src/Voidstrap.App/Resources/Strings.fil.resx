@@ -9780,7 +9780,9 @@ I-install ang SteamVR ngayon?</value>
     <value>Agad-agad</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Hindi natapos ng Voidstrap ang pag-install sa lokasyong ito.{0}
+    <value>Hindi natapos ng Voidstrap ang pag-install sa lokasyong ito.
+
+{0}
 
 Pumili ng ibang folder at subukang muli.</value>
   </data>

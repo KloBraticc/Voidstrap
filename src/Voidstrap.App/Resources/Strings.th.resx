@@ -9781,7 +9781,9 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ทันที</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ไม่สามารถติดตั้งในตำแหน่งนี้ให้เสร็จสิ้นได้{0}
+    <value>Voidstrap ไม่สามารถติดตั้งในตำแหน่งนี้ให้เสร็จสิ้นได้
+
+{0}
 
 เลือกโฟลเดอร์อื่นแล้วลองอีกครั้ง</value>
   </data>

@@ -9476,7 +9476,9 @@ SteamVR elo installéieren?</value>
     <value>Direkt</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap konnt d'Installatioun op dëser Plaz net fäerdeg maachen.{0}
+    <value>Voidstrap konnt d'Installatioun op dëser Plaz net fäerdeg maachen.
+
+{0}
 
 Wielt en aneren Dossier a probéiert nach eng Kéier.</value>
   </data>

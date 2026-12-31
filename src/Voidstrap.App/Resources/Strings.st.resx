@@ -9424,7 +9424,7 @@ Kenya SteamVR hona joale?</value>
     <value>Matla a Sisteme le Matla a Bohlokoa</value>
   </data>
   <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
-    <value>E fetolela boemo ba motlakase ba Linux tšebetsong ha Mocktail e ntse e sebetsa, e khutlisetsa boemo ba hau ba pele ha o tsoa, ​​e nolofalletsa GameMode, 'me e phahamisa CPU le I/O tse tlang pele.</value>
+    <value>E fetolela boemo ba motlakase ba Linux tšebetsong ha Mocktail e ntse e sebetsa, e khutlisetsa boemo ba hau ba pele ha o tsoa, e nolofalletsa GameMode, 'me e phahamisa CPU le I/O tse tlang pele.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
     <value>GPU Shader Cache le Driver Boost</value>

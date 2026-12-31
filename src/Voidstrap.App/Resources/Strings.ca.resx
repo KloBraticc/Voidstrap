@@ -9475,7 +9475,9 @@ Instal·leu SteamVR ara?</value>
     <value>Immediatament</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap no s'ha pogut acabar d'instal·lar en aquesta ubicació.{0}
+    <value>Voidstrap no s'ha pogut acabar d'instal·lar en aquesta ubicació.
+
+{0}
 
 Tria una carpeta diferent i torna-ho a provar.</value>
   </data>

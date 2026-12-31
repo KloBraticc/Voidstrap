@@ -9476,7 +9476,9 @@ Installa SteamVR issa?</value>
     <value>Immedjata</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ma setax itemm l-installazzjoni f'dan il-post.{0}
+    <value>Voidstrap ma setax itemm l-installazzjoni f'dan il-post.
+
+{0}
 
 Agħżel folder differenti u erġa' pprova.</value>
   </data>

@@ -9781,7 +9781,9 @@ Cài đặt SteamVR ngay bây giờ?</value>
     <value>ngay lập tức</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap không thể hoàn tất cài đặt vào vị trí này.{0}
+    <value>Voidstrap không thể hoàn tất cài đặt vào vị trí này.
+
+{0}
 
 Hãy chọn một thư mục khác và thử lại.</value>
   </data>

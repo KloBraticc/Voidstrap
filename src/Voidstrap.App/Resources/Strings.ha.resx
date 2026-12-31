@@ -9470,7 +9470,9 @@ Shigar SteamVR yanzu?</value>
     <value>Nan take</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ya kasa gama shigarwa zuwa wannan wurin.{0}
+    <value>Voidstrap ya kasa gama shigarwa zuwa wannan wurin.
+
+{0}
 
 Zaɓi babban fayil daban kuma a sake gwadawa.</value>
   </data>

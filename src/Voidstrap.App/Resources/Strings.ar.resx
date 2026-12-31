@@ -9781,7 +9781,9 @@
     <value>مباشر</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>تعذر على Voidstrap إنهاء التثبيت على هذا الموقع.{0}
+    <value>تعذر على Voidstrap إنهاء التثبيت على هذا الموقع.
+
+{0}
 
 اختر مجلدًا مختلفًا وحاول مرة أخرى.</value>
   </data>

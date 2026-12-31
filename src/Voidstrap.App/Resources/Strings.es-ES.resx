@@ -9748,7 +9748,7 @@ Jugadores: {2}</value>
     <value>Estimulación de fotogramas de baja latencia</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
-    <value>Utiliza el almacenamiento en búfer triple del buzón sin bloqueo de VSync y limita la cola de fotogramas preprocesados ​​de NVIDIA a 1 fotograma.</value>
+    <value>Utiliza el almacenamiento en búfer triple del buzón sin bloqueo de VSync y limita la cola de fotogramas preprocesados de NVIDIA a 1 fotograma.</value>
   </data>
   <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
     <value>Voidstrap Linux Sesión y visualización</value>
@@ -9781,7 +9781,9 @@ Jugadores: {2}</value>
     <value>Inmediato</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap no pudo finalizar la instalación en esta ubicación.{0}
+    <value>Voidstrap no pudo finalizar la instalación en esta ubicación.
+
+{0}
 
 Elija una carpeta diferente e inténtelo de nuevo.</value>
   </data>

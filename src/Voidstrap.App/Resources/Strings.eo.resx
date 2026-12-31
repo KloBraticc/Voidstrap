@@ -9475,7 +9475,9 @@ Ludantoj: {2}</value>
     <value>Tuj</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Voidstrap ne povis fin instali en ĉi tiu loko.{0}
+    <value>Voidstrap ne povis fin instali en ĉi tiu loko.
+
+{0}
 
 Elektu alian dosierujon kaj provu denove.</value>
   </data>

@@ -9782,7 +9782,9 @@ Telepítse most az SteamVR-t?</value>
     <value>Azonnali</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Az Voidstrap nem tudta befejezni a telepítést erre a helyre.{0}
+    <value>Az Voidstrap nem tudta befejezni a telepítést erre a helyre.
+
+{0}
 
 Válasszon egy másik mappát, és próbálja újra.</value>
   </data>

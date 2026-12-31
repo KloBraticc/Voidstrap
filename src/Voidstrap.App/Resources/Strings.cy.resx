@@ -9475,7 +9475,9 @@ Gosod SteamVR nawr?</value>
     <value>Ar unwaith</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Ni allai Voidstrap orffen gosod i'r lleoliad hwn.{0}
+    <value>Ni allai Voidstrap orffen gosod i'r lleoliad hwn.
+
+{0}
 
 Dewiswch ffolder gwahanol a rhowch gynnig arall arni.</value>
   </data>
