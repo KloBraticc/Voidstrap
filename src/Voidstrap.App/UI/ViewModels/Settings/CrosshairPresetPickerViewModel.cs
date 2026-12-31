@@ -1,12 +1,6 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text.RegularExpressions;
 using System.Windows;
 using Voidstrap.Integrations.Overlays;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Dialogs;
 
 namespace Voidstrap.UI.ViewModels.Settings;
@@ -33,8 +27,6 @@ public sealed class CrosshairPresetOption : NotifyPropertyChangedViewModel
 
 public sealed class CrosshairPresetPickerViewModel : NotifyPropertyChangedViewModel
 {
-    private static readonly Regex ControlCharacters = new("[\\x00-\\x1F\\x7F]", RegexOptions.Compiled);
-
     private IReadOnlyList<CrosshairPresetOption> _presets = [];
     private string _selectedPresetKey = CrosshairPresetStore.CustomKey;
     private bool _refreshing;
@@ -77,19 +69,16 @@ public sealed class CrosshairPresetPickerViewModel : NotifyPropertyChangedViewMo
                 return;
 
             _refreshing = true;
-            bool applied;
             try
             {
-                applied = CrosshairPresetStore.Instance.ApplyKey(value);
+                CrosshairPresetStore.Instance.ApplyKey(value);
             }
             finally
             {
                 _refreshing = false;
             }
-            if (!applied)
-                RefreshSelection(true);
-            else
-                RefreshSelection();
+            _selectedPresetKey = value;
+            RefreshSelection(true);
         }
     }
 
@@ -106,7 +95,14 @@ public sealed class CrosshairPresetPickerViewModel : NotifyPropertyChangedViewMo
         }
     }
 
-    public bool TrySavePreset(string name) => CrosshairPresetStore.Instance.SaveCurrentPreset(name);
+    public bool TrySavePreset(string name)
+    {
+        if (CrosshairPresetStore.Instance.SaveCurrentPreset(name) is not { } key)
+            return false;
+        _selectedPresetKey = key;
+        RefreshSelection(true);
+        return true;
+    }
 
     public void SavePresetFromDialog()
     {
@@ -116,15 +112,18 @@ public sealed class CrosshairPresetPickerViewModel : NotifyPropertyChangedViewMo
             TextInputDialog dialog = new(Strings.SettingsProfiles_Name, initial)
             {
                 Title = Strings.Ui_Mods_Crosshair,
-                MaxLength = 48,
+                MaxLength = CrosshairPresetStore.MaxNameLength,
             };
             dialog.ShowOwnedDialog();
             if (!dialog.Confirmed)
                 return;
-            string name = ControlCharacters.Replace(dialog.Value ?? "", "").Trim();
-            if (name.Length > 0 && TrySavePreset(name))
+            string name = string.Concat(dialog.Value.Where(static character => !char.IsControl(character))).Trim();
+            if (TrySavePreset(name))
                 return;
-            Frontend.ShowMessageBox(Strings.CustomTheme_Add_Errors_NameTaken, MessageBoxImage.Warning);
+            Frontend.ShowMessageBox(
+                name.Length == 0 ? Strings.CustomTheme_Add_Errors_NameEmpty : Strings.CustomTheme_Add_Errors_NameTaken,
+                MessageBoxImage.Warning
+            );
             initial = name;
         }
     }
@@ -170,7 +169,7 @@ public sealed class CrosshairPresetPickerViewModel : NotifyPropertyChangedViewMo
 
     private void RefreshSelection(bool forceNotify = false)
     {
-        string selected = CrosshairPresetStore.Instance.GetSelectionKey();
+        string selected = CrosshairPresetStore.Instance.GetSelectionKey(_selectedPresetKey);
         if (!forceNotify && string.Equals(selected, _selectedPresetKey, StringComparison.Ordinal))
             return;
         _selectedPresetKey = selected;

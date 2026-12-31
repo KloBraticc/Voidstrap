@@ -1,12 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using Voidstrap.Models;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Resources;
-
 namespace Voidstrap.Integrations.Overlays;
 
 public sealed record CrosshairPresetDefinition(string Key, Func<string> Label, CrosshairPresetData Settings);
@@ -15,6 +6,7 @@ public sealed class CrosshairPresetStore
 {
     public const string SavedPrefix = "saved:";
     public const string CustomKey = "custom";
+    public const int MaxNameLength = 48;
 
     public static CrosshairPresetStore Instance { get; } = new();
 
@@ -82,7 +74,7 @@ public sealed class CrosshairPresetStore
         ),
     ];
 
-    private CrosshairPresetStore() { }
+    private CrosshairPresetStore() => App.Settings.ExternalChangesAdopted += OnExternalChangesAdopted;
 
     public event Action? SettingsChanged;
 
@@ -97,7 +89,7 @@ public sealed class CrosshairPresetStore
         ArgumentNullException.ThrowIfNull(change);
         CrosshairPresetData current = CrosshairPresetData.Capture(App.Settings.Prop);
         CrosshairPresetData next = change(current).Normalize();
-        if (next.Matches(current))
+        if (next.Matches(current) && next.ImagePath == current.ImagePath)
             return false;
         next.ApplyTo(App.Settings.Prop);
         PersistAndNotify();
@@ -118,20 +110,25 @@ public sealed class CrosshairPresetStore
         if (string.IsNullOrWhiteSpace(key) || key == CustomKey)
             return false;
 
-        CrosshairPresetDefinition? builtIn = BuiltIns.FirstOrDefault(item => string.Equals(item.Key, key, StringComparison.Ordinal));
-        if (builtIn != null)
-            return ApplyData(builtIn.Settings);
-
-        if (!key.StartsWith(SavedPrefix, StringComparison.Ordinal))
-            return false;
-        string id = key[SavedPrefix.Length..];
-        CrosshairPreset? saved = SavedPresets.FirstOrDefault(item => string.Equals(item.Id, id, StringComparison.Ordinal));
-        return saved != null && ApplyData(saved.Settings);
+        return FindSettings(key) is { } settings && ApplyData(settings);
     }
 
-    public string GetSelectionKey()
+    private static CrosshairPresetData? FindSettings(string key)
+    {
+        if (BuiltIns.FirstOrDefault(item => item.Key == key) is { } builtIn)
+            return builtIn.Settings;
+        if (!key.StartsWith(SavedPrefix, StringComparison.Ordinal))
+            return null;
+        string id = key[SavedPrefix.Length..];
+        CrosshairPreset? saved = App.Settings.Prop.CrosshairPresets?.FirstOrDefault(item => item.Id == id);
+        return saved == null ? null : saved.Settings ?? new CrosshairPresetData();
+    }
+
+    public string GetSelectionKey(string? preferred = null)
     {
         CrosshairPresetData current = CrosshairPresetData.Capture(App.Settings.Prop);
+        if (preferred != null && FindSettings(preferred)?.Normalize().Matches(current) == true)
+            return preferred;
         foreach (CrosshairPreset saved in SavedPresets.OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase))
         {
             if (!string.IsNullOrWhiteSpace(saved.Id) && (saved.Settings ?? new CrosshairPresetData()).Normalize().Matches(current))
@@ -145,18 +142,18 @@ public sealed class CrosshairPresetStore
         return CustomKey;
     }
 
-    public bool SaveCurrentPreset(string? rawName)
+    public string? SaveCurrentPreset(string? rawName)
     {
         string name = (rawName ?? "").Trim();
-        if (name.Length is 0 or > 48)
-            return false;
+        if (name.Length is 0 or > MaxNameLength)
+            return null;
         if (
             BuiltIns.Any(item =>
                 string.Equals(item.Key, name, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(item.Label(), name, StringComparison.CurrentCultureIgnoreCase)
             )
         )
-            return false;
+            return null;
 
         List<CrosshairPreset> presets = App.Settings.Prop.CrosshairPresets ??= [];
         CrosshairPreset? existing = presets.FirstOrDefault(item =>
@@ -175,7 +172,7 @@ public sealed class CrosshairPresetStore
         }
         App.Settings.SaveDeferred();
         PresetsChanged?.Invoke();
-        return true;
+        return SavedPrefix + existing.Id;
     }
 
     public bool RemoveSavedPreset(string id)
@@ -200,8 +197,18 @@ public sealed class CrosshairPresetStore
 
     public void NotifyPresetsChanged() => PresetsChanged?.Invoke();
 
+    private void OnExternalChangesAdopted(IReadOnlyList<string> names)
+    {
+        if (names.Contains(nameof(AppSettings.CrosshairPresets)))
+            PresetsChanged?.Invoke();
+        if (names.Contains(nameof(AppSettings.OverlayLayout)) || names.Any(static name => name.StartsWith(nameof(AppSettings.Crosshair), StringComparison.Ordinal)))
+            SettingsChanged?.Invoke();
+    }
+
     public void WriteIni()
     {
+        const string LOG_IDENT = "CrosshairPresetStore::WriteIni";
+
         try
         {
             string directory = Paths.UserData;
@@ -234,12 +241,14 @@ public sealed class CrosshairPresetStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("CrosshairPresetStore::WriteIni", "Could not write crosshair.ini: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "Could not write crosshair.ini: " + ex.Message);
         }
     }
 
     public void AdoptLegacyIniIfNeeded()
     {
+        const string LOG_IDENT = "CrosshairPresetStore::AdoptLegacyIniIfNeeded";
+
         try
         {
             string file = Path.Combine(Paths.UserData, "crosshair.ini");
@@ -272,7 +281,7 @@ public sealed class CrosshairPresetStore
                 legacy.OutlineThickness = outlineThickness;
             if (int.TryParse(values.GetValueOrDefault("Gap"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int gap))
                 legacy.Gap = gap;
-            if (double.TryParse(values.GetValueOrDefault("Opacity"), NumberStyles.Float, CultureInfo.InvariantCulture, out double opacity))
+            if (double.TryParse(values.GetValueOrDefault("Opacity")?.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out double opacity))
                 legacy.Opacity = opacity;
             if (values.TryGetValue("ImageUrl", out string? imageUrl))
                 legacy.ImagePath = imageUrl;
@@ -290,7 +299,7 @@ public sealed class CrosshairPresetStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("CrosshairPresetStore::AdoptLegacyIni", "Could not migrate crosshair.ini: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "Could not migrate crosshair.ini: " + ex.Message);
         }
     }
 
@@ -300,6 +309,8 @@ public sealed class CrosshairPresetStore
         CrosshairPresetData current = CrosshairPresetData.Capture(App.Settings.Prop);
         if (next.Matches(current))
             return false;
+        if (next.ShapeIndex != CrosshairPresetData.ImageShapeIndex)
+            next.ImagePath = current.ImagePath;
         next.ApplyTo(App.Settings.Prop);
         PersistAndNotify();
         return true;

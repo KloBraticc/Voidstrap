@@ -337,6 +337,7 @@ public partial class SessionOverlayLayoutEditor : Window
         CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairStoreChanged;
         MusicSettings.CompletePendingChanges();
         SessionDock.ActiveInstance?.CloseTool(SessionOverlayPresetSaveWindow.ToolKey);
+        SessionDock.ActiveInstance?.CloseTool(SessionOverlayPresetSaveWindow.CrosshairToolKey);
         CloseScreenDragWindow();
         SaveEditorSettingsDeferred();
         GC.SuppressFinalize(this);
@@ -462,7 +463,7 @@ public partial class SessionOverlayLayoutEditor : Window
             DockDimmerSlider.Value = Math.Round(layout.ResolveDockBackdropOpacity(defaultDimmer) * 100);
 
             CrosshairEnableToggle.IsChecked = prop.Crosshair;
-            int shape = Math.Clamp(prop.CrosshairShapeIndex, 0, 3);
+            int shape = Math.Clamp(prop.CrosshairShapeIndex, 0, CrosshairPresetData.ImageShapeIndex);
             CrosshairShapeCross.IsChecked = shape == 0;
             CrosshairShapeDot.IsChecked = shape == 1;
             CrosshairShapeCircle.IsChecked = shape == 2;
@@ -1611,7 +1612,11 @@ public partial class SessionOverlayLayoutEditor : Window
 
     private void SaveCrosshairPreset_Click(object sender, RoutedEventArgs e)
     {
-        CrosshairPresetPickerViewModel.Instance.SavePresetFromDialog();
+        SessionDock.ActiveInstance?.ShowTool(
+            SessionOverlayPresetSaveWindow.CrosshairToolKey,
+            Strings.Common_Save,
+            () => new SessionOverlayPresetSaveWindow(CrosshairPresetPickerViewModel.Instance.TrySavePreset, SessionOverlayPresetSaveWindow.CrosshairToolKey)
+        );
     }
 
     private void RemoveCrosshairPreset_Click(object sender, RoutedEventArgs e)

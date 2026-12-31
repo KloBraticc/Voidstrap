@@ -6,7 +6,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Voidstrap.Integrations.Overlays;
-using Voidstrap.Models.Persistable;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.ViewModels.Settings;
 
@@ -2751,7 +2750,7 @@ internal static class WindowAudit
     {
         string iniPath = System.IO.Path.Combine(Paths.UserData, "crosshair.ini");
         byte[]? originalIni = File.Exists(iniPath) ? File.ReadAllBytes(iniPath) : null;
-        Voidstrap.Models.Persistable.AppSettings settings = App.Settings.Prop;
+        AppSettings settings = App.Settings.Prop;
         int previousShape = settings.CrosshairShapeIndex;
         string previousFill = settings.CrosshairColorHex;
         string previousOutline = settings.CrosshairOutlineColorHex;
@@ -2764,7 +2763,7 @@ internal static class WindowAudit
         bool previousEnabled = settings.Crosshair;
         int previousOffsetX = settings.OverlayLayout?.CrosshairOffsetX ?? 0;
         int previousOffsetY = settings.OverlayLayout?.CrosshairOffsetY ?? 0;
-        List<Voidstrap.Models.Persistable.CrosshairPreset> previousPresets = settings.CrosshairPresets?.ToList() ?? [];
+        List<CrosshairPreset> previousPresets = settings.CrosshairPresets?.ToList() ?? [];
         try
         {
             settings.CrosshairPresets = [];
@@ -2783,7 +2782,7 @@ internal static class WindowAudit
 
             bool changed = CrosshairPresetStore.Instance.Update(current =>
             {
-                Voidstrap.Models.Persistable.CrosshairPresetData next = current.Copy();
+                CrosshairPresetData next = current.Copy();
                 next.ShapeIndex = 0;
                 next.Size = 33;
                 next.FillColorHex = "#FF123456";
@@ -2799,13 +2798,13 @@ internal static class WindowAudit
                 && settings.OverlayLayout?.CrosshairOffsetX == CrosshairPresetData.MaxOffset;
             bool customSelection = CrosshairPresetStore.Instance.GetSelectionKey() == CrosshairPresetStore.CustomKey;
 
-            bool saved = CrosshairPresetStore.Instance.SaveCurrentPreset("Audit crosshair");
-            Voidstrap.Models.Persistable.CrosshairPreset? savedPreset = settings.CrosshairPresets.FirstOrDefault();
+            bool saved = CrosshairPresetStore.Instance.SaveCurrentPreset("Audit crosshair") != null;
+            CrosshairPreset? savedPreset = settings.CrosshairPresets.FirstOrDefault();
             string savedKey = savedPreset == null ? "" : CrosshairPresetStore.SavedPrefix + savedPreset.Id;
             bool savedSelection = savedPreset != null && CrosshairPresetStore.Instance.GetSelectionKey() == savedKey;
 
-            Voidstrap.UI.ViewModels.Settings.CrosshairPresetPickerViewModel picker =
-                Voidstrap.UI.ViewModels.Settings.CrosshairPresetPickerViewModel.Instance;
+            CrosshairPresetPickerViewModel picker =
+                CrosshairPresetPickerViewModel.Instance;
             bool pickerPresets = picker.Presets.Any(item => item.Key == CrosshairPresetStore.CustomKey && !item.CanSelect);
             bool pickerSelection = picker.SelectedPresetKey == savedKey && picker.CanRemoveSelectedPreset;
 
@@ -2841,6 +2840,23 @@ internal static class WindowAudit
                     }
                 );
 
+            bool colorsKept =
+                CrosshairPresetData.NormalizeColorHex("#80ff0000", "") == "#80FF0000"
+                && CrosshairPresetData.NormalizeColorHex("red", "") == "#FF0000"
+                && CrosshairPresetData.NormalizeColorHex("0f0", "") == "#00FF00"
+                && CrosshairPresetData.NormalizeColorHex("#12", "kept") == "kept"
+                && CrosshairPresetData.NormalizeColorHex("##", "kept") == "kept";
+
+            settings.CrosshairImagePath = "picture.png";
+            CrosshairPresetStore.Instance.ApplyKey("circle");
+            bool imageKept = settings.CrosshairImagePath == "picture.png" && CrosshairPresetStore.Instance.GetSelectionKey() == "circle";
+            picker.TrySavePreset("Audit copy");
+            bool copySelected = picker.CanRemoveSelectedPreset;
+            picker.SelectedPresetKey = "circle";
+            copySelected &= picker.SelectedPresetKey == "circle";
+            settings.CrosshairPresets = [];
+            CrosshairPresetStore.Instance.NotifyPresetsChanged();
+
             bool passed =
                 (defaultApplied || defaultSelection)
                 && defaultSelection
@@ -2858,11 +2874,14 @@ internal static class WindowAudit
                 && removed
                 && removedSelection
                 && pickerAfterRemove
-                && normalizedData;
+                && normalizedData
+                && colorsKept
+                && imageKept
+                && copySelected;
             Emit(
                 passed
                     ? "crosshair preset audit: PASS, built-ins, normalize, save/remove, derived selection and shared picker state"
-                    : $"crosshair preset audit: FAIL, default {defaultApplied}/{defaultSelection}, enabled {enabledKept}, dot {dotApplied}/{dotValues}/{dotSelection}, changed {changed}, normalized {normalized}, custom {customSelection}, save {saved}/{savedSelection}, picker {pickerPresets}/{pickerSelection}, remove {removed}/{removedSelection}/{pickerAfterRemove}, data {normalizedData}"
+                    : $"crosshair preset audit: FAIL, default {defaultApplied}/{defaultSelection}, enabled {enabledKept}, dot {dotApplied}/{dotValues}/{dotSelection}, changed {changed}, normalized {normalized}, custom {customSelection}, save {saved}/{savedSelection}, picker {pickerPresets}/{pickerSelection}, remove {removed}/{removedSelection}/{pickerAfterRemove}, data {normalizedData}, colors {colorsKept}, image {imageKept}, copy {copySelected}"
             );
         }
         catch (Exception ex)
@@ -2905,7 +2924,7 @@ internal static class WindowAudit
     {
         string iniPath = System.IO.Path.Combine(Paths.UserData, "crosshair.ini");
         byte[]? originalIni = File.Exists(iniPath) ? File.ReadAllBytes(iniPath) : null;
-        Voidstrap.Models.Persistable.AppSettings settings = App.Settings.Prop;
+        AppSettings settings = App.Settings.Prop;
         int previousShape = settings.CrosshairShapeIndex;
         string previousFill = settings.CrosshairColorHex;
         string previousOutline = settings.CrosshairOutlineColorHex;

@@ -319,15 +319,6 @@ public partial class Watcher : IDisposable
             RunOnApplicationDispatcher(SessionDockSettingsViewModel.Instance.RefreshGameCards);
         if (names.Contains(nameof(AppSettings.OverlayLayout)))
             RunOnApplicationDispatcher(RefreshSessionDockLayout);
-        if (names.Any(name => name.StartsWith("Crosshair", StringComparison.Ordinal)))
-            RunOnApplicationDispatcher(CrosshairSettingsChangedExternally);
-        if (names.Contains(nameof(AppSettings.CrosshairPresets), StringComparer.Ordinal))
-            RunOnApplicationDispatcher(Voidstrap.Integrations.Overlays.CrosshairPresetStore.Instance.NotifyPresetsChanged);
-    }
-
-    private static void CrosshairSettingsChangedExternally()
-    {
-        Voidstrap.Integrations.Overlays.CrosshairPresetStore.Instance.NotifyExternalChange();
     }
 
     private static void RefreshSessionDockLayout()

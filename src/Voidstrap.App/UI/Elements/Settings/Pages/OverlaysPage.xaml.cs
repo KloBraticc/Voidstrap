@@ -24,8 +24,6 @@ public partial class OverlaysPage : UiPage, ISubPageHost
 
     private Window? _macHost;
 
-    private bool _crosshairStoreHooked;
-
     private Wpf.Ui.Controls.Button? _crosshairKeyBox;
 
     private System.Windows.Controls.TextBlock? _crosshairKeyStatus;
@@ -69,7 +67,6 @@ public partial class OverlaysPage : UiPage, ISubPageHost
         DataContext ??= new ModsViewModel();
         CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairSettingsChanged;
         CrosshairPresetStore.Instance.SettingsChanged += OnCrosshairSettingsChanged;
-        _crosshairStoreHooked = true;
         if (DataContext is ModsViewModel crosshairViewModel && !crosshairViewModel.IsApplyingCrosshair)
             crosshairViewModel.ReloadCrosshairFromSettings();
         _keystrokes.Refresh();
@@ -145,11 +142,7 @@ public partial class OverlaysPage : UiPage, ISubPageHost
 
     private void OnOverlaysPageUnloaded(object sender, RoutedEventArgs e)
     {
-        if (_crosshairStoreHooked)
-        {
-            CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairSettingsChanged;
-            _crosshairStoreHooked = false;
-        }
+        CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairSettingsChanged;
         _keystrokes.PropertyChanged -= OnKeystrokesChanged;
         _clipper.Deactivate();
         ClipperInlineSettings.KeybindRequested -= OnClipperKeybindRequested;

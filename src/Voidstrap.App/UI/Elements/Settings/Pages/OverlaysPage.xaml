@@ -522,6 +522,11 @@
             <controls:OptionControl Header="{resources:Loc Common_Presets}">
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <ComboBox x:Name="CrosshairPresetPickerBox" MinWidth="190" Padding="10,5" ItemsSource="{Binding Presets}" DisplayMemberPath="Label" SelectedValuePath="Key" SelectedValue="{Binding SelectedPresetKey, Mode=TwoWay}">
+                  <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                      <Setter Property="IsEnabled" Value="{Binding CanSelect}" />
+                    </Style>
+                  </ComboBox.ItemContainerStyle>
                 </ComboBox>
                 <ui:Button Content="{resources:Loc Common_Save}" Margin="8,0,0,0" Padding="12,5" Appearance="Secondary" Focusable="False" Click="SaveCrosshairPreset_Click" />
                 <ui:Button Content="{resources:Loc Ui_Mods_Remove}" Margin="8,0,0,0" Padding="12,5" Appearance="Secondary" Focusable="False" IsEnabled="{Binding CanRemoveSelectedPreset}" Click="RemoveCrosshairPreset_Click" />

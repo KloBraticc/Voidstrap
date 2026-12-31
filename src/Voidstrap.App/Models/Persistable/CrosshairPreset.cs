@@ -1,5 +1,4 @@
-using System;
-using System.Globalization;
+using System.Windows.Media;
 
 namespace Voidstrap.Models.Persistable;
 
@@ -14,6 +13,7 @@ public sealed class CrosshairPreset
 
 public sealed class CrosshairPresetData
 {
+    public const int ImageShapeIndex = 3;
     public const int MinSize = 2;
     public const int MaxSize = 60;
     public const int MinLineThickness = 1;
@@ -54,7 +54,7 @@ public sealed class CrosshairPresetData
         OverlayLayoutSettings layout = settings.OverlayLayout ?? new OverlayLayoutSettings();
         return new CrosshairPresetData
         {
-            ShapeIndex = Math.Clamp(settings.CrosshairShapeIndex, 0, 3),
+            ShapeIndex = Math.Clamp(settings.CrosshairShapeIndex, 0, ImageShapeIndex),
             FillColorHex = NormalizeColorHex(settings.CrosshairColorHex, DefaultFillColorHex),
             OutlineColorHex = NormalizeColorHex(settings.CrosshairOutlineColorHex, DefaultOutlineColorHex),
             Size = Math.Clamp(settings.CrosshairSize, MinSize, MaxSize),
@@ -93,7 +93,7 @@ public sealed class CrosshairPresetData
         && OutlineThickness == other.OutlineThickness
         && Gap == other.Gap
         && Opacity.Equals(other.Opacity)
-        && string.Equals(ImagePath, other.ImagePath, StringComparison.Ordinal)
+        && (ShapeIndex != ImageShapeIndex || string.Equals(ImagePath, other.ImagePath, StringComparison.Ordinal))
         && OffsetX == other.OffsetX
         && OffsetY == other.OffsetY;
 
@@ -101,7 +101,7 @@ public sealed class CrosshairPresetData
     {
         return new CrosshairPresetData
         {
-            ShapeIndex = Math.Clamp(ShapeIndex, 0, 3),
+            ShapeIndex = Math.Clamp(ShapeIndex, 0, ImageShapeIndex),
             FillColorHex = NormalizeColorHex(FillColorHex, DefaultFillColorHex),
             OutlineColorHex = NormalizeColorHex(OutlineColorHex, DefaultOutlineColorHex),
             Size = Math.Clamp(Size, MinSize, MaxSize),
@@ -135,28 +135,20 @@ public sealed class CrosshairPresetData
     public static string NormalizeColorHex(string? value, string fallback)
     {
         string text = (value ?? "").Trim();
-        if (text.Length == 0)
+        string digits = text.TrimStart('#');
+        if (digits.Length is 3 or 4 or 6 or 8 && digits.All(char.IsAsciiHexDigit))
+            text = "#" + digits;
+        else if (text.Length == 0 || !text.All(char.IsAsciiLetter))
             return fallback;
-        if (!text.StartsWith('#'))
-            text = "#" + text;
-        string hex = text[1..];
-        if (hex.Length == 3)
-            hex = string.Concat(hex[0], hex[0], hex[1], hex[1], hex[2], hex[2]);
-        else if (hex.Length == 4)
-            hex = string.Concat(hex[1], hex[1], hex[2], hex[2], hex[3], hex[3]);
-        else if (hex.Length == 8)
-            hex = hex[2..];
-        if (hex.Length != 6)
-            return fallback;
-        if (
-            !byte.TryParse(hex.AsSpan(0, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte red)
-            || !byte.TryParse(hex.AsSpan(2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte green)
-            || !byte.TryParse(hex.AsSpan(4, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte blue)
-        )
+        try
+        {
+            Color color = (Color)ColorConverter.ConvertFromString(text);
+            return color.A == byte.MaxValue ? $"#{color.R:X2}{color.G:X2}{color.B:X2}" : $"#{color.A:X2}{color.R:X2}{color.G:X2}{color.B:X2}";
+        }
+        catch (FormatException)
         {
             return fallback;
         }
-        return $"#{red:X2}{green:X2}{blue:X2}";
     }
 
     private static double NormalizeOpacity(double value)
