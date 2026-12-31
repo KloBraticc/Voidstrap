@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Input;
+using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations.Clipper;
 
 namespace Voidstrap.UI.ViewModels.Settings;
@@ -10,6 +12,8 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
     {
         PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
     }
+
+    public ICommand OpenClipsFolderCommand { get; } = new RelayCommand(static () => PlatformShell.TryOpenFolder(ClipLibrary.Folder));
 
     public string ClipperDescription => ClipperSettingsViewModel.Describe(ClipperService.Preferences);
 
