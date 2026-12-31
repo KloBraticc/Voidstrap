@@ -18,7 +18,6 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
     private readonly DispatcherTimer _compileTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private string _savedCode;
     private bool _deleted;
-    private nint _overlayHandle;
 
     public KeystrokeThemeEditorWindow(string themeName)
     {
@@ -59,28 +58,9 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
 
     protected override void OnSourceInitialized(EventArgs e)
     {
+        if (Owner is { Topmost: true })
+            Topmost = true;
         base.OnSourceInitialized(e);
-        Window? owner = Owner;
-        if (!Voidstrap.Utility.Platform.IsWindows || owner is not { Topmost: true })
-            return;
-        nint ownerHandle = new System.Windows.Interop.WindowInteropHelper(owner).Handle;
-        if (ownerHandle == IntPtr.Zero || !Voidstrap.Integrations.Overlays.OverlayDiagnostics.IsOverlayHandle(ownerHandle))
-            return;
-        nint handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-        if (handle == IntPtr.Zero)
-            return;
-        _overlayHandle = handle;
-        Voidstrap.Integrations.Overlays.OverlayDiagnostics.RegisterOverlayHandle(handle);
-    }
-
-    protected override void OnClosed(EventArgs e)
-    {
-        if (_overlayHandle != IntPtr.Zero)
-        {
-            Voidstrap.Integrations.Overlays.OverlayDiagnostics.UnregisterOverlayHandle(_overlayHandle);
-            _overlayHandle = IntPtr.Zero;
-        }
-        base.OnClosed(e);
     }
 
     private void OnCodeEditorTextChanged(object? sender, EventArgs e)

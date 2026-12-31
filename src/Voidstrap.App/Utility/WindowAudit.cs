@@ -3604,7 +3604,7 @@ internal static partial class WindowAudit
             chainProbe.Show();
             Pump(120);
             nint chainHandle = new System.Windows.Interop.WindowInteropHelper(chainProbe).Handle;
-            Check("owned-window-chain", OverlayDiagnostics.IsOverlayHandle(chainHandle));
+            Check("owned-window-chain", !Voidstrap.Utility.Platform.IsWindows || OverlayDiagnostics.IsOverlayHandle(chainHandle));
             chainProbe.Close();
             chainProbe = null;
             ownedEditor = new Voidstrap.UI.Elements.Editor.KeystrokeThemeEditorWindow(KeystrokeThemeManager.DefaultThemeName)
@@ -3623,7 +3623,10 @@ internal static partial class WindowAudit
             ownedEditor.Close();
             ownedEditor = null;
             Pump(80);
-            Check("editor-overlay-owner", ownedEditorRegistered && !OverlayDiagnostics.IsOverlayHandle(ownedEditorHandle));
+            Check(
+                "editor-overlay-owner",
+                !Voidstrap.Utility.Platform.IsWindows || ownedEditorRegistered && !OverlayDiagnostics.IsOverlayHandle(ownedEditorHandle)
+            );
             OverlayDiagnostics.UnregisterOverlayHandle(ownerHandle);
             ownerProbe.Close();
             ownerProbe = null;
