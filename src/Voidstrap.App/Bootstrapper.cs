@@ -636,7 +636,7 @@ public partial class Bootstrapper
                 return;
             }
             if (replacesPlayer)
-                LaunchHandler.CloseOtherInstances(LaunchHandler.KeepSettingsOpenAfterPlayerLaunch);
+                LaunchHandler.BeginClosingOtherInstances(LaunchHandler.KeepSettingsOpenAfterPlayerLaunch);
         }
         Stopwatch launchTimer = Stopwatch.StartNew();
         App.Logger.WriteLine(LOG_IDENT, "Running bootstrapper");
@@ -662,22 +662,16 @@ public partial class Bootstrapper
             _savedOutfit = RobloxOutfits.ApplySavedForLaunchAsync(_launchCommandLine, _cancelTokenSource.Token);
         }
         ApplyForcedReinstall();
-        bool mutexExists = false;
-        try
+        bool mutexExists = IsAnotherLaunchRunning();
+        if (mutexExists)
         {
-            if (Mutex.TryOpenExisting("Voidstrap-Bootstrapper", out Mutex? existing))
-            {
-                using (existing)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, "Voidstrap-Bootstrapper mutex exists, waiting...");
-                    SetStatus(Strings.Bootstrapper_Status_WaitingOtherInstances);
-                    mutexExists = true;
-                }
-            }
+            await LaunchHandler.ClosingOtherInstances.WaitAsync(_cancelTokenSource.Token);
+            mutexExists = IsAnotherLaunchRunning();
         }
-        catch (Exception value)
+        if (mutexExists)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Unexpected error checking mutex: {value}");
+            App.Logger.WriteLine(LOG_IDENT, "Voidstrap-Bootstrapper mutex exists, waiting...");
+            SetStatus(Strings.Bootstrapper_Status_WaitingOtherInstances);
         }
         await using AsyncMutex mutex = new(initiallyOwned: false, "Voidstrap-Bootstrapper");
         await mutex.AcquireAsync(_cancelTokenSource.Token);
@@ -777,7 +771,8 @@ public partial class Bootstrapper
             if (_launchMode == LaunchMode.Player)
             {
                 App.FastFlags.RestoreAssetWarpPreloadFlags();
-                App.FastFlags.SaveDeferred();
+                if (App.FastFlags.Changed)
+                    App.FastFlags.Save();
             }
             if (_safeMode)
             {
@@ -818,6 +813,24 @@ public partial class Bootstrapper
                 && !_noConnection
                 && !MustUpgrade
                 && AppData.State.VersionGuid == _latestVersionGuid;
+        }
+    }
+
+    private static bool IsAnotherLaunchRunning()
+    {
+        const string LOG_IDENT = "Bootstrapper::IsAnotherLaunchRunning";
+
+        try
+        {
+            if (!Mutex.TryOpenExisting("Voidstrap-Bootstrapper", out Mutex? existing))
+                return false;
+            existing.Dispose();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The launch lock could not be checked: " + ex.Message);
+            return false;
         }
     }
 

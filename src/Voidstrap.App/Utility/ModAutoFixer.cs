@@ -2,14 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using Microsoft.Win32.SafeHandles;
 
 namespace Voidstrap.Utility;
 
 internal readonly record struct ModAutoFixReport(int TexturesFixed, int BackupsCleared, bool BackupsLocked, int DuplicateFiles);
 
-internal static class ModAutoFixer
+internal static partial class ModAutoFixer
 {
     private const string LogIdent = "ModAutoFixer";
 
@@ -97,12 +99,12 @@ internal static class ModAutoFixer
         return open > 0 && name.EndsWith(')') && name.Length - open > 3 && name.AsSpan(open + 2, name.Length - open - 3).IndexOfAnyExceptInRange('0', '9') < 0;
     }
 
-    public static void PrepareModSources(string robloxFolder)
+    public static FolderListing? PrepareModSources(string robloxFolder, FolderListing? client = null)
     {
         ModsFolder.Gate.Wait();
         try
         {
-            PrepareModSourcesCore(robloxFolder);
+            return PrepareModSourcesCore(robloxFolder, client);
         }
         finally
         {
@@ -110,7 +112,7 @@ internal static class ModAutoFixer
         }
     }
 
-    private static void PrepareModSourcesCore(string robloxFolder)
+    private static FolderListing? PrepareModSourcesCore(string robloxFolder, FolderListing? client)
     {
         RobloxLayoutRepair.UseClient(robloxFolder);
         List<string> folders = [Paths.Mods];
@@ -122,15 +124,14 @@ internal static class ModAutoFixer
         {
             App.Logger?.WriteLine(LogIdent, "The managed mod folders could not be listed: " + ex.Message);
         }
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            RepairModLayout(robloxFolder, folders);
-        }
+        FolderListing? modFiles = Voidstrap.Utility.Platform.UsesLinuxHost ? null : RepairModLayout(robloxFolder, client, folders);
         int faces = ConvertSkyFaces(folders);
         if (faces > 0)
         {
             App.Logger?.WriteLine(LogIdent, "Converted " + faces + " sky faces to PNG so Roblox can read them");
+            return null;
         }
+        return modFiles;
     }
 
     private static int ConvertSkyFaces(IEnumerable<string> modFolders)
@@ -213,20 +214,22 @@ internal static class ModAutoFixer
 
     public static string OtaPatchBackups => Path.Combine(RobloxLocalReset.Root, "OTAPatchBackups");
 
-    public static ModAutoFixReport Run(string robloxFolder, bool modsActive)
+    public static ModAutoFixReport Run(string robloxFolder, bool modsActive, bool folderChecked)
     {
-        int textures = FixIncompatibleTextures(robloxFolder);
-        int duplicates = CountDuplicateFiles(robloxFolder);
+        int textures = folderChecked ? 0 : FixIncompatibleTextures(robloxFolder);
+        int duplicates = folderChecked ? 0 : CountDuplicateFiles(robloxFolder);
         int cleared = 0;
         bool locked = false;
-        if (modsActive)
+        bool blocked = IsWriteBlocked(OtaPatchBackups);
+        if (!modsActive)
+        {
+            if (blocked)
+                UnlockOtaPatchBackups();
+        }
+        else if (!blocked || Directory.EnumerateFileSystemEntries(OtaPatchBackups).Any())
         {
             cleared = ClearOtaPatchBackups();
             locked = LockOtaPatchBackups();
-        }
-        else
-        {
-            UnlockOtaPatchBackups();
         }
         ModAutoFixReport report = new(textures, cleared, locked, duplicates);
         if (textures > 0 || cleared > 0 || locked)
@@ -240,15 +243,18 @@ internal static class ModAutoFixer
         return report;
     }
 
-    private static void RepairModLayout(string robloxFolder, IEnumerable<string> folders)
+    private static FolderListing? RepairModLayout(string robloxFolder, FolderListing? client, List<string> folders)
     {
         try
         {
-            RobloxLayoutRepair.Repair(robloxFolder, folders);
+            FolderListing[] mods = [.. folders.Select(static folder => new FolderListing(folder))];
+            LayoutRepairReport report = RobloxLayoutRepair.Repair(client ?? new FolderListing(robloxFolder, skipInaccessible: true), mods);
+            return report.Remapped == 0 ? mods[0] : null;
         }
         catch (Exception ex)
         {
             App.Logger?.WriteLine(LogIdent, "The mod layout could not be checked against this Roblox version: " + ex.Message);
+            return null;
         }
     }
 
@@ -395,6 +401,30 @@ internal static class ModAutoFixer
     public static bool UnlockOtaPatchBackups()
     {
         return TrySetWriteBlock(OtaPatchBackups, block: false);
+    }
+
+    private const uint WriteAccess = 0x40000000;
+    private const uint CreateNewFile = 1;
+    private const uint DeleteOnClose = 0x04000000;
+    private const int AccessDenied = 5;
+
+    [LibraryImport("kernel32.dll", EntryPoint = "CreateFileW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+    private static partial SafeFileHandle OpenFile(string path, uint access, uint share, nint security, uint creation, uint flags, nint template);
+
+    private static bool IsWriteBlocked(string folder)
+    {
+        if (!Platform.IsWindows || !Directory.Exists(folder))
+            return false;
+        using SafeFileHandle probe = OpenFile(
+            Path.Combine(folder, Guid.NewGuid().ToString("N") + ".tmp"),
+            WriteAccess,
+            0,
+            0,
+            CreateNewFile,
+            DeleteOnClose,
+            0
+        );
+        return probe.IsInvalid && Marshal.GetLastPInvokeError() == AccessDenied;
     }
 
     private static bool TrySetWriteBlock(string folder, bool block)

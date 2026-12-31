@@ -65,6 +65,12 @@ public partial class Bootstrapper
         SetStatus(Strings.Bootstrapper_Status_ApplyingModifications);
         File.Delete(Path.Combine(Paths.Base, "ModManifest.txt"));
         Directory.CreateDirectory(Paths.Mods);
+        FolderListing installedFiles = TakeInstalledFiles();
+        WindowsRobloxFiles roblox = new(_latestVersionDirectory, _latestVersionGuid, AppData, GetPreviousModManifest(), DownloadPackagesOfAsync);
+        Task<IReadOnlyDictionary<string, string>> preparingSwaps = PrepareTextureSwapsAsync(
+            () => Task.FromResult<RobloxFiles?>(roblox),
+            _cancelTokenSource.Token
+        );
         await ApplySkyboxAsync();
         _cancelTokenSource.Token.ThrowIfCancellationRequested();
         string installedFontDir = Path.Combine(_latestVersionDirectory, "content", "fonts", "families");
@@ -93,16 +99,13 @@ public partial class Bootstrapper
             );
         }
 
-        WindowsRobloxFiles roblox = new(_latestVersionDirectory, _latestVersionGuid, AppData, GetPreviousModManifest(), DownloadPackagesOfAsync);
-        IReadOnlyDictionary<string, string> textureSwaps = await PrepareTextureSwapsAsync(
-            () => Task.FromResult<RobloxFiles?>(roblox),
-            _cancelTokenSource.Token
-        );
+        IReadOnlyDictionary<string, string> textureSwaps = await preparingSwaps;
 
+        FolderListing? listedMods = null;
         if (modsAllowed)
         {
             CursorManager.ApplyOnLaunch();
-            ModAutoFixer.PrepareModSources(_latestVersionDirectory);
+            listedMods = ModAutoFixer.PrepareModSources(_latestVersionDirectory, installedFiles);
         }
         HashSet<string> modFolderFiles = new(StringComparer.OrdinalIgnoreCase);
         int ignoredModFiles = 0;
@@ -116,16 +119,18 @@ public partial class Bootstrapper
         Dictionary<string, string> modLabels = new(StringComparer.OrdinalIgnoreCase);
         Dictionary<string, List<string>> nextManagedManifest = new(StringComparer.OrdinalIgnoreCase);
         HashSet<string> preservedManagedPaths = new(StringComparer.OrdinalIgnoreCase);
+        FolderListing modFiles;
         ModsFolder.Gate.Wait();
         try
         {
-            foreach (string text in Directory.EnumerateFiles(Paths.Mods, "*", SearchOption.AllDirectories))
+            modFiles = listedMods ?? new FolderListing(Paths.Mods);
+            foreach (string text2 in modFiles.RelativePaths)
             {
                 if (_cancelTokenSource.IsCancellationRequested)
                 {
                     return;
                 }
-                string text2 = text[(Paths.Mods.Length + 1)..];
+                string text = Path.Combine(Paths.Mods, text2);
                 if (text2 == "README.txt")
                 {
                     try
@@ -258,12 +263,26 @@ public partial class Bootstrapper
                     + " mod files that Roblox cannot load from the client folder: app scripts, configs and translations tied to another Roblox version, duplicate copies, and classic terrain and material textures, which Roblox now downloads instead."
             );
         }
-        if (!IsStudioLaunch)
-            SkyboxCachePatch.Update(selectedMods.Keys.Any(SkyboxMod.IsFace));
-        List<(string Source, string Relative, string Target)> pendingMods = new(selectedMods.Count);
+        bool skyReplaced = selectedMods.Keys.Any(SkyboxMod.IsFace);
+        Task patchingSky = IsStudioLaunch ? Task.CompletedTask : Task.Run(() => SkyboxCachePatch.Update(skyReplaced));
+        bool cacheVersionMatches = string.Equals(AppData.State.ModApplyVersion, _latestVersionGuid, StringComparison.OrdinalIgnoreCase);
+        Dictionary<string, string> previousCache = cacheVersionMatches
+            ? new Dictionary<string, string>(AppData.State.ModApplyCache ?? [], StringComparer.OrdinalIgnoreCase)
+            : new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        ConcurrentDictionary<string, string> nextCache = new(StringComparer.OrdinalIgnoreCase);
+        List<(string Source, string Relative, string Target)> pendingMods = [];
         foreach ((string relative, string source) in selectedMods)
         {
             modFolderFiles.Add(relative);
+            if (
+                previousCache.TryGetValue(relative, out string? applied)
+                && installedFiles.TryGet(relative, out ListedFile target)
+                && string.Equals(applied, DescribeAppliedMod(source, FindModFile(modFiles, relative, source), target), StringComparison.Ordinal)
+            )
+            {
+                nextCache[relative] = applied;
+                continue;
+            }
             pendingMods.Add((source, relative, Path.Combine(_latestVersionDirectory, relative)));
         }
         modFolderFiles.UnionWith(preservedManagedPaths);
@@ -277,11 +296,6 @@ public partial class Bootstrapper
         {
             Directory.CreateDirectory(directory);
         }
-        bool cacheVersionMatches = string.Equals(AppData.State.ModApplyVersion, _latestVersionGuid, StringComparison.OrdinalIgnoreCase);
-        Dictionary<string, string> previousCache = cacheVersionMatches
-            ? new Dictionary<string, string>(AppData.State.ModApplyCache ?? [], StringComparer.OrdinalIgnoreCase)
-            : new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        ConcurrentDictionary<string, string> nextCache = new(StringComparer.OrdinalIgnoreCase);
         ConcurrentQueue<(string Relative, string Message)> applyErrors = new();
         int processedModCount = 0;
         string? currentModFile = null;
@@ -348,6 +362,7 @@ public partial class Bootstrapper
         {
             progressStop.Cancel();
             await progressReporter.ConfigureAwait(false);
+            await patchingSky.ConfigureAwait(false);
         }
         if (appliedModCount > 0)
         {
@@ -365,12 +380,16 @@ public partial class Bootstrapper
                 $"{failedModCount} mod files could not be applied, the rest were still applied."
             );
         }
+        string? folderState = appliedModCount == 0 && failedModCount == 0 ? installedFiles.Fingerprint() : null;
+        bool folderChecked = cacheVersionMatches && folderState != null && folderState == AppData.State.CheckedFolder;
         try
         {
-            ModAutoFixer.Run(_latestVersionDirectory, selectedMods.Count > 0);
+            if (ModAutoFixer.Run(_latestVersionDirectory, selectedMods.Count > 0, folderChecked).TexturesFixed > 0)
+                folderState = null;
         }
         catch (Exception autoFixError)
         {
+            folderState = null;
             App.Logger.WriteLine(LOG_IDENT, "The mod auto fixer could not run: " + autoFixError.Message);
         }
         Dictionary<string, List<string>> dictionary = [];
@@ -385,9 +404,12 @@ public partial class Bootstrapper
         {
             previousModManifest.Add(Path.Combine("content", "fonts", "CustomFont.ttf"));
         }
-        foreach (string familyName in CustomFontMod.FindGeneratedFamilyNames(installedFontDir))
+        if (!folderChecked)
         {
-            previousModManifest.Add(Path.Combine("content", "fonts", "families", familyName));
+            foreach (string familyName in CustomFontMod.FindGeneratedFamilyNames(installedFontDir))
+            {
+                previousModManifest.Add(Path.Combine("content", "fonts", "families", familyName));
+            }
         }
         foreach (string loc in previousModManifest)
         {
@@ -410,6 +432,7 @@ public partial class Bootstrapper
                 {
                     if (File.Exists(safeTarget))
                     {
+                        folderState = null;
                         Filesystem.AssertReadOnly(safeTarget);
                         File.Delete(safeTarget);
                     }
@@ -431,6 +454,8 @@ public partial class Bootstrapper
                 value.Add(loc[keyValuePair.Value.Length..]);
             }
         }
+        if (dictionary.Count > 0)
+            folderState = null;
         foreach (KeyValuePair<string, List<string>> item in dictionary)
         {
             string pkgName;
@@ -458,11 +483,21 @@ public partial class Bootstrapper
             }
         }
         modFolderFiles.UnionWith(unresolvedStalePaths);
-        AppData.State.ModManifest = [.. modFolderFiles];
-        AppData.State.ModApplyCache = new Dictionary<string, string>(nextCache, StringComparer.OrdinalIgnoreCase);
-        AppData.State.ManagedModManifest = nextManagedManifest;
-        AppData.State.ModApplyVersion = _latestVersionGuid;
-        App.State.Save();
+        if (
+            !cacheVersionMatches
+            || AppData.State.CheckedFolder != folderState
+            || !modFolderFiles.SetEquals(AppData.State.ModManifest ?? [])
+            || !SameEntries(nextCache, AppData.State.ModApplyCache, string.Equals)
+            || !SameEntries(nextManagedManifest, AppData.State.ManagedModManifest, Enumerable.SequenceEqual)
+        )
+        {
+            AppData.State.ModManifest = [.. modFolderFiles];
+            AppData.State.ModApplyCache = new Dictionary<string, string>(nextCache, StringComparer.OrdinalIgnoreCase);
+            AppData.State.ManagedModManifest = nextManagedManifest;
+            AppData.State.ModApplyVersion = _latestVersionGuid;
+            AppData.State.CheckedFolder = folderState;
+            App.State.Save();
+        }
         try
         {
             bool flag = File.Exists(Path.Combine(_latestVersionDirectory, App.RobloxRenamedExecutable));
@@ -487,20 +522,35 @@ public partial class Bootstrapper
         }
     }
 
-    private static string BuildModFingerprint(FileInfo source, FileInfo target)
+    private static bool SameEntries<T>(IReadOnlyCollection<KeyValuePair<string, T>> next, Dictionary<string, T>? saved, Func<T, T, bool> same) =>
+        saved != null
+        && next.Count == saved.Count
+        && next.All(entry => saved.TryGetValue(entry.Key, out T? value) && same(entry.Value, value));
+
+    private static ListedFile? FindModFile(FolderListing modFiles, string relative, string source)
     {
-        return string.Concat(
+        if (modFiles.TryGet(relative, out ListedFile file) && string.Equals(source, Path.Combine(Paths.Mods, relative), Paths.PathComparison))
+            return file;
+        FileInfo info = new(source);
+        return info.Exists ? new ListedFile(info.Length, info.LastWriteTimeUtc.Ticks, 0L) : null;
+    }
+
+    private static string? DescribeAppliedMod(string source, ListedFile? file, ListedFile target) =>
+        file is { } found
+            ? BuildModFingerprint(Path.GetFullPath(source), found.Length, found.WrittenTicks, target.Length, target.WrittenTicks)
+            : null;
+
+    private static string BuildModFingerprint(FileInfo source, FileInfo target) =>
+        BuildModFingerprint(
             source.FullName,
-            "|",
             source.Length,
-            "|",
             source.LastWriteTimeUtc.Ticks,
-            "|",
             target.Exists ? target.Length : -1L,
-            "|",
             target.Exists ? target.LastWriteTimeUtc.Ticks : -1L
         );
-    }
+
+    private static string BuildModFingerprint(string source, long length, long written, long targetLength, long targetWritten) =>
+        string.Create(CultureInfo.InvariantCulture, $"{source}|{length}|{written}|{targetLength}|{targetWritten}");
 
     private bool TryResolveVersionRelativePath(string relativePath, out string fullPath)
     {

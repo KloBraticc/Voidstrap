@@ -176,7 +176,10 @@ public static class LaunchHandler
         }
         if (!App.LaunchSettings.WatcherFlag.Active && !AwaitsPlayerConfirmation(App.LaunchSettings.RobloxLaunchMode))
         {
-            CloseOtherInstances(PreserveSettingsWindowForLaunch);
+            if (App.LaunchSettings.RobloxLaunchMode == LaunchMode.None)
+                CloseOtherInstances(PreserveSettingsWindowForLaunch);
+            else
+                BeginClosingOtherInstances(PreserveSettingsWindowForLaunch);
         }
         if (App.LaunchSettings.UninstallFlag.Active)
         {
@@ -678,7 +681,7 @@ public static class LaunchHandler
         bool flag2 = string.Equals(Environment.GetEnvironmentVariable("VOIDSTRAP_FORCE_NATIVE"), "1", StringComparison.Ordinal);
         if (!flag2 && !AwaitsPlayerConfirmation(launchMode))
         {
-            CloseOtherInstances(launchMode == LaunchMode.Player && KeepSettingsOpenAfterPlayerLaunch);
+            BeginClosingOtherInstances(launchMode == LaunchMode.Player && KeepSettingsOpenAfterPlayerLaunch);
         }
         App.Logger.WriteLine("LaunchHandler::LaunchRoblox", "Initializing bootstrapper");
         Bootstrapper bootstrapper = new(launchMode) { CancellationHandledByCaller = true };
@@ -3072,6 +3075,18 @@ public static class LaunchHandler
 
     private static bool AwaitsPlayerConfirmation(LaunchMode launchMode) =>
         launchMode == LaunchMode.Player && RobloxPlayerGuard.NeedsConfirmation();
+
+    internal static Task ClosingOtherInstances { get; private set; } = Task.CompletedTask;
+
+    internal static void BeginClosingOtherInstances(bool preserveSettings)
+    {
+        Task earlier = ClosingOtherInstances;
+        ClosingOtherInstances = Task.Run(async () =>
+        {
+            await earlier;
+            CloseOtherInstances(preserveSettings);
+        });
+    }
 
     internal static void CloseOtherInstances(bool preserveSettings = false, bool closeSessions = false)
     {

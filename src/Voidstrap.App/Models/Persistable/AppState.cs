@@ -18,5 +18,7 @@ public class AppState
 
     public string ModApplyVersion { get; set; } = string.Empty;
 
+    public string? CheckedFolder { get; set; }
+
     public List<string>? CriticalFiles { get; set; }
 }

@@ -260,6 +260,7 @@ public partial class Bootstrapper
             _packageExtractionDirectory = null;
             VerifyCommittedInstallation();
             _missingInstalledFiles = -1;
+            _installedFiles = null;
             try
             {
                 MigrateCompatibilityFlags();
@@ -719,12 +720,16 @@ public partial class Bootstrapper
 
     private int _missingInstalledFiles = -1;
 
-    private static readonly EnumerationOptions AllInstalledFiles = new()
+    private FolderListing? _installedFiles;
+
+    private FolderListing TakeInstalledFiles()
     {
-        RecurseSubdirectories = true,
-        IgnoreInaccessible = true,
-        AttributesToSkip = 0,
-    };
+        FolderListing? listed = _installedFiles;
+        _installedFiles = null;
+        return listed != null && Paths.PathComparer.Equals(listed.Root, Path.TrimEndingDirectorySeparator(Path.GetFullPath(_latestVersionDirectory)))
+            ? listed
+            : new FolderListing(_latestVersionDirectory, skipInaccessible: true);
+    }
 
     private int CountMissingInstalledFiles()
     {
@@ -739,11 +744,13 @@ public partial class Bootstrapper
             string root = Path.GetFullPath(AppData.Directory);
             if (InstallManifest.Read(root) is { Count: > 0 } installed)
             {
-                HashSet<string> present = new(Directory.EnumerateFiles(root, "*", AllInstalledFiles), Paths.PathComparer);
+                _installedFiles = new FolderListing(root, skipInaccessible: true);
                 foreach (InstallManifest.Entry entry in installed)
                 {
+                    if (_installedFiles.Contains(entry.Path))
+                        continue;
                     string full = Path.GetFullPath(Path.Combine(root, entry.Path));
-                    if (full.StartsWith(root, StringComparison.OrdinalIgnoreCase) && !present.Contains(full) && !File.Exists(full))
+                    if (full.StartsWith(root, StringComparison.OrdinalIgnoreCase) && !File.Exists(full))
                     {
                         missing++;
                         first ??= entry.Path;

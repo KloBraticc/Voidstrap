@@ -8,6 +8,8 @@ internal static class SkyboxMod
 
     private static string OriginalsFolder => Path.Combine(Paths.Data, "SkyboxOriginals");
 
+    private static string AppliedPath => Path.Combine(Paths.Data, "SkyboxApplied.txt");
+
     public static bool IsActive =>
         App.Settings.Prop.SkyBoxDataSending
         && File.Exists(HashesPath)
@@ -27,12 +29,17 @@ internal static class SkyboxMod
             || ManagedModStore.ScanEnabledFiles().Files.Any(file => IsFace(file.Relative));
     }
 
+    public static bool IsApplied(string packFolder) =>
+        File.Exists(AppliedPath) && File.ReadAllText(AppliedPath) == DescribeApplied(packFolder);
+
     public static void Apply(string packFolder)
     {
-        Dictionary<string, byte[]> faces = App.SkyboxFileNames.ToDictionary(face => face, face => ReadFace(Path.Combine(packFolder, face)));
         ModsFolder.Gate.Wait();
         try
         {
+            if (IsApplied(packFolder))
+                return;
+            Dictionary<string, byte[]> faces = App.SkyboxFileNames.ToDictionary(face => face, face => ReadFace(Path.Combine(packFolder, face)));
             HashSet<string> owned = LoadOwnedHashes();
             HashSet<string> known = new(owned, StringComparer.OrdinalIgnoreCase);
             known.UnionWith(faces.Values.Select(Hash));
@@ -57,6 +64,7 @@ internal static class SkyboxMod
                 File.WriteAllBytes(temporary, bytes);
                 File.Move(temporary, target, overwrite: true);
             }
+            File.WriteAllText(AppliedPath, DescribeApplied(packFolder));
         }
         finally
         {
@@ -128,6 +136,23 @@ internal static class SkyboxMod
             }
         }
         return hashes;
+    }
+
+    private static string? DescribeApplied(string packFolder)
+    {
+        StringBuilder description = new();
+        foreach (
+            string path in App.SkyboxFileNames
+                .SelectMany(face => new[] { Path.Combine(packFolder, face), Path.Combine(TargetFolder, face) })
+                .Prepend(HashesPath)
+        )
+        {
+            FileInfo file = new(path);
+            if (!file.Exists)
+                return null;
+            description.Append(CultureInfo.InvariantCulture, $"{path}|{file.Length}|{file.LastWriteTimeUtc.Ticks}|{file.CreationTimeUtc.Ticks}\n");
+        }
+        return description.ToString();
     }
 
     private static byte[] ReadFace(string path)

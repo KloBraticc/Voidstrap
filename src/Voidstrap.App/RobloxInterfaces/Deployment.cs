@@ -31,6 +31,8 @@ public static class Deployment
 
     private static readonly TimeSpan ClientVersionLifetime = TimeSpan.FromMinutes(10);
 
+    private static readonly TimeSpan PrefetchLifetime = TimeSpan.FromSeconds(15);
+
     private const int MaxCachedVersions = 16;
 
     private const int MaxVersionResponseBytes = 1048576;
@@ -45,13 +47,18 @@ public static class Deployment
 
     public static string BaseUrl { get; private set; }
 
-    public static string PreferredBaseUrl { get; set; } = string.Empty;
+    private static string? _preferredBaseUrl;
+
+    public static string PreferredBaseUrl
+    {
+        get => _preferredBaseUrl ?? App.Settings.Prop.PreferredMirror ?? string.Empty;
+        set => _preferredBaseUrl = value;
+    }
 
     public static IReadOnlyList<string> Mirrors => [.. BaseUrls.OrderBy(entry => entry.Value).Select(entry => entry.Key)];
 
     static Deployment()
     {
-        PreferredBaseUrl = App.Settings.Prop.PreferredMirror ?? string.Empty;
         BaseUrl = string.Empty;
         BadChannelCodes = [HttpStatusCode.Unauthorized, HttpStatusCode.Forbidden, HttpStatusCode.NotFound];
         ClientVersionCache = new ConcurrentDictionary<string, (ClientVersion Version, long FetchedAt)>();
@@ -196,13 +203,21 @@ public static class Deployment
         }
     }
 
+    public static async Task PrefetchAsync(string channel, string binaryType)
+    {
+        string key = channel + "|" + binaryType;
+        Task<ClientVersion> fetch = StartFetch(key, channel, binaryType);
+        await Task.Delay(PrefetchLifetime).ConfigureAwait(false);
+        ClientVersionFetches.TryRemove(new KeyValuePair<string, Task<ClientVersion>>(key, fetch));
+    }
+
+    private static Task<ClientVersion> StartFetch(string key, string channel, string binaryType) =>
+        ClientVersionFetches.GetOrAdd(key, _ => SafeGetJson<ClientVersion>(channel, binaryType, CancellationToken.None));
+
     private static async Task<ClientVersion> FetchVersionAsync(string channel, string binaryType, CancellationToken cancellationToken)
     {
         string key = channel + "|" + binaryType;
-        Task<ClientVersion> fetch = ClientVersionFetches.GetOrAdd(
-            key,
-            _ => SafeGetJson<ClientVersion>(channel, binaryType, CancellationToken.None)
-        );
+        Task<ClientVersion> fetch = StartFetch(key, channel, binaryType);
         try
         {
             return await fetch.WaitAsync(cancellationToken).ConfigureAwait(false);

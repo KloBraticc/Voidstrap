@@ -21,6 +21,12 @@ internal static class LaunchHeadStart
 
     private sealed record ServerSearch(string Target, long StartedAt, Task<string> Result);
 
+    public static void BeginBeforeSettings()
+    {
+        if (Platform.SupportsWindowsClient)
+            _ = Task.Run(static () => Deployment.PrefetchAsync(Deployment.DefaultChannel, "WindowsPlayer"));
+    }
+
     public static void Begin(LaunchMode mode, string target)
     {
         if (Platform.SupportsWindowsClient)
@@ -28,6 +34,7 @@ internal static class LaunchHeadStart
         if (mode != LaunchMode.Player)
             return;
         _ = Task.Run(ResolveRobloxHostsAsync);
+        _ = Task.Run(SkyboxCachePatch.BeginSearch);
         lock (Sync)
             _search = FindOrStartSearch(mode, target);
     }

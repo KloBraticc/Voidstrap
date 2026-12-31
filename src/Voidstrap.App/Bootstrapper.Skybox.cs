@@ -21,10 +21,13 @@ public partial class Bootstrapper
                 App.Logger.WriteLine(LOG_IDENT, "The skybox is off");
                 return;
             }
-            string folder = name == SkyboxImageConverter.CustomPackName
-                ? SkyboxImageConverter.CustomPackDirectory
-                : await SkyboxCatalog.EnsurePackAsync(name, _cancelTokenSource.Token);
-            await Task.Run(() => SkyboxMod.Apply(folder), _cancelTokenSource.Token);
+            string folder = name == SkyboxImageConverter.CustomPackName ? SkyboxImageConverter.CustomPackDirectory : SkyboxCatalog.FolderOf(name);
+            if (SkyboxCatalog.ListLoaded || !SkyboxMod.IsApplied(folder))
+            {
+                if (name != SkyboxImageConverter.CustomPackName)
+                    await SkyboxCatalog.EnsurePackAsync(name, _cancelTokenSource.Token);
+                await Task.Run(() => SkyboxMod.Apply(folder), _cancelTokenSource.Token);
+            }
             App.Logger.WriteLine(LOG_IDENT, "Skybox applied: " + name);
         }
         catch (Exception ex) when (!_cancelTokenSource.IsCancellationRequested)

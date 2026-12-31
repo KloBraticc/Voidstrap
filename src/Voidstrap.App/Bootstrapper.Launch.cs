@@ -99,6 +99,7 @@ public partial class Bootstrapper
         Stopwatch startTimer = Stopwatch.StartNew();
         if (_joiningGame == null)
             SetStatus("Starting Roblox");
+        Task patchingStorage = !_safeMode && ModsAllowedForThisLaunch() ? Task.Run(EnsureStoragePatches, ct) : Task.CompletedTask;
         if (_safeMode)
             _safeLaunch = true;
         else
@@ -108,8 +109,7 @@ public partial class Bootstrapper
             await _savedOutfit;
             ReapplyFpsUnlocker();
         }
-        if (!_safeMode && ModsAllowedForThisLaunch())
-            await Task.Run(EnsureStoragePatches, ct);
+        await patchingStorage;
         if (!Voidstrap.Utility.Platform.SupportsWindowsClient)
         {
             if (await TryLaunchNonWindowsClientAsync(_launchCommandLine, _launchMode, ct))
@@ -119,6 +119,7 @@ public partial class Bootstrapper
         }
         try
         {
+            await LaunchHandler.ClosingOtherInstances.WaitAsync(ct);
             if (!_safeMode)
                 await LaunchCustomIntegrations(LOG_IDENT, preLaunch: true, ct);
             if (_launchMode == LaunchMode.Player && !_noConnection)

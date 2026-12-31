@@ -10,6 +10,8 @@ internal static unsafe class RobloxCacheIndex
 
     private const int CachedAssetCategory = 10;
 
+    private const int RowReady = 100;
+
     private static readonly Lazy<nint> Library = new(
         () =>
             NativeLibrary.Load(
@@ -42,7 +44,7 @@ internal static unsafe class RobloxCacheIndex
             return;
         try
         {
-            Execute(database, hashes.Select(Statement));
+            Update(database, hashes);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DllNotFoundException or EntryPointNotFoundException)
         {
@@ -55,19 +57,36 @@ internal static unsafe class RobloxCacheIndex
         FileInfo file = new(RobloxAssetCache.GetEntryPath(hash));
         if (!file.Exists)
             return $"DELETE FROM files WHERE id=x'{hash}';";
-        string content = file.Length <= InlineLimit ? "x'" + Convert.ToHexString(File.ReadAllBytes(file.FullName)) + "'" : "NULL";
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"INSERT INTO files(id,content,size,hits,atime,category,score,ttl) VALUES(x'{hash}',{content},{file.Length},1,{now},{CachedAssetCategory},{now + 1},0) ON CONFLICT(id) DO UPDATE SET content=excluded.content,size=excluded.size;"
+            $"INSERT INTO files(id,content,size,hits,atime,category,score,ttl) VALUES(x'{hash}',{Content(file)},{file.Length},1,{now},{CachedAssetCategory},{now + 1},0) ON CONFLICT(id) DO UPDATE SET content=excluded.content,size=excluded.size;"
         );
     }
 
-    private static void Execute(string database, IEnumerable<string> statements)
+    private static string Question(string hash)
+    {
+        FileInfo file = new(RobloxAssetCache.GetEntryPath(hash));
+        return file.Exists
+            ? string.Create(
+                CultureInfo.InvariantCulture,
+                $"SELECT EXISTS(SELECT 1 FROM files WHERE id=x'{hash}' AND size={file.Length} AND content IS {Content(file)});"
+            )
+            : $"SELECT NOT EXISTS(SELECT 1 FROM files WHERE id=x'{hash}');";
+    }
+
+    private static string Content(FileInfo file) =>
+        file.Length <= InlineLimit ? "x'" + Convert.ToHexString(File.ReadAllBytes(file.FullName)) + "'" : "NULL";
+
+    private static void Update(string database, IReadOnlyCollection<string> hashes)
     {
         var open = (delegate* unmanaged[Cdecl]<byte*, nint*, int, nint, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_open_v2");
         var timeout = (delegate* unmanaged[Cdecl]<nint, int, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_busy_timeout");
         var execute = (delegate* unmanaged[Cdecl]<nint, byte*, nint, nint, nint, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_exec");
+        var prepare = (delegate* unmanaged[Cdecl]<nint, byte*, int, nint*, nint, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_prepare_v2");
+        var step = (delegate* unmanaged[Cdecl]<nint, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_step");
+        var read = (delegate* unmanaged[Cdecl]<nint, int, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_column_int");
+        var finalize = (delegate* unmanaged[Cdecl]<nint, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_finalize");
         var close = (delegate* unmanaged[Cdecl]<nint, int>)NativeLibrary.GetExport(Library.Value, "sqlite3_close_v2");
 
         nint handle = 0;
@@ -81,11 +100,13 @@ internal static unsafe class RobloxCacheIndex
                 Check(result);
             }
             Check(timeout(handle, 3000));
+            if (hashes.All(hash => IsTrue(Question(hash))))
+                return;
             Run("BEGIN IMMEDIATE;");
             try
             {
-                foreach (string statement in statements)
-                    Run(statement);
+                foreach (string hash in hashes)
+                    Run(Statement(hash));
                 Run("COMMIT;");
             }
             catch
@@ -105,6 +126,20 @@ internal static unsafe class RobloxCacheIndex
         {
             fixed (byte* text = Encoding.UTF8.GetBytes(sql + "\0"))
                 Check(execute(handle, text, 0, 0, 0));
+        }
+
+        bool IsTrue(string sql)
+        {
+            nint statement = 0;
+            try
+            {
+                fixed (byte* text = Encoding.UTF8.GetBytes(sql + "\0"))
+                    return prepare(handle, text, -1, &statement, 0) == 0 && step(statement) == RowReady && read(statement, 0) == 1;
+            }
+            finally
+            {
+                finalize(statement);
+            }
         }
 
         static void Check(int result)

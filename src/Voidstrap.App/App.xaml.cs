@@ -887,7 +887,12 @@ public partial class App : Application
 
     private static TimeSpan _upgradeCheckTime;
 
-    internal static void NoteMainEntered() => _mainEnteredUtc = DateTime.UtcNow;
+    internal static void NoteMainEntered(string[] args)
+    {
+        _mainEnteredUtc = DateTime.UtcNow;
+        if (JitProfileName(args) == "Player")
+            Voidstrap.Utility.LaunchHeadStart.BeginBeforeSettings();
+    }
 
     internal static void NoteAppBuilt() => _appBuiltUtc = DateTime.UtcNow;
 
