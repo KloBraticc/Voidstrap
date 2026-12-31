@@ -25,8 +25,6 @@ jobs:
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
         with:
           packages: 'platforms;android-37.0 build-tools;37.0.0 ndk;29.0.14206865'
-      - name: Add the Rust Android targets for the helper
-        run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
       - name: Validate release version
         shell: bash
         run: |
@@ -41,9 +39,6 @@ jobs:
         run: |
           test -n "$KEYSTORE_BASE64"
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/voidstrap.jks"
-      - name: Make the Gradle wrapper executable
-        working-directory: android
-        run: chmod +x gradlew
       - name: Build the signed release APKs
         working-directory: android
         env:
@@ -76,25 +71,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/android-release"
           cp app/build/outputs/apk/play/release/app-play-release.apk "$RUNNER_TEMP/android-release/Voidstrap-Android-play-$VOIDSTRAP_VERSION.apk"
           cp app/build/outputs/apk/direct/release/app-direct-release.apk "$RUNNER_TEMP/android-release/Voidstrap-Android-direct-$VOIDSTRAP_VERSION.apk"
-      - name: Check that the play build carries no matchmaker code
-        shell: bash
-        run: |
-          status=0
-          work="$RUNNER_TEMP/play-check"
-          rm -rf "$work"
-          mkdir -p "$work"
-          unzip -o -q "$RUNNER_TEMP/android-release/Voidstrap-Android-play-$VOIDSTRAP_VERSION.apk" -d "$work"
-          for term in Matchmaker RobloxLogin SignInActivity Reroute gamejoin ROBLOSECURITY; do
-            if grep -qa "$term" "$work"/classes*.dex 2>/dev/null; then
-              echo "the play apk contains $term in its dex"
-              status=1
-            fi
-          done
-          if grep -qa REQUEST_INSTALL_PACKAGES "$work/AndroidManifest.xml" 2>/dev/null; then
-            echo "the play apk asks for REQUEST_INSTALL_PACKAGES"
-            status=1
-          fi
-          exit "$status"
+      - name: Check that the play app has no matchmaker code
+        run: bash .github/scripts/check-play-app.sh "$RUNNER_TEMP/android-release/Voidstrap-Android-play-$VOIDSTRAP_VERSION.apk"
       - name: Upload release packages
         env:
           GH_TOKEN: ${{ github.token }}

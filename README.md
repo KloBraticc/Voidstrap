@@ -232,11 +232,7 @@ Optional, for RiShade, the Clipper, notifications and audio: `pkg install onnxru
 <details>
   <summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/build-android-dark.svg"><img src="assets/readme/build-android-light.svg" alt="Android build" width="82%" height="40" align="left"></picture><picture><img src="assets/readme/spacer.svg" alt="" width="1" height="40" align="middle"></picture></summary>
 
-**You need:** [JDK 17](https://adoptium.net/temurin/releases/?version=17), the [Android SDK](https://developer.android.com/studio) with Platform 37 and NDK 29.0.14206865, and [Rust](https://rustup.rs). Set `JAVA_HOME` and `ANDROID_HOME`, then add the Rust targets once:
-
-```bash
-rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
-```
+**You need:** [JDK 17](https://adoptium.net/temurin/releases/?version=17), the [Android SDK](https://developer.android.com/studio) with Platform 37 and NDK 29.0.14206865, and [Rust](https://rustup.rs). Set `JAVA_HOME` and `ANDROID_HOME`.
 
 **Debug build** (use `.\gradlew.bat` on Windows):
 

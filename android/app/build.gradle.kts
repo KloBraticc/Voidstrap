@@ -119,11 +119,12 @@ abstract class CargoBuild : DefaultTask() {
         val host = if (windows) "windows-x86_64" else if (os.startsWith("Mac")) "darwin-x86_64" else "linux-x86_64"
         val exe = if (windows) ".exe" else ""
         val clang = File(ndk.get(), "toolchains/llvm/prebuilt/$host/bin/clang$exe")
-        val cargo = File(System.getProperty("user.home"), ".cargo/bin/cargo$exe").takeIf { it.exists() }?.path ?: "cargo"
+        fun tool(name: String) = File(System.getProperty("user.home"), ".cargo/bin/$name$exe").takeIf { it.exists() }?.path ?: name
         val target = targetDir.get().asFile
+        runCatching { execOps.exec { commandLine(listOf(tool("rustup"), "target", "add") + abis.values) } }
         execOps.exec {
             workingDir = this@CargoBuild.workDir.get().asFile
-            commandLine(listOf(cargo, "build", "--release", "--locked", "-p", "voidstrap_helper", "-p", "voidstrap_core") + features.get().flatMap { listOf("--features", it) } + abis.values.flatMap { listOf("--target", it) })
+            commandLine(listOf(tool("cargo"), "build", "--release", "--locked", "-p", "voidstrap_helper", "-p", "voidstrap_core") + features.get().flatMap { listOf("--features", it) } + abis.values.flatMap { listOf("--target", it) })
             environment("CARGO_TARGET_DIR", target.path)
             environment("VOIDSTRAP_VERSION_CODE", versionCode.get().toString())
             clangTargets.forEach { (triple, clangTarget) ->

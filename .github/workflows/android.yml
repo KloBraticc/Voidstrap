@@ -1,67 +1,71 @@
-name: Android validation
+name: Android
 
 on:
-  push:
-    paths: &android-paths
-      - "android/**"
-      - ".github/workflows/android.yml"
   pull_request:
-    paths: *android-paths
+    paths: &paths
+      - "android/**"
+      - ".github/scripts/check-play-app.sh"
+      - ".github/workflows/android.yml"
+  push:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: "25 5 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: android-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: android
+
 jobs:
   android:
+    name: Android
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
-        with:
-          packages: 'platforms;android-37.0 build-tools;37.0.0 ndk;29.0.14206865'
-      - name: Add the Rust Android targets for the helper
-        run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
-      - name: Make the Gradle wrapper executable
-        working-directory: android
-        run: chmod +x gradlew
-      - name: Build the play and direct flavors
-        working-directory: android
-        run: ./gradlew assemble --no-daemon --console=plain
-      - name: Lint the play and direct release builds
-        working-directory: android
-        run: ./gradlew lintPlayRelease lintDirectRelease --no-daemon --console=plain
-      - name: Check that the play build carries no matchmaker code
-        working-directory: android
-        shell: bash
+      - name: Keep the file times of unchanged files
+        working-directory: /
         run: |
-          status=0
-          for apk in app/build/outputs/apk/play/*/*.apk; do
-            work="$RUNNER_TEMP/$(basename "$apk" .apk)"
-            rm -rf "$work"
-            mkdir -p "$work"
-            unzip -o -q "$apk" -d "$work"
-            for term in Matchmaker RobloxLogin SignInActivity Reroute gamejoin ROBLOSECURITY; do
-              if grep -qa "$term" "$work"/classes*.dex 2>/dev/null; then
-                echo "$(basename "$apk") contains $term in its dex"
-                status=1
-              fi
-            done
-            if grep -qai matchmak "$work/resources.arsc" 2>/dev/null; then
-              echo "$(basename "$apk") contains matchmak in resources.arsc"
-              status=1
-            fi
-            if [ -n "$(find "$work/res" -iname '*matchmak*' 2>/dev/null)" ]; then
-              echo "$(basename "$apk") ships a matchmaker resource"
-              status=1
-            fi
-          done
-          exit "$status"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+          git config --global core.checkStat minimal
+          git config --global core.trustctime false
+      - name: Start from the last good build
+        id: last
+        if: github.event_name != 'schedule' && github.run_attempt == 1
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          name: android
-          path: android/app/build/outputs/apk/**/*.apk
+          path: &build |
+            .
+            ~/.gradle
+            ~/.cargo/registry
+          key: android-${{ github.run_id }}
+          restore-keys: android-
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          clean: false
+          persist-credentials: false
+      - name: Build and lint both apps
+        run: ./gradlew assembleDebug lintPlayDebug lintDirectDebug --build-cache --configuration-cache --console=plain
+      - name: Check that the play app has no matchmaker code
+        run: bash ../.github/scripts/check-play-app.sh app/build/outputs/apk/play/debug/*.apk
+      - name: Drop the Rust files the next checks do not need
+        if: &save github.ref == 'refs/heads/main' && steps.last.outputs.cache-matched-key == ''
+        run: rm -rf app/build/rust/target
+      - name: Save this build for the next checks
+        if: *save
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: *build
+          key: android-${{ github.run_id }}
+      - name: Build and lint the release apps
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          ./gradlew assembleRelease lintPlayRelease lintDirectRelease --console=plain
+          bash ../.github/scripts/check-play-app.sh app/build/outputs/apk/play/release/*.apk
