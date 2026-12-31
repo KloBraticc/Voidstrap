@@ -171,6 +171,7 @@ internal static partial class WindowAudit
         AuditOwnedDialogs();
         AuditDownloadBindings();
         AuditLogRegressions();
+        AuditAutoTranslate();
         AuditModReload();
         AuditModMedia();
         AuditLinuxWindowModes();
