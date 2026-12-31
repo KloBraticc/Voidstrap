@@ -25,7 +25,6 @@
 		<ProGpuWpfUsePortableWinFormsCompat>false</ProGpuWpfUsePortableWinFormsCompat>
 		<ProGpuWpfUseLibreWinForms>false</ProGpuWpfUseLibreWinForms>
 		<NoWarn>$(NoWarn);CS8305</NoWarn>
-		<BuildNativeLibraries Condition="'$(BuildNativeLibraries)' == '' And '$(DesignTimeBuild)' != 'true' And '$(VoidstrapCheck)' != 'true'">true</BuildNativeLibraries>
 		<VoidstrapElfRid Condition="$(RuntimeIdentifier.StartsWith('linux')) Or $(RuntimeIdentifier.StartsWith('freebsd'))">true</VoidstrapElfRid>
 	</PropertyGroup>
 
