@@ -6267,6 +6267,36 @@ Error: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Trimmed clip saved</value>
   </data>
+  <data name="Ui.Clipper.PreviewLoading" xml:space="preserve">
+    <value>Loading preview</value>
+  </data>
+  <data name="Ui.Clipper.PreviewUnavailable" xml:space="preserve">
+    <value>Preview unavailable</value>
+  </data>
+  <data name="Ui.Clipper.PreviewAt" xml:space="preserve">
+    <value>Preview at {0}</value>
+  </data>
+  <data name="Ui.Clipper.PreviewLabel" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Drag the handles to trim. Drag the highlighted range to move it, or click the timeline to preview. Arrow keys fine tune a selected handle.</value>
+  </data>
+  <data name="Ui.Clipper.TrimStart" xml:space="preserve">
+    <value>Trim start</value>
+  </data>
+  <data name="Ui.Clipper.TrimEnd" xml:space="preserve">
+    <value>Trim end</value>
+  </data>
+  <data name="Ui.Clipper.Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Ui.Clipper.End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Selected length</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

@@ -27,6 +27,7 @@ public partial class SessionClipperPanel : Window
     {
         DataContext = _settings;
         InitializeComponent();
+        InitializePreview();
         InlineSettings.DataContext = ClipperSettingsViewModel.Instance;
         InlineSettings.KeybindRequested += KeybindButton_Click;
         _ = ClipperSettingsViewModel.Instance.ReloadAsync();
@@ -45,9 +46,11 @@ public partial class SessionClipperPanel : Window
         ClipperService.ClipSaved -= OnClipSaved;
         _timer.Stop();
         _timer.Tick -= OnTick;
+        CloseCutter();
+        _preview?.Dispose();
+        _preview = null;
         _closing.Cancel();
         _closing.Dispose();
-        CloseCutter();
     }
 
     private void OnTick(object? sender, EventArgs e) => UpdateStatus();
@@ -55,11 +58,14 @@ public partial class SessionClipperPanel : Window
     private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         _timer.IsEnabled = TitleScrollHost.IsVisible;
+        _preview?.SetVisible(TitleScrollHost.IsVisible);
         if (!TitleScrollHost.IsVisible)
             return;
         _settings.Refresh();
         UpdateStatus();
         _ = RefreshClipsAsync();
+        if (_cut != null)
+            ShowCut();
     }
 
     private void OnStateChanged() =>

@@ -1,5 +1,4 @@
 using System.Windows;
-using System.Windows.Media;
 using Voidstrap.Integrations.Clipper;
 using Voidstrap.UI.ViewModels.ContextMenu;
 
@@ -8,8 +7,6 @@ namespace Voidstrap.UI.Elements.Overlay;
 public partial class SessionClipperPanel
 {
     private const long ReplayLengthMs = 10000;
-
-    private const long MarkedLengthMs = 5000;
 
     private List<ClipItemViewModel> _items = [];
 
@@ -22,8 +19,6 @@ public partial class SessionClipperPanel
     private long _cutStartMs;
 
     private long _cutEndMs;
-
-    private bool _loadingFrame;
 
     private async Task RefreshClipsAsync()
     {
@@ -85,8 +80,6 @@ public partial class SessionClipperPanel
     private void OpenCutter(SavedClipInfo clip, bool replay)
     {
         CloseCutter();
-        CutPosition.Maximum = clip.DurationMs;
-        CutPosition.Value = replay ? clip.DurationMs : 0;
         _cut = clip;
         _cutsReplay = replay;
         _cutStartMs = replay ? Math.Max(0, clip.DurationMs - ReplayLengthMs) : 0;
@@ -97,45 +90,38 @@ public partial class SessionClipperPanel
         ReplaceButton.Visibility = SaveCopyButton.Visibility;
         CutCard.Visibility = Visibility.Visible;
         CutCard.BringIntoView();
+        CutTimeline.Configure(
+            clip.DurationMs,
+            _cutStartMs,
+            _cutEndMs,
+            replay ? clip.DurationMs : 0,
+            ClipItemViewModel.ShortestClipMs
+        );
+        _preview?.SetVisible(TitleScrollHost.IsVisible);
+        _preview?.Begin(clip);
         ShowCut();
     }
 
     private void CloseCutter()
     {
+        _preview?.End();
         if (_cut == null)
             return;
         _cut = null;
-        CutPicture.Source = null;
         CutCard.Visibility = Visibility.Collapsed;
         if (_cutsReplay)
             ClipLibrary.DiscardRewind();
+        _cutsReplay = false;
     }
 
     private void CloseCutter_Click(object sender, RoutedEventArgs e) => CloseCutter();
 
-    private void CutPosition_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e) => ShowCut();
-
-    private void CutStep_Click(object sender, RoutedEventArgs e)
+    private void CutTimeline_Changed(object? sender, EventArgs e)
     {
-        if (sender is FrameworkElement { Tag: string step })
-            CutPosition.Value += int.Parse(step, CultureInfo.InvariantCulture);
-    }
-
-    private void MarkStart_Click(object sender, RoutedEventArgs e)
-    {
-        if (_cut is not { } clip)
+        if (_cut == null)
             return;
-        _cutStartMs = Math.Min((long)CutPosition.Value, clip.DurationMs - ClipItemViewModel.ShortestClipMs);
-        if (_cutEndMs < _cutStartMs + ClipItemViewModel.ShortestClipMs)
-            _cutEndMs = Math.Min(clip.DurationMs, _cutStartMs + MarkedLengthMs);
-        ShowCut();
-    }
-
-    private void MarkEnd_Click(object sender, RoutedEventArgs e)
-    {
-        _cutEndMs = Math.Max((long)CutPosition.Value, ClipItemViewModel.ShortestClipMs);
-        if (_cutStartMs > _cutEndMs - ClipItemViewModel.ShortestClipMs)
-            _cutStartMs = Math.Max(0, _cutEndMs - MarkedLengthMs);
+        _cutStartMs = CutTimeline.SelectionStartMs;
+        _cutEndMs = CutTimeline.SelectionEndMs;
         ShowCut();
     }
 
@@ -143,32 +129,14 @@ public partial class SessionClipperPanel
     {
         if (_cut is not { } clip)
             return;
-        long position = (long)CutPosition.Value;
-        CutRange.Text = Join($"{Moment(_cutStartMs)} : {Moment(_cutEndMs)}", Seconds(_cutEndMs - _cutStartMs) + "s");
+        long position = Math.Clamp(CutTimeline.PreviewPositionMs, 0, clip.DurationMs);
+        CutStartTime.Text = Moment(_cutStartMs);
+        CutEndTime.Text = Moment(_cutEndMs);
+        CutLength.Text = string.Format(Strings.Ui_Clipper_Seconds, Seconds(_cutEndMs - _cutStartMs));
         CutTime.Text = _cutsReplay
             ? string.Format(Strings.Ui_Clipper_SecondsAgo, Seconds(clip.DurationMs - position))
             : Moment(position);
-        if (!_loadingFrame)
-            _ = LoadFramesAsync();
-    }
-
-    private async Task LoadFramesAsync()
-    {
-        _loadingFrame = true;
-        try
-        {
-            SavedClipInfo? shown = null;
-            long shownMs = 0;
-            while (_cut is { } clip && (clip != shown || shownMs != (long)CutPosition.Value))
-            {
-                (shown, shownMs) = (clip, (long)CutPosition.Value);
-                ImageSource? picture = await ClipLibrary.FrameAsync(clip, shownMs, _closing.SafeToken());
-                if (picture != null && clip == _cut)
-                    CutPicture.Source = picture;
-            }
-        }
-        catch (OperationCanceledException) { }
-        _loadingFrame = false;
+        _preview?.Request(clip, position);
     }
 
     private async void SaveReplay_Click(object sender, RoutedEventArgs e)
