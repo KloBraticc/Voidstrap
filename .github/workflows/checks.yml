@@ -1,0 +1,87 @@
+name: Checks
+
+on:
+  pull_request:
+    paths: &paths
+      - "src/**"
+      - "!src/VirtualDisplay/**"
+      - "external/**"
+      - "build/*"
+      - "Directory.*"
+      - "global.json"
+      - ".github/workflows/checks.yml"
+  push:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: "10 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+  DOTNET_TC_CallCountingDelayMs: 0
+  DOTNET_TieredPGO: 0
+
+jobs:
+  app:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Windows
+            only: Windows
+          - app: Linux and macOS
+            only: Linux
+    steps:
+      - name: Keep the file times of unchanged files
+        run: |
+          git config --global core.checkStat minimal
+          git config --global core.trustctime false
+      - name: Load the .NET SDK from disk while the next steps download
+        run: |
+          dotnet="$(dirname "$(readlink --canonicalize "$(command -v dotnet)")")"
+          newest() { ls --directory "$dotnet/$1"/* | sort --version-sort | tail --lines 1; }
+          nohup find "$(newest sdk)" "$(newest shared/Microsoft.NETCore.App)" -maxdepth 3 -name "*.dll" -exec cat {} + > /dev/null 2>&1 &
+      - name: Start from the last good build
+        id: last
+        if: github.event_name != 'schedule' && github.run_attempt == 1
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: &build |
+            .
+            ~/.nuget/packages
+          key: checks-${{ matrix.app }}-${{ github.run_id }}
+          restore-keys: checks-${{ matrix.app }}-
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          clean: false
+          submodules: true
+          persist-credentials: false
+      - name: Check the code
+        run: |
+          echo "::add-matcher::.github/errors.json"
+          dotnet build build/Check.proj -p:Only=${{ matrix.only }}
+      - name: Say how to see the same errors locally
+        if: failure()
+        run: echo 'Run `dotnet build build/Check.proj -p:Only=${{ matrix.only }}` on your computer to see the same errors.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Drop the package archives, they are already unpacked
+        if: &save github.ref == 'refs/heads/main' && steps.last.outputs.cache-matched-key == ''
+        run: find ~/.nuget/packages -name "*.nupkg" -delete
+      - name: Save this build for the next checks
+        if: *save
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: *build
+          key: checks-${{ matrix.app }}-${{ github.run_id }}

@@ -622,12 +622,12 @@ The [LICENSES](LICENSES) folder holds the GPL 3.0 license for Voidstrap's own co
 [shield-repo-stars]:      https://img.shields.io/github/stars/KloBraticc/Voidstrap?color=ffd700
 [shield-discord-server]:  https://img.shields.io/discord/1327967202015580223?logo=discord&logoColor=white&label=Discord&color=4d3dff
 [shield-crowdin-localized]: https://badges.crowdin.net/voidstrap/localized.svg
-[shield-actions-build]:   https://img.shields.io/github/actions/workflow/status/KloBraticc/Voidstrap/desktop.yml?branch=main&label=builds
+[shield-actions-build]:   https://img.shields.io/github/actions/workflow/status/KloBraticc/Voidstrap/checks.yml?branch=main&label=checks
 
 [repo-releases]:          https://github.com/KloBraticc/Voidstrap/releases
 [repo-latest]:            https://github.com/KloBraticc/Voidstrap/releases/latest
 [repo-stargazers]:        https://github.com/KloBraticc/Voidstrap/stargazers
-[repo-actions]:           https://github.com/KloBraticc/Voidstrap/actions/workflows/desktop.yml
+[repo-actions]:           https://github.com/KloBraticc/Voidstrap/actions/workflows/checks.yml
 [crowdin-project]:        https://crowdin.com/project/voidstrap
 [discord-invite]:         https://discord.gg/dfA9PdWgcV
 

@@ -1,0 +1,76 @@
+name: Native code
+
+on:
+  pull_request:
+    paths: &paths
+      - "native/**"
+      - "src/VirtualDisplay/**"
+      - "external/virtualdisplay/**"
+      - "build/Packaging/build-*.sh"
+      - ".github/workflows/native.yml"
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - &code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            build/Packaging
+            external/virtualdisplay
+            src/VirtualDisplay
+      - name: Check every crate for Windows, Linux and macOS
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/rust
+        run: |
+          rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin
+          for crate in voidclip voidimage voidlog voidmouse voidpkg voidrpc voidstate; do
+            for target in x86_64-pc-windows-msvc x86_64-unknown-linux-gnu aarch64-apple-darwin; do
+              echo "Checking $crate for $target"
+              cargo check --quiet --locked --manifest-path "native/$crate/Cargo.toml" --target "$target"
+            done
+          done
+      - name: Run the tests
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/rust
+        run: |
+          for crate in voidclip voidlog voidpkg voidrpc voidstate; do
+            cargo test --quiet --locked --manifest-path "native/$crate/Cargo.toml"
+          done
+      - name: Compare the prebuilt macOS display helper with its sources
+        run: |
+          git submodule update --init --depth 1 src/VirtualDisplay/virtualdisplay
+          sha256sum --check external/virtualdisplay/SOURCES.sha256
+
+  layers:
+    name: Linux game layers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *code
+      - name: Install the Vulkan and X11 headers
+        run: |
+          packages="libvulkan-dev libx11-dev libxi-dev"
+          sudo apt-get install --yes --no-install-recommends $packages || { sudo apt-get update; sudo apt-get install --yes --no-install-recommends $packages; }
+      - name: Build the layers
+        run: |
+          for layer in voidlayer rishade-layer reshade-overlay; do
+            bash "build/Packaging/build-$layer.sh" linux-x64 "layers/$layer.so"
+            test -s "layers/$layer.so"
+          done

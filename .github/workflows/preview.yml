@@ -1,0 +1,38 @@
+name: Preview
+
+on:
+  pull_request:
+    paths: &paths
+      - "src/Voidstrap.Desktop*/**"
+      - "src/Voidstrap.Platform.Windows/**"
+      - "build/Packaging/**/*.cs"
+      - "build/Packaging/**/*.csproj"
+      - ".github/workflows/preview.yml"
+  push:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Avalonia preview and packaging tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Check the code
+        run: |
+          echo "::add-matcher::.github/errors.json"
+          dotnet build build/Check.proj -p:Only=Extras

@@ -1,0 +1,182 @@
+name: Packages
+
+on:
+  schedule:
+    - cron: "40 5 * * *"
+  pull_request:
+    paths:
+      - "build/Packaging/**"
+      - "publish-all.ps1"
+      - "src/Voidstrap.Cross/*.targets"
+      - ".github/workflows/packages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - &code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Publish the app
+        run: dotnet publish src/Voidstrap.App/Voidstrap.csproj --configuration Release --output windows -warnaserror
+      - name: Test the Rust helpers
+        shell: bash
+        run: |
+          for crate in voidclip voidlog voidpkg voidrpc voidstate; do
+            (cd "native/$crate" && cargo test --quiet --locked --target x86_64-pc-windows-msvc)
+          done
+      - name: Build the launcher
+        shell: bash
+        working-directory: native/voidlauncher
+        run: VOIDSTRAP_LAUNCHER_PAYLOAD="$GITHUB_WORKSPACE/windows/Voidstrap.exe" cargo build --release --locked --target x86_64-pc-windows-msvc
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: windows
+          path: windows
+          retention-days: 3
+
+  linux:
+    name: Linux (${{ matrix.rid }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: linux-x64, runner: ubuntu-latest, formats: deb rpm arch appimage }
+          - { rid: linux-arm64, runner: ubuntu-26.04-arm, formats: deb rpm arch appimage }
+          - { rid: linux-musl-x64, runner: ubuntu-latest }
+          - { rid: linux-musl-arm64, runner: ubuntu-26.04-arm }
+    steps:
+      - *code
+      - name: Install the build tools
+        run: |
+          bash .github/scripts/retry.sh sudo apt-get update
+          bash .github/scripts/retry.sh sudo apt-get install --yes --no-install-recommends desktop-file-utils libarchive-tools libvulkan-dev libx11-dev libxi-dev rpm
+      - name: Get appimagetool
+        if: contains(matrix.formats, 'appimage')
+        run: |
+          case "$(uname -m)" in
+            x86_64) sum=ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0 ;;
+            aarch64) sum=f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158 ;;
+          esac
+          tool="$RUNNER_TEMP/appimagetool"
+          curl --fail --location --silent --show-error --retry 5 --output "$tool" "https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-$(uname -m).AppImage"
+          echo "$sum  $tool" | sha256sum --check
+          chmod 755 "$tool"
+          echo "APPIMAGETOOL=$tool" >> "$GITHUB_ENV"
+      - name: Build the app and its archive
+        run: |
+          bash build/Packaging/Linux/package.sh ${{ matrix.rid }} "" tar packages
+          tar --extract --gzip --file packages/*.tar.gz --directory "$RUNNER_TEMP"
+          for library in libvoidimage libvoidclip libvoidrpc libvoidlog libvoidstate; do
+            grep --quiet --text "$library.so" "$RUNNER_TEMP/Voidstrap/Voidstrap" || { echo "$library.so is missing from the app"; exit 1; }
+          done
+      - name: Build the packages
+        if: matrix.formats
+        run: |
+          for format in ${{ matrix.formats }}; do
+            bash build/Packaging/Linux/package.sh ${{ matrix.rid }} "" "$format" packages "$RUNNER_TEMP/Voidstrap/Voidstrap"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.rid }}
+          path: packages
+          retention-days: 3
+      - name: Install on Debian
+        if: matrix.rid == 'linux-x64'
+        run: |
+          bash .github/scripts/retry.sh docker run --rm --volume "$PWD/packages:/packages:ro" debian:stable bash -euc '
+            apt-get update
+            apt-get install --yes --no-install-recommends /packages/*.deb
+            test "$(readlink -f /usr/bin/voidstrap)" = /usr/lib/voidstrap/Voidstrap'
+      - name: Install on Fedora
+        if: matrix.rid == 'linux-x64'
+        run: |
+          bash .github/scripts/retry.sh docker run --rm --volume "$PWD/packages:/packages:ro" fedora:latest bash -euc '
+            dnf install --assumeyes --setopt=install_weak_deps=False /packages/*.rpm
+            rpm --verify voidstrap
+            test "$(readlink -f /usr/bin/voidstrap)" = /usr/lib64/voidstrap/Voidstrap'
+      - name: Install on openSUSE
+        if: matrix.rid == 'linux-x64'
+        run: |
+          bash .github/scripts/retry.sh docker run --rm --volume "$PWD/packages:/packages:ro" opensuse/tumbleweed:latest bash -euc '
+            zypper --non-interactive install --no-recommends --allow-unsigned-rpm /packages/*.rpm
+            rpm --verify voidstrap
+            test "$(readlink -f /usr/bin/voidstrap)" = /usr/lib64/voidstrap/Voidstrap'
+      - name: Install on Arch Linux
+        if: matrix.rid == 'linux-x64'
+        run: |
+          bash .github/scripts/retry.sh docker run --rm --volume "$PWD/packages:/packages:ro" archlinux:base bash -euc '
+            pacman --upgrade --noconfirm --nodeps --nodeps /packages/*.pkg.tar.zst
+            pacman --query --check --check voidstrap-bin
+            test "$(readlink -f /usr/bin/voidstrap)" = /usr/lib/voidstrap/Voidstrap'
+      - name: Write the AUR recipe
+        if: matrix.rid == 'linux-x64'
+        run: |
+          sum=0000000000000000000000000000000000000000000000000000000000000000
+          bash build/Packaging/Arch/pkgbuild.sh "" aur "$sum" "$sum"
+          bash -n aur/PKGBUILD
+
+  macos-images:
+    name: macOS disk images
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - *code
+      - run: bash .github/scripts/retry.sh sudo apt-get install --yes --no-install-recommends genisoimage
+      - run: pwsh -NoProfile -File publish-all.ps1 -Only osx-arm64,osx-x64 -SkipSolutionBuild -NoPause
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: macos
+          path: PublishedBuilds/macOS
+          retention-days: 3
+
+  macos:
+    name: macOS (${{ matrix.rid }})
+    needs: macos-images
+    if: github.event_name != 'pull_request'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: osx-arm64, runner: macos-15, arch: arm64 }
+          - { rid: osx-x64, runner: macos-15-intel, arch: x86_64 }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: macos
+      - name: Check the disk image
+        run: |
+          mkdir image
+          hdiutil attach -readonly -nobrowse -mountpoint image "Voidstrap-${{ matrix.rid }}.dmg"
+          ditto image/Voidstrap.app Voidstrap.app
+          hdiutil detach image
+          plutil -lint Voidstrap.app/Contents/Info.plist
+          codesign --verify --deep --strict --verbose=2 Voidstrap.app
+          codesign --display --entitlements - --xml Voidstrap.app | grep --quiet com.apple.security.cs.allow-jit
+          for program in Voidstrap voidstrap-virtualdisplay; do
+            lipo "Voidstrap.app/Contents/MacOS/$program" -verify_arch ${{ matrix.arch }}
+          done
+      - name: Run the self test of the app
+        timeout-minutes: 15
+        env:
+          VOIDSTRAP_AUDIT_ONLY: AuditImaging,AuditLaunchAccountSelector,AuditMacKeyboard,AuditMacMods,AuditMacOverlayWindow
+        run: Voidstrap.app/Contents/MacOS/Voidstrap -windowaudit
+      - name: Show the results
+        if: always()
+        run: grep --no-filename --fixed-strings "[WindowAudit]" ~/Library/Logs/Voidstrap/*.log
