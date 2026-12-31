@@ -2896,6 +2896,15 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>چالو + لامحدود</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>فريم جو هدف</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>في سيڪنڊ ڪيترن فريمن جو هدف رکڻو آهي.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>اسڪرين ريفريش ريٽ</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ٺاهيل فريم ڏيکاريو</value>
   </data>

@@ -3100,6 +3100,15 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Ligado + Ilimitado</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Meta de quadros</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Quantos quadros por segundo alcançar.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Taxa de atualização da tela</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostrar quadros gerados</value>
   </data>

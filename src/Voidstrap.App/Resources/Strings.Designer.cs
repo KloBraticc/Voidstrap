@@ -1044,6 +1044,12 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_FrameGeneration_Unlimited => ResourceManager.GetString("Ui.Mods.FrameGeneration.Unlimited", resourceCulture);
 
+        public static string Ui_Mods_FrameGeneration_Target => ResourceManager.GetString("Ui.Mods.FrameGeneration.Target", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_Target_Description => ResourceManager.GetString("Ui.Mods.FrameGeneration.Target.Description", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_Target_Screen => ResourceManager.GetString("Ui.Mods.FrameGeneration.Target.Screen", resourceCulture);
+
         public static string Ui_Mods_ShowGeneratedFrames => ResourceManager.GetString("Ui.Mods.ShowGeneratedFrames", resourceCulture);
 
         public static string Ui_Mods_DisplaysHowManyFramesAreBeing => ResourceManager.GetString("Ui.Mods.DisplaysHowManyFramesAreBeing", resourceCulture);

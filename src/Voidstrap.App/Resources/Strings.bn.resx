@@ -2896,6 +2896,15 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>চালু + সীমাহীন</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ফ্রেমের লক্ষ্য</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>প্রতি সেকেন্ডে কতগুলি ফ্রেম লক্ষ্য করা হবে।</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>স্ক্রিনের রিফ্রেশ রেট</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>উত্পন্ন ফ্রেম দেখান</value>
   </data>

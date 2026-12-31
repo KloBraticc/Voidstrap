@@ -3148,6 +3148,15 @@
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>روشن + نامحدود</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>هدف فریم</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>چند فریم در ثانیه هدف باشد.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>نرخ تازه‌سازی صفحه</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>نمایش فریم‌های تولیدشده</value>
   </data>

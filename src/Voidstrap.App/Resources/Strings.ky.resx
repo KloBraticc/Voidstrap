@@ -2896,6 +2896,15 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Күйүк + Чексиз</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Кадр максаты</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Секундасына канча кадрга жетүү керек.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Экрандын жаңыртуу жыштыгы</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Түзүлгөн кадрларды көрсөтүү</value>
   </data>

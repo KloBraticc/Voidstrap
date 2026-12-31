@@ -2896,6 +2896,15 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>אָנגעשאַלטן + אומבאַגרענעצט</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ראַם ציל</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>ווי פילע ראָמען אַ סעקונדע צו דערגרייכן.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>עקראַן דערפרישונג קורס</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ווייַזן דזשענערייטאַד ראָמען</value>
   </data>

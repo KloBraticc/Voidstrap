@@ -2896,6 +2896,15 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Aktiv + Limitsiz</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Çərçivə hədəfi</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Saniyədə neçə çərçivəyə çatmaq lazımdır.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ekranın yenilənmə tezliyi</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaradılmış çərçivələri göstərin</value>
   </data>

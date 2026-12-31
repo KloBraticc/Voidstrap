@@ -2896,6 +2896,15 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Қосулы + Шексіз</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Кадр мақсаты</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Секундына қанша кадрға жету керек.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Экранды жаңарту жиілігі</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Жасалған кадрларды көрсету</value>
   </data>

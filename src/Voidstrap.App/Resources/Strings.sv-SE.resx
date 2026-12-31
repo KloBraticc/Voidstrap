@@ -3078,6 +3078,15 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>På + Obegränsat</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Mål för bildrutor</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Hur många bildrutor per sekund som ska nås.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Skärmens uppdateringsfrekvens</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Visa genererade bildrutor</value>
   </data>

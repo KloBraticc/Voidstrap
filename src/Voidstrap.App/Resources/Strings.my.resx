@@ -2896,6 +2896,15 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ဖွင့် + အကန့်အသတ်မဲ့</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ဖရိမ် ပစ်မှတ်</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>တစ်စက္ကန့်လျှင် ဖရိမ်မည်မျှ ရည်မှန်းမည်နည်း။</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>မျက်နှာပြင် ပြန်လည်ဆန်းသစ်နှုန်း</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ထုတ်လုပ်ထားသောဘောင်များကိုပြသပါ။</value>
   </data>

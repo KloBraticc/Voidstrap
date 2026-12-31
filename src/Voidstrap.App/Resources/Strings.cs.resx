@@ -3103,6 +3103,15 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Zapnuto + Neomezeně</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Cílový počet snímků</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Kolika snímků za sekundu se má dosáhnout.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Obnovovací frekvence obrazovky</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Zobrazit generované snímky</value>
   </data>

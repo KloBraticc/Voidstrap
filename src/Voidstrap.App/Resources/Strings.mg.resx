@@ -2896,6 +2896,15 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Mandeha + Tsy misy fetra</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Tanjona isan'ny sary</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Sary firy isan-tsegondra no tratrarina.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Tahan'ny famelombelomana ny efijery</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Asehoy ireo frame novokarina</value>
   </data>

@@ -2896,6 +2896,15 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Ivuliwe + Akukho mda</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Ithagethi yezakhelo</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Zingaphi izakhelo ngomzuzwana ekujoliswe kuzo.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Isantya sokuhlaziya isikrini</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Bonisa izakhelo ezenziweyo</value>
   </data>

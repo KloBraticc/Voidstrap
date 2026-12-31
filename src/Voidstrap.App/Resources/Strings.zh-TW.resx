@@ -3112,6 +3112,15 @@
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>開 + 無限</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>目標影格率</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>希望達到的每秒影格數。</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>螢幕更新率</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>顯示生成的影格</value>
   </data>

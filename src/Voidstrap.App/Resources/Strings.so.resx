@@ -2896,6 +2896,15 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Shidan + Aan xad lahayn</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Bartilmaameedka fareemka</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Immisa fareem ilbiriqsikii la gaarayo.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Heerka cusboonaysiinta shaashadda</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Tus xayndaabyo la sameeyay</value>
   </data>

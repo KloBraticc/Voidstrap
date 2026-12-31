@@ -2896,6 +2896,15 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Birakora + Nta mupaka</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Intego ya frame</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Umubare wa frame ku isegonda ushaka kugeraho.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Umuvuduko wo kuvugurura ecran</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Erekana amakadiri yakozwe</value>
   </data>

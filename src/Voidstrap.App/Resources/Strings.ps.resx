@@ -2896,6 +2896,15 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>چالان + لامحدود</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>د چوکاټونو هدف</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>په ثانیه کې څو چوکاټونو ته رسېدل پکار دي.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>د سکرین د تازه کولو کچه</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تولید شوي چوکاټونه وښایاست</value>
   </data>

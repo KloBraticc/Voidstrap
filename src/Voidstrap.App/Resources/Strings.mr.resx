@@ -2896,6 +2896,15 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>चालू + अमर्यादित</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>फ्रेम लक्ष्य</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>प्रति सेकंद किती फ्रेम्सचे लक्ष्य ठेवायचे.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>स्क्रीन रिफ्रेश रेट</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>व्युत्पन्न केलेल्या फ्रेम्स दाखवा</value>
   </data>

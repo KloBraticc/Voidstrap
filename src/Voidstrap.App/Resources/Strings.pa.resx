@@ -2896,6 +2896,15 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ਚਾਲੂ + ਅਸੀਮਤ</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ਫਰੇਮ ਟੀਚਾ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>ਪ੍ਰਤੀ ਸਕਿੰਟ ਕਿੰਨੇ ਫਰੇਮਾਂ ਦਾ ਟੀਚਾ ਰੱਖਣਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>ਸਕ੍ਰੀਨ ਰਿਫ੍ਰੈਸ਼ ਦਰ</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ਤਿਆਰ ਕੀਤੇ ਫਰੇਮ ਦਿਖਾਓ</value>
   </data>

@@ -2896,6 +2896,15 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ක්‍රියාත්මකයි + අසීමිතයි</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>රාමු ඉලක්කය</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>තත්පරයකට රාමු කීයක් ඉලක්ක කළ යුතුද.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>තිරයේ නැවුම් කිරීමේ අනුපාතය</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ජනනය කළ රාමු පෙන්වන්න</value>
   </data>

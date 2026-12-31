@@ -2896,6 +2896,15 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ஆன் + வரம்பற்றது</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>பிரேம் இலக்கு</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>வினாடிக்கு எத்தனை பிரேம்களை இலக்காகக் கொள்ள வேண்டும்.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>திரை புதுப்பிப்பு வீதம்</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>உருவாக்கப்பட்ட பிரேம்களைக் காட்டு</value>
   </data>

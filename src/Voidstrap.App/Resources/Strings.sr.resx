@@ -2896,6 +2896,15 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Укључено + Неограничено</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Циљни број оквира</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Колико оквира у секунди треба достићи.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Брзина освежавања екрана</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Прикажи генерисане оквире</value>
   </data>

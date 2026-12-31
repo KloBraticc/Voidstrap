@@ -3124,6 +3124,15 @@
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Увімк. + Без обмежень</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Цільова частота кадрів</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Скільки кадрів на секунду потрібно досягти.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Частота оновлення екрана</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Показувати згенеровані кадри</value>
   </data>

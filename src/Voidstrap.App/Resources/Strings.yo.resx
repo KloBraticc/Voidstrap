@@ -2896,6 +2896,15 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Tan-an + Kolopin</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Ibi-afẹde fireemu</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Iye fireemu ní ìṣẹ́jú-àáyá kan tí a fẹ́ dé.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ìwọ̀n ìsọdọ̀tun iboju</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ṣe afihan awọn fireemu ti ipilẹṣẹ</value>
   </data>

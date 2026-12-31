@@ -2896,6 +2896,15 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Activat + Il·limitat</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Objectiu de fotogrames</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Quants fotogrames per segon s'han d'assolir.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Freqüència de refresc de la pantalla</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostra els fotogrames generats</value>
   </data>

@@ -2896,6 +2896,15 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ఆన్ + అపరిమితం</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ఫ్రేమ్ లక్ష్యం</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>సెకనుకు ఎన్ని ఫ్రేమ్‌లు లక్ష్యంగా ఉండాలి.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>స్క్రీన్ రిఫ్రెష్ రేటు</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>రూపొందించిన ఫ్రేమ్లను చూపండి</value>
   </data>

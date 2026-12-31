@@ -2896,6 +2896,15 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Укл + Без абмежаванняў</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Мэта па кадрах</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Колькі кадраў у секунду трэба дасягнуць.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Частата абнаўлення экрана</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Паказаць згенераваныя кадры</value>
   </data>

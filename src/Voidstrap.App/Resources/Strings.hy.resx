@@ -2896,6 +2896,15 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Միացված + Անսահմանափակ</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Շրջանակների նպատակ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Վայրկյանում քանի շրջանակի պետք է հասնել:</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Էկրանի թարմացման հաճախականություն</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ցույց տալ ստեղծված շրջանակները</value>
   </data>

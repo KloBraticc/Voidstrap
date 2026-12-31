@@ -3106,6 +3106,15 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Activado + Ilimitado</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Objetivo de fotogramas</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Cuántos fotogramas por segundo se quieren alcanzar.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Frecuencia de actualización de la pantalla</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostrar fotogramas generados</value>
   </data>

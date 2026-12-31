@@ -2896,6 +2896,15 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ჩართული + შეუზღუდავი</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ფრეიმების მიზანი</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>რამდენ ფრეიმს უნდა მიაღწიოს წამში.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>ეკრანის განახლების სიხშირე</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>გენერირებული ჩარჩოების ჩვენება</value>
   </data>

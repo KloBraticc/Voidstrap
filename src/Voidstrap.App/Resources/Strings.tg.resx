@@ -2896,6 +2896,15 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Фаъол + Бемаҳдуд</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Ҳадафи чорчӯбаҳо</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Дар як сония ба чанд чорчӯба расидан лозим аст.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Басомади навсозии экран</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Чорчӯбҳои тавлидшударо нишон диҳед</value>
   </data>

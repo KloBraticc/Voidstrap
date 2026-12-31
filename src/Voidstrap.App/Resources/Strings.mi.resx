@@ -2895,6 +2895,15 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Kā + Mutunga kore</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Whāinga papa</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>E hia ngā papa ia hēkona hei whāinga.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Auau whakahou mata</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Whakaatuhia nga papa i hangaia</value>
   </data>

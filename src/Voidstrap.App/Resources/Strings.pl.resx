@@ -3115,6 +3115,15 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Włączone + Bez limitu</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Docelowa liczba klatek</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Ile klatek na sekundę ma być osiągane.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Częstotliwość odświeżania ekranu</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Pokaż wygenerowane klatki</value>
   </data>

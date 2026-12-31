@@ -1165,6 +1165,21 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetMode(value);
             OnPropertyChanged(nameof(FrameGenModeIndex));
             OnPropertyChanged(nameof(FrameGenOpen));
+            OnPropertyChanged(nameof(FrameGenTargetOpen));
+        }
+    }
+
+    public bool FrameGenTargetOpen => FrameGenModeIndex == 1;
+
+    public int FrameGenTargetIndex
+    {
+        get { return Voidstrap.Integrations.FrameGeneration.FrameGenSettings.TargetIndex; }
+        set
+        {
+            if (value < 0)
+                return;
+            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetTarget(value);
+            OnPropertyChanged(nameof(FrameGenTargetIndex));
         }
     }
 

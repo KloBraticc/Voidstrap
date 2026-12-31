@@ -34,6 +34,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private double _pausedUntilMs;
         private bool _beyond;
         private bool _rested;
+        private double _stepRest;
         private int _kept = Capacity;
         private double _spanMs;
 
@@ -48,6 +49,8 @@ namespace Voidstrap.Integrations.FrameGeneration
         public bool Generating { get; private set; }
 
         public bool Unlimited { get; set; }
+
+        public double PictureMs { get; set; }
 
         public double DelayMs => _delayMs;
 
@@ -65,7 +68,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public void Reset(double refreshMs)
         {
-            RefreshMs = refreshMs;
+            RefreshMs = PictureMs = refreshMs;
             _refreshTimeMs = refreshMs * 120;
             _refreshCount = 120;
             _switchSinceMs = 0;
@@ -171,7 +174,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public bool UpdateMode(double nowMs)
         {
-            double share = _intervalCount >= 8 ? RefreshMs / IntervalMs : double.PositiveInfinity;
+            double share = _intervalCount >= 8 ? Math.Max(RefreshMs, PictureMs) / IntervalMs : double.PositiveInfinity;
             double most = Unlimited ? double.MaxValue : Generating && !_beyond ? StopShare : StartShare;
             bool wanted = share < most && IntervalMs < LongestIntervalMs * (Generating ? 1.2 : 1) && (Generating || nowMs >= _pausedUntilMs);
             if (wanted == Generating)
@@ -188,6 +191,10 @@ namespace Voidstrap.Integrations.FrameGeneration
             _switchSinceMs = 0;
             return true;
         }
+
+        public int NextStep(int least) => Math.Min(Math.Max(least, (int)(_stepRest + PictureMs / RefreshMs + 0.01)), MostStep);
+
+        public void Took(int step) => _stepRest = Math.Clamp(_stepRest + PictureMs / RefreshMs - step, 0, 1);
 
         public bool TryPlan(int step, double leadMs, out double slotMs, out double position)
         {

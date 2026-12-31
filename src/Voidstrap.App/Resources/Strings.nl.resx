@@ -3079,6 +3079,15 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Aan + Onbeperkt</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Framedoel</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Hoeveel frames per seconde bereikt moeten worden.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Verversingssnelheid van het scherm</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Gegenereerde frames tonen</value>
   </data>

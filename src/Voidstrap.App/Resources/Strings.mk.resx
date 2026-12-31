@@ -2896,6 +2896,15 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Вклучено + Неограничено</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Цел за рамки</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Колку рамки во секунда да се достигнат.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Фреквенција на освежување на екранот</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Прикажи генерирани рамки</value>
   </data>

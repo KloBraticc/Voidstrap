@@ -3054,6 +3054,15 @@ Gib den unten angezeigten Satz genau ein, um diese Einschränkungen zu akzeptier
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>An + Unbegrenzt</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Zielbildrate</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Wie viele Bilder pro Sekunde erreicht werden sollen.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Bildwiederholrate des Bildschirms</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Generierte Bilder anzeigen</value>
   </data>

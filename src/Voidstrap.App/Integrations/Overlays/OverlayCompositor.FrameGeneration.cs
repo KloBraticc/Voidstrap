@@ -468,14 +468,16 @@ namespace Voidstrap.Integrations.Overlays
             bool started = false;
             double pairStartMs = double.NaN;
             int most = Math.Clamp(OutputPixels / (_width * _height), FewestOutputs, MostOutputs);
-            int step = Math.Min(_load.Step, _timeline.MostStep), left = _unlimited ? _moments.Burst : int.MaxValue;
+            int step, left = _unlimited ? _moments.Burst : int.MaxValue;
+            _timeline.PictureMs = _unlimited ? _timeline.RefreshMs : FrameGenSettings.PictureMs(_timeline.IntervalMs, _timeline.RefreshMs);
             while (
                 left > 0
                 && QpcMs < untilMs
                 && (_free.Count > 0 || _outputs < most)
-                && _timeline.TryPlan(step, _batches.WaitMs, out double slotMs)
+                && _timeline.TryPlan(step = _timeline.NextStep(_load.Step), _batches.WaitMs, out double slotMs)
             )
             {
+                _timeline.Took(step);
                 if (!started)
                     _batches.Begin();
                 started = true;

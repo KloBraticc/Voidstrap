@@ -3088,6 +3088,15 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Hidup + Tanpa had</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Sasaran bingkai</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Berapa bingkai sesaat yang hendak dicapai.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Kadar segar semula skrin</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Paparkan bingkai yang dijana</value>
   </data>
