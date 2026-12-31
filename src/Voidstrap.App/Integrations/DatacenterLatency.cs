@@ -21,6 +21,10 @@ public static class DatacenterLatency
 
     private static readonly TimeSpan FailureLifetime = TimeSpan.FromMinutes(3);
 
+    private const int EnoughResults = 12;
+
+    private static TaskCompletionSource _nextResult = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
     private static readonly int[] DefaultPingHosts = [3, 65];
 
     private static readonly int[] TcpPorts = [443, 80];
@@ -43,20 +47,40 @@ public static class DatacenterLatency
 
     private static int _savePending;
 
+    private static readonly SemaphoreSlim _saveGate = new(1, 1);
+
     private static string CachePath => Path.Combine(ServerFetchStore.FolderPath, "DatacenterLatency.json");
+
+    private static bool TryDescribeNetwork(string ip, out string network, out bool v6)
+    {
+        network = "";
+        v6 = false;
+        if (!IPAddress.TryParse(ip.Trim(), out IPAddress? address))
+            return false;
+        if (address.IsIPv4MappedToIPv6)
+            address = address.MapToIPv4();
+        v6 = address.AddressFamily == AddressFamily.InterNetworkV6;
+        byte[] bytes = address.GetAddressBytes();
+        if (v6)
+            Array.Clear(bytes, 8, 8);
+        network = Convert.ToHexString(SHA256.HashData(bytes));
+        return true;
+    }
+
+    public static bool IsCurrentNetwork(string ip)
+    {
+        if (!TryDescribeNetwork(ip, out string network, out bool v6))
+            return false;
+        EnsureLoaded();
+        lock (_cacheLock)
+            return string.Equals(v6 ? _network6 : _network, network, StringComparison.Ordinal);
+    }
 
     public static void UpdatePublicIp(string ip)
     {
         const string LOG_IDENT = "DatacenterLatency::UpdatePublicIp";
-        if (!IPAddress.TryParse(ip.Trim(), out IPAddress? address))
+        if (!TryDescribeNetwork(ip, out string network, out bool v6))
             return;
-        if (address.IsIPv4MappedToIPv6)
-            address = address.MapToIPv4();
-        bool v6 = address.AddressFamily == AddressFamily.InterNetworkV6;
-        byte[] bytes = address.GetAddressBytes();
-        if (v6)
-            Array.Clear(bytes, 8, 8);
-        string network = Convert.ToHexString(SHA256.HashData(bytes));
         EnsureLoaded();
         bool changed;
         lock (_cacheLock)
@@ -136,9 +160,16 @@ public static class DatacenterLatency
 
     private static async Task SaveSoonAsync()
     {
-        const string LOG_IDENT = "DatacenterLatency::SaveSoonAsync";
         await Task.Delay(SaveDelay).ConfigureAwait(false);
-        Interlocked.Exchange(ref _savePending, 0);
+        await SavePendingAsync().ConfigureAwait(false);
+    }
+
+    public static async Task SavePendingAsync()
+    {
+        const string LOG_IDENT = "DatacenterLatency::SavePendingAsync";
+        if (Interlocked.Exchange(ref _savePending, 0) == 0)
+            return;
+        await _saveGate.WaitAsync().ConfigureAwait(false);
         try
         {
             DatacenterLatencyCache cache = new DatacenterLatencyCache();
@@ -161,6 +192,10 @@ public static class DatacenterLatency
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             App.Logger.WriteLine(LOG_IDENT, "Datacenter latency results could not be saved: " + ex.Message);
+        }
+        finally
+        {
+            _saveGate.Release();
         }
     }
 
@@ -191,6 +226,21 @@ public static class DatacenterLatency
             return false;
         ms = result.Ms;
         return true;
+    }
+
+    private static bool HasEnoughResults()
+    {
+        EnsureLoaded();
+        DateTime now = DateTime.UtcNow;
+        return _results.Values.Count(result => result.Ms >= 0 && now - result.MeasuredUtc <= ResultLifetime) >= EnoughResults;
+    }
+
+    public static async Task WaitForEnoughResultsAsync(Task measuring, TimeSpan limit, CancellationToken token)
+    {
+        Task giveUp = Task.Delay(limit, token);
+        while (!HasEnoughResults() && !measuring.IsCompleted && !giveUp.IsCompleted)
+            await Task.WhenAny(measuring, giveUp, Volatile.Read(ref _nextResult).Task).ConfigureAwait(false);
+        token.ThrowIfCancellationRequested();
     }
 
     public static int BestKnownMs()
@@ -326,6 +376,7 @@ public static class DatacenterLatency
             _pingTargets[cidr] = pingIp;
             ServerFetchStore.RecordPing(cidr, pingIp, ms);
             QueueSave();
+            Interlocked.Exchange(ref _nextResult, new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously)).TrySetResult();
         }
         return ms;
     }

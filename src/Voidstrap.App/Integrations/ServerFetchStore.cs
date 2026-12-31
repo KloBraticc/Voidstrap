@@ -30,6 +30,8 @@ public static class ServerFetchStore
 
     private static bool _loaded;
 
+    private static bool _loading;
+
     private static Timer? _saveTimer;
     private static readonly JsonSerializerOptions StoreJsonOptions = new(Voidstrap.Utility.JsonOptions.Tolerant)
     {
@@ -43,15 +45,19 @@ public static class ServerFetchStore
 
     public static void EnsureLoaded()
     {
-        if (_loaded)
+        if (Volatile.Read(ref _loaded))
         {
             return;
         }
         lock (_lock)
         {
-            if (!_loaded)
+            if (_loading)
             {
-                _loaded = true;
+                return;
+            }
+            _loading = true;
+            try
+            {
                 Load();
                 PrunePrivateCidrs();
                 PruneStalePreSeeded();
@@ -68,6 +74,10 @@ public static class ServerFetchStore
                         Lon = item.Value.Lon,
                     })
                 );
+            }
+            finally
+            {
+                Volatile.Write(ref _loaded, true);
             }
         }
     }

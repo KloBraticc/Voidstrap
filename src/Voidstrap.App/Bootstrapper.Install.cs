@@ -37,6 +37,7 @@ public partial class Bootstrapper
         const string LOG_IDENT = "Bootstrapper::UpgradeRoblox";
 
         CancellationToken ct = _cancelTokenSource.Token;
+        await DialogReady;
         string stagingDirectory = _latestVersionDirectory + ".installing";
         if (Interlocked.Exchange(ref _isInstalling, 1) == 1)
         {
@@ -718,6 +719,13 @@ public partial class Bootstrapper
 
     private int _missingInstalledFiles = -1;
 
+    private static readonly EnumerationOptions AllInstalledFiles = new()
+    {
+        RecurseSubdirectories = true,
+        IgnoreInaccessible = true,
+        AttributesToSkip = 0,
+    };
+
     private int CountMissingInstalledFiles()
     {
         const string LOG_IDENT = "Bootstrapper::MustUpgrade";
@@ -729,13 +737,17 @@ public partial class Bootstrapper
         try
         {
             string root = Path.GetFullPath(AppData.Directory);
-            foreach (InstallManifest.Entry entry in InstallManifest.Read(root) ?? [])
+            if (InstallManifest.Read(root) is { Count: > 0 } installed)
             {
-                string full = Path.GetFullPath(Path.Combine(root, entry.Path));
-                if (full.StartsWith(root, StringComparison.OrdinalIgnoreCase) && !File.Exists(full))
+                HashSet<string> present = new(Directory.EnumerateFiles(root, "*", AllInstalledFiles), Paths.PathComparer);
+                foreach (InstallManifest.Entry entry in installed)
                 {
-                    missing++;
-                    first ??= entry.Path;
+                    string full = Path.GetFullPath(Path.Combine(root, entry.Path));
+                    if (full.StartsWith(root, StringComparison.OrdinalIgnoreCase) && !present.Contains(full) && !File.Exists(full))
+                    {
+                        missing++;
+                        first ??= entry.Path;
+                    }
                 }
             }
         }

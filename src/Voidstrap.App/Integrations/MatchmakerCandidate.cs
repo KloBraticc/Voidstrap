@@ -6,6 +6,8 @@ public sealed class MatchmakerCandidate
 
     public bool LocationVerified { get; init; }
 
+    public bool MeetsGoal { get; set; }
+
     public string MachineAddress { get; init; } = "";
 
     public int Port { get; init; }

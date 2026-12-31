@@ -1189,6 +1189,8 @@ public partial class App : Application
         }
         long persistentStateStarted = Stopwatch.GetTimestamp();
         LoadPersistentState();
+        if (LaunchSettings.RobloxLaunchMode is LaunchMode.Player or LaunchMode.Studio && !cli && !LaunchSettings.IsHelperInvocation)
+            Voidstrap.Utility.LaunchHeadStart.Begin(LaunchSettings.RobloxLaunchMode, LaunchSettings.RobloxLaunchArgs);
         Wpf.Ui.Controls.TitleBar.WindowMenuText = WindowMenuText;
         if (cli)
         {

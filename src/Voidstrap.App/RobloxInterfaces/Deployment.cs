@@ -23,9 +23,13 @@ public static class Deployment
 
     private static readonly JsonSerializerOptions CaseInsensitiveJson = new() { PropertyNameCaseInsensitive = true };
 
-    private static readonly ConcurrentDictionary<string, ClientVersion> ClientVersionCache;
+    private static readonly ConcurrentDictionary<string, (ClientVersion Version, long FetchedAt)> ClientVersionCache;
 
     private static readonly ConcurrentQueue<string> ClientVersionCacheOrder;
+
+    private static readonly ConcurrentDictionary<string, Task<ClientVersion>> ClientVersionFetches = new();
+
+    private static readonly TimeSpan ClientVersionLifetime = TimeSpan.FromMinutes(10);
 
     private const int MaxCachedVersions = 16;
 
@@ -50,7 +54,7 @@ public static class Deployment
         PreferredBaseUrl = App.Settings.Prop.PreferredMirror ?? string.Empty;
         BaseUrl = string.Empty;
         BadChannelCodes = [HttpStatusCode.Unauthorized, HttpStatusCode.Forbidden, HttpStatusCode.NotFound];
-        ClientVersionCache = new ConcurrentDictionary<string, ClientVersion>();
+        ClientVersionCache = new ConcurrentDictionary<string, (ClientVersion Version, long FetchedAt)>();
         ClientVersionCacheOrder = new ConcurrentQueue<string>();
         BaseUrls = new Dictionary<string, int>
         {
@@ -134,16 +138,19 @@ public static class Deployment
         string channel = string.IsNullOrEmpty(inputChannel) ? App.Settings.Prop.Channel : inputChannel;
         bool isDefault = string.Equals(channel, "production", StringComparison.OrdinalIgnoreCase);
         string cacheKey = channel + "|" + binaryType;
-        if (ClientVersionCache.TryGetValue(cacheKey, out ClientVersion? value))
+        if (
+            ClientVersionCache.TryGetValue(cacheKey, out (ClientVersion Version, long FetchedAt) cached)
+            && Stopwatch.GetElapsedTime(cached.FetchedAt) < ClientVersionLifetime
+        )
         {
             App.Logger.WriteLine("Deployment::GetInfo", "Using cached deploy info for channel " + channel);
             resolvedChannel?.Invoke(channel);
-            return value;
+            return cached.Version;
         }
         App.Logger.WriteLine("Deployment::GetInfo", "Fetching deploy info for channel " + channel);
         try
         {
-            ClientVersion clientVersion = await SafeGetJson<ClientVersion>(channel, binaryType, cancellationToken);
+            ClientVersion clientVersion = await FetchVersionAsync(channel, binaryType, cancellationToken);
             CacheVersion(cacheKey, clientVersion);
             resolvedChannel?.Invoke(channel);
             return clientVersion;
@@ -154,7 +161,7 @@ public static class Deployment
                 "Deployment::GetInfo",
                 "Roblox deployment services could not be reached (" + ex.Message + "), using the last known version " + known.VersionGuid
             );
-            ClientVersionCache[cacheKey] = known;
+            ClientVersionCache[cacheKey] = (known, Stopwatch.GetTimestamp());
             resolvedChannel?.Invoke(channel);
             return known;
         }
@@ -186,6 +193,24 @@ public static class Deployment
             CacheVersion("production|" + binaryType, clientVersion3);
             resolvedChannel?.Invoke("production");
             return clientVersion3;
+        }
+    }
+
+    private static async Task<ClientVersion> FetchVersionAsync(string channel, string binaryType, CancellationToken cancellationToken)
+    {
+        string key = channel + "|" + binaryType;
+        Task<ClientVersion> fetch = ClientVersionFetches.GetOrAdd(
+            key,
+            _ => SafeGetJson<ClientVersion>(channel, binaryType, CancellationToken.None)
+        );
+        try
+        {
+            return await fetch.WaitAsync(cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            if (fetch.IsCompleted)
+                ClientVersionFetches.TryRemove(new KeyValuePair<string, Task<ClientVersion>>(key, fetch));
         }
     }
 
@@ -266,13 +291,14 @@ public static class Deployment
     private static void CacheVersion(string key, ClientVersion version)
     {
         SaveKnownVersion(key, version);
-        if (ClientVersionCache.TryAdd(key, version))
+        (ClientVersion Version, long FetchedAt) entry = (version, Stopwatch.GetTimestamp());
+        if (ClientVersionCache.TryAdd(key, entry))
         {
             ClientVersionCacheOrder.Enqueue(key);
         }
         else
         {
-            ClientVersionCache[key] = version;
+            ClientVersionCache[key] = entry;
         }
         while (ClientVersionCache.Count > MaxCachedVersions && ClientVersionCacheOrder.TryDequeue(out string? oldest))
         {

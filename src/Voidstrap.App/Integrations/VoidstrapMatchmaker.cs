@@ -16,7 +16,7 @@ using Voidstrap.Models.APIs;
 
 namespace Voidstrap.Integrations;
 
-public static class VoidstrapMatchmaker
+public static partial class VoidstrapMatchmaker
 {
     private const string LOG_IDENT = "VoidstrapMatchmaker";
 
@@ -30,15 +30,18 @@ public static class VoidstrapMatchmaker
 
     private const int JoinTimeoutMs = 2500;
     private const int JoinRequestSpacingMs = 300;
+    private const int JoinBurst = 4;
+    private const int JoinBurstWindowMs = 1050;
+    private const int JoinBurstBlockMs = 600000;
+    private const int MaxJoinQuotaResetSeconds = 5;
     private const int JoinBackoffResetMs = 30000;
+    private const int MaxJoinFailuresInARow = 4;
 
     private const int MaxJoinResponseBytes = 1048576;
 
     private const int MaxServerListPages = 5;
 
     private const int MaxIpLookupEntries = 1024;
-
-    private const int MaxResolvedServerEntries = 2048;
 
     private const double EmptyPreferenceMs = 60.0;
 
@@ -49,12 +52,6 @@ public static class VoidstrapMatchmaker
     private const double HandoffPingMs = 120.0;
 
     private const double HandoffFloorMultiplier = 4.0;
-
-    private const int EarlyExitMinResults = 12;
-
-    private const int EarlyExitClosestMatches = 6;
-
-    private const int SettleMs = 4000;
 
     private static readonly TimeSpan LaunchPickLifetime = TimeSpan.FromMinutes(3.0);
 
@@ -73,8 +70,6 @@ public static class VoidstrapMatchmaker
     private static readonly TimeSpan GeoConsensusGrace = TimeSpan.FromMilliseconds(1500.0);
 
     private static readonly TimeSpan IpLookupFailCooldown = TimeSpan.FromSeconds(20.0);
-
-    private static readonly TimeSpan ResolvedServerCacheTtl = TimeSpan.FromMinutes(30.0);
 
     private static readonly TimeSpan WarmPageLifetime = TimeSpan.FromSeconds(30.0);
 
@@ -120,20 +115,18 @@ public static class VoidstrapMatchmaker
 
     private static readonly ConcurrentQueue<string> _ipLookupFailOrder = new ConcurrentQueue<string>();
 
-    private static readonly ConcurrentDictionary<string, ResolvedServerCacheEntry> _resolvedServerCache = new ConcurrentDictionary<
-        string,
-        ResolvedServerCacheEntry
-    >(StringComparer.OrdinalIgnoreCase);
-
-    private static readonly ConcurrentQueue<string> _resolvedServerOrder = new ConcurrentQueue<string>();
-
     private static readonly SemaphoreSlim _ipLookupLock = new SemaphoreSlim(6, 6);
 
     private static readonly object _joinBackoffGate = new();
     private static long _joinBackoffUntilMs;
     private static long _nextJoinRequestMs;
+    private static readonly Queue<long> _joinSent = new();
+    private static bool _joinBurstAllowed;
+    private static long _joinBurstBlockedUntilMs;
+    private static long _joinQuotaResetMs;
     private static int _joinRateLimitVersion;
     private static int _joinRateLimitStreak;
+    private static int _joinFailuresInARow;
 
     private static string? _csrfToken;
 
@@ -144,17 +137,11 @@ public static class VoidstrapMatchmaker
         DateTimeOffset
     >(StringComparer.OrdinalIgnoreCase);
 
-    private static int _claimedTimeSeen;
-
-    private static int _claimedTimeSet;
-
     private static readonly SemaphoreSlim _csrfLock = new SemaphoreSlim(1, 1);
 
     private sealed record ServerListPage(List<ServerListItem> Items, string? NextCursor);
 
     private sealed record WarmPage(Task<ServerListPage?> Page, DateTime StartedUtc);
-
-    private readonly record struct ResolvedServerCacheEntry(string Ip, int Port, DateTime ResolvedUtc);
 
     private static readonly Dictionary<string, string> _countryNormalizationMap = new Dictionary<string, string>(
         StringComparer.OrdinalIgnoreCase
@@ -246,22 +233,18 @@ public static class VoidstrapMatchmaker
     public static async Task<(int Ms, bool Measured)> ResolvePingAsync(string? ip, UserGeo geo, RobloxDatacenter dc, CancellationToken token)
     {
         int measured = await DatacenterLatency.GetMsForIpAsync(ip, token).ConfigureAwait(false);
-        if (measured >= 0)
-            return (Math.Clamp(measured, 1, 999), true);
-        double estimate = EstimateRttMs(HaversineKm(geo.Lat, geo.Lon, dc.Lat, dc.Lon)) * DatacenterLatency.CalibrationRatio(geo.Lat, geo.Lon);
-        return (Math.Clamp((int)Math.Round(estimate), 1, 999), false);
+        return measured >= 0 ? (Math.Clamp(measured, 1, 999), true) : (EstimatePing(geo, dc), false);
     }
 
-    private static async Task WaitForLatencyAsync(Task latencyTask, CancellationToken token)
+    private static (int Ms, bool Measured) ResolveSavedPing(string ip, UserGeo geo, RobloxDatacenter dc) =>
+        DatacenterLatency.TryGetCached(ServerFetchStore.GetSlash24Cidr(ip), out int measured)
+            ? (Math.Clamp(measured, 1, 999), true)
+            : (EstimatePing(geo, dc), false);
+
+    private static int EstimatePing(UserGeo geo, RobloxDatacenter dc)
     {
-        const string LOG_IDENT = "VoidstrapMatchmaker::WaitForLatencyAsync";
-        if (latencyTask.IsCompleted || await Task.WhenAny(latencyTask, Task.Delay(LatencyWait, token)).ConfigureAwait(false) == latencyTask)
-        {
-            await latencyTask.ConfigureAwait(false);
-            return;
-        }
-        token.ThrowIfCancellationRequested();
-        App.Logger.WriteLine(LOG_IDENT, "Datacenter latency is still being measured, using what is ready");
+        double estimate = EstimateRttMs(HaversineKm(geo.Lat, geo.Lon, dc.Lat, dc.Lon)) * DatacenterLatency.CalibrationRatio(geo.Lat, geo.Lon);
+        return Math.Clamp((int)Math.Round(estimate), 1, 999);
     }
 
     private static double ResolveFloorMs(UserGeo geo)
@@ -363,35 +346,45 @@ public static class VoidstrapMatchmaker
                 if (_cachedGeo != null && _cachedGeoNetworkVersion == networkVersion && DateTime.UtcNow - _cachedGeoUtc < GeoCacheTtl)
                     return _cachedGeo;
             }
-            UserGeo? result = await FirstUserGeoAsync(token).ConfigureAwait(false);
+            UserGeo? known = LoadSavedGeo();
+            UserGeo? result = await FirstUserGeoAsync(known, token).ConfigureAwait(false);
+            if (result != null && ReferenceEquals(result, known))
+            {
+                lock (_geoLock)
+                {
+                    _cachedGeo = result;
+                    _cachedGeoUtc = DateTime.UtcNow;
+                    _cachedGeoNetworkVersion = networkVersion;
+                }
+                App.Logger.WriteLine(LOG_IDENT, "This is the same connection as last time, using the saved location");
+                return result;
+            }
             if (!string.IsNullOrWhiteSpace(result?.Ip))
                 DatacenterLatency.UpdatePublicIp(result.Ip);
             if (result != null && LooksLikeVpn(result))
             {
-                UserGeo? saved = LoadSavedGeo();
-                if (saved is { UtcOffsetMinutes: int savedOffset } && Math.Abs(savedOffset - LocalOffsetMinutes) <= 90 && HaversineKm(saved.Lat, saved.Lon, result.Lat, result.Lon) > 300.0)
+                if (known is { UtcOffsetMinutes: int savedOffset } && Math.Abs(savedOffset - LocalOffsetMinutes) <= 90 && HaversineKm(known.Lat, known.Lon, result.Lat, result.Lon) > 300.0)
                 {
                     App.Logger.WriteLine(LOG_IDENT, "Location looks like a VPN exit because its time zone does not match this PC, using the last real location");
                     lock (_geoLock)
                     {
-                        _cachedGeo = saved;
+                        _cachedGeo = known;
                         _cachedGeoUtc = DateTime.UtcNow;
                         _cachedGeoNetworkVersion = networkVersion;
                     }
-                    return saved;
+                    return known;
                 }
                 App.Logger.WriteLine(LOG_IDENT, "Location looks like a VPN exit and no real location is saved yet, matching against the VPN location");
             }
             if (result == null || !IsValidCoordinate(result.Lat, result.Lon))
             {
-                result = LoadSavedGeo();
-                if (result == null)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, "All geo providers failed and no location was saved yet, cannot match by location");
-                    return null;
-                }
-                App.Logger.WriteLine(LOG_IDENT, "Geo providers are unreachable right now, using the last known location");
-                return result;
+                App.Logger.WriteLine(
+                    LOG_IDENT,
+                    known == null
+                        ? "All geo providers failed and no location was saved yet, cannot match by location"
+                        : "Geo providers are unreachable right now, using the last known location"
+                );
+                return known;
             }
             if (!LooksLikeVpn(result))
                 SaveGeo(result);
@@ -412,7 +405,7 @@ public static class VoidstrapMatchmaker
 
     private static string SavedGeoPath => Path.Combine(ServerFetchStore.FolderPath, "UserGeo.json");
 
-    private static async Task<UserGeo?> FirstUserGeoAsync(CancellationToken token)
+    private static async Task<UserGeo?> FirstUserGeoAsync(UserGeo? known, CancellationToken token)
     {
         using CancellationTokenSource race = CancellationTokenSource.CreateLinkedTokenSource(token);
         List<UserGeo> answers = [];
@@ -432,6 +425,8 @@ public static class VoidstrapMatchmaker
                 UserGeo? geo = finished.IsCompletedSuccessfully ? finished.Result : null;
                 if (geo != null && IsValidCoordinate(geo.Lat, geo.Lon))
                 {
+                    if (known != null && !LooksLikeVpn(known) && DatacenterLatency.IsCurrentNetwork(geo.Ip))
+                        return known;
                     answers.Add(geo);
                     if (graceTask == null)
                     {
@@ -699,7 +694,7 @@ public static class VoidstrapMatchmaker
 
     internal static void RememberLaunchPick(MatchmakerCandidate candidate)
     {
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost || string.IsNullOrEmpty(candidate.JobId))
+        if (string.IsNullOrEmpty(candidate.JobId))
             return;
         lock (_launchPickLock)
         {
@@ -708,9 +703,34 @@ public static class VoidstrapMatchmaker
         }
     }
 
+    internal static MatchmakerPick? DescribeLaunchPick(string launchArgs)
+    {
+        lock (_launchPickLock)
+        {
+            return _launchPick != null && launchArgs.Contains(_launchPick.JobId, StringComparison.OrdinalIgnoreCase)
+                ? new MatchmakerPick
+                {
+                    JobId = _launchPick.JobId,
+                    City = _launchPick.Datacenter?.City ?? "",
+                    PingMs = _launchPick.EstimatedPingMs,
+                    MeetsGoal = _launchPick.MeetsGoal,
+                }
+                : null;
+        }
+    }
+
+    internal static void RememberLaunchPick(MatchmakerPick pick) =>
+        RememberLaunchPick(new MatchmakerCandidate
+        {
+            JobId = pick.JobId,
+            Datacenter = new RobloxDatacenter { City = pick.City },
+            EstimatedPingMs = pick.PingMs,
+            MeetsGoal = pick.MeetsGoal,
+        });
+
     internal static MatchmakerCandidate? FindLaunchPick(string? jobId)
     {
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost || string.IsNullOrEmpty(jobId))
+        if (string.IsNullOrEmpty(jobId))
             return null;
         lock (_launchPickLock)
         {
@@ -739,24 +759,17 @@ public static class VoidstrapMatchmaker
         IEnumerable<string>? exclude = null,
         int maxCandidates = 40,
         string? preferredOverride = null,
-        CancellationToken token = default
+        CancellationToken token = default,
+        bool launching = false
     )
     {
         try
         {
-            return await PickBestCoreAsync(placeId, exclude, maxCandidates, preferredOverride, token).ConfigureAwait(false);
+            return await PickBestCoreAsync(placeId, exclude, maxCandidates, preferredOverride, launching, token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
             throw;
-        }
-        catch (OperationCanceledException) when (!token.IsCancellationRequested)
-        {
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                $"Matchmaking hit the {OverallDeadline.TotalSeconds:F0}s deadline, letting Roblox pick the server"
-            );
-            return null;
         }
         catch (Exception ex)
         {
@@ -839,7 +852,8 @@ public static class VoidstrapMatchmaker
             return new MatchmakerServerScan { Status = MatchmakerScanStatus.NoLocation, Listed = pool.Count };
         }
 
-        List<ServerListItem> known = pool.Where(server => IsResolved(placeId, server.JobId)).ToList();
+        KnownServers.MarkSeen(placeId, pool.Select(server => server.JobId));
+        List<ServerListItem> known = pool.Where(server => KnownServers.TryGet(placeId, server.JobId, out _, out _)).ToList();
         List<ServerListItem> ranked = pool.Except(known).ToList();
         if (locateFullestFirst)
             ranked = ranked.OrderByDescending(server => server.Playing).ToList();
@@ -860,21 +874,15 @@ public static class VoidstrapMatchmaker
         }
         App.Logger.WriteLine(LOG_IDENT, $"Server browser probing {probeList.Count - known.Count} of {pool.Count} servers for place {placeId}, {known.Count} already known");
 
-        List<MatchmakerCandidate> probed = await ProbeAsync(
-                placeId,
-                probeList,
-                cookie,
-                geo,
-                preferred,
-                blocked,
-                preferEmpty,
-                0,
-                rateLimitVersion,
-                scanToken,
-                allowEarlyExit: false,
-                onResult: onResult
-            )
-            .ConfigureAwait(false);
+        List<MatchmakerCandidate> probed;
+        try
+        {
+            probed = await LocateAllAsync(placeId, probeList, cookie, geo, preferEmpty, rateLimitVersion, onResult, scanToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            _ = Task.Run(() => KnownServers.Save(placeId), CancellationToken.None);
+        }
         bool rateLimited = JoinProbesPaused(rateLimitVersion);
         if (probed.Count == 0)
             return new MatchmakerServerScan
@@ -908,141 +916,6 @@ public static class VoidstrapMatchmaker
             Best = best,
             Listed = pool.Count,
         };
-    }
-
-    private static async Task<MatchmakerCandidate?> PickBestCoreAsync(
-        long placeId,
-        IEnumerable<string>? exclude,
-        int maxCandidates,
-        string? preferredOverride,
-        CancellationToken token
-    )
-    {
-        System.Diagnostics.Stopwatch stageClock = System.Diagnostics.Stopwatch.StartNew();
-        using CancellationTokenSource deadlineCts = CancellationTokenSource.CreateLinkedTokenSource(token);
-        deadlineCts.CancelAfter(OverallDeadline);
-        CancellationToken outerToken = token;
-        token = deadlineCts.Token;
-
-        string? cookie = RobloxAuthLauncher.TryGetRobloxSecurityCookie();
-        if (string.IsNullOrEmpty(cookie))
-        {
-            App.Logger.WriteLine(LOG_IDENT, "No Roblox cookie found, sign in to use the matchmaker");
-            return null;
-        }
-
-        string preferred = (preferredOverride ?? App.Settings.Prop.VoidstrapMatchmakerPreferredDatacenter ?? "").Trim();
-        HashSet<string> blocked = GetBlockedDatacenters();
-        bool filtering = preferred.Length > 0 || blocked.Count > 0;
-        int probeBudget = Math.Clamp(maxCandidates, MinCandidateCount, MaxCandidateCount);
-        if (filtering)
-            probeBudget = Math.Min(FilteredCandidateCeiling, probeBudget * 2);
-
-        HashSet<string> excludeSet =
-            exclude == null
-                ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-                : new HashSet<string>(exclude, StringComparer.OrdinalIgnoreCase);
-
-        bool preferEmpty = App.Settings.Prop.VoidstrapMatchmakerPreferEmpty;
-        int rateLimitVersion = Volatile.Read(ref _joinRateLimitVersion);
-        Task latencyTask = DatacenterLatency.MeasureAllAsync(DatacenterLatency.KnownCidrs(), token);
-        Task<UserGeo?> geoTask = GetUserGeoAsync(token);
-        Task<List<ServerListItem>> poolTask = ListPublicServersAsync(placeId, cookie, MaxServerListPages, preferEmpty, token);
-        Task csrfTask = PrimeCsrfAsync(placeId, cookie, rateLimitVersion, token);
-        try
-        {
-            await Task.WhenAll(geoTask, poolTask, csrfTask).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (outerToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (OperationCanceledException)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "Initial server search timed out");
-            return null;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "Initial server search failed: " + ex.Message);
-            return null;
-        }
-
-        UserGeo? geo = await geoTask.ConfigureAwait(false);
-        if (geo == null)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "Cannot match without user location");
-            return null;
-        }
-        List<ServerListItem> pool = await poolTask.ConfigureAwait(false);
-
-        pool = pool.Where(x => !excludeSet.Contains(x.JobId)).ToList();
-        if (pool.Count == 0)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "No untried public servers available for this place");
-            return null;
-        }
-
-        List<ServerListItem> probeList = pool.Count > probeBudget ? Stratify(pool, probeBudget) : pool;
-        App.Logger.WriteLine(
-            LOG_IDENT,
-            $"Server list ready in {stageClock.ElapsedMilliseconds}ms, probing {probeList.Count} of {pool.Count} servers for place {placeId} at {ProbeConcurrency} at a time"
-        );
-        long listReadyMs = stageClock.ElapsedMilliseconds;
-
-        List<MatchmakerCandidate> probed;
-        double floorMs;
-        try
-        {
-            await WaitForLatencyAsync(latencyTask, token).ConfigureAwait(false);
-            floorMs = ResolveFloorMs(geo);
-            App.Logger.WriteLine(LOG_IDENT, $"Closest datacenter floor is {floorMs:F0}ms");
-            Interlocked.Exchange(ref _claimedTimeSeen, 0);
-            Interlocked.Exchange(ref _claimedTimeSet, 0);
-            probed = await ProbeAsync(placeId, probeList, cookie, geo, preferred, blocked, preferEmpty, floorMs, rateLimitVersion, token)
-                .ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (!outerToken.IsCancellationRequested)
-        {
-            App.Logger.WriteLine(LOG_IDENT, $"Matchmaking hit the {OverallDeadline.TotalSeconds:F0}s deadline while probing");
-            return null;
-        }
-
-        if (probed.Count == 0)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "No probed server could be resolved to a datacenter");
-            return null;
-        }
-
-        App.Logger.WriteLine(
-            LOG_IDENT,
-            $"Probed {probed.Count} of {probeList.Count} servers in {stageClock.ElapsedMilliseconds - listReadyMs}ms, {stageClock.ElapsedMilliseconds}ms total so far"
-        );
-        App.Logger.WriteLine(
-            LOG_IDENT,
-            $"ServerClaimedTime was set for {Volatile.Read(ref _claimedTimeSet)} of {Volatile.Read(ref _claimedTimeSeen)} probed servers, {_knownServerStarts.Count} server start times known"
-        );
-
-        MatchmakerCandidate? winner = SelectWinner(probed, preferred, blocked, preferEmpty);
-        if (winner == null)
-            return null;
-
-        string players = winner.MaxPlayers > 0 ? $"{winner.Playing}/{winner.MaxPlayers} players" : "player count unknown";
-        App.Logger.WriteLine(
-            LOG_IDENT,
-            $"Winner: {winner.DatacenterName}, {winner.EstimatedPingMs}ms {(winner.LatencyMeasured ? "measured" : "estimated")}, {players}, JobId {winner.JobId}"
-        );
-
-        bool winnerIsPreferred = preferred.Length > 0 && MatchesPreferredDc(winner.Datacenter, preferred);
-        if (ShouldHandOff(winner.EstimatedPingMs, floorMs, winnerIsPreferred))
-        {
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                $"Every server found is far away, the best is about {winner.EstimatedPingMs}ms, handing off to Roblox matchmaking so it can try a fresh nearby server"
-            );
-            return null;
-        }
-        return winner;
     }
 
     internal static MatchmakerCandidate? SelectWinner(
@@ -1115,7 +988,7 @@ public static class VoidstrapMatchmaker
                 allowed = close;
             if (!preferEmpty)
             {
-                List<MatchmakerCandidate> active = allowed.Where(c => c.Playing >= 4).ToList();
+                List<MatchmakerCandidate> active = allowed.Where(c => c.MaxPlayers <= 0 || c.Playing >= 4).ToList();
                 if (active.Count > 0)
                     allowed = active;
                 List<MatchmakerCandidate> headroom = allowed.Where(HasSafeJoinHeadroom).ToList();
@@ -1141,6 +1014,7 @@ public static class VoidstrapMatchmaker
             Fps = winner.Fps,
             PlayerTokens = winner.PlayerTokens,
             LocationVerified = winner.LocationVerified,
+            MeetsGoal = winner.MeetsGoal,
             BlockedClosestCity = blockedClosestCity,
             BlockedClosestDistanceKm = blockedClosestKm,
         };
@@ -1203,146 +1077,14 @@ public static class VoidstrapMatchmaker
         return 0.0;
     }
 
-    private static async Task<List<MatchmakerCandidate>> ProbeAsync(
-        long placeId,
-        List<ServerListItem> servers,
-        string cookie,
-        UserGeo geo,
-        string preferred,
-        HashSet<string> blocked,
-        bool preferEmpty,
-        double floorMs,
-        int rateLimitVersion,
-        CancellationToken token,
-        bool allowEarlyExit = true,
-        Action<MatchmakerCandidate>? onResult = null
-    )
-    {
-        ConcurrentBag<MatchmakerCandidate> results = new ConcurrentBag<MatchmakerCandidate>();
-        int goodEnough = 0;
-        int resultCount = 0;
-        using CancellationTokenSource earlyCts = CancellationTokenSource.CreateLinkedTokenSource(token);
-        CancellationToken localToken = earlyCts.Token;
-        ConcurrentQueue<ServerListItem> queue = new ConcurrentQueue<ServerListItem>(servers);
-        System.Diagnostics.Stopwatch probeClock = System.Diagnostics.Stopwatch.StartNew();
-
-        async Task WorkerAsync()
-        {
-            while (!localToken.IsCancellationRequested && queue.TryDequeue(out ServerListItem? sv))
-            {
-                (string Ip, int Port)? resolved;
-                try
-                {
-                    resolved = await ResolveServerAsync(placeId, sv.JobId, cookie, rateLimitVersion, localToken).ConfigureAwait(false);
-                }
-                catch (OperationCanceledException)
-                {
-                    return;
-                }
-                if (!resolved.HasValue)
-                    continue;
-
-                bool locationVerified = RobloxDatacenterMap.Map(resolved.Value.Ip) != null;
-                ServerFetchStore.RecordSighting(resolved.Value.Ip);
-                RobloxDatacenter? dc;
-                try
-                {
-                    dc = await LookupUnknownIpAsync(resolved.Value.Ip, localToken).ConfigureAwait(false);
-                }
-                catch (OperationCanceledException)
-                {
-                    return;
-                }
-                if (dc == null)
-                    continue;
-
-                string normalized = NormalizeCountryCode(dc.Country);
-                if (!string.Equals(normalized, dc.Country, StringComparison.Ordinal))
-                {
-                    dc = new RobloxDatacenter
-                    {
-                        City = dc.City,
-                        Region = dc.Region,
-                        Country = normalized,
-                        Lat = dc.Lat,
-                        Lon = dc.Lon,
-                    };
-                }
-
-                double km = HaversineKm(geo.Lat, geo.Lon, dc.Lat, dc.Lon);
-                (int Ms, bool Measured) latency;
-                try
-                {
-                    latency = await ResolvePingAsync(resolved.Value.Ip, geo, dc, localToken).ConfigureAwait(false);
-                }
-                catch (OperationCanceledException)
-                {
-                    return;
-                }
-                double effectivePing = latency.Ms;
-                MatchmakerCandidate candidate = new MatchmakerCandidate
-                {
-                    JobId = sv.JobId,
-                    MachineAddress = resolved.Value.Ip,
-                    Port = resolved.Value.Port,
-                    Datacenter = dc,
-                    DistanceKm = km,
-                    Playing = sv.Playing,
-                    MaxPlayers = sv.MaxPlayers,
-                    Ping = sv.Ping,
-                    EstimatedPingMs = latency.Ms,
-                    LatencyMeasured = latency.Measured,
-                    Score = effectivePing + PopulationPenaltyMs(sv.Playing, sv.MaxPlayers, preferEmpty),
-                    Fps = sv.FPS,
-                    PlayerTokens = sv.PlayerTokens,
-                    LocationVerified = locationVerified,
-                };
-                results.Add(candidate);
-                Interlocked.Increment(ref resultCount);
-                onResult?.Invoke(candidate);
-                if (!allowEarlyExit)
-                    continue;
-
-                bool usable = locationVerified && !blocked.Contains(BlockKey(dc));
-                bool onTarget =
-                    preferred.Length > 0 ? MatchesPreferredDc(dc, preferred) : effectivePing <= floorMs + ClosestDatacenterBandMs;
-                bool populated = preferEmpty || sv.Playing >= 4 || sv.MaxPlayers > 0 && sv.Playing >= Math.Ceiling(sv.MaxPlayers * 0.15);
-                int requiredMatches = preferred.Length > 0 ? 3 : EarlyExitClosestMatches;
-                if (!usable || !onTarget || !populated)
-                    continue;
-                int good = Interlocked.Increment(ref goodEnough);
-                if (good == 1)
-                    earlyCts.CancelAfter(TimeSpan.FromMilliseconds(Math.Max(0L, SettleMs - probeClock.ElapsedMilliseconds)));
-                if (good >= requiredMatches && Volatile.Read(ref resultCount) >= EarlyExitMinResults)
-                {
-                    earlyCts.Cancel();
-                    return;
-                }
-            }
-        }
-
-        Task[] workers = Enumerable.Range(0, Math.Min(ProbeConcurrency, Math.Max(1, servers.Count))).Select(_ => WorkerAsync()).ToArray();
-        try
-        {
-            await Task.WhenAll(workers).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (earlyCts.IsCancellationRequested && !token.IsCancellationRequested) { }
-
-        if (earlyCts.IsCancellationRequested && !token.IsCancellationRequested)
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                $"Settled after {results.Count} probes in {probeClock.ElapsedMilliseconds}ms with {Volatile.Read(ref goodEnough)} good servers"
-            );
-
-        return results.ToList();
-    }
+    private static bool _joinV2Missing;
 
     private static bool UseV2()
     {
-        return App.Settings.Prop.VoidstrapMatchmakerGamejoinApiVersion >= 2;
+        return App.Settings.Prop.VoidstrapMatchmakerGamejoinApiVersion >= 2 && !Volatile.Read(ref _joinV2Missing);
     }
 
-    private static async Task PrimeCsrfAsync(long placeId, string cookie, int rateLimitVersion, CancellationToken token)
+    private static async Task PrimeCsrfAsync(long placeId, string cookie, int rateLimitVersion, CancellationToken token, bool launching = false)
     {
         if (!string.IsNullOrEmpty(_csrfToken))
             return;
@@ -1351,9 +1093,17 @@ public static class VoidstrapMatchmaker
         {
             if (!string.IsNullOrEmpty(_csrfToken))
                 return;
-            using HttpRequestMessage req = BuildJoinRequest(UseV2(), placeId, Guid.Empty.ToString(), cookie);
+            using HttpRequestMessage req = launching
+                ? BuildAnyServerRequest(placeId, cookie)
+                : BuildJoinRequest(UseV2(), placeId, Guid.Empty.ToString(), cookie);
             using CancellationTokenSource timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(token);
-            using HttpResponseMessage? res = await SendJoinRequestAsync(req, rateLimitVersion, timeoutCts, includeCsrf: false)
+            using HttpResponseMessage? res = await SendJoinRequestAsync(
+                    req,
+                    rateLimitVersion,
+                    timeoutCts,
+                    includeCsrf: false,
+                    testsServer: !launching
+                )
                 .ConfigureAwait(false);
             if (
                 res != null && res.StatusCode != HttpStatusCode.TooManyRequests
@@ -1375,31 +1125,22 @@ public static class VoidstrapMatchmaker
         }
     }
 
-    private static HttpRequestMessage BuildJoinRequest(bool useV2, long placeId, string jobId, string cookie)
+    private static HttpRequestMessage BuildJoinRequest(bool useV2, long placeId, string jobId, string cookie) =>
+        BuildJoinRequest(
+            useV2 ? "v2/join-game-instance" : "v1/join-game-instance",
+            $"\"placeId\":{placeId},\"gameId\":\"{JsonEncodedText.Encode(jobId)}\"" + (useV2 ? ",\"joinOrigin\":\"VoidstrapFetchInfo\"" : ""),
+            cookie
+        );
+
+    private static HttpRequestMessage BuildAnyServerRequest(long placeId, string cookie) =>
+        BuildJoinRequest("v1/join-game", $"\"placeId\":{placeId},\"isTeleport\":false", cookie);
+
+    private static HttpRequestMessage BuildJoinRequest(string path, string target, string cookie)
     {
-        string url = useV2 ? "https://gamejoin.roblox.com/v2/join-game-instance" : "https://gamejoin.roblox.com/v1/join-game-instance";
-        string body = useV2
-            ? JsonSerializer.Serialize(
-                new
-                {
-                    placeId,
-                    gameId = jobId,
-                    gameJoinAttemptId = Guid.NewGuid().ToString(),
-                    joinOrigin = "VoidstrapFetchInfo",
-                }
-            )
-            : JsonSerializer.Serialize(
-                new
-                {
-                    placeId,
-                    gameId = jobId,
-                    gameJoinAttemptId = Guid.NewGuid().ToString(),
-                }
-            );
-        HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, url);
+        HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://gamejoin.roblox.com/" + path);
         req.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
         req.Headers.Referrer = new Uri("https://www.roblox.com/");
-        req.Content = new StringContent(body, Encoding.UTF8, "application/json");
+        req.Content = new StringContent($"{{{target},\"gameJoinAttemptId\":\"{Guid.NewGuid()}\"}}", Encoding.UTF8, "application/json");
         return req;
     }
 
@@ -1408,7 +1149,11 @@ public static class VoidstrapMatchmaker
         Environment.TickCount64 < Volatile.Read(ref _joinBackoffUntilMs);
 
     private static async Task<HttpResponseMessage?> SendJoinRequestAsync(
-        HttpRequestMessage request, int rateLimitVersion, CancellationTokenSource timeoutCts, bool includeCsrf = true
+        HttpRequestMessage request,
+        int rateLimitVersion,
+        CancellationTokenSource timeoutCts,
+        bool includeCsrf = true,
+        bool testsServer = true
     )
     {
         CancellationToken token = timeoutCts.Token;
@@ -1421,7 +1166,8 @@ public static class VoidstrapMatchmaker
                 token.ThrowIfCancellationRequested();
                 if (JoinProbesPaused(rateLimitVersion))
                     return null;
-                waitMs = _nextJoinRequestMs - Environment.TickCount64;
+                long now = Environment.TickCount64;
+                waitMs = testsServer ? NextJoinRequestMs(now) - now : 0;
                 if (waitMs <= 0)
                 {
                     string? csrfToken = includeCsrf ? Volatile.Read(ref _csrfToken) : null;
@@ -1429,7 +1175,11 @@ public static class VoidstrapMatchmaker
                         request.Headers.TryAddWithoutValidation("X-CSRF-TOKEN", csrfToken);
                     timeoutCts.CancelAfter(JoinTimeoutMs);
                     responseTask = _joinClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token);
-                    _nextJoinRequestMs = Environment.TickCount64 + JoinRequestSpacingMs;
+                    if (testsServer)
+                    {
+                        _joinSent.Enqueue(now);
+                        _nextJoinRequestMs = now + JoinRequestSpacingMs;
+                    }
                     break;
                 }
             }
@@ -1437,10 +1187,58 @@ public static class VoidstrapMatchmaker
         }
 
         HttpResponseMessage response = await responseTask.ConfigureAwait(false);
-        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+        if (response.StatusCode == HttpStatusCode.Unauthorized || (int)response.StatusCode >= 500)
+            Interlocked.Increment(ref _joinFailuresInARow);
+        else
+            Volatile.Write(ref _joinFailuresInARow, 0);
+        if (response.StatusCode != HttpStatusCode.TooManyRequests)
+            NoteJoinRate(response.Headers, testsServer);
+        else if (testsServer)
             NoteJoinRateLimited(response.Headers.RetryAfter);
         return response;
     }
+
+    private static long NextJoinRequestMs(long now)
+    {
+        while (_joinSent.TryPeek(out long oldest) && now - oldest >= JoinBurstWindowMs)
+            _joinSent.Dequeue();
+        if (!_joinBurstAllowed || now < _joinBurstBlockedUntilMs)
+            return Math.Max(_nextJoinRequestMs, _joinQuotaResetMs);
+        return _joinSent.Count < JoinBurst ? _joinQuotaResetMs : Math.Max(_joinSent.Peek() + JoinBurstWindowMs, _joinQuotaResetMs);
+    }
+
+    private static void NoteJoinRate(HttpResponseHeaders headers, bool testsServer)
+    {
+        if (!headers.TryGetValues("x-ratelimit-limit", out IEnumerable<string>? limits))
+            return;
+        MatchCollection rules = JoinRatePattern.Matches(string.Join(',', limits));
+        bool burst =
+            rules.Count > 0
+            && rules.All(static rule =>
+                long.TryParse(rule.Groups[1].ValueSpan, NumberStyles.None, CultureInfo.InvariantCulture, out long requests)
+                && long.TryParse(rule.Groups[2].ValueSpan, NumberStyles.None, CultureInfo.InvariantCulture, out long seconds)
+                && requests > JoinBurst * seconds
+            );
+        bool used =
+            testsServer
+            && ReadHeaderNumber(headers, "x-ratelimit-remaining") == 0
+            && ReadHeaderNumber(headers, "x-ratelimit-reset") is > 0 and <= MaxJoinQuotaResetSeconds;
+        lock (_joinBackoffGate)
+        {
+            _joinBurstAllowed = burst;
+            if (used)
+                _joinQuotaResetMs = Environment.TickCount64 + (long)ReadHeaderNumber(headers, "x-ratelimit-reset")! * 1000;
+        }
+    }
+
+    private static int? ReadHeaderNumber(HttpResponseHeaders headers, string name) =>
+        headers.TryGetValues(name, out IEnumerable<string>? values)
+        && int.TryParse(values.FirstOrDefault(), NumberStyles.None, CultureInfo.InvariantCulture, out int number)
+            ? number
+            : null;
+
+    [GeneratedRegex(@"(\d+);w=(\d+)")]
+    private static partial Regex JoinRatePattern { get; }
 
     private static void NoteJoinRateLimited(RetryConditionHeaderValue? retryAfter)
     {
@@ -1453,41 +1251,26 @@ public static class VoidstrapMatchmaker
                 ?? (retryAfter?.Date is DateTimeOffset retryDate ? retryDate - DateTimeOffset.UtcNow : TimeSpan.Zero);
             long delayMs = Math.Max(1500L << (_joinRateLimitStreak - 1), (long)Math.Ceiling(retryDelay.TotalMilliseconds));
             Volatile.Write(ref _joinBackoffUntilMs, Math.Max(_joinBackoffUntilMs, now + delayMs));
+            _joinBurstBlockedUntilMs = now + JoinBurstBlockMs;
             Interlocked.Increment(ref _joinRateLimitVersion);
         }
     }
-
-    private static string ResolvedServerKey(long placeId, string jobId) => placeId.ToString(CultureInfo.InvariantCulture) + ":" + jobId;
-
-    private static bool IsResolved(long placeId, string jobId) =>
-        _resolvedServerCache.TryGetValue(ResolvedServerKey(placeId, jobId), out ResolvedServerCacheEntry cached)
-        && DateTime.UtcNow - cached.ResolvedUtc < ResolvedServerCacheTtl;
 
     private static async Task<(string Ip, int Port)?> ResolveServerAsync(
         long placeId, string jobId, string cookie, int rateLimitVersion, CancellationToken token
     )
     {
-        string cacheKey = ResolvedServerKey(placeId, jobId);
-        if (_resolvedServerCache.TryGetValue(cacheKey, out ResolvedServerCacheEntry cached))
-        {
-            if (DateTime.UtcNow - cached.ResolvedUtc < ResolvedServerCacheTtl)
-                return (cached.Ip, cached.Port);
-            _resolvedServerCache.TryRemove(cacheKey, out _);
-        }
+        if (KnownServers.TryGet(placeId, jobId, out string ip, out int port))
+            return (ip, port);
         bool primaryV2 = UseV2();
         ResolveAttempt result = await AttemptResolveAsync(primaryV2, placeId, jobId, cookie, rateLimitVersion, token).ConfigureAwait(false);
-        if (result.HasValue)
-        {
-            StoreResolvedServer(cacheKey, result.Ip, result.Port);
-            return (result.Ip, result.Port);
-        }
-        if (!result.AllowAlternate || token.IsCancellationRequested)
+        if (!result.HasValue && result.AllowAlternate && (primaryV2 || !Volatile.Read(ref _joinV2Missing)))
+            result = await AttemptResolveAsync(!primaryV2, placeId, jobId, cookie, rateLimitVersion, token).ConfigureAwait(false);
+        if (!result.HasValue)
             return null;
-        ResolveAttempt alternate = await AttemptResolveAsync(!primaryV2, placeId, jobId, cookie, rateLimitVersion, token).ConfigureAwait(false);
-        if (!alternate.HasValue)
-            return null;
-        StoreResolvedServer(cacheKey, alternate.Ip, alternate.Port);
-        return (alternate.Ip, alternate.Port);
+        KnownServers.Remember(placeId, jobId, result.Ip, result.Port);
+        ServerFetchStore.RecordSighting(result.Ip);
+        return (result.Ip, result.Port);
     }
 
     public static async Task<(string Ip, int Port)?> ResolveJobServerAsync(long placeId, string? jobId, CancellationToken token = default)
@@ -1512,16 +1295,6 @@ public static class VoidstrapMatchmaker
             App.Logger.WriteLine(LOG_IDENT, "Current server resolution failed: " + ex.Message);
             return null;
         }
-    }
-
-    private static void StoreResolvedServer(string cacheKey, string ip, int port)
-    {
-        if (_resolvedServerCache.TryAdd(cacheKey, new ResolvedServerCacheEntry(ip, port, DateTime.UtcNow)))
-            _resolvedServerOrder.Enqueue(cacheKey);
-        else
-            _resolvedServerCache[cacheKey] = new ResolvedServerCacheEntry(ip, port, DateTime.UtcNow);
-        while (_resolvedServerCache.Count > MaxResolvedServerEntries && _resolvedServerOrder.TryDequeue(out string? oldest))
-            _resolvedServerCache.TryRemove(oldest, out _);
     }
 
     private readonly struct ResolveAttempt
@@ -1782,12 +1555,8 @@ public static class VoidstrapMatchmaker
         JsonElement? joinScript = TryGetObject(root, "joinScript");
         if (!joinScript.HasValue)
             return;
-        Interlocked.Increment(ref _claimedTimeSeen);
-        DateTimeOffset? started = ParseServerClaimedTime(joinScript.Value, serverDate);
-        if (!started.HasValue)
-            return;
-        Interlocked.Increment(ref _claimedTimeSet);
-        RememberServerStart(jobId, started.Value);
+        if (ParseServerClaimedTime(joinScript.Value, serverDate) is { } started)
+            RememberServerStart(jobId, started);
     }
 
     internal static string DescribeServerClaimedTime(JsonElement joinScript)
@@ -1945,6 +1714,8 @@ public static class VoidstrapMatchmaker
                 if (!res.IsSuccessStatusCode)
                 {
                     LogProbeFailure(res.StatusCode);
+                    if (useV2 && res.StatusCode == HttpStatusCode.NotFound)
+                        Volatile.Write(ref _joinV2Missing, true);
                     bool alternate =
                         res.StatusCode
                         is HttpStatusCode.BadRequest
@@ -1978,10 +1749,12 @@ public static class VoidstrapMatchmaker
             }
             catch (OperationCanceledException)
             {
+                Interlocked.Increment(ref _joinFailuresInARow);
                 return new ResolveAttempt("", 0, false, true);
             }
             catch (Exception ex)
             {
+                Interlocked.Increment(ref _joinFailuresInARow);
                 App.Logger.WriteLine(LOG_IDENT, "Probe of " + jobId + " failed: " + ex.Message);
                 return new ResolveAttempt("", 0, false, true);
             }
@@ -2238,7 +2011,8 @@ public static class VoidstrapMatchmaker
         int maxPages,
         bool preferEmpty,
         CancellationToken token,
-        Action<List<ServerListItem>>? onPage = null
+        Action<List<ServerListItem>>? onPage = null,
+        Func<bool>? wantsMore = null
     )
     {
         List<ServerListItem> items = new List<ServerListItem>();
@@ -2255,7 +2029,7 @@ public static class VoidstrapMatchmaker
             items.AddRange(added);
             if (added.Count > 0)
                 onPage?.Invoke(added);
-            if (string.IsNullOrEmpty(result.NextCursor))
+            if (string.IsNullOrEmpty(result.NextCursor) || wantsMore?.Invoke() == false)
                 break;
             cursor = result.NextCursor;
         }

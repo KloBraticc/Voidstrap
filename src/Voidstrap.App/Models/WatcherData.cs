@@ -16,6 +16,8 @@ internal sealed class WatcherData
 
     public bool JoiningGame { get; set; }
 
+    public MatchmakerPick? MatchmakerPick { get; set; }
+
     public bool ControllerFeedbackSupported { get; set; }
 
     public bool Mocktail { get; set; }

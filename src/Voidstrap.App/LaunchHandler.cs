@@ -642,6 +642,7 @@ public static class LaunchHandler
             }
         }
         App.LaunchSettings.RobloxLaunchMode = launchMode;
+        LaunchHeadStart.Begin(launchMode, App.LaunchSettings.RobloxLaunchArgs);
         if (!App.LaunchSettings.MatchmakerRejoinFlag.Active)
         {
             try
@@ -687,18 +688,30 @@ public static class LaunchHandler
             () => application.Windows.OfType<Voidstrap.UI.Elements.Settings.MainWindow>().FirstOrDefault()
         );
         IBootstrapperDialog? bootstrapperDialog = null;
-        if (!App.LaunchSettings.QuietFlag.Active && !flag2)
+        bool showDialog = !App.LaunchSettings.QuietFlag.Active && !flag2;
+        TaskCompletionSource dialogReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (showDialog)
+            bootstrapper.DialogReady = dialogReady.Task;
+        Task launching = Task.Run(bootstrapper.Run);
+        if (showDialog)
         {
             App.Logger.WriteLine("LaunchHandler::LaunchRoblox", "Initializing bootstrapper dialog");
-            bootstrapperDialog = App.Settings.Prop.BootstrapperStyle.GetNew();
-            bootstrapper.Dialog = bootstrapperDialog;
-            bootstrapperDialog.Bootstrapper = bootstrapper;
+            try
+            {
+                bootstrapperDialog = App.Settings.Prop.BootstrapperStyle.GetNew();
+                bootstrapperDialog.Bootstrapper = bootstrapper;
+                bootstrapper.Dialog = bootstrapperDialog;
+            }
+            finally
+            {
+                dialogReady.TrySetResult();
+            }
         }
         if (App.Settings.Prop.ExclusiveFullscreen && Voidstrap.Utility.Platform.IsWindows)
         {
             _ = RobloxFullscreen.WaitAndTriggerFullscreenAsync(bootstrapper.CancellationToken);
         }
-        Task.Run(bootstrapper.Run)
+        launching
             .ContinueWith(
                 delegate (Task t)
                 {
@@ -740,7 +753,8 @@ public static class LaunchHandler
                     }
                 }
             );
-        bootstrapperDialog?.ShowBootstrapper();
+        if (!launching.IsCompleted)
+            bootstrapperDialog?.ShowBootstrapper();
         App.Logger.WriteLine("LaunchHandler::LaunchRoblox", "Exiting");
     }
 
@@ -1509,7 +1523,7 @@ public static class LaunchHandler
             App.Logger.WriteLine(LOG_IDENT, "Mods could not be applied: " + ex.Message);
         }
 
-        cancellation.ThrowIfCancellationRequested();
+        launchTarget = await TakePortableServerAsync(player ? LaunchMode.Player : LaunchMode.Studio, launchTarget, cancellation);
         SetPortableLaunchStatus(Strings.Bootstrapper_Status_Starting);
         Dictionary<string, string> environment = new(Voidstrap.Utility.LinuxRuntimeChoice.RosemaryEnvironment(), StringComparer.Ordinal);
         if (player)
@@ -1635,6 +1649,7 @@ public static class LaunchHandler
         bool mocktailStartupStatusInstalled = false;
         CancellationToken cancellation = CancellationToken.None;
         CancellationTokenRegistration cancelRequested = default;
+        Bootstrapper? linuxBootstrapper = null;
 
         try
         {
@@ -1645,10 +1660,10 @@ public static class LaunchHandler
                 return;
             }
 
-            Bootstrapper? linuxBootstrapper = null;
             if (Voidstrap.Utility.Platform.UsesLinuxHost || OperatingSystem.IsMacOS())
             {
                 linuxBootstrapper = new(launchMode) { CancellationHandledByCaller = true };
+                linuxBootstrapper.BeginLauncherUpdateSearch();
                 cancellation = linuxBootstrapper.CancellationToken;
                 cancelRequested = cancellation.Register(OnPortableLaunchCancelRequested);
                 ShowPortableLaunchDialog(linuxBootstrapper);
@@ -1690,23 +1705,7 @@ public static class LaunchHandler
                 launchTarget =
                     runtimeKind == Voidstrap.Platform.RuntimeKind.Player ? "roblox://experiences/start" : "roblox-studio://launch";
             }
-            string rewrittenTarget = await Bootstrapper.RewriteVoidstrapMatchmakerBeforeDispatchAsync(
-                launchTarget,
-                launchMode,
-                cancellation,
-                Voidstrap.Utility.Platform.UsesLinuxHost ? ShowPortableMatchmakerSearch : null
-            );
-            cancellation.ThrowIfCancellationRequested();
-            if (!string.Equals(rewrittenTarget, launchTarget, StringComparison.Ordinal))
-            {
-                launchTarget = rewrittenTarget;
-                App.LaunchSettings.RobloxLaunchArgs = rewrittenTarget;
-            }
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && (sober || mocktail))
-                App.Logger.WriteLine(
-                    "LaunchHandler::LaunchPortableRuntime",
-                    Voidstrap.Platform.Linux.SoberLaunchLink.Describe(App.LaunchSettings.RobloxLaunchArgs.Length > 0 ? launchTarget : null)
-                );
+            Voidstrap.Utility.LaunchHeadStart.Begin(launchMode, launchTarget);
 
             if (rosemary && linuxBootstrapper is not null)
             {
@@ -1982,6 +1981,7 @@ public static class LaunchHandler
                     ClosePortableLaunchDialog();
                     soberLaunchLease?.Dispose();
                     soberLaunchLease = null;
+                    launchTarget = await TakePortableServerAsync(launchMode, launchTarget, cancellation);
                     List<string> resumeArguments = ["-soberrefresh", "-player", launchTarget];
                     if (App.LaunchSettings.QuietFlag.Active)
                         resumeArguments.Add("-quiet");
@@ -2189,6 +2189,12 @@ public static class LaunchHandler
                 Voidstrap.Utility.MacRobloxProcesses.CloseIdleMenuBarHelpers();
                 await PrestartMacVirtualDisplayAsync(cancellation);
             }
+            launchTarget = await TakePortableServerAsync(launchMode, launchTarget, cancellation);
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && (sober || mocktail))
+                App.Logger.WriteLine(
+                    "LaunchHandler::LaunchPortableRuntime",
+                    Voidstrap.Platform.Linux.SoberLaunchLink.Describe(App.LaunchSettings.RobloxLaunchArgs.Length > 0 ? launchTarget : null)
+                );
             DateTime launchRequestedUtc = DateTime.UtcNow;
             Voidstrap.Core.RuntimeLaunchCoordinator coordinator = new(host.PlayerRuntime, host.StudioRuntime);
             using CancellationTokenSource launchFinished = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
@@ -2282,6 +2288,7 @@ public static class LaunchHandler
             cancelRequested.Dispose();
             soberLaunchLease?.Dispose();
             Interlocked.Exchange(ref _portableLaunchActive, 0);
+            Task rememberingUpdate = linuxBootstrapper?.RememberFoundUpdateAsync() ?? Task.CompletedTask;
             if (!stayResident && !restarting)
             {
                 if (Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -2293,11 +2300,23 @@ public static class LaunchHandler
                 }
                 if (!TryRestartPortableLaunch(launchMode))
                 {
+                    await rememberingUpdate;
                     PortableSessionEnded.TrySetResult(true);
                     App.SoftTerminate();
                 }
             }
         }
+    }
+
+    private static async Task<string> TakePortableServerAsync(LaunchMode launchMode, string launchTarget, CancellationToken cancellation)
+    {
+        Task<string> search = Voidstrap.Utility.LaunchHeadStart.TakeServerAsync(launchMode, launchTarget);
+        if (!search.IsCompleted && Voidstrap.Utility.Platform.UsesLinuxHost)
+            SetPortableLaunchStatus("Finding the closest server");
+        string rewritten = await search.WaitAsync(cancellation);
+        if (!string.Equals(rewritten, launchTarget, StringComparison.Ordinal))
+            App.LaunchSettings.RobloxLaunchArgs = rewritten;
+        return rewritten;
     }
 
     private static async Task PrestartMacVirtualDisplayAsync(CancellationToken cancellation)
@@ -2869,11 +2888,6 @@ public static class LaunchHandler
         return string.IsNullOrEmpty(message) || !message.Contains("{product}", StringComparison.Ordinal)
             ? message
             : message.Replace("{product}", "Roblox", StringComparison.Ordinal);
-    }
-
-    private static void ShowPortableMatchmakerSearch()
-    {
-        SetPortableLaunchStatus("Finding the closest server");
     }
 
     private static void SetPortableLaunchStatus(string message)

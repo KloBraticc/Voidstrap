@@ -132,6 +132,8 @@ public partial class Watcher : IDisposable
             return;
         }
         Current = this;
+        if (_watcherData.MatchmakerPick is { } pick)
+            VoidstrapMatchmaker.RememberLaunchPick(pick);
         if (Voidstrap.Utility.Platform.IsWindows)
             MonitorRobloxClientProcess();
         StartSettingsWatcher();

@@ -98,7 +98,7 @@ public static partial class LaunchInterceptor
             App.Logger.WriteLine("LaunchInterceptor", "Cookie present, geo + matchmaker proceeding.");
             string preferredKey = ServerMatchmaker.ResolvePreferredDatacenterKey(placeId);
             MatchmakerCandidate? matchmakerCandidate = await VoidstrapMatchmaker
-                .PickBestJobIdAsync(placeId, null, VoidstrapMatchmaker.ResolveEffectiveCandidateCount(), preferredKey, token)
+                .PickBestJobIdAsync(placeId, null, VoidstrapMatchmaker.ResolveEffectiveCandidateCount(), preferredKey, token, launching: true)
                 .ConfigureAwait(continueOnCapturedContext: false);
             if (matchmakerCandidate == null || string.IsNullOrEmpty(matchmakerCandidate.JobId))
             {

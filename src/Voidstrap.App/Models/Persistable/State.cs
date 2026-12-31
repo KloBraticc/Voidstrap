@@ -48,6 +48,8 @@ public class State
 
     public DateTime LastLauncherUpdateCheckUtc { get; set; }
 
+    public string? FoundLauncherUpdateTag { get; set; }
+
     public string? DeclinedLinuxUpdateTag { get; set; }
 
     public string? StagedLinuxUpdateTag { get; set; }
