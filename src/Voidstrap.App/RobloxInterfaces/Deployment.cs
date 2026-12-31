@@ -213,6 +213,7 @@ public static class Deployment
         Task<ClientVersion> fetch = StartFetch(key, channel, binaryType);
         await Task.Delay(PrefetchLifetime).ConfigureAwait(false);
         ClientVersionFetches.TryRemove(new KeyValuePair<string, Task<ClientVersion>>(key, fetch));
+        _ = fetch.Exception;
     }
 
     private static Task<ClientVersion> StartFetch(string key, string channel, string binaryType) =>

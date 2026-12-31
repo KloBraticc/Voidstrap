@@ -155,7 +155,7 @@ public partial class Bootstrapper
 
     private IBootstrapperDialog? _dialog;
 
-    private string? _status;
+    private (string Message, bool Joining)? _status;
 
     private bool _cancelAllowed;
 
@@ -172,7 +172,7 @@ public partial class Bootstrapper
         }
         set
         {
-            string? status;
+            (string Message, bool Joining)? status;
             bool cancelAllowed;
             lock (_dialogGate)
             {
@@ -184,10 +184,18 @@ public partial class Bootstrapper
                 return;
             if (cancelAllowed)
                 value.CancelEnabled = true;
-            if (status != null)
-                value.Message = status;
+            if (status is { } latest)
+                ShowStatus(value, latest.Message, latest.Joining);
             ShowGameIcon();
         }
+    }
+
+    private static void ShowStatus(IBootstrapperDialog dialog, string message, bool joining)
+    {
+        if (joining && dialog is FluentDialog fluent)
+            fluent.ShowJoining(message);
+        else
+            dialog.Message = message;
     }
 
     private static readonly string? _launchStatusFile = Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE");
@@ -421,16 +429,8 @@ public partial class Bootstrapper
             }
         }
         lock (_dialogGate)
-            _status = message;
-        QueueOnDialog(
-            delegate
-            {
-                if (joining && Dialog is FluentDialog fluent)
-                    fluent.ShowJoining(message);
-                else
-                    Dialog!.Message = message;
-            }
-        );
+            _status = (message, joining);
+        QueueOnDialog(() => ShowStatus(Dialog!, message, joining));
         PublishLaunchStatus(message);
     }
 
@@ -656,7 +656,12 @@ public partial class Bootstrapper
             _cancelAllowed = true;
         Dialog?.CancelEnabled = true;
         SetStatus(Strings.Bootstrapper_Status_Connecting);
-        if (_launchMode == LaunchMode.Player && Voidstrap.Utility.Platform.SupportsWindowsClient)
+        if (
+            _launchMode == LaunchMode.Player
+            && Voidstrap.Utility.Platform.SupportsWindowsClient
+            && !App.LaunchSettings.NoLaunchFlag.Active
+            && !InstallOnly
+        )
         {
             _ = ShowLaunchGameAsync(_cancelTokenSource.Token);
             _savedOutfit = RobloxOutfits.ApplySavedForLaunchAsync(_launchCommandLine, _cancelTokenSource.Token);

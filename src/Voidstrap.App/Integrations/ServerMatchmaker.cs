@@ -627,7 +627,7 @@ public sealed class ServerMatchmaker : IDisposable
                     LOG_IDENT,
                     $"No server in the preferred datacenter {preferredCity} was found, staying in {currentDc.City} instead of moving somewhere you did not pick"
                 );
-                ShowAlert($"No server in {preferredCity} was found, staying in {currentDc.City}", 7);
+                ShowAlert($"{preferredCity} has no servers right now, staying in {currentDc.City}", 7);
             }
             else
             {

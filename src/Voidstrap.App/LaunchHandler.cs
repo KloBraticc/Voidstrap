@@ -704,10 +704,12 @@ public static class LaunchHandler
                 bootstrapperDialog = App.Settings.Prop.BootstrapperStyle.GetNew();
                 bootstrapperDialog.Bootstrapper = bootstrapper;
                 bootstrapper.Dialog = bootstrapperDialog;
+                Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Loaded, dialogReady.SetResult);
             }
-            finally
+            catch
             {
-                dialogReady.TrySetResult();
+                dialogReady.SetResult();
+                throw;
             }
         }
         if (App.Settings.Prop.ExclusiveFullscreen && Voidstrap.Utility.Platform.IsWindows)
