@@ -921,16 +921,21 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
 
     public bool DirectX12Unsupported { get; private set; }
 
+    public bool DirectX12NeedsRestart { get; private set; }
+
     private async Task ApplyDirectX12Async()
     {
         string executable = new Voidstrap.AppData.RobloxPlayerData().ExecutablePath;
         DirectX12Unsupported = DirectX12 && !await Task.Run(() => RobloxDirectX12.IsSupported(executable));
+        DirectX12NeedsRestart = !DirectX12Unsupported && await Task.Run(RobloxPlayerGuard.IsRunning);
         if (DirectX12Unsupported)
         {
             App.Settings.Prop.RobloxDirectX12 = false;
             OnPropertyChanged(nameof(DirectX12));
         }
         OnPropertyChanged(nameof(DirectX12Unsupported));
+        OnPropertyChanged(nameof(DirectX12NeedsRestart));
+        App.Settings.SaveDeferred();
         await Task.Run(() => RobloxDirectX12.Prepare(executable));
     }
 

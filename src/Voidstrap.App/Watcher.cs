@@ -864,6 +864,24 @@ public partial class Watcher : IDisposable
 
     private const int StartupCrashSeconds = 30;
 
+    private const int CrashReportAgeSeconds = 60;
+
+    private Action? _crashMessage;
+
+    internal void ShowCrashMessage()
+    {
+        try
+        {
+            _crashMessage?.Invoke();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException("Watcher::ShowCrashMessage", ex);
+        }
+    }
+
+    private static void ShowDirectX12CrashMessage() => Frontend.ShowMessageBox(Strings.Ui_Bootstrapper_DirectX12_Crashed, MessageBoxImage.Warning);
+
     private const int CrashHandlerDelaySeconds = 60;
 
     private const int CrashHandlerPollSeconds = 5;
@@ -889,15 +907,14 @@ public partial class Watcher : IDisposable
                         sessionStartedUtc = DateTime.UtcNow.AddSeconds(3);
                         continue;
                     }
-                    if (startedOnDirectX12 && RobloxDirectX12.TurnOffAfterCrash(new Voidstrap.AppData.RobloxPlayerData().ExecutablePath))
+                    if (startedOnDirectX12)
                     {
-                        RunOnApplicationDispatcher(static () =>
-                            Frontend.ShowMessageBox(Strings.Ui_Bootstrapper_DirectX12_Crashed, MessageBoxImage.Warning)
-                        );
+                        if (RobloxDirectX12.TurnOffAfterCrash(new Voidstrap.AppData.RobloxPlayerData().ExecutablePath))
+                            _crashMessage = ShowDirectX12CrashMessage;
                         return;
                     }
                     IReadOnlyList<string> disabled = ModCrashGuard.HandleCrash();
-                    RunOnApplicationDispatcher(() => ReportModCrash(disabled));
+                    _crashMessage = () => ReportModCrash(disabled);
                     return;
                 }
                 if ((DateTime.UtcNow - sessionStartedUtc).TotalSeconds >= SettleSeconds)
@@ -1110,11 +1127,13 @@ public partial class Watcher : IDisposable
             App.Logger.WriteLine("Watcher::Run", "Another Roblox took over this session, handing the watcher to it");
             return;
         }
-        RobloxDirectX12.EndSession();
-        if (DateTime.UtcNow - sessionStartedUtc < TimeSpan.FromSeconds(StartupCrashSeconds))
+        bool crashed = ModCrashGuard.HasCrashReportSince(DateTime.UtcNow.AddSeconds(-CrashReportAgeSeconds));
+        if (crashed || DateTime.UtcNow - sessionStartedUtc < TimeSpan.FromSeconds(StartupCrashSeconds))
         {
             await Task.WhenAny(crashMonitor, Task.Delay(5000)).ConfigureAwait(false);
         }
+        if (RobloxDirectX12.Active && RobloxDirectX12.EndSession(new Voidstrap.AppData.RobloxPlayerData().ExecutablePath, crashed))
+            _crashMessage = ShowDirectX12CrashMessage;
         if (_watcherData.AutoclosePids != null)
         {
             foreach (int autoclosePid in _watcherData.AutoclosePids)
@@ -1172,6 +1191,7 @@ public partial class Watcher : IDisposable
             using Process process = Process.GetProcessById(processId);
             processName = process.ProcessName;
             await process.WaitForExitAsync(token).ConfigureAwait(false);
+            App.Logger.WriteLine("Watcher::WaitForProcessExitAsync", $"Roblox closed with code 0x{(uint)process.ExitCode:X8}");
             return;
         }
         catch (ArgumentException)

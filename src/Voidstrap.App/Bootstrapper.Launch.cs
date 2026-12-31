@@ -476,7 +476,8 @@ public partial class Bootstrapper
             .ConfigureAwait(false);
         if (startupCrash && !ct.IsCancellationRequested)
         {
-            if (!RobloxDirectX12.TurnOffAfterCrash(AppData.ExecutablePath))
+            bool triesWithoutDirectX12 = RobloxDirectX12.SkipAfterCrash(AppData.ExecutablePath);
+            if (!triesWithoutDirectX12)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Roblox crashed before its renderer started, relaunching once as is");
                 Voidstrap.Utility.AppNotifications.RecordInfo(
@@ -489,6 +490,8 @@ public partial class Bootstrapper
             existingLogs = GetExistingLogFiles(rbxLogDir);
             (logFile, timedOut, startupCrash) = await LaunchAndWaitForLogFileAsync(rbxLogDir, existingLogs, startInfo, ct)
                 .ConfigureAwait(false);
+            if (triesWithoutDirectX12 && !startupCrash && !string.IsNullOrEmpty(logFile))
+                RobloxDirectX12.TurnOffAfterCrash(AppData.ExecutablePath);
         }
         if (startupCrash && !ct.IsCancellationRequested && _launchMode == LaunchMode.Player)
         {

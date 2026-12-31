@@ -81,6 +81,7 @@ public partial class BehaviourPage : UiPage, ISubPageHost
         {
             ActivityWatcher? watcher = Watcher.Current?.ActivityWatcher;
             behaviourViewModel.RobloxIntegrations = new IntegrationsViewModel(watcher ?? new ActivityWatcher(), watcher == null);
+            App.Settings.RefreshFromDisk();
             if (App.Settings.Revision != _settingsRevision)
             {
                 behaviourViewModel.OnPropertyChanged(string.Empty);

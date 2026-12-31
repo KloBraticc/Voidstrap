@@ -24,6 +24,7 @@
               <ui:ToggleSwitch IsChecked="{Binding DirectX12, Mode=TwoWay}" />
             </controls:OptionControl>
             <ui:InfoBar Padding="8" Margin="0,4,0,4" IsClosable="False" IsOpen="True" Severity="Warning" Message="{resources:Loc Ui_Bootstrapper_DirectX12_Unsupported}" Visibility="{Binding DirectX12Unsupported, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <ui:InfoBar Padding="8" Margin="0,4,0,4" IsClosable="False" IsOpen="True" Severity="Informational" Message="{resources:Loc Menu_SettingsSaved_Message}" Visibility="{Binding DirectX12NeedsRestart, Converter={StaticResource BooleanToVisibilityConverter}}" />
           </StackPanel>
           <ui:CardExpander Margin="0,8,0,0" Icon="Broom24" IsExpanded="False">
             <HeaderedContentControl.Header>

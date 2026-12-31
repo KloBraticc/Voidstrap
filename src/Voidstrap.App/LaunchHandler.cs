@@ -1290,6 +1290,7 @@ public static class LaunchHandler
                     Volatile.Write(ref _residentActive, 0);
                     if (rosemaryExit != null && !_residentCancellation.IsCancellationRequested)
                         await ReportRosemaryCrashAsync(rosemaryExit);
+                    resident.ShowCrashMessage();
                     await Voidstrap.Integrations.VoidEditClipHandoff.PromptAsync();
                     Watcher.ReopenSettingsForTestModeOnce();
                     PortableSessionEnded.TrySetResult(true);
@@ -3210,6 +3211,7 @@ public static class LaunchHandler
                     {
                         Cleaner.DoCleaning();
                     }
+                    watcher.ShowCrashMessage();
                     Voidstrap.Integrations.VoidEditClipHandoff.PromptAsync().GetAwaiter().GetResult();
                     Watcher.ForceShutdownAfterRobloxExit("LaunchHandler::LaunchWatcher");
                 }
