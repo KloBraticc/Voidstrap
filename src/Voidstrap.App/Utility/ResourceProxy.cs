@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Reflection;
 using System.Resources;
 using Voidstrap.Resources;
 using Voidstrap.Utility;
@@ -24,7 +23,7 @@ namespace Voidstrap.Utility
         {
             string? original = _baseManager.GetString(name, culture ?? Locale.CurrentCulture);
 
-            if (App.Settings.Prop.AutoTranslate && !string.IsNullOrEmpty(original))
+            if (culture == null && App.Settings.Prop.AutoTranslate && !string.IsNullOrEmpty(original))
             {
                 try
                 {
@@ -61,15 +60,9 @@ namespace Voidstrap.Utility
 
         public static void Inject()
         {
-            var field = typeof(Strings).GetField("resourceMan", BindingFlags.Static | BindingFlags.NonPublic);
-            if (field == null)
+            if (Strings.ResourceManager is not ResourceProxy)
             {
-                return;
-            }
-            ResourceManager originalManager = Strings.ResourceManager;
-            if (originalManager is not ResourceProxy)
-            {
-                field.SetValue(null, new ResourceProxy(originalManager));
+                Strings.ResourceManager = new ResourceProxy(Strings.ResourceManager);
             }
         }
     }
