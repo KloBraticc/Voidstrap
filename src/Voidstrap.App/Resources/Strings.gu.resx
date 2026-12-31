@@ -11574,13 +11574,25 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>સામગ્રી</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>આ પ્રકારની ફાઇલનું પૂર્વાવલોકન નથી.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>આ ફાઇલ ખાલી છે.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>કેટલાક આકારો ડાઉનલોડ થઈ શક્યા નહીં, તેથી તેના બદલે બોક્સ બતાવવામાં આવે છે.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ત્રિકોણ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>આ ફોન્ટ અજમાવવા ટાઇપ કરો</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>અક્ષરો: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>શેડર: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>કાચો ડેટા, {1} માંથી {0} બતાવાય છે</value>
   </data>
 </root>

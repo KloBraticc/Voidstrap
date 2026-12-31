@@ -1,16 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Reflection;
-using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.Json.Serialization;
-using System.Threading;
 using System.Windows;
-using Voidstrap.Resources;
-using Voidstrap.UI;
-using Voidstrap.Utility;
 
 namespace Voidstrap;
 
@@ -178,6 +168,8 @@ public class JsonManager<T>
         }
     }
 
+    private static readonly TimeSpan SaveTurnLimit = TimeSpan.FromSeconds(1);
+
     private long _saveWarnedAt = -10000;
 
     public virtual void Save()
@@ -206,6 +198,7 @@ public class JsonManager<T>
         IReadOnlyList<string> adopted = [];
         lock (_saveLock)
         {
+            using InterProcessLock? turn = SupportsMerge ? WaitForSaveTurn() : null;
             if (SupportsMerge)
                 adopted = AdoptExternalChanges(LOG_IDENT_CLASS + "::Save");
             JsonFile.SerializeAtomic(FileLocation, Prop, JsonOptions.Indented, createBackup);
@@ -217,6 +210,19 @@ public class JsonManager<T>
             }
         }
         NotifyAdopted(adopted);
+    }
+
+    private InterProcessLock? WaitForSaveTurn()
+    {
+        try
+        {
+            return new InterProcessLock("Save" + ClassName, SaveTurnLimit, acrossSessions: !OperatingSystem.IsWindows());
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT_CLASS + "::Save", "Saving without waiting for other Voidstrap processes: " + ex.Message);
+            return null;
+        }
     }
 
     private static string? SafeGetFileHash(string path)

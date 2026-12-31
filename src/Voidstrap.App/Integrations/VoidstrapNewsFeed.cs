@@ -7,6 +7,8 @@ internal static class VoidstrapNewsFeed
 {
     private const string ApiUrl = "https://api.github.com/repos/KloBraticc/VoidstrapNews-/contents/feed.json?ref=main";
     private const string RawUrl = "https://raw.githubusercontent.com/KloBraticc/VoidstrapNews-/main/feed.json";
+    private const string SceneUri = "pack://application:,,,/Resources/NewsScenes/";
+    private const int SceneCount = 10;
     private const int MaxFeedBytes = 2 * 1024 * 1024;
     private const int MaxPosts = 500;
     private const int MaxSeenPosts = 600;
@@ -144,6 +146,8 @@ internal static class VoidstrapNewsFeed
             if (result.Count >= MaxPosts)
                 break;
         }
+        for (int index = 0; index < result.Count; index++)
+            result[index].Image ??= SceneUri + (result.Count - index) % SceneCount + ".jpg";
         return result;
     }
 

@@ -1,15 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using Voidstrap.AppData;
-using Voidstrap.Enums;
-using Voidstrap.Models.Entities;
-using Voidstrap.Models.Persistable;
-using Voidstrap.UI;
 using MatchmakerAttempt = Voidstrap.Models.Persistable.MatchmakerAttempt;
 
 namespace Voidstrap.Integrations;
@@ -25,6 +14,8 @@ public sealed class ServerMatchmaker : IDisposable
     private static readonly TimeSpan MoveWindow = TimeSpan.FromSeconds(10.0);
 
     private static readonly TimeSpan PrefetchLimit = TimeSpan.FromSeconds(25.0);
+
+    private static readonly TimeSpan LearnDelay = TimeSpan.FromSeconds(20.0);
 
     private const int HandoffPollIntervalMs = 500;
 
@@ -58,6 +49,8 @@ public sealed class ServerMatchmaker : IDisposable
 
     private CancellationTokenSource? _currentCts;
 
+    private CancellationTokenSource? _learnCts;
+
     private readonly object _prefetchGate = new();
 
     private CancellationTokenSource? _prefetchCts;
@@ -90,11 +83,13 @@ public sealed class ServerMatchmaker : IDisposable
         _watcher = watcher ?? throw new ArgumentNullException(nameof(watcher));
         _activityWatcher.OnGameJoining += OnGameJoining;
         _activityWatcher.OnGameJoin += OnGameJoin;
+        _activityWatcher.OnGameLeave += OnGameLeave;
     }
 
     private void OnGameJoining(object? sender, EventArgs e)
     {
         CancelPrefetch();
+        StopLearning();
         try
         {
             Interlocked.Exchange(ref _currentCts, null)?.Cancel();
@@ -125,7 +120,7 @@ public sealed class ServerMatchmaker : IDisposable
         if (IsFriendServer(data))
             return;
 
-        MatchmakerCandidate? launchPick = VoidstrapMatchmaker.FindLaunchPick(data.JobId);
+        MatchmakerCandidate? launchPick = FindFinalPick(data);
         if (launchPick != null)
         {
             App.Logger.WriteLine(
@@ -146,6 +141,46 @@ public sealed class ServerMatchmaker : IDisposable
             _prefetch = PrefetchAsync(data.PlaceId, tried, ResolvePreferredDatacenterKey(data.PlaceId), cts);
         }
         App.Logger.WriteLine(LOG_IDENT, $"Joining place {data.PlaceId}, searching for a better server while Roblox loads");
+    }
+
+    private static MatchmakerCandidate? FindFinalPick(ActivityData data) =>
+        VoidstrapMatchmaker.FindLaunchPick(data.JobId) is { } pick
+        && (pick.MeetsGoal || (pick.EstimatedPingMs <= AcceptablePingMs && ResolvePreferredDatacenterKey(data.PlaceId).Length == 0))
+            ? pick
+            : null;
+
+    private void StartLearning(ActivityData data)
+    {
+        if (data.ServerType != ServerType.Public || !IsEnabled() || IsExcluded(data.PlaceId))
+            return;
+        CancellationTokenSource cts = new();
+        Interlocked.Exchange(ref _learnCts, cts)?.Cancel();
+        if (_disposed)
+            StopLearning();
+        _ = LearnAsync(data.PlaceId, cts);
+    }
+
+    private void StopLearning() => Interlocked.Exchange(ref _learnCts, null)?.Cancel();
+
+    private async Task LearnAsync(long placeId, CancellationTokenSource cts)
+    {
+        const string LOG_IDENT = "ServerMatchmaker::LearnAsync";
+
+        try
+        {
+            await Task.Delay(LearnDelay, cts.Token).ConfigureAwait(false);
+            await VoidstrapMatchmaker.LearnServersAsync(placeId, ResolvePreferredDatacenterKey(placeId), cts.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The servers of this game could not be learned: " + ex.Message);
+        }
+        finally
+        {
+            if (Interlocked.CompareExchange(ref _learnCts, null, cts) == cts)
+                cts.Dispose();
+        }
     }
 
     private async Task<MatchmakerCandidate?> PrefetchAsync(
@@ -199,7 +234,16 @@ public sealed class ServerMatchmaker : IDisposable
     private void OnGameJoin(object? sender, EventArgs e)
     {
         CompleteLinuxRejoinLease();
-        _ = HandleGameJoinAsync();
+        _ = HandleGameJoinThenLearnAsync();
+    }
+
+    private void OnGameLeave(object? sender, EventArgs e) => StopLearning();
+
+    private async Task HandleGameJoinThenLearnAsync()
+    {
+        await HandleGameJoinAsync().ConfigureAwait(false);
+        if (_activityWatcher.Data is { } data)
+            StartLearning(data);
     }
 
     private async Task HandleGameJoinAsync()
@@ -275,7 +319,7 @@ public sealed class ServerMatchmaker : IDisposable
                 return;
             }
 
-            MatchmakerCandidate? launchPick = VoidstrapMatchmaker.FindLaunchPick(data.JobId);
+            MatchmakerCandidate? launchPick = FindFinalPick(data);
             if (launchPick != null && _linuxRejoinTarget == null)
             {
                 string city = launchPick.Datacenter?.City ?? "the picked datacenter";
@@ -320,6 +364,11 @@ public sealed class ServerMatchmaker : IDisposable
         try
         {
             ServerFetchStore.RecordSighting(data.MachineAddress);
+            if (data.ServerType == ServerType.Public)
+            {
+                KnownServers.Remember(data.PlaceId, data.JobId, data.MachineAddress, 0);
+                KnownServers.Save(data.PlaceId);
+            }
             using CancellationTokenSource timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(8.0));
             RobloxDatacenter? dc = await VoidstrapMatchmaker
                 .LookupUnknownIpAsync(data.MachineAddress, timeoutCts.Token)
@@ -565,7 +614,7 @@ public sealed class ServerMatchmaker : IDisposable
                 string preferredCity = preferredKey.Split('|')[0];
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Preferred datacenter {preferredCity} has no servers right now, staying in {currentDc.City} instead of moving somewhere you did not pick"
+                    $"No server in the preferred datacenter {preferredCity} was found, staying in {currentDc.City} instead of moving somewhere you did not pick"
                 );
                 ShowAlert($"{preferredCity} has no servers right now, staying in {currentDc.City}", 7);
             }
@@ -1223,9 +1272,11 @@ public sealed class ServerMatchmaker : IDisposable
         {
             _activityWatcher.OnGameJoining -= OnGameJoining;
             _activityWatcher.OnGameJoin -= OnGameJoin;
+            _activityWatcher.OnGameLeave -= OnGameLeave;
         }
         catch { }
         CancelPrefetch();
+        StopLearning();
         try
         {
             CancellationTokenSource? current = Interlocked.Exchange(ref _currentCts, null);

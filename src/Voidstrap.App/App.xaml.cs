@@ -1,33 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Reflection;
 using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using DiscordRPC;
-using Voidstrap.Enums;
-using Voidstrap.Extensions;
-using Voidstrap.Integrations;
 using Voidstrap.Integrations.AssetProxy;
-using Voidstrap.Models.APIs.GitHub;
-using Voidstrap.Models.Attributes;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Models.SettingTasks.Base;
-using Voidstrap.UI;
 using Voidstrap.UI.ViewModels.ContextMenu;
-using Voidstrap.Utility;
-using ParameterExpression = System.Linq.Expressions.ParameterExpression;
 
 namespace Voidstrap;
 
@@ -887,7 +866,12 @@ public partial class App : Application
 
     private static TimeSpan _upgradeCheckTime;
 
-    internal static void NoteMainEntered() => _mainEnteredUtc = DateTime.UtcNow;
+    internal static void NoteMainEntered(string[] args)
+    {
+        _mainEnteredUtc = DateTime.UtcNow;
+        if (JitProfileName(args) == "Player")
+            Voidstrap.Utility.LaunchHeadStart.BeginBeforeSettings();
+    }
 
     internal static void NoteAppBuilt() => _appBuiltUtc = DateTime.UtcNow;
 
@@ -1189,6 +1173,8 @@ public partial class App : Application
         }
         long persistentStateStarted = Stopwatch.GetTimestamp();
         LoadPersistentState();
+        if (LaunchSettings.RobloxLaunchMode is LaunchMode.Player or LaunchMode.Studio && !cli && !LaunchSettings.IsHelperInvocation)
+            Voidstrap.Utility.LaunchHeadStart.Begin(LaunchSettings.RobloxLaunchMode, LaunchSettings.RobloxLaunchArgs);
         Wpf.Ui.Controls.TitleBar.WindowMenuText = WindowMenuText;
         if (cli)
         {

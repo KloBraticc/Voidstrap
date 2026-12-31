@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Voidstrap.Models.Persistable;
 
 public class AppState
@@ -17,6 +15,8 @@ public class AppState
     public Dictionary<string, List<string>> ManagedModManifest { get; set; } = new Dictionary<string, List<string>>();
 
     public string ModApplyVersion { get; set; } = string.Empty;
+
+    public string? CheckedFolder { get; set; }
 
     public List<string>? CriticalFiles { get; set; }
 }

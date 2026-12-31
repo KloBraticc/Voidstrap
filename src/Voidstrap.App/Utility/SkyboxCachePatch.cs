@@ -1,3 +1,5 @@
+using System.IO.Enumeration;
+
 namespace Voidstrap.Utility;
 
 internal static class SkyboxCachePatch
@@ -5,6 +7,8 @@ internal static class SkyboxCachePatch
     private const string ResourceName = "SkyboxPatch.bin";
 
     private const int MaxHeaderBytes = 4096;
+
+    private const int HashLength = 32;
 
     private static readonly (string Hash, int Length, string Sha256)[] DefaultFaces =
     [
@@ -26,6 +30,41 @@ internal static class SkyboxCachePatch
     private static readonly Lazy<byte[]> Patch = new(() => Resource.Get(ResourceName));
 
     private static string BackupFolder => Path.Combine(Paths.Data, "SkyboxCache");
+
+    private static readonly TimeSpan SearchLifetime = TimeSpan.FromSeconds(60);
+
+    private static readonly Lock SearchGate = new();
+
+    private static FaceSearch? _search;
+
+    private sealed record FaceSearch(string Root, long StartedAt, Task<string[]> Faces);
+
+    public static void BeginSearch()
+    {
+        if (!Directory.Exists(BackupFolder))
+            return;
+        string root = RobloxAssetCache.Root;
+        lock (SearchGate)
+        {
+            if (FindSearch(root) == null)
+                _search = new FaceSearch(root, Stopwatch.GetTimestamp(), Task.Run(() => FindDefaultFaces(root)));
+        }
+    }
+
+    private static FaceSearch? FindSearch(string root) =>
+        _search is { } search && search.Root == root && Stopwatch.GetElapsedTime(search.StartedAt) < SearchLifetime ? search : null;
+
+    private static string[] TakeDefaultFaces()
+    {
+        string root = RobloxAssetCache.Root;
+        FaceSearch? search;
+        lock (SearchGate)
+        {
+            search = FindSearch(root);
+            _search = null;
+        }
+        return search?.Faces.GetAwaiter().GetResult() ?? FindDefaultFaces(root);
+    }
 
     public static void Update(bool active)
     {
@@ -51,7 +90,7 @@ internal static class SkyboxCachePatch
     {
         HashSet<string> hashes = [.. DefaultFaces.Select(face => face.Hash)];
         hashes.UnionWith(RobloxAssetCache.InstalledHashes(BackupFolder));
-        hashes.UnionWith(FindDefaultFaces());
+        hashes.UnionWith(TakeDefaultFaces());
         if (RobloxAssetCache.InstalledHashes(BackupFolder).Count() == hashes.Count && hashes.All(IsPatched))
         {
             RobloxCacheIndex.Sync(hashes);
@@ -74,23 +113,37 @@ internal static class SkyboxCachePatch
             Directory.Delete(BackupFolder, recursive: true);
     }
 
-    private static IEnumerable<string> FindDefaultFaces()
+    private static string[] FindDefaultFaces(string root)
     {
-        DirectoryInfo root = new(RobloxAssetCache.Root);
-        if (!root.Exists)
-            yield break;
-        foreach (FileInfo file in root.EnumerateFiles("*", SearchOption.AllDirectories))
+        if (!Directory.Exists(root))
+            return [];
+        FileSystemEnumerable<(string Path, long Length)> candidates = new(
+            root,
+            static (ref FileSystemEntry entry) => (entry.ToFullPath(), entry.Length),
+            new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = false, AttributesToSkip = 0 }
+        )
         {
-            if (!RobloxAssetCache.IsValidHash(file.Name))
-                continue;
-            foreach ((_, int length, string sha256) in DefaultFaces)
-            {
-                long header = file.Length - length;
-                if (header is >= RobloxAssetCache.HeaderBytes and <= MaxHeaderBytes && HasPayload(file.FullName, (int)header, sha256))
-                    yield return file.Name;
-            }
-        }
+            ShouldIncludePredicate = static (ref FileSystemEntry entry) =>
+                !entry.IsDirectory && entry.FileName.Length == HashLength && HasFaceLength(entry.Length),
+        };
+        return [.. candidates.Where(static file => IsDefaultFace(file.Path, file.Length)).Select(static file => Path.GetFileName(file.Path))];
     }
+
+    private static bool HasFaceLength(long length)
+    {
+        foreach ((_, int face, _) in DefaultFaces)
+        {
+            if (length - face is >= RobloxAssetCache.HeaderBytes and <= MaxHeaderBytes)
+                return true;
+        }
+        return false;
+    }
+
+    private static bool IsDefaultFace(string path, long length) =>
+        RobloxAssetCache.IsValidHash(Path.GetFileName(path))
+        && DefaultFaces.Any(face =>
+            length - face.Length is >= RobloxAssetCache.HeaderBytes and <= MaxHeaderBytes && HasPayload(path, (int)(length - face.Length), face.Sha256)
+        );
 
     private static bool HasPayload(string path, int header, string sha256)
     {

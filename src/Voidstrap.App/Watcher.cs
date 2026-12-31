@@ -1,22 +1,12 @@
-using System;
-using System.Diagnostics;
-using System.IO;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 using System.Windows;
 using Voidstrap.Core;
-using Voidstrap.Extensions;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.Clipper;
-using Voidstrap.Models;
-using Voidstrap.UI;
 using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Crosshair;
 using Voidstrap.UI.Elements.Overlay;
 using Voidstrap.UI.ViewModels.Settings;
-using Voidstrap.Utility;
 
 namespace Voidstrap;
 
@@ -132,6 +122,8 @@ public partial class Watcher : IDisposable
             return;
         }
         Current = this;
+        if (_watcherData.MatchmakerPick is { } pick)
+            VoidstrapMatchmaker.RememberLaunchPick(pick);
         if (Voidstrap.Utility.Platform.IsWindows)
             MonitorRobloxClientProcess();
         StartSettingsWatcher();

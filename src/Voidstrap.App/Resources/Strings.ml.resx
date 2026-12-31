@@ -11574,13 +11574,25 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>ഉള്ളടക്കം</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ഈ തരം ഫയലിന് പ്രിവ്യൂ ഇല്ല.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ഈ ഫയൽ ശൂന്യമാണ്.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>ചില രൂപങ്ങൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല, അതിനാൽ പകരം പെട്ടികൾ കാണിക്കുന്നു.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ത്രികോണങ്ങൾ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>ഈ ഫോണ്ട് പരീക്ഷിക്കാൻ ടൈപ്പ് ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>അക്ഷരങ്ങൾ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>ഷേഡറുകൾ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>അസംസ്കൃത ഡാറ്റ, {1}-ൽ {0} കാണിക്കുന്നു</value>
   </data>
 </root>

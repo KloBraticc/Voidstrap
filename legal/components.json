@@ -452,6 +452,36 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "arrayref",
+    "version": "0.3.9",
+    "license": "BSD-2-Clause",
+    "source": "https://static.crates.io/crates/arrayref/arrayref-0.3.9.crate",
+    "documents": [
+      {
+        "path": "texts/1bc7e6f475b3ec99b7e2.txt",
+        "source": "https://static.crates.io/crates/arrayref/arrayref-0.3.9.crate: arrayref-0.3.9/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "arrayvec",
+    "version": "0.7.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/arrayvec/arrayvec-0.7.9.crate",
+    "documents": [
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/arrayvec/arrayvec-0.7.9.crate: arrayvec-0.7.9/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/4da95ec4ecb65b738d47.txt",
+        "source": "https://static.crates.io/crates/arrayvec/arrayvec-0.7.9.crate: arrayvec-0.7.9/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "autocfg",
     "version": "1.5.2",
     "license": "Apache-2.0 OR MIT",
@@ -655,6 +685,19 @@
       {
         "path": "texts/9a3aeb3f63659c4c6302.txt",
         "source": "https://static.crates.io/crates/constant_time_eq/constant_time_eq-0.6.2.crate: constant_time_eq-0.6.2/LICENSE-MIT0"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "core_maths",
+    "version": "0.1.1",
+    "license": "MIT",
+    "source": "https://static.crates.io/crates/core_maths/core_maths-0.1.1.crate",
+    "documents": [
+      {
+        "path": "texts/9ebf8c4cc0b735ca13a7.txt",
+        "source": "https://static.crates.io/crates/core_maths/core_maths-0.1.1.crate: core_maths-0.1.1/LICENSE"
       }
     ]
   },
@@ -1162,6 +1205,19 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "libm",
+    "version": "0.2.16",
+    "license": "MIT",
+    "source": "https://static.crates.io/crates/libm/libm-0.2.16.crate",
+    "documents": [
+      {
+        "path": "texts/3823dda7cf046602f4b4.txt",
+        "source": "https://static.crates.io/crates/libm/libm-0.2.16.crate: libm-0.2.16/LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "linux-raw-sys",
     "version": "0.12.1",
     "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
@@ -1199,6 +1255,23 @@
       {
         "path": "texts/7dc1552e88f49132cb35.txt",
         "source": "https://static.crates.io/crates/litrs/litrs-1.1.0.crate: litrs-1.1.0/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "log",
+    "version": "0.4.35",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/log/log-0.4.35.crate",
+    "documents": [
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/log/log-0.4.35.crate: log-0.4.35/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/6485b8ed310d3f0340bf.txt",
+        "source": "https://static.crates.io/crates/log/log-0.4.35.crate: log-0.4.35/LICENSE-MIT"
       }
     ]
   },
@@ -1416,6 +1489,23 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "paste",
+    "version": "1.0.15",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/paste/paste-1.0.15.crate",
+    "documents": [
+      {
+        "path": "texts/62c7a1e35f56406896d7.txt",
+        "source": "https://static.crates.io/crates/paste/paste-1.0.15.crate: paste-1.0.15/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/23f18e03dc49df91622f.txt",
+        "source": "https://static.crates.io/crates/paste/paste-1.0.15.crate: paste-1.0.15/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "pin-project-lite",
     "version": "0.2.19",
     "license": "Apache-2.0 OR MIT",
@@ -1577,6 +1667,19 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "rustybuzz",
+    "version": "0.20.1",
+    "license": "MIT",
+    "source": "https://static.crates.io/crates/rustybuzz/rustybuzz-0.20.1.crate",
+    "documents": [
+      {
+        "path": "texts/3a7c3f0b887abb7c638f.txt",
+        "source": "https://static.crates.io/crates/rustybuzz/rustybuzz-0.20.1.crate: rustybuzz-0.20.1/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "serde",
     "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
@@ -1718,6 +1821,36 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "smallvec",
+    "version": "1.16.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/smallvec/smallvec-1.16.7.crate",
+    "documents": [
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/smallvec/smallvec-1.16.7.crate: smallvec-1.16.7/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/0b28172679e0009b655d.txt",
+        "source": "https://static.crates.io/crates/smallvec/smallvec-1.16.7.crate: smallvec-1.16.7/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "strict-num",
+    "version": "0.1.1",
+    "license": "MIT",
+    "source": "https://static.crates.io/crates/strict-num/strict-num-0.1.1.crate",
+    "documents": [
+      {
+        "path": "texts/3085885678bb161f6c47.txt",
+        "source": "https://static.crates.io/crates/strict-num/strict-num-0.1.1.crate: strict-num-0.1.1/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "syn",
     "version": "2.0.119",
     "license": "MIT OR Apache-2.0",
@@ -1769,6 +1902,27 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "texture2ddecoder",
+    "version": "0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/texture2ddecoder/texture2ddecoder-0.1.2.crate",
+    "documents": [
+      {
+        "path": "texts/d177a40f3102b6ff7cf9.txt",
+        "source": "https://static.crates.io/crates/texture2ddecoder/texture2ddecoder-0.1.2.crate: texture2ddecoder-0.1.2/COPYRIGHT"
+      },
+      {
+        "path": "texts/95bd3988beee069fa284.txt",
+        "source": "https://static.crates.io/crates/texture2ddecoder/texture2ddecoder-0.1.2.crate: texture2ddecoder-0.1.2/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/30fefc3a7d6a00415418.txt",
+        "source": "https://static.crates.io/crates/texture2ddecoder/texture2ddecoder-0.1.2.crate: texture2ddecoder-0.1.2/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "thiserror",
     "version": "2.0.24",
     "license": "MIT OR Apache-2.0",
@@ -1803,6 +1957,32 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "tiny-skia",
+    "version": "0.12.0",
+    "license": "BSD-3-Clause",
+    "source": "https://static.crates.io/crates/tiny-skia/tiny-skia-0.12.0.crate",
+    "documents": [
+      {
+        "path": "texts/6d41e05f1d54fe726997.txt",
+        "source": "https://static.crates.io/crates/tiny-skia/tiny-skia-0.12.0.crate: tiny-skia-0.12.0/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tiny-skia-path",
+    "version": "0.12.0",
+    "license": "BSD-3-Clause",
+    "source": "https://static.crates.io/crates/tiny-skia-path/tiny-skia-path-0.12.0.crate",
+    "documents": [
+      {
+        "path": "texts/6d41e05f1d54fe726997.txt",
+        "source": "https://static.crates.io/crates/tiny-skia-path/tiny-skia-path-0.12.0.crate: tiny-skia-path-0.12.0/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "tokio",
     "version": "1.55.0",
     "license": "MIT",
@@ -1811,6 +1991,23 @@
       {
         "path": "texts/253cd04c6714889df2d3.txt",
         "source": "https://static.crates.io/crates/tokio/tokio-1.55.0.crate: tokio-1.55.0/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ttf-parser",
+    "version": "0.25.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/ttf-parser/ttf-parser-0.25.1.crate",
+    "documents": [
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/ttf-parser/ttf-parser-0.25.1.crate: ttf-parser-0.25.1/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/f3c9fe731c701ed77fd5.txt",
+        "source": "https://static.crates.io/crates/ttf-parser/ttf-parser-0.25.1.crate: ttf-parser-0.25.1/LICENSE-MIT"
       }
     ]
   },
@@ -1854,6 +2051,61 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "unicode-bidi",
+    "version": "0.3.18",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/unicode-bidi/unicode-bidi-0.3.18.crate",
+    "documents": [
+      {
+        "path": "texts/edb20b474f6cbd4f4db0.txt",
+        "source": "https://static.crates.io/crates/unicode-bidi/unicode-bidi-0.3.18.crate: unicode-bidi-0.3.18/COPYRIGHT"
+      },
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/unicode-bidi/unicode-bidi-0.3.18.crate: unicode-bidi-0.3.18/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/7b63ecd5f1902af1b637.txt",
+        "source": "https://static.crates.io/crates/unicode-bidi/unicode-bidi-0.3.18.crate: unicode-bidi-0.3.18/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-bidi-mirroring",
+    "version": "0.4.0",
+    "license": "MIT/Apache-2.0",
+    "source": "https://static.crates.io/crates/unicode-bidi-mirroring/unicode-bidi-mirroring-0.4.0.crate",
+    "documents": [
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/unicode-bidi-mirroring/unicode-bidi-mirroring-0.4.0.crate: unicode-bidi-mirroring-0.4.0/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/59a1fdac3bd550043599.txt",
+        "source": "https://static.crates.io/crates/unicode-bidi-mirroring/unicode-bidi-mirroring-0.4.0.crate: unicode-bidi-mirroring-0.4.0/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-ccc",
+    "version": "0.4.0",
+    "license": "MIT/Apache-2.0",
+    "source": "https://static.crates.io/crates/unicode-ccc/unicode-ccc-0.4.0.crate",
+    "documents": [
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/unicode-ccc/unicode-ccc-0.4.0.crate: unicode-ccc-0.4.0/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/59a1fdac3bd550043599.txt",
+        "source": "https://static.crates.io/crates/unicode-ccc/unicode-ccc-0.4.0.crate: unicode-ccc-0.4.0/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "unicode-ident",
     "version": "1.0.27",
     "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
@@ -1870,6 +2122,48 @@
       {
         "path": "texts/f7db81051789b729fea5.txt",
         "source": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.27.crate: unicode-ident-1.0.27/LICENSE-UNICODE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-properties",
+    "version": "0.1.5",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "source": "https://static.crates.io/crates/unicode-properties/unicode-properties-0.1.5.crate",
+    "documents": [
+      {
+        "path": "texts/23860c2a7b5d96b21569.txt",
+        "source": "https://static.crates.io/crates/unicode-properties/unicode-properties-0.1.5.crate: unicode-properties-0.1.5/COPYRIGHT"
+      },
+      {
+        "path": "texts/a60eea817514531668d7.txt",
+        "source": "https://static.crates.io/crates/unicode-properties/unicode-properties-0.1.5.crate: unicode-properties-0.1.5/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/7b63ecd5f1902af1b637.txt",
+        "source": "https://static.crates.io/crates/unicode-properties/unicode-properties-0.1.5.crate: unicode-properties-0.1.5/LICENSE-MIT"
+      },
+      {
+        "path": "texts/e7a93b009565cfce5591.txt",
+        "source": "https://static.crates.io/crates/unicode-properties/unicode-properties-0.1.5.crate: unicode-properties-0.1.5/LICENSE-UNICODE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-script",
+    "version": "0.5.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/unicode-script/unicode-script-0.5.9.crate",
+    "documents": [
+      {
+        "path": "texts/7cbb56d1b5d83d735056.txt",
+        "source": "https://static.crates.io/crates/unicode-script/unicode-script-0.5.9.crate: unicode-script-0.5.9/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/7ad3ea8ca3caf894db98.txt",
+        "source": "https://static.crates.io/crates/unicode-script/unicode-script-0.5.9.crate: unicode-script-0.5.9/LICENSE-MIT"
       }
     ]
   },

@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using System.IO.Compression;
 using System.Windows;
 using System.Windows.Media;
@@ -14,51 +12,12 @@ public static class KtxDecoder
 
     private const int MaxDecompressedBytes = 64 * 1024 * 1024;
 
-    private sealed class BitReader
-    {
-        private readonly byte[] _d;
-
-        private int _byte;
-
-        private int _bit;
-
-        public BitReader(byte[] d, int off)
-        {
-            _d = d;
-            _byte = off;
-            _bit = 0;
-        }
-
-        public int Read(int n)
-        {
-            int num = 0;
-            for (int i = 0; i < n; i++)
-            {
-                if (_byte >= _d.Length)
-                {
-                    break;
-                }
-                int num2 = (_d[_byte] >> _bit) & 1;
-                num |= num2 << i;
-                if (++_bit == 8)
-                {
-                    _bit = 0;
-                    _byte++;
-                }
-            }
-            return num;
-        }
-    }
-
     private static readonly byte[] KtxHead = new byte[5] { 171, 75, 84, 88, 32 };
 
+    private static readonly (uint Width, uint Height)[] AstcBlocks =
+        [(4, 4), (5, 4), (5, 5), (6, 5), (6, 6), (8, 5), (8, 6), (8, 8), (10, 5), (10, 6), (10, 8), (10, 10), (12, 10), (12, 12)];
+
     private static readonly byte[] KtxTail = new byte[5] { 187, 13, 10, 26, 10 };
-
-    private static readonly int[] Bc7W2 = new int[4] { 0, 21, 43, 64 };
-
-    private static readonly int[] Bc7W3 = new int[8] { 0, 9, 18, 27, 37, 46, 55, 64 };
-
-    private static readonly int[] Bc7W4 = new int[16] { 0, 4, 9, 13, 17, 21, 26, 30, 34, 38, 43, 47, 51, 55, 60, 64 };
 
     public static bool IsKtx(byte[] d, int off = 0)
     {
@@ -203,12 +162,10 @@ public static class KtxDecoder
             case 36286u:
                 array = DecodeBc5(data, p, num2, num3);
                 break;
-            case 36492u:
-            case 36493u:
-                array = DecodeBc7(data, p, num2, num3);
-                break;
             default:
-                array = DecodeUncompressed(data, p, num2, num3, glFormat, glType);
+                array = GlBlockFormat(num) is { } format
+                    ? DecodeNative(data, p, num2, num3, format)
+                    : DecodeUncompressed(data, p, num2, num3, glFormat, glType);
                 break;
         }
         byte[]? array2 = array;
@@ -286,16 +243,12 @@ public static class KtxDecoder
             case 142u:
                 array2 = DecodeBc5(array, 0, num2, num3);
                 break;
-            case 145u:
-            case 146u:
-                array2 = DecodeBc7(array, 0, num2, num3);
-                break;
             case 37u:
             case 43u:
                 array2 = RawRgba(array, num2, num3);
                 break;
             default:
-                array2 = null;
+                array2 = VulkanBlockFormat(num) is { } format ? DecodeNative(array, 0, num2, num3, format) : null;
                 break;
         }
         byte[]? array3 = array2;
@@ -625,7 +578,7 @@ public static class KtxDecoder
         return cv[num3];
     }
 
-    private static byte[] DecodeBc4(byte[] d, int pos, int w, int h)
+    internal static byte[] DecodeBc4(byte[] d, int pos, int w, int h)
     {
         byte[] array = new byte[w * h * 4];
         byte[] array2 = new byte[8];
@@ -652,7 +605,7 @@ public static class KtxDecoder
         return array;
     }
 
-    private static byte[] DecodeBc5(byte[] d, int pos, int w, int h)
+    internal static byte[] DecodeBc5(byte[] d, int pos, int w, int h)
     {
         byte[] array = new byte[w * h * 4];
         byte[] array2 = new byte[8];
@@ -685,247 +638,45 @@ public static class KtxDecoder
         return array;
     }
 
-    private static int Interp(int a, int b, int wgt)
-    {
-        return a * (64 - wgt) + b * wgt + 32 >> 6;
-    }
+    private static byte[]? DecodeNative(byte[] data, int position, int width, int height, BlockFormat format) =>
+        NativeImaging.TryDecodeBlocks(data.AsSpan(position), format, width, height, out byte[] pixels) ? pixels : null;
 
-    private static int Exp5(int v)
-    {
-        return (v << 3) | (v >> 2);
-    }
+    private static BlockFormat? GlBlockFormat(uint format) =>
+        format switch
+        {
+            36492 or 36493 => BlockFormat.Bc7,
+            36494 => BlockFormat.Bc6Signed,
+            36495 => BlockFormat.Bc6Unsigned,
+            36196 => BlockFormat.Etc1,
+            37488 => BlockFormat.EacRed,
+            37490 => BlockFormat.EacRedGreen,
+            37492 or 37493 => BlockFormat.Etc2,
+            37494 or 37495 => BlockFormat.Etc2Cutout,
+            37496 or 37497 => BlockFormat.Etc2Alpha,
+            >= 37808 and <= 37821 => AstcBlockFormat(format - 37808),
+            >= 37840 and <= 37853 => AstcBlockFormat(format - 37840),
+            _ => null,
+        };
 
-    private static int Exp6(int v)
-    {
-        return (v << 2) | (v >> 4);
-    }
+    private static BlockFormat? VulkanBlockFormat(uint format) =>
+        format switch
+        {
+            143 => BlockFormat.Bc6Unsigned,
+            144 => BlockFormat.Bc6Signed,
+            145 or 146 => BlockFormat.Bc7,
+            147 or 148 => BlockFormat.Etc2,
+            149 or 150 => BlockFormat.Etc2Cutout,
+            151 or 152 => BlockFormat.Etc2Alpha,
+            153 => BlockFormat.EacRed,
+            155 => BlockFormat.EacRedGreen,
+            >= 157 and <= 184 => AstcBlockFormat((format - 157) / 2),
+            _ => null,
+        };
 
-    private static int Exp7(int v)
+    private static BlockFormat AstcBlockFormat(uint index)
     {
-        return (v << 1) | (v >> 6);
-    }
-
-    private static void ApplyRot(int rot, ref int r, ref int g, ref int b, ref int a)
-    {
-        switch (rot)
-        {
-            case 1:
-                {
-                    int num = r;
-                    int num2 = a;
-                    a = num;
-                    r = num2;
-                    break;
-                }
-            case 2:
-                {
-                    int num2 = g;
-                    int num = a;
-                    a = num2;
-                    g = num;
-                    break;
-                }
-            case 3:
-                {
-                    int num = b;
-                    int num2 = a;
-                    a = num;
-                    b = num2;
-                    break;
-                }
-        }
-    }
-
-    private static byte[] DecodeBc7(byte[] d, int pos, int w, int h)
-    {
-        byte[] array = new byte[w * h * 4];
-        for (int i = 0; i < h; i += 4)
-        {
-            for (int j = 0; j < w; j += 4)
-            {
-                if (pos + 16 > d.Length)
-                {
-                    return array;
-                }
-                BitReader bitReader = new BitReader(d, pos);
-                int k;
-                for (k = 0; k < 8; k++)
-                {
-                    if (bitReader.Read(1) != 0)
-                    {
-                        break;
-                    }
-                }
-                switch (k)
-                {
-                    case 4:
-                        Bc7Mode4(bitReader, array, w, h, j, i);
-                        break;
-                    case 5:
-                        Bc7Mode5(bitReader, array, w, h, j, i);
-                        break;
-                    case 6:
-                        Bc7Mode6(bitReader, array, w, h, j, i);
-                        break;
-                    default:
-                        {
-                            for (int l = 0; l < 4; l++)
-                            {
-                                for (int m = 0; m < 4; m++)
-                                {
-                                    Put(array, w, h, j + m, i + l, 128, 128, 128, byte.MaxValue);
-                                }
-                            }
-                            break;
-                        }
-                }
-                pos += 16;
-            }
-        }
-        return array;
-    }
-
-    private static void Bc7Mode6(BitReader br, byte[] o, int w, int h, int bx, int by)
-    {
-        int[] array = new int[2];
-        int[] array2 = new int[2];
-        int[] array3 = new int[2];
-        int[] array4 = new int[2];
-        array[0] = br.Read(7);
-        array[1] = br.Read(7);
-        array2[0] = br.Read(7);
-        array2[1] = br.Read(7);
-        array3[0] = br.Read(7);
-        array3[1] = br.Read(7);
-        array4[0] = br.Read(7);
-        array4[1] = br.Read(7);
-        int num = br.Read(1);
-        int num2 = br.Read(1);
-        array[0] = (array[0] << 1) | num;
-        array[1] = (array[1] << 1) | num2;
-        array2[0] = (array2[0] << 1) | num;
-        array2[1] = (array2[1] << 1) | num2;
-        array3[0] = (array3[0] << 1) | num;
-        array3[1] = (array3[1] << 1) | num2;
-        array4[0] = (array4[0] << 1) | num;
-        array4[1] = (array4[1] << 1) | num2;
-        for (int i = 0; i < 16; i++)
-        {
-            int num3 = br.Read((i == 0) ? 3 : 4);
-            int wgt = Bc7W4[num3];
-            Put(
-                o,
-                w,
-                h,
-                bx + (i & 3),
-                by + (i >> 2),
-                (byte)Interp(array[0], array[1], wgt),
-                (byte)Interp(array2[0], array2[1], wgt),
-                (byte)Interp(array3[0], array3[1], wgt),
-                (byte)Interp(array4[0], array4[1], wgt)
-            );
-        }
-    }
-
-    private static void Bc7Mode5(BitReader br, byte[] o, int w, int h, int bx, int by)
-    {
-        int rot = br.Read(2);
-        int[] array = new int[2];
-        int[] array2 = new int[2];
-        int[] array3 = new int[2];
-        int[] array4 = new int[2];
-        array[0] = br.Read(7);
-        array[1] = br.Read(7);
-        array2[0] = br.Read(7);
-        array2[1] = br.Read(7);
-        array3[0] = br.Read(7);
-        array3[1] = br.Read(7);
-        array4[0] = br.Read(8);
-        array4[1] = br.Read(8);
-        array[0] = Exp7(array[0]);
-        array[1] = Exp7(array[1]);
-        array2[0] = Exp7(array2[0]);
-        array2[1] = Exp7(array2[1]);
-        array3[0] = Exp7(array3[0]);
-        array3[1] = Exp7(array3[1]);
-        int[] array5 = new int[16];
-        int[] array6 = new int[16];
-        for (int i = 0; i < 16; i++)
-        {
-            array5[i] = br.Read((i == 0) ? 1 : 2);
-        }
-        for (int j = 0; j < 16; j++)
-        {
-            array6[j] = br.Read((j == 0) ? 1 : 2);
-        }
-        for (int k = 0; k < 16; k++)
-        {
-            int wgt = Bc7W2[array5[k]];
-            int wgt2 = Bc7W2[array6[k]];
-            int r = Interp(array[0], array[1], wgt);
-            int g = Interp(array2[0], array2[1], wgt);
-            int b = Interp(array3[0], array3[1], wgt);
-            int a = Interp(array4[0], array4[1], wgt2);
-            ApplyRot(rot, ref r, ref g, ref b, ref a);
-            Put(o, w, h, bx + (k & 3), by + (k >> 2), (byte)r, (byte)g, (byte)b, (byte)a);
-        }
-    }
-
-    private static void Bc7Mode4(BitReader br, byte[] o, int w, int h, int bx, int by)
-    {
-        int rot = br.Read(2);
-        int num = br.Read(1);
-        int[] array = new int[2];
-        int[] array2 = new int[2];
-        int[] array3 = new int[2];
-        int[] array4 = new int[2];
-        array[0] = br.Read(5);
-        array[1] = br.Read(5);
-        array2[0] = br.Read(5);
-        array2[1] = br.Read(5);
-        array3[0] = br.Read(5);
-        array3[1] = br.Read(5);
-        array4[0] = br.Read(6);
-        array4[1] = br.Read(6);
-        array[0] = Exp5(array[0]);
-        array[1] = Exp5(array[1]);
-        array2[0] = Exp5(array2[0]);
-        array2[1] = Exp5(array2[1]);
-        array3[0] = Exp5(array3[0]);
-        array3[1] = Exp5(array3[1]);
-        array4[0] = Exp6(array4[0]);
-        array4[1] = Exp6(array4[1]);
-        int[] array5 = new int[16];
-        int[] array6 = new int[16];
-        for (int i = 0; i < 16; i++)
-        {
-            array5[i] = br.Read((i == 0) ? 1 : 2);
-        }
-        for (int j = 0; j < 16; j++)
-        {
-            array6[j] = br.Read((j == 0) ? 2 : 3);
-        }
-        for (int k = 0; k < 16; k++)
-        {
-            int wgt;
-            int wgt2;
-            if (num == 0)
-            {
-                wgt = Bc7W2[array5[k]];
-                wgt2 = Bc7W3[array6[k]];
-            }
-            else
-            {
-                wgt = Bc7W3[array6[k]];
-                wgt2 = Bc7W2[array5[k]];
-            }
-            int r = Interp(array[0], array[1], wgt);
-            int g = Interp(array2[0], array2[1], wgt);
-            int b = Interp(array3[0], array3[1], wgt);
-            int a = Interp(array4[0], array4[1], wgt2);
-            ApplyRot(rot, ref r, ref g, ref b, ref a);
-            Put(o, w, h, bx + (k & 3), by + (k >> 2), (byte)r, (byte)g, (byte)b, (byte)a);
-        }
+        (uint width, uint height) = AstcBlocks[index];
+        return (BlockFormat)((uint)BlockFormat.Astc + width * 16 + height);
     }
 
     private static byte[]? DecodeUncompressed(byte[] d, int pos, int w, int h, uint glFormat, uint glType)

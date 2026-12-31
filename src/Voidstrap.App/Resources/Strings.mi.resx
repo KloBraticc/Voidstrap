@@ -11573,13 +11573,25 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Ngā ihirangi</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Kāore he arokite mō tēnei momo kōnae.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>He wātea tēnei kōnae.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Kāore i taea ētahi āhua te tikiake, nō reira ka whakaaturia he pouaka hei whakakapi.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Tapatoru: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Patopato hei whakamātau i tēnei momotuhi</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Pūāhua: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Kaiwhakamarumaru: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Raraunga mata, e whakaatu ana i te {0} o te {1}</value>
   </data>
 </root>

@@ -11880,13 +11880,25 @@ Ativar o RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Conteúdo</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Este tipo de arquivo não tem prévia.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Este arquivo está vazio.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Não foi possível baixar algumas formas, então caixas são mostradas no lugar.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triângulos: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Digite para testar esta fonte</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Caracteres: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shaders: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Dados brutos, mostrando {0} de {1}</value>
   </data>
 </root>

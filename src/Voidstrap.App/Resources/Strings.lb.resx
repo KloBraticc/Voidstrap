@@ -11574,13 +11574,25 @@ RiShade aktivéieren?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Inhalt</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Fir dësen Dateityp gëtt et keng Virschau.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Dës Datei ass eidel.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>E puer Forme konnten net erofgeluede ginn, dofir gi stattdesse Këschte gewisen.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Dräiecker: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Tipp, fir dës Schrëft auszeprobéieren</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Zeechen: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shaderen: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Réidaten, {0} vun {1} ginn ugewisen</value>
   </data>
 </root>

@@ -11880,13 +11880,25 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>내용</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>이 파일 형식은 미리 볼 수 없습니다.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>이 파일은 비어 있습니다.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>일부 모양을 다운로드하지 못해 대신 상자로 표시합니다.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>삼각형: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>입력하여 이 글꼴을 사용해 보세요</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>문자: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>셰이더: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>원시 데이터, {1} 중 {0} 표시 중</value>
   </data>
 </root>

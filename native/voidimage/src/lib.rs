@@ -1,3 +1,6 @@
+mod font;
+mod texture;
+
 use std::io::Cursor;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
@@ -18,7 +21,7 @@ const BICUBIC: u32 = 0;
 
 #[no_mangle]
 pub extern "C" fn vi_version() -> u32 {
-    7
+    8
 }
 
 pub struct Picture {

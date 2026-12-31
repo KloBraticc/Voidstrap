@@ -153,6 +153,7 @@
 		<Resource Include="Resources\MessageBox\Warning.png" />
 		<Resource Include="Resources\Flags\*.png" />
 		<Resource Include="Resources\AppImages\*.png" />
+		<Resource Include="Resources\NewsScenes\*.jpg" />
 		<EmbeddedResource Include="Resources\mappings.json" />
 		<EmbeddedResource Include="Resources\FastFlagPreview.rbxl.gz" LogicalName="Voidstrap.Resources.FastFlagPreview.rbxl.gz" />
 		<EmbeddedResource Include="Resources\FastFlagPreviewGrass.rbxl.gz" LogicalName="Voidstrap.Resources.FastFlagPreviewGrass.rbxl.gz" />

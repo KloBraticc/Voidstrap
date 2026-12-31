@@ -11568,13 +11568,25 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Ọdịnaya</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ụdị faịlụ a enweghị nlele.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Faịlụ a tọgbọ chakoo.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Enweghị ike ibudata ụfọdụ ụdịdị, ya mere a na-egosi igbe n'ọnọdụ ha.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triangul: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Pịnye ihe iji nwalee mkpụrụ edemede a</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Mkpụrụ akara: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Ihe ndo: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Data ndu, na-egosi {0} n'ime {1}</value>
   </data>
 </root>

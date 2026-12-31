@@ -11573,13 +11573,25 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>உள்ளடக்கம்</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>இந்த வகை கோப்பிற்கு முன்னோட்டம் இல்லை.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>இந்தக் கோப்பு காலியாக உள்ளது.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>சில வடிவங்களைப் பதிவிறக்க முடியவில்லை, எனவே அவற்றிற்குப் பதிலாக பெட்டிகள் காட்டப்படுகின்றன.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>முக்கோணங்கள்: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>இந்த எழுத்துருவை முயற்சிக்க தட்டச்சு செய்யவும்</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>எழுத்துகள்: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>ஷேடர்கள்: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>மூலத் தரவு, {1} இல் {0} காட்டப்படுகிறது</value>
   </data>
 </root>

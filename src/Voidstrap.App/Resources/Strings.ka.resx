@@ -11574,13 +11574,25 @@ Uptime: {1}
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>შიგთავსი</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ამ ტიპის ფაილს გადახედვა არ აქვს.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ეს ფაილი ცარიელია.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>ზოგიერთი ფორმის ჩამოტვირთვა ვერ მოხერხდა, ამიტომ მათ ნაცვლად ყუთებია ნაჩვენები.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>სამკუთხედები: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>აკრიფეთ ამ შრიფტის მოსასინჯად</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>სიმბოლოები: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>შეიდერები: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>დაუმუშავებელი მონაცემები, ნაჩვენებია {0} {1}-დან</value>
   </data>
 </root>

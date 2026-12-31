@@ -11573,13 +11573,25 @@ RiShade açylsynmy?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Mazmuny</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Bu görnüşli faýlyň öňünden görnüşi ýok.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Bu faýl boş.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Käbir şekilleri ýükläp bolmady, şonuň üçin olaryň ýerine gutular görkezilýär.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Üçburçluklar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Bu şrifti synap görmek üçin ýazyň</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Nyşanlar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Şeýderler: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Işlenmedik maglumat, {1} göwrümden {0} görkezilýär</value>
   </data>
 </root>

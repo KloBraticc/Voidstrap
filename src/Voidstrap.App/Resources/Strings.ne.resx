@@ -11574,13 +11574,25 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>सामग्री</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>यस प्रकारको फाइलको पूर्वावलोकन छैन।</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>यो फाइल खाली छ।</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>केही आकारहरू डाउनलोड गर्न सकिएन, त्यसैले तिनको सट्टा बाकसहरू देखाइएका छन्।</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>त्रिभुज: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>यो फन्ट प्रयास गर्न टाइप गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>अक्षरहरू: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>शेडरहरू: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>कच्चा डेटा, {1} मध्ये {0} देखाइँदै</value>
   </data>
 </root>

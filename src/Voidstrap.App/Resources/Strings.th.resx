@@ -11879,13 +11879,25 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>เนื้อหา</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ไฟล์ประเภทนี้ไม่มีตัวอย่าง</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ไฟล์นี้ว่างเปล่า</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>ดาวน์โหลดรูปทรงบางส่วนไม่ได้ จึงแสดงเป็นกล่องแทน</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>สามเหลี่ยม: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>พิมพ์เพื่อลองใช้ฟอนต์นี้</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>อักขระ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>เชดเดอร์: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>ข้อมูลดิบ กำลังแสดง {0} จาก {1}</value>
   </data>
 </root>

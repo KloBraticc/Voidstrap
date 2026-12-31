@@ -11574,13 +11574,25 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>අන්තර්ගතය</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>මෙම ගොනු වර්ගයට පෙරදසුනක් නැත.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>මෙම ගොනුව හිස් ය.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>සමහර හැඩ බාගත කළ නොහැකි විය, එබැවින් ඒ වෙනුවට පෙට්ටි පෙන්වයි.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ත්‍රිකෝණ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>මෙම අකුරු වර්ගය අත්හදා බැලීමට ටයිප් කරන්න</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>අක්ෂර: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>ෂේඩර: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>අමු දත්ත, {1} න් {0} පෙන්වයි</value>
   </data>
 </root>

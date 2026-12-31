@@ -11573,13 +11573,25 @@ RiShade ይንቃ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>ይዘት</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ይህ የፋይል ዓይነት ቅድመ እይታ የለውም።</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ይህ ፋይል ባዶ ነው።</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>አንዳንድ ቅርጾችን ማውረድ አልተቻለም፣ ስለዚህ በምትካቸው ሳጥኖች ይታያሉ።</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ሦስት ማዕዘኖች፦ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>ይህን ፊደል ለመሞከር ይተይቡ</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>ቁምፊዎች፦ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>ሼደሮች፦ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>ጥሬ ውሂብ፣ {0} ከ{1} እየታየ ነው</value>
   </data>
 </root>

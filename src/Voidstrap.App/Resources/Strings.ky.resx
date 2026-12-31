@@ -11574,13 +11574,25 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Мазмуну</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Бул файл түрүнүн алдын ала көрүнүшү жок.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Бул файл бош.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Айрым формаларды жүктөп алуу мүмкүн болгон жок, ошондуктан алардын ордуна кутулар көрсөтүлөт.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Үч бурчтуктар: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Бул арипти сынап көрүү үчүн териңиз</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Белгилер: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Шейдерлер: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Иштетилбеген маалымат, {1} ичинен {0} көрсөтүлүүдө</value>
   </data>
 </root>

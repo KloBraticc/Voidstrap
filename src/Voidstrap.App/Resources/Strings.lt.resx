@@ -11880,13 +11880,25 @@ Pavyzdys:
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Turinys</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Šio tipo failas neturi peržiūros.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Šis failas tuščias.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Kai kurių formų nepavyko atsisiųsti, todėl vietoj jų rodomos dėžutės.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trikampiai: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Rašykite, kad išbandytumėte šį šriftą</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Simboliai: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Šešėliuokliai: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Neapdoroti duomenys, rodoma {0} iš {1}</value>
   </data>
 </root>

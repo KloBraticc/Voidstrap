@@ -11880,13 +11880,25 @@ Activezi RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Conținut</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Acest tip de fișier nu are previzualizare.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Acest fișier este gol.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Unele forme nu au putut fi descărcate, așa că în locul lor sunt afișate cutii.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triunghiuri: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Scrie ca să încerci acest font</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Caractere: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shadere: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Date brute, se afișează {0} din {1}</value>
   </data>
 </root>

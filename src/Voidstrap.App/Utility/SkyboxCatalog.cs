@@ -20,6 +20,10 @@ internal static class SkyboxCatalog
 
     private static string CachePath => Path.Combine(Paths.SkyboxPack, "Catalog.json");
 
+    public static bool ListLoaded => _online != null;
+
+    public static string FolderOf(string name) => Path.Combine(Paths.SkyboxPack, name);
+
     public static bool IsSafeName(string? name)
     {
         return !string.IsNullOrWhiteSpace(name)
@@ -80,7 +84,7 @@ internal static class SkyboxCatalog
 
         if (!IsSafeName(name))
             throw new InvalidDataException("The selected skybox name is invalid");
-        string folder = Path.Combine(Paths.SkyboxPack, name);
+        string folder = FolderOf(name);
         await DownloadGate.WaitAsync(token).ConfigureAwait(false);
         try
         {

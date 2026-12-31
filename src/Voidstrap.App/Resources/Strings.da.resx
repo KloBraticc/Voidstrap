@@ -11573,13 +11573,25 @@ Aktivér RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Indhold</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Denne filtype har ingen forhåndsvisning.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Denne fil er tom.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Nogle former kunne ikke hentes, så der vises kasser i stedet.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trekanter: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Skriv for at prøve denne skrifttype</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Tegn: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shadere: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Rå data, viser {0} af {1}</value>
   </data>
 </root>

@@ -11568,13 +11568,25 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>תוכן</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>אין תצוגה מקדימה לסוג הקובץ הזה.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>הקובץ הזה ריק.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>לא ניתן היה להוריד חלק מהצורות, ולכן מוצגות תיבות במקומן.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>משולשים: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>הקלידו כדי לנסות את הגופן הזה</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>תווים: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>מצלילים: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>נתונים גולמיים, מוצגים {0} מתוך {1}</value>
   </data>
 </root>

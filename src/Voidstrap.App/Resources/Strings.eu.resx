@@ -11573,13 +11573,25 @@ RiShade gaitu?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Edukia</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Fitxategi mota honek ez du aurrebistarik.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Fitxategi hau hutsik dago.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Forma batzuk ezin izan dira deskargatu, eta kutxak erakusten dira haien ordez.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triangeluak: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Idatzi letra-tipo hau probatzeko</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Karaktereak: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Itzalgailuak: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Datu gordinak, {0} / {1} erakusten</value>
   </data>
 </root>

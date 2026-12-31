@@ -11568,13 +11568,25 @@ A kunna RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Abubuwan ciki</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Babu samfoti ga irin wannan fayil.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Wannan fayil babu komai a ciki.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Ba a iya sauke wasu siffofi ba, don haka ana nuna akwatuna a maimakonsu.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Alwatika: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Rubuta don gwada wannan nau'in rubutu</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Haruffa: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Masu inuwa: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Ɗanyen bayani, ana nuna {0} daga {1}</value>
   </data>
 </root>
