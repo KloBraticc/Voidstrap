@@ -6354,6 +6354,18 @@ Ikosa: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Urufunguzo rw'insanganyamatsiko Muhinduzi</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Ibiranga</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Hitamo buto cyangwa ikintu, hanyuma uhindure ibikiranga.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Bika nka</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Kunanirwa gusiba insanganyamatsiko.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Igenzura</value>
   </data>
@@ -10637,6 +10649,9 @@ Gufungura RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Erekana cyangwa uhishe utubuto twakanzwe</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Gusubiramo imibare y'utubuto twakanzwe</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Erekana cyangwa uhishe Music Island</value>

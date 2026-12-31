@@ -6354,6 +6354,18 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Keystrokes თემის რედაქტორი</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>თვისებები</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>აირჩიეთ კლავიში ან ელემენტი, შემდეგ შეცვალეთ მისი თვისებები.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>შენახვა როგორც</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>თემის წაშლა ვერ მოხერხდა.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>თემის კონტროლი</value>
   </data>
@@ -10637,6 +10649,9 @@ Uptime: {1}
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>კლავიშების ჩვენება ან დამალვა</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>კლავიშების დაჭერის სტატისტიკის განულება</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island ჩვენება ან დამალვა</value>

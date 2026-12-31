@@ -6354,6 +6354,18 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Düwmeleriň mowzuk redaktory</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Häsiýetler</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Düwmäni ýa-da elementi saýlaň, soňra onuň häsiýetlerini üýtgediň.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Başga at bilen ýazdyryň</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Mowzugy pozup bolmady.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Mowzuk dolandyryşlary</value>
   </data>
@@ -10636,6 +10648,9 @@ RiShade açylsynmy?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Basylan düwmeleri görkez ýa-da gizle</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Düwme basyş statistikasyny täzeden düzüň</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island-y görkez ýa-da gizle</value>

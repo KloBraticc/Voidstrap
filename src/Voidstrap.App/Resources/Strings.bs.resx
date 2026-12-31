@@ -6354,6 +6354,18 @@ Greška: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Uređivač tema za pritiskom na tipke</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Svojstva</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Odaberite tipku ili element, a zatim uredite njegova svojstva.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Sačuvaj kao</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Brisanje teme nije uspjelo.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Kontrole teme</value>
   </data>
@@ -10636,6 +10648,9 @@ Omogućiti RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Prikaži ili sakrij pritiske na tastere</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Resetuj statistiku pritisaka na tastere</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Prikaži ili sakrij Music Island</value>

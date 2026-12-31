@@ -6354,6 +6354,18 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Golygydd Thema trawiadau bysell</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Priodweddau</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Dewiswch fysell neu elfen, yna golygwch ei phriodweddau.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Cadw fel</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Wedi methu dileu'r thema.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Rheolaethau Thema</value>
   </data>
@@ -10636,6 +10648,9 @@ Galluogi RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Dangos neu guddio trawiadau bysell</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Ailosod ystadegau trawiadau bysell</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Dangos neu guddio Music Island</value>

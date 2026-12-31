@@ -6660,6 +6660,18 @@ Hiba: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Billentyűleütések témaszerkesztő</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Tulajdonságok</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Válassz egy billentyűt vagy elemet, majd szerkeszd a tulajdonságait.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Mentés másként</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Nem sikerült törölni a témát.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Témavezérlők</value>
   </data>
@@ -10943,6 +10955,9 @@ Bekapcsolod a RiShade-et?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>A billentyűleütések megjelenítése vagy elrejtése</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Billentyűleütési statisztika visszaállítása</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>A Music Island megjelenítése vagy elrejtése</value>

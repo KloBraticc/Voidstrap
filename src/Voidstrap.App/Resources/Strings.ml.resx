@@ -6354,6 +6354,18 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>കീസ്ട്രോക്ക് തീം എഡിറ്റർ</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>ഗുണവിശേഷങ്ങൾ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>ഒരു കീയോ ഘടകമോ തിരഞ്ഞെടുക്കുക, തുടർന്ന് അതിന്റെ ഗുണവിശേഷങ്ങൾ എഡിറ്റ് ചെയ്യുക.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>ഇങ്ങനെ സംരക്ഷിക്കുക</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>തീം ഇല്ലാതാക്കുന്നതിൽ പരാജയപ്പെട്ടു.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>തീം നിയന്ത്രണങ്ങൾ</value>
   </data>
@@ -10637,6 +10649,9 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>കീസ്ട്രോക്കുകൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>കീസ്ട്രോക്ക് സ്ഥിതിവിവരക്കണക്കുകൾ പുനഃസജ്ജമാക്കുക</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക</value>

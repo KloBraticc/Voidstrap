@@ -6354,6 +6354,18 @@ Voidstrap nuk mund të shkruante në dosjen e desktopit.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Redaktori i temës së tastierës</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Vetitë</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Zgjidhni një tast ose element, pastaj ndryshoni vetitë e tij.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Ruaje si</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Fshirja e temës dështoi.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Kontrollet e temave</value>
   </data>
@@ -10637,6 +10649,9 @@ Të aktivizohet RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Shfaq ose fshih tastet e shtypura</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Rivendos statistikat e shtypjeve të tasteve</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Shfaq ose fshih Music Island</value>

@@ -6354,6 +6354,18 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>कीस्ट्रोक विषय सम्पादक</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>गुणहरू</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>कुनै कुञ्जी वा तत्व छान्नुहोस्, त्यसपछि यसका गुणहरू सम्पादन गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>यस रूपमा बचत गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>विषयवस्तु मेटाउन असफल भयो।</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>विषयवस्तु नियन्त्रणहरू</value>
   </data>
@@ -10637,6 +10649,9 @@ RiShade सक्षम गर्ने?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>थिचिएका कुञ्जीहरू देखाउनुहोस् वा लुकाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>किस्ट्रोक तथ्याङ्क रिसेट गर्नुहोस्</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island देखाउनुहोस् वा लुकाउनुहोस्</value>

@@ -6354,6 +6354,18 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Keystrokes թեմայի խմբագիր</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Հատկություններ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Ընտրեք ստեղն կամ տարր, ապա խմբագրեք դրա հատկությունները:</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Պահպանել որպես</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>Չհաջողվեց ջնջել թեման:</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Թեմայի վերահսկում</value>
   </data>
@@ -10637,6 +10649,9 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Ցույց տալ կամ թաքցնել ստեղնաշարերը</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Զրոյացնել ստեղների սեղմումների վիճակագրությունը</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Ցույց տալ կամ թաքցնել Music Island-ը</value>

@@ -6354,6 +6354,18 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>কীস্ট্রোক থিম সম্পাদক</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>বৈশিষ্ট্য</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>একটি কী বা উপাদান বেছে নিন, তারপর তার বৈশিষ্ট্য সম্পাদনা করুন।</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>অন্য নামে সংরক্ষণ করুন</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>থিমটি মুছে ফেলা যায়নি।</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>থিম নিয়ন্ত্রণ</value>
   </data>
@@ -10636,6 +10648,9 @@ RiShade চালু করবেন?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>কীস্ট্রোক দেখান বা লুকান</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>কীস্ট্রোক পরিসংখ্যান রিসেট করুন</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island দেখান বা লুকান</value>

@@ -6348,6 +6348,18 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Mohlophisi wa sehlooho sa Keystrokes</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Ditšobotsi</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Khetha konopo kapa ntho, ebe o fetola ditšobotsi tsa yona.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Boloka e le</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>E hlolehile ho hlakola theme.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Ditaolo tsa sehlooho</value>
   </data>
@@ -10630,6 +10642,9 @@ Bulela RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Bontsha kapa o pate dinotlolo tse tobetsweng</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Seta bocha lipalo tsa dinotlolo tse tobetsweng</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Bontsha kapa o pate Music Island</value>

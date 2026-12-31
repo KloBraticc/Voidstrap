@@ -6354,6 +6354,18 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Keystrokes Theme တည်းဖြတ်သူ</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>ဂုဏ်သတ္တိများ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>ခလုတ် သို့မဟုတ် အစိတ်အပိုင်းတစ်ခုကို ရွေးပြီး ၎င်း၏ ဂုဏ်သတ္တိများကို တည်းဖြတ်ပါ။</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>အမည်ဖြင့် သိမ်းဆည်းပါ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>အပြင်အဆင်ကို ဖျက်၍မရပါ။</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>အပြင်အဆင် ထိန်းချုပ်မှုများ</value>
   </data>
@@ -10636,6 +10648,9 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>နှိပ်ထားသော ကီးများကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>ခလုတ်နှိပ်မှု စာရင်းအင်းကို ပြန်လည်သတ်မှတ်ရန်</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Music Island ကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>

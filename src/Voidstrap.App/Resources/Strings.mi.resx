@@ -6353,6 +6353,18 @@ Hapa: {0}</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>Etita Kaupapa Patuhi</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>Ngā āhuatanga</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>Kōwhiria he pātuhi, he huānga rānei, ka whakatika ai i ōna āhuatanga.</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>Tiaki hei</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>I rahua te muku i te kaupapa.</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Mana Kaupapa</value>
   </data>
@@ -10636,6 +10648,9 @@ Whakahohe i a RiShade?</value>
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>Whakaatuhia, hunahia ranei nga patene</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>Tautuhi anō i ngā tatauranga pātuhi</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>Whakaatu, huna ranei Music Island</value>

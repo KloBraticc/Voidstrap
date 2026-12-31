@@ -6660,6 +6660,18 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Keystrokes.Editor.Title" xml:space="preserve">
     <value>按鍵主題編輯器</value>
   </data>
+  <data name="Ui.Keystrokes.Editor.Properties" xml:space="preserve">
+    <value>屬性</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PickHint" xml:space="preserve">
+    <value>選擇按鍵或元素，然後編輯其屬性。</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.SaveAs" xml:space="preserve">
+    <value>另存為</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DeleteFailed" xml:space="preserve">
+    <value>無法刪除主題。</value>
+  </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>主題控制</value>
   </data>
@@ -10942,6 +10954,9 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
     <value>顯示或隱藏按鍵顯示</value>
+  </data>
+  <data name="SessionKeybindings.ResetKeystrokeStatistics" xml:space="preserve">
+    <value>重設按鍵統計</value>
   </data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
     <value>顯示或隱藏 Music Island</value>
