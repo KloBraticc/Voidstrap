@@ -100,31 +100,22 @@
           </LinearGradientBrush>
         </Border.OpacityMask>
       </Border>
-      <Image Stretch="UniformToFill" Visibility="{Binding FeaturedPost.HasImage, Converter={StaticResource BoolToVis}}" util:DynamicRenderSystem.LazyImageSource="{Binding FeaturedPost.Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
-      <ui:SymbolIcon Symbol="News24" FontSize="190" Margin="0,0,40,-30" HorizontalAlignment="Right" VerticalAlignment="Bottom" Foreground="#FFFFFF" Opacity="0.12">
-        <ui:SymbolIcon.Style>
-          <Style TargetType="{x:Type ui:SymbolIcon}" BasedOn="{StaticResource {x:Type ui:SymbolIcon}}">
-            <Style.Triggers>
-              <DataTrigger Binding="{Binding FeaturedPost.HasImage}" Value="True">
-                <Setter Property="Visibility" Value="Collapsed" />
-              </DataTrigger>
-            </Style.Triggers>
-          </Style>
-        </ui:SymbolIcon.Style>
-      </ui:SymbolIcon>
-      <Border Visibility="{Binding FeaturedPost.HasImage, Converter={StaticResource BoolToVis}}">
+      <Image Stretch="UniformToFill" util:DynamicRenderSystem.LazyImageSource="{Binding FeaturedPost.Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+      <Border>
         <Border.Background>
-          <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
-            <GradientStop Offset="0" Color="#B3000000" />
-            <GradientStop Offset="0.6" Color="#33000000" />
+          <LinearGradientBrush StartPoint="0,1" EndPoint="0.75,0">
+            <GradientStop Offset="0" Color="#D9000000" />
+            <GradientStop Offset="0.45" Color="#80000000" />
             <GradientStop Offset="1" Color="#00000000" />
           </LinearGradientBrush>
         </Border.Background>
       </Border>
-      <StackPanel Margin="0,16,16,0" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
-        <ui:Button Appearance="Transparent" Icon="ChevronLeft24" Foreground="#FFFFFF" Command="{Binding PreviousFeaturedCommand}" />
-        <ui:Button Margin="4,0,0,0" Appearance="Transparent" Icon="ChevronRight24" Foreground="#FFFFFF" Command="{Binding NextFeaturedCommand}" />
-      </StackPanel>
+      <Border Margin="0,16,16,0" HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="6" Background="#66000000">
+        <StackPanel Orientation="Horizontal">
+          <ui:Button Appearance="Transparent" Icon="ChevronLeft24" Foreground="#FFFFFF" Command="{Binding PreviousFeaturedCommand}" />
+          <ui:Button Margin="4,0,0,0" Appearance="Transparent" Icon="ChevronRight24" Foreground="#FFFFFF" Command="{Binding NextFeaturedCommand}" />
+        </StackPanel>
+      </Border>
       <StackPanel Margin="28,0,28,24" MaxWidth="620" HorizontalAlignment="Left" VerticalAlignment="Bottom">
         <Border HorizontalAlignment="Left" CornerRadius="10" Padding="10,3" Background="#26FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1">
           <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="White" Text="{Binding FeaturedPost.DateText}" />
@@ -134,7 +125,7 @@
         <ContentPresenter Margin="0,4,0,0" Content="{Binding FeaturedPost}" ContentTemplate="{StaticResource LinkButtons}" />
         <ContentPresenter Margin="-6,8,0,0" HorizontalAlignment="Left" TextElement.Foreground="#FFFFFF" Content="{Binding FeaturedPost}" ContentTemplate="{StaticResource VoteButtons}" />
       </StackPanel>
-      <ItemsControl Margin="0,0,28,28" HorizontalAlignment="Right" VerticalAlignment="Bottom" ItemsSource="{Binding Featured}">
+      <ItemsControl Margin="0,0,23,23" Padding="4,5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#66000000" util:RoundedClip.Radius="8" ItemsSource="{Binding Featured}">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
             <StackPanel Orientation="Horizontal" />
@@ -191,7 +182,7 @@
                     <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource LinkButtons}" Visibility="{Binding HasLinks, Converter={StaticResource BoolToVis}}" />
                     <ContentPresenter Margin="-6,8,0,0" HorizontalAlignment="Left" TextElement.Foreground="{DynamicResource TextFillColorSecondaryBrush}" Content="{Binding}" ContentTemplate="{StaticResource VoteButtons}" />
                   </StackPanel>
-                  <Image Grid.Column="1" Width="160" Height="90" Margin="14,0,0,0" VerticalAlignment="Top" Stretch="UniformToFill" util:RoundedClip.Radius="6" Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}" util:DynamicRenderSystem.LazyImageSource="{Binding Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                  <Image Grid.Column="1" Width="160" Height="90" Margin="14,0,0,0" VerticalAlignment="Top" Stretch="UniformToFill" util:RoundedClip.Radius="6" util:DynamicRenderSystem.LazyImageSource="{Binding Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
                 </Grid>
               </Border>
             </Grid>
