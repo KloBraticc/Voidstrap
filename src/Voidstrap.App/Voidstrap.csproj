@@ -359,15 +359,24 @@
 		</None>
 	</ItemGroup>
 
+	<PropertyGroup>
+		<RustOptional Condition="'$(Configuration)' == 'Debug'">true</RustOptional>
+		<RustOptional Condition="'$(Configuration)' != 'Debug'">false</RustOptional>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<VoidCrate Include="voidimage;voidclip;voidrpc;voidlog;voidstate;voidmouse" Crate="%(Identity)" Optional="true" />
-		<VoidCrate Include="voidpkg" Crate="%(Identity)" Optional="false" />
+		<VoidCrate Include="voidpkg" Crate="%(Identity)" Optional="$(RustOptional)" />
 		<VoidCrateBuild Include="@(VoidCrate->'$(MSBuildThisFileDirectory)../../native/crate.proj')" AdditionalProperties="Crate=%(Crate);CrateOptional=%(Optional);CrateTargetDirectory=$(MSBuildThisFileDirectory)obj/%(Crate)" />
 	</ItemGroup>
 
 	<Target Name="BuildVoidCrates" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(VoidstrapCheck)' != 'true' And '$(OS)' == 'Windows_NT'">
 		<MSBuild Projects="@(VoidCrateBuild)" BuildInParallel="true" />
-		<Error Condition="!Exists('$(MSBuildThisFileDirectory)obj/voidpkg/x86_64-pc-windows-msvc/release/voidpkg.dll')" Text="The package extraction library voidpkg.dll could not be built. Install Rust with the x86_64-pc-windows-msvc target." />
+		<PropertyGroup>
+			<RustMissing Condition="!Exists('$(MSBuildThisFileDirectory)obj/voidpkg/x86_64-pc-windows-msvc/release/voidpkg.dll')">true</RustMissing>
+		</PropertyGroup>
+		<Error Condition="'$(RustMissing)' == 'true' And '$(RustOptional)' != 'true'" Text="The package extraction library voidpkg.dll could not be built. Install Rust with the x86_64-pc-windows-msvc target." />
+		<Message Condition="'$(RustMissing)' == 'true'" Importance="high" Text="The Rust helpers were not built, so this debug build uses the slower built in ones and cannot record clips. Run cargo build in native/voidpkg to see why." />
 	</Target>
 
 	<Target Name="IncludeVoidCrates" AfterTargets="BuildVoidCrates" BeforeTargets="AssignTargetPaths">
