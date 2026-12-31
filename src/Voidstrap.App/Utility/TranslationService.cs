@@ -10,6 +10,8 @@ namespace Voidstrap.Utility
         private const int BatchChars = 4000;
         private const int PauseMilliseconds = 30000;
 
+        private static readonly string UserFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
         private static readonly HttpClient _httpClient = VpnHttpClient.Create(TimeSpan.FromSeconds(20));
         private static string CachePath => Path.Combine(Paths.Initialized ? Paths.Cache : Paths.Temp, "Translations.json");
 
@@ -91,7 +93,7 @@ namespace Voidstrap.Utility
             targetLanguage = NormalizeLang(targetLanguage);
             if (string.IsNullOrEmpty(targetLanguage) || targetLanguage == "en")
                 return text;
-            if (LooksLikeUrl(text) || !ContainsTranslatableText(text))
+            if (LooksLikeUrl(text) || LooksLikeName(text) || !ContainsTranslatableText(text))
                 return text;
 
             if (!_initialized)
@@ -156,6 +158,13 @@ namespace Voidstrap.Utility
                 || text.Contains(".net", StringComparison.OrdinalIgnoreCase)
                 || text.Contains(".org", StringComparison.OrdinalIgnoreCase)
                 || text.Contains(".gg", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool LooksLikeName(string text)
+        {
+            return text[0] is '#' or '@' && !text.Any(char.IsWhiteSpace)
+                || Path.IsPathFullyQualified(text)
+                || UserFolder.Length > 0 && text.Contains(UserFolder, StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool ContainsTranslatableText(string text)
