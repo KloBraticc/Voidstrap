@@ -11,7 +11,7 @@ using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.Utility;
 
-internal static class WindowAudit
+internal static partial class WindowAudit
 {
     private static readonly string[] Skipped = new[]
     {
@@ -174,6 +174,9 @@ internal static class WindowAudit
         AuditModReload();
         AuditModMedia();
         AuditLinuxWindowModes();
+        AuditMacKeyboard();
+        AuditMacMods();
+        AuditMacOverlayWindow();
         try
         {
             AuditLinuxHomepageBackground();
@@ -8704,6 +8707,11 @@ internal static class WindowAudit
                     : "user media audit: FAIL, thumbnail=" + (thumbnail != null)
                 );
 
+                if (!NativeImaging.IsAvailable)
+                {
+                    Emit("inline media audit: SKIP, this build has no native image library");
+                    return;
+                }
                 Raster portable = Raster.Decode(bytes);
                 System.IO.File.WriteAllBytes(webpPath, portable.EncodeWebp());
                 System.IO.File.WriteAllBytes(gifPath, portable.EncodeGif());
