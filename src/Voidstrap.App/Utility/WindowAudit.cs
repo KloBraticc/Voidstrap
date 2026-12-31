@@ -3503,6 +3503,7 @@ internal static partial class WindowAudit
                     && editorProbe.FindName("EditorThemeNameText") is TextBlock builtInHeading
                     && builtInHeading.Text.StartsWith("Voidstrap (Default)", StringComparison.Ordinal)
             );
+            Check("editor-key-capture", editorProbe.FindName("InputButton") is Button { Focusable: true });
             if (!string.IsNullOrWhiteSpace(captureDirectory))
                 CaptureScreen(editorProbe, Path.Combine(captureDirectory, "keystroke-editor.png"));
             editorProbe.Close();

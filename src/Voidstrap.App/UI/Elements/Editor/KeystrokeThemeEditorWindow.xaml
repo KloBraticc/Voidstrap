@@ -124,17 +124,17 @@
                   <TextBlock Style="{StaticResource EditorSectionHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}" />
                   <TextBlock Margin="0,4,0,10" Style="{StaticResource EditorHint}" Text="{resources:Loc Ui_Keystrokes_Editor_PickHint}" />
                   <WrapPanel>
-                    <ui:Button Tag="Key" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Keystrokes_Editor_Key}" Click="OnAddPart" />
-                    <ui:Button Tag="MouseCircle" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Click="OnAddPart" />
-                    <ui:Button Tag="CpsText" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Click="OnAddPart" />
+                    <ui:Button Tag="Key" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Content="{resources:Loc Ui_Keystrokes_Editor_Key}" Click="OnAddPart" />
+                    <ui:Button Tag="MouseCircle" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Click="OnAddPart" />
+                    <ui:Button Tag="CpsText" Margin="0,0,6,6" Icon="Add24" Appearance="Secondary" Padding="10,5" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Click="OnAddPart" />
                   </WrapPanel>
                   <ComboBox x:Name="PartPicker" Margin="0,4,0,0" Height="34" Padding="10,4"
                             AutomationProperties.Name="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}" SelectionChanged="OnPartChanged" />
                   <WrapPanel x:Name="PartActions" Margin="0,10,0,0">
-                    <ui:Button Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Appearance_MoveUp}" Click="OnMovePartUp" />
-                    <ui:Button Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Ui_Appearance_MoveDown}" Click="OnMovePartDown" />
-                    <ui:Button x:Name="ResetPartButton" Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Common_Reset}" Click="OnResetPart" />
-                    <ui:Button Appearance="Secondary" Padding="10,5" Focusable="False" Content="{resources:Loc Common_Delete}" Click="OnDeletePart" />
+                    <ui:Button Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Content="{resources:Loc Ui_Appearance_MoveUp}" Click="OnMovePartUp" />
+                    <ui:Button Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Content="{resources:Loc Ui_Appearance_MoveDown}" Click="OnMovePartDown" />
+                    <ui:Button x:Name="ResetPartButton" Margin="0,0,6,0" Appearance="Secondary" Padding="10,5" Content="{resources:Loc Common_Reset}" Click="OnResetPart" />
+                    <ui:Button Appearance="Secondary" Padding="10,5" Content="{resources:Loc Common_Delete}" Click="OnDeletePart" />
                   </WrapPanel>
                 </StackPanel>
               </Border>
@@ -145,7 +145,7 @@
                   <StackPanel x:Name="FieldRows" Margin="0,12,0,0">
                     <DockPanel Tag="Input" Margin="0,0,0,8">
                       <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Keystrokes_Editor_Key}" />
-                      <ui:Button x:Name="InputButton" MinWidth="120" HorizontalAlignment="Left" Appearance="Secondary" Padding="12,4" Focusable="False" Click="OnInputClicked" PreviewKeyDown="OnInputKeyDown" PreviewMouseDown="OnInputMouseDown" LostKeyboardFocus="OnInputLostFocus" />
+                      <ui:Button x:Name="InputButton" MinWidth="120" HorizontalAlignment="Left" Appearance="Secondary" Padding="12,4" Click="OnInputClicked" PreviewKeyDown="OnInputKeyDown" PreviewMouseDown="OnInputMouseDown" LostKeyboardFocus="OnInputLostFocus" />
                     </DockPanel>
                     <DockPanel Tag="Text" Margin="0,0,0,8">
                       <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Keystrokes_Editor_KeyLabel}" />
@@ -179,14 +179,14 @@
                     </DockPanel>
                     <DockPanel Tag="Image" Margin="0,0,0,8">
                       <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_EditorSettings_Image}" />
-                      <ui:Button Tag="Image" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
-                      <ui:Button Tag="Image" Margin="6,0,0,0" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
+                      <ui:Button Tag="Image" Appearance="Secondary" Padding="10,4" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
+                      <ui:Button Tag="Image" Margin="6,0,0,0" Appearance="Secondary" Padding="10,4" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
                       <TextBlock x:Name="ImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                     </DockPanel>
                     <DockPanel Tag="PressedImage" Margin="0,0,0,8">
                       <TextBlock Width="170" Style="{StaticResource EditorFieldLabel}" Text="{resources:Loc Ui_Keystrokes_Editor_PressedImage}" />
-                      <ui:Button Tag="PressedImage" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
-                      <ui:Button Tag="PressedImage" Margin="6,0,0,0" Appearance="Secondary" Padding="10,4" Focusable="False" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
+                      <ui:Button Tag="PressedImage" Appearance="Secondary" Padding="10,4" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
+                      <ui:Button Tag="PressedImage" Margin="6,0,0,0" Appearance="Secondary" Padding="10,4" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
                       <TextBlock x:Name="PressedImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                     </DockPanel>
                   </StackPanel>
