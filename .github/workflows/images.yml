@@ -1,0 +1,43 @@
+name: README images
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: images
+
+jobs:
+  images:
+    name: Draw the contributors and the snake
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: output
+          path: output
+      - name: Draw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B -m unittest discover -s .github/scripts -p "test_*.py"
+          python3 -B .github/scripts/generate_snake.py output
+          python3 -B .github/scripts/generate_contributors.py output
+      - name: Publish to the output branch
+        working-directory: output
+        run: |
+          git add .
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before="$(git rev-parse HEAD)"
+          git checkout --orphan fresh
+          git commit --message "Update generated images"
+          git push --force-with-lease=output:"$before" origin HEAD:output
