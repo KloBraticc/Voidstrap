@@ -13,7 +13,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(MSBuildProjectName.EndsWith('_wpftmp'))">
-		<ProduceOnlyReferenceAssembly>true</ProduceOnlyReferenceAssembly>
+		<ProduceOnlyReferenceAssembly Condition="'$(VoidstrapCheck)' != 'true'">true</ProduceOnlyReferenceAssembly>
 		<DebugType>none</DebugType>
 		<DebugSymbols>false</DebugSymbols>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>

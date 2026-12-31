@@ -193,7 +193,7 @@
 		<Exec Command="bash &quot;$(MSBuildThisFileDirectory)build/Packaging/Linux/build-native-compat.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(_VoidstrapWin32CompatLibrary)&quot; &quot;$(_ProGpuWpfWin32CompatSource)&quot;" />
 	</Target>
 
-	<Target Name="BuildLinuxWin32Compatibility" BeforeTargets="CoreCompile" DependsOnTargets="CompileLinuxWin32Compatibility" Condition="(($(RuntimeIdentifier.StartsWith('linux')) Or $(RuntimeIdentifier.StartsWith('freebsd'))) And ($([MSBuild]::IsOSPlatform('Linux')) Or $([MSBuild]::IsOSPlatform('FreeBSD'))) And '$(ProGpuWpfUsePortableFrameworkReferences)' == 'true' And Exists('$(_ProGpuWpfWin32CompatSource)')) Or ('$(VoidstrapFreeBSDNativeDirectory)' != '' And '$(ProGpuWpfUsePortableFrameworkReferences)' == 'true')">
+	<Target Name="BuildLinuxWin32Compatibility" BeforeTargets="CoreCompile" DependsOnTargets="CompileLinuxWin32Compatibility" Condition="'$(VoidstrapCheck)' != 'true' And ((($(RuntimeIdentifier.StartsWith('linux')) Or $(RuntimeIdentifier.StartsWith('freebsd'))) And ($([MSBuild]::IsOSPlatform('Linux')) Or $([MSBuild]::IsOSPlatform('FreeBSD'))) And '$(ProGpuWpfUsePortableFrameworkReferences)' == 'true' And Exists('$(_ProGpuWpfWin32CompatSource)')) Or ('$(VoidstrapFreeBSDNativeDirectory)' != '' And '$(ProGpuWpfUsePortableFrameworkReferences)' == 'true'))">
 		<Error Condition="'$(VoidstrapFreeBSDNativeDirectory)' != '' And !Exists('$(_VoidstrapWin32CompatLibrary)')" Text="libwin32compat.so is missing from $(VoidstrapFreeBSDNativeDirectory)" />
 		<ItemGroup>
 			<_VoidstrapWin32CompatAlias Include="kernel32.dll.so;libkernel32.dll.so;user32.dll.so;libuser32.dll.so;gdi32.dll.so;libgdi32.dll.so;dwmapi.dll.so;libdwmapi.dll.so;uxtheme.dll.so;libuxtheme.dll.so;shell32.dll.so;libshell32.dll.so;gdiplus.dll.so;libgdiplus.dll.so;comdlg32.dll.so;libcomdlg32.dll.so" />
@@ -202,7 +202,7 @@
 	</Target>
 
 
-	<Target Name="BuildNativeLibrariesEarly" BeforeTargets="ResolveProjectReferences" DependsOnTargets="PrepareProjectReferences" Condition="'$(MSBuildProjectName)' == 'Voidstrap.Cross' And '$(BuildProjectReferences)' == 'true' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))">
+	<Target Name="BuildNativeLibrariesEarly" BeforeTargets="ResolveProjectReferences" DependsOnTargets="PrepareProjectReferences" Condition="'$(MSBuildProjectName)' == 'Voidstrap.Cross' And '$(BuildProjectReferences)' == 'true' And '$(BuildNativeLibraries)' == 'true' And !$([MSBuild]::IsOSPlatform('Windows'))">
 		<ItemGroup>
 			<_VoidstrapNativeLane Include="crates" Lane="BuildVoidImage;BuildVoidClip;BuildVoidRpc;BuildVoidLog;BuildVoidState" Condition="'$(VoidImageLibrary)' != '' And !Exists('$(VoidImageLibrary)')" />
 			<_VoidstrapNativeLane Include="rishade" Lane="BuildVoidLayer;BuildRiShadeLayer" Condition="'$(RiShadeLayerLibrary)' != '' And !Exists('$(RiShadeLayerLibrary)')" />
@@ -320,12 +320,16 @@
 		</Task>
 	</UsingTask>
 
-	<ItemGroup Condition="('$(MSBuildProjectName)' == 'Voidstrap' Or '$(MSBuildProjectName)' == 'Voidstrap.Cross') And ('$(IncludeAppSource)' == 'true' Or '$(Configuration)' == 'Debug')">
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' And '$(VoidstrapCheck)' != 'true'">
+		<IncludeAppSource>true</IncludeAppSource>
+	</PropertyGroup>
+
+	<ItemGroup Condition="('$(MSBuildProjectName)' == 'Voidstrap' Or '$(MSBuildProjectName)' == 'Voidstrap.Cross') And '$(IncludeAppSource)' == 'true'">
 		<AppSourceInputs Include="$(MSBuildThisFileDirectory)src/**/*.cs;$(MSBuildThisFileDirectory)src/**/*.xaml;$(MSBuildThisFileDirectory)src/**/*.csproj;$(MSBuildThisFileDirectory)src/**/*.props;$(MSBuildThisFileDirectory)src/**/*.targets"
 			Exclude="$(MSBuildThisFileDirectory)src/**/obj/**;$(MSBuildThisFileDirectory)src/**/bin/**;$(MSBuildThisFileDirectory)src/**/obj-*/**;$(MSBuildThisFileDirectory)src/**/bin-*/**;$(MSBuildThisFileDirectory)src/**/*.g.cs;$(MSBuildThisFileDirectory)src/**/*.g.i.cs" />
 	</ItemGroup>
 
-	<Target Name="PackVoidstrapAppSourceArchive" BeforeTargets="AssignTargetPaths" Condition="('$(MSBuildProjectName)' == 'Voidstrap' Or '$(MSBuildProjectName)' == 'Voidstrap.Cross') And ('$(IncludeAppSource)' == 'true' Or '$(Configuration)' == 'Debug')"
+	<Target Name="PackVoidstrapAppSourceArchive" BeforeTargets="AssignTargetPaths" Condition="('$(MSBuildProjectName)' == 'Voidstrap' Or '$(MSBuildProjectName)' == 'Voidstrap.Cross') And '$(IncludeAppSource)' == 'true'"
 		Inputs="@(AppSourceInputs);$(MSBuildThisFileFullPath)"
 		Outputs="$(IntermediateOutputPath)app-source/Voidstrap.AppSource.br">
 		<PropertyGroup>
@@ -338,8 +342,19 @@
 		</ItemGroup>
 	</Target>
 
-	<ItemGroup Condition="('$(MSBuildProjectName)' == 'Voidstrap' Or '$(MSBuildProjectName)' == 'Voidstrap.Cross') And ('$(IncludeAppSource)' == 'true' Or '$(Configuration)' == 'Debug')">
+	<ItemGroup Condition="('$(MSBuildProjectName)' == 'Voidstrap' Or '$(MSBuildProjectName)' == 'Voidstrap.Cross') And '$(IncludeAppSource)' == 'true'">
 		<EmbeddedResource Include="$(IntermediateOutputPath)app-source/Voidstrap.AppSource.br" LogicalName="Voidstrap.AppSource.br" />
 	</ItemGroup>
+
+	<PropertyGroup>
+		<CheckDependsOn>Build</CheckDependsOn>
+		<CheckDependsOn Condition="'$(UseWPF)' == 'true' Or '$(ProGpuWpfUsePortableFrameworkReferences)' == 'true'">ResolveReferences;PrepareResources</CheckDependsOn>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(VoidstrapCheck)' == 'true'">
+		<ProjectionDocs Remove="@(ProjectionDocs)" />
+	</ItemGroup>
+
+	<Target Name="Check" DependsOnTargets="$(CheckDependsOn)" />
 
 </Project>

@@ -1,0 +1,30 @@
+<Project DefaultTargets="Check">
+	<Import Project="Submodules.targets" />
+
+	<PropertyGroup>
+		<Source>$(MSBuildThisFileDirectory)../src/</Source>
+		<CheckProperties>VoidstrapCheck=true;TreatWarningsAsErrors=true;MSBuildTreatWarningsAsErrors=true;EnableWindowsTargeting=true;SelfContained=false;PublishSingleFile=false;PublishReadyToRun=false;IncludeSourceRevisionInInformationalVersion=false;EnableSourceControlManagerQueries=false;EnableSourceLink=false;NuGetAudit=false</CheckProperties>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<App Include="$(Source)Voidstrap.App/Voidstrap.csproj" Condition="'$(Only)' == '' Or '$(Only)' == 'Windows'" />
+		<App Include="$(Source)Voidstrap.Cross/Voidstrap.Cross.csproj" Condition="'$(Only)' == '' Or '$(Only)' == 'Linux'" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(Only)' == 'Extras'">
+		<App Include="$(Source)Voidstrap.Desktop.Windows/Voidstrap.Desktop.Windows.csproj" />
+		<App Include="$(Source)Voidstrap.Desktop.Linux/Voidstrap.Desktop.Linux.csproj" />
+		<App Include="$(Source)Voidstrap.Desktop.MacOS/Voidstrap.Desktop.MacOS.csproj" />
+		<App Include="Packaging/FreeBSD/PlatformPatch/PlatformPatch.csproj" />
+		<App Include="Packaging/Linux/StartupProfile/StartupProfile.csproj" />
+	</ItemGroup>
+
+	<Target Name="Restore">
+		<MSBuild Projects="@(App)" Targets="Restore" Properties="$(CheckProperties)" RemoveProperties="Only" />
+	</Target>
+
+	<Target Name="Check">
+		<Error Condition="'@(App)' == ''" Text="Only can be Windows, Linux or Extras" />
+		<MSBuild Projects="@(App)" Targets="Check" Properties="$(CheckProperties)" RemoveProperties="Only" BuildInParallel="true" />
+	</Target>
+</Project>
