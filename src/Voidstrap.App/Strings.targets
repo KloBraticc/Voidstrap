@@ -1,0 +1,170 @@
+<Project>
+	<UsingTask TaskName="BuildStrings" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+		<ParameterGroup>
+			<English ParameterType="System.String" Required="true" />
+			<Brotli ParameterType="System.Boolean" />
+			<ClassFile ParameterType="System.String" />
+			<KeysFile ParameterType="System.String" />
+			<Pages ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
+			<Translations ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
+			<Destinations ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
+		</ParameterGroup>
+		<Task>
+			<Using Namespace="System" />
+			<Using Namespace="System.Collections.Generic" />
+			<Using Namespace="System.IO" />
+			<Using Namespace="System.IO.Compression" />
+			<Using Namespace="System.Linq" />
+			<Using Namespace="System.Text" />
+			<Using Namespace="System.Text.RegularExpressions" />
+			<Using Namespace="System.Threading.Tasks" />
+			<Using Namespace="System.Xml" />
+			<Using Namespace="System.Xml.Linq" />
+			<Code Type="Fragment" Language="cs">
+<![CDATA[
+Action<string, string> pack = (path, text) =>
+{
+	Directory.CreateDirectory(Path.GetDirectoryName(path));
+	byte[] bytes = new UTF8Encoding(false).GetBytes(text);
+	using (FileStream output = File.Create(path))
+	{
+		if (!Brotli)
+		{
+			output.Write(bytes, 0, bytes.Length);
+			return;
+		}
+		using (Stream brotli = (Stream)Activator.CreateInstance(Type.GetType("System.IO.Compression.BrotliStream, System.IO.Compression.Brotli", true), output, (CompressionLevel)3))
+			brotli.Write(bytes, 0, bytes.Length);
+	}
+};
+Func<string, int, string, bool> fail = (path, line, message) =>
+{
+	Log.LogError(null, "VST001", null, path, line, 0, 0, 0, "{0}", message);
+	return false;
+};
+Func<string, List<(string Key, string Text, int Line)>> read = path =>
+{
+	bool valid = true;
+	var texts = new List<(string Key, string Text, int Line)>();
+	var seen = new HashSet<string>();
+	try
+	{
+		foreach (XElement data in XDocument.Load(path, LoadOptions.SetLineInfo).Root.Elements("data"))
+		{
+			string key = (string)data.Attribute("name");
+			int line = ((IXmlLineInfo)data).LineNumber;
+			texts.Add((key, (string)data.Element("value") ?? "", line));
+			if (!seen.Add(key))
+				valid = fail(path, line, key + " is listed twice, remove one of them");
+		}
+	}
+	catch (XmlException error)
+	{
+		valid = fail(path, error.LineNumber, "This file is not valid: " + error.Message);
+	}
+	return valid ? texts : null;
+};
+Func<string, string> placeholders = text => string.Join(" ", Regex.Matches(text, @"\{[^{}\s][^{}]*\}").Cast<Match>().Select(match => match.Value).Distinct().OrderBy(value => value, StringComparer.Ordinal));
+Func<string, string> fileTypes = text => string.Join(" ", Regex.Matches(text, @"\|(\*\.[^|]+)").Cast<Match>().Select(match => match.Value));
+
+var english = read(English);
+if (english == null)
+	return false;
+foreach (var item in english.Where(item => string.IsNullOrWhiteSpace(item.Text)))
+	fail(English, item.Line, item.Key + " needs an English text");
+
+if (!string.IsNullOrEmpty(ClassFile))
+{
+	var code = new StringBuilder("#nullable disable\nnamespace Voidstrap.Resources;\n\npublic partial class Strings\n{\n");
+	foreach (var item in english)
+		code.Append("\tpublic static string ").Append(Regex.Replace(item.Key, "[^A-Za-z0-9_]", "_")).Append(" => ResourceManager.GetString(\"").Append(item.Key).Append("\", Culture);\n");
+	Directory.CreateDirectory(Path.GetDirectoryName(ClassFile));
+	File.WriteAllText(ClassFile, code.Append("}\n").ToString());
+	pack(KeysFile, string.Join("\0", english.Select(item => item.Key)));
+}
+
+var keys = new HashSet<string>(english.Select(item => item.Key));
+Parallel.ForEach(Pages ?? new ITaskItem[0], page =>
+{
+	string path = page.GetMetadata("FullPath");
+	string text = File.ReadAllText(path);
+	foreach (Match use in Regex.Matches(text, @":Loc\s+(?:Key=)?([\w.]+)"))
+	{
+		string key = use.Groups[1].Value;
+		if (!keys.Contains(key.Replace('_', '.')) && !keys.Contains(key))
+			fail(path, text.Take(use.Index).Count(letter => letter == '\n') + 1, key + " is not in Strings.resx");
+	}
+});
+
+Parallel.For(0, Translations == null ? 0 : Translations.Length, i =>
+{
+	string path = Translations[i].ItemSpec;
+	var texts = read(path);
+	if (texts == null)
+		return;
+	bool valid = true;
+	var translated = texts.Where(item => item.Text.Length > 0).ToDictionary(item => item.Key);
+	foreach (var item in english)
+	{
+		if (!translated.TryGetValue(item.Key, out var translation))
+			continue;
+		if (placeholders(item.Text) != placeholders(translation.Text))
+			valid = fail(path, translation.Line, item.Key + " must use the same placeholders as the English text: " + placeholders(item.Text));
+		if (fileTypes(item.Text) != fileTypes(translation.Text))
+			valid = fail(path, translation.Line, item.Key + " must keep the file types of the English text: " + fileTypes(item.Text));
+	}
+	if (valid)
+		pack(Destinations[i].ItemSpec, string.Join("\0", english.Select(item => translated.TryGetValue(item.Key, out var translation) ? translation.Text : "\u0001")));
+});
+Success = !Log.HasLoggedErrors;
+]]>
+			</Code>
+		</Task>
+	</UsingTask>
+
+	<PropertyGroup>
+		<EnglishStrings>$(MSBuildThisFileDirectory)Resources\Strings.resx</EnglishStrings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<TranslatedStrings Include="$(MSBuildThisFileDirectory)Resources\Strings.*.resx" />
+	</ItemGroup>
+
+	<Target Name="FindStringsFolder">
+		<PropertyGroup>
+			<StringsFolder>$([System.IO.Path]::Combine($(ProjectDir), $(IntermediateOutputPath), 'strings'))\</StringsFolder>
+		</PropertyGroup>
+	</Target>
+
+	<Target Name="GenerateStringsClass" DependsOnTargets="FindStringsFolder" Inputs="$(EnglishStrings);$(MSBuildThisFileFullPath)" Outputs="$(StringsFolder)Strings.g.cs;$(StringsFolder)Strings.keys">
+		<BuildStrings English="$(EnglishStrings)" Brotli="$(BrotliTranslatedStrings)" ClassFile="$(StringsFolder)Strings.g.cs" KeysFile="$(StringsFolder)Strings.keys" />
+	</Target>
+
+	<Target Name="IncludeStringsClass" BeforeTargets="MarkupCompilePass1;CoreCompile" DependsOnTargets="GenerateStringsClass">
+		<ItemGroup>
+			<Compile Include="$(StringsFolder)Strings.g.cs" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="CheckTextKeys" BeforeTargets="MarkupCompilePass1" DependsOnTargets="GenerateStringsClass" Inputs="@(Page);$(EnglishStrings);$(MSBuildThisFileFullPath)" Outputs="$(StringsFolder)Pages.checked">
+		<BuildStrings English="$(EnglishStrings)" Pages="@(Page)" />
+		<Touch Files="$(StringsFolder)Pages.checked" AlwaysCreate="true" />
+	</Target>
+
+	<Target Name="ExcludeTranslationsFromSatellites" BeforeTargets="PrepareResourceNames;AssignTargetPaths">
+		<ItemGroup>
+			<EmbeddedResource Remove="@(EmbeddedResource)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)%(Extension)', '^Strings\.[A-Za-z]+(-[A-Za-z]+)?\.resx$'))" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="PackTranslations" DependsOnTargets="GenerateStringsClass" Inputs="@(TranslatedStrings);$(EnglishStrings);$(MSBuildThisFileFullPath)" Outputs="@(TranslatedStrings->'$(StringsFolder)%(Filename).strings')">
+		<BuildStrings English="$(EnglishStrings)" Brotli="$(BrotliTranslatedStrings)" Translations="@(TranslatedStrings)" Destinations="@(TranslatedStrings->'$(StringsFolder)%(Filename).strings')" />
+	</Target>
+
+	<Target Name="EmbedTranslations" BeforeTargets="PrepareResourceNames" DependsOnTargets="PackTranslations">
+		<ItemGroup>
+			<EmbeddedResource Include="@(TranslatedStrings->'$(StringsFolder)%(Filename).strings')" LogicalName="Voidstrap.Resources.%(Filename).strings" WithCulture="false" Type="Non-Resx" />
+			<EmbeddedResource Include="$(StringsFolder)Strings.keys" LogicalName="Voidstrap.Resources.Strings.keys" WithCulture="false" Type="Non-Resx" />
+		</ItemGroup>
+	</Target>
+</Project>
