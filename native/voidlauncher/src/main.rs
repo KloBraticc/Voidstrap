@@ -1,6 +1,7 @@
 #![windows_subsystem = "windows"]
 
 mod strings;
+mod unpack;
 
 use std::io::Read;
 use std::env;
@@ -20,6 +21,7 @@ use windows_sys::Win32::UI::Shell::ShellExecuteW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{MessageBoxW, IDYES, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION, MB_YESNO, SW_SHOWNORMAL};
 
 const PAYLOAD_ID: u16 = 101;
+const RT_ICON: u16 = 3;
 const RT_RCDATA: u16 = 10;
 const PAYLOAD_DIR: &str = env!("VOIDSTRAP_PAYLOAD_DIR");
 const DOTNET_MAJOR: &str = env!("VOIDSTRAP_DOTNET_MAJOR");
@@ -55,7 +57,7 @@ fn main() -> ExitCode {
             None => return ExitCode::from(1),
         }
     };
-    let app = match unpack(PAYLOAD_ID, PAYLOAD_DIR, PAYLOAD_LEN) {
+    let app = match unpack_app() {
         Some(path) => path,
         None => return fail(strings::unpack_failed()),
     };
@@ -251,10 +253,10 @@ fn install_runtime(quiet: bool) -> Option<PathBuf> {
     None
 }
 
-fn payload(id: u16) -> Option<&'static [u8]> {
+fn resource(kind: u16, id: u16) -> Option<&'static [u8]> {
     unsafe {
         let module = GetModuleHandleW(std::ptr::null());
-        let resource = FindResourceW(module, id as usize as *const u16, RT_RCDATA as usize as *const u16);
+        let resource = FindResourceW(module, id as usize as *const u16, kind as usize as *const u16);
         if resource.is_null() {
             return None;
         }
@@ -280,24 +282,24 @@ fn prefers_net11() -> bool {
     file.take(3).read_to_end(&mut bytes).is_ok() && bytes == b"11"
 }
 
-fn unpack(id: u16, name: &str, length: &str) -> Option<PathBuf> {
-    let bytes = payload(id)?;
+fn unpack_app() -> Option<PathBuf> {
+    let packed = resource(RT_RCDATA, PAYLOAD_ID)?;
     let base = Path::new(&env::var_os("LOCALAPPDATA")?).join("Voidstrap").join("Bin");
-    let directory = base.join(name);
+    let directory = base.join(PAYLOAD_DIR);
     let app = directory.join("Voidstrap.exe");
-    let expected_len: u64 = length.parse().unwrap_or(0);
-    let check_len = if expected_len > 0 { expected_len } else { bytes.len() as u64 };
-    if !fs::metadata(&app).map(|meta| meta.len() == check_len).unwrap_or(false) {
-        fs::create_dir_all(&directory).ok()?;
-        let temporary = directory.join(format!("Voidstrap.{}.tmp", std::process::id()));
-        let mut write_bytes = Vec::with_capacity(check_len as usize);
-        lzma_rust2::XzReader::new(bytes, false).read_to_end(&mut write_bytes).ok()?;
-        if write_bytes.len() as u64 != check_len {
+    let length: usize = PAYLOAD_LEN.parse().ok()?;
+    let is_unpacked = || fs::metadata(&app).is_ok_and(|meta| meta.len() == length as u64);
+    if !is_unpacked() {
+        let icon: Vec<u8> = (1..).map_while(|id| resource(RT_ICON, id)).flatten().copied().collect();
+        if !PAYLOAD_DIR.ends_with(&format!("{:016x}", unpack::fnv1a(packed.iter().chain(&icon)))) {
             return None;
         }
-        if fs::write(&temporary, &write_bytes).is_err() || fs::rename(&temporary, &app).is_err() {
+        let payload = unpack::unpack(packed, length, &icon)?;
+        fs::create_dir_all(&directory).ok()?;
+        let temporary = directory.join(format!("Voidstrap.{}.tmp", std::process::id()));
+        if fs::write(&temporary, &payload).is_err() || fs::rename(&temporary, &app).is_err() {
             let _ = fs::remove_file(&temporary);
-            if !fs::metadata(&app).map(|meta| meta.len() == check_len).unwrap_or(false) {
+            if !is_unpacked() {
                 return None;
             }
         }

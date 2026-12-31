@@ -1,4 +1,7 @@
-use std::io::Write;
+mod pack;
+#[path = "src/unpack.rs"]
+mod unpack;
+
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -24,9 +27,9 @@ fn main() {
     let major = env::var("VOIDSTRAP_DOTNET_MAJOR").unwrap_or_else(|_| "10".into());
 
     println!("cargo:rustc-env=VOIDSTRAP_DOTNET_MAJOR={}", major);
-    let resources = compress(&payload, &out_dir, &version, 101, "");
-
     let icon = manifest_dir.join("..").join("..").join("src").join("Voidstrap.App").join("favicon (1).ico");
+    let resources = compress(&payload, &icon, &out_dir, &version);
+
     let manifest = manifest_dir.join("voidstrap.manifest");
     let mut parts: Vec<String> = version.split('.').map(|part| part.parse::<u16>().unwrap_or(0).to_string()).collect();
     parts.resize(4, "0".into());
@@ -81,18 +84,31 @@ END\n",
     println!("cargo:rustc-link-arg-bins={}", res_file.display());
 }
 
-fn compress(path: &Path, out: &Path, version: &str, id: u16, suffix: &str) -> String {
+fn compress(path: &Path, icon: &Path, out: &Path, version: &str) -> String {
     println!("cargo:rerun-if-changed={}", path.display());
-    let bytes = fs::read(path).expect("the launcher payload could not be read");
-    println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_DIR{suffix}={version}-{:016x}", fnv1a(&bytes));
-    println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_LEN{suffix}={}", bytes.len());
-    let mut encoder = lzma_rust2::XzWriter::new(Vec::new(), lzma_rust2::XzOptions::with_preset(9))
-        .expect("the launcher payload could not be compressed");
-    encoder.write_all(&bytes).expect("the launcher payload could not be compressed");
-    let compressed = out.join(format!("payload{suffix}.compressed"));
-    fs::write(&compressed, encoder.finish().expect("the launcher payload could not be compressed"))
-        .expect("could not write compressed payload");
-    format!("{id} RCDATA \"{}\"\n", rc_path(&compressed))
+    println!("cargo:rerun-if-changed={}", icon.display());
+    let payload = fs::read(path).expect("the launcher payload could not be read");
+    let known = icon_pictures(&fs::read(icon).expect("the launcher icon could not be read"));
+    let packed = pack::pack(&payload, &known);
+    assert!(
+        unpack::unpack(&packed, payload.len(), &known).is_some_and(|unpacked| unpacked == payload),
+        "the packed payload does not unpack to the same file"
+    );
+    println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_DIR={version}-{:016x}", unpack::fnv1a(packed.iter().chain(&known)));
+    println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_LEN={}", payload.len());
+    let compressed = out.join("payload.compressed");
+    fs::write(&compressed, packed).expect("could not write compressed payload");
+    format!("101 RCDATA \"{}\"\n", rc_path(&compressed))
+}
+
+fn icon_pictures(icon: &[u8]) -> Vec<u8> {
+    let number = |at: usize| u32::from_le_bytes(icon[at..at + 4].try_into().unwrap()) as usize;
+    let count = u16::from_le_bytes([icon[4], icon[5]]) as usize;
+    (0..count)
+        .map(|index| 6 + index * 16)
+        .flat_map(|entry| &icon[number(entry + 12)..number(entry + 12) + number(entry + 8)])
+        .copied()
+        .collect()
 }
 
 fn rc_path(path: &Path) -> String {
@@ -102,15 +118,6 @@ fn rc_path(path: &Path) -> String {
         .to_string()
         .trim_start_matches(r"\\?\")
         .replace('\\', "\\\\")
-}
-
-fn fnv1a(buffer: &[u8]) -> u64 {
-    let mut hash: u64 = 0xcbf29ce484222325;
-    for byte in buffer {
-        hash ^= *byte as u64;
-        hash = hash.wrapping_mul(0x100000001b3);
-    }
-    hash
 }
 
 fn find_rc() -> PathBuf {

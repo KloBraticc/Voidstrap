@@ -10,11 +10,13 @@ name = "Voidstrap"
 path = "src/main.rs"
 
 [dependencies]
-lzma-rust2 = { version = "0.27.0", default-features = false, features = ["std", "optimization", "xz"] }
+lzma-rust2 = { version = "0.27.0", default-features = false, features = ["std", "optimization"] }
+ppmd-rust = { path = "../../android/rust/vendor/ppmd-rust" }
 windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Globalization", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [build-dependencies]
-lzma-rust2 = { version = "0.27.0", default-features = false, features = ["std", "optimization", "xz", "encoder"] }
+lzma-rust2 = { version = "0.27.0", default-features = false, features = ["std", "optimization", "encoder"] }
+ppmd-rust = { path = "../../android/rust/vendor/ppmd-rust" }
 
 [profile.release]
 opt-level = "s"
