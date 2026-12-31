@@ -1,5 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Threading;
 using Voidstrap.Platform.MacOS;
 
 namespace Voidstrap.KeyRouting;
@@ -115,7 +117,11 @@ internal static unsafe partial class MacSnapTap
         private readonly int[] _virtualKeys = new int[128];
         private ushort[] _layoutCodes = KeyCodes;
         private List<int[]> _groups = [];
+        private readonly Lock _layoutGate = new();
         private MacOSKeyboardLayout? _layout;
+        private ushort[]? _newLayout;
+        private uint _keyboardType;
+        private bool _layoutRequested;
         private nint _tap;
         private int _foregroundPid;
         private int _targetPid;
@@ -216,7 +222,11 @@ internal static unsafe partial class MacSnapTap
                 if (ownsMutex)
                     mutex?.ReleaseMutex();
                 mutex?.Dispose();
-                _layout?.Dispose();
+                lock (_layoutGate)
+                {
+                    _layout?.Dispose();
+                    _layout = null;
+                }
                 handle.Free();
                 Ready = false;
                 Started.Set();
@@ -253,12 +263,31 @@ internal static unsafe partial class MacSnapTap
 
         private void RefreshLayout(uint keyboardType)
         {
-            if (_layout == null || !_layout.Refresh(KeyCodes, keyboardType, out ushort[] keys))
+            if (Interlocked.Exchange(ref _newLayout, null) is { } keys)
+            {
+                Release(true);
+                _layoutCodes = keys;
+                MapKeys();
+                Report("Snap Tap keyboard layout updated");
+            }
+            if (keyboardType != 0 && keyboardType == _keyboardType || Interlocked.Exchange(ref _layoutRequested, true))
                 return;
-            Release(true);
-            _layoutCodes = keys;
-            MapKeys();
-            Report("Snap Tap keyboard layout updated");
+            if (keyboardType != 0)
+                _keyboardType = keyboardType;
+            if (Application.Current?.Dispatcher is { } mainThread)
+                mainThread.BeginInvoke(ReadLayout, DispatcherPriority.Background);
+            else
+                ReadLayout();
+        }
+
+        private void ReadLayout()
+        {
+            lock (_layoutGate)
+            {
+                if (_layout?.Refresh(KeyCodes, _keyboardType, out ushort[] keys) == true)
+                    Volatile.Write(ref _newLayout, keys);
+            }
+            Volatile.Write(ref _layoutRequested, false);
         }
 
         private void MapKeys()
