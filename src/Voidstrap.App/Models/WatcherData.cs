@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Voidstrap.Models;
 
 internal sealed class WatcherData
@@ -15,6 +13,8 @@ internal sealed class WatcherData
     public bool JoiningPrivateServer { get; set; }
 
     public bool JoiningGame { get; set; }
+
+    public MatchmakerPick? MatchmakerPick { get; set; }
 
     public bool ControllerFeedbackSupported { get; set; }
 

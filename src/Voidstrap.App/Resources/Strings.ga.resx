@@ -6210,6 +6210,12 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Gearrthóg bearrtha sábháilte</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tarraing na hanlaí nó an raon, cliceáil le haghaidh réamhamhairc, úsáid na saigheadeochracha le haghaidh céimeanna beaga</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Fad roghnaithe</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Ábhar</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Níl aon réamhamharc ar an gcineál comhaid seo.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Tá an comhad seo folamh.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Níorbh fhéidir roinnt cruthanna a íoslódáil, mar sin taispeántar boscaí ina n-áit.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triantáin: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Clóscríobh chun an cló seo a thriail</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Carachtair: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Scáthóirí: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Sonraí amha, {0} as {1} á thaispeáint</value>
   </data>
 </root>

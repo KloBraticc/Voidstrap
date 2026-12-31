@@ -1,9 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace Voidstrap.Integrations;
@@ -98,7 +92,7 @@ public static partial class LaunchInterceptor
             App.Logger.WriteLine("LaunchInterceptor", "Cookie present, geo + matchmaker proceeding.");
             string preferredKey = ServerMatchmaker.ResolvePreferredDatacenterKey(placeId);
             MatchmakerCandidate? matchmakerCandidate = await VoidstrapMatchmaker
-                .PickBestJobIdAsync(placeId, null, VoidstrapMatchmaker.ResolveEffectiveCandidateCount(), preferredKey, token)
+                .PickBestJobIdAsync(placeId, null, VoidstrapMatchmaker.ResolveEffectiveCandidateCount(), preferredKey, token, launching: true)
                 .ConfigureAwait(continueOnCapturedContext: false);
             if (matchmakerCandidate == null || string.IsNullOrEmpty(matchmakerCandidate.JobId))
             {

@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
+using Voidstrap.Core;
 using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Models.Persistable;
@@ -15,6 +16,7 @@ using Voidstrap.Resources;
 using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.Elements.Editor;
+using Voidstrap.UI.Elements.Settings.Search;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Common;
 
@@ -371,6 +373,27 @@ public partial class SessionOverlayLayoutEditor : Window
     {
         if (ActiveInstance is { _closed: false } editor)
             editor.SelectLayer(OverlayStudioLayer.Notifications);
+    }
+
+    internal static void ShowSettingForActive(SettingsCatalogEntry setting)
+    {
+        if (ActiveInstance is { _closed: false } editor && Enum.TryParse(setting.Source, out OverlayStudioLayer layer))
+            _ = PortableOverlay.RunAsync(editor, () => editor.ShowSettingAsync(layer, setting));
+    }
+
+    private async Task ShowSettingAsync(OverlayStudioLayer layer, SettingsCatalogEntry setting)
+    {
+        const string LOG_IDENT = "SessionOverlayLayoutEditor::ShowSettingAsync";
+        try
+        {
+            SelectLayer(layer);
+            if (FindName(setting.Source + "Inspector") is FrameworkElement inspector)
+                await SettingFinder.ShowAsync(inspector, setting, CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The setting could not be shown: " + ex.Message);
+        }
     }
 
     private void CloseScreenDragWindow()

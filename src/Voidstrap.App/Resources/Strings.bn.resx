@@ -6210,6 +6210,12 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ছাঁটা ক্লিপ সংরক্ষিত</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>হ্যান্ডেল বা পরিসর টেনে সরান, প্রিভিউ দেখতে ক্লিক করুন, সূক্ষ্ম ধাপের জন্য তীর কী ব্যবহার করুন</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>নির্বাচিত দৈর্ঘ্য</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>আরইসি</value>
   </data>
@@ -11573,13 +11579,25 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>বিষয়বস্তু</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>এই ধরনের ফাইলের কোনো প্রিভিউ নেই।</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>এই ফাইলটি খালি।</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>কিছু আকৃতি ডাউনলোড করা যায়নি, তাই তার বদলে বাক্স দেখানো হচ্ছে।</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ত্রিভুজ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>এই ফন্টটি পরখ করতে টাইপ করুন</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>অক্ষর: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>শেডার: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>কাঁচা ডেটা, {1} এর মধ্যে {0} দেখানো হচ্ছে</value>
   </data>
 </root>

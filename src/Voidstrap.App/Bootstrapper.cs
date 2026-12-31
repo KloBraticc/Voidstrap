@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Forms;
+using System.Windows.Media;
 using System.Windows.Threading;
 using ICSharpCode.SharpZipLib.Core;
 using ICSharpCode.SharpZipLib.Zip;
@@ -150,7 +151,52 @@ public partial class Bootstrapper
 
     private string? _packageExtractionDirectory;
 
-    public IBootstrapperDialog? Dialog;
+    private readonly Lock _dialogGate = new();
+
+    private IBootstrapperDialog? _dialog;
+
+    private (string Message, bool Joining)? _status;
+
+    private bool _cancelAllowed;
+
+    private ImageSource? _gameIcon;
+
+    internal Task DialogReady { get; set; } = Task.CompletedTask;
+
+    public IBootstrapperDialog? Dialog
+    {
+        get
+        {
+            lock (_dialogGate)
+                return _dialog;
+        }
+        set
+        {
+            (string Message, bool Joining)? status;
+            bool cancelAllowed;
+            lock (_dialogGate)
+            {
+                _dialog = value;
+                status = _status;
+                cancelAllowed = _cancelAllowed;
+            }
+            if (value == null)
+                return;
+            if (cancelAllowed)
+                value.CancelEnabled = true;
+            if (status is { } latest)
+                ShowStatus(value, latest.Message, latest.Joining);
+            ShowGameIcon();
+        }
+    }
+
+    private static void ShowStatus(IBootstrapperDialog dialog, string message, bool joining)
+    {
+        if (joining && dialog is FluentDialog fluent)
+            fluent.ShowJoining(message);
+        else
+            dialog.Message = message;
+    }
 
     private static readonly string? _launchStatusFile = Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE");
 
@@ -284,6 +330,23 @@ public partial class Bootstrapper
         }
     }
 
+    private void QueueOnDialog(Action action)
+    {
+        if (Dialog is DispatcherObject { Dispatcher: { HasShutdownStarted: false } dispatcher } && !dispatcher.CheckAccess())
+        {
+            dispatcher.BeginInvoke(() => RunDialogAction(action), DispatcherPriority.Normal);
+            return;
+        }
+#if !CROSSPLAT
+        if (Dialog is Control { IsDisposed: false, IsHandleCreated: true, InvokeRequired: true } control)
+        {
+            control.BeginInvoke(() => RunDialogAction(action));
+            return;
+        }
+#endif
+        InvokeOnDialog(action);
+    }
+
     private void InvokeOnDialog(Action action)
     {
         const string LOG_IDENT = "Bootstrapper::InvokeOnDialog";
@@ -365,15 +428,9 @@ public partial class Bootstrapper
                 message = "Searching for closest server" + text + " " + message;
             }
         }
-        InvokeOnDialog(
-            delegate
-            {
-                if (joining && Dialog is FluentDialog fluent)
-                    fluent.ShowJoining(message);
-                else
-                    Dialog!.Message = message;
-            }
-        );
+        lock (_dialogGate)
+            _status = (message, joining);
+        QueueOnDialog(() => ShowStatus(Dialog!, message, joining));
         PublishLaunchStatus(message);
     }
 
@@ -392,7 +449,7 @@ public partial class Bootstrapper
 
     private void SetProgressMaximum(int max)
     {
-        InvokeOnDialog(
+        QueueOnDialog(
             delegate
             {
                 Dialog!.ProgressMaximum = max;
@@ -406,7 +463,7 @@ public partial class Bootstrapper
         if (!Voidstrap.Utility.Platform.IsWindows)
             return;
 #endif
-        InvokeOnDialog(
+        QueueOnDialog(
             delegate
             {
                 Dialog!.ProgressStyle = indeterminate ? ProgressBarStyle.Marquee : ProgressBarStyle.Continuous;
@@ -579,10 +636,12 @@ public partial class Bootstrapper
                 return;
             }
             if (replacesPlayer)
-                LaunchHandler.CloseOtherInstances(LaunchHandler.KeepSettingsOpenAfterPlayerLaunch);
+                LaunchHandler.BeginClosingOtherInstances(LaunchHandler.KeepSettingsOpenAfterPlayerLaunch);
         }
         Stopwatch launchTimer = Stopwatch.StartNew();
         App.Logger.WriteLine(LOG_IDENT, "Running bootstrapper");
+        LaunchHeadStart.Begin(_launchMode, _launchCommandLine);
+        BeginLauncherUpdateSearch();
         _safeMode = _launchMode == LaunchMode.Player && App.State.Prop.SafeLaunchPending;
         if (_launchMode == LaunchMode.Player && RobloxDirectX12.Enabled)
             _ = Task.Run(() => RobloxDirectX12.IsSupported(AppData.ExecutablePath));
@@ -593,25 +652,31 @@ public partial class Bootstrapper
                 "Safe launch: this launch skips mods, FastFlags, the matchmaker, launch integrations and process changes to test whether one of them makes Roblox crash"
             );
         }
+        lock (_dialogGate)
+            _cancelAllowed = true;
         Dialog?.CancelEnabled = true;
         SetStatus(Strings.Bootstrapper_Status_Connecting);
-        ApplyForcedReinstall();
-        bool mutexExists = false;
-        try
+        if (
+            _launchMode == LaunchMode.Player
+            && Voidstrap.Utility.Platform.SupportsWindowsClient
+            && !App.LaunchSettings.NoLaunchFlag.Active
+            && !InstallOnly
+        )
         {
-            if (Mutex.TryOpenExisting("Voidstrap-Bootstrapper", out Mutex? existing))
-            {
-                using (existing)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, "Voidstrap-Bootstrapper mutex exists, waiting...");
-                    SetStatus(Strings.Bootstrapper_Status_WaitingOtherInstances);
-                    mutexExists = true;
-                }
-            }
+            _ = ShowLaunchGameAsync(_cancelTokenSource.Token);
+            _savedOutfit = RobloxOutfits.ApplySavedForLaunchAsync(_launchCommandLine, _cancelTokenSource.Token);
         }
-        catch (Exception value)
+        ApplyForcedReinstall();
+        bool mutexExists = IsAnotherLaunchRunning();
+        if (mutexExists)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Unexpected error checking mutex: {value}");
+            await LaunchHandler.ClosingOtherLaunches.WaitAsync(_cancelTokenSource.Token);
+            mutexExists = IsAnotherLaunchRunning();
+        }
+        if (mutexExists)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Voidstrap-Bootstrapper mutex exists, waiting...");
+            SetStatus(Strings.Bootstrapper_Status_WaitingOtherInstances);
         }
         await using AsyncMutex mutex = new(initiallyOwned: false, "Voidstrap-Bootstrapper");
         await mutex.AcquireAsync(_cancelTokenSource.Token);
@@ -627,10 +692,8 @@ public partial class Bootstrapper
             AppData.State.VersionGuid = string.Empty;
             App.State.Save();
         }
-        if (
-            Voidstrap.Utility.Platform.SupportsWindowsClient
-            && !await Voidstrap.Utility.Connectivity.IsOnlineAsync(_cancelTokenSource.Token)
-        )
+        Task versionInfoTask = Voidstrap.Utility.Platform.SupportsWindowsClient ? GetLatestVersionInfo(false) : Task.CompletedTask;
+        if (Voidstrap.Utility.Platform.SupportsWindowsClient && !await IsRobloxReachableAsync(versionInfoTask))
         {
             if (MustUpgrade)
             {
@@ -646,10 +709,7 @@ public partial class Bootstrapper
                 SetStatus("You are offline, launching the installed Roblox");
             }
         }
-        Task versionInfoTask =
-            Voidstrap.Utility.Platform.SupportsWindowsClient && !_noConnection ? GetLatestVersionInfo(false) : Task.CompletedTask;
-        Task<bool> launcherUpdateTask = _noConnection ? Task.FromResult(false) : TryUpdateLauncherAsync();
-        if (await launcherUpdateTask)
+        if (!_noConnection && await TryUpdateLauncherAsync())
         {
             Observe(versionInfoTask);
             return;
@@ -716,7 +776,8 @@ public partial class Bootstrapper
             if (_launchMode == LaunchMode.Player)
             {
                 App.FastFlags.RestoreAssetWarpPreloadFlags();
-                App.FastFlags.SaveDeferred();
+                if (App.FastFlags.Changed)
+                    App.FastFlags.Save();
             }
             if (_safeMode)
             {
@@ -740,6 +801,8 @@ public partial class Bootstrapper
             RobloxDirectX12.Prepare(AppData.ExecutablePath, !_safeMode);
         }
         RobloxInstallCompression.CompressBeforeLaunch(AppData);
+        if (!_noConnection && await TryUpdateLauncherAsync())
+            return;
         await mutex.ReleaseAsync();
         if (!App.LaunchSettings.NoLaunchFlag.Active && !InstallOnly && !_cancelTokenSource.IsCancellationRequested)
         {
@@ -747,6 +810,8 @@ public partial class Bootstrapper
             await StartRoblox(_cancelTokenSource.Token);
         }
         Dialog?.CloseBootstrapper();
+        await LaunchHandler.ClosingOtherInstances;
+        await RememberFoundUpdateAsync();
         if (InstallOnly)
         {
             InstallationSucceeded =
@@ -754,6 +819,24 @@ public partial class Bootstrapper
                 && !_noConnection
                 && !MustUpgrade
                 && AppData.State.VersionGuid == _latestVersionGuid;
+        }
+    }
+
+    private static bool IsAnotherLaunchRunning()
+    {
+        const string LOG_IDENT = "Bootstrapper::IsAnotherLaunchRunning";
+
+        try
+        {
+            if (!Mutex.TryOpenExisting("Voidstrap-Bootstrapper", out Mutex? existing))
+                return false;
+            existing.Dispose();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The launch lock could not be checked: " + ex.Message);
+            return false;
         }
     }
 
@@ -778,76 +861,104 @@ public partial class Bootstrapper
         }
     }
 
+    private Task<string?>? _launcherUpdateSearch;
+
+    internal void BeginLauncherUpdateSearch() => _launcherUpdateSearch ??= Task.Run(FindLauncherUpdateAsync);
+
+    private async Task<string?> FindLauncherUpdateAsync()
+    {
+        const string LOG_IDENT = "Bootstrapper::FindLauncherUpdate";
+
+        bool updateCheckFresh = DateTime.UtcNow - App.State.Prop.LastLauncherUpdateCheckUtc < TimeSpan.FromMinutes(2);
+        if (!App.Settings.Prop.CheckForUpdates || App.LaunchSettings.UpgradeFlag.Active || InstallOnly || updateCheckFresh)
+            return null;
+        string? tag = await GithubUpdater.GetLatestVersionTagAsync(_cancelTokenSource.Token).ConfigureAwait(false);
+        if (string.IsNullOrEmpty(tag))
+            return null;
+        App.State.Prop.LastLauncherUpdateCheckUtc = DateTime.UtcNow;
+        App.Logger.WriteLine(LOG_IDENT, "Local: " + App.Version + " | Remote: " + tag.TrimStart(['v', 'V']));
+        return IsNewerVersion(tag) && !IsSkippedLinuxUpdate(tag) ? tag : null;
+    }
+
+    private static bool IsSkippedLinuxUpdate(string tag)
+    {
+        const string LOG_IDENT = "Bootstrapper::IsSkippedLinuxUpdate";
+
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            return false;
+        if (string.Equals(App.State.Prop.DeclinedLinuxUpdateTag, tag, StringComparison.OrdinalIgnoreCase))
+        {
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                "Skipping " + tag + " because its password prompt was cancelled, Check for updates still installs it"
+            );
+            return true;
+        }
+        if (string.Equals(App.State.Prop.StagedLinuxUpdateTag, tag, StringComparison.OrdinalIgnoreCase))
+        {
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                "Skipping " + tag + " because it is already staged, restart the computer to finish installing it"
+            );
+            return true;
+        }
+        return false;
+    }
+
     internal async Task<bool> TryUpdateLauncherAsync()
     {
         const string LOG_IDENT = "Bootstrapper::TryUpdateLauncher";
 
-        bool updateCheckFresh = DateTime.UtcNow - App.State.Prop.LastLauncherUpdateCheckUtc < TimeSpan.FromMinutes(2);
-        if (!App.Settings.Prop.CheckForUpdates || App.LaunchSettings.UpgradeFlag.Active || InstallOnly || updateCheckFresh)
+        if (!App.Settings.Prop.CheckForUpdates || App.LaunchSettings.UpgradeFlag.Active || InstallOnly)
             return false;
+        string? tag = _launcherUpdateSearch is { IsCompletedSuccessfully: true } search ? search.Result : null;
+        if (tag == null && App.State.Prop.FoundLauncherUpdateTag is { Length: > 0 } found && IsNewerVersion(found) && !IsSkippedLinuxUpdate(found))
+            tag = found;
+        if (tag == null)
+            return false;
+        SetStatus("Updating to v" + tag.TrimStart(['v', 'V']) + "...");
         try
         {
-            return await Voidstrap.Utility.Connectivity.IsOnlineAsync(_cancelTokenSource.Token)
-                && await CheckAndApplyUpdate(LOG_IDENT);
-        }
-        catch (Exception ex) when (ex is not OperationCanceledException)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "The launcher update check failed: " + ex.Message);
-            return false;
-        }
-    }
-
-    private async Task<bool> CheckAndApplyUpdate(string logIdent)
-    {
-        string? text = await GithubUpdater.GetLatestVersionTagAsync();
-        App.State.Prop.LastLauncherUpdateCheckUtc = DateTime.UtcNow;
-        App.State.Save();
-        if (string.IsNullOrEmpty(text))
-        {
-            return false;
-        }
-        string text2 = text.TrimStart(['v', 'V']);
-        string text3 = (App.Version = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0");
-        App.Logger.WriteLine(logIdent, "Local: " + text3 + " | Remote: " + text2);
-        if (IsNewerVersion(text2))
-        {
-            if (
-                Voidstrap.Utility.Platform.UsesLinuxHost
-                && string.Equals(App.State.Prop.DeclinedLinuxUpdateTag, text, StringComparison.OrdinalIgnoreCase)
-            )
+            if (await GithubUpdater.DownloadAndInstallUpdate(tag))
             {
-                App.Logger.WriteLine(
-                    logIdent,
-                    "Skipping " + text + " because its password prompt was cancelled, Check for updates still installs it"
-                );
-                return false;
-            }
-            if (
-                Voidstrap.Utility.Platform.UsesLinuxHost
-                && string.Equals(App.State.Prop.StagedLinuxUpdateTag, text, StringComparison.OrdinalIgnoreCase)
-            )
-            {
-                App.Logger.WriteLine(
-                    logIdent,
-                    "Skipping " + text + " because it is already staged, restart the computer to finish installing it"
-                );
-                return false;
-            }
-            SetStatus("Updating to v" + text2 + "...");
-            if (await GithubUpdater.DownloadAndInstallUpdate(text))
-            {
-                App.Logger.WriteLine(logIdent, "Update installed restarting Voidstrap...");
+                App.Logger.WriteLine(LOG_IDENT, "Update installed restarting Voidstrap...");
                 _cancelTokenSource.Cancel();
                 App.RestartApplication(App.LaunchSettings.Args);
                 return true;
             }
-            else
-            {
-                App.Logger.WriteLine(logIdent, "Update failed continuing without updating.");
-            }
+            App.Logger.WriteLine(LOG_IDENT, "Update failed continuing without updating.");
         }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The launcher update could not be installed: " + ex.Message);
+        }
+        _launcherUpdateSearch = Task.FromResult<string?>(null);
+        App.State.Prop.FoundLauncherUpdateTag = null;
         return false;
     }
+
+    internal async Task RememberFoundUpdateAsync()
+    {
+        const string LOG_IDENT = "Bootstrapper::RememberFoundUpdate";
+
+        if (_launcherUpdateSearch is not { } search || _cancelTokenSource.IsCancellationRequested)
+            return;
+        try
+        {
+            if (await search.WaitAsync(UpdateSearchLimit).ConfigureAwait(false) is { } tag)
+            {
+                App.State.Prop.FoundLauncherUpdateTag = tag;
+                App.Logger.WriteLine(LOG_IDENT, tag + " is installed before the next launch");
+            }
+            App.State.Save();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The next launch looks for updates again: " + ex.Message);
+        }
+    }
+
+    private static readonly TimeSpan UpdateSearchLimit = TimeSpan.FromSeconds(10);
 
     private static bool IsNewerVersion(string remoteTag)
     {
@@ -867,6 +978,17 @@ public partial class Bootstrapper
     private static bool IsValidVersionGuid(string? versionGuid)
     {
         return Voidstrap.AppData.CommonAppData.IsVersionGuidValid(versionGuid);
+    }
+
+    private static readonly TimeSpan VersionAnswerGrace = TimeSpan.FromMilliseconds(400);
+
+    private async Task<bool> IsRobloxReachableAsync(Task versionInfo)
+    {
+        if (!Voidstrap.Utility.Connectivity.IsNetworkAvailable)
+            return false;
+        await Task.WhenAny(versionInfo, Task.Delay(VersionAnswerGrace, _cancelTokenSource.Token)).ConfigureAwait(false);
+        return (versionInfo.IsCompletedSuccessfully && Deployment.Answered)
+            || await Voidstrap.Utility.Connectivity.IsOnlineAsync(_cancelTokenSource.Token);
     }
 
     private const int ConnectAttempts = 3;
@@ -1029,6 +1151,8 @@ public partial class Bootstrapper
 
     public void Cancel()
     {
+        lock (_dialogGate)
+            _cancelAllowed = false;
         const string LOG_IDENT = "Bootstrapper::Cancel";
 
         if (IsCancelled || Interlocked.Exchange(ref _userRequestedCancellation, 1) != 0)
@@ -1987,6 +2111,7 @@ public partial class Bootstrapper
             JoiningFriend = ServerMatchmaker.StaysWithFriend(App.LaunchSettings.RobloxLaunchArgs),
             JoiningPrivateServer = LaunchInterceptor.IsPrivateServerJoin(App.LaunchSettings.RobloxLaunchArgs),
             JoiningGame = LaunchInterceptor.IsGameJoin(App.LaunchSettings.RobloxLaunchArgs),
+            MatchmakerPick = VoidstrapMatchmaker.DescribeLaunchPick(App.LaunchSettings.RobloxLaunchArgs),
             ControllerFeedbackSupported = controllerFeedbackSupported,
         };
         string text = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(watcherData)));

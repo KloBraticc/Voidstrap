@@ -6210,6 +6210,12 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Клипи бурида захира карда шуд</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Дастакҳо ё фосиларо кашед, барои пешнамоиш клик кунед, барои қадамҳои хурд тугмаҳои тирчаро истифода баред</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Дарозии интихобшуда</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Мундариҷа</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ин навъи файл пешнамоиш надорад.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ин файл холӣ аст.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Баъзе шаклҳоро боргирӣ кардан нашуд, бинобар ин ба ҷои онҳо қуттиҳо нишон дода мешаванд.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Секунҷаҳо: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Барои санҷидани ин шрифт нависед</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Аломатҳо: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Шейдерҳо: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Маълумоти хом, {0} аз {1} нишон дода мешавад</value>
   </data>
 </root>

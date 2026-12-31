@@ -6208,6 +6208,12 @@ Iphutha: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Isiqeshana esisikiwe silondoloziwe</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Donsa izibambo noma ububanzi, chofoza ukuze ubuke kuqala, sebenzisa okhiye bemicibisholo ngezinyathelo ezincane</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Ubude obukhethiwe</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11569,13 +11575,25 @@ Vula i-RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Okuqukethwe</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Lolu hlobo lwefayela alunakho ukubuka kuqala.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Leli fayela alinalutho.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Ezinye izimo azikwazanga ukulandwa, ngakho kuboniswa amabhokisi esikhundleni sazo.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Onxantathu: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Thayipha ukuze uzame le fonti</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Izinhlamvu: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Ama-shader: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Idatha engahluziwe, kuboniswa u-{0} ku-{1}</value>
   </data>
 </root>

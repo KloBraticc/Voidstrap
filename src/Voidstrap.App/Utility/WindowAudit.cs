@@ -174,6 +174,7 @@ internal static partial class WindowAudit
         AuditOwnedDialogs();
         AuditDownloadBindings();
         AuditLogRegressions();
+        AuditAutoTranslate();
         AuditModReload();
         AuditModMedia();
         AuditLinuxWindowModes();
@@ -8514,7 +8515,7 @@ internal static partial class WindowAudit
 				""";
             System.Windows.Controls.Border border = (System.Windows.Controls.Border)System.Windows.Markup.XamlReader.Parse(markup);
             System.Windows.Controls.DataGrid grid = (System.Windows.Controls.DataGrid)border.Child;
-            Voidstrap.UI.Elements.Settings.Pages.BehaviourPage page = new();
+            Voidstrap.UI.Elements.Settings.Pages.AdvancedMatchmakerPage page = new();
             if (
                 page.FindName("DatacentersGrid") is not System.Windows.Controls.DataGrid pageGrid
                 || pageGrid.Columns.FirstOrDefault() is not System.Windows.Controls.DataGridTemplateColumn pageColumn

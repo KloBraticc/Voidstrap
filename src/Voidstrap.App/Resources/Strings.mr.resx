@@ -6210,6 +6210,12 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ट्रिम केलेली क्लिप जतन केली</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>हँडल किंवा श्रेणी ड्रॅग करा, पूर्वावलोकनासाठी क्लिक करा, बारीक बदलांसाठी बाण की वापरा</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>निवडलेली लांबी</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>आरईसी</value>
   </data>
@@ -11574,13 +11580,25 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>सामग्री</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>या प्रकारच्या फाइलचे पूर्वावलोकन नाही.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ही फाइल रिकामी आहे.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>काही आकार डाउनलोड करता आले नाहीत, म्हणून त्याऐवजी चौकटी दाखवल्या आहेत.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>त्रिकोण: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>हा फॉन्ट वापरून पाहण्यासाठी टाइप करा</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>अक्षरे: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>शेडर: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>कच्चा डेटा, {1} पैकी {0} दाखवत आहे</value>
   </data>
 </root>

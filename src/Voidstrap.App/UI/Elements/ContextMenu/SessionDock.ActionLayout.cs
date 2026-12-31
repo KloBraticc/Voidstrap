@@ -10,27 +10,31 @@ namespace Voidstrap.UI.Elements.Overlay;
 
 internal sealed record SessionDockActionDefinition(
     string Key,
-    Func<string> Label,
+    string TitleKey,
     string DefaultGlyph,
     string DefaultSymbol,
     bool CanHide = true
-);
+)
+{
+    public string Label() => LocalizedStrings.Find(TitleKey) ?? "";
+}
 
 public partial class SessionDock
 {
     internal static IReadOnlyList<SessionDockActionDefinition> DockActionDefinitions { get; } =
     [
-        new("chat", () => Strings.Ui_Session_ChatWithFriends, "\uE8BD", "Chat24"),
-        new("browser", () => Strings.Ui_Session_Servers, "\uE753", "Globe24"),
-        new("games", () => Strings.Ui_Session_Games, "\uE7FC", "Games24"),
-        new("history", () => Strings.ContextMenu_GameHistory_Title, "\uE81C", "History24"),
-        new("music", () => Strings.Ui_Session_Music, "\uE8D6", "MusicNote224"),
-        new("details", () => Strings.Ui_SessionNotify_ServerDetails, "\uE968", "Info24"),
-        new("reviews", () => Strings.Ui_Session_CommunityRating, "\uE734", "Star24"),
-        new("web", () => Strings.Ui_Session_Browser, "\uE774", "Globe24"),
-        new("clips", () => Strings.Ui_Clipper_Title, "\uE714", "VideoClip24"),
-        new("layout", () => Strings.Ui_Session_OverlayLayout, "\uE759", "Apps24", false),
-        new("adjustments", () => Strings.Ui_Nav_Settings, "\uE713", "Settings24", false),
+        new(SearchKey, nameof(Strings.ContextMenu_GameBrowser_Search), "\uE721", "Search24"),
+        new("chat", nameof(Strings.Ui_Session_ChatWithFriends), "\uE8BD", "Chat24"),
+        new("browser", nameof(Strings.Ui_Session_Servers), "\uE753", "Globe24"),
+        new("games", nameof(Strings.Ui_Session_Games), "\uE7FC", "Games24"),
+        new("history", nameof(Strings.ContextMenu_GameHistory_Title), "\uE81C", "History24"),
+        new("music", nameof(Strings.Ui_Session_Music), "\uE8D6", "MusicNote224"),
+        new("details", nameof(Strings.Ui_SessionNotify_ServerDetails), "\uE968", "Info24"),
+        new("reviews", nameof(Strings.Ui_Session_CommunityRating), "\uE734", "Star24"),
+        new("web", nameof(Strings.Ui_Session_Browser), "\uE774", "Globe24"),
+        new("clips", nameof(Strings.Ui_Clipper_Title), "\uE714", "VideoClip24"),
+        new("layout", nameof(Strings.Ui_Session_OverlayLayout), "\uE759", "Apps24", false),
+        new("adjustments", nameof(Strings.Ui_Nav_Settings), "\uE713", "Settings24", false),
     ];
 
     private readonly Dictionary<string, object?> _defaultDockActionContents = new(StringComparer.Ordinal);
@@ -45,10 +49,10 @@ public partial class SessionDock
             if (validKeys.Contains(key) && added.Add(key))
                 order.Add(key);
         }
-        foreach (SessionDockActionDefinition definition in DockActionDefinitions)
+        for (int i = 0; i < DockActionDefinitions.Count; i++)
         {
-            if (added.Add(definition.Key))
-                order.Add(definition.Key);
+            if (added.Add(DockActionDefinitions[i].Key))
+                order.Insert(i == 0 ? 0 : order.IndexOf(DockActionDefinitions[i - 1].Key) + 1, DockActionDefinitions[i].Key);
         }
         return order;
     }
@@ -110,7 +114,7 @@ public partial class SessionDock
         UpdateActiveButtons();
     }
 
-    private static bool IsDockActionAvailable(string key)
+    internal static bool IsDockActionAvailable(string key)
     {
         return key switch
         {

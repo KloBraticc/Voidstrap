@@ -54,18 +54,31 @@
           </LinearGradientBrush>
         </Border.OpacityMask>
       </Border>
-      <Image Stretch="UniformToFill" Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}" util:DynamicRenderSystem.LazyImageSource="{Binding Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
-      <Border Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
+      <Image Stretch="UniformToFill" util:DynamicRenderSystem.LazyImageSource="{Binding Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+      <Border>
         <Border.Background>
-          <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
-            <GradientStop Offset="0" Color="#CC000000" />
-            <GradientStop Offset="0.7" Color="#22000000" />
+          <LinearGradientBrush StartPoint="0,1" EndPoint="0.75,0">
+            <GradientStop Offset="0" Color="#D9000000" />
+            <GradientStop Offset="0.45" Color="#80000000" />
             <GradientStop Offset="1" Color="#00000000" />
           </LinearGradientBrush>
         </Border.Background>
       </Border>
-      <ui:Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Padding="6" Icon="Dismiss24" Appearance="Secondary" ToolTip="{resources:Loc Common_Close}" Click="Close_Click" />
-      <StackPanel Margin="24,0,24,18" VerticalAlignment="Bottom">
+      <Border Background="#151716" Visibility="{Binding HasImage, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+        <Image Width="150" Height="164" Margin="0,0,56,0" HorizontalAlignment="Right" util:DynamicRenderSystem.LazyImageSource="pack://application:,,,/Resources/AppImages/news-no-picture.png" />
+      </Border>
+      <ui:Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Padding="6" Icon="Dismiss24" Appearance="Secondary" Background="#66000000" Foreground="#FFFFFF" ToolTip="{resources:Loc Common_Close}" Click="Close_Click" />
+      <StackPanel VerticalAlignment="Bottom">
+        <StackPanel.Style>
+          <Style TargetType="{x:Type StackPanel}">
+            <Setter Property="Margin" Value="24,0,24,18" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding HasImage}" Value="False">
+                <Setter Property="Margin" Value="24,0,222,18" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </StackPanel.Style>
         <Border HorizontalAlignment="Left" CornerRadius="10" Padding="10,3" Background="#26FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1">
           <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="White" Text="{Binding DateText}" />
         </Border>

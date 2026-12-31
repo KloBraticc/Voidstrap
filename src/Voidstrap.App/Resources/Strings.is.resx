@@ -6210,6 +6210,12 @@ Villa: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Klippt myndband vistað</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Dragðu handföngin eða sviðið, smelltu til að forskoða, notaðu örvalyklana fyrir fín skref</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Valin lengd</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ Virkja RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Innihald</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Engin forskoðun er til fyrir þessa skráargerð.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Þessi skrá er tóm.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Ekki tókst að sækja sum form, svo kassar eru sýndir í staðinn.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Þríhyrningar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Skrifaðu til að prófa þetta letur</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Stafir: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Skyggjarar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Hrá gögn, sýnir {0} af {1}</value>
   </data>
 </root>

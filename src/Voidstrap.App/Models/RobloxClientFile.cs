@@ -26,7 +26,7 @@ public sealed record RobloxClientFile(string Relative, string InstalledPath, lon
 
     public RobloxFileKind Kind => Extension switch
     {
-        ".png" or ".jpg" or ".jpeg" or ".bmp" or ".tga" or ".dds" or ".tex" => RobloxFileKind.Image,
+        ".png" or ".jpg" or ".jpeg" or ".bmp" or ".tga" or ".dds" or ".tex" or ".ktx" => RobloxFileKind.Image,
         ".ogg" or ".mp3" or ".wav" => RobloxFileKind.Sound,
         ".ttf" or ".otf" or ".ttc" => RobloxFileKind.Font,
         ".mesh" or ".rbxm" or ".rbxmx" or ".rbxl" or ".rbxlx" => RobloxFileKind.Model,

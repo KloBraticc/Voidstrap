@@ -6210,6 +6210,12 @@ Feil: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Trimmet klipp lagret</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Dra i håndtakene eller området, klikk for å forhåndsvise, bruk piltastene for små steg</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Valgt lengde</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ Aktivere RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Innhold</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Denne filtypen har ingen forhåndsvisning.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Denne filen er tom.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Noen former kunne ikke lastes ned, så det vises bokser i stedet.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trekanter: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Skriv for å prøve denne skrifttypen</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Tegn: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shadere: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Rådata, viser {0} av {1}</value>
   </data>
 </root>

@@ -97,18 +97,19 @@ public partial class Bootstrapper
         const string LOG_IDENT = "Bootstrapper::StartRoblox";
 
         Stopwatch startTimer = Stopwatch.StartNew();
-        SetStatus("Starting Roblox");
+        if (_joiningGame == null)
+            SetStatus("Starting Roblox");
+        Task patchingStorage = !_safeMode && ModsAllowedForThisLaunch() ? Task.Run(EnsureStoragePatches, ct) : Task.CompletedTask;
         if (_safeMode)
             _safeLaunch = true;
         else
             await MaybeApplyVoidstrapMatchmakerAsync(ct);
         if (_launchMode == LaunchMode.Player)
         {
-            await RobloxOutfits.ApplySavedForLaunchAsync(_launchCommandLine, ct);
+            await _savedOutfit;
             ReapplyFpsUnlocker();
         }
-        if (!_safeMode && ModsAllowedForThisLaunch())
-            await Task.Run(EnsureStoragePatches, ct);
+        await patchingStorage;
         if (!Voidstrap.Utility.Platform.SupportsWindowsClient)
         {
             if (await TryLaunchNonWindowsClientAsync(_launchCommandLine, _launchMode, ct))
@@ -118,6 +119,7 @@ public partial class Bootstrapper
         }
         try
         {
+            await LaunchHandler.ClosingOtherLaunches.WaitAsync(ct);
             if (!_safeMode)
                 await LaunchCustomIntegrations(LOG_IDENT, preLaunch: true, ct);
             if (_launchMode == LaunchMode.Player && !_noConnection)
@@ -233,15 +235,16 @@ public partial class Bootstrapper
         }
     }
 
+    private Task _savedOutfit = Task.CompletedTask;
+
+    private volatile string? _joiningGame;
+
     private async Task MaybeApplyVoidstrapMatchmakerAsync(CancellationToken ct)
     {
-        string? gameName = await ShowLaunchGameAsync(ct);
-        string rewritten = await RewriteVoidstrapMatchmakerBeforeDispatchAsync(
-            _launchCommandLine,
-            _launchMode,
-            ct,
-            () => SetJoiningStatus(gameName ?? "Roblox")
-        );
+        Task<string> search = LaunchHeadStart.TakeServerAsync(_launchMode, _launchCommandLine);
+        if (!search.IsCompleted)
+            SetJoiningStatus(_joiningGame ?? "Roblox");
+        string rewritten = await search.WaitAsync(ct);
         if (!string.Equals(rewritten, _launchCommandLine, StringComparison.Ordinal))
         {
             _launchCommandLine = rewritten;
@@ -252,55 +255,60 @@ public partial class Bootstrapper
     private void SetJoiningStatus(string gameName) =>
         SetStatus(string.Format(Strings.Bootstrapper_Status_JoiningGame, gameName), joining: true);
 
-    private async Task<string?> ShowLaunchGameAsync(CancellationToken ct)
+    private async Task ShowLaunchGameAsync(CancellationToken ct)
     {
         const string LOG_IDENT = "Bootstrapper::ShowLaunchGameAsync";
 
         if (_launchMode != LaunchMode.Player || string.IsNullOrWhiteSpace(_launchCommandLine))
-            return null;
+            return;
         long placeId = LaunchInterceptor.ExtractPlaceId(_launchCommandLine);
         if (placeId <= 0)
-            return null;
+            return;
         try
         {
             using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeout.CancelAfter(TimeSpan.FromSeconds(3));
+            timeout.CancelAfter(TimeSpan.FromSeconds(5));
             await UniverseDetails.ResolvePlacesToUniversesAsync([placeId], timeout.Token).ConfigureAwait(false);
             if (!UniverseDetails.TryGetUniverseForPlace(placeId, out long universeId))
-                return null;
+                return;
             if (UniverseDetails.LoadFromCache(universeId) == null)
                 await UniverseDetails.FetchSingle(universeId, timeout.Token).ConfigureAwait(false);
             UniverseDetails? details = UniverseDetails.LoadFromCache(universeId);
             string? name = details?.Data?.Name?.Trim();
-            if (string.IsNullOrEmpty(name))
-                name = null;
-            if (name != null)
+            if (!string.IsNullOrEmpty(name))
+            {
+                _joiningGame = name;
                 SetJoiningStatus(name);
+            }
             if (App.Settings.Prop.LaunchGameIcon && details?.Thumbnail?.ImageUrl is { Length: > 0 } url)
             {
                 BitmapSource? icon = await SafeImaging.FromHttpAsync(url, 256, timeout.Token).ConfigureAwait(false);
                 if (icon != null)
                 {
                     ImageSource rounded = RoundedIcon(icon);
-                    PostToDialog(() =>
-                    {
-                        if (Dialog is FrameworkElement { DataContext: BootstrapperDialogViewModel viewModel })
-                            viewModel.ShowGameIcon(rounded);
-                    });
+                    lock (_dialogGate)
+                        _gameIcon = rounded;
+                    PostToDialog(ShowGameIcon);
                 }
             }
-            return name;
         }
-        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        catch (OperationCanceledException)
         {
             App.Logger.WriteLine(LOG_IDENT, "Game details took too long, keeping the default launch window");
-            return null;
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "Game details could not be loaded: " + ex.Message);
-            return null;
         }
+    }
+
+    private void ShowGameIcon()
+    {
+        ImageSource? icon;
+        lock (_dialogGate)
+            icon = _gameIcon;
+        if (icon != null && Dialog is FrameworkElement { DataContext: BootstrapperDialogViewModel viewModel })
+            viewModel.ShowGameIcon(icon);
     }
 
     private static ImageSource RoundedIcon(BitmapSource icon)
@@ -313,11 +321,12 @@ public partial class Bootstrapper
         return image;
     }
 
+    private static readonly TimeSpan MatchmakerLimit = TimeSpan.FromSeconds(8);
+
     internal static async Task<string> RewriteVoidstrapMatchmakerBeforeDispatchAsync(
         string launchCommandLine,
         LaunchMode launchMode,
-        CancellationToken cancellationToken,
-        Action? onSearching = null
+        CancellationToken cancellationToken
     )
     {
         const string LOG_IDENT = "Bootstrapper::MaybeApplyVoidstrapMatchmakerAsync";
@@ -354,13 +363,12 @@ public partial class Bootstrapper
         }
         App.Logger.WriteLine(
             LOG_IDENT,
-            "Checking the launch for the Voidstrap Matchmaker, maximum 20 seconds"
+            $"Checking the launch for the Voidstrap Matchmaker, maximum {MatchmakerLimit.TotalSeconds:0} seconds"
         );
-        onSearching?.Invoke();
         MatchmakerDispatchTarget result = await ResolveMatchmakerDispatchTargetAsync(
             launchCommandLine,
             token => LaunchInterceptor.MaybeRewriteForClosestAsync(launchCommandLine, token),
-            TimeSpan.FromSeconds(20L),
+            MatchmakerLimit,
             cancellationToken
         );
         switch (result.Outcome)

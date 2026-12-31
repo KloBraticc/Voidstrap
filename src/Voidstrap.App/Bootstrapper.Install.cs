@@ -1,32 +1,8 @@
 using System.Windows;
 using System.Windows.Shell;
-using Microsoft.VisualBasic.Devices;
 using Microsoft.Win32;
-using Voidstrap.Core;
-using Voidstrap.Integrations;
-using Voidstrap.Integrations.AssetProxy;
-using Voidstrap.Platform.Linux;
-using Voidstrap.Platform.MacOS;
-using Voidstrap.RobloxInterfaces;
 using Voidstrap.UI.Elements.Bootstrapper.Base;
-using Voidstrap.UI.Elements.Settings;
-using Voidstrap.UI.Elements.Settings.Pages;
-using ICSharpCode.SharpZipLib.Core;
 using ICSharpCode.SharpZipLib.Zip;
-using System.Buffers;
-using System.Collections.Concurrent;
-using System.ComponentModel;
-using System.IO.Compression;
-using System.Net.Http.Headers;
-using System.Net.Sockets;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Security.Principal;
-using System.Windows.Forms;
-using System.Windows.Threading;
-using Voidstrap.AppData;
-using Voidstrap.Platform;
 
 namespace Voidstrap;
 
@@ -37,6 +13,7 @@ public partial class Bootstrapper
         const string LOG_IDENT = "Bootstrapper::UpgradeRoblox";
 
         CancellationToken ct = _cancelTokenSource.Token;
+        await DialogReady;
         string stagingDirectory = _latestVersionDirectory + ".installing";
         if (Interlocked.Exchange(ref _isInstalling, 1) == 1)
         {
@@ -259,6 +236,7 @@ public partial class Bootstrapper
             _packageExtractionDirectory = null;
             VerifyCommittedInstallation();
             _missingInstalledFiles = -1;
+            _installedFiles = null;
             try
             {
                 MigrateCompatibilityFlags();
@@ -718,6 +696,17 @@ public partial class Bootstrapper
 
     private int _missingInstalledFiles = -1;
 
+    private FolderListing? _installedFiles;
+
+    private FolderListing TakeInstalledFiles()
+    {
+        FolderListing? listed = _installedFiles;
+        _installedFiles = null;
+        return listed != null && Paths.PathComparer.Equals(listed.Root, Path.TrimEndingDirectorySeparator(Path.GetFullPath(_latestVersionDirectory)))
+            ? listed
+            : new FolderListing(_latestVersionDirectory, skipInaccessible: true);
+    }
+
     private int CountMissingInstalledFiles()
     {
         const string LOG_IDENT = "Bootstrapper::MustUpgrade";
@@ -729,13 +718,19 @@ public partial class Bootstrapper
         try
         {
             string root = Path.GetFullPath(AppData.Directory);
-            foreach (InstallManifest.Entry entry in InstallManifest.Read(root) ?? [])
+            if (InstallManifest.Read(root) is { Count: > 0 } installed)
             {
-                string full = Path.GetFullPath(Path.Combine(root, entry.Path));
-                if (full.StartsWith(root, StringComparison.OrdinalIgnoreCase) && !File.Exists(full))
+                _installedFiles = new FolderListing(root, skipInaccessible: true);
+                foreach (InstallManifest.Entry entry in installed)
                 {
-                    missing++;
-                    first ??= entry.Path;
+                    if (_installedFiles.Contains(entry.Path))
+                        continue;
+                    string full = Path.GetFullPath(Path.Combine(root, entry.Path));
+                    if (full.StartsWith(root, StringComparison.OrdinalIgnoreCase) && !File.Exists(full))
+                    {
+                        missing++;
+                        first ??= entry.Path;
+                    }
                 }
             }
         }

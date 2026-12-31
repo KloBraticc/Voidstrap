@@ -6210,6 +6210,12 @@ Error: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>S'ha desat el clip retallat</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Arrossega els controls o l'interval, fes clic per previsualitzar i usa les fletxes per a passos petits</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Durada seleccionada</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ Vols activar RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Contingut</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Aquest tipus de fitxer no té previsualització.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Aquest fitxer és buit.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>No s'han pogut baixar algunes formes, de manera que es mostren caixes al seu lloc.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triangles: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Escriu per provar aquest tipus de lletra</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Caràcters: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Ombrejadors: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Dades en brut, es mostren {0} de {1}</value>
   </data>
 </root>

@@ -39,20 +39,20 @@ internal static class SettingSource
         {
             Place = string.Join(SearchText.PlaceSeparator, setting.Containers.Select(text.Show).Prepend(pageTitle)),
             Boost = BoostOf(setting),
-            Parts =
-            [
-                .. text.Describe(SearchField.Title, setting.Title),
-                .. setting.Choices.SelectMany(choice => text.Describe(SearchField.Keyword, choice)),
-                new SearchPart(SearchField.Place, pageTitle),
-                .. text.Describe(SearchField.Place, page.TitleKey),
-                .. setting.Containers.SelectMany(container => text.Describe(SearchField.Place, container)),
-                .. text.Describe(SearchField.Description, setting.Description),
-                .. setting.Bindings.Select(static binding => new SearchPart(SearchField.Code, binding)),
-            ],
+            Parts = [.. PartsOf(setting, text), new SearchPart(SearchField.Place, pageTitle), .. text.Describe(SearchField.Place, page.TitleKey)],
         };
     }
 
-    private static double BoostOf(SettingsCatalogEntry setting) => setting.Kind switch
+    internal static IEnumerable<SearchPart> PartsOf(SettingsCatalogEntry setting, SearchText text) =>
+        [
+            .. text.Describe(SearchField.Title, setting.Title),
+            .. setting.Choices.SelectMany(choice => text.Describe(SearchField.Keyword, choice)),
+            .. setting.Containers.SelectMany(container => text.Describe(SearchField.Place, container)),
+            .. text.Describe(SearchField.Description, setting.Description),
+            .. setting.Bindings.Select(static binding => new SearchPart(SearchField.Code, binding)),
+        ];
+
+    internal static double BoostOf(SettingsCatalogEntry setting) => setting.Kind switch
     {
         SettingsCatalogKind.Setting => 0.08 - 0.02 * Math.Min(4, setting.Containers.Count),
         SettingsCatalogKind.Tab => 0.04,
@@ -60,7 +60,7 @@ internal static class SettingSource
         _ => -0.04,
     };
 
-    private static SymbolRegular IconOf(SettingsCatalogKind kind) => kind switch
+    internal static SymbolRegular IconOf(SettingsCatalogKind kind) => kind switch
     {
         SettingsCatalogKind.Tab => SymbolRegular.Layer24,
         SettingsCatalogKind.Section => SymbolRegular.List24,
@@ -71,7 +71,7 @@ internal static class SettingSource
     private static IReadOnlyList<SettingsCatalogEntry> ReadCatalog() =>
         [.. SettingsCatalog.Load().Where(IsAvailable), .. TextureSwaps.All.SelectMany(DescribeSwap)];
 
-    private static bool IsAvailable(SettingsCatalogEntry setting) =>
+    internal static bool IsAvailable(SettingsCatalogEntry setting) =>
         (setting.Source != nameof(NvidiaFastFlagsPage) || (Voidstrap.Utility.Platform.IsWindows || Voidstrap.Utility.Platform.IsLinux) && GpuInventory.HasNvidia)
         && setting.Platforms.All(IsVisible);
 

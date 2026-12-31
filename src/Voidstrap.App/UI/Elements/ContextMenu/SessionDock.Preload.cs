@@ -15,6 +15,7 @@ public partial class SessionDock
     private static readonly TimeSpan PrewarmSpacing = TimeSpan.FromMilliseconds(500);
     private static readonly string[] PrewarmActions =
     [
+        SearchKey,
         "browser",
         "games",
         "chat",

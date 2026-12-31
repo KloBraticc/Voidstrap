@@ -6210,6 +6210,12 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ਕੱਟੀ ਹੋਈ ਕਲਿੱਪ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ਹੈਂਡਲ ਜਾਂ ਰੇਂਜ ਨੂੰ ਖਿੱਚੋ, ਝਲਕ ਲਈ ਕਲਿੱਕ ਕਰੋ, ਬਾਰੀਕ ਤਬਦੀਲੀਆਂ ਲਈ ਤੀਰ ਕੁੰਜੀਆਂ ਵਰਤੋ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ਚੁਣੀ ਗਈ ਲੰਬਾਈ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ਆਰ.ਈ.ਸੀ</value>
   </data>
@@ -11574,13 +11580,25 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>ਸਮੱਗਰੀ</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ਇਸ ਕਿਸਮ ਦੀ ਫਾਈਲ ਦੀ ਕੋਈ ਝਲਕ ਨਹੀਂ ਹੈ।</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ਇਹ ਫਾਈਲ ਖਾਲੀ ਹੈ।</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>ਕੁਝ ਆਕਾਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ, ਇਸ ਲਈ ਉਹਨਾਂ ਦੀ ਥਾਂ ਡੱਬੇ ਦਿਖਾਏ ਗਏ ਹਨ।</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ਤਿਕੋਣ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>ਇਸ ਫੌਂਟ ਨੂੰ ਅਜ਼ਮਾਉਣ ਲਈ ਟਾਈਪ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>ਅੱਖਰ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>ਸ਼ੇਡਰ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>ਕੱਚਾ ਡਾਟਾ, {1} ਵਿੱਚੋਂ {0} ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ</value>
   </data>
 </root>

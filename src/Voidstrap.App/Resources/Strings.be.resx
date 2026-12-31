@@ -6210,6 +6210,12 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Абрэзаны кліп захаваны</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Перацягвайце маркеры або дыяпазон, націскайце для прагляду, стрэлкамі рабіце дробныя крокі</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Выбраная працягласць</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ЗАПІС</value>
   </data>
@@ -11573,13 +11579,25 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Змесціва</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Для гэтага тыпу файлаў няма папярэдняга прагляду.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Гэты файл пусты.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Некаторыя формы не ўдалося спампаваць, таму замест іх паказаны блокі.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Трохвугольнікі: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Увядзіце тэкст, каб паспрабаваць гэты шрыфт</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Сімвалы: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Шэйдары: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Неапрацаваныя даныя, паказана {0} з {1}</value>
   </data>
 </root>

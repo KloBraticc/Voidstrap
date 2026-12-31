@@ -6210,6 +6210,12 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>تراشی ہوئی کلپ محفوظ ہو گئی۔</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ہینڈلز یا حد کو گھسیٹیں، پیش نظارہ کے لیے کلک کریں، باریک تبدیلیوں کے لیے تیر والی کلیدیں استعمال کریں</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>منتخب لمبائی</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>آر ای سی</value>
   </data>
@@ -11573,13 +11579,25 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>مواد</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>اس قسم کی فائل کا پیش منظر نہیں ہے۔</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>یہ فائل خالی ہے۔</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>کچھ شکلیں ڈاؤن لوڈ نہیں ہو سکیں، اس لیے ان کی جگہ ڈبے دکھائے گئے ہیں۔</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>مثلث: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>یہ فونٹ آزمانے کے لیے ٹائپ کریں</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>حروف: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>شیڈرز: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>خام ڈیٹا، {1} میں سے {0} دکھایا جا رہا ہے</value>
   </data>
 </root>

@@ -6210,6 +6210,12 @@ Eraro: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Tondita klipo konservita</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Trenu la tenilojn aŭ la intervalon, alklaku por antaŭrigardi, uzu la sagoklavojn por etaj paŝoj</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Elektita daŭro</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ Ekzemplo:
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Enhavo</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ĉi tiu dosiertipo ne havas antaŭrigardon.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ĉi tiu dosiero estas malplena.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Iuj formoj ne povis esti elŝutitaj, do anstataŭe montriĝas skatoloj.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trianguloj: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Tajpu por provi ĉi tiun tiparon</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Signoj: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Ombrigiloj: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Krudaj datumoj, montriĝas {0} el {1}</value>
   </data>
 </root>

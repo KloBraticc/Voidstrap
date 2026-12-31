@@ -6432,6 +6432,12 @@ Lỗi: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Đã lưu clip đã cắt</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Kéo các tay nắm hoặc đoạn chọn, nhấp để xem trước, dùng phím mũi tên để chỉnh từng chút</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Độ dài đã chọn</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>GHI</value>
   </data>
@@ -11879,13 +11885,25 @@ Bật RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Nội dung</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Loại tệp này không có bản xem trước.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Tệp này trống.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Không tải xuống được một số hình khối nên các hộp được hiển thị thay thế.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Tam giác: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Nhập để thử phông chữ này</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Ký tự: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shader: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Dữ liệu thô, đang hiện {0} trên {1}</value>
   </data>
 </root>

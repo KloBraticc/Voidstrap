@@ -33,11 +33,17 @@ internal sealed class AppSearch
     public SearchResults<SearchEntry> Search(string text, IReadOnlyDictionary<string, double> boosts, CancellationToken token) =>
         _index.Search(text, entry => entry.Boost + boosts.GetValueOrDefault(entry.Id), token);
 
-    public static AppSearch Build(SearchContext context)
+    public static Task<AppSearch> BuildAsync()
+    {
+        SearchContext context = SearchContext.Capture();
+        return Task.Run(() => Build(Sources, context));
+    }
+
+    public static AppSearch Build(IEnumerable<Func<SearchContext, IEnumerable<SearchEntry>>> sources, SearchContext context)
     {
         const string LOG_IDENT = "AppSearch::Build";
         List<SearchEntry> entries = [];
-        foreach (Func<SearchContext, IEnumerable<SearchEntry>> read in Sources)
+        foreach (Func<SearchContext, IEnumerable<SearchEntry>> read in sources)
         {
             try
             {

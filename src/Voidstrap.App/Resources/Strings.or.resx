@@ -6210,6 +6210,12 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ଟ୍ରିମଡ୍ କ୍ଲିପ୍ ସେଭ୍ ହୋଇଛି |</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ହ୍ୟାଣ୍ଡେଲ୍ କିମ୍ବା ପରିସରକୁ ଟାଣନ୍ତୁ, ପ୍ରିଭ୍ୟୁ ପାଇଁ କ୍ଲିକ୍ କରନ୍ତୁ, ଛୋଟ ପଦକ୍ଷେପ ପାଇଁ ତୀର କୀ ବ୍ୟବହାର କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ଚୟନିତ ଲମ୍ବ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>ବିଷୟବସ୍ତୁ</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ଏହି ପ୍ରକାର ଫାଇଲର ପୂର୍ବାବଲୋକନ ନାହିଁ।</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ଏହି ଫାଇଲ ଖାଲି ଅଛି।</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>କିଛି ଆକୃତି ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ, ତେଣୁ ତା ବଦଳରେ ବାକ୍ସ ଦେଖାଯାଉଛି।</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ତ୍ରିଭୁଜ: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>ଏହି ଫଣ୍ଟ ପରଖିବାକୁ ଟାଇପ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>ଅକ୍ଷର: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>ଶେଡର: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>କଞ୍ଚା ଡାଟା, {1} ରୁ {0} ଦେଖାଯାଉଛି</value>
   </data>
 </root>

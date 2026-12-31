@@ -1,3 +1,5 @@
+using Voidstrap.Integrations;
+
 namespace Voidstrap.Utility;
 
 internal static partial class FileReplacement
@@ -60,6 +62,14 @@ internal static partial class FileReplacement
             WriteImage(file, source, extension, keepSize);
             return;
         }
+        if (file.Kind == RobloxFileKind.Font)
+        {
+            byte[] font = File.ReadAllBytes(source);
+            if (!FontFile.IsReadable(font))
+                throw WrongType(file);
+            AtomicFile.Write(PathFor(file.Relative), font);
+            return;
+        }
         if (extension == file.Extension)
         {
             AtomicFile.Write(PathFor(file.Relative), File.ReadAllBytes(source));
@@ -112,7 +122,7 @@ internal static partial class FileReplacement
     }
 
     private static InvalidDataException WrongType(RobloxClientFile file) =>
-        new(string.Format(Strings.Ui_ModExplorer_WrongType, file.Extension.TrimStart('.').ToUpperInvariant()));
+        new(string.Format(Strings.Ui_ModExplorer_WrongType, file.Kind == RobloxFileKind.Font ? "TTF, OTF, TTC" : file.Extension.TrimStart('.').ToUpperInvariant()));
 
     private static void RemoveEmptyFolders(string? folder)
     {

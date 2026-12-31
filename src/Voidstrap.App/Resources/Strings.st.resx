@@ -6204,6 +6204,12 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Sekotwana se khaotsoeng se bolokiloe</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Hula litšoaro kapa karolo, tobetsa ho sheba esale pele, sebelisa likonopo tsa metsu bakeng sa mehato e menyane</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Bolelele bo khethiloeng</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11567,13 +11573,25 @@ Bulela RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Dikahare</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Mofuta ona wa faele ha o na ponelopele.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Faele ena ha e na letho.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Dibopeho tse ding di sitilwe ho jarollwa, kahoo ho bontshwa mabokose sebakeng sa tsona.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Dikgutlotharo: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Thaepa ho leka fonte ena</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Litlhaku: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Li-shader: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Data e tala, ho bontshwa {0} ho {1}</value>
   </data>
 </root>

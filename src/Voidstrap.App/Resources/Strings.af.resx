@@ -6210,6 +6210,12 @@ Fout: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Afgesnyde snit is gestoor</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Sleep die handvatsels of die reeks, klik vir 'n voorskou, gebruik die pyltjiesleutels vir klein stappe</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Gekose lengte</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ Aktiveer RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Inhoud</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Hierdie lêertipe het geen voorskou nie.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Hierdie lêer is leeg.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Sommige vorms kon nie afgelaai word nie, daarom word blokke gewys.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Driehoeke: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Tik om hierdie lettertipe te probeer</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Karakters: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Skakeerders: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Rou data, {0} van {1} word gewys</value>
   </data>
 </root>

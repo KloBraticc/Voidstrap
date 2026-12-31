@@ -6210,6 +6210,12 @@ Chyba: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Orezaný klip bol uložený</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Potiahnite úchytky alebo rozsah, kliknutím zobrazíte náhľad, šípkami dolaďte po malých krokoch</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Vybraná dĺžka</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ Zapnúť RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Obsah</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Tento typ súboru nemá náhľad.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Tento súbor je prázdny.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Niektoré tvary sa nepodarilo stiahnuť, preto sa namiesto nich zobrazujú kvádre.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trojuholníky: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Napíšte text a vyskúšajte toto písmo</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Znaky: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shadery: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Nespracované údaje, zobrazené {0} z {1}</value>
   </data>
 </root>

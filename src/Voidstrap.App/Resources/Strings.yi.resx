@@ -6210,6 +6210,12 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>טריממעד קליפּ געראטעוועט</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>שלעפּט די הענטלעך אָדער דעם קייט, גיט אַ קליק פֿאַר אַ פֿאָרויסקוק, ניצט די פֿײַל קלאַווישן פֿאַר קליינע טריט</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>אויסגעקליבענע לענג</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>אינהאַלט</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>דער טיפּ טעקע האָט נישט קיין פאָרויסקוק.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>די טעקע איז ליידיק.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>עטלעכע פאָרמען האָט מען נישט געקענט אַראָפּלאָדן, דעריבער ווערן אָנשטאָט זיי געוויזן קעסטלעך.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>דרײַעקן: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>טיפּט צו פּרוּוון דעם שריפֿט</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>צייכנס: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>שיידערס: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>רויע דאַטן, געוויזן {0} פֿון {1}</value>
   </data>
 </root>

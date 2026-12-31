@@ -6393,6 +6393,12 @@ Fout: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Bijgesneden clip opgeslagen</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Sleep de grepen of het bereik, klik voor een voorbeeld, gebruik de pijltjestoetsen voor kleine stappen</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Geselecteerde lengte</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>OPN</value>
   </data>
@@ -11880,13 +11886,25 @@ RiShade inschakelen?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Inhoud</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Dit bestandstype heeft geen voorbeeld.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Dit bestand is leeg.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Sommige vormen konden niet worden gedownload, dus worden er blokken getoond.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Driehoeken: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Typ om dit lettertype te proberen</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Tekens: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shaders: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Ruwe gegevens, {0} van {1} wordt getoond</value>
   </data>
 </root>

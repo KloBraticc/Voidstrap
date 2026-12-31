@@ -6429,6 +6429,12 @@ Voidstrap не смог записать в папку рабочего стол
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Обрезанный клип сохранен</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Перетаскивайте маркеры или диапазон, нажмите для просмотра кадра, стрелками подстраивайте точнее</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Выбранная длительность</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ЗАП</value>
   </data>
@@ -11880,13 +11886,25 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Содержимое</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Для этого типа файлов нет предпросмотра.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Этот файл пуст.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Некоторые формы не удалось скачать, поэтому вместо них показаны блоки.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Треугольники: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Введите текст, чтобы опробовать шрифт</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Символы: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Шейдеры: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Необработанные данные, показано {0} из {1}</value>
   </data>
 </root>

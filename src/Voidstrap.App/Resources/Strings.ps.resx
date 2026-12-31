@@ -6210,6 +6210,12 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>کټ شوی کلیپ خوندي شو</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>لاستي یا لړۍ راکاږئ، د مخکتنې لپاره کلیک وکړئ، د وړو ګامونو لپاره د غشي تڼۍ وکاروئ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ټاکل شوی اوږدوالی</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ RiShade فعال شي؟</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>منځپانګه</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>د دې ډول فایل مخکتنه نشته.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>دا فایل خالي دی.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>ځینې بڼې ډاونلوډ نه شوې، نو پر ځای یې بکسونه ښودل کېږي.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>مثلثونه: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>د دې لیکبڼې د ازمویلو لپاره ولیکئ</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>توري: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>سیوري جوړوونکي: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>خام معلومات، له {1} څخه {0} ښودل کېږي</value>
   </data>
 </root>

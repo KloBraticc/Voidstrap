@@ -6210,6 +6210,12 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Исечени клип је сачуван</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Превуците ручице или опсег, кликните за преглед, користите тастере са стрелицама за фине кораке</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Изабрана дужина</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>РЕЦ</value>
   </data>
@@ -11574,13 +11580,25 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Садржај</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ова врста датотеке нема преглед.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ова датотека је празна.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Неки облици нису могли да се преузму, па се уместо њих приказују кутије.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Троуглови: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Куцајте да испробате овај фонт</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Знакови: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Шејдери: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Необрађени подаци, приказано {0} од {1}</value>
   </data>
 </root>

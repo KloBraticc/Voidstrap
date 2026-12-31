@@ -37,6 +37,7 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
 
     private static readonly string[] DockActionGlyphs =
     [
+        "\uE721",
         "\uE8BD",
         "\uE753",
         "\uE7FC",

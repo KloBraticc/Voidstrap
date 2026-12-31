@@ -1,4 +1,5 @@
 using System.Windows.Media;
+using Voidstrap.Integrations;
 using Wpf.Ui.Common;
 
 namespace Voidstrap.UI.ViewModels.Settings;
@@ -51,10 +52,10 @@ public sealed class ModExplorerRow : NotifyPropertyChangedViewModel
     {
         get
         {
-            if (!_thumbnailWanted && File is { IsEditableImage: true } file)
+            if (!_thumbnailWanted && File is { Kind: RobloxFileKind.Image or RobloxFileKind.Font } file)
             {
                 _thumbnailWanted = true;
-                _ = LoadThumbnailAsync(file.ShownPath);
+                _ = LoadThumbnailAsync(file);
             }
             return _thumbnail;
         }
@@ -76,17 +77,34 @@ public sealed class ModExplorerRow : NotifyPropertyChangedViewModel
             Badge = file.ModName ?? (file.IsReplaced ? Strings.Ui_ModExplorer_Replaced : ""),
         };
 
-    private async Task LoadThumbnailAsync(string path)
+    private async Task LoadThumbnailAsync(RobloxClientFile file)
     {
         await Loading.WaitAsync();
         try
         {
-            _thumbnail = await Task.Run(() => SafeImaging.FromFile(path, ThumbnailSize));
+            _thumbnail = await Task.Run(() => DrawThumbnail(file));
         }
         finally
         {
             Loading.Release();
         }
         OnPropertyChanged(nameof(Thumbnail));
+    }
+
+    private static ImageSource? DrawThumbnail(RobloxClientFile file)
+    {
+        const string LOG_IDENT = "ModExplorerRow::DrawThumbnail";
+        try
+        {
+            byte[] content = System.IO.File.ReadAllBytes(file.ShownPath);
+            if (file.Kind != RobloxFileKind.Font)
+                return AssetImage.Decode(content, ThumbnailSize);
+            return FontFile.DrawThumbnail(content, ThumbnailSize) is { } letters ? AssetImage.ToPicture(letters) : null;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, $"No thumbnail for {file.Name}: {ex.Message}");
+            return null;
+        }
     }
 }

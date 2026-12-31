@@ -6429,6 +6429,12 @@ Błąd: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Przycięty klip zapisany</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Przeciągnij uchwyty lub zakres, kliknij, aby zobaczyć podgląd, użyj strzałek do drobnych kroków</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Wybrana długość</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>NAGR</value>
   </data>
@@ -11880,13 +11886,25 @@ Włączyć RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Zawartość</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ten typ pliku nie ma podglądu.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ten plik jest pusty.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Nie udało się pobrać niektórych kształtów, więc zamiast nich widać prostopadłościany.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trójkąty: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Wpisz tekst, aby wypróbować tę czcionkę</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Znaki: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shadery: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Surowe dane, widoczne {0} z {1}</value>
   </data>
 </root>

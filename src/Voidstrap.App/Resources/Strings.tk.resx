@@ -6210,6 +6210,12 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Kesilen klip saklandy</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tutawaçlary ýa-da aralygy süýşüriň, deslapky görnüş üçin basyň, kiçi ädimler üçin ok düwmelerini ulanyň</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Saýlanan uzynlyk</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ RiShade açylsynmy?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Mazmuny</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Bu görnüşli faýlyň öňünden görnüşi ýok.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Bu faýl boş.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Käbir şekilleri ýükläp bolmady, şonuň üçin olaryň ýerine gutular görkezilýär.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Üçburçluklar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Bu şrifti synap görmek üçin ýazyň</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Nyşanlar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Şeýderler: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Işlenmedik maglumat, {1} göwrümden {0} görkezilýär</value>
   </data>
 </root>

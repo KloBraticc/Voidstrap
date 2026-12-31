@@ -4,10 +4,15 @@ using System.Windows.Threading;
 
 namespace Voidstrap.Utility
 {
-    public static class TranslationService
+    public static partial class TranslationService
     {
         private const int BatchCount = 48;
         private const int BatchChars = 4000;
+        private const int NumberVariants = 3;
+        private const int GatherMilliseconds = 40;
+        private const int PauseMilliseconds = 30000;
+
+        private static readonly string UserFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
         private static readonly HttpClient _httpClient = VpnHttpClient.Create(TimeSpan.FromSeconds(20));
         private static string CachePath => Path.Combine(Paths.Initialized ? Paths.Cache : Paths.Temp, "Translations.json");
@@ -15,10 +20,9 @@ namespace Voidstrap.Utility
         private static readonly ConcurrentDictionary<string, byte> _communityLoaded = new();
 
         private static ConcurrentDictionary<string, ConcurrentDictionary<string, string>> _cache = new();
-        private static readonly ConcurrentDictionary<string, byte> _outputs = new();
         private static readonly ConcurrentDictionary<string, string> _sources = new();
         private static readonly ConcurrentDictionary<string, byte> _pending = new();
-        private static readonly ConcurrentDictionary<string, TaskCompletionSource<string>> _pendingTranslations = new();
+        private static readonly ConcurrentDictionary<string, HashSet<string>> _variants = new();
         private static readonly ConcurrentQueue<(string Text, string TargetLang)> _queue = new();
         private static readonly SemaphoreSlim _net = new SemaphoreSlim(6, 6);
 
@@ -76,13 +80,59 @@ namespace Voidstrap.Utility
         public static bool TryGetCached(string text, string targetLanguage, out string translated)
         {
             EnsureCacheLoaded();
-            if (_cache.TryGetValue(NormalizeLang(targetLanguage), out var bucket) && bucket.TryGetValue(text, out string? cached))
+            string? known = Find(NormalizeLang(targetLanguage), text);
+            translated = known ?? text;
+            return known != null;
+        }
+
+        private static string? Find(string lang, string text)
+        {
+            if (!_cache.TryGetValue(lang, out var bucket))
+                return null;
+            if (bucket.TryGetValue(text, out string? known))
+                return known;
+            string shared = HideNumbers(text, out List<string> numbers);
+            return numbers.Count > 0 && bucket.TryGetValue(shared, out known) ? ShowNumbers(known, numbers) : null;
+        }
+
+        [GeneratedRegex(@"[0-9]+(?:[.,:][0-9]+)*")]
+        private static partial Regex NumberRegex { get; }
+
+        private static string HideNumbers(string text, out List<string> numbers)
+        {
+            List<string> found = [];
+            numbers = found;
+            if (text.Contains('{'))
+                return text;
+            return NumberRegex.Replace(
+                text,
+                match =>
+                {
+                    found.Add(match.Value);
+                    return $"{{{found.Count - 1}}}";
+                }
+            );
+        }
+
+        private static string ShowNumbers(string text, List<string> numbers)
+        {
+            for (int i = 0; i < numbers.Count; i++)
+                text = text.Replace($"{{{i}}}", numbers[i], StringComparison.Ordinal);
+            return text;
+        }
+
+        private static string ChooseRequest(string lang, string text)
+        {
+            string shared = HideNumbers(text, out List<string> numbers);
+            if (numbers.Count == 0)
+                return text;
+            HashSet<string> variants = _variants.GetOrAdd(Key(lang, shared), _ => []);
+            lock (variants)
             {
-                translated = cached;
-                return true;
+                if (variants.Count < NumberVariants)
+                    variants.Add(text);
+                return variants.Contains(text) ? text : shared;
             }
-            translated = text;
-            return false;
         }
 
         public static string Translate(string text, string targetLanguage)
@@ -92,78 +142,24 @@ namespace Voidstrap.Utility
             targetLanguage = NormalizeLang(targetLanguage);
             if (string.IsNullOrEmpty(targetLanguage) || targetLanguage == "en")
                 return text;
-            if (LooksLikeUrl(text) || !ContainsTranslatableText(text))
+            if (LooksLikeUrl(text) || LooksLikeName(text) || !ContainsTranslatableText(text))
                 return text;
 
             if (!_initialized)
                 Initialize();
             EnsureCacheLoaded();
 
-            var bucket = _cache.GetOrAdd(targetLanguage, _ => new ConcurrentDictionary<string, string>());
-            if (bucket.TryGetValue(text, out string? cached))
-            {
-                RememberTranslation(targetLanguage, text, cached);
-                return cached;
-            }
+            if (Find(targetLanguage, text) is { } known)
+                return known;
 
-            if (_pending.TryAdd(Key(targetLanguage, text), 0))
+            string request = ChooseRequest(targetLanguage, text);
+            if (_pending.TryAdd(Key(targetLanguage, request), 0))
             {
-                _queue.Enqueue((text, targetLanguage));
+                _queue.Enqueue((request, targetLanguage));
                 StartProcessor();
             }
 
             return text;
-        }
-
-        public static async Task<string> TranslateAsync(string text, string targetLanguage)
-        {
-            if (string.IsNullOrWhiteSpace(text))
-                return text;
-            targetLanguage = NormalizeLang(targetLanguage);
-            if (string.IsNullOrEmpty(targetLanguage) || targetLanguage == "en")
-                return text;
-            if (LooksLikeUrl(text) || !ContainsTranslatableText(text))
-                return text;
-
-            if (!_initialized)
-                Initialize();
-            EnsureCacheLoaded();
-
-            var bucket = _cache.GetOrAdd(targetLanguage, _ => new ConcurrentDictionary<string, string>());
-            if (bucket.TryGetValue(text, out string? cached))
-            {
-                RememberTranslation(targetLanguage, text, cached);
-                return cached;
-            }
-
-            string key = Key(targetLanguage, text);
-            var tcs = _pendingTranslations.GetOrAdd(
-                key,
-                _ => new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously)
-            );
-
-            if (bucket.TryGetValue(text, out cached))
-            {
-                _pendingTranslations.TryRemove(key, out _);
-                RememberTranslation(targetLanguage, text, cached);
-                return cached;
-            }
-
-            if (_pending.TryAdd(key, 0))
-            {
-                _queue.Enqueue((text, targetLanguage));
-                StartProcessor();
-            }
-
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(25));
-            try
-            {
-                return await tcs.Task.WaitAsync(cts.Token).ConfigureAwait(false);
-            }
-            catch
-            {
-                return text;
-            }
         }
 
         public static bool TryGetOriginal(string? text, string targetLanguage, out string original)
@@ -174,15 +170,46 @@ namespace Voidstrap.Utility
                 return false;
             }
             EnsureCacheLoaded();
-            return _sources.TryGetValue(Key(NormalizeLang(targetLanguage), text), out original!);
+            string lang = NormalizeLang(targetLanguage);
+            if (_sources.TryGetValue(Key(lang, text), out string? source))
+            {
+                original = source;
+                return true;
+            }
+            string shared = HideNumbers(text, out List<string> numbers);
+            if (numbers.Count == 0 || !_sources.TryGetValue(Key(lang, shared), out source))
+            {
+                return false;
+            }
+            original = ShowNumbers(source, numbers);
+            return true;
         }
 
-        private static void RememberTranslation(string lang, string source, string translated)
+        private static string Store(string lang, ConcurrentDictionary<string, string> bucket, string source, string translated)
         {
-            string outputKey = Key(NormalizeLang(lang), translated);
-            _outputs.TryAdd(outputKey, 0);
-            _sources.TryAdd(outputKey, source);
+            translated = KeepFixedParts(source, translated);
+            bucket[source] = translated;
+            if (translated != source)
+                _sources.TryAdd(Key(lang, translated), source);
+            return translated;
         }
+
+        [GeneratedRegex(@"\{[^{}]*\}|\|\s*\*.*", RegexOptions.Singleline)]
+        private static partial Regex FixedPartRegex { get; }
+
+        private static string KeepFixedParts(string source, string translated)
+        {
+            if (!FixedPartRegex.IsMatch(source))
+                return translated;
+            string[] expected = FindFixedParts(source);
+            string[] found = FindFixedParts(translated);
+            if (expected.Length == 1 && found.Length == 1)
+                return translated.Replace(found[0], expected[0], StringComparison.Ordinal);
+            return expected.SequenceEqual(found) ? translated : source;
+        }
+
+        private static string[] FindFixedParts(string text) =>
+            [.. FixedPartRegex.Matches(text).Select(match => match.Value).Order(StringComparer.Ordinal)];
 
         private static bool LooksLikeUrl(string text)
         {
@@ -192,6 +219,13 @@ namespace Voidstrap.Utility
                 || text.Contains(".net", StringComparison.OrdinalIgnoreCase)
                 || text.Contains(".org", StringComparison.OrdinalIgnoreCase)
                 || text.Contains(".gg", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool LooksLikeName(string text)
+        {
+            return text[0] is '#' or '@' && !text.Any(char.IsWhiteSpace)
+                || Path.IsPathFullyQualified(text)
+                || UserFolder.Length > 0 && text.Contains(UserFolder, StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool ContainsTranslatableText(string text)
@@ -265,6 +299,8 @@ namespace Voidstrap.Utility
             {
                 while (!_queue.IsEmpty)
                 {
+                    await Task.Delay(GatherMilliseconds).ConfigureAwait(false);
+
                     var byLang = new Dictionary<string, List<string>>();
                     int taken = 0;
                     while (taken < BatchCount * 6 && _queue.TryDequeue(out var item))
@@ -281,20 +317,12 @@ namespace Voidstrap.Utility
                     foreach (string lang in byLang.Keys)
                         EnsureCommunityLoaded(lang);
 
-                    var jobs = new List<Task<bool>>();
+                    var jobs = new List<Task>();
                     foreach (var kv in byLang)
                         foreach (var chunk in Chunk(kv.Value))
                             jobs.Add(TranslateChunkAsync(chunk, kv.Key));
 
-                    bool any = false;
-                    foreach (bool changed in await Task.WhenAll(jobs).ConfigureAwait(false))
-                        any |= changed;
-
-                    if (any)
-                    {
-                        QueueSave();
-                        Voidstrap.UI.LiveLanguageRefresher.TranslateOpenWindows();
-                    }
+                    await Task.WhenAll(jobs).ConfigureAwait(false);
                 }
             }
             catch (Exception ex)
@@ -330,7 +358,7 @@ namespace Voidstrap.Utility
                 yield return current;
         }
 
-        private static async Task<bool> TranslateChunkAsync(List<string> texts, string lang)
+        private static async Task TranslateChunkAsync(List<string> texts, string lang)
         {
             var bucket = _cache.GetOrAdd(lang, _ => new ConcurrentDictionary<string, string>());
             var need = texts.Where(t => !bucket.ContainsKey(t)).Distinct().ToList();
@@ -349,14 +377,8 @@ namespace Voidstrap.Utility
                         if (string.IsNullOrEmpty(translated))
                             continue;
 
-                        bucket[need[i]] = translated!;
                         stored = true;
-
-                        if (translated == need[i])
-                            continue;
-
-                        RememberTranslation(lang, need[i], translated!);
-                        any = true;
+                        any |= Store(lang, bucket, need[i], translated) != need[i];
                     }
                 }
             }
@@ -367,31 +389,36 @@ namespace Voidstrap.Utility
             finally
             {
                 foreach (string text in texts)
-                {
-                    string key = Key(lang, text);
-                    bucket.TryGetValue(text, out string? done);
-                    if (_pendingTranslations.TryRemove(key, out var tcs))
-                        tcs.TrySetResult(done ?? text);
-                    _pending.TryRemove(key, out _);
-                }
+                    _pending.TryRemove(Key(lang, text), out _);
             }
 
             if (stored)
                 QueueSave();
-
-            return any;
+            if (any)
+                LiveLanguageRefresher.TranslateOpenWindows();
         }
 
-        private static long _offlineUntilTicks;
+        private static long _pausedUntilTicks;
+
+        private static bool IsPaused => Environment.TickCount64 < Volatile.Read(ref _pausedUntilTicks);
+
+        private static void Pause(string logIdent, Exception ex)
+        {
+            Volatile.Write(ref _pausedUntilTicks, Environment.TickCount64 + PauseMilliseconds);
+            string reason = Connectivity.IsConnectionFailure(ex) ? "Offline" : ex.Message;
+            App.Logger.WriteLine(logIdent, $"Pausing translation requests for {PauseMilliseconds / 1000} seconds: {reason}");
+        }
 
         private static async Task<string?[]> TranslateBatchAsync(List<string> texts, string targetLanguage)
         {
-            var results = new string?[texts.Count];
-            if (Environment.TickCount64 < Volatile.Read(ref _offlineUntilTicks))
-                return results;
+            const string LOG_IDENT = "TranslationService::TranslateBatch";
+
             await _net.WaitAsync().ConfigureAwait(false);
             try
             {
+                if (IsPaused)
+                    return new string?[texts.Count];
+
                 string url = $"https://translate.googleapis.com/translate_a/t?client=gtx&sl=auto&tl={Uri.EscapeDataString(targetLanguage)}";
 
                 var form = new List<KeyValuePair<string, string>>(texts.Count);
@@ -405,34 +432,22 @@ namespace Voidstrap.Utility
 
                 string body = await Http.ReadStringBoundedAsync(response.Content, 4 * 1024 * 1024, CancellationToken.None)
                     .ConfigureAwait(false);
-                var parsed = ParseBatch(body, texts.Count);
-                if (parsed != null)
+                if (ParseBatch(body, texts.Count) is { } parsed)
                     return parsed;
 
-                App.Logger.WriteLine(
-                    "TranslationService::TranslateBatch",
-                    $"Unexpected batch shape for {texts.Count} entries, falling back"
-                );
+                App.Logger.WriteLine(LOG_IDENT, $"Unexpected batch shape for {texts.Count} entries, falling back");
             }
             catch (Exception ex)
             {
-                if (Connectivity.IsConnectionFailure(ex))
-                {
-                    Volatile.Write(ref _offlineUntilTicks, Environment.TickCount64 + 30000);
-                    App.Logger.WriteLine("TranslationService::TranslateBatch", "Offline, pausing translation requests for 30 seconds");
-                    return results;
-                }
-                App.Logger.WriteLine("TranslationService::TranslateBatch", $"Error: {ex.Message}");
+                Pause(LOG_IDENT, ex);
+                return new string?[texts.Count];
             }
             finally
             {
                 _net.Release();
             }
 
-            var singles = await Task.WhenAll(texts.Select(t => TranslateOneAsync(t, targetLanguage))).ConfigureAwait(false);
-            for (int i = 0; i < singles.Length; i++)
-                results[i] = singles[i];
-            return results;
+            return await Task.WhenAll(texts.Select(text => TranslateOneAsync(text, targetLanguage))).ConfigureAwait(false);
         }
 
         private static string?[]? ParseBatch(string json, int expected)
@@ -474,11 +489,14 @@ namespace Voidstrap.Utility
             }
         }
 
-        private static async Task<string> TranslateOneAsync(string text, string targetLanguage)
+        private static async Task<string?> TranslateOneAsync(string text, string targetLanguage)
         {
             await _net.WaitAsync().ConfigureAwait(false);
             try
             {
+                if (IsPaused)
+                    return null;
+
                 string url =
                     $"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl={Uri.EscapeDataString(targetLanguage)}&dt=t&q={Uri.EscapeDataString(text)}";
                 string response = await Http.GetStringBoundedAsync(_httpClient, url, maxBytes: 1024 * 1024).ConfigureAwait(false);
@@ -495,8 +513,8 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("TranslationService::TranslateOneAsync", $"Error: {ex.Message}");
-                return text;
+                Pause("TranslationService::TranslateOneAsync", ex);
+                return null;
             }
             finally
             {
@@ -530,10 +548,10 @@ namespace Voidstrap.Utility
                     var rebuilt = new ConcurrentDictionary<string, ConcurrentDictionary<string, string>>();
                     foreach (var outer in dict)
                     {
-                        rebuilt[outer.Key] = new ConcurrentDictionary<string, string>(outer.Value);
+                        var bucket = rebuilt[outer.Key] = new ConcurrentDictionary<string, string>();
                         foreach (var pair in outer.Value)
-                            if (!string.IsNullOrEmpty(pair.Value))
-                                RememberTranslation(outer.Key, pair.Key, pair.Value);
+                            if (!string.IsNullOrEmpty(pair.Value) && pair.Value != pair.Key)
+                                Store(outer.Key, bucket, pair.Key, pair.Value);
                     }
                     _cache = rebuilt;
                 }
@@ -649,9 +667,9 @@ namespace Voidstrap.Utility
                     string tr = entry.Value.GetString() ?? "";
                     if (string.IsNullOrEmpty(src) || string.IsNullOrEmpty(tr))
                         continue;
-                    if (bucket.TryAdd(src, tr))
+                    if (!bucket.ContainsKey(src))
                     {
-                        RememberTranslation(lang, src, tr);
+                        Store(lang, bucket, src, tr);
                         any = true;
                     }
                 }

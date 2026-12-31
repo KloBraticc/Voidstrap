@@ -891,6 +891,10 @@ public partial class MenuContainer : WpfUiWindow
     {
         switch (action)
         {
+            case SessionDock.SearchKey:
+                if (_activityWatcher is { } searchActivityWatcher && _sessionDock is { } searchDock)
+                    searchDock.ShowTool(action, Strings.ContextMenu_GameBrowser_Search, () => new SessionSearchPanel(searchDock, searchActivityWatcher));
+                break;
             case "details":
                 _sessionDock?.ShowTool("server", Strings.ContextMenu_ServerInformation_Title, () => new ServerInformation(_watcher));
                 break;

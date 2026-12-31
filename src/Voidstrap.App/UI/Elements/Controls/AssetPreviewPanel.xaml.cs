@@ -1,21 +1,9 @@
-using System;
-using System.CodeDom.Compiler;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Markup;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -33,9 +21,13 @@ public partial class AssetPreviewPanel : UserControl
 {
     private const int MaxPreviewAudioBytes = 32 * 1024 * 1024;
 
+    private const int MaxPreviewCharacters = 200000;
+
     private const double SideAngle = 0.5;
 
     private const double WireWidth = 0.0015;
+
+    private static readonly TimeSpan EndTolerance = TimeSpan.FromMilliseconds(150);
 
     private enum Mode
     {
@@ -46,6 +38,7 @@ public partial class AssetPreviewPanel : UserControl
         Animation,
         Text,
         Contents,
+        Font,
     }
 
     private Mode _mode;
@@ -116,9 +109,7 @@ public partial class AssetPreviewPanel : UserControl
 
     private bool _draggingAudio;
 
-    private IWavePlayer? _waveOut;
-
-    private WaveStream? _waveReader;
+    private SoundPreview? _sound;
 
     private byte[]? _audioData;
 
@@ -149,8 +140,9 @@ public partial class AssetPreviewPanel : UserControl
         //IL_012e: Unknown result type (might be due to invalid IL or missing references)
         //IL_0141: Expected O, but got Unknown
         InitializeComponent();
+        TextView.FontFamily = AppFont.MonoFamily;
         _animTimer = new DispatcherTimer((DispatcherPriority)7) { Interval = TimeSpan.FromMilliseconds(16L) };
-        _audioTimer = new DispatcherTimer((DispatcherPriority)9) { Interval = TimeSpan.FromMilliseconds(60L) };
+        _audioTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(100) };
         _spinTimer = new DispatcherTimer((DispatcherPriority)7) { Interval = TimeSpan.FromMilliseconds(16L) };
         _moveTimer = new DispatcherTimer((DispatcherPriority)5) { Interval = TimeSpan.FromMilliseconds(16L) };
     }
@@ -200,32 +192,83 @@ public partial class AssetPreviewPanel : UserControl
         TitleRun.Text = title ?? "";
         if (data == null || data.Length == 0)
         {
-            ShowPlaceholder(Strings.Ui_Preview_NotSupported);
+            ShowPlaceholder(Strings.Ui_Preview_Empty);
             return;
         }
         AssetTypeInfo assetTypeInfo = AssetTypeDetector.Detect(data);
-        if (assetTypeInfo.IsImage || AssetImage.IsDds(data))
+        if (HasUnicodeMark(data))
+            PreviewText(data);
+        else if (assetTypeInfo.IsImage || AssetImage.IsDds(data) || TitleRun.Text.EndsWith(".tga", StringComparison.OrdinalIgnoreCase))
             PreviewImage(data);
+        else if (FontFile.IsFont(data))
+            _ = PreviewFontAsync(data);
         else if (assetTypeInfo.IsMesh || assetTypeInfo.Category == "Model")
             _ = PreviewModelAsync(data, assetTypeInfo.IsMesh, clientRoot);
         else if (assetTypeInfo.Category == "Audio")
         {
             if (data.Length <= MaxPreviewAudioBytes)
-                PreviewAudio(data, assetTypeInfo.Extension);
+                _ = PreviewAudioAsync(data, assetTypeInfo.Extension);
             else
                 ShowPlaceholder(Strings.Ui_FileTooLargePreview);
         }
-        else if (IsText(data))
-            PreviewText(data);
         else
-            ShowPlaceholder(Strings.Ui_Preview_NotSupported);
+            PreviewOther(data);
     }
+
+    private void PreviewOther(byte[] data)
+    {
+        if (IsText(data))
+            PreviewText(data);
+        else if (ShaderPack.IsShaderPack(data) && ShaderPack.ReadNames(data) is { Count: > 0 } shaders)
+            ShowText(string.Format(Strings.Ui_Preview_Shaders, shaders.Count) + "\n\n" + string.Join('\n', shaders));
+        else
+            ShowText(RawData.Describe(data), isTable: true);
+    }
+
+    private static bool HasUnicodeMark(byte[] data) => data is [0xFF, 0xFE, ..] or [0xFE, 0xFF, ..];
 
     private static bool IsText(byte[] data)
     {
         const int sample = 4096;
         ReadOnlySpan<byte> start = data.AsSpan(0, Math.Min(sample, data.Length));
         return !start.ContainsAnyInRange((byte)0, (byte)8) && Encoding.UTF8.GetString(start).Count(static letter => letter == '\uFFFD') <= 1;
+    }
+
+    private async Task PreviewFontAsync(byte[] data)
+    {
+        const string LOG_IDENT = "AssetPreviewPanel::PreviewFontAsync";
+        CancellationTokenSource preview = _previewCts = new CancellationTokenSource();
+        CancellationToken token = preview.Token;
+        Busy.Visibility = Visibility.Visible;
+        FontFile? font = null;
+        try
+        {
+            font = await Task.Run(() => FontFile.Open(data), token);
+            if (token.IsCancellationRequested)
+                return;
+            if (font == null)
+            {
+                PreviewOther(data);
+                return;
+            }
+            FontView.Show(data, font);
+            font = null;
+            FontView.Visibility = Visibility.Visible;
+            _mode = Mode.Font;
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The font could not be shown: " + ex.Message);
+            if (!token.IsCancellationRequested)
+                PreviewOther(data);
+        }
+        finally
+        {
+            font?.Dispose();
+            if (!token.IsCancellationRequested)
+                Busy.Visibility = Visibility.Collapsed;
+        }
     }
 
     private async Task PreviewModelAsync(byte[] data, bool isMesh, string? clientRoot)
@@ -263,14 +306,14 @@ public partial class AssetPreviewPanel : UserControl
             else if (_contents != null)
                 ShowContents(true);
             else
-                ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
+                PreviewOther(data);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "The model could not be shown: " + ex.Message);
             if (!token.IsCancellationRequested)
-                ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
+                PreviewOther(data);
         }
         finally
         {
@@ -342,6 +385,7 @@ public partial class AssetPreviewPanel : UserControl
         DisposeAudio();
         _audioData = null;
         _mode = Mode.None;
+        TitleRun.Text = "";
         _anim = null;
         _rigParts.Clear();
         _lastMeshGeometry = null;
@@ -378,6 +422,8 @@ public partial class AssetPreviewPanel : UserControl
         AxisVisual.Content = null;
         TextView.Visibility = Visibility.Collapsed;
         TextView.Text = string.Empty;
+        FontView.Clear();
+        FontView.Visibility = Visibility.Collapsed;
         AudioView.Visibility = Visibility.Collapsed;
         MeshInfoText.Visibility = Visibility.Collapsed;
         AnimBar.Visibility = Visibility.Collapsed;
@@ -404,7 +450,7 @@ public partial class AssetPreviewPanel : UserControl
         {
             if (AssetImage.Decode(data) is not { } picture)
             {
-                ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
+                PreviewOther(data);
                 return;
             }
             ImageView.Source = picture;
@@ -414,23 +460,24 @@ public partial class AssetPreviewPanel : UserControl
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "The image could not be shown: " + ex.Message);
-            ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
+            PreviewOther(data);
         }
     }
 
     private void PreviewText(byte[] data)
     {
-        try
-        {
-            string text = Encoding.UTF8.GetString(data, 0, Math.Min(data.Length, 200000));
-            TextView.Text = text;
-            TextView.Visibility = Visibility.Visible;
-            _mode = Mode.Text;
-        }
-        catch
-        {
-            ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
-        }
+        using StreamReader reader = new(new MemoryStream(data, writable: false), Encoding.UTF8);
+        char[] text = new char[MaxPreviewCharacters];
+        ShowText(new string(text, 0, reader.ReadBlock(text)));
+    }
+
+    private void ShowText(string text, bool isTable = false)
+    {
+        TextView.TextWrapping = isTable ? TextWrapping.NoWrap : TextWrapping.Wrap;
+        TextView.FontSize = isTable ? 11 : 12;
+        TextView.Text = text;
+        TextView.Visibility = Visibility.Visible;
+        _mode = Mode.Text;
     }
 
     private void PreviewAnimation(AnimationData anim)
@@ -586,33 +633,67 @@ public partial class AssetPreviewPanel : UserControl
         }
     }
 
-    private void PreviewAudio(byte[] data, string ext)
+    private async Task PreviewAudioAsync(byte[] data, string ext)
     {
+        const string LOG_IDENT = "AssetPreviewPanel::PreviewAudioAsync";
+        CancellationTokenSource preview = _previewCts = new CancellationTokenSource();
+        CancellationToken token = preview.Token;
+        Busy.Visibility = Visibility.Visible;
+        SoundPreview? sound = null;
         try
         {
-            DisposeAudio();
+            sound = await Task.Run(() => new SoundPreview(data, ext, Dispatcher), token);
+            if (token.IsCancellationRequested)
+                return;
+            _sound = sound;
+            sound = null;
             _audioData = data;
-            _audioExt = (string.IsNullOrEmpty(ext) ? ".ogg" : ext);
-            _waveReader = CreateWaveReader(data, ext);
-            _waveOut = OperatingSystem.IsMacOS() ? new Voidstrap.Utility.MacWavePlayer() : new WaveOut();
-            _waveOut.Init(_waveReader);
-            _waveOut.Volume = (float)Math.Clamp(VolumeSlider.Value, 0.0, 1.0);
-            _waveOut.PlaybackStopped += WaveOut_PlaybackStopped;
-            _waveOut.Play();
-            _audioPlaying = true;
-            AudioPlayButton.Icon = SymbolRegular.Pause24;
-            AudioPositionSlider.Maximum = Math.Max(0.001, _waveReader.TotalTime.TotalSeconds);
-            UpdateAudioTime();
+            _audioExt = ext;
+            _sound.Volume = VolumeSlider.Value;
+            _sound.Ended += Sound_Ended;
             AudioView.Visibility = Visibility.Visible;
             _mode = Mode.Audio;
-            _audioTimer.Start();
+            PlayAudio();
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
+            App.Logger.WriteLine(LOG_IDENT, "The sound could not be played: " + ex.Message);
+            if (token.IsCancellationRequested)
+                return;
             DisposeAudio();
-            App.Logger.WriteLine("AssetPreviewPanel::PreviewAudio", "The sound could not be played: " + ex.Message);
-            ShowPlaceholder(Strings.Ui_CouldNotLoadPreview);
+            PreviewOther(data);
         }
+        finally
+        {
+            sound?.Dispose();
+            if (!token.IsCancellationRequested)
+                Busy.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void PlayAudio()
+    {
+        if (_sound == null)
+            return;
+        _sound.Play();
+        ShowAudioPlaying(true);
+        ShowAudioTime();
+        _audioTimer.Start();
+    }
+
+    private void ShowAudioStopped()
+    {
+        _audioTimer.Stop();
+        ShowAudioPlaying(false);
+        ShowAudioTime();
+    }
+
+    private void ShowAudioPlaying(bool isPlaying)
+    {
+        _audioPlaying = isPlaying;
+        AudioPlayIcon.Visibility = isPlaying ? Visibility.Collapsed : Visibility.Visible;
+        AudioPauseIcon.Visibility = isPlaying ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void AudioDownload_Click(object sender, RoutedEventArgs e)
@@ -672,7 +753,7 @@ public partial class AssetPreviewPanel : UserControl
 
     private static void ConvertAudio(byte[] data, string ext, string fmt, string path)
     {
-        using WaveStream waveProvider = CreateWaveReader(data, ext);
+        using WaveStream waveProvider = SoundPreview.OpenReader(data, ext);
         SampleToWaveProvider16 sampleToWaveProvider = new SampleToWaveProvider16(waveProvider.ToSampleProvider());
         if (fmt == "WAV")
         {
@@ -694,117 +775,39 @@ public partial class AssetPreviewPanel : UserControl
         }
     }
 
-    private static WaveStream CreateWaveReader(byte[] data, string ext)
+    private void Sound_Ended()
     {
-        MemoryStream memoryStream = new MemoryStream(data, writable: false);
-        bool num = data.Length > 4 && data[0] == 79 && data[1] == 103 && data[2] == 103 && data[3] == 83;
-        bool flag =
-            data.Length > 12
-            && data[0] == 82
-            && data[1] == 73
-            && data[2] == 70
-            && data[3] == 70
-            && data[8] == 87
-            && data[9] == 65
-            && data[10] == 86
-            && data[11] == 69;
-        bool flag2 =
-            data.Length > 3 && ((data[0] == 73 && data[1] == 68 && data[2] == 51) || (data[0] == byte.MaxValue && (data[1] & 0xE0) == 224));
-        if (num || string.Equals(ext, ".ogg", StringComparison.OrdinalIgnoreCase))
+        if (_sound == null)
+            return;
+        if (!_audioLoop)
         {
-            return new Voidstrap.Utility.VorbisWaveStream(memoryStream, closeOnDispose: true);
-        }
-        if (flag || string.Equals(ext, ".wav", StringComparison.OrdinalIgnoreCase))
-        {
-            return new WaveFileReader(memoryStream);
-        }
-        if (flag2 || string.Equals(ext, ".mp3", StringComparison.OrdinalIgnoreCase))
-        {
-            return new Mp3FileReader(memoryStream);
-        }
-        return new StreamMediaFoundationReader(memoryStream);
-    }
-
-    private void WaveOut_PlaybackStopped(object? sender, StoppedEventArgs e)
-    {
-        if (!Dispatcher.CheckAccess())
-        {
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, (Action)(() => HandlePlaybackStopped(sender)));
+            ShowAudioStopped();
             return;
         }
-        HandlePlaybackStopped(sender);
-    }
-
-    private void HandlePlaybackStopped(object? sender)
-    {
-        if (!ReferenceEquals(sender, _waveOut))
-            return;
-        if (_waveReader == null)
-        {
-            return;
-        }
-        bool flag = _waveReader.CurrentTime >= _waveReader.TotalTime - TimeSpan.FromMilliseconds(150L);
-        if (_audioLoop && flag)
-        {
-            try
-            {
-                _waveReader.CurrentTime = TimeSpan.Zero;
-                _waveOut?.Play();
-                return;
-            }
-            catch { }
-        }
-        if (flag)
-        {
-            _audioPlaying = false;
-            AudioPlayButton.Icon = SymbolRegular.Play24;
-        }
+        _sound.Position = TimeSpan.Zero;
+        _sound.Play();
     }
 
     private void DisposeAudio()
     {
-        try
-        {
-            if (_waveOut != null)
-            {
-                _waveOut.PlaybackStopped -= WaveOut_PlaybackStopped;
-            }
-        }
-        catch { }
-        try
-        {
-            _waveOut?.Stop();
-        }
-        catch { }
-        try
-        {
-            _waveOut?.Dispose();
-        }
-        catch { }
-        try
-        {
-            _waveReader?.Dispose();
-        }
-        catch { }
-        _waveOut = null;
-        _waveReader = null;
+        if (_sound != null)
+            _sound.Ended -= Sound_Ended;
+        _sound?.Dispose();
+        _sound = null;
         _audioPlaying = false;
     }
 
-    private void AudioTimer_Tick(object? sender, EventArgs e)
-    {
-        if (!_draggingAudio && _waveReader != null)
-        {
-            AudioPositionSlider.Value = Math.Min(_waveReader.CurrentTime.TotalSeconds, AudioPositionSlider.Maximum);
-            UpdateAudioTime();
-        }
-    }
+    private void AudioTimer_Tick(object? sender, EventArgs e) => ShowAudioTime();
 
-    private void UpdateAudioTime()
+    private void ShowAudioTime()
     {
-        TimeSpan t = _waveReader?.CurrentTime ?? TimeSpan.Zero;
-        TimeSpan t2 = _waveReader?.TotalTime ?? TimeSpan.Zero;
-        AudioTimeText.Text = Fmt(t) + " / " + Fmt(t2);
+        if (_draggingAudio || _sound == null)
+            return;
+        TimeSpan position = _sound.Position;
+        TimeSpan length = _sound.Length;
+        AudioPositionSlider.Maximum = Math.Max(0.001, length.TotalSeconds);
+        AudioPositionSlider.Value = position.TotalSeconds;
+        AudioTimeText.Text = Fmt(position) + " / " + Fmt(length);
     }
 
     private static string Fmt(TimeSpan t)
@@ -814,24 +817,17 @@ public partial class AssetPreviewPanel : UserControl
 
     private void AudioPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (_waveOut == null)
-        {
+        if (_sound == null)
             return;
-        }
         if (_audioPlaying)
         {
-            _waveOut.Pause();
-            _audioPlaying = false;
-            AudioPlayButton.Icon = SymbolRegular.Play24;
+            _sound.Pause();
+            ShowAudioStopped();
             return;
         }
-        if (_waveReader != null && _waveReader.CurrentTime >= _waveReader.TotalTime - TimeSpan.FromMilliseconds(150L))
-        {
-            _waveReader.CurrentTime = TimeSpan.Zero;
-        }
-        _waveOut.Play();
-        _audioPlaying = true;
-        AudioPlayButton.Icon = SymbolRegular.Pause24;
+        if (_sound.Position >= _sound.Length - EndTolerance)
+            _sound.Position = TimeSpan.Zero;
+        PlayAudio();
     }
 
     private void AudioLoop_Click(object sender, RoutedEventArgs e)
@@ -842,14 +838,8 @@ public partial class AssetPreviewPanel : UserControl
 
     private void VolumeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
-        try
-        {
-            if (_waveOut != null)
-            {
-                _waveOut.Volume = (float)Math.Clamp(e.NewValue, 0.0, 1.0);
-            }
-        }
-        catch { }
+        if (_sound != null)
+            _sound.Volume = e.NewValue;
     }
 
     private void AudioSeek_DragStarted(object sender, DragStartedEventArgs e)
@@ -860,14 +850,10 @@ public partial class AssetPreviewPanel : UserControl
     private void AudioSeek_DragCompleted(object sender, DragCompletedEventArgs e)
     {
         _draggingAudio = false;
-        try
-        {
-            if (_waveReader != null)
-            {
-                _waveReader.CurrentTime = TimeSpan.FromSeconds(AudioPositionSlider.Value);
-            }
-        }
-        catch { }
+        if (_sound == null)
+            return;
+        _sound.Position = TimeSpan.FromSeconds(AudioPositionSlider.Value);
+        ShowAudioTime();
     }
 
     private void UpdateCamera()

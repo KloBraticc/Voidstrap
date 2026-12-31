@@ -6210,6 +6210,12 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Тайрсан клипийг хадгалсан</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Бариул эсвэл мужийг чирж, урьдчилан харахын тулд дарж, нарийн алхамд сумтай товчийг ашиглана уу</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Сонгосон урт</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Агуулга</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Энэ төрлийн файлыг урьдчилан харах боломжгүй.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Энэ файл хоосон байна.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Зарим хэлбэрийг татаж чадсангүй, тиймээс оронд нь хайрцаг харуулж байна.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Гурвалжин: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Энэ фонтыг туршихын тулд бичнэ үү</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Тэмдэгт: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Шэйдер: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Түүхий өгөгдөл, {1}-аас {0} харуулж байна</value>
   </data>
 </root>

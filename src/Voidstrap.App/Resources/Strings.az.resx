@@ -6210,6 +6210,12 @@ Xətası: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Kəsilmiş klip yadda saxlandı</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tutacaqları və ya aralığı sürüşdürün, önizləmə üçün klikləyin, dəqiq addımlar üçün ox düymələrindən istifadə edin</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Seçilmiş uzunluq</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Məzmun</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Bu fayl növünün önizləməsi yoxdur.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Bu fayl boşdur.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Bəzi formaları endirmək mümkün olmadı, ona görə onların yerinə qutular göstərilir.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Üçbucaqlar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Bu şrifti sınamaq üçün yazın</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Simvollar: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Şeyderlər: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Xam məlumat, {1} həcmdən {0} göstərilir</value>
   </data>
 </root>

@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Voidstrap.AppData;
 using Voidstrap.Integrations.CommunityMods;
 
@@ -89,22 +85,18 @@ internal static class RobloxLayoutRepair
         return folder.Length > 0 && File.Exists(Path.Combine(folder, relative));
     }
 
-    public static LayoutRepairReport Repair(string robloxFolder, IEnumerable<string> modFolders)
+    public static LayoutRepairReport Repair(FolderListing client, IEnumerable<FolderListing> modFolders)
     {
-        Dictionary<string, List<string>>? index = BuildIndex(robloxFolder);
-        if (index is null || index.Count == 0)
+        if (!client.RelativePaths.Any(IsUnderContentRoot))
         {
             return new LayoutRepairReport(0, 0);
         }
+        _index = null;
         int remapped = 0;
         int stale = 0;
-        foreach (string modFolder in modFolders)
+        foreach (FolderListing modFolder in modFolders)
         {
-            if (!Directory.Exists(modFolder))
-            {
-                continue;
-            }
-            foreach ((string relative, string? corrected) in Plan(robloxFolder, modFolder, index))
+            foreach ((string relative, string? corrected) in Plan(client, modFolder))
             {
                 if (corrected is null)
                 {
@@ -112,7 +104,7 @@ internal static class RobloxLayoutRepair
                     App.Logger?.WriteLine(LogIdent, "Roblox no longer ships " + relative + ", the mod file has no target");
                     continue;
                 }
-                if (TryMove(modFolder, relative, corrected))
+                if (TryMove(modFolder.Root, relative, corrected))
                 {
                     remapped++;
                     App.Logger?.WriteLine(LogIdent, "Roblox moved this file, remapped " + relative + " to " + corrected);
@@ -126,33 +118,22 @@ internal static class RobloxLayoutRepair
         return new LayoutRepairReport(remapped, stale);
     }
 
-    public static IEnumerable<(string Relative, string? Corrected)> Plan(string robloxFolder, string modFolder, Dictionary<string, List<string>> index)
+    private static List<(string Relative, string? Corrected)> Plan(FolderListing client, FolderListing modFolder)
     {
         List<(string, string?)> plan = [];
-        IEnumerable<string> files;
-        try
+        foreach (string relative in modFolder.RelativePaths)
         {
-            files = Directory.EnumerateFiles(modFolder, "*", SearchOption.AllDirectories);
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine(LogIdent, "Could not scan " + modFolder + ": " + ex.Message);
-            return plan;
-        }
-        foreach (string file in files)
-        {
-            string relative = Path.GetRelativePath(modFolder, file);
-            if (relative.EndsWith(".lock", StringComparison.OrdinalIgnoreCase)
+            if (client.Contains(relative) || relative.EndsWith(".lock", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(relative, "README.txt", StringComparison.OrdinalIgnoreCase)
                 || !IsUnderContentRoot(relative))
             {
                 continue;
             }
-            if (File.Exists(Path.Combine(robloxFolder, relative)))
+            if (File.Exists(Path.Combine(client.Root, relative)))
             {
                 continue;
             }
-            if (!index.TryGetValue(Path.GetFileName(relative), out List<string>? candidates) || candidates.Count == 0)
+            if (BuildIndex(client.Root) is not { } index || !index.TryGetValue(Path.GetFileName(relative), out List<string>? candidates) || candidates.Count == 0)
             {
                 plan.Add((relative, null));
                 continue;

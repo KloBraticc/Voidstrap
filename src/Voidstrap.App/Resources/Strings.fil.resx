@@ -6257,6 +6257,12 @@ Error: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Na save ang na trim na clip</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>I-drag ang mga handle o ang saklaw, i-click para sa preview, gamitin ang mga arrow key para sa maliliit na hakbang</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Napiling haba</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REK</value>
   </data>
@@ -11878,13 +11884,25 @@ I-enable ang RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Nilalaman</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Walang preview ang ganitong uri ng file.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Walang laman ang file na ito.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>May ilang hugis na hindi na-download, kaya mga kahon ang ipinapakita sa halip.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Mga tatsulok: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Mag-type para subukan ang font na ito</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Mga karakter: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Mga shader: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Hilaw na data, ipinapakita ang {0} ng {1}</value>
   </data>
 </root>

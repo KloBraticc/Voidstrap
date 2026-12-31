@@ -6210,6 +6210,12 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ឈុតកាត់ត្រូវបានរក្សាទុក</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>អូសចំណុចទាញ ឬចន្លោះ ចុចដើម្បីមើលជាមុន ប្រើគ្រាប់ចុចព្រួញសម្រាប់ជំហានតូចៗ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ប្រវែងដែលបានជ្រើស</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>មាតិកា</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ប្រភេទឯកសារនេះមិនមានការមើលជាមុនទេ។</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ឯកសារនេះទទេ។</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>រូបរាងមួយចំនួនមិនអាចទាញយកបានទេ ដូច្នេះបង្ហាញប្រអប់ជំនួសវិញ។</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ត្រីកោណ៖ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>វាយអក្សរដើម្បីសាកពុម្ពអក្សរនេះ</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>តួអក្សរ៖ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Shader៖ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>ទិន្នន័យដើម កំពុងបង្ហាញ {0} នៃ {1}</value>
   </data>
 </root>

@@ -6432,6 +6432,12 @@ Hiba: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Megvágott klip mentve</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Húzd a fogantyúkat vagy a tartományt, kattints az előnézethez, a nyílbillentyűkkel finoman állíthatsz</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Kijelölt hossz</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>FELV</value>
   </data>
@@ -11880,13 +11886,25 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Tartalom</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ehhez a fájltípushoz nincs előnézet.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ez a fájl üres.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Néhány alakzatot nem sikerült letölteni, ezért helyettük dobozok láthatók.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Háromszögek: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Írj be valamit a betűtípus kipróbálásához</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Karakterek: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Árnyalók: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Nyers adatok, {0} látható ebből: {1}</value>
   </data>
 </root>

@@ -6420,6 +6420,12 @@ Error: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Clip recortado guardado</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Arrastra los controles o el intervalo, haz clic para previsualizar y usa las flechas para ajustes finos</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Duración seleccionada</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>GRAB</value>
   </data>
@@ -11879,13 +11885,25 @@ Ejemplo:
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Contenido</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Este tipo de archivo no tiene vista previa.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Este archivo está vacío.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>No se pudieron descargar algunas formas, así que se muestran cajas en su lugar.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triángulos: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Escribe para probar esta fuente</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Caracteres: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Sombreadores: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Datos sin procesar, se muestran {0} de {1}</value>
   </data>
 </root>

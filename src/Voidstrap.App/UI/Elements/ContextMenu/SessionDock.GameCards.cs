@@ -989,13 +989,18 @@ public partial class SessionDock
                 RefreshDeckVisibility();
                 if (launched == false && _deckShown)
                     GameLaunchStatus.Visibility = Visibility.Visible;
+                else if (launched == false && _opened && !_closed)
+                    ShowDockDialog(Strings.ContextMenu_GameBrowser_Failed, MessageBoxImage.Error, MessageBoxButton.OK);
             }
         }
     }
 
-    private bool ConfirmDeckGameJoin()
+    private bool ConfirmDeckGameJoin() =>
+        ShowDockDialog(Strings.ContextMenu_GameBrowser_ConfirmJoin, MessageBoxImage.Question, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
+
+    private MessageBoxResult ShowDockDialog(string message, MessageBoxImage image, MessageBoxButton buttons)
     {
-        FluentMessageBox dialog = new(Strings.ContextMenu_GameBrowser_ConfirmJoin, MessageBoxImage.Question, MessageBoxButton.YesNo)
+        FluentMessageBox dialog = new(message, image, buttons)
         {
             Owner = this,
             Topmost = true,
@@ -1023,7 +1028,7 @@ public partial class SessionDock
         try
         {
             dialog.ShowOwnedDialog();
-            return dialog.Result == MessageBoxResult.Yes;
+            return dialog.Result;
         }
         finally
         {

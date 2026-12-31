@@ -17,7 +17,12 @@ internal static class AssetImage
             return SafeImaging.FromBytes(data, maxWidth);
         if (!DdsDecoder.TryDecode(data, maxWidth > 0 ? maxWidth : int.MaxValue, out int width, out int height, out byte[] pixels))
             return null;
-        BitmapSource picture = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, pixels, width * 4);
+        return ToPicture(new Raster(width, height, pixels));
+    }
+
+    public static BitmapSource ToPicture(Raster raster)
+    {
+        BitmapSource picture = BitmapSource.Create(raster.Width, raster.Height, 96, 96, PixelFormats.Bgra32, null, raster.Pixels, raster.Width * 4);
         picture.Freeze();
         return picture;
     }

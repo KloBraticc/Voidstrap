@@ -6426,6 +6426,12 @@ Hata: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Kırpılan klip kaydedildi</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tutamaçları veya aralığı sürükleyin, önizlemek için tıklayın, ince ayar için ok tuşlarını kullanın</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Seçilen süre</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>KAYIT</value>
   </data>
@@ -11879,13 +11885,25 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>İçerik</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Bu dosya türünün önizlemesi yok.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Bu dosya boş.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Bazı şekiller indirilemediği için yerlerine kutular gösteriliyor.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Üçgenler: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Bu yazı tipini denemek için yazın</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Karakterler: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Gölgelendiriciler: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Ham veri, {1} içinden {0} gösteriliyor</value>
   </data>
 </root>

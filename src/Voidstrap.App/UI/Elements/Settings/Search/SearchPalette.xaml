@@ -125,7 +125,14 @@
       </Style.Triggers>
     </Style>
   </UserControl.Resources>
-  <StackPanel>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
     <Grid Height="54" Margin="20,4,10,0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="Auto" />
@@ -148,7 +155,7 @@
       </Border>
       <ui:Button x:Name="ClearButton" Grid.Column="3" Width="32" Height="32" Padding="0" Focusable="False" Appearance="Transparent" Icon="Dismiss24" FontSize="14" ToolTip="{resources:Loc Ui_Main_ClearSearch}" AutomationProperties.Name="{resources:Loc Ui_Main_ClearSearch}" Click="Clear_Click" />
     </Grid>
-    <Grid Margin="16,0,20,10">
+    <Grid Grid.Row="1" Margin="16,0,20,10">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="Auto" />
@@ -178,8 +185,8 @@
         <TextBlock x:Name="CountText" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" AutomationProperties.LiveSetting="Polite" />
       </StackPanel>
     </Grid>
-    <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
-    <Grid Height="420">
+    <Border Grid.Row="2" Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+    <Grid Grid.Row="3">
       <ListBox x:Name="Results" Margin="10,4,10,8" Padding="0" Focusable="False" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource ResultItem}" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{resources:Loc Ui_Main_SearchTitle}" PreviewMouseMove="Results_PreviewMouseMove" PreviewMouseLeftButtonUp="Results_PreviewMouseLeftButtonUp">
         <ListBox.ItemsPanel>
           <ItemsPanelTemplate>
@@ -194,7 +201,7 @@
         <ui:Button x:Name="RetryButton" Margin="0,14,0,0" HorizontalAlignment="Center" Content="{resources:Loc Ui_Session_TryAgain}" Visibility="Collapsed" Click="Retry_Click" />
       </StackPanel>
     </Grid>
-    <Border Height="40" Padding="18,0" CornerRadius="0,0,7,7" BorderThickness="0,1,0,0" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+    <Border Grid.Row="4" Height="40" Padding="18,0" CornerRadius="0,0,7,7" BorderThickness="0,1,0,0" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center" TextElement.FontSize="11.5" TextElement.Foreground="{DynamicResource TextFillColorTertiaryBrush}">
         <Border Style="{StaticResource KeyCap}" Padding="0"><ui:SymbolIcon Symbol="ChevronUp24" Style="{StaticResource KeyIcon}" /></Border>
         <Border Style="{StaticResource KeyCap}" Margin="3,0,0,0" Padding="0"><ui:SymbolIcon Symbol="ChevronDown24" Style="{StaticResource KeyIcon}" /></Border>
@@ -207,5 +214,5 @@
         <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_SearchRobloxGames}" TextTrimming="CharacterEllipsis" />
       </StackPanel>
     </Border>
-  </StackPanel>
+  </Grid>
 </UserControl>

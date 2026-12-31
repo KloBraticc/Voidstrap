@@ -6210,6 +6210,12 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ಟ್ರಿಮ್ ಮಾಡಿದ ಕ್ಲಿಪ್ ಉಳಿಸಲಾಗಿದೆ</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ಹಿಡಿಕೆಗಳನ್ನು ಅಥವಾ ವ್ಯಾಪ್ತಿಯನ್ನು ಎಳೆಯಿರಿ, ಮುನ್ನೋಟಕ್ಕೆ ಕ್ಲಿಕ್ ಮಾಡಿ, ಸಣ್ಣ ಹಂತಗಳಿಗೆ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ಆಯ್ಕೆಮಾಡಿದ ಉದ್ದ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>ವಿಷಯಗಳು</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>ಈ ರೀತಿಯ ಫೈಲ್‌ಗೆ ಪೂರ್ವವೀಕ್ಷಣೆ ಇಲ್ಲ.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>ಈ ಫೈಲ್ ಖಾಲಿಯಾಗಿದೆ.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>ಕೆಲವು ಆಕಾರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವುಗಳ ಬದಲು ಪೆಟ್ಟಿಗೆಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>ತ್ರಿಕೋನಗಳು: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>ಈ ಫಾಂಟ್ ಪ್ರಯತ್ನಿಸಲು ಟೈಪ್ ಮಾಡಿ</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>ಅಕ್ಷರಗಳು: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>ಶೇಡರ್‌ಗಳು: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>ಕಚ್ಚಾ ಡೇಟಾ, {1} ರಲ್ಲಿ {0} ತೋರಿಸಲಾಗುತ್ತಿದೆ</value>
   </data>
 </root>

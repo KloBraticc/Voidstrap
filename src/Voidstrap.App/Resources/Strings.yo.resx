@@ -6204,6 +6204,12 @@ Voidstrap ko le kọ si folda tabili.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Agekuru gige ti o ti fipamọ</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Fa àwọn ìmú tàbí ààlà náà, tẹ láti rí àwòtẹ́lẹ̀, lo àwọn bọ́tìnì ọfà fún ìgbésẹ̀ kékeré</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Gígùn tí a yàn</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11567,13 +11573,25 @@ Apeere:
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Àkóónú</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Irú fáìlì yìí kò ní àwòtẹ́lẹ̀.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Fáìlì yìí ṣófo.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>A kò lè gba àwọn ìrísí kan sílẹ̀, nítorí náà a fi àpótí hàn dípò wọn.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Onígun mẹ́ta: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Tẹ ọ̀rọ̀ láti dán fọ́ǹtì yìí wò</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Àwọn àmì: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Àwọn shader: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Dátà àìṣiṣẹ́, ó ń fi {0} hàn nínú {1}</value>
   </data>
 </root>

@@ -52,6 +52,8 @@ public partial class SearchPalette : UserControl
         InitializeComponent();
     }
 
+    internal SearchCatalog Catalog { get; init; } = SearchCatalog.App;
+
     internal bool IsShowingGames => _group == SearchGroup.Games;
 
     internal bool HasText => SearchBox.Text.Length > 0;
@@ -66,11 +68,7 @@ public partial class SearchPalette : UserControl
         }
     }
 
-    internal Task<AppSearch> Prepare()
-    {
-        SearchContext context = SearchContext.Capture();
-        return _search = Task.Run(() => AppSearch.Build(context));
-    }
+    internal Task<AppSearch> Prepare() => _search = Catalog.Build();
 
     internal void Open(bool games)
     {
@@ -86,6 +84,13 @@ public partial class SearchPalette : UserControl
             return;
         }
         Refresh();
+    }
+
+    internal void Update()
+    {
+        Task<AppSearch> latest = Prepare();
+        if (_refreshCts != null)
+            _ = RefreshWhenReadyAsync(latest);
     }
 
     internal void Show(bool games) => ChooseGroup(games ? SearchGroup.Games : null);
@@ -130,7 +135,7 @@ public partial class SearchPalette : UserControl
         {
             SearchGroup.Games => Strings.Ui_Main_SearchRobloxGames,
             SearchGroup.Users => Strings.Ui_Main_SearchRobloxUsers,
-            _ => Strings.Ui_Main_SearchTitle,
+            _ => Catalog.Placeholder(),
         };
         Placeholder.Visibility = HasText ? Visibility.Collapsed : Visibility.Visible;
         _refresh = RefreshAsync(SearchBox.Text.Trim(), _refreshCts.Token);
@@ -197,20 +202,19 @@ public partial class SearchPalette : UserControl
         int count = results.Hits.Count(hit => _group == null || hit.Item.Group == _group);
         if (_group == null)
         {
-            rows.Add(OnlineRow(SearchGroup.Games, Strings.Ui_Main_SearchRobloxGames, SymbolRegular.Games24, text));
-            rows.Add(OnlineRow(SearchGroup.Users, Strings.Ui_Main_SearchRobloxUsers, SymbolRegular.Person24, text));
+            rows.AddRange(Catalog.Online.Select(group => OnlineRow(group, text)));
         }
         ShowRows(text, rows, count, string.Format(Strings.Ui_Main_PaletteNoResults, text));
     }
 
-    private static bool IsOnline(SearchGroup group) => group is SearchGroup.Games or SearchGroup.Users;
+    private bool IsOnline(SearchGroup group) => Catalog.Online.Contains(group);
 
-    private static SearchRow OnlineRow(SearchGroup group, string title, SymbolRegular icon, string text) =>
-        new(HighlightedText.Plain(title))
+    private static SearchRow OnlineRow(SearchGroup group, string text) =>
+        new(HighlightedText.Plain(group == SearchGroup.Users ? Strings.Ui_Main_SearchRobloxUsers : Strings.Ui_Main_SearchRobloxGames))
         {
             Key = "Search." + group,
             OpensGroup = group,
-            Icon = icon,
+            Icon = group == SearchGroup.Users ? SymbolRegular.Person24 : SymbolRegular.Games24,
             Subtitle = HighlightedText.Plain(text),
         };
 
@@ -305,6 +309,7 @@ public partial class SearchPalette : UserControl
 
     private static string TitleOf(SearchGroup group) => group switch
     {
+        SearchGroup.Dock => Strings.Ui_OverlayStudio_LayerDock,
         SearchGroup.Pages => Strings.Ui_Main_PalettePages,
         SearchGroup.Settings => Strings.Ui_Main_PaletteSettings,
         SearchGroup.Actions => Strings.Ui_OverlayStudio_Section_Actions,

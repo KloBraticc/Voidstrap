@@ -6210,6 +6210,12 @@ Erro: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Gardouse o clip recortado</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Arrastra os controis ou o intervalo, fai clic para ver a vista previa e usa as frechas para axustes finos</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Duración seleccionada</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ Activar RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Contido</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Este tipo de ficheiro non ten vista previa.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Este ficheiro está baleiro.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Non se puideron descargar algunhas formas, polo que se mostran caixas no seu lugar.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Triángulos: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Escribe para probar este tipo de letra</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Caracteres: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Sombreadores: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Datos en bruto, móstranse {0} de {1}</value>
   </data>
 </root>

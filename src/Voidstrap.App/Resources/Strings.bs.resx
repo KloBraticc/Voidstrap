@@ -6210,6 +6210,12 @@ Greška: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Isječeni klip je sačuvan</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Prevucite ručice ili raspon, kliknite za pregled, koristite tipke sa strelicama za fine korake</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Odabrana dužina</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11573,13 +11579,25 @@ Omogućiti RiShade?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Sadržaj</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Ova vrsta datoteke nema pregled.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Ova datoteka je prazna.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Neki oblici se nisu mogli preuzeti, pa se umjesto njih prikazuju kutije.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Trouglovi: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Kucaj da isprobaš ovaj font</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Znakovi: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Šejderi: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Sirovi podaci, prikazano {0} od {1}</value>
   </data>
 </root>

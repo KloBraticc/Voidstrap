@@ -6462,6 +6462,12 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>کلیپ برش‌خورده ذخیره شد</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>دستگیره‌ها یا بازه را بکشید، برای پیش‌نمایش کلیک کنید، برای گام‌های ریز از کلیدهای جهت‌دار استفاده کنید</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>طول انتخاب‌شده</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ضبط</value>
   </data>
@@ -11879,13 +11885,25 @@ RiShade فعال شود؟</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>محتوا</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>این نوع فایل پیش‌نمایش ندارد.</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>این فایل خالی است.</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>بعضی شکل‌ها دانلود نشدند، برای همین به جای آن‌ها جعبه نشان داده می‌شود.</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>مثلث‌ها: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>برای امتحان این قلم تایپ کنید</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>نویسه‌ها: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>سایه‌زن‌ها: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>داده خام، نمایش {0} از {1}</value>
   </data>
 </root>

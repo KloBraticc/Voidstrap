@@ -6210,6 +6210,12 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ट्रिम की गई क्लिप सहेजी गई</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>हैंडल या रेंज को खींचें, पूर्वावलोकन के लिए क्लिक करें, बारीक बदलाव के लिए तीर कुंजियों का उपयोग करें</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>चुनी गई लंबाई</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>आरईसी</value>
   </data>
@@ -11574,13 +11580,25 @@ RiShade चालू करें?</value>
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>सामग्री</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>इस तरह की फ़ाइल का प्रीव्यू नहीं है।</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>यह फ़ाइल खाली है।</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>कुछ आकृतियाँ डाउनलोड नहीं हो सकीं, इसलिए उनकी जगह बॉक्स दिखाए गए हैं।</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>त्रिभुज: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>इस फ़ॉन्ट को आज़माने के लिए टाइप करें</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>अक्षर: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>शेडर: {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>रॉ डेटा, {1} में से {0} दिखाया जा रहा है</value>
   </data>
 </root>

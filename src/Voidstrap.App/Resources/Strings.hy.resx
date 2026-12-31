@@ -6210,6 +6210,12 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Կտրված հոլովակը պահվեց</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Քաշեք բռնակները կամ միջակայքը, սեղմեք նախադիտման համար, օգտագործեք սլաքների ստեղները փոքր քայլերի համար</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Ընտրված տևողությունը</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
@@ -11574,13 +11580,25 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>Բովանդակություն</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>Այս տեսակի ֆայլը նախադիտում չունի։</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>Այս ֆայլը դատարկ է։</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>Որոշ ձևեր հնարավոր չեղավ ներբեռնել, ուստի դրանց փոխարեն ցուցադրվում են տուփեր։</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>Եռանկյուններ՝ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>Մուտքագրեք՝ այս տառատեսակը փորձելու համար</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>Նիշեր՝ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>Շեյդերներ՝ {0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>Չմշակված տվյալներ, ցուցադրվում է {0}՝ {1}-ից</value>
   </data>
 </root>

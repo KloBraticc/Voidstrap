@@ -6426,6 +6426,12 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>已保存裁剪后的片段</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>拖动手柄或选区，点击可预览，使用方向键微调</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>所选时长</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>录制</value>
   </data>
@@ -11879,13 +11885,25 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Preview.Contents" xml:space="preserve">
     <value>内容</value>
   </data>
-  <data name="Ui.Preview.NotSupported" xml:space="preserve">
-    <value>此类文件没有预览。</value>
+  <data name="Ui.Preview.Empty" xml:space="preserve">
+    <value>此文件为空。</value>
   </data>
   <data name="Ui.Preview.MissingShapes" xml:space="preserve">
     <value>部分形状无法下载，因此以方块代替显示。</value>
   </data>
   <data name="Ui.Preview.Triangles" xml:space="preserve">
     <value>三角形：{0:N0}</value>
+  </data>
+  <data name="Ui.Preview.TypeText" xml:space="preserve">
+    <value>输入文字以试用此字体</value>
+  </data>
+  <data name="Ui.Preview.Characters" xml:space="preserve">
+    <value>字符：{0:N0}</value>
+  </data>
+  <data name="Ui.Preview.Shaders" xml:space="preserve">
+    <value>着色器：{0:N0}</value>
+  </data>
+  <data name="Ui.Preview.RawData" xml:space="preserve">
+    <value>原始数据，显示 {1} 中的 {0}</value>
   </data>
 </root>

@@ -20,6 +20,7 @@ public sealed partial class SessionPanelWindow : Window
 {
     private readonly Window _view;
     private readonly string _key;
+    private readonly bool _isSearch;
     private readonly IDisposable _tracker;
     private readonly Thumb _drag;
     private readonly Thumb _resize;
@@ -72,6 +73,7 @@ public sealed partial class SessionPanelWindow : Window
     {
         Voidstrap.UI.WindowReveal.Skip(this);
         _key = key;
+        _isSearch = key == SessionDock.SearchKey;
         _view = view;
         Title = title;
         PortableOverlay.Prepare(this);
@@ -108,7 +110,7 @@ public sealed partial class SessionPanelWindow : Window
             contentPanel.SetResourceReference(Panel.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
 
         Grid root = new();
-        root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(CaptionHeight) });
+        root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(_isSearch ? 0 : CaptionHeight) });
         root.RowDefinitions.Add(new RowDefinition());
         // A view with a TitleScrollHost scrolls up underneath a frosted title bar instead of stopping at it
         ScrollViewer? underTitle = view.FindName("TitleScrollHost") as ScrollViewer;
@@ -272,6 +274,11 @@ public sealed partial class SessionPanelWindow : Window
         root.Children.Add(_resizeLeft);
         root.Children.Add(_resizeBottomLeft);
         root.Children.Add(_resize);
+        if (_isSearch)
+        {
+            foreach (UIElement part in new UIElement[] { header, _resize, _resizeRight, _resizeBottom, _resizeLeft, _resizeBottomLeft })
+                part.Visibility = Visibility.Collapsed;
+        }
         Border frame = new()
         {
             CornerRadius = new CornerRadius(AllowsTransparency ? 8 : 0),
@@ -600,6 +607,8 @@ public sealed partial class SessionPanelWindow : Window
     {
         if (_view is SessionOverlayLayoutEditor layoutEditor)
             layoutEditor.SetPanelVisible(visible);
+        else if (_view is SessionSearchPanel search)
+            search.SetPanelVisible(visible);
         else if (_view is SessionNotificationSettings settings && Voidstrap.Utility.Platform.UsesLinuxHost)
             settings.SetPanelVisible(visible);
     }
@@ -729,7 +738,7 @@ public sealed partial class SessionPanelWindow : Window
             _lastTop = top;
             _lastWidth = pixelWidth;
             _lastHeight = pixelHeight;
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && !_isSearch)
             {
                 int inset = (int)Math.Ceiling(_resizeLeft.Width * dpi.DpiScaleX);
                 int actions = (int)Math.Ceiling((_close.Width + (_pin.Visibility == Visibility.Visible ? _pin.Width : 0)) * dpi.DpiScaleX);
@@ -959,7 +968,12 @@ public sealed partial class SessionPanelWindow : Window
             return;
         if (_view is SessionOverlayLayoutEditor { IsScreenDragActive: true })
             return;
-        if (e.Key == Key.Escape)
+        if (e.Key == Key.Escape && _isSearch)
+        {
+            e.Handled = true;
+            SessionDock.ActiveInstance?.CloseSearch();
+        }
+        else if (e.Key == Key.Escape)
         {
             e.Handled = true;
             DismissRequested?.Invoke(this, EventArgs.Empty);
@@ -1033,6 +1047,12 @@ public sealed partial class SessionPanelWindow : Window
 
     private void RestoreLayout()
     {
+        if (_isSearch)
+        {
+            _x = 0.5;
+            _y = 0.4;
+            return;
+        }
         if (App.State.Prop.SessionPanels?.TryGetValue(_key, out SessionPanelLayout? saved) != true || saved == null)
         {
             _x = _key == SessionDock.HubKey ? 0.5 : 0.15;
@@ -1055,6 +1075,8 @@ public sealed partial class SessionPanelWindow : Window
 
     private void SaveLayout()
     {
+        if (_isSearch)
+            return;
         try
         {
             App.State.Prop.SessionPanels ??= new();

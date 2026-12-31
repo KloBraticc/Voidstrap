@@ -1,6 +1,4 @@
-using System;
 using System.ComponentModel;
-using System.Diagnostics;
 
 namespace Voidstrap;
 
@@ -78,7 +76,7 @@ public static class Program
         long startupStart = Stopwatch.GetTimestamp();
         App.StartJitProfile(cmdLineArgs);
         Utility.TouchInput.SelectStack();
-        App.NoteMainEntered();
+        App.NoteMainEntered(cmdLineArgs);
         App app;
         try
         {
