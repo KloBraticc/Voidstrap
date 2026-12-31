@@ -1026,7 +1026,9 @@
                   <TextBlock Text="{resources:Loc Ui_Keystrokes_ThemeDescription}" Style="{StaticResource Hint}" TextWrapping="Wrap" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                  <ComboBox x:Name="KeystrokesStylePicker" MinWidth="210" Padding="8,4" VerticalAlignment="Center" SelectionChanged="KeystrokesStyle_SelectionChanged" />
+                  <ComboBox x:Name="KeystrokesStylePicker" MinWidth="210" Padding="8,4" MaxDropDownHeight="320"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True"
+                            VerticalAlignment="Center" SelectionChanged="KeystrokesStyle_SelectionChanged" />
                   <ui:Button Margin="8,0,0,0" Icon="DesktopEdit24" Content="{resources:Loc Ui_Appearance_OpenEditor}" VerticalAlignment="Center" Focusable="False" Click="EditKeystrokesStyle_Click" />
                 </StackPanel>
               </Grid>
