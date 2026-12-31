@@ -2,7 +2,6 @@ using System.Windows;
 using Voidstrap.Models.Persistable;
 using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.Integrations.Overlays;
-using Voidstrap.UI.Elements.Crosshair;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
@@ -54,9 +53,7 @@ public partial class SessionDock
                 OverlayWindow.Reconcile();
                 break;
             case "crosshair":
-                prop.Crosshair = !prop.Crosshair;
-                SessionOverlayLayoutEditor.SyncCrosshairIni();
-                CrosshairWindow.Reconcile();
+                CrosshairPresetStore.Instance.SetEnabled(!prop.Crosshair);
                 break;
             case "keystrokes":
                 prop.KeystrokesOverlayEnabled = !prop.KeystrokesOverlayEnabled;

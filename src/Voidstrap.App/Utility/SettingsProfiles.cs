@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 using Voidstrap.Models.Persistable;
 using Voidstrap.Resources;
 using Voidstrap.UI;
+using Voidstrap.Integrations.Overlays;
 
 namespace Voidstrap.Utility;
 
@@ -144,6 +145,11 @@ internal static class SettingsProfiles
         {
             AppSettings nextSettings = profile.Settings ?? throw new InvalidDataException(Strings.SettingsProfiles_InvalidFile);
             NormalizeSettings(nextSettings);
+            nextSettings.CrosshairPresets =
+            [
+                .. nextSettings.CrosshairPresets,
+                .. previous.CrosshairPresets.Where(kept => !nextSettings.CrosshairPresets.Exists(preset => preset.Id == kept.Id)),
+            ];
             App.Settings.Prop = nextSettings;
             App.FastFlags.Prop = profile.FastFlags ?? throw new InvalidDataException(Strings.SettingsProfiles_InvalidFile);
             App.Settings.SaveChecked();
@@ -168,6 +174,8 @@ internal static class SettingsProfiles
             }
             throw;
         }
+        CrosshairPresetStore.Instance.NotifyExternalChange();
+        CrosshairPresetStore.Instance.NotifyPresetsChanged();
     }
 
     public static void Delete(string name) => Delete(DirectoryPath, name);

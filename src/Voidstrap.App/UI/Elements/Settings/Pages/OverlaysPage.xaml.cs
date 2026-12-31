@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
+using Voidstrap.Integrations.Overlays;
 using Voidstrap.UI.Elements.ContextMenu;
 using Wpf.Ui.Controls;
 using Voidstrap.UI.ViewModels.Settings;
@@ -64,6 +65,10 @@ public partial class OverlaysPage : UiPage, ISubPageHost
     private void OnOverlaysPageLoaded(object sender, RoutedEventArgs e)
     {
         DataContext ??= new ModsViewModel();
+        CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairSettingsChanged;
+        CrosshairPresetStore.Instance.SettingsChanged += OnCrosshairSettingsChanged;
+        if (DataContext is ModsViewModel crosshairViewModel && !crosshairViewModel.IsApplyingCrosshair)
+            crosshairViewModel.ReloadCrosshairFromSettings();
         _keystrokes.Refresh();
         _keystrokes.PropertyChanged -= OnKeystrokesChanged;
         _keystrokes.PropertyChanged += OnKeystrokesChanged;
@@ -137,6 +142,7 @@ public partial class OverlaysPage : UiPage, ISubPageHost
 
     private void OnOverlaysPageUnloaded(object sender, RoutedEventArgs e)
     {
+        CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairSettingsChanged;
         _keystrokes.PropertyChanged -= OnKeystrokesChanged;
         _clipper.Deactivate();
         ClipperInlineSettings.KeybindRequested -= OnClipperKeybindRequested;
@@ -146,6 +152,39 @@ public partial class OverlaysPage : UiPage, ISubPageHost
             _macHost = null;
         }
         StopCrosshairKeyRecording();
+    }
+
+    private void OnCrosshairSettingsChanged()
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(new Action(OnCrosshairSettingsChanged));
+            return;
+        }
+        if (DataContext is ModsViewModel viewModel && !viewModel.IsApplyingCrosshair)
+            viewModel.ReloadCrosshairFromSettings();
+    }
+
+    private void SaveCrosshairPreset_Click(object sender, RoutedEventArgs e)
+    {
+        CrosshairPresetPickerViewModel.Instance.SavePresetFromDialog();
+    }
+
+    private void RemoveCrosshairPreset_Click(object sender, RoutedEventArgs e)
+    {
+        CrosshairPresetPickerViewModel.Instance.RemoveSelectedPreset();
+    }
+
+    private void CrosshairFillSwatch_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (DataContext is ModsViewModel viewModel)
+            viewModel.PickCursorColorCommand.Execute(null);
+    }
+
+    private void CrosshairOutlineSwatch_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (DataContext is ModsViewModel viewModel)
+            viewModel.PickOutlineColorCommand.Execute(null);
     }
 
     private void CrosshairKeyBox_Loaded(object sender, RoutedEventArgs e)

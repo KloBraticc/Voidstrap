@@ -797,23 +797,47 @@
       </StackPanel>
       <StackPanel x:Name="CrosshairInspector" Margin="0,12,0,0" Visibility="Collapsed">
         <TextBlock Text="{resources:Loc Ui_OverlayStudio_Section_General}" Style="{StaticResource Section}" Margin="2,0,0,10" />
-        <Border Style="{StaticResource Card}">
-          <Border Style="{StaticResource LastRow}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_OverlayStudio_EnableCrosshair}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_OverlayStudio_EnableCrosshairHint}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <ui:ToggleSwitch x:Name="CrosshairEnableToggle" Grid.Column="1" VerticalAlignment="Center" Checked="CrosshairControl_Changed" Unchecked="CrosshairControl_Changed" />
-            </Grid>
-          </Border>
+        <Border x:Name="CrosshairGeneralCard" Style="{StaticResource Card}">
+          <StackPanel>
+            <Border Style="{StaticResource Row}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                  <TextBlock Text="{resources:Loc Ui_OverlayStudio_EnableCrosshair}" Style="{StaticResource Label}" />
+                  <TextBlock Text="{resources:Loc Ui_OverlayStudio_EnableCrosshairHint}" Style="{StaticResource Hint}" />
+                </StackPanel>
+                <ui:ToggleSwitch x:Name="CrosshairEnableToggle" Grid.Column="1" VerticalAlignment="Center" Checked="CrosshairControl_Changed" Unchecked="CrosshairControl_Changed" />
+              </Grid>
+            </Border>
+            <Border x:Name="CrosshairPresetRow" Style="{StaticResource LastRow}" DataContext="{x:Static settings:CrosshairPresetPickerViewModel.Instance}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{resources:Loc Common_Presets}" Style="{StaticResource Label}" Margin="0,0,14,0" />
+                <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                  <ComboBox x:Name="CrosshairPresetPicker" MinWidth="180" Padding="8,4" Margin="0,2,8,2" VerticalAlignment="Center"
+                            ItemsSource="{Binding Presets}" DisplayMemberPath="Label" SelectedValuePath="Key"
+                            SelectedValue="{Binding SelectedPresetKey, Mode=TwoWay}">
+                    <ComboBox.ItemContainerStyle>
+                      <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                        <Setter Property="IsEnabled" Value="{Binding CanSelect}" />
+                      </Style>
+                    </ComboBox.ItemContainerStyle>
+                  </ComboBox>
+                  <ui:Button Content="{resources:Loc Common_Save}" Margin="0,2,10,2" Padding="10,5" Appearance="Secondary" Focusable="False" Click="SaveCrosshairPreset_Click" />
+                  <ui:Button Content="{resources:Loc Ui_Mods_Remove}" Margin="0,2,0,2" Padding="10,5" Appearance="Secondary" Focusable="False" IsEnabled="{Binding CanRemoveSelectedPreset}" Click="RemoveCrosshairPreset_Click" />
+                </WrapPanel>
+              </Grid>
+            </Border>
+          </StackPanel>
         </Border>
 
-        <TextBlock Text="{resources:Loc Ui_Appearance_Shape}" Style="{StaticResource Section}" />
+        <TextBlock x:Name="CrosshairShapeSection" Text="{resources:Loc Ui_Appearance_Shape}" Style="{StaticResource Section}" />
         <Border Style="{StaticResource Card}">
           <StackPanel>
             <Border Style="{StaticResource Row}">
@@ -840,7 +864,7 @@
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{resources:Loc Ui_OverlayStudio_CrosshairSize}" Style="{StaticResource Label}" />
-                <Slider x:Name="CrosshairSizeSlider" Grid.Column="1" Minimum="4" Maximum="60" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="CrosshairSlider_Changed" />
+                <Slider x:Name="CrosshairSizeSlider" Grid.Column="1" Minimum="2" Maximum="60" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="CrosshairSlider_Changed" />
                 <TextBlock x:Name="CrosshairSizeText" Grid.Column="2" Style="{StaticResource Value}" />
               </Grid>
             </Border>
@@ -852,7 +876,7 @@
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{resources:Loc Ui_OverlayStudio_CrosshairThickness}" Style="{StaticResource Label}" />
-                <Slider x:Name="CrosshairThicknessSlider" Grid.Column="1" Minimum="1" Maximum="12" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="CrosshairSlider_Changed" />
+                <Slider x:Name="CrosshairThicknessSlider" Grid.Column="1" Minimum="1" Maximum="16" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="CrosshairSlider_Changed" />
                 <TextBlock x:Name="CrosshairThicknessText" Grid.Column="2" Style="{StaticResource Value}" />
               </Grid>
             </Border>
@@ -876,7 +900,7 @@
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{resources:Loc Ui_OverlayStudio_CrosshairGap}" Style="{StaticResource Label}" />
-                <Slider x:Name="CrosshairGapSlider" Grid.Column="1" Minimum="0" Maximum="30" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="CrosshairSlider_Changed" />
+                <Slider x:Name="CrosshairGapSlider" Grid.Column="1" Minimum="0" Maximum="40" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="CrosshairSlider_Changed" />
                 <TextBlock x:Name="CrosshairGapText" Grid.Column="2" Style="{StaticResource Value}" />
               </Grid>
             </Border>

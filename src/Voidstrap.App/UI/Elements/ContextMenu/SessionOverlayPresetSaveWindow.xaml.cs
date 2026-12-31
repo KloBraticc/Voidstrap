@@ -10,13 +10,16 @@ namespace Voidstrap.UI.Elements.Overlay;
 public partial class SessionOverlayPresetSaveWindow : Window
 {
     public const string ToolKey = "overlay-preset-save";
+    public const string CrosshairToolKey = "crosshair-preset-save";
 
     private static readonly Regex ControlCharacters = new("[\\x00-\\x1F\\x7F]", RegexOptions.Compiled);
     private readonly Func<string, bool> _savePreset;
+    private readonly string _toolKey;
 
-    public SessionOverlayPresetSaveWindow(Func<string, bool> savePreset)
+    public SessionOverlayPresetSaveWindow(Func<string, bool> savePreset, string toolKey = ToolKey)
     {
         _savePreset = savePreset;
+        _toolKey = toolKey;
         InitializeComponent();
         Loaded += OnWindowLoaded;
         Closed += OnWindowClosed;
@@ -66,5 +69,5 @@ public partial class SessionOverlayPresetSaveWindow : Window
 
     private void Cancel_Click(object sender, RoutedEventArgs e) => CloseTool();
 
-    private static void CloseTool() => SessionDock.ActiveInstance?.CloseTool(ToolKey);
+    private void CloseTool() => SessionDock.ActiveInstance?.CloseTool(_toolKey);
 }

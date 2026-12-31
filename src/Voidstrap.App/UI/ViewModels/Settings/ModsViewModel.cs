@@ -10,6 +10,7 @@ using Voidstrap.AppData;
 using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.AssetProxy;
+using Voidstrap.Integrations.Overlays;
 using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Settings.Pages;
 using Windows.Win32.Foundation;
@@ -65,6 +66,12 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     private int _crosshairThickness = 2;
 
+    private int _crosshairOutlineThickness = 1;
+
+    private int _crosshairOffsetX;
+
+    private int _crosshairOffsetY;
+
     private int _gap = 4;
 
     private double _cursorOpacity = 1.0;
@@ -76,10 +83,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     private bool _useImageCrosshair;
 
     private string _imageUrl = null!;
-
-    private readonly string _dir = Paths.UserData;
-
-    private readonly string _file;
 
     private CancellationTokenSource? _deathSoundConversionCts;
 
@@ -1249,10 +1252,8 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             if (App.Settings.Prop.Crosshair == value)
                 return;
-            App.Settings.Prop.Crosshair = value;
+            CrosshairPresetStore.Instance.SetEnabled(value);
             OnPropertyChanged(nameof(Crosshair));
-            App.Settings.SaveDeferred();
-            Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
         }
     }
 
@@ -1349,6 +1350,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         set
         {
             SetProperty(ref _cursorColorHex, value, nameof(CursorColorHex));
+            OnPropertyChanged(nameof(CursorColorPreview));
             ApplyCrosshairChange();
         }
     }
@@ -1359,8 +1361,24 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         set
         {
             SetProperty(ref _cursorOutlineColorHex, value, nameof(CursorOutlineColorHex));
+            OnPropertyChanged(nameof(CursorOutlineColorPreview));
             ApplyCrosshairChange();
         }
+    }
+
+    public System.Windows.Media.Brush CursorColorPreview =>
+        CreateColorPreview(CursorColorHex, CrosshairPresetData.DefaultFillColorHex);
+
+    public System.Windows.Media.Brush CursorOutlineColorPreview =>
+        CreateColorPreview(CursorOutlineColorHex, CrosshairPresetData.DefaultOutlineColorHex);
+
+    private static System.Windows.Media.Brush CreateColorPreview(string? value, string fallback)
+    {
+        SolidColorBrush brush = new(
+            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(CrosshairPresetData.NormalizeColorHex(value, fallback))
+        );
+        brush.Freeze();
+        return brush;
     }
 
     public int CursorSize
@@ -1379,6 +1397,48 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         set
         {
             SetProperty(ref _crosshairThickness, value, nameof(CrosshairThickness));
+            ApplyCrosshairChange();
+        }
+    }
+
+    public int CrosshairOutlineThickness
+    {
+        get { return _crosshairOutlineThickness; }
+        set
+        {
+            SetProperty(
+                ref _crosshairOutlineThickness,
+                Math.Clamp(value, 0, CrosshairPresetData.MaxOutlineThickness),
+                nameof(CrosshairOutlineThickness)
+            );
+            ApplyCrosshairChange();
+        }
+    }
+
+    public int CrosshairOffsetX
+    {
+        get { return _crosshairOffsetX; }
+        set
+        {
+            SetProperty(
+                ref _crosshairOffsetX,
+                Math.Clamp(value, -CrosshairPresetData.MaxOffset, CrosshairPresetData.MaxOffset),
+                nameof(CrosshairOffsetX)
+            );
+            ApplyCrosshairChange();
+        }
+    }
+
+    public int CrosshairOffsetY
+    {
+        get { return _crosshairOffsetY; }
+        set
+        {
+            SetProperty(
+                ref _crosshairOffsetY,
+                Math.Clamp(value, -CrosshairPresetData.MaxOffset, CrosshairPresetData.MaxOffset),
+                nameof(CrosshairOffsetY)
+            );
             ApplyCrosshairChange();
         }
     }
@@ -1986,11 +2046,11 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     public ModsViewModel()
     {
         global::Voidstrap.Bootstrapper.RepairModRootCase();
-        _file = Path.Combine(_dir, "crosshair.ini");
-        Paths.TryEnsureDirectory(_dir);
+        Paths.TryEnsureDirectory(Paths.UserData);
         try
         {
-            LoadIni();
+            CrosshairPresetStore.Instance.AdoptLegacyIniIfNeeded();
+            ReloadCrosshairFromSettings();
         }
         catch (Exception ex)
         {
@@ -2544,7 +2604,14 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     private void PickColor(bool main)
     {
-        var dlg = new Voidstrap.UI.Elements.Controls.RinColorPickerDialog();
+        string current = main ? CursorColorHex : CursorOutlineColorHex;
+        string fallback = main
+            ? CrosshairPresetData.DefaultFillColorHex
+            : CrosshairPresetData.DefaultOutlineColorHex;
+        string normalized = CrosshairPresetData.NormalizeColorHex(current, fallback);
+        System.Windows.Media.Color initial = (System.Windows.Media.Color)
+            System.Windows.Media.ColorConverter.ConvertFromString(normalized);
+        var dlg = new Voidstrap.UI.Elements.Controls.RinColorPickerDialog(initial, title: Strings.Ui_Mods_Colors);
         if (dlg.ShowOwnedDialog() == true)
         {
             string text = $"#{dlg.SelectedColor.R:X2}{dlg.SelectedColor.G:X2}{dlg.SelectedColor.B:X2}";
@@ -2764,11 +2831,78 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     private bool _loadingCrosshair;
 
+    private bool _applyingCrosshair;
+
+    internal bool IsApplyingCrosshair => _applyingCrosshair;
+
     private void ApplyCrosshairChange()
     {
-        if (_loadingCrosshair)
+        if (_loadingCrosshair || _applyingCrosshair)
             return;
-        SaveIni();
+        _applyingCrosshair = true;
+        try
+        {
+            CrosshairPresetStore.Instance.Update(current =>
+            {
+                CrosshairPresetData next = current.Copy();
+                next.ShapeIndex = (int)SelectedShape;
+                next.FillColorHex = CrosshairPresetData.NormalizeColorHex(CursorColorHex, current.FillColorHex);
+                next.OutlineColorHex = CrosshairPresetData.NormalizeColorHex(CursorOutlineColorHex, current.OutlineColorHex);
+                next.Size = CursorSize;
+                next.LineThickness = CrosshairThickness;
+                next.OutlineThickness = CrosshairOutlineThickness;
+                next.Gap = Gap;
+                next.Opacity = CursorOpacity;
+                next.ImagePath = ImageUrl ?? "";
+                next.OffsetX = CrosshairOffsetX;
+                next.OffsetY = CrosshairOffsetY;
+                return next;
+            });
+        }
+        finally
+        {
+            _applyingCrosshair = false;
+        }
+        UpdatePreview();
+    }
+
+    public void ReloadCrosshairFromSettings()
+    {
+        bool previousLoading = _loadingCrosshair;
+        _loadingCrosshair = true;
+        try
+        {
+            Voidstrap.Models.Persistable.AppSettings prop = App.Settings.Prop;
+            SelectedShape = (CrosshairShape)Math.Clamp(prop.CrosshairShapeIndex, 0, 3);
+            CursorColorHex = CrosshairPresetData.NormalizeColorHex(prop.CrosshairColorHex, CrosshairPresetData.DefaultFillColorHex);
+            CursorOutlineColorHex = CrosshairPresetData.NormalizeColorHex(
+                prop.CrosshairOutlineColorHex,
+                CrosshairPresetData.DefaultOutlineColorHex
+            );
+            CursorSize = Math.Clamp(prop.CrosshairSize, CrosshairPresetData.MinSize, CrosshairPresetData.MaxSize);
+            CrosshairThickness = Math.Clamp(
+                prop.CrosshairLineThickness,
+                CrosshairPresetData.MinLineThickness,
+                CrosshairPresetData.MaxLineThickness
+            );
+            CrosshairOutlineThickness = Math.Clamp(
+                prop.CrosshairOutlineThickness,
+                0,
+                CrosshairPresetData.MaxOutlineThickness
+            );
+            Gap = Math.Clamp(prop.CrosshairGap, 0, CrosshairPresetData.MaxGap);
+            CursorOpacity = Math.Clamp(prop.CrosshairOpacity, CrosshairPresetData.MinOpacity, CrosshairPresetData.MaxOpacity);
+            ImageUrl = prop.CrosshairImagePath ?? "";
+            OverlayLayoutSettings layout = prop.OverlayLayout ?? new OverlayLayoutSettings();
+            CrosshairOffsetX = layout.SafeCrosshairOffsetX;
+            CrosshairOffsetY = layout.SafeCrosshairOffsetY;
+            OnPropertyChanged(nameof(Crosshair));
+            OnPropertyChanged(nameof(CrosshairShortcutEnabled));
+        }
+        finally
+        {
+            _loadingCrosshair = previousLoading;
+        }
         UpdatePreview();
     }
 
@@ -2819,114 +2953,8 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             Gap,
             CrosshairThickness,
             CursorOpacity,
-            App.Settings.Prop.CrosshairOutlineThickness
+            CrosshairOutlineThickness
         );
-    }
-
-    private void MirrorCrosshairToSettings()
-    {
-        try
-        {
-            var prop = App.Settings.Prop;
-            prop.CrosshairShapeIndex = (int)SelectedShape;
-            prop.CrosshairImagePath = ImageUrl ?? "";
-            prop.CrosshairColorHex = CursorColorHex ?? "";
-            prop.CrosshairOutlineColorHex = CursorOutlineColorHex ?? "";
-            prop.CrosshairSize = CursorSize;
-            prop.CrosshairLineThickness = CrosshairThickness;
-            prop.CrosshairGap = Gap;
-            prop.CrosshairOpacity = CursorOpacity;
-            App.Settings.SaveDeferred();
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ModsViewModel::MirrorCrosshairToSettings", ex);
-        }
-    }
-
-    private void SaveIni()
-    {
-        MirrorCrosshairToSettings();
-        IniFile.Write(
-            _file,
-            new Dictionary<string, string>
-            {
-                ["Shape"] = SelectedShape.ToString(),
-                ["Color"] = CursorColorHex,
-                ["Outline"] = CursorOutlineColorHex,
-                ["Size"] = CursorSize.ToString(),
-                ["Thickness"] = CrosshairThickness.ToString(),
-                ["Gap"] = Gap.ToString(),
-                ["Opacity"] = CursorOpacity.ToString(),
-                ["ImageUrl"] = ImageUrl ?? "",
-            }
-        );
-        Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
-    }
-
-    private void LoadIni()
-    {
-        _loadingCrosshair = true;
-        try
-        {
-            LoadIniValues();
-        }
-        finally
-        {
-            _loadingCrosshair = false;
-        }
-        if (File.Exists(_file) && !CrosshairSettingsMatch())
-            MirrorCrosshairToSettings();
-        UpdatePreview();
-    }
-
-    private bool CrosshairSettingsMatch()
-    {
-        var prop = App.Settings.Prop;
-        return prop.CrosshairShapeIndex == (int)SelectedShape
-            && string.Equals(prop.CrosshairImagePath, ImageUrl ?? "", StringComparison.Ordinal)
-            && string.Equals(prop.CrosshairColorHex, CursorColorHex ?? "", StringComparison.Ordinal)
-            && string.Equals(prop.CrosshairOutlineColorHex, CursorOutlineColorHex ?? "", StringComparison.Ordinal)
-            && prop.CrosshairSize == CursorSize
-            && prop.CrosshairLineThickness == CrosshairThickness
-            && prop.CrosshairGap == Gap
-            && prop.CrosshairOpacity.Equals(CursorOpacity);
-    }
-
-    private void LoadIniValues()
-    {
-        if (File.Exists(_file))
-        {
-            Dictionary<string, string> dictionary = IniFile.Read(_file);
-            if (!Enum.TryParse<CrosshairShape>(dictionary.GetValueOrDefault("Shape", "Cross"), ignoreCase: true, out var result))
-            {
-                result = CrosshairShape.Cross;
-            }
-            SelectedShape = result;
-            CursorColorHex = dictionary.GetValueOrDefault("Color", "#00FF00");
-            CursorOutlineColorHex = dictionary.GetValueOrDefault("Outline", "#000000");
-            if (!int.TryParse(dictionary.GetValueOrDefault("Size", "20"), out var result2))
-            {
-                result2 = 20;
-            }
-            CursorSize = result2;
-            if (!int.TryParse(dictionary.GetValueOrDefault("Thickness", "2"), out var result3))
-            {
-                result3 = 2;
-            }
-            CrosshairThickness = result3;
-            if (!int.TryParse(dictionary.GetValueOrDefault("Gap", "4"), out var result4))
-            {
-                result4 = 4;
-            }
-            Gap = result4;
-            if (!double.TryParse(dictionary.GetValueOrDefault("Opacity", "1.0"), out var result5))
-            {
-                result5 = 1.0;
-            }
-            CursorOpacity = result5;
-            ImageUrl = dictionary.GetValueOrDefault("ImageUrl", "");
-        }
     }
 
     private static void OpenFolder(string dir)

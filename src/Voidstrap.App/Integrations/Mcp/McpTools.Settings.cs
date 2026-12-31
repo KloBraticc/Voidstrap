@@ -17,6 +17,7 @@ using System.Windows;
 using System.Windows.Threading;
 using Voidstrap.Enums;
 using Voidstrap.Integrations.Keystrokes;
+using Voidstrap.Integrations.Overlays;
 using Voidstrap.Models.Persistable;
 using Voidstrap.UI.Elements.Editor;
 using Voidstrap.UI.Elements.Settings;
@@ -117,6 +118,8 @@ public static partial class McpTools
         var updated = new List<string>();
         var errors = new List<string>();
         bool keystrokeChanged = false;
+        bool crosshairChanged = false;
+        bool crosshairPresetsChanged = false;
         bool dryRun = McpArgs.Flag(args, "dryRun", false);
         var previousSettings = new List<(PropertyInfo Property, object? Value)>();
         var previousGlobal = new List<(string Name, string? Value, bool Preset)>();
@@ -164,6 +167,10 @@ public static partial class McpTools
                     updated.Add($"{prop.Name} = {kv.Value?.ToJsonString() ?? "null"}");
                     if (prop.Name.StartsWith("Keystrokes", StringComparison.OrdinalIgnoreCase))
                         keystrokeChanged = true;
+                    if (string.Equals(prop.Name, nameof(AppSettings.CrosshairPresets), StringComparison.Ordinal))
+                        crosshairPresetsChanged = true;
+                    else if (prop.Name.StartsWith("Crosshair", StringComparison.Ordinal))
+                        crosshairChanged = true;
                 }
                 catch (Exception ex)
                 {
@@ -173,6 +180,10 @@ public static partial class McpTools
 
             if (!dryRun)
                 App.Settings.Save();
+            if (crosshairChanged)
+                CrosshairPresetStore.Instance.NotifyExternalChange();
+            if (crosshairPresetsChanged)
+                CrosshairPresetStore.Instance.NotifyPresetsChanged();
         }
 
         if (gbsNode != null && gbsNode.Count > 0)
@@ -239,6 +250,8 @@ public static partial class McpTools
                     if (previousGlobal.Count > 0)
                         App.GlobalSettings.Save();
                     KeystrokeThemeManager.NotifyThemeChanged();
+                    CrosshairPresetStore.Instance.NotifyExternalChange();
+                    CrosshairPresetStore.Instance.NotifyPresetsChanged();
                     Application.Current?.Windows.OfType<MainWindow>().FirstOrDefault()?.RefreshCurrentPage();
                 }
             );
