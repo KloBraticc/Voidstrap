@@ -1,32 +1,8 @@
 using System.Windows;
 using System.Windows.Shell;
-using Microsoft.VisualBasic.Devices;
 using Microsoft.Win32;
-using Voidstrap.Core;
-using Voidstrap.Integrations;
-using Voidstrap.Integrations.AssetProxy;
-using Voidstrap.Platform.Linux;
-using Voidstrap.Platform.MacOS;
-using Voidstrap.RobloxInterfaces;
 using Voidstrap.UI.Elements.Bootstrapper.Base;
-using Voidstrap.UI.Elements.Settings;
-using Voidstrap.UI.Elements.Settings.Pages;
-using ICSharpCode.SharpZipLib.Core;
 using ICSharpCode.SharpZipLib.Zip;
-using System.Buffers;
-using System.Collections.Concurrent;
-using System.ComponentModel;
-using System.IO.Compression;
-using System.Net.Http.Headers;
-using System.Net.Sockets;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Security.Principal;
-using System.Windows.Forms;
-using System.Windows.Threading;
-using Voidstrap.AppData;
-using Voidstrap.Platform;
 
 namespace Voidstrap;
 

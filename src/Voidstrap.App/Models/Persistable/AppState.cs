@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Voidstrap.Models.Persistable;
 
 public class AppState

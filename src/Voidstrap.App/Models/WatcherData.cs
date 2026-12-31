@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Voidstrap.Models;
 
 internal sealed class WatcherData

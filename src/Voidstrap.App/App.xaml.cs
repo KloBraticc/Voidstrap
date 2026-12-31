@@ -1,33 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Reflection;
 using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using DiscordRPC;
-using Voidstrap.Enums;
-using Voidstrap.Extensions;
-using Voidstrap.Integrations;
 using Voidstrap.Integrations.AssetProxy;
-using Voidstrap.Models.APIs.GitHub;
-using Voidstrap.Models.Attributes;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Models.SettingTasks.Base;
-using Voidstrap.UI;
 using Voidstrap.UI.ViewModels.ContextMenu;
-using Voidstrap.Utility;
-using ParameterExpression = System.Linq.Expressions.ParameterExpression;
 
 namespace Voidstrap;
 
