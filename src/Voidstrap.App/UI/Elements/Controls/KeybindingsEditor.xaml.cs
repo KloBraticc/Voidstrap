@@ -4,6 +4,7 @@ using System.Windows.Input;
 using Voidstrap.Core.Search;
 using Voidstrap.Integrations.Clipper;
 using Voidstrap.UI.Elements.ContextMenu;
+using Voidstrap.UI.Elements.Overlay;
 
 namespace Voidstrap.UI.Elements.Controls;
 
@@ -43,6 +44,7 @@ public partial class KeybindingsEditor : UserControl
             new("Ui.OverlayStudio.LayerDock",
             [
                 new(DockId, "SessionKeybindings.ToggleSessionDock", DockDefault, App.Settings.Prop.SessionDockShortcut ?? DockDefault),
+                Catalog(SessionDock.SearchCommand, "ContextMenu.GameBrowser.Search"),
                 Catalog("Chat with friends", "SessionKeybindings.OpenChat"),
                 Catalog("Server browser", "SessionKeybindings.OpenServerBrowser"),
                 Catalog("Games", "SessionKeybindings.OpenGames"),

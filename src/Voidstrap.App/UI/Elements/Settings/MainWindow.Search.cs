@@ -87,7 +87,7 @@ public partial class MainWindow
         CloseCommandPalette();
         try
         {
-            entry.Open(this);
+            entry.Open?.Invoke(this);
         }
         catch (Exception ex)
         {

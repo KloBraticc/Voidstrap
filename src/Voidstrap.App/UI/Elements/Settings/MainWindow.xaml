@@ -1201,7 +1201,7 @@
         <Border.RenderTransform>
           <ScaleTransform x:Name="CommandPalettePanelScale" ScaleX="1" ScaleY="1" />
         </Border.RenderTransform>
-        <search:SearchPalette x:Name="CommandPalette" />
+        <search:SearchPalette x:Name="CommandPalette" Height="557" />
       </Border>
       <Border x:Name="NotificationsPanel" Style="{StaticResource RinDialogPanelStyle}" Width="440">
         <Border.RenderTransform>

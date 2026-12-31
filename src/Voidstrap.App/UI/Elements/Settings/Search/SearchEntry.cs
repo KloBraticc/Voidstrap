@@ -1,10 +1,12 @@
 using Voidstrap.Core.Search;
+using Voidstrap.UI.Elements.Overlay;
 using Wpf.Ui.Common;
 
 namespace Voidstrap.UI.Elements.Settings.Search;
 
 internal enum SearchGroup
 {
+    Dock,
     Pages,
     Settings,
     Actions,
@@ -15,8 +17,10 @@ internal enum SearchGroup
     Users,
 }
 
-internal sealed record SearchEntry(string Id, SearchGroup Group, string Title, SymbolRegular Icon, Action<MainWindow> Open)
+internal sealed record SearchEntry(string Id, SearchGroup Group, string Title, SymbolRegular Icon, Action<MainWindow>? Open = null)
 {
+    public Action<SessionDock>? OpenInDock { get; init; }
+
     public string Place { get; init; } = "";
 
     public string Detail { get; init; } = "";

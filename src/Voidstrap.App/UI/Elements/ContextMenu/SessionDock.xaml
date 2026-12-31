@@ -512,6 +512,9 @@
         <Rectangle x:Name="GameDivider" Grid.Column="5" Style="{StaticResource DockDivider}" HorizontalAlignment="Left" />
 
         <StackPanel x:Name="ActionButtons" Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,6,0">
+          <ui:Button ToolTip="{resources:Loc ContextMenu_GameBrowser_Search}" Tag="search" Click="OnAction" Style="{StaticResource DockIcon}">
+            <TextBlock Text="&#xE721;" Style="{StaticResource DockGlyph}" />
+          </ui:Button>
           <ui:Button ToolTip="{resources:Loc Ui_Session_ChatWithFriends}" Tag="chat" Click="OnAction" Style="{StaticResource DockIcon}">
             <TextBlock Text="&#xE8BD;" Style="{StaticResource DockGlyph}" />
           </ui:Button>

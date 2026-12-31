@@ -132,6 +132,7 @@ public partial class SessionDock : Window
         ["server"] = "details",
         ["notifications"] = "adjustments",
         ["layout"] = "layout",
+        [SearchKey] = SearchKey,
         ["browser"] = "browser",
         ["games"] = "games",
         ["chat"] = "chat",
@@ -298,6 +299,10 @@ public partial class SessionDock : Window
     {
         switch (command)
         {
+            case SearchCommand:
+                OpenForCatalogAction();
+                OpenAction(SearchKey);
+                break;
             case "Chat with friends": OpenAction("chat"); break;
             case "Server browser": OpenAction("browser"); break;
             case "Games": OpenAction("games"); break;
@@ -706,6 +711,8 @@ public partial class SessionDock : Window
                 panel.Close();
             else if (panel.IsPinned || keepPanels || !panel.IsRequested || panel.KeepsRunning)
                 panel.SetInteractive(false);
+            else if (panel.PanelKey == SearchKey)
+                panel.HideForSession();
             else
                 panel.Close();
         }
@@ -850,49 +857,40 @@ public partial class SessionDock : Window
                 _actionTooltipText[element] = baseText;
             }
 
-            string? shortcut = null;
-            if (action == "close")
-            {
-                shortcut = Voidstrap.UI.Elements.ContextMenu.MenuContainer.ShortcutText;
-            }
-            else if (App.Settings.Prop.SessionKeybindings is { } bindings)
-            {
-                string? command = action switch
-                {
-                    "chat" => "Chat with friends",
-                    "browser" => "Server browser",
-                    "games" => "Games",
-                    "history" => "Game history",
-                    "music" => "Music",
-                    "details" => "Server details",
-                    "reviews" => "Community reviews",
-                    "web" => "Browser",
-                    "invite" => "Copy invite",
-                    "quick:location" => "Server location",
-                    "quick:clock" => "Clock",
-                    "quick:crosshair" => "Crosshair",
-                    "quick:keystrokes" => "Keystrokes",
-                    "quick:music" => "Music island",
-                    _ => null,
-                };
-                if (command != null && bindings.TryGetValue(command, out OverlayShortcut? catalogShortcut) && catalogShortcut.IsSet)
-                    shortcut = catalogShortcut.Describe();
-            }
-
-            OverlayShortcut clipAction = ClipperService.ClipMode ? ClipperService.SaveShortcut : ClipperService.RecordShortcut;
-            if (action == "clips" && ClipperService.Enabled && clipAction.IsSet)
-            {
-                shortcut = clipAction.Describe();
-            }
-            else if (action == "quick:crosshair" && App.Settings.Prop.CrosshairShortcutEnabled)
-            {
-                OverlayShortcut? crosshair = App.Settings.Prop.CrosshairShortcut;
-                if (crosshair?.IsSet == true)
-                    shortcut = crosshair.Describe();
-            }
-
+            string? shortcut = ShortcutOf(action);
             element.ToolTip = shortcut == null ? baseText : baseText + ", " + shortcut;
         }
+    }
+
+    internal static string? ShortcutOf(string action)
+    {
+        if (action == "close")
+            return Voidstrap.UI.Elements.ContextMenu.MenuContainer.ShortcutText;
+        OverlayShortcut clip = ClipperService.ClipMode ? ClipperService.SaveShortcut : ClipperService.RecordShortcut;
+        if (action == "clips" && ClipperService.Enabled && clip.IsSet)
+            return clip.Describe();
+        if (action == "quick:crosshair" && App.Settings.Prop.CrosshairShortcutEnabled && App.Settings.Prop.CrosshairShortcut is { IsSet: true } crosshair)
+            return crosshair.Describe();
+        string command = action switch
+        {
+            SearchKey => SearchCommand,
+            "chat" => "Chat with friends",
+            "browser" => "Server browser",
+            "games" => "Games",
+            "history" => "Game history",
+            "music" => "Music",
+            "details" => "Server details",
+            "reviews" => "Community reviews",
+            "web" => "Browser",
+            "invite" => "Copy invite",
+            "quick:location" => "Server location",
+            "quick:clock" => "Clock",
+            "quick:crosshair" => "Crosshair",
+            "quick:keystrokes" => "Keystrokes",
+            "quick:music" => "Music island",
+            _ => action,
+        };
+        return App.Settings.Prop.SessionKeybindings?.GetValueOrDefault(command) is { IsSet: true } shortcut ? shortcut.Describe() : null;
     }
 
     private void Toggle()
@@ -2915,6 +2913,8 @@ public partial class SessionDock : Window
         {
             if (action == "web")
                 open.HideForSession();
+            else if (action == SearchKey)
+                CloseSearch();
             else
                 open.CloseFromDock();
             return;

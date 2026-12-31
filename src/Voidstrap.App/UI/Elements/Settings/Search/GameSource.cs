@@ -28,14 +28,16 @@ internal static class GameSource
         new("Game." + game.PlaceId.ToString(CultureInfo.InvariantCulture), SearchGroup.Games, game.Name, SymbolRegular.Games24, _ => Launch(game.PlaceId))
         {
             Place = game.Creator,
+            OpenInDock = dock => dock.JoinGame(game.PlaceId),
             Detail = game.Players > 0 ? string.Format(Strings.Ui_Main_PalettePlaying, game.Players) : "",
             ImageUrl = icon,
         };
 
-    private static SearchEntry Describe(long placeId, string? name, string? creator, string? icon, SearchContext context) =>
+    public static SearchEntry Describe(long placeId, string? name, string? creator, string? icon, SearchContext context) =>
         new("Game." + placeId.ToString(CultureInfo.InvariantCulture), SearchGroup.Games, name ?? "", SymbolRegular.Games24, _ => Launch(placeId))
         {
             Place = creator ?? "",
+            OpenInDock = dock => dock.JoinGame(placeId),
             Detail = context.Text.Show("Ui_Pages_Library"),
             ImageUrl = string.IsNullOrEmpty(icon) ? null : icon,
             Boost = GameBoost,

@@ -31,6 +31,7 @@ public static partial class SettingsCatalog
 	private const string ResourcePrefix = "Catalog/Pages/";
 	private const string OwnNamespacePrefix = "clr-namespace:Voidstrap.";
 	private const string SharedCaptionPrefix = "Common_";
+	private const string OverlayStudio = "SessionOverlayLayoutEditor";
 
 	private static readonly HashSet<string> IgnoredElements = new(StringComparer.Ordinal)
 	{
@@ -55,6 +56,22 @@ public static partial class SettingsCatalog
 
 	public static IReadOnlyList<SettingsCatalogEntry> Load()
 	{
+		Dictionary<string, XElement> documents = ReadDocuments();
+		return documents.Values
+			.Where(static root => root.Name.LocalName.EndsWith("Page", StringComparison.Ordinal))
+			.Distinct()
+			.SelectMany(root => new PageReader(ClassOf(root), documents).Read(root))
+			.ToArray();
+	}
+
+	public static IReadOnlyList<SettingsCatalogEntry> LoadOverlayStudio()
+	{
+		Dictionary<string, XElement> documents = ReadDocuments();
+		return new StudioReader(documents).Read(documents[OverlayStudio]);
+	}
+
+	private static Dictionary<string, XElement> ReadDocuments()
+	{
 		Dictionary<string, XElement> documents = new(StringComparer.Ordinal);
 		foreach (string name in typeof(SettingsCatalog).Assembly.GetManifestResourceNames().Order(StringComparer.Ordinal))
 		{
@@ -66,11 +83,7 @@ public static partial class SettingsCatalog
 			documents[className] = root;
 			documents[name[ResourcePrefix.Length..]] = root;
 		}
-		return documents.Values
-			.Where(static root => root.Name.LocalName.EndsWith("Page", StringComparison.Ordinal))
-			.Distinct()
-			.SelectMany(root => new PageReader(ClassOf(root), documents).Read(root))
-			.ToArray();
+		return documents;
 	}
 
 	internal static string ReadResource(string name)
@@ -95,6 +108,31 @@ public static partial class SettingsCatalog
 
 	[GeneratedRegex(@"PlatformFeatureVisibility\.(?<member>\w+)", RegexOptions.CultureInvariant)]
 	private static partial Regex PlatformPattern { get; }
+
+	private static XElement? HostedBy(XElement element, IReadOnlyDictionary<string, XElement> documents)
+	{
+		string type = element.Name.LocalName;
+		bool isOwnControl = element.Name.NamespaceName.StartsWith(OwnNamespacePrefix, StringComparison.Ordinal);
+		return documents.GetValueOrDefault(type == "Frame" ? ReadAttribute(element, "Source") : isOwnControl ? type : string.Empty);
+	}
+
+	private static CatalogText[] ReadChoices(XElement element, CatalogText[] labels) =>
+		element.Descendants()
+			.Where(static child => child.Name.LocalName is "ComboBoxItem" or "CheckBox" or "RadioButton" or "MenuItem" or "ToggleSwitch" || child.Name.LocalName.EndsWith("Button", StringComparison.Ordinal))
+			.Where(static child => !child.Ancestors().Any(static ancestor => IgnoredElements.Contains(ancestor.Name.LocalName)))
+			.SelectMany(static child => new[] { "Content", "Header", "Text" }.Select(name => CatalogText.Read(ReadAttribute(child, name))))
+			.Where(text => !text.IsEmpty && !text.Key.StartsWith(SharedCaptionPrefix, StringComparison.Ordinal) && !labels.Contains(text))
+			.Distinct()
+			.ToArray();
+
+	private static string[] ReadBindings(XElement element) =>
+		element.DescendantsAndSelf()
+			.Attributes()
+			.Select(static attribute => BindingPattern.Match(attribute.Value))
+			.Where(static match => match.Success)
+			.Select(static match => match.Groups["path"].Value)
+			.Distinct(StringComparer.Ordinal)
+			.ToArray();
 
 	private sealed record Scope(string Source, CatalogText[] Containers, string[] Platforms, bool IsConditional, bool IsSetting);
 
@@ -142,19 +180,12 @@ public static partial class SettingsCatalog
 				default:
 					if (type.EndsWith("Button", StringComparison.Ordinal) && type != "RadioButton")
 						AddButton(element, scope);
-					else if (HostedBy(element) is XElement hosted)
+					else if (HostedBy(element, documents) is XElement hosted)
 						ReadChildren(hosted, type == "Frame" ? scope with { Source = ClassOf(hosted) } : scope);
 					else
 						ReadChildren(element, scope);
 					break;
 			}
-		}
-
-		private XElement? HostedBy(XElement element)
-		{
-			string type = element.Name.LocalName;
-			bool isOwnControl = element.Name.NamespaceName.StartsWith(OwnNamespacePrefix, StringComparison.Ordinal);
-			return documents.GetValueOrDefault(type == "Frame" ? ReadAttribute(element, "Source") : isOwnControl ? type : string.Empty);
 		}
 
 		private void ReadSection(XElement element, string type, Scope scope)
@@ -222,23 +253,89 @@ public static partial class SettingsCatalog
 				.Take(2)
 				.ToArray();
 		}
+	}
 
-		private static CatalogText[] ReadChoices(XElement element, CatalogText[] labels) =>
-			element.Descendants()
-				.Where(static child => child.Name.LocalName is "ComboBoxItem" or "CheckBox" or "RadioButton" or "MenuItem" or "ToggleSwitch" || child.Name.LocalName.EndsWith("Button", StringComparison.Ordinal))
-				.Where(static child => !child.Ancestors().Any(static ancestor => IgnoredElements.Contains(ancestor.Name.LocalName)))
-				.SelectMany(static child => new[] { "Content", "Header", "Text" }.Select(name => CatalogText.Read(ReadAttribute(child, name))))
-				.Where(text => !text.IsEmpty && !text.Key.StartsWith(SharedCaptionPrefix, StringComparison.Ordinal) && !labels.Contains(text))
-				.Distinct()
-				.ToArray();
+	private sealed class StudioReader(IReadOnlyDictionary<string, XElement> documents)
+	{
+		private const string TabSuffix = "Inspector";
 
-		private static string[] ReadBindings(XElement element) =>
-			element.DescendantsAndSelf()
-				.Attributes()
-				.Select(static attribute => BindingPattern.Match(attribute.Value))
-				.Where(static match => match.Success)
-				.Select(static match => match.Groups["path"].Value)
-				.Distinct(StringComparer.Ordinal)
-				.ToArray();
+		private readonly List<SettingsCatalogEntry> _entries = [];
+		private readonly Dictionary<(string Tab, CatalogText Text), List<XElement>> _rows = [];
+		private CatalogText _section;
+
+		public List<SettingsCatalogEntry> Read(XElement root)
+		{
+			foreach (XElement tab in root.Descendants().Where(static element => ReadAttribute(element, "Name").EndsWith(TabSuffix, StringComparison.Ordinal)))
+			{
+				_section = default;
+				ReadChildren(tab, ReadAttribute(tab, "Name")[..^TabSuffix.Length], [], false);
+			}
+			return _entries;
+		}
+
+		private void ReadChildren(XElement element, string tab, string[] platforms, bool isHidden)
+		{
+			foreach (XElement child in element.Elements())
+				ReadElement(child, tab, platforms, isHidden);
+		}
+
+		private void ReadElement(XElement element, string tab, string[] platforms, bool isHidden)
+		{
+			string type = element.Name.LocalName;
+			if (IgnoredElements.Contains(type) || type.EndsWith(".Resources", StringComparison.Ordinal))
+				return;
+			string visibility = ReadAttribute(element, "Visibility");
+			isHidden |= visibility is "Collapsed" or "Hidden";
+			if (PlatformPattern.Match(visibility) is { Success: true } platform)
+				platforms = [.. platforms, platform.Groups["member"].Value];
+			CountTexts(element, tab);
+			if (type == "TextBlock")
+				AddText(element, tab, platforms, isHidden);
+			ReadChildren(HostedBy(element, documents) ?? element, tab, platforms, isHidden);
+		}
+
+		private void CountTexts(XElement element, string tab)
+		{
+			if (RowOf(element) is not { } row)
+				return;
+			foreach (CatalogText text in element.Attributes().Select(static attribute => CatalogText.Read(attribute.Value)).Where(static text => text.Key.Length > 0))
+			{
+				if (!_rows.TryGetValue((tab, text), out List<XElement>? rows))
+					_rows[(tab, text)] = rows = [];
+				if (!rows.Contains(row))
+					rows.Add(row);
+			}
+		}
+
+		private void AddText(XElement element, string tab, string[] platforms, bool isHidden)
+		{
+			CatalogText title = CatalogText.Read(ReadAttribute(element, "Text"));
+			if (title.Key.Length == 0)
+				return;
+			if (IsStyled(element, "Section"))
+				_section = title;
+			bool isGroup = element.Parent?.Elements().First() == element && element.Ancestors().Take(2).Any(static parent => parent.Name.LocalName.EndsWith(".Header", StringComparison.Ordinal));
+			if (isHidden || !isGroup && !IsStyled(element, "Label") || RowOf(element) is not { } row)
+				return;
+			XElement input = element.Ancestors().First(static parent => parent.Name.LocalName is "Grid" or "Border" or "CardExpander");
+			_entries.Add(new SettingsCatalogEntry(
+				string.Join('.', OverlayStudio, tab, title.Key) + "#" + (_rows[(tab, title)].IndexOf(row) + 1),
+				OverlayStudio,
+				tab,
+				isGroup ? SettingsCatalogKind.Section : SettingsCatalogKind.Setting,
+				row.Name.LocalName,
+				string.Empty,
+				title,
+				CatalogText.Read(element.ElementsAfterSelf().Where(sibling => isGroup || IsStyled(sibling, "Hint")).Select(static hint => ReadAttribute(hint, "Text")).FirstOrDefault() ?? string.Empty),
+				_section.IsEmpty ? [] : [_section],
+				isGroup ? [] : ReadChoices(input, [title]),
+				isGroup ? [] : ReadBindings(input),
+				platforms));
+		}
+
+		private static XElement? RowOf(XElement element) =>
+			element.Ancestors().FirstOrDefault(static parent => parent.Name.LocalName is "Border" or "CardExpander");
+
+		private static bool IsStyled(XElement element, string style) => ReadAttribute(element, "Style") == "{StaticResource " + style + "}";
 	}
 }

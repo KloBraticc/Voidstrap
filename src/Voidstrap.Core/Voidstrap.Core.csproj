@@ -16,5 +16,6 @@
 		<EmbeddedResource Include="Search\SearchWords.json" LogicalName="Search/SearchWords.json" />
 		<EmbeddedResource Include="..\Voidstrap.App\UI\Elements\Settings\Pages\*.xaml" LogicalName="Catalog/Pages/%(Filename)%(Extension)" Visible="false" />
 		<EmbeddedResource Include="..\Voidstrap.App\UI\Elements\Controls\*.xaml" LogicalName="Catalog/Pages/%(Filename)%(Extension)" Visible="false" />
+		<EmbeddedResource Include="..\Voidstrap.App\UI\Elements\ContextMenu\SessionOverlayLayoutEditor.xaml" LogicalName="Catalog/Pages/%(Filename)%(Extension)" Visible="false" />
 	</ItemGroup>
 </Project>
