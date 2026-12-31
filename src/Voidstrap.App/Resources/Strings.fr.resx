@@ -3042,6 +3042,15 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Activé + Illimité</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Images visées</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Combien d'images par seconde atteindre.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Fréquence de rafraîchissement de l'écran</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Afficher les images générées</value>
   </data>

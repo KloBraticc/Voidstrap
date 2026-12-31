@@ -2896,6 +2896,15 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Kveikt + Ótakmarkað</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Rammamarkmið</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Hversu mörgum römmum á sekúndu á að ná.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Endurnýjunartíðni skjásins</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Sýna mynda ramma</value>
   </data>

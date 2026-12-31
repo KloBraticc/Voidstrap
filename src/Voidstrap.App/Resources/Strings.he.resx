@@ -2896,6 +2896,15 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>פועל + ללא הגבלה</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>יעד מסגרות</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>כמה מסגרות בשנייה להשיג.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>קצב הרענון של המסך</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>הצג מסגרות שנוצרו</value>
   </data>

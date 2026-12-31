@@ -3148,6 +3148,15 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Įjungta + Neribota</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Kadrų tikslas</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Kiek kadrų per sekundę siekti.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ekrano atnaujinimo dažnis</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Rodyti sugeneruotus kadrus</value>
   </data>

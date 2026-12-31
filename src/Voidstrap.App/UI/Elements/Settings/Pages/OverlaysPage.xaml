@@ -298,17 +298,42 @@
                 </ComboBox>
               </Grid>
             </HeaderedContentControl.Header>
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center">
-                <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Mods_ShowGeneratedFrames}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_DisplaysHowManyFramesAreBeing}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
-              </StackPanel>
-              <ui:ToggleSwitch Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_ShowGeneratedFrames}" IsChecked="{Binding FrameGenOverlayShow, Mode=TwoWay}" />
-            </Grid>
+            <StackPanel>
+              <Grid Margin="0,0,0,16" Visibility="{Binding FrameGenTargetOpen, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Mods_FrameGeneration_Target}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_FrameGeneration_Target_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" Margin="12,0,0,0" Padding="10,5,10,5" MinWidth="140" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_FrameGeneration_Target}" SelectedIndex="{Binding FrameGenTargetIndex, Mode=TwoWay}">
+                  <ComboBoxItem Content="{resources:Loc Ui_Mods_FrameGeneration_Target_Screen}" />
+                  <ComboBoxItem Content="2x" />
+                  <ComboBoxItem Content="3x" />
+                  <ComboBoxItem Content="4x" />
+                  <ComboBoxItem Content="60 FPS" />
+                  <ComboBoxItem Content="90 FPS" />
+                  <ComboBoxItem Content="120 FPS" />
+                  <ComboBoxItem Content="144 FPS" />
+                  <ComboBoxItem Content="165 FPS" />
+                  <ComboBoxItem Content="180 FPS" />
+                  <ComboBoxItem Content="240 FPS" />
+                </ComboBox>
+              </Grid>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Mods_ShowGeneratedFrames}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_DisplaysHowManyFramesAreBeing}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ui:ToggleSwitch Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_ShowGeneratedFrames}" IsChecked="{Binding FrameGenOverlayShow, Mode=TwoWay}" />
+              </Grid>
+            </StackPanel>
           </ui:CardExpander>
           <ui:CardExpander Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding FrameWarpEnabled, Mode=OneWay}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <HeaderedContentControl.Header>

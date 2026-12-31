@@ -2896,6 +2896,15 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ഓൺ + പരിധിയില്ലാത്തത്</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ഫ്രെയിം ലക്ഷ്യം</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>സെക്കൻഡിൽ എത്ര ഫ്രെയിമുകൾ ലക്ഷ്യമിടണം.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>സ്ക്രീൻ റിഫ്രഷ് നിരക്ക്</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>സൃഷ്ടിച്ച ഫ്രെയിമുകൾ കാണിക്കുക</value>
   </data>

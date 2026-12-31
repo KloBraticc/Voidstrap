@@ -2896,6 +2896,15 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>چالو + لامحدود</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>فریم کا ہدف</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>فی سیکنڈ کتنے فریم کا ہدف رکھنا ہے۔</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>اسکرین ریفریش ریٹ</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تیار کردہ فریم دکھائیں۔</value>
   </data>

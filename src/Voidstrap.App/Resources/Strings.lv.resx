@@ -2896,6 +2896,15 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Ieslēgts + Neierobežots</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Kadru mērķis</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Cik kadru sekundē sasniegt.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ekrāna atsvaidzes intensitāte</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Rādīt ģenerētos kadrus</value>
   </data>

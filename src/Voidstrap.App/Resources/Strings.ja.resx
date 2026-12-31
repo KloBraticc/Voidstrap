@@ -3121,6 +3121,15 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>オン + 無制限</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>目標フレーム数</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>1 秒あたりに目指すフレーム数です。</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>画面のリフレッシュレート</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>生成フレームを表示</value>
   </data>

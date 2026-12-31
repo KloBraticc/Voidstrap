@@ -2896,6 +2896,15 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>បើក + គ្មានដែនកំណត់</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>គោលដៅស៊ុម</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>ចំនួនស៊ុមក្នុងមួយវិនាទីដែលចង់បាន។</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>អត្រាធ្វើឱ្យអេក្រង់ស្រស់</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>បង្ហាញស៊ុមដែលបានបង្កើត</value>
   </data>

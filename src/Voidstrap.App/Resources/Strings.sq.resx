@@ -2896,6 +2896,15 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Aktiv + I pakufizuar</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Synimi i kornizave</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Sa korniza në sekondë duhen arritur.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Shpejtësia e rifreskimit të ekranit</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Shfaq kornizat e krijuara</value>
   </data>

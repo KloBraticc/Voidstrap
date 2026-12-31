@@ -3079,6 +3079,15 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Nyala + Tak terbatas</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Target frame</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Berapa frame per detik yang ingin dicapai.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Kecepatan refresh layar</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Tampilkan frame buatan</value>
   </data>

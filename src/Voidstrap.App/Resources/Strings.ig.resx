@@ -2896,6 +2896,15 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Gbanye + Enweghị oke</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Ebumnuche okpokolo agba</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Okpokolo agba ole kwa nkeji a ga-achọ iru.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ọnụego ume ọhụrụ ihuenyo</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Gosi okpokolo agba emepụtara</value>
   </data>

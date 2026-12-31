@@ -3142,6 +3142,15 @@
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>تشغيل + غير محدود</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>هدف الإطارات</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>عدد الإطارات في الثانية المطلوب الوصول إليه.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>معدل تحديث الشاشة</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>إظهار الإطارات المولّدة</value>
   </data>

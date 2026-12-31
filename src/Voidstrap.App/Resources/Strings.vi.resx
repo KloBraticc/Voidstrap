@@ -3118,6 +3118,15 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Bật + Không giới hạn</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Mục tiêu khung hình</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Số khung hình mỗi giây cần đạt.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Tần số quét của màn hình</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Hiển thị khung hình được tạo</value>
   </data>

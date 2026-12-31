@@ -2896,6 +2896,15 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Aktibatuta + Mugagabea</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Fotogramen helburua</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Zenbat fotograma segundoko lortu nahi diren.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Pantailaren freskatze maiztasuna</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Erakutsi sortutako fotogramak</value>
   </data>

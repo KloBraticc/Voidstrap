@@ -3103,6 +3103,15 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Pornit + Nelimitat</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Țintă de cadre</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Câte cadre pe secundă trebuie atinse.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Rata de reîmprospătare a ecranului</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Afișează cadrele generate</value>
   </data>

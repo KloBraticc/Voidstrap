@@ -2896,6 +2896,15 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Yoqilgan + Cheksiz</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Kadr maqsadi</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Soniyasiga nechta freymga erishish kerak.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ekranning yangilanish tezligi</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaratilgan ramkalarni ko'rsatish</value>
   </data>

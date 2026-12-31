@@ -2896,6 +2896,15 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Açyk + Çäksiz</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Çarçuwa maksady</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Sekuntda näçe çarçuwa ýetmeli.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ekranyň täzelenme ýygylygy</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Döredilen çarçuwalary görkeziň</value>
   </data>

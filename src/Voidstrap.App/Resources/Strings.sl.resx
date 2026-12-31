@@ -2896,6 +2896,15 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Vklopljeno + Neomejeno</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Ciljno število okvirjev</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Koliko okvirjev na sekundo doseči.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Hitrost osveževanja zaslona</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Prikaži ustvarjene okvirje</value>
   </data>

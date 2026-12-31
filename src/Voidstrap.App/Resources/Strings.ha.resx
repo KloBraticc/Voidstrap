@@ -2896,6 +2896,15 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Kunna + Mara iyaka</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Burin firam</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Firam nawa a kowace daƙiƙa ake so a kai.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Saurin sabuntawar allo</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Nuna firam ɗin da aka ƙirƙira</value>
   </data>

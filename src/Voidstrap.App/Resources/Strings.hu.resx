@@ -3118,6 +3118,15 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Be + Korlátlan</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Képkockacél</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Hány képkocka legyen másodpercenként.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>A képernyő frissítési gyakorisága</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Generált képkockák megjelenítése</value>
   </data>

@@ -2896,6 +2896,15 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Uključeno + Neograničeno</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Ciljni broj okvira</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Koliko okvira u sekundi treba postići.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Brzina osvježavanja ekrana</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Prikaži generirane okvire</value>
   </data>

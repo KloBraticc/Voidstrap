@@ -28,6 +28,14 @@ namespace Voidstrap.Integrations.FrameGeneration
             OverlayHub.Refresh();
         }
 
+        public static void SetTarget(int targetIndex)
+        {
+            const string LOG_IDENT = "FrameGenManager::SetTarget";
+            FrameGenSettings.TargetIndex = targetIndex;
+            App.Settings.SaveDeferred();
+            App.Logger.WriteLine(LOG_IDENT, $"Frame Generation target set to {App.Settings.Prop.FrameGenTarget}, 0 is the display rate and up to 4 are times the Roblox rate");
+        }
+
         public static void Prepare()
         {
             if (Voidstrap.Utility.Platform.IsWindows && (FrameGenSettings.Enabled || MotionBlurSettings.StrengthIndex > 0))

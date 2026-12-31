@@ -2896,6 +2896,15 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ચાલુ + અમર્યાદિત</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ફ્રેમ લક્ષ્ય</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>પ્રતિ સેકન્ડ કેટલી ફ્રેમનું લક્ષ્ય રાખવું.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>સ્ક્રીન રિફ્રેશ રેટ</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>જનરેટ કરેલી ફ્રેમ્સ બતાવો</value>
   </data>

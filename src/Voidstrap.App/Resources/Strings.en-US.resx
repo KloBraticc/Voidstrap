@@ -3203,6 +3203,15 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>On + Unlimited</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Frame target</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>How many frames per second to aim for.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Screen refresh rate</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Show generated frames</value>
   </data>

@@ -2896,6 +2896,15 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Асаалттай + Хязгааргүй</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Фреймийн зорилт</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Секундэд хэдэн фреймд хүрэх вэ.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Дэлгэцийн шинэчлэлтийн давтамж</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Үүсгэсэн хүрээг харуулах</value>
   </data>

@@ -2896,6 +2896,15 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Zapnuté + Neobmedzené</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Cieľový počet snímok</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Koľko snímok za sekundu sa má dosiahnuť.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Obnovovacia frekvencia obrazovky</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Zobraziť vygenerované snímky</value>
   </data>

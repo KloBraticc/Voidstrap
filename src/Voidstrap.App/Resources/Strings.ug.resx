@@ -2896,6 +2896,15 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ئوچۇق + چەكلىمىسىز</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>رامكا نىشانى</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>سېكۇنتىغا قانچە رامكىغا يېتىش.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>ئېكراننىڭ يېڭىلىنىش چاستوتىسى</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ھاسىل قىلىنغان رامكىلارنى كۆرسەت</value>
   </data>

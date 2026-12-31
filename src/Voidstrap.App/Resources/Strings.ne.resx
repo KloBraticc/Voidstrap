@@ -2896,6 +2896,15 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>चालू + असीमित</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>फ्रेम लक्ष्य</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>प्रति सेकेन्ड कति फ्रेम लक्ष्य राख्ने।</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>स्क्रिन रिफ्रेस दर</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>उत्पन्न फ्रेमहरू देखाउनुहोस्</value>
   </data>

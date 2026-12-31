@@ -2896,6 +2896,15 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Imewashwa + Bila kikomo</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Lengo la fremu</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Ni fremu ngapi kwa sekunde za kulenga.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Kasi ya kuonyesha upya skrini</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Onyesha fremu zilizoundwa</value>
   </data>

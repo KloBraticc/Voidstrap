@@ -2896,6 +2896,15 @@
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Ενεργό + Απεριόριστο</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Στόχος καρέ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Πόσα καρέ ανά δευτερόλεπτο να επιτευχθούν.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Ρυθμός ανανέωσης οθόνης</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Εμφάνιση δημιουργημένων πλαισίων</value>
   </data>

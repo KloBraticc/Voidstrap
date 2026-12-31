@@ -2896,6 +2896,15 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Mixgħul + Bla limitu</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Mira tal-frames</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Kemm frames kull sekonda għandhom jintlaħqu.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Rata ta' aġġornament tal-iskrin</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Uri frejms iġġenerati</value>
   </data>

@@ -2896,6 +2896,15 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Un + Onlimitéiert</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Rummenzil</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Wéivill Rummen pro Sekonn erreecht solle ginn.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Bildwidderhuelrat vum Écran</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Show generéiert Rummen</value>
   </data>

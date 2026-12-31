@@ -2896,6 +2896,15 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ಆನ್ + ಅನಿಯಮಿತ</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ಫ್ರೇಮ್ ಗುರಿ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಎಷ್ಟು ಫ್ರೇಮ್‌ಗಳ ಗುರಿ ಇಡಬೇಕು.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>ಪರದೆಯ ರಿಫ್ರೆಶ್ ದರ</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ರಚಿಸಿದ ಚೌಕಟ್ಟುಗಳನ್ನು ತೋರಿಸಿ</value>
   </data>

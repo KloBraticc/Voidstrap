@@ -2896,6 +2896,15 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>E butsoe + Ha e na moeli</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Sepheo sa liforeimi</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Ke liforeimi tse kae motsotsoana o mong le o mong tse lokelang ho fihlelloa.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Sekhahla sa ho nchafatsa skrine</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Hlahisa liforeimi tse entsoeng</value>
   </data>

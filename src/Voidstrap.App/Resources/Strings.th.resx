@@ -3109,6 +3109,15 @@
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>เปิด + ไม่จำกัด</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>เป้าหมายเฟรม</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>จำนวนเฟรมต่อวินาทีที่ต้องการ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>อัตรารีเฟรชของหน้าจอ</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>แสดงเฟรมที่สร้างขึ้น</value>
   </data>

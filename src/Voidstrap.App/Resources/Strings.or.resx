@@ -2896,6 +2896,15 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>ଚାଲୁ + ଅସୀମିତ</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>ଫ୍ରେମ୍ ଲକ୍ଷ୍ୟ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>ପ୍ରତି ସେକେଣ୍ଡରେ କେତେ ଫ୍ରେମ୍ ଲକ୍ଷ୍ୟ ରଖାଯିବ |</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>ସ୍କ୍ରିନ୍ ରିଫ୍ରେସ୍ ହାର</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ଉତ୍ପାଦିତ ଫ୍ରେମ୍ ଦେଖାନ୍ତୁ |</value>
   </data>

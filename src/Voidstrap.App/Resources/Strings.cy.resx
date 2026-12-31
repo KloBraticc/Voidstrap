@@ -2896,6 +2896,15 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
     <value>Ymlaen + Diderfyn</value>
   </data>
+  <data name="Ui.Mods.FrameGeneration.Target" xml:space="preserve">
+    <value>Targed fframiau</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Description" xml:space="preserve">
+    <value>Faint o fframiau yr eiliad i anelu atynt.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Target.Screen" xml:space="preserve">
+    <value>Cyfradd adnewyddu'r sgrin</value>
+  </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Dangos fframiau a gynhyrchir</value>
   </data>
