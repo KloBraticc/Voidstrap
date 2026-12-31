@@ -148,39 +148,41 @@
         </StackPanel>
       </StackPanel>
     </ui:CardExpander>
-    <StackPanel Visibility="{Binding HasPinnedGames, Converter={StaticResource BoolToVisibilityConverter}}">
-      <TextBlock Margin="0,24,0,0" FontSize="20" FontWeight="Medium" Text="{resources:Loc Ui_Shortcuts_PinnedGames_Title}" />
-      <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Shortcuts_PinnedGames_Description}" TextWrapping="Wrap" />
-      <ItemsControl ItemsSource="{Binding PinnedGameEntries}" Focusable="False">
+    <ui:CardExpander Icon="Pin24" Margin="0,8,0,0" IsExpanded="False" Visibility="{Binding HasPinnedGames, Converter={StaticResource BoolToVisibilityConverter}}">
+      <HeaderedContentControl.Header>
+        <StackPanel>
+          <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Shortcuts_PinnedGames_Title}" />
+          <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Shortcuts_PinnedGames_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+      </HeaderedContentControl.Header>
+      <ItemsControl Margin="0,-12,0,0" ItemsSource="{Binding PinnedGameEntries}" Focusable="False">
         <ItemsControl.ItemTemplate>
           <DataTemplate>
-            <ui:Card Margin="0,8,0,0">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Border Width="40" Height="40" CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" util:RoundedClip.Radius="8">
-                  <Grid>
-                    <ui:SymbolIcon Symbol="Games24" FontSize="20" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    <Image Source="{Binding Icon}" Stretch="UniformToFill" />
-                  </Grid>
-                </Border>
-                <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
-                  <TextBlock FontWeight="Medium" Text="{Binding Game.Name, Mode=OneTime}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Game.FilePath, Mode=OneTime}" />
-                  <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_Shortcuts_Desktop}" Visibility="{Binding Game.IsInStartMenu, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneTime}" />
-                  <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_Shortcuts_StartMenu}" Visibility="{Binding Game.IsInStartMenu, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}" />
-                </StackPanel>
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                  <ui:Button Icon="Play24" Content="{resources:Loc Ui_Pages_Play}" Command="{Binding DataContext.PlayPinnedGameCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
-                  <ui:Button Margin="8,0,0,0" Icon="Delete24" ToolTip="{resources:Loc Common_Delete}" AutomationProperties.Name="{resources:Loc Common_Delete}" Command="{Binding DataContext.RemovePinnedGameCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
-                </StackPanel>
-              </Grid>
-            </ui:Card>
+            <Grid Margin="0,12,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Border Width="40" Height="40" CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" util:RoundedClip.Radius="8">
+                <Grid>
+                  <ui:SymbolIcon Symbol="Games24" FontSize="20" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  <Image Source="{Binding Icon}" Stretch="UniformToFill" />
+                </Grid>
+              </Border>
+              <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                <TextBlock FontWeight="Medium" Text="{Binding Game.Name, Mode=OneTime}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Game.FilePath, Mode=OneTime}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_Shortcuts_Desktop}" Visibility="{Binding Game.IsInStartMenu, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneTime}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_Shortcuts_StartMenu}" Visibility="{Binding Game.IsInStartMenu, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}" />
+              </StackPanel>
+              <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:Button Icon="Play24" Content="{resources:Loc Ui_Pages_Play}" Command="{Binding DataContext.PlayPinnedGameCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                <ui:Button Margin="8,0,0,0" Icon="Delete24" ToolTip="{resources:Loc Common_Delete}" AutomationProperties.Name="{resources:Loc Common_Delete}" Command="{Binding DataContext.RemovePinnedGameCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+              </StackPanel>
+            </Grid>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-    </StackPanel>
+    </ui:CardExpander>
   </StackPanel>
 </ui:UiPage>
