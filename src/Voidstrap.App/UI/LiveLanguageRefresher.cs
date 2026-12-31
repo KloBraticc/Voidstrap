@@ -133,13 +133,14 @@ internal static class LiveLanguageRefresher
 
     private static void OnTextSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (App.Settings?.Prop?.AutoTranslate == true || (!Branding.RenameActive && !_touched))
+        bool translate = App.Settings?.Prop?.AutoTranslate == true;
+        if (!translate && !Branding.RenameActive && !_touched)
         {
             return;
         }
         if (sender is DependencyObject node)
         {
-            TranslateNode(node, IsActive, "");
+            TranslateNode(node, IsActive, translate ? App.Settings!.Prop.AutoTranslateLanguage ?? "" : "");
         }
     }
 
@@ -413,13 +414,13 @@ internal static class LiveLanguageRefresher
             }
             if (node is TextBlock textBlock)
             {
-                if (textBlock.Inlines.Count == 0)
+                if (HasInlines(textBlock))
                 {
-                    ApplyDependencyText(textBlock, TextBlock.TextProperty, on, lang);
+                    TranslateInlines(textBlock.Inlines, on, lang);
                 }
                 else
                 {
-                    TranslateInlines(textBlock.Inlines, on, lang);
+                    ApplyDependencyText(textBlock, TextBlock.TextProperty, on, lang);
                 }
                 return;
             }
@@ -537,6 +538,12 @@ internal static class LiveLanguageRefresher
             source.Contains("Webdings", StringComparison.OrdinalIgnoreCase);
     }
 
+    private static bool HasInlines(TextBlock textBlock)
+    {
+        return !BindingOperations.IsDataBound(textBlock, TextBlock.TextProperty)
+            && LogicalTreeHelper.GetChildren(textBlock).OfType<Inline>().Any();
+    }
+
     private static void TranslateInlines(InlineCollection inlines, bool on, string lang)
     {
         foreach (Inline inline in inlines.Cast<Inline>().ToArray())
@@ -602,20 +609,20 @@ internal static class LiveLanguageRefresher
         TextEntry? entry = null;
         entries?.TryGetValue(property, out entry);
         object? context = (target as FrameworkElement)?.DataContext ?? (target as FrameworkContentElement)?.DataContext;
-        if (entry != null && !ReferenceEquals(entry.Context?.Target, context))
+        if (
+            entry != null
+            && !ReferenceEquals(entry.Context?.Target, context)
+            && BindingOperations.GetBindingExpressionBase(target, property) is { } binding
+        )
         {
             entries!.Remove(property);
             entry = null;
-            BindingExpressionBase? binding = BindingOperations.GetBindingExpressionBase(target, property);
-            if (binding != null)
+            binding.UpdateTarget();
+            if (target.GetValue(property) is not string refreshed)
             {
-                binding.UpdateTarget();
-                if (target.GetValue(property) is not string refreshed)
-                {
-                    return;
-                }
-                current = refreshed;
+                return;
             }
+            current = refreshed;
         }
         if (!on)
         {
