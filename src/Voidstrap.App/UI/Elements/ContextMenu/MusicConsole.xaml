@@ -157,8 +157,25 @@
             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
               <ui:ToggleSwitch Content="{resources:Loc Ui_Misc2_EnableEqualizer}" IsChecked="{Binding EqualizerEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
               <TextBlock Text="{resources:Loc Ui_Pages_Preset}" VerticalAlignment="Center" Margin="24,0,8,0" Opacity="0.85" />
-              <ComboBox Width="170" ItemsSource="{Binding EqPresets}" SelectedItem="{Binding SelectedEqPreset, Mode=TwoWay}" VerticalAlignment="Center" />
-              <ui:Button Content="{resources:Loc Common_Reset}" Margin="12,0,0,0" Appearance="Secondary" Command="{Binding ResetEqualizerCommand}" VerticalAlignment="Center" />
+              <ComboBox Width="170" ItemsSource="{Binding EqPresets}" SelectedItem="{Binding SelectedEqPreset, Mode=TwoWay}" IsEnabled="{Binding EqualizerEnabled}" VerticalAlignment="Center">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock>
+                      <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                          <Setter Property="Text" Value="{Binding}" />
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding}" Value="Custom">
+                              <Setter Property="Text" Value="{resources:Loc Common_Custom}" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </TextBlock.Style>
+                    </TextBlock>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ComboBox>
+              <ui:Button Content="{resources:Loc Common_Reset}" Margin="12,0,0,0" Appearance="Secondary" Command="{Binding ResetEqualizerCommand}" IsEnabled="{Binding EqualizerEnabled}" VerticalAlignment="Center" />
             </StackPanel>
             <Border CornerRadius="8" Padding="16,20" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" Background="{DynamicResource ControlFillColorDefaultBrush}">
               <ItemsControl ItemsSource="{Binding EqBands}" IsEnabled="{Binding EqualizerEnabled}">
@@ -179,6 +196,7 @@
               </ItemsControl>
             </Border>
             <TextBlock Margin="0,10,0,0" FontSize="12" Opacity="0.55" Text="{resources:Loc Ui_Misc2_BandsAreInHz0DB}" />
+            <ui:InfoBar Margin="0,12,0,0" IsOpen="True" IsClosable="False" Severity="Informational" Message="{resources:Loc Ui_Misc2_EqualizerLibraryOnly}" Visibility="{x:Static platform:PlatformFeatureVisibility.LinuxIntegration}" />
           </StackPanel>
         </TabItem>
         <TabItem Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">

@@ -10,5 +10,6 @@ namespace Voidstrap.Integrations.FrameGeneration
         public Vector4 Level;
         public Vector4 Grid;
         public Vector4 Args;
+        public Moments Moments;
     }
 }

@@ -44,7 +44,25 @@ public partial class DiscordRichPresence : IDisposable
 
     private static readonly TimeSpan LoadingTimeout = TimeSpan.FromMinutes(3);
 
-    private DateTime _loadingSinceUtc = DateTime.MaxValue;
+    private static readonly TimeSpan LoadingGrace = TimeSpan.FromSeconds(3);
+
+    private static readonly TimeSpan StaleDelay = TimeSpan.FromSeconds(6);
+
+    private static readonly TimeSpan SettleDelay = TimeSpan.FromSeconds(25);
+
+    private const int MaxStaleRepeats = 2;
+
+    private DateTime _loadingSinceUtc;
+
+    private bool _loadingExpired;
+
+    private string? _sentText;
+
+    private string? _shownText;
+
+    private int _staleRepeatsLeft;
+
+    private DateTime _settleDueUtc = DateTime.MaxValue;
 
     private static readonly string? LaunchStatusFile = Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE");
 
@@ -213,6 +231,8 @@ public partial class DiscordRichPresence : IDisposable
         lock (_activityGate)
         {
             _activityRevision++;
+            _loadingExpired = false;
+            _gameActivityName = null;
             _gameCancellation?.Cancel();
             _gameCancellation?.Dispose();
             _gameCancellation = _disposed ? null : CancellationTokenSource.CreateLinkedTokenSource(_lifetimeToken);
@@ -223,6 +243,11 @@ public partial class DiscordRichPresence : IDisposable
     {
         return !_disposed && revision == _activityRevision && _activityWatcher.InGame && ReferenceEquals(activity, _activityWatcher.Data);
     }
+
+    private bool ExpectsGame => !_loadingExpired && (_activityWatcher.Data.PlaceId > 0 || _activityWatcher.IsTeleporting);
+
+    private TimeSpan LoadingHold =>
+        _currentPresence?.State == LoadingState ? _loadingSinceUtc + LoadingGrace - DateTime.UtcNow : TimeSpan.Zero;
 
     private void PublishLoadingPresence()
     {
@@ -294,6 +319,7 @@ public partial class DiscordRichPresence : IDisposable
         {
             _lastPresenceSignature = null;
             _lastSentPresenceSignature = null;
+            _shownText = null;
             if (_currentPresence != null)
                 UpdatePresence(force: true);
         }
@@ -321,6 +347,8 @@ public partial class DiscordRichPresence : IDisposable
             presence.Timestamps?.Start?.Ticks.ToString() ?? string.Empty,
             presence.Timestamps?.End?.Ticks.ToString() ?? string.Empty,
             presence.Party?.ID ?? string.Empty,
+            presence.Party?.Size.ToString() ?? string.Empty,
+            presence.Party?.Max.ToString() ?? string.Empty,
             presence.Secrets?.JoinSecret ?? string.Empty,
             buttons
         );
@@ -328,8 +356,16 @@ public partial class DiscordRichPresence : IDisposable
 
     private void OnClientPresenceUpdate(object sender, PresenceMessage e)
     {
-        if (!_disposed && ReferenceEquals(sender, _rpcClient))
-            App.Logger.WriteLine(LOG_IDENT, "Discord acknowledged activity: " + DescribeAck(e.Presence));
+        if (_disposed || !ReferenceEquals(sender, _rpcClient))
+            return;
+        lock (_activityGate)
+            _shownText = PresenceText(e.Presence);
+        App.Logger.WriteLine(LOG_IDENT, "Discord acknowledged activity: " + DescribeAck(e.Presence));
+    }
+
+    private static string PresenceText(DiscordRPC.BaseRichPresence? presence)
+    {
+        return Voidstrap.Utility.RpcText.Render(presence?.Details).Trim() + "\n" + Voidstrap.Utility.RpcText.Render(presence?.State).Trim();
     }
 
     private static string DescribeAck(DiscordRPC.BaseRichPresence? presence)
@@ -771,27 +807,14 @@ public partial class DiscordRichPresence : IDisposable
         {
             return;
         }
-        if (
-            _currentPresence?.State == LoadingState
-            && !_activityWatcher.InGame
-            && !_activityWatcher.IsTeleporting
-        )
-        {
-            if (_activityWatcher.Data.PlaceId == 0)
-                _ = Task.Run(SetCurrentGameAsync, _lifetimeToken);
-            else if (DateTime.UtcNow - _loadingSinceUtc > LoadingTimeout)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Roblox never finished joining, leaving the loading presence");
-                _loadingSinceUtc = DateTime.MaxValue;
-                _ = Task.Run(SetIdlePresenceAsync, _lifetimeToken);
-            }
-        }
+        LeaveStaleLoading();
         EnsureConnected();
         lock (_activityGate)
         {
             if (_pendingPresence != null && _rpcClient?.IsInitialized == true)
                 UpdatePresence();
         }
+        ConfirmPresence();
         bool studioRunning;
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
@@ -834,6 +857,60 @@ public partial class DiscordRichPresence : IDisposable
         catch (Exception ex)
         {
             App.Logger.WriteException("DiscordRichPresence::OnStudioWatch", ex);
+        }
+    }
+
+    private void LeaveStaleLoading()
+    {
+        if (_currentPresence?.State != LoadingState)
+            return;
+        TimeSpan loading = DateTime.UtcNow - _loadingSinceUtc;
+        if (_activityWatcher.InGame)
+        {
+            if (loading < StaleDelay)
+                return;
+        }
+        else if (ExpectsGame)
+        {
+            if (loading < LoadingTimeout)
+                return;
+            App.Logger.WriteLine(LOG_IDENT, "Roblox never finished joining, leaving the loading presence");
+            _loadingExpired = true;
+        }
+        _ = Task.Run(SetCurrentGameAsync, _lifetimeToken);
+    }
+
+    private void ConfirmPresence()
+    {
+        lock (_activityGate)
+        {
+            DiscordRpcClient? client = _rpcClient;
+            if (
+                _disposed
+                || !_visible
+                || _currentPresence == null
+                || _pendingPresence != null
+                || _lastSentPresenceSignature == null
+                || !DiscordIpc.IsReady(client)
+            )
+                return;
+            DateTime now = DateTime.UtcNow;
+            bool stale = _staleRepeatsLeft > 0 && _shownText != null && _shownText != _sentText && now - _lastPresenceUpdate >= StaleDelay;
+            if (!stale && now < _settleDueUtc)
+                return;
+            DiscordRPC.RichPresence repeat = _currentPresence.Clone();
+            if (repeat.Timestamps?.Start is DateTime start)
+                repeat.Timestamps.Start = start.AddSeconds(-1);
+            if (!client!.SetPresenceSafe(repeat))
+                return;
+            _lastPresenceUpdate = now;
+            if (stale)
+            {
+                _staleRepeatsLeft--;
+                App.Logger.WriteLine(LOG_IDENT, "Discord still shows an older status, sending the current one again");
+            }
+            else
+                _settleDueUtc = DateTime.MaxValue;
         }
     }
 
@@ -953,7 +1030,7 @@ public partial class DiscordRichPresence : IDisposable
             return false;
         if (!_activityWatcher.InGame)
         {
-            if (_activityWatcher.Data.PlaceId > 0 || _activityWatcher.IsTeleporting)
+            if (ExpectsGame)
             {
                 PublishLoadingPresence();
                 return true;
@@ -1016,7 +1093,7 @@ public partial class DiscordRichPresence : IDisposable
             return false;
         string creator = universe?.Data?.Creator?.Name ?? string.Empty;
         bool verified = universe?.Data?.Creator?.HasVerifiedBadge ?? false;
-        _gameActivityName = cleanName.Trim().Length < 2 ? cleanName + "⠀⠀⠀" : cleanName;
+        _gameActivityName = Voidstrap.Utility.DiscordPresenceGuard.Text(cleanName.Trim().Length < 2 ? cleanName + "⠀⠀⠀" : cleanName);
         string detailText = BuildDetailText(cleanName, betaTag);
         if (string.Equals(detailText.Trim(), cleanName.Trim(), StringComparison.Ordinal))
             detailText = string.Empty;
@@ -1520,7 +1597,7 @@ public partial class DiscordRichPresence : IDisposable
     {
         lock (_activityGate)
         {
-            if (_disposed || _activityWatcher.InGame || _activityWatcher.Data.PlaceId > 0 || _activityWatcher.IsTeleporting)
+            if (_disposed || _activityWatcher.InGame || ExpectsGame)
                 return;
             _gamePresenceActive = false;
             _enrichedActivity = null;
@@ -1760,10 +1837,7 @@ public partial class DiscordRichPresence : IDisposable
         if (!App.Settings.Prop.HideRPCButtons)
         {
             string? text = null;
-            if (
-                data.ServerType == ServerType.Public
-                || (data.ServerType == ServerType.Reserved && !string.IsNullOrEmpty(data.RPCLaunchData))
-            )
+            if (data.ServerType == ServerType.Public)
             {
                 try
                 {
@@ -1856,15 +1930,20 @@ public partial class DiscordRichPresence : IDisposable
             DiscordRpcClient? client = _rpcClient;
             if (client == null || !DiscordIpc.IsReady(client))
                 return;
-            if (!force && DateTime.UtcNow - _lastPresenceUpdate < _updateCooldown)
+            DateTime now = DateTime.UtcNow;
+            TimeSpan sinceLast = now - _lastPresenceUpdate;
+            if (LoadingHold > TimeSpan.Zero || (!force && sinceLast < _updateCooldown))
             {
                 ScheduleFlush();
                 return;
             }
-            _lastPresenceUpdate = DateTime.UtcNow;
+            _lastPresenceUpdate = now;
             if (client.SetPresenceSafe(_pendingPresence))
             {
                 _lastSentPresenceSignature = signature;
+                _sentText = PresenceText(_pendingPresence);
+                _staleRepeatsLeft = MaxStaleRepeats;
+                _settleDueUtc = sinceLast < SettleDelay ? now + SettleDelay : DateTime.MaxValue;
                 _pendingPresence = null;
             }
             else
@@ -1884,6 +1963,9 @@ public partial class DiscordRichPresence : IDisposable
                 try
                 {
                     TimeSpan timeSpan = _updateCooldown - (DateTime.UtcNow - _lastPresenceUpdate);
+                    TimeSpan hold = LoadingHold;
+                    if (hold > timeSpan)
+                        timeSpan = hold;
                     if (timeSpan > TimeSpan.Zero)
                     {
                         await Task.Delay(timeSpan, _lifetimeToken).ConfigureAwait(continueOnCapturedContext: false);
@@ -1896,7 +1978,7 @@ public partial class DiscordRichPresence : IDisposable
                     Interlocked.Exchange(ref _flushScheduled, 0);
                     lock (_activityGate)
                     {
-                        if (!_disposed && _visible && _pendingPresence != null && _rpcClient?.IsInitialized == true)
+                        if (!_disposed && _visible && _pendingPresence != null && DiscordIpc.IsReady(_rpcClient))
                             ScheduleFlush();
                     }
                 }

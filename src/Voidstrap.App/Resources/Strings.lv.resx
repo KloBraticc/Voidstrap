@@ -1984,29 +1984,8 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Vecākais</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Garākie apmeklējumi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Vārds, augošs</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nosaukums, dilstošs</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Visi serveri</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publisks</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privāts</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervēts</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nav ierakstīts</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopēt saiti</value>
@@ -2016,12 +1995,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nav apmeklējumu, ko parādīt.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Nezināms</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Pārbaudīts: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Nevarēja palaist Roblox.</value>
@@ -2911,8 +2884,17 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadru ģenerēšana V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Pievieno ģenerētus kadrus starp reāliem. Pievieno nelielu ievades aizkavi. Apstājas, kamēr Roblox jau darbojas tikpat ātri kā jūsu ekrāns.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Plūstošāka kustība ar nelielu aizkavi. Neierobežots pārsniedz jūsu ekrāna Hz un vairāk izmanto GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Izslēgts</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ieslēgts</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ieslēgts + Neierobežots</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Rādīt ģenerētos kadrus</value>
@@ -2928,6 +2910,21 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Spēks</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Viegls</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Mērens</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Spēcīgs</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Pilns</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Atspējots</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Tā vietā simulējiet</value>
@@ -3222,6 +3219,24 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Pilns ātrums, kamēr Roblox ir fokusēts, droseles, kamēr esat izvilkts.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Palaiž Roblox ar DirectX 12, izmantojot Windows, un nemaina pašu Roblox. FPS ir atkarīgs no jūsu datora un var būt zemāks nekā ar DirectX 11, tāpēc izmēģiniet abus.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Šis dators nevar palaist Roblox ar DirectX 12. Grafikas karte, tās draiveris vai šī Windows versija to neatbalsta.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox avarēja ar DirectX 12, tāpēc Voidstrap izslēdza DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Jūsu dators avarēja vai zaudēja strāvu, kamēr Roblox darbojās ar DirectX 12, tāpēc Voidstrap izslēdza DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox tika palaists bez DirectX 12, jo VR vai citam šī datora iestatījumam ir vajadzīgs cits grafikas režīms.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Papildu vispārīgi</value>
@@ -5139,6 +5154,9 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Joslas ir Hz. 0 dB ir neitrāls, līdz plus vai mīnus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux sistēmā ekvalaizers maina dziesmas no tavas bibliotēkas, bet ne Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Priekšskatījums:</value>
@@ -9828,16 +9846,16 @@ Piemērs:
     <value>Atspējot kompozīciju atskaņošanas laikā</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Palaiž RiShade Vulkan pēcapstrādes ēnotājus, dziļuma efektus un debesu/laikapstākļu sākotnējos iestatījumus Mocktail, nemainot Roblox ēnotājus.</value>
+    <value>Palaiž RiShade Vulkan pēcapstrādes ēnotājus, dziļuma efektus un debesu/laikapstākļu sākotnējos iestatījumus Sober / Mocktail, nemainot Roblox ēnotājus.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ēnotāji (Mocktail)</value>
+    <value>RiShade ēnotāji</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan pēcapstrāde, dziļuma efekti un debesu/laikapstākļu sākotnējie iestatījumi Mocktail.</value>
+    <value>Vulkan pēcapstrāde, dziļuma efekti un debesu/laikapstākļu sākotnējie iestatījumi Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade paplašinājums neatbalsta Sober. Lai izmantotu RiShade ēnotājus, pārslēdziet spēlētāja izpildlaiku uz Mocktail.</value>
+    <value>Lai izmantotu RiShade ēnotājus, pārslēdziet spēlētāja izpildlaiku uz Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Debesis un laikapstākļi</value>
@@ -9918,7 +9936,7 @@ Piemērs:
     <value>Ziemeļblāzma</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade izmanto savu Vulkan ēnotāju konveijeru Mocktail, nemainot Roblox ēnotājus. Sober netiek atbalstīts.
+    <value>RiShade izmanto savu Vulkan ēnotāju konveijeru Sober / Mocktail, nemainot Roblox ēnotājus.
 
 Iespējot RiShade?</value>
   </data>
@@ -10235,7 +10253,7 @@ Iespējot RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Palaiž īstus ReShade ēnotājus Sober un Mocktail ar Vulkan, dziļumu ņemot no Roblox renderēšanas posmiem.</value>
+    <value>Palaiž īstus ReShade ēnotājus Sober, Rosemary un Mocktail ar Vulkan, dziļumu ņemot no Roblox renderēšanas posmiem.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade pieslēdzas Roblox Vulkan renderēšanas posmiem un paņem dziļuma buferi kopā ar swapchain attēliem, tāpēc dziļuma efekti darbojas, nemainot Roblox ēnotājus.</value>
@@ -10253,7 +10271,7 @@ Iespējot RiShade?</value>
     <value>Efekti</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Atzīmētie efekti darbojas izvēles secībā nākamajā Sober vai Mocktail palaišanā.</value>
+    <value>Atzīmētie efekti darbojas izvēles secībā nākamajā Sober, Rosemary vai Mocktail palaišanā.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Atvērt ēnotāju mapi</value>
@@ -10274,7 +10292,7 @@ Iespējot RiShade?</value>
     <value>ReShade darbojas Sober un Mocktail. Pārslēdziet spēlētāja izpildlaiku uz vienu no tiem.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade vai izmantojiet Sober.</value>
+    <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Sober / Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Iedvesma un kredīti</value>
@@ -11388,5 +11406,170 @@ Iespējot RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Skaļums {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nav instalēts. Šoreiz Roblox var atvērt {1}, un {0} paliek noklusējums.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Izmantot {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nepaspēja laikus startēt.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Pēdējais pabeigtais solis: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan slānis {0} nav instalēts.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox startēs bez šiem efektiem.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Sākotnējā faila kopija tiek saglabāta.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nav daļa no instalētā Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox neielādē {0} failus</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ir instalēts šim lietotājam</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ir instalēts visai sistēmai</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Ir instalēta vēl viena Sober kopija, kas netiek izmantota.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Pagriež katru kadru atbilstoši jūsu pēdējai peles kustībai tieši pirms jūs to redzat, tāpēc kamera reaģē ātrāk. Atveido NVIDIA Reflex 2 jebkurai grafikas kartei.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Rādīt kameras aizkavi</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Rāda, cik ilgs laiks kamerai vajadzīgs, lai sekotu jūsu pelei, bez Frame Warp un ar to.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Pievienot sākuma izvēlnei</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Tavas spēļu saīsnes</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Spēles tavā darbvirsmā un sākuma izvēlnē, arī tās, kas piespraustas no Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Saīsne spēlei {0} pievienota sākuma izvēlnei.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Lietotāji</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Meklēt Roblox lietotājus</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ierakstiet lietotājvārdu vai parādāmo vārdu</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Pārbauda serveri</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serveris darbojas</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serveris ir pilns</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serveris ir slēgts</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Apmeklējumi: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Spēlēšanas laiks</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Faili: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fonti</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeļi</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Aizstātie</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Saglabāt sākotnējo attēla izmēru</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Aizstāt arī @2x un @3x versijas</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Šim failam vajadzīgs {0} fails.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mods {0} arī maina šo failu un ir pārāks par tavu versiju.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap palaišanas laikā izlaiž šo failu, jo Roblox ignorētu vai noraidītu mainītu kopiju.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox faili nav atrasti. Vienreiz palaid Roblox caur Voidstrap un atsvaidzini.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Ātrā pierakstīšanās</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ierīcē, kurā jau esi pierakstījies Roblox, izvēlnē atver Quick Sign In un ievadi šo kodu vai noskenē attēlu.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Gaida tavu otru ierīci</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Atrasts {0}. Apstiprini pierakstīšanos otrā ierīcē.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Pierakstīšanās tika atcelta otrā ierīcē.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ieraksti</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mana secība</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Vēl nav ierakstu. Ieraksti Roblox vai ar Voidstrap klipu rīku, un tavi video parādīsies šeit.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Pārvietot atlasītos video uz atkritni? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Šis video tiek izmantots. Aizver programmu, kas to izmanto, un mēģini vēlreiz.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Dzēst kolekciju {0}? Tās video paliek tavā datorā.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Saturs</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Šim faila tipam nav priekšskatījuma.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Dažas formas neizdevās lejupielādēt, tāpēc to vietā tiek rādītas kastes.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trijstūri: {0:N0}</value>
   </data>
 </root>

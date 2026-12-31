@@ -21,6 +21,15 @@ namespace RobloxLightingOverlay
 
         public static IntPtr GetHandle() => Voidstrap.Utility.Platform.IsWindows ? GetHwnd() : GetLinuxHandle();
 
+        public static void Forget()
+        {
+            lock (_sync)
+            {
+                _cachedHwnd = IntPtr.Zero;
+                _cacheAt = 0;
+            }
+        }
+
         public static bool TryGet(out RECT r)
         {
             r = new RECT();

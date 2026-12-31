@@ -20,7 +20,7 @@ using Voidstrap.Utility;
 
 namespace Voidstrap;
 
-internal sealed partial class Installer
+internal sealed class Installer
 {
     private sealed class DeferredCleanupPayload
     {
@@ -738,6 +738,7 @@ internal sealed partial class Installer
                 TrySafe("classic client redirect", Voidstrap.Integrations.OrcHostsCleanup.RemoveWithElevation);
             }
             TrySafe("protocol handlers", RestoreRobloxHandlers);
+            TrySafe("DirectX 12 option", () => RobloxDirectX12.Restore(new Voidstrap.AppData.RobloxPlayerData().ExecutablePath));
             TrySafe(
                 "registry Software\\Voidstrap",
                 delegate
@@ -1863,9 +1864,6 @@ internal sealed partial class Installer
         }
     }
 
-    [LibraryImport("shell32.dll")]
-    private static partial void SHChangeNotify(int wEventId, uint uFlags, IntPtr dwItem1, IntPtr dwItem2);
-
     private static void RefreshAppIcons()
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
@@ -1898,7 +1896,7 @@ internal sealed partial class Installer
         catch { }
         try
         {
-            SHChangeNotify(0x08000000, 0u, IntPtr.Zero, IntPtr.Zero);
+            ShellNotify.RefreshIcons();
         }
         catch (Exception ex2)
         {

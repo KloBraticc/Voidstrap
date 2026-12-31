@@ -12,12 +12,12 @@ namespace vkBasalt
 {
     namespace
     {
-        // VOIDSTRAP_RESHADE_DEPTH_FLIP=0 turns the flip off for games that store
-        // depth upright, VOIDSTRAP_RESHADE_DEPTH_CONVERT=0 keeps the raw values,
+        // VOIDSTRAP_RESHADE_DEPTH_FLIP=1 turns the depth over for games that store
+        // it upside down, VOIDSTRAP_RESHADE_DEPTH_CONVERT=0 keeps the raw values,
         // and VOIDSTRAP_RESHADE_DEPTH_NEAR sets the game's near plane.
         struct Constants
         {
-            VkBool32 flip      = VK_TRUE;
+            VkBool32 flip      = VK_FALSE;
             VkBool32 convert   = VK_TRUE;
             float    nearPlane = 0.1f;
             float    farPlane  = 1000.0f;
@@ -30,8 +30,8 @@ namespace vkBasalt
             Constants constants;
             constants.width  = static_cast<float>(extent.width);
             constants.height = static_cast<float>(extent.height);
-            if (const char* flip = std::getenv("VOIDSTRAP_RESHADE_DEPTH_FLIP"); flip && flip[0] == '0')
-                constants.flip = VK_FALSE;
+            if (const char* flip = std::getenv("VOIDSTRAP_RESHADE_DEPTH_FLIP"); flip && flip[0] == '1')
+                constants.flip = VK_TRUE;
             if (const char* convert = std::getenv("VOIDSTRAP_RESHADE_DEPTH_CONVERT"); convert && convert[0] == '0')
                 constants.convert = VK_FALSE;
             if (const char* nearPlane = std::getenv("VOIDSTRAP_RESHADE_DEPTH_NEAR"))

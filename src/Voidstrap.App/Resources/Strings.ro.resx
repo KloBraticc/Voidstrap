@@ -2065,26 +2065,8 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Cele mai vechi</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Cele mai lungi vizite</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nume, crescător</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nume, descrescător</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Toate serverele</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Neînregistrat</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copiază linkul</value>
@@ -2094,12 +2076,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nicio vizită de afișat.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Necunoscut</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Verificat: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox nu a putut fi lansat.</value>
@@ -3115,8 +3091,17 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generare de cadre V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Adaugă cadre generate între cele reale. Adaugă o mică întârziere la comenzi. Se întrerupe cât timp Roblox rulează deja la fel de repede ca ecranul tău.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mișcare mai fluidă cu o mică întârziere. Nelimitat depășește Hz ecranului tău și folosește mai mult placa video.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Oprit</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Pornit</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Pornit + Nelimitat</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Afișează cadrele generate</value>
@@ -3132,6 +3117,21 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Intensitate</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ușoară</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Moderată</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Puternică</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Completă</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Dezactivat</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulează în schimb</value>
@@ -3426,6 +3426,24 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Viteză maximă cât timp Roblox e în prim plan, limitat când treci în altă fereastră.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Rulează Roblox pe DirectX 12 prin Windows, fără să modifice Roblox. FPS-ul depinde de PC-ul tău și poate fi mai mic decât cu DirectX 11, așa că încearcă-le pe amândouă.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Acest PC nu poate rula Roblox pe DirectX 12. Placa video, driverul ei sau această versiune de Windows nu îl acceptă.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox s-a blocat pe DirectX 12, așa că Voidstrap a dezactivat DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC-ul tău s-a blocat sau a rămas fără curent în timp ce Roblox rula pe DirectX 12, așa că Voidstrap a dezactivat DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox a pornit fără DirectX 12, deoarece VR sau o altă setare de pe acest PC are nevoie de un alt mod grafic.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>General avansat</value>
@@ -5293,6 +5311,9 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Benzile sunt în Hz. 0 dB e neutru, până la plus sau minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Pe Linux, egalizatorul modifică melodiile din biblioteca ta, dar nu și Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Previzualizare: </value>
   </data>
@@ -6503,9 +6524,6 @@ Eroare: {0}</value>
   </data>
   <data name="FlagSearch.Label29" xml:space="preserve">
     <value>Ctrl+A</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Public</value>
   </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>Apăsări de taste</value>
@@ -10134,16 +10152,16 @@ Exemplu:
     <value>Dezactivează compozitorul în timpul redării</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Rulează shaderele de post-procesare Vulkan RiShade, efecte de adâncime și presetări de cer/vreme în Mocktail fără a modifica shaderele Roblox.</value>
+    <value>Rulează shaderele de post-procesare Vulkan RiShade, efecte de adâncime și presetări de cer/vreme în Sober / Mocktail fără a modifica shaderele Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadere RiShade (Mocktail)</value>
+    <value>Shadere RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Post-procesare Vulkan, efecte de adâncime și presetări de cer/vreme pentru Mocktail.</value>
+    <value>Post-procesare Vulkan, efecte de adâncime și presetări de cer/vreme pentru Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober nu este acceptat de extensia RiShade. Comută mediul de rulare al jucătorului la Mocktail pentru a folosi shaderele RiShade.</value>
+    <value>Comută mediul de rulare al jucătorului la Sober / Mocktail pentru a folosi shaderele RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cer și vreme</value>
@@ -10224,7 +10242,7 @@ Exemplu:
     <value>Auroră</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade folosește propriul pipeline de shadere Vulkan în Mocktail fără a modifica shaderele Roblox. Sober nu este acceptat.
+    <value>RiShade folosește propriul pipeline de shadere Vulkan în Sober / Mocktail fără a modifica shaderele Roblox.
 
 Activezi RiShade?</value>
   </data>
@@ -10541,7 +10559,7 @@ Activezi RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Rulează shadere ReShade reale în Sober și Mocktail prin Vulkan, cu adâncimea din trecerile de randare ale Roblox.</value>
+    <value>Rulează shadere ReShade reale în Sober, Rosemary și Mocktail prin Vulkan, cu adâncimea din trecerile de randare ale Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se conectează la trecerile de randare Vulkan ale Roblox și preia bufferul de adâncime împreună cu imaginile swapchain, astfel efectele de adâncime funcționează fără a modifica shaderele Roblox.</value>
@@ -10559,7 +10577,7 @@ Activezi RiShade?</value>
     <value>Efecte</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Efectele bifate rulează în ordinea alegerii la următoarea pornire a Sober sau Mocktail.</value>
+    <value>Efectele bifate rulează în ordinea alegerii la următoarea pornire a Sober, Rosemary sau Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Deschide folderul de shadere</value>
@@ -10580,7 +10598,7 @@ Activezi RiShade?</value>
     <value>ReShade rulează în Sober și Mocktail. Comută mediul de rulare al jucătorului la unul dintre ele.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Mocktail, deci ReShade este omis. Oprește RiShade sau folosește Sober.</value>
+    <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Sober / Mocktail, deci ReShade este omis. Oprește RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirație și credite</value>
@@ -11694,5 +11712,170 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volum {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nu este instalat. {1} poate deschide Roblox de data aceasta, iar {0} rămâne implicit.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Folosește {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nu a terminat pornirea la timp.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Ultimul pas finalizat: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Stratul Vulkan {0} nu este instalat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox va porni fără aceste efecte.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Se păstrează o copie a fișierului original.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nu face parte din Roblox instalat</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nu încarcă fișiere {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} este instalat pentru acest utilizator</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} este instalat pentru întregul sistem</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Este instalată și o altă copie Sober, care nu este folosită.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Rotește fiecare cadru după ultima ta mișcare a mouse-ului chiar înainte să îl vezi, astfel încât camera răspunde mai repede. Recreează NVIDIA Reflex 2 pentru orice placă video.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Afișează latența camerei</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Afișează cât durează până când camera îți urmează mouse-ul, fără și cu Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Adaugă în meniul Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Scurtăturile tale pentru jocuri</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Jocurile de pe desktop și din meniul Start, inclusiv cele fixate din Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Scurtătura pentru {0} a fost adăugată în meniul Start.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Utilizatori</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Caută utilizatori Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Scrie un nume de utilizator sau un nume afișat</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Se verifică serverul</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server activ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server plin</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server închis</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Vizite: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Timp jucat</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fișiere: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fonturi</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modele</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Înlocuite</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Păstrează dimensiunea originală a imaginii</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Înlocuiește și versiunile @2x și @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Acest fișier are nevoie de un fișier {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modul {0} schimbă și el acest fișier și are prioritate față de versiunea ta.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap sare peste acest fișier la lansare, deoarece Roblox ar ignora sau ar respinge o copie modificată.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Fișierele Roblox nu au fost găsite. Pornește Roblox o dată prin Voidstrap, apoi reîmprospătează.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Conectare rapidă</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Pe un dispozitiv unde ești deja conectat la Roblox, deschide Quick Sign In din meniu și introdu acest cod sau scanează imaginea.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Se așteaptă celălalt dispozitiv</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>S-a găsit {0}. Confirmă conectarea pe celălalt dispozitiv.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Conectarea a fost anulată pe celălalt dispozitiv.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Înregistrări</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ordinea mea</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nu există încă înregistrări. Înregistrează în Roblox sau cu clipperul Voidstrap și videoclipurile tale apar aici.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Muți videoclipurile selectate în Coșul de reciclare? Videoclipuri: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Acest videoclip este în uz. Închide programul care îl folosește și încearcă din nou.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ștergi colecția {0}? Videoclipurile ei rămân pe PC-ul tău.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Conținut</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Acest tip de fișier nu are previzualizare.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Unele forme nu au putut fi descărcate, așa că în locul lor sunt afișate cutii.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triunghiuri: {0:N0}</value>
   </data>
 </root>

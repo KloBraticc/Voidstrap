@@ -1445,7 +1445,7 @@ Wil jy toetsmodus aktiveer?</value>
     <value>Geaktiveer</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Gestrem</value>
+    <value>Gedeaktiveer</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessie en aktiwiteit</value>
@@ -1984,29 +1984,8 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Oudste</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Langste besoeke</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Naam, stygend</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Naam, dalende</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Alle bedieners</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publiek</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privaat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Voorbehou</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nie aangeteken nie</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopieer skakel</value>
@@ -2016,12 +1995,6 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Geen besoeke om te wys nie.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Onbekend</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Gekontroleer: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Kon nie Robloxbegin nie.</value>
@@ -2911,8 +2884,17 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Raamgenerasie V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Voeg gegenereerde rame tussen regte by. Voeg 'n bietjie invoervertraging by. Onderbreek terwyl Roblox reeds so vinnig soos jou skerm loop.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Gladder beweging met 'n bietjie vertraging. Onbeperk gaan verby jou skerm se Hz en gebruik meer GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Af</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Aan + Onbeperk</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Wys gegenereerde rame</value>
@@ -2928,6 +2910,21 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Sterkte</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Lig</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Matig</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Sterk</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Volledig</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Gedeaktiveer</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simuleer eerder</value>
@@ -3222,6 +3219,24 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Volspoed terwyl Roblox gefokus is, versmoor terwyl jy uitgeskakel word.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Laat Roblox deur Windows op DirectX 12 loop, sonder om Roblox te verander. Die FPS hang van jou rekenaar af en kan laer wees as met DirectX 11, so probeer albei.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Hierdie rekenaar kan nie Roblox op DirectX 12 laat loop nie. Die grafiese kaart, sy drywer of hierdie Windows-weergawe ondersteun dit nie.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox het op DirectX 12 omgeval, so Voidstrap het DirectX 12 afgeskakel.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Jou rekenaar het omgeval of krag verloor terwyl Roblox op DirectX 12 geloop het, so Voidstrap het DirectX 12 afgeskakel.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox het sonder DirectX 12 begin, omdat VR of 'n ander instelling op hierdie rekenaar 'n ander grafiese modus nodig het.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Gevorderde Algemeen</value>
@@ -5139,6 +5154,9 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bande is in Hz. 0 dB is neutraal, tot plus of minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Op Linux verander die gelykmaker liedjies uit jou biblioteek, maar nie Spotify nie.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Voorskou:</value>
@@ -9827,16 +9845,16 @@ Voorbeeld:
     <value>Deaktiveer samesteller terwyl jy speel</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Voer RiShade Vulkan-naverwerkingskakeerders, diepte-effekte en lug-/weervoorinstellings op Mocktail uit sonder om Roblox-skakeerders aan te raak.</value>
+    <value>Voer RiShade Vulkan-naverwerkingskakeerders, diepte-effekte en lug-/weervoorinstellings op Sober / Mocktail uit sonder om Roblox-skakeerders aan te raak.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-skakeerders (Mocktail)</value>
+    <value>RiShade-skakeerders</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-naverwerking, diepte-effekte en lug-/weervoorinstellings vir Mocktail.</value>
+    <value>Vulkan-naverwerking, diepte-effekte en lug-/weervoorinstellings vir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober word nie deur die RiShade-uitbreiding ondersteun nie. Skakel die speler-looptyd na Mocktail om RiShade-skakeerders te gebruik.</value>
+    <value>Skakel die speler-looptyd na Sober / Mocktail om RiShade-skakeerders te gebruik.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Lug en weer</value>
@@ -9917,7 +9935,7 @@ Voorbeeld:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade gebruik sy Vulkan-skakeerderpyplyn op Mocktail sonder om Roblox-skakeerders aan te raak. Sober word nie ondersteun nie.
+    <value>RiShade gebruik sy Vulkan-skakeerderpyplyn op Sober / Mocktail sonder om Roblox-skakeerders aan te raak.
 
 Aktiveer RiShade?</value>
   </data>
@@ -10234,7 +10252,7 @@ Aktiveer RiShade?</value>
     <value>{0}u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Voer egte ReShade-skakeerders in Sober en Mocktail deur Vulkan uit, met diepte uit Roblox se weergawegange.</value>
+    <value>Voer egte ReShade-skakeerders in Sober, Rosemary en Mocktail deur Vulkan uit, met diepte uit Roblox se weergawegange.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade haak in Roblox se Vulkan-weergawegange en vang die dieptebuffer saam met die ruilkettingbeelde, sodat diepte-effekte werk sonder om Roblox se skakeerders aan te raak.</value>
@@ -10252,7 +10270,7 @@ Aktiveer RiShade?</value>
     <value>Effekte</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Gemerkte effekte loop in die volgorde waarin hulle gekies is, die volgende keer wat Sober of Mocktail begin.</value>
+    <value>Gemerkte effekte loop in die volgorde waarin hulle gekies is, die volgende keer wat Sober, Rosemary of Mocktail begin.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Maak skakeerdergids oop</value>
@@ -10273,7 +10291,7 @@ Aktiveer RiShade?</value>
     <value>ReShade loop in Sober en Mocktail. Skakel die speler-looptyd na een van hulle om dit te gebruik.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade is aan, en RiShade en ReShade kan nie saam in Mocktail loop nie, so ReShade word oorgeslaan. Skakel RiShade af of gebruik Sober.</value>
+    <value>RiShade is aan, en RiShade en ReShade kan nie saam in Sober / Mocktail loop nie, so ReShade word oorgeslaan. Skakel RiShade af.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasie en krediete</value>
@@ -11387,5 +11405,170 @@ Aktiveer RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} is nie geïnstalleer nie. {1} kan Roblox hierdie keer oopmaak, en {0} bly jou verstek.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Gebruik {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail het nie betyds klaar begin nie.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Laaste voltooide stap: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Die Vulkan-laag {0} is nie geïnstalleer nie.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox sal sonder daardie effekte begin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>'n Kopie van die oorspronklike lêer word behou.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nie deel van die geïnstalleerde Roblox nie</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox laai nie {0}-lêers nie</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} is vir hierdie gebruiker geïnstalleer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} is vir die hele stelsel geïnstalleer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Nog 'n kopie van Sober is geïnstalleer en word nie gebruik nie.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Draai elke raam volgens jou jongste muisbeweging net voor jy dit sien, sodat die kamera vinniger reageer. Bou NVIDIA Reflex 2 na vir elke grafiese kaart.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Wys kameravertraging</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Wys hoe lank die kamera neem om jou muis te volg, sonder en met Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Voeg by Begin-kieslys</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Jou spelkortpaaie</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Speletjies op jou werkskerm en in die Begin-kieslys, insluitend dié wat vanuit Roblox vasgespeld is.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Kortpad vir {0} is by jou Begin-kieslys gevoeg.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Gebruikers</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Soek Roblox gebruikers</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Tik 'n gebruikersnaam of vertoonnaam</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kontroleer tans bediener</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Bediener loop</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Bediener vol</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Bediener gesluit</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Besoeke: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Tyd gespeel</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Lêers: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Lettertipes</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modelle</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Vervang</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Behou die oorspronklike prentgrootte</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Vervang ook die @2x- en @3x-weergawes</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Hierdie lêer benodig 'n {0}-lêer.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Die mod {0} verander ook hierdie lêer en wen bo jou weergawe.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap slaan hierdie lêer oor by begin omdat Roblox 'n veranderde kopie sou ignoreer of weier.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Die Roblox-lêers is nie gevind nie. Begin Roblox een keer deur Voidstrap en verfris dan.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Vinnige aanmelding</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Op 'n toestel waar jy reeds by Roblox aangemeld is, maak Quick Sign In in die kieslys oop en voer hierdie kode in, of skandeer die prent.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Wag vir jou ander toestel</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} gevind. Bevestig die aanmelding op jou ander toestel.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Die aanmelding is op jou ander toestel gekanselleer.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Opnames</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>My volgorde</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nog geen opnames nie. Neem op in Roblox of met die Voidstrap-knipper en jou video's verskyn hier.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Skuif die gekose video's na die Herwinningsmandjie? Video's: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Hierdie video word gebruik. Maak die program toe wat dit gebruik en probeer weer.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Vee die versameling {0} uit? Sy video's bly op jou rekenaar.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Inhoud</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Hierdie lêertipe het geen voorskou nie.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Sommige vorms kon nie afgelaai word nie, daarom word blokke gewys.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Driehoeke: {0:N0}</value>
   </data>
 </root>

@@ -1926,29 +1926,8 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Pinakaluma</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Pinakamahabang pagbisita</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Pangalan, pataas</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Pangalan, pababa</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Lahat ng server</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Pampubliko</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Pribado</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Nakareserba</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Hindi naitala</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopyahin ang link</value>
@@ -1958,12 +1937,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Walang pagbisitang maipapakita.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Hindi alam</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Sinuri: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Hindi mailunsad ang Roblox.</value>
@@ -2958,8 +2931,17 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Pagbuo ng frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Nagdaragdag ng mga ginawang frame sa pagitan ng mga totoo. Nagdaragdag ng kaunting input delay. Humihinto muna kapag kasingbilis na ng screen mo ang Roblox.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mas makinis na galaw na may kaunting delay. Lumalampas ang Walang limitasyon sa Hz ng screen mo at mas gumagamit ng GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Naka-off</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Naka-on</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Naka-on + Walang limitasyon</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ipakita ang mga ginawang frame</value>
@@ -2975,6 +2957,21 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Lakas</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Banayad</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Katamtaman</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Malakas</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Buo</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Naka-disable</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>I-simulate na lang</value>
@@ -3269,6 +3266,24 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Buong bilis habang naka focus ang Roblox, nililimitahan kapag lumipat ka sa ibang window.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Pinapatakbo ang Roblox sa DirectX 12 sa pamamagitan ng Windows, nang hindi binabago ang Roblox. Nakadepende ang FPS sa PC mo at puwedeng mas mababa kaysa sa DirectX 11, kaya subukan ang pareho.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Hindi kayang patakbuhin ng PC na ito ang Roblox sa DirectX 12. Hindi ito suportado ng graphics card, ng driver nito, o ng bersyong ito ng Windows.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Nag-crash ang Roblox sa DirectX 12, kaya in-off ng Voidstrap ang DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Nag-crash o nawalan ng kuryente ang PC mo habang tumatakbo ang Roblox sa DirectX 12, kaya in-off ng Voidstrap ang DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Nagsimula ang Roblox nang walang DirectX 12, dahil kailangan ng VR o ng ibang setting sa PC na ito ang ibang graphics mode.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Advanced na pangkalahatan</value>
@@ -5135,6 +5150,9 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Nasa Hz ang mga band. Neutral ang 0 dB, hanggang plus o minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Sa Linux, binabago ng equalizer ang mga kanta sa iyong aklatan, pero hindi ang Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Silip: </value>
@@ -10132,16 +10150,16 @@ Halimbawa:
     <value>Huwag paganahin ang kompositor habang naglalaro</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Pinapatakbo ang mga RiShade Vulkan post processing shader, depth effect, at sky/weather preset sa Mocktail nang hindi ginagalaw ang mga shader ng Roblox.</value>
+    <value>Pinapatakbo ang mga RiShade Vulkan post processing shader, depth effect, at sky/weather preset sa Sober / Mocktail nang hindi ginagalaw ang mga shader ng Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Mga RiShade Shader (Mocktail)</value>
+    <value>Mga RiShade Shader</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan post processing, depth effect, at sky/weather preset para sa Mocktail.</value>
+    <value>Vulkan post processing, depth effect, at sky/weather preset para sa Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Hindi sinusuportahan ng RiShade extension ang Sober. Ilipat ang player runtime sa Mocktail para magamit ang mga RiShade shader.</value>
+    <value>Ilipat ang player runtime sa Sober / Mocktail para magamit ang mga RiShade shader.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Langit at Panahon</value>
@@ -10222,7 +10240,7 @@ Halimbawa:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Ginagamit ng RiShade ang Vulkan shader pipeline nito sa Mocktail nang hindi ginagalaw ang mga shader ng Roblox. Hindi suportado ang Sober.
+    <value>Ginagamit ng RiShade ang Vulkan shader pipeline nito sa Sober / Mocktail nang hindi ginagalaw ang mga shader ng Roblox.
 
 I-enable ang RiShade?</value>
   </data>
@@ -10539,7 +10557,7 @@ I-enable ang RiShade?</value>
     <value>{0}o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Pinapatakbo ang totoong ReShade shader sa Sober at Mocktail gamit ang Vulkan, na may depth mula sa render pass ng Roblox.</value>
+    <value>Pinapatakbo ang totoong ReShade shader sa Sober, Rosemary at Mocktail gamit ang Vulkan, na may depth mula sa render pass ng Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Kumakabit ang ReShade sa Vulkan render pass ng Roblox at kinukuha ang depth buffer kasama ng swapchain image, kaya gumagana ang depth effect nang hindi ginagalaw ang shader ng Roblox.</value>
@@ -10557,7 +10575,7 @@ I-enable ang RiShade?</value>
     <value>Mga effect</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Tumatakbo ang mga naka-check na effect ayon sa pagkakapili sa susunod na pagbukas ng Sober o Mocktail.</value>
+    <value>Tumatakbo ang mga naka-check na effect ayon sa pagkakapili sa susunod na pagbukas ng Sober, Rosemary o Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buksan ang shader folder</value>
@@ -10578,7 +10596,7 @@ I-enable ang RiShade?</value>
     <value>Gumagana ang ReShade sa Sober at Mocktail. Ilipat ang player runtime sa isa sa mga ito.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade o gamitin ang Sober.</value>
+    <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Sober / Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasyon at mga kredito</value>
@@ -11692,5 +11710,170 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Hindi naka-install ang {0}. Mabubuksan ng {1} ang Roblox sa pagkakataong ito, at mananatiling default mo ang {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Gamitin ang {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Hindi natapos sa oras ang pagsisimula ng Mocktail.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Huling natapos na hakbang: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Hindi naka-install ang {0} Vulkan layer.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Magsisimula ang Roblox nang wala ang mga effect na iyon.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>May itinabing kopya ng orihinal na file.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>hindi bahagi ng naka-install na Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Hindi nilo-load ng Roblox ang mga {0} file</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Naka-install ang {0} para sa user na ito</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Naka-install ang {0} para sa buong system</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>May isa pang kopya ng Sober na naka-install at hindi ginagamit.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Iniikot ang bawat frame ayon sa pinakahuling galaw ng mouse mo bago mo ito makita, kaya mas mabilis tumugon ang camera. Muling binuong NVIDIA Reflex 2 para sa lahat ng graphics card.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Ipakita ang delay ng camera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ipinapakita kung gaano katagal bago sumunod ang camera sa mouse mo, nang wala at may Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Idagdag sa Start menu</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Mga shortcut ng laro mo</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Mga laro sa desktop at Start menu mo, kasama ang mga naka-pin mula sa Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Naidagdag sa Start menu mo ang shortcut para sa {0}.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Mga user</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Maghanap ng mga user sa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>I-type ang username o display name</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Sinusuri ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Tumatakbo ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Puno ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Sarado ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Mga bisita: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oras ng laro</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Mga file: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Mga font</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mga modelo</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Pinalitan</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Panatilihin ang orihinal na laki ng larawan</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Palitan din ang mga bersyong @2x at @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Kailangan ng file na ito ng {0} file.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Binabago rin ng mod na {0} ang file na ito at nangingibabaw sa bersyon mo.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Nilalaktawan ng Voidstrap ang file na ito sa pagbukas dahil babalewalain o tatanggihan ng Roblox ang binagong kopya.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Hindi nahanap ang mga file ng Roblox. Buksan ang Roblox nang isang beses sa Voidstrap, tapos mag-refresh.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Mabilis na pag-sign in</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Sa device kung saan naka-sign in ka na sa Roblox, buksan ang Quick Sign In sa menu at ilagay ang code na ito, o i-scan ang larawan.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Hinihintay ang isa mo pang device</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Nahanap ang {0}. Kumpirmahin ang pag-sign in sa isa mo pang device.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kinansela ang pag-sign in sa isa mo pang device.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Mga recording</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ayos ko</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Wala pang recording. Mag-record sa Roblox o gamit ang Voidstrap clipper at lalabas dito ang mga video mo.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Ilipat ang mga napiling video sa Recycle Bin? Mga video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ginagamit ang video na ito. Isara ang program na gumagamit nito at subukan ulit.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Burahin ang koleksyong {0}? Mananatili sa PC mo ang mga video nito.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Nilalaman</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Walang preview ang ganitong uri ng file.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>May ilang hugis na hindi na-download, kaya mga kahon ang ipinapakita sa halip.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Mga tatsulok: {0:N0}</value>
   </data>
 </root>

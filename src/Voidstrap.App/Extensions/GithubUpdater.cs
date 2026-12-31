@@ -173,9 +173,7 @@ public static class GithubUpdater
         return string.Equals(asset.State, "uploaded", StringComparison.OrdinalIgnoreCase)
             && digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)
             && digest.Length == 71
-            && Uri.TryCreate(asset.BrowserDownloadUrl, UriKind.Absolute, out Uri? uri)
-            && uri.Scheme == Uri.UriSchemeHttps
-            && uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase);
+            && Voidstrap.Utility.Http.IsGitHubReleaseUrl(asset.BrowserDownloadUrl, App.UpdateRepository);
     }
 
     private static string? GetLinuxAssetName(string tag, LinuxInstallationKind kind)

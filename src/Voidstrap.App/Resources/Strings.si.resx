@@ -1445,7 +1445,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>සබල කර ඇත</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>ආබාධිතයි</value>
+    <value>අබල කර ඇත</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>සැසිය සහ ක්‍රියාකාරකම්</value>
@@ -1984,29 +1984,8 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>පැරණිම</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>දීර්ඝතම චාරිකා</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>නම, ආරෝහණ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>නම, බැසයාම</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>සියලුම සේවාදායකයන්</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>පොදු</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>පුද්ගලිකයි</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>වෙන් කර ඇත</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>පටිගත කර නැත</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>සබැඳිය පිටපත් කරන්න</value>
@@ -2016,12 +1995,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>පෙන්වීමට පැමිණීම් නැත.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>නොදන්නා</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>පරීක්ෂා කරන ලදී: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxදියත් කිරීමට නොහැකි විය.</value>
@@ -2911,8 +2884,17 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>රාමු උත්පාදනය V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>සැබෑ ඒවා අතර ජනනය කරන ලද රාමු එකතු කරයි. කුඩා ආදාන ප්‍රමාදයක් එක් කරයි. Roblox දැනටමත් ඔබේ තිරය තරම් වේගයෙන් ක්‍රියා කරන විට මෙය විරාම වේ.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>සුළු ප්‍රමාදයක් සහිත වඩා සුමට චලනය. “අසීමිතයි” විකල්පය ඔබේ තිරයේ Hz ඉක්මවා යන අතර GPU වැඩියෙන් භාවිත කරයි.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>අක්‍රියයි</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ක්‍රියාත්මකයි</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ක්‍රියාත්මකයි + අසීමිතයි</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ජනනය කළ රාමු පෙන්වන්න</value>
@@ -2928,6 +2910,21 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ශක්තිය</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>මෘදු</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>මධ්‍යම</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ප්‍රබල</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>සම්පූර්ණ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>අබල කර ඇත</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ඒ වෙනුවට අනුකරණය කරන්න</value>
@@ -3222,6 +3219,24 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox නාභිගත කර ඇති අතර සම්පූර්ණ වේගය, ඔබව ටැබ් කර ඇති විට තෙරපුම.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox වෙනස් නොකර Windows හරහා එය DirectX 12 මත ධාවනය කරයි. FPS ඔබේ පරිගණකය අනුව වෙනස් වන අතර DirectX 11 ට වඩා අඩු විය හැක, එබැවින් දෙකම උත්සාහ කර බලන්න.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>මෙම පරිගණකයට DirectX 12 මත Roblox ධාවනය කළ නොහැක. ග්‍රැෆික් කාඩ්පත, එහි ධාවකය හෝ මෙම Windows අනුවාදය එයට සහාය නොදක්වයි.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 මත Roblox බිඳ වැටුණු නිසා Voidstrap විසින් DirectX 12 අක්‍රිය කරන ලදී.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 මත ධාවනය වෙමින් තිබියදී ඔබේ පරිගණකය බිඳ වැටුණු හෝ විදුලිය විසන්ධි වූ නිසා Voidstrap විසින් DirectX 12 අක්‍රිය කරන ලදී.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR හෝ මෙම පරිගණකයේ වෙනත් සැකසීමකට වෙනස් ග්‍රැෆික් මාදිලියක් අවශ්‍ය නිසා Roblox DirectX 12 නොමැතිව ආරම්භ විය.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>උසස් ජෙනරාල්</value>
@@ -5139,6 +5154,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>සංගීත කණ්ඩායම් Hz වලින් ඇත. 0 dB මධ්‍යස්ථ, එකතු හෝ අඩු 12 dB දක්වා.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux හි සමකරනය ඔබේ පුස්තකාලයේ ගීත වෙනස් කරයි, නමුත් Spotify වෙනස් නොකරයි.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>පෙරදසුන:</value>
@@ -9828,16 +9846,16 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>ක්‍රීඩා කරන අතරතුර සංයුතිය අක්‍රිය කරන්න</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox shader ස්පර්ශ නොකර Mocktail මත RiShade Vulkan පසු සැකසුම් shader, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම් ධාවනය කරයි.</value>
+    <value>Roblox shader ස්පර්ශ නොකර Sober / Mocktail මත RiShade Vulkan පසු සැකසුම් shader, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම් ධාවනය කරයි.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade Shader (Mocktail)</value>
+    <value>RiShade Shader</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail සඳහා Vulkan පසු සැකසුම්, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම්.</value>
+    <value>Sober / Mocktail සඳහා Vulkan පසු සැකසුම්, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම්.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade දිගුව Sober සඳහා සහාය නොදක්වයි. RiShade shader භාවිත කිරීමට ක්‍රීඩක ධාවන පරිසරය Mocktail වෙත මාරු කරන්න.</value>
+    <value>RiShade shader භාවිත කිරීමට ක්‍රීඩක ධාවන පරිසරය Sober / Mocktail වෙත මාරු කරන්න.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>අහස සහ කාලගුණය</value>
@@ -9918,7 +9936,7 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>ධ්‍රැවීය ආලෝකය</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox shader ස්පර්ශ නොකර Mocktail මත තම Vulkan shader නල මාර්ගය භාවිත කරයි. Sober සඳහා සහාය නැත.
+    <value>RiShade, Roblox shader ස්පර්ශ නොකර Sober / Mocktail මත තම Vulkan shader නල මාර්ගය භාවිත කරයි.
 
 RiShade සබල කරන්නද?</value>
   </data>
@@ -10235,7 +10253,7 @@ RiShade සබල කරන්නද?</value>
     <value>පැ{0}</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox හි render pass වලින් ගැඹුර ගෙන Vulkan හරහා Sober සහ Mocktail හි සැබෑ ReShade shader ධාවනය කරයි.</value>
+    <value>Roblox හි render pass වලින් ගැඹුර ගෙන Vulkan හරහා Sober, Rosemary සහ Mocktail හි සැබෑ ReShade shader ධාවනය කරයි.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade, Roblox හි Vulkan render pass වලට සම්බන්ධ වී swapchain රූප සමඟ depth buffer ලබා ගනී, එබැවින් Roblox shader ස්පර්ශ නොකර ගැඹුරු බලපෑම් ක්‍රියා කරයි.</value>
@@ -10253,7 +10271,7 @@ RiShade සබල කරන්නද?</value>
     <value>බලපෑම්</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>තෝරාගත් බලපෑම් Sober හෝ Mocktail ඊළඟ වරට ආරම්භ වන විට තේරූ පිළිවෙළට ධාවනය වේ.</value>
+    <value>තෝරාගත් බලපෑම් Sober, Rosemary හෝ Mocktail ඊළඟ වරට ආරම්භ වන විට තේරූ පිළිවෙළට ධාවනය වේ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>shader ෆෝල්ඩරය විවෘත කරන්න</value>
@@ -10274,7 +10292,7 @@ RiShade සබල කරන්නද?</value>
     <value>ReShade, Sober සහ Mocktail හි ධාවනය වේ. ක්‍රීඩක ධාවන පරිසරය ඒවායින් එකකට මාරු කරන්න.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade සක්‍රියයි, RiShade සහ ReShade Mocktail හි එකට ධාවනය කළ නොහැකි නිසා ReShade මඟ හරිනු ලැබේ. RiShade අක්‍රිය කරන්න හෝ Sober භාවිත කරන්න.</value>
+    <value>RiShade සක්‍රියයි, RiShade සහ ReShade Sober / Mocktail හි එකට ධාවනය කළ නොහැකි නිසා ReShade මඟ හරිනු ලැබේ. RiShade අක්‍රිය කරන්න.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ආශ්වාදය සහ ණය</value>
@@ -11388,5 +11406,170 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>හඬ පරිමාව {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ස්ථාපනය කර නැත. මෙවර {1} හට Roblox විවෘත කළ හැකි අතර {0} ඔබේ පෙරනිමිය ලෙස පවතී.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} භාවිතා කරන්න</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail නියමිත වේලාවට ආරම්භ වී අවසන් වූයේ නැත.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>අවසන් වරට සම්පූර්ණ වූ පියවර: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan ස්තරය ස්ථාපනය කර නැත.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox එම ප්‍රයෝග නොමැතිව ආරම්භ වේ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>මුල් ගොනුවේ පිටපතක් තබා ගනී.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ස්ථාපිත Roblox හි කොටසක් නොවේ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ගොනු පූරණය නොකරයි</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} මෙම පරිශීලකයා සඳහා ස්ථාපනය කර ඇත</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} සම්පූර්ණ පද්ධතිය සඳහා ස්ථාපනය කර ඇත</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober හි තවත් පිටපතක් ස්ථාපනය කර ඇති අතර එය භාවිතා නොවේ.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ඔබ දැකීමට මොහොතකට පෙර සෑම රාමුවක්ම ඔබේ මූසිකයේ නවතම චලනයට අනුව හරවයි, එබැවින් කැමරාව වඩා වේගයෙන් ප්‍රතිචාර දක්වයි. සෑම ග්‍රැෆික් කාඩ්පතකටම NVIDIA Reflex 2 නැවත ගොඩනඟයි.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>කැමරාවේ ප්‍රමාදය පෙන්වන්න</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Frame Warp නොමැතිව සහ එය සමඟ කැමරාව ඔබේ මූසිකය අනුගමනය කිරීමට ගතවන කාලය පෙන්වයි.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ආරම්භක මෙනුවට එක් කරන්න</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ඔබේ ක්‍රීඩා කෙටිමං</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ඔබේ ඩෙස්ක්ටොප් එකේ සහ ආරම්භක මෙනුවේ ඇති ක්‍රීඩා, Roblox වෙතින් අමුණන ලද ඒවා ද ඇතුළුව.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} සඳහා කෙටිමග ඔබේ ආරම්භක මෙනුවට එකතු කළා.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>පරිශීලකයින්</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox පරිශීලකයින් සොයන්න</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>පරිශීලක නාමයක් හෝ දර්ශන නාමයක් ටයිප් කරන්න</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>සේවාදායකය පරීක්ෂා කරමින්</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>සේවාදායකය ක්‍රියාත්මකයි</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>සේවාදායකය පිරී ඇත</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>සේවාදායකය වසා ඇත</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>පැමිණීම්: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ක්‍රීඩා කළ කාලය</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ගොනු: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>අකුරු</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ආකෘති</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ප්‍රතිස්ථාපිත</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>රූපයේ මුල් ප්‍රමාණය තබාගන්න</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x සහ @3x අනුවාද ද ප්‍රතිස්ථාපනය කරන්න</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>මෙම ගොනුවට {0} ගොනුවක් අවශ්‍යයි.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} මොඩ් එක ද මෙම ගොනුව වෙනස් කරන අතර ඔබේ අනුවාදයට වඩා ප්‍රමුඛ වේ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox වෙනස් කළ පිටපතක් නොසලකා හරින හෝ ප්‍රතික්ෂේප කරන නිසා Voidstrap ආරම්භයේදී මෙම ගොනුව මඟ හරියි.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ගොනු හමු නොවීය. Voidstrap හරහා Roblox එක් වරක් ආරම්භ කර නැවුම් කරන්න.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ඉක්මන් පිවිසුම</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ඔබ දැනටමත් Roblox වෙත පිවිස ඇති උපාංගයක, මෙනුවේ Quick Sign In විවෘත කර මෙම කේතය ඇතුළත් කරන්න, නැතහොත් පින්තූරය ස්කෑන් කරන්න.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ඔබේ අනෙක් උපාංගය බලා සිටී</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} හමු විය. ඔබේ අනෙක් උපාංගයේ පිවිසුම තහවුරු කරන්න.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ඔබේ අනෙක් උපාංගයේ පිවිසුම අවලංගු කරන ලදී.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>පටිගත කිරීම්</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>මගේ අනුපිළිවෙල</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>තවම පටිගත කිරීම් නැත. Roblox හි හෝ Voidstrap ක්ලිපරය සමඟ පටිගත කරන්න, ඔබේ වීඩියෝ මෙහි පෙනෙනු ඇත.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>තෝරාගත් වීඩියෝ ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යන්නද? වීඩියෝ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>මෙම වීඩියෝව භාවිතයේ ඇත. එය භාවිත කරන වැඩසටහන වසා නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} එකතුව මකන්නද? එහි වීඩියෝ ඔබේ පරිගණකයේ පවතී.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>අන්තර්ගතය</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>මෙම ගොනු වර්ගයට පෙරදසුනක් නැත.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>සමහර හැඩ බාගත කළ නොහැකි විය, එබැවින් ඒ වෙනුවට පෙට්ටි පෙන්වයි.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ත්‍රිකෝණ: {0:N0}</value>
   </data>
 </root>

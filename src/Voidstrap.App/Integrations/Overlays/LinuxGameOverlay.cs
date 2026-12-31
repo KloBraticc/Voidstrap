@@ -13,8 +13,17 @@ internal static class LinuxGameOverlay
     public const string LayerName = "VK_LAYER_VOIDSTRAP_overlay";
 
     private const uint Magic = 0x564f5356;
-    private const uint Version = 1;
-    private const int HeaderSize = 64;
+    private const uint Version = 2;
+    private const int HeaderSize = 160;
+    private const int RegionTable = 64;
+    private const int RegionEntry = 48;
+    private const int DamageEntry = 16;
+    private const int SizeEntry = 32;
+    private const int FrameInterval = 16;
+    private const int IdleInterval = 250;
+    private const int RefreshInterval = 250;
+    private const int RecaptureInterval = 1000;
+    private const int UntrackedInterval = 33;
     private const int MaxEdge = 4096;
     private const long SlotSize = (long)MaxEdge * MaxEdge * 4;
     private const string LayerLibraryResource = "Voidstrap.Resources.Linux.libvoidstrap_overlay.so";
@@ -46,12 +55,17 @@ internal static class LinuxGameOverlay
     private static MemoryMappedViewAccessor? _view;
     private static string? _path;
     private static Timer? _timer;
+    private static int _interval;
+    private static readonly object SurfaceGate = new();
+    private static readonly OverlayRegion[] Stale = new OverlayRegion[2];
+    private static List<OverlaySurface> _surfaces = new();
+    private static MemoryMappedViewAccessor? _composedView;
+    private static OverlayRegion _pending;
+    private static bool _visible;
     private static byte[] _pixels = Array.Empty<byte>();
     private static int _width;
     private static int _height;
-    private static int _slot;
     private static uint _sequence;
-    private static string _signature = "";
     private static volatile nint[] _windows = Array.Empty<nint>();
     private static volatile nint[] _painted = Array.Empty<nint>();
     private static readonly object WindowGate = new();
@@ -75,9 +89,7 @@ internal static class LinuxGameOverlay
         }
     }
 
-    private static byte[] _capture = Array.Empty<byte>();
-    private static int _ticks;
-    private static int _rendering;
+    private static long _refreshAt;
     private static int _refreshPending;
     private static volatile bool _active;
 
@@ -123,8 +135,8 @@ internal static class LinuxGameOverlay
             if (_view == null || _timer != null)
                 return;
             _active = true;
-            _signature = "";
-            _timer = new Timer(OnTick, null, 0, 33);
+            _interval = FrameInterval;
+            _timer = new Timer(OnTick, null, 0, FrameInterval);
             App.Logger.WriteLine(LOG_IDENT, "The in game Vulkan overlay worker started");
         }
     }
@@ -182,6 +194,12 @@ internal static class LinuxGameOverlay
                 catch (IOException) { }
                 _path = null;
             }
+        }
+        lock (SurfaceGate)
+        {
+            ReleaseSurfaces();
+            _composedView = null;
+            _pixels = Array.Empty<byte>();
         }
         RevealWindows();
     }
@@ -307,7 +325,7 @@ internal static class LinuxGameOverlay
 
     private static void OnTick(object? state)
     {
-        if (Interlocked.Exchange(ref _rendering, 1) != 0)
+        if (!Monitor.TryEnter(SurfaceGate))
             return;
         try
         {
@@ -315,17 +333,19 @@ internal static class LinuxGameOverlay
         }
         catch (Exception ex)
         {
-            _signature = "";
+            _composedView = null;
             App.Logger.WriteLine("LinuxGameOverlay", "The in game overlay frame could not be drawn: " + ex.Message);
         }
         finally
         {
-            Interlocked.Exchange(ref _rendering, 0);
+            Monitor.Exit(SurfaceGate);
         }
     }
 
-    private static void RefreshWindows()
+    public static void RefreshWindows()
     {
+        if (!Active)
+            return;
         Application? application = Application.Current;
         if (application == null || application.Dispatcher.HasShutdownStarted)
             return;
@@ -379,6 +399,8 @@ internal static class LinuxGameOverlay
                 }
                 _windows = handles.ToArray();
             }
+            if (handles.Count != 0)
+                SetInterval(FrameInterval);
         }
         finally
         {
@@ -401,6 +423,17 @@ internal static class LinuxGameOverlay
         );
     }
 
+    private static void SetInterval(int interval)
+    {
+        lock (Gate)
+        {
+            if (_timer == null || _interval == interval)
+                return;
+            _interval = interval;
+            _timer.Change(interval == FrameInterval ? 0 : interval, interval);
+        }
+    }
+
     private static void Render()
     {
         MemoryMappedViewAccessor? view;
@@ -416,17 +449,28 @@ internal static class LinuxGameOverlay
         }
         if (width <= 0 || height <= 0)
             return;
-        if (_ticks++ % 8 == 0)
+        long now = Environment.TickCount64;
+        if (now >= _refreshAt)
+        {
+            _refreshAt = now + RefreshInterval;
             RefreshWindows();
+        }
         nint[] windows = _windows;
         if (windows.Length == 0)
         {
+            if (_surfaces.Count != 0)
+                ClearSurfaces();
             PublishInvisible(view);
+            SetInterval(IdleInterval);
             return;
         }
         width = Math.Min(width, MaxEdge);
         height = Math.Min(height, MaxEdge);
+        Compose(view, windows, width, height, now);
+    }
 
+    private static void Compose(MemoryMappedViewAccessor view, nint[] windows, int width, int height, long now)
+    {
         RobloxWindowRect game = RobloxWindowTracker.Current;
         (int gameLeft, int gameTop, int gameWidth, int gameHeight) =
             game.Valid && game.Width > 0 && game.Height > 0 ? (game.Left, game.Top, game.Width, game.Height) : (0, 0, width, height);
@@ -444,129 +488,249 @@ internal static class LinuxGameOverlay
         double scaleX = (double)width / gameWidth;
         double scaleY = (double)height / gameHeight;
 
-        if (_width != width || _height != height || _pixels.Length != width * height * 4)
+        OverlayRegion frame = new(0, 0, width, height);
+        OverlayRegion damage = default;
+        if (_composedView != view || _width != width || _height != height)
         {
             _pixels = new byte[width * height * 4];
             _width = width;
             _height = height;
-        }
-        else
-        {
-            Array.Clear(_pixels);
+            _visible = false;
+            _composedView = view;
+            _pending = default;
+            Array.Clear(Stale);
+            damage = frame;
         }
 
-        List<nint> painted = new(windows.Length);
-        System.Text.StringBuilder signature = new();
-        signature.Append(width).Append('x').Append(height).Append(',').Append(gameLeft).Append(',')
-            .Append(gameTop).Append(',').Append(gameWidth).Append(',').Append(gameHeight);
-        foreach (nint window in windows)
+        damage = damage.Union(ListSurfaces(windows));
+        foreach (OverlaySurface surface in _surfaces)
         {
-            double windowOpacity = Opacity.TryGetValue(window, out double stored) ? stored : 1;
-            if (windowOpacity <= 0)
+            double opacity = Opacity.TryGetValue(surface.Window, out double stored) ? stored : 1;
+            damage = damage.Union(surface.Update(gameLeft, gameTop, scaleX, scaleY, opacity, now));
+        }
+        damage = damage.Intersect(frame);
+        if (!damage.IsEmpty)
+        {
+            OverlayComposer.Clear(_pixels, width, damage);
+            foreach (OverlaySurface surface in _surfaces)
+                surface.Draw(_pixels, width, frame, damage);
+            MarkChanged(damage);
+        }
+
+        OverlayRegion bounds = default;
+        List<nint> painted = new(_surfaces.Count);
+        foreach (OverlaySurface surface in _surfaces)
+        {
+            if (!surface.Drawn)
                 continue;
-            if (
-                !Voidstrap.Platform.Linux.LinuxWindowInterop.TryCaptureOverlayPremultiplied(
-                    window,
-                    ref _capture,
-                    out int left,
-                    out int top,
-                    out int captureWidth,
-                    out int captureHeight
-                )
-            )
-                continue;
-            int hash = 17;
-            for (int index = 3; index < captureWidth * captureHeight * 4; index += 61)
-                hash = hash * 31 + _capture[index] + _capture[index - 1] * 7;
-            signature
-                .Append('|')
-                .Append(window)
-                .Append(',')
-                .Append(left)
-                .Append(',')
-                .Append(top)
-                .Append(',')
-                .Append(captureWidth)
-                .Append(',')
-                .Append(captureHeight)
-                .Append(',')
-                .Append(hash);
-            signature.Append(',').Append((int)(windowOpacity * 100));
-            if (Composite(left - gameLeft, top - gameTop, captureWidth, captureHeight, scaleX, scaleY, windowOpacity))
-                painted.Add(window);
+            painted.Add(surface.Window);
+            bounds = bounds.Union(surface.VisibleArea.Intersect(frame));
         }
         if (painted.Count == 0)
         {
             PublishInvisible(view);
             return;
         }
-        string current = signature.ToString();
-        if (current == _signature && _ticks % 4 != 0)
+        Publish(view, painted, bounds);
+    }
+
+    private static OverlayRegion ListSurfaces(nint[] windows)
+    {
+        bool same = windows.Length == _surfaces.Count;
+        for (int index = 0; same && index < windows.Length; index++)
+            same = _surfaces[index].Window == windows[index];
+        if (same)
+            return default;
+        OverlayRegion changed = default;
+        List<OverlaySurface> next = new(windows.Length);
+        foreach (nint window in windows)
+            next.Add(_surfaces.Find(surface => surface.Window == window) ?? new OverlaySurface(window));
+        foreach (OverlaySurface surface in _surfaces)
+        {
+            changed = changed.Union(surface.VisibleArea);
+            if (!next.Contains(surface))
+                surface.Release();
+        }
+        _surfaces = next;
+        return changed;
+    }
+
+    private static void ReleaseSurfaces()
+    {
+        foreach (OverlaySurface surface in _surfaces)
+            surface.Release();
+        _surfaces.Clear();
+    }
+
+    private static void ClearSurfaces()
+    {
+        OverlayRegion region = default;
+        foreach (OverlaySurface surface in _surfaces)
+            region = region.Union(surface.VisibleArea);
+        region = region.Intersect(new OverlayRegion(0, 0, _width, _height));
+        ReleaseSurfaces();
+        if (_composedView == null || region.IsEmpty)
             return;
+        OverlayComposer.Clear(_pixels, _width, region);
+        MarkChanged(region);
+    }
+
+    private static void MarkChanged(OverlayRegion region)
+    {
+        _pending = _pending.Union(region);
+        Stale[0] = Stale[0].Union(region);
+        Stale[1] = Stale[1].Union(region);
+    }
+
+    private static void Publish(MemoryMappedViewAccessor view, List<nint> painted, OverlayRegion bounds)
+    {
         lock (Gate)
         {
             if (view != _view)
                 return;
-            int slot = _slot ^ 1;
-            long offset = HeaderSize + slot * SlotSize;
-            view.WriteArray(offset, _pixels, 0, _pixels.Length);
-            view.Write(16, (uint)width);
-            view.Write(20, (uint)height);
-            Thread.MemoryBarrier();
-            view.Write(12, (uint)slot);
-            _slot = slot;
-            Thread.MemoryBarrier();
-            view.Write(8, ++_sequence);
-            view.Write(24, 1u);
-            _signature = current;
             _painted = painted.ToArray();
+            if (_visible && _pending.IsEmpty)
+                return;
+            uint sequence = _sequence + 1;
+            int slot = (int)(sequence & 1);
+            WritePixels(view, HeaderSize + slot * SlotSize, Stale[slot]);
+            WriteRegion(view, RegionTable + slot * RegionEntry, bounds);
+            WriteRegion(view, RegionTable + slot * RegionEntry + DamageEntry, _pending);
+            view.Write(RegionTable + slot * RegionEntry + SizeEntry, (uint)_width);
+            view.Write(RegionTable + slot * RegionEntry + SizeEntry + 4, (uint)_height);
+            Thread.MemoryBarrier();
+            view.Write(8, sequence);
+            view.Write(24, 1u);
+            _sequence = sequence;
+            _visible = true;
+            _pending = default;
+            Stale[slot] = default;
         }
+    }
+
+    private static void WritePixels(MemoryMappedViewAccessor view, long offset, OverlayRegion region)
+    {
+        for (int y = region.Top; y < region.Bottom; y++)
+        {
+            int start = (y * _width + region.Left) * 4;
+            view.SafeMemoryMappedViewHandle.WriteSpan<byte>((ulong)(offset + start), _pixels.AsSpan(start, region.Width * 4));
+        }
+    }
+
+    private static void WriteRegion(MemoryMappedViewAccessor view, int offset, OverlayRegion region)
+    {
+        view.Write(offset, (uint)region.Left);
+        view.Write(offset + 4, (uint)region.Top);
+        view.Write(offset + 8, (uint)region.Width);
+        view.Write(offset + 12, (uint)region.Height);
     }
 
     private static void PublishInvisible(MemoryMappedViewAccessor view)
     {
         lock (Gate)
         {
+            _visible = false;
             if (view != _view || _painted.Length == 0)
                 return;
             view.Write(24, 0u);
-            _signature = "";
             _painted = Array.Empty<nint>();
         }
     }
 
-    private static bool Composite(int left, int top, int sourceWidth, int sourceHeight, double scaleX, double scaleY, double opacity)
+    private sealed class OverlaySurface
     {
-        int destinationLeft = (int)Math.Round(left * scaleX);
-        int destinationTop = (int)Math.Round(top * scaleY);
-        int destinationWidth = Math.Max(1, (int)Math.Round(sourceWidth * scaleX));
-        int destinationHeight = Math.Max(1, (int)Math.Round(sourceHeight * scaleY));
-        bool drawn = false;
-        for (int y = Math.Max(0, -destinationTop); y < destinationHeight; y++)
+        private readonly nint _damage;
+        private readonly int _damageEvent;
+        private byte[] _current = Array.Empty<byte>();
+        private byte[] _spare = Array.Empty<byte>();
+        private int _surfaceWidth;
+        private int _surfaceHeight;
+        private long _capturedAt;
+        private bool _stale = true;
+        private bool _shown;
+        private OverlayPlacement _placement;
+
+        public OverlaySurface(nint window)
         {
-            int targetY = destinationTop + y;
-            if (targetY >= _height)
-                break;
-            int sourceY = Math.Min(sourceHeight - 1, (int)(y / scaleY));
-            for (int x = Math.Max(0, -destinationLeft); x < destinationWidth; x++)
-            {
-                int targetX = destinationLeft + x;
-                if (targetX >= _width)
-                    break;
-                int sourceX = Math.Min(sourceWidth - 1, (int)(x / scaleX));
-                int source = (sourceY * sourceWidth + sourceX) * 4;
-                int alpha = (int)(_capture[source + 3] * opacity);
-                if (alpha == 0)
-                    continue;
-                int target = (targetY * _width + targetX) * 4;
-                int inverse = 255 - alpha;
-                _pixels[target] = (byte)Math.Min(255, (int)(_capture[source] * opacity) + _pixels[target] * inverse / 255);
-                _pixels[target + 1] = (byte)Math.Min(255, (int)(_capture[source + 1] * opacity) + _pixels[target + 1] * inverse / 255);
-                _pixels[target + 2] = (byte)Math.Min(255, (int)(_capture[source + 2] * opacity) + _pixels[target + 2] * inverse / 255);
-                _pixels[target + 3] = (byte)(alpha + _pixels[target + 3] * inverse / 255);
-                drawn = true;
-            }
+            Window = window;
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryCreateWindowDamage(window, out _damage, out _damageEvent);
         }
-        return drawn;
+
+        public nint Window { get; }
+
+        public bool Drawn { get; private set; }
+
+        public OverlayRegion VisibleArea => _shown ? _placement.Area : default;
+
+        public OverlayRegion Update(int gameLeft, int gameTop, double scaleX, double scaleY, double opacity, long now)
+        {
+            OverlayRegion before = VisibleArea;
+            OverlayPlacement previous = _placement;
+            bool wasShown = _shown;
+            _shown = Capture(opacity, now, out int left, out int top, out OverlayRegion changed);
+            if (!_shown)
+            {
+                Drawn = false;
+                return before;
+            }
+            _placement = new OverlayPlacement(left - gameLeft, top - gameTop, _surfaceWidth, _surfaceHeight, scaleX, scaleY, opacity);
+            return wasShown && _placement == previous ? _placement.ToTarget(changed) : before.Union(_placement.Area);
+        }
+
+        public void Draw(byte[] target, int width, OverlayRegion frame, OverlayRegion region)
+        {
+            if (!_shown || _placement.Area.Intersect(frame).IsEmpty)
+            {
+                Drawn = false;
+                return;
+            }
+            if (region.Intersect(_placement.Area).IsEmpty)
+                return;
+            OverlayComposer.Blend(target, width, _current, _placement, region);
+            Drawn = OverlayComposer.HasContent(_current, _placement, frame);
+        }
+
+        public void Release()
+        {
+            Voidstrap.Platform.Linux.LinuxWindowInterop.DestroyWindowDamage(_damage, _damageEvent);
+        }
+
+        private bool Capture(double opacity, long now, out int left, out int top, out OverlayRegion changed)
+        {
+            left = 0;
+            top = 0;
+            changed = default;
+            if (
+                opacity <= 0
+                || !Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetOverlayBounds(
+                    Window, out left, out top, out int width, out int height, out bool opaque
+                )
+            )
+            {
+                _stale = true;
+                return false;
+            }
+            bool resized = width != _surfaceWidth || height != _surfaceHeight;
+            bool damaged = Voidstrap.Platform.Linux.LinuxWindowInterop.TryConsumeWindowDamage(_damage, _damageEvent);
+            if (!resized && !damaged && !_stale && now - _capturedAt < (_damage != 0 ? RecaptureInterval : UntrackedInterval))
+                return true;
+            int bytes = width * height * 4;
+            if (_spare.Length < bytes)
+                _spare = new byte[bytes];
+            if (!Voidstrap.Platform.Linux.LinuxWindowInterop.TryCaptureOverlayPremultiplied(Window, width, height, opaque, _spare))
+            {
+                _stale = true;
+                return false;
+            }
+            changed = resized
+                ? new OverlayRegion(0, 0, width, height)
+                : OverlayComposer.FindChange(_current, _spare, width, height);
+            (_current, _spare) = (_spare, _current);
+            _surfaceWidth = width;
+            _surfaceHeight = height;
+            _capturedAt = now;
+            _stale = false;
+            return true;
+        }
     }
 }

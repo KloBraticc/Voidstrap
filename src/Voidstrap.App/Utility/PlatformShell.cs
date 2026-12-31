@@ -44,7 +44,7 @@ internal static class PlatformShell
 
             if (OperatingSystem.IsMacOS())
             {
-                using Process? process = Process.Start(new ProcessStartInfo("open", "-R \"" + file + "\"") { UseShellExecute = false });
+                using Process? process = Process.Start(new ProcessStartInfo("open", ["-R", file]) { UseShellExecute = false });
                 return process is not null;
             }
 

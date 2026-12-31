@@ -1445,7 +1445,7 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
     <value>Işledildi</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Maýyp</value>
+    <value>Öçürilen</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessiýa we işjeňlik</value>
@@ -1984,29 +1984,8 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Iň köne</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Iň uzak sapar</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Ady, ýokarlanýan</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Ady, aşak düşýän</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Allhli serwerler</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Köpçülik</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Hususy</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Goragly</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Recordedazga alynmady</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Baglanyşygy göçüriň</value>
@@ -2016,12 +1995,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Görkezmek üçin sapar ýok.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Näbelli</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Barlanyldy: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxişledip bolmady.</value>
@@ -2911,8 +2884,17 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadr döretmek V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Hakykylaryň arasynda döredilen ramkalary goşýar. Biraz giriş gijikdirmesini goşýar. Roblox eýýäm ekranyňyz ýaly çalt işleýän bolsa, säginýär.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Azajyk gijikdirme bilen has ýumşak hereket. Çäksiz ekranyňyzyň Hz sanyndan geçýär we has köp GPU ulanýar.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Öçük</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Açyk</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Açyk + Çäksiz</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Döredilen çarçuwalary görkeziň</value>
@@ -2928,6 +2910,21 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Güýç</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ýeňil</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Ortaça</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Güýçli</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Doly</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Öçürilen</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Munuň ýerine simulasiýa ediň</value>
@@ -3222,6 +3219,24 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ünsi jemlän wagtynda doly tizlik, çykarylanda gysylýar.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-y üýtgetmän, Windows arkaly DirectX 12-de işledýär. FPS kompýuteriňize bagly we DirectX 11-den pes bolup biler, şonuň üçin ikisini hem synap görüň.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Bu kompýuter Roblox-y DirectX 12-de işledip bilmeýär. Grafika kartasy, onuň draýweri ýa-da Windows-yň bu wersiýasy muny goldamaýar.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12-de näsazlyk bilen ýapyldy, şonuň üçin Voidstrap DirectX 12-ni öçürdi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12-de işleýärkä kompýuteriňiz näsazlandy ýa-da togy kesildi, şonuň üçin Voidstrap DirectX 12-ni öçürdi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12-siz başlady, sebäbi VR ýa-da bu kompýuterdäki başga bir sazlama başga grafika tertibini talap edýär.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ösen general</value>
@@ -5139,6 +5154,9 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Toparlar Hz. 0 dB bitarap, goşmaça ýa-da minus 12 dB çenli.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux ulgamynda ekwalaýzer kitaphanaňyzdaky aýdymlary üýtgedýär, ýöne Spotify-y üýtgetmeýär.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Öňünden syn:</value>
@@ -9827,16 +9845,16 @@ Mysal:
     <value>Oýnaýarka kompozitory öçüriň</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox şeýderlerine degmezden Mocktail-de RiShade Vulkan soňky işleme şeýderlerini, çuňluk effektlerini we asman/howa öňünden sazlamalaryny işledýär.</value>
+    <value>Roblox şeýderlerine degmezden Sober / Mocktail-de RiShade Vulkan soňky işleme şeýderlerini, çuňluk effektlerini we asman/howa öňünden sazlamalaryny işledýär.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade şeýderleri (Mocktail)</value>
+    <value>RiShade şeýderleri</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail üçin Vulkan soňky işleme, çuňluk effektleri we asman/howa öňünden sazlamalary.</value>
+    <value>Sober / Mocktail üçin Vulkan soňky işleme, çuňluk effektleri we asman/howa öňünden sazlamalary.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade giňeltmesi Sober-i goldamaýar. RiShade şeýderlerini ulanmak üçin oýunçynyň işleýiş gurşawyny Mocktail-e geçiriň.</value>
+    <value>RiShade şeýderlerini ulanmak üçin oýunçynyň işleýiş gurşawyny Sober / Mocktail-e geçiriň.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Asman we howa</value>
@@ -9917,7 +9935,7 @@ Mysal:
     <value>Demirgazyk şapagy</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox şeýderlerine degmezden Mocktail-de öz Vulkan şeýder liniýasyny ulanýar. Sober goldanmaýar.
+    <value>RiShade Roblox şeýderlerine degmezden Sober / Mocktail-de öz Vulkan şeýder liniýasyny ulanýar.
 
 RiShade açylsynmy?</value>
   </data>
@@ -10234,7 +10252,7 @@ RiShade açylsynmy?</value>
     <value>{0} sag</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober we Mocktail-de Vulkan arkaly hakyky ReShade şeýderlerini işledýär, çuňlugy Roblox-yň render geçişlerinden alýar.</value>
+    <value>Sober, Rosemary we Mocktail-de Vulkan arkaly hakyky ReShade şeýderlerini işledýär, çuňlugy Roblox-yň render geçişlerinden alýar.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-yň Vulkan render geçişlerine birigýär we çuňluk buferini swapchain suratlary bilen bile alýar, şonuň üçin çuňluk effektleri Roblox şeýderlerine degmezden işleýär.</value>
@@ -10252,7 +10270,7 @@ RiShade açylsynmy?</value>
     <value>Effektler</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Bellenen effektler Sober ýa-da Mocktail indiki gezek başlananda saýlanan tertipde işleýär.</value>
+    <value>Bellenen effektler Sober, Rosemary ýa-da Mocktail indiki gezek başlananda saýlanan tertipde işleýär.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Şeýder bukjasyny aç</value>
@@ -10273,7 +10291,7 @@ RiShade açylsynmy?</value>
     <value>ReShade Sober we Mocktail-de işleýär. Oýunçynyň işleýiş gurşawyny olaryň birine geçiriň.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade açyk, RiShade bilen ReShade Mocktail-de bile işläp bilmeýär, şonuň üçin ReShade geçilýär. RiShade-i öçüriň ýa-da Sober ulanyň.</value>
+    <value>RiShade açyk, RiShade bilen ReShade Sober / Mocktail-de bile işläp bilmeýär, şonuň üçin ReShade geçilýär. RiShade-i öçüriň.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ylham we karzlar</value>
@@ -11387,5 +11405,170 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ses {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} gurnalmady. Bu gezek {1} Roblox-y açyp biler, {0} bolsa adaty saýlaw bolup galar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ulan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail wagtynda işe girizilmedi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Soňky tamamlanan ädim: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan gatlagy gurnalmady.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox şol effektler bolmazdan başlar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Asyl faýlyň nusgasy saklanýar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>gurnalan Roblox-yň bölegi däl</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} faýllaryny ýüklemeýär</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} bu ulanyjy üçin gurnalan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} tutuş ulgam üçin gurnalan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-iň başga bir nusgasy gurnalan, ol ulanylmaýar.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Her çarçuwany görmeziňizden öň syçanjygyňyzyň iň soňky hereketine görä öwürýär, şonuň üçin kamera has çalt jogap berýär. NVIDIA Reflex 2-ni ähli grafika kartalary üçin täzeden döredýär.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kameranyň gijikmesini görkeziň</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Kameranyň syçanjygyňyzyň yzyna düşmegi üçin näçe wagt gerekdigini Frame Warp bolmazdan we onuň bilen görkezýär.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Başlat menýusyna goş</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Oýun gysga ýollaryňyz</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Iş stolyňyzdaky we Başlat menýusyndaky oýunlar, Roblox-dan berkidilenler hem goşulýar.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} üçin gysga ýol Başlat menýusyna goşuldy.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Ulanyjylar</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ulanyjylaryny gözle</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ulanyjy adyny ýa-da görkezilýän ady ýazyň</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Serwer barlanýar</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serwer işleýär</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serwer doly</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serwer ýapyk</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Girişler: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oýnalan wagt</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Faýllar: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Şriftler</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeller</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Çalşylan</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Suratyň asyl ölçegini sakla</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x we @3x wersiýalaryny hem çalyş</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Bu faýla {0} faýly gerek.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} mody hem bu faýly üýtgedýär we siziň wersiýaňyzdan ileri tutulýar.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox üýtgedilen nusgany äsgermezlik eder ýa-da ret eder, şonuň üçin Voidstrap başlanda bu faýly geçýär.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox faýllary tapylmady. Roblox-y Voidstrap arkaly bir gezek başladyň, soň täzeläň.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Çalt giriş</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox-a eýýäm giren enjamyňyzda menýudan Quick Sign In açyň we bu kody giriziň ýa-da suraty skanirläň.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Beýleki enjamyňyza garaşylýar</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} tapyldy. Girişi beýleki enjamyňyzda tassyklaň.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Giriş beýleki enjamyňyzda ýatyryldy.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ýazgylar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Meniň tertibim</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Heniz ýazgy ýok. Roblox-da ýa-da Voidstrap klipperi bilen ýazyň, wideolaryňyz şu ýerde görüner.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Saýlanan wideolar Zibil sebedine geçirilsinmi? Wideolar: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bu wideo ulanylýar. Ony ulanýan programmany ýapyp, gaýtadan synanyşyň.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} ýygyndysy pozulsynmy? Wideolary kompýuteriňizde galar.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Mazmuny</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Bu görnüşli faýlyň öňünden görnüşi ýok.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Käbir şekilleri ýükläp bolmady, şonuň üçin olaryň ýerine gutular görkezilýär.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Üçburçluklar: {0:N0}</value>
   </data>
 </root>

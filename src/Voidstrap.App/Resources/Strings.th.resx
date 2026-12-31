@@ -2071,29 +2071,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>เก่าที่สุด</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>เข้าเล่นนานที่สุด</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ชื่อ จากน้อยไปมาก</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ชื่อ จากมากไปน้อย</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>เซิร์ฟเวอร์ทั้งหมด</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>สาธารณะ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ส่วนตัว</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>สงวนไว้</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ไม่ได้บันทึก</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>คัดลอกลิงก์</value>
@@ -2103,12 +2082,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ไม่มีการเข้าเล่นที่จะแสดง</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ไม่ทราบ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ตรวจสอบเมื่อ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>ไม่สามารถเปิด Roblox ได้</value>
@@ -3124,8 +3097,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>การสร้างเฟรม V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>เพิ่มเฟรมที่สร้างขึ้นระหว่างเฟรมจริง เพิ่มความหน่วงอินพุตเล็กน้อย หยุดชั่วคราวเมื่อ Roblox ทำงานเร็วเท่ากับหน้าจอของคุณอยู่แล้ว</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>การเคลื่อนไหวลื่นไหลขึ้นโดยหน่วงเล็กน้อย โหมดไม่จำกัดจะเกินค่า Hz ของหน้าจอคุณและใช้ GPU มากขึ้น</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>เปิด + ไม่จำกัด</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>แสดงเฟรมที่สร้างขึ้น</value>
@@ -3141,6 +3123,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ความแรง</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>เล็กน้อย</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>ปานกลาง</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>แรง</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>เต็มที่</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>จำลองแทน</value>
@@ -3435,6 +3432,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>ความเร็วเต็มที่ขณะ Roblox อยู่ในโฟกัส และจำกัดเมื่อคุณสลับไปที่อื่น</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>ให้ Roblox ทำงานบน DirectX 12 ผ่าน Windows โดยไม่แก้ไข Roblox ค่า FPS ขึ้นอยู่กับพีซีของคุณและอาจต่ำกว่า DirectX 11 จึงควรลองทั้งสองแบบ</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>พีซีเครื่องนี้ไม่สามารถใช้ Roblox บน DirectX 12 ได้ การ์ดจอ ไดรเวอร์ หรือ Windows เวอร์ชันนี้ไม่รองรับ</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox แครชบน DirectX 12 Voidstrap จึงปิด DirectX 12 แล้ว</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>พีซีของคุณแครชหรือไฟดับขณะที่ Roblox ทำงานบน DirectX 12 Voidstrap จึงปิด DirectX 12 แล้ว</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox เริ่มทำงานโดยไม่ใช้ DirectX 12 เพราะ VR หรือการตั้งค่าอื่นบนพีซีเครื่องนี้ต้องใช้โหมดกราฟิกแบบอื่น</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ทั่วไปขั้นสูง</value>
@@ -5301,6 +5316,9 @@
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>แถบความถี่มีหน่วยเป็น Hz 0 dB คือกลาง ปรับได้บวกหรือลบ 12 dB</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>บน Linux อีควอไลเซอร์จะปรับเพลงจากคลังของคุณ แต่ไม่ปรับ Spotify</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ตัวอย่าง: </value>
@@ -10133,16 +10151,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ปิดการใช้งานผู้แต่งขณะเล่น</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>เรียกใช้ shader ประมวลผลภายหลัง Vulkan ของ RiShade เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศบน Mocktail โดยไม่แตะต้อง shader ของ Roblox</value>
+    <value>เรียกใช้ shader ประมวลผลภายหลัง Vulkan ของ RiShade เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศบน Sober / Mocktail โดยไม่แตะต้อง shader ของ Roblox</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>การประมวลผลภายหลัง Vulkan เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศสำหรับ Mocktail</value>
+    <value>การประมวลผลภายหลัง Vulkan เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศสำหรับ Sober / Mocktail</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>ส่วนขยาย RiShade ไม่รองรับ Sober เปลี่ยนรันไทม์ผู้เล่นเป็น Mocktail เพื่อใช้ shader ของ RiShade</value>
+    <value>เปลี่ยนรันไทม์ผู้เล่นเป็น Sober / Mocktail เพื่อใช้ shader ของ RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ท้องฟ้าและสภาพอากาศ</value>
@@ -10223,7 +10241,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>แสงเหนือ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ใช้ไปป์ไลน์ shader Vulkan ของตนบน Mocktail โดยไม่แตะต้อง shader ของ Roblox ไม่รองรับ Sober
+    <value>RiShade ใช้ไปป์ไลน์ shader Vulkan ของตนบน Sober / Mocktail โดยไม่แตะต้อง shader ของ Roblox
 
 เปิดใช้ RiShade หรือไม่?</value>
   </data>
@@ -10540,7 +10558,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>{0} ชม.</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>เรียกใช้ shader ReShade จริงใน Sober และ Mocktail ผ่าน Vulkan โดยใช้ความลึกจาก render pass ของ Roblox</value>
+    <value>เรียกใช้ shader ReShade จริงใน Sober, Rosemary และ Mocktail ผ่าน Vulkan โดยใช้ความลึกจาก render pass ของ Roblox</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade เชื่อมเข้ากับ render pass Vulkan ของ Roblox และดึง depth buffer มาพร้อมภาพ swapchain เอฟเฟกต์ความลึกจึงทำงานได้โดยไม่แตะ shader ของ Roblox</value>
@@ -10558,7 +10576,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>เอฟเฟกต์</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>เอฟเฟกต์ที่เลือกจะทำงานตามลำดับที่เลือกเมื่อ Sober หรือ Mocktail เริ่มครั้งถัดไป</value>
+    <value>เอฟเฟกต์ที่เลือกจะทำงานตามลำดับที่เลือกเมื่อ Sober, Rosemary หรือ Mocktail เริ่มครั้งถัดไป</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>เปิดโฟลเดอร์ shader</value>
@@ -10579,7 +10597,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ReShade ทำงานใน Sober และ Mocktail เปลี่ยนรันไทม์ผู้เล่นเป็นอย่างใดอย่างหนึ่ง</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade เปิดอยู่ และ RiShade กับ ReShade ทำงานพร้อมกันใน Mocktail ไม่ได้ จึงข้าม ReShade ปิด RiShade หรือใช้ Sober</value>
+    <value>RiShade เปิดอยู่ และ RiShade กับ ReShade ทำงานพร้อมกันใน Sober / Mocktail ไม่ได้ จึงข้าม ReShade ปิด RiShade</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>แรงบันดาลใจและเครดิต</value>
@@ -11693,5 +11711,170 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ระดับเสียง {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้ง {0} ครั้งนี้ {1} เปิด Roblox ได้ และ {0} ยังคงเป็นค่าเริ่มต้นของคุณ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ใช้ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail เริ่มทำงานไม่เสร็จทันเวลา</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ขั้นตอนล่าสุดที่เสร็จสิ้น: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้งเลเยอร์ Vulkan {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox จะเริ่มโดยไม่มีเอฟเฟกต์เหล่านั้น</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>สำเนาของไฟล์ต้นฉบับจะถูกเก็บไว้</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ไม่ได้เป็นส่วนหนึ่งของ Roblox ที่ติดตั้งไว้</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ไม่โหลดไฟล์ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>ติดตั้ง {0} สำหรับผู้ใช้นี้แล้ว</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>ติดตั้ง {0} สำหรับทั้งระบบแล้ว</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>มี Sober อีกชุดหนึ่งติดตั้งอยู่และไม่ได้ใช้งาน</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>หมุนแต่ละเฟรมตามการเคลื่อนไหวล่าสุดของเมาส์ก่อนที่คุณจะเห็น กล้องจึงตอบสนองเร็วขึ้น สร้าง NVIDIA Reflex 2 ขึ้นใหม่สำหรับการ์ดจอทุกรุ่น</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>แสดงความหน่วงของกล้อง</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>แสดงเวลาที่กล้องใช้ในการตามเมาส์ของคุณ ทั้งแบบไม่มีและมี Frame Warp</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>เพิ่มไปยังเมนูเริ่ม</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ทางลัดเกมของคุณ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>เกมบนเดสก์ท็อปและในเมนูเริ่มของคุณ รวมถึงเกมที่ปักหมุดจาก Roblox</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>เพิ่มทางลัดสำหรับ {0} ไปยังเมนูเริ่มของคุณแล้ว</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ผู้ใช้</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ค้นหาผู้ใช้ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>พิมพ์ชื่อผู้ใช้หรือชื่อที่แสดง</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบเซิร์ฟเวอร์</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>เซิร์ฟเวอร์กำลังทำงาน</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>เซิร์ฟเวอร์เต็ม</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ปิดแล้ว</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>จำนวนครั้งที่เข้า: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>เวลาที่เล่น</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ไฟล์: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ฟอนต์</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>โมเดล</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>แทนที่แล้ว</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>คงขนาดภาพเดิม</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>แทนที่เวอร์ชัน @2x และ @3x ด้วย</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ไฟล์นี้ต้องใช้ไฟล์ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>ม็อด {0} ก็เปลี่ยนไฟล์นี้และมีผลเหนือเวอร์ชันของคุณ</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ข้ามไฟล์นี้ตอนเปิด เพราะ Roblox จะไม่สนใจหรือปฏิเสธสำเนาที่ถูกแก้ไข</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>ไม่พบไฟล์ Roblox เปิด Roblox ผ่าน Voidstrap หนึ่งครั้งแล้วรีเฟรช</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด่วน</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>บนอุปกรณ์ที่คุณลงชื่อเข้าใช้ Roblox อยู่แล้ว ให้เปิด Quick Sign In ในเมนูแล้วใส่รหัสนี้ หรือสแกนรูปภาพ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>กำลังรออุปกรณ์อีกเครื่องของคุณ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>พบ {0} แล้ว ยืนยันการลงชื่อเข้าใช้บนอุปกรณ์อีกเครื่องของคุณ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>การลงชื่อเข้าใช้ถูกยกเลิกบนอุปกรณ์อีกเครื่องของคุณ</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>การบันทึก</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ลำดับของฉัน</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ยังไม่มีการบันทึก บันทึกใน Roblox หรือด้วยคลิปเปอร์ของ Voidstrap แล้ววิดีโอของคุณจะแสดงที่นี่</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ย้ายวิดีโอที่เลือกไปยังถังรีไซเคิลหรือไม่ วิดีโอ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>วิดีโอนี้กำลังถูกใช้งาน ปิดโปรแกรมที่ใช้อยู่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ลบคอลเลกชัน {0} หรือไม่ วิดีโอยังคงอยู่ในพีซีของคุณ</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>เนื้อหา</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ไฟล์ประเภทนี้ไม่มีตัวอย่าง</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ดาวน์โหลดรูปทรงบางส่วนไม่ได้ จึงแสดงเป็นกล่องแทน</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>สามเหลี่ยม: {0:N0}</value>
   </data>
 </root>

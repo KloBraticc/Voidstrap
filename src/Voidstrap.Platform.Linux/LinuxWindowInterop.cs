@@ -49,6 +49,8 @@ public static partial class LinuxWindowInterop
 	private static nint _display;
 	private static bool _initialized;
 	private static bool _unavailable;
+	private static readonly HashSet<nint> DamagedWindows = [];
+
 	private static int _compositeState;
 	private static nint _redirectedWindow;
 	private static int _shapeState;
@@ -1117,34 +1119,47 @@ public static partial class LinuxWindowInterop
 			return TryWindowTreeHasColorVariation(display, window, width, height, 0);
 	}
 
-	public static bool TryCaptureOverlayPremultiplied(nint window, ref byte[] buffer, out int left, out int top, out int width, out int height)
+	public static bool TryGetOverlayBounds(nint window, out int left, out int top, out int width, out int height, out bool opaque)
 	{
 		left = 0;
 		top = 0;
 		width = 0;
 		height = 0;
+		opaque = false;
 		if (window == 0)
 			return false;
 		lock (Sync)
 		{
 			nint display = Display;
-			if (display == 0)
+			if (display == 0
+				|| !SupportsComposite(display)
+				|| XGetWindowAttributes(display, window, out XWindowAttributes attributes) == 0
+				|| attributes.MapState != IsViewable
+				|| attributes.Width <= 0
+				|| attributes.Height <= 0
+				|| XTranslateCoordinates(display, window, attributes.Root, 0, 0, out left, out top, out _) == 0)
+				return false;
+			width = attributes.Width;
+			height = attributes.Height;
+			opaque = attributes.Depth != 32;
+			return true;
+		}
+	}
+
+	public static bool TryCaptureOverlayPremultiplied(nint window, int width, int height, bool opaque, byte[] buffer)
+	{
+		int rowBytes = width * 4;
+		if (window == 0 || width <= 0 || height <= 0 || buffer.Length < rowBytes * height)
+			return false;
+		lock (Sync)
+		{
+			nint display = Display;
+			if (display == 0 || !SupportsComposite(display))
 				return false;
 			nint pixmap = 0;
 			nint image = 0;
 			try
 			{
-				if (XGetWindowAttributes(display, window, out XWindowAttributes attributes) == 0
-					|| attributes.MapState != IsViewable
-					|| attributes.Width <= 0
-					|| attributes.Height <= 0)
-					return false;
-				if (!SupportsComposite(display))
-					return false;
-				if (XTranslateCoordinates(display, window, attributes.Root, 0, 0, out left, out top, out _) == 0)
-					return false;
-				width = attributes.Width;
-				height = attributes.Height;
 				pixmap = XCompositeNameWindowPixmap(display, window);
 				if (pixmap == 0)
 					return false;
@@ -1154,12 +1169,9 @@ public static partial class LinuxWindowInterop
 				XImageInfo info = Marshal.PtrToStructure<XImageInfo>(image);
 				if (info.BitsPerPixel != 32 || info.Data == 0)
 					return false;
-				int rowBytes = width * 4;
-				if (buffer.Length < rowBytes * height)
-					buffer = new byte[rowBytes * height];
 				for (int y = 0; y < height; y++)
 					Marshal.Copy(info.Data + y * info.BytesPerLine, buffer, y * rowBytes, rowBytes);
-				if (attributes.Depth != 32)
+				if (opaque)
 				{
 					for (int index = 3; index < rowBytes * height; index += 4)
 						buffer[index] = 255;
@@ -1342,9 +1354,8 @@ public static partial class LinuxWindowInterop
 				return false;
 			try
 			{
-				bool changed = false;
-				while (XCheckTypedEvent(display, eventType, out _) != 0)
-					changed = true;
+				CollectDamage(display, eventType);
+				bool changed = DamagedWindows.Remove(damage);
 				if (changed)
 				{
 					XDamageSubtract(display, damage, 0, 0);
@@ -1363,6 +1374,12 @@ public static partial class LinuxWindowInterop
 		}
 	}
 
+	private static void CollectDamage(nint display, int eventType)
+	{
+		while (XCheckTypedEvent(display, eventType, out XDamageNotifyEvent notification) != 0)
+			DamagedWindows.Add(notification.Damage);
+	}
+
 	public static void DestroyWindowDamage(nint damage, int eventType)
 	{
 		if (damage == 0)
@@ -1376,11 +1393,8 @@ public static partial class LinuxWindowInterop
 			{
 				XDamageDestroy(display, damage);
 				if (eventType > 0)
-				{
-					while (XCheckTypedEvent(display, eventType, out _) != 0)
-					{
-					}
-				}
+					CollectDamage(display, eventType);
+				DamagedWindows.Remove(damage);
 				_ = XFlush(display);
 			}
 			catch (DllNotFoundException)
@@ -4618,7 +4632,7 @@ public static partial class LinuxWindowInterop
 	private static partial int XFlush(nint display);
 
 	[LibraryImport("libX11.so.6")]
-	private static partial int XCheckTypedEvent(nint display, int eventType, out XClientMessage eventReturn);
+	private static partial int XCheckTypedEvent(nint display, int eventType, out XDamageNotifyEvent eventReturn);
 
 	[LibraryImport("libX11.so.6")]
 	private static partial int XMoveResizeWindow(nint display, nint window, int x, int y, uint width, uint height);
@@ -4651,6 +4665,17 @@ public static partial class LinuxWindowInterop
 		public nint data2;
 		public nint data3;
 		public nint data4;
+	}
+
+	[StructLayout(LayoutKind.Sequential, Size = 192)]
+	private struct XDamageNotifyEvent
+	{
+		public int Type;
+		public nint Serial;
+		public int SendEvent;
+		public nint Display;
+		public nint Drawable;
+		public nint Damage;
 	}
 
 	[LibraryImport("libX11.so.6")]

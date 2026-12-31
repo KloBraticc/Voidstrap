@@ -604,7 +604,7 @@ public static partial class McpTools
                 if (hits >= max)
                     break;
                 string relative = Path.GetRelativePath(fullRoot, file).Replace('\\', '/');
-                if (!seen.Add(file))
+                if (!seen.Add(file) || IsPrivatePath(Path.GetFullPath(file)))
                     continue;
                 FileInfo info = new(file);
                 if (info.Length > 4L * 1024 * 1024)

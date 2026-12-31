@@ -7,6 +7,7 @@ pub struct Link {
     pub place: i64,
     pub instance: Option<String>,
     pub code: Option<String>,
+    pub code_param: &'static str,
     pub passthrough: Option<String>,
 }
 
@@ -20,7 +21,7 @@ impl Link {
             s.push_str(&format!("&gameInstanceId={}", encode(i)));
         }
         if let Some(c) = &self.code {
-            s.push_str(&format!("&linkCode={}", encode(c)));
+            s.push_str(&format!("&{}={}", self.code_param, encode(c)));
         }
         s
     }
@@ -239,11 +240,22 @@ pub fn place(place: i64, instance: Option<String>, code: Option<String>) -> Opti
             return None;
         }
     }
-    Some(Link { place, instance, code, passthrough: None })
+    Some(Link { place, instance, code, code_param: "linkCode", passthrough: None })
 }
 
 fn pass(uri: String) -> Option<Link> {
-    Some(Link { place: 0, instance: None, code: None, passthrough: Some(uri) })
+    Some(Link { place: 0, instance: None, code: None, code_param: "linkCode", passthrough: Some(uri) })
+}
+
+fn start(u: &Uri) -> Option<Link> {
+    let id = parse_id(u.param("placeId").as_deref());
+    let link_code = blank_to_null(u.param("linkCode"));
+    if link_code.is_none()
+        && let Some(access) = blank_to_null(u.param("accessCode"))
+    {
+        return place(id, None, Some(access)).map(|l| Link { code_param: "accessCode", ..l });
+    }
+    place(id, u.param("gameInstanceId"), link_code)
 }
 
 fn region_placeid(rest: &str) -> Option<&str> {
@@ -263,13 +275,13 @@ fn from_scheme(s: &str) -> Option<Link> {
     if let Some(tail) = region_placeid(rest) {
         let q = format!("roblox://experiences/start?placeId={tail}");
         let u = Uri::parse(&q);
-        return place(parse_id(u.param("placeId").as_deref()), u.param("gameInstanceId"), u.param("linkCode"));
+        return start(&u);
     }
     let full = format!("roblox://{rest}");
     let u = Uri::parse(&full);
     let path = u.path().map(|p| decode(p, false));
     if u.host().is_some_and(|h| java::eq_ignore_case("experiences", &h)) && path.is_some_and(|p| java::eq_ignore_case("/start", &p)) {
-        return place(parse_id(u.param("placeId").as_deref()), u.param("gameInstanceId"), u.param("linkCode"));
+        return start(&u);
     }
     pass(full)
 }
@@ -312,7 +324,7 @@ pub fn parse(input: &str) -> Option<Link> {
     };
     if let Some(g) = g {
         if is(g + 1, "start") {
-            return place(parse_id(u.param("placeId").as_deref()), u.param("gameInstanceId"), u.param("linkCode"));
+            return start(&u);
         }
         if seg.get(g + 1).is_some_and(|x| digits(x)) {
             return place(parse_id(seg.get(g + 1).map(String::as_str)), None, u.param("privateServerLinkCode"));

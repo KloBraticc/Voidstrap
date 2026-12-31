@@ -1230,6 +1230,23 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "md-5",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/md-5/md-5-0.11.3.crate",
+    "documents": [
+      {
+        "path": "texts/a9040321c3712d8fd0b0.txt",
+        "source": "https://static.crates.io/crates/md-5/md-5-0.11.3.crate: md-5-0.11.0/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/831e0f43ad0bf014c1c4.txt",
+        "source": "https://static.crates.io/crates/md-5/md-5-0.11.3.crate: md-5-0.11.0/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "memchr",
     "version": "2.8.4",
     "license": "Unlicense OR MIT",
@@ -1636,6 +1653,23 @@
       {
         "path": "texts/43070e2d4e532684de52.txt",
         "source": "https://static.crates.io/crates/sevenz-rust2/sevenz-rust2-0.23.0.crate: sevenz-rust2-0.23.0/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "sha1",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/sha1/sha1-0.11.3.crate",
+    "documents": [
+      {
+        "path": "texts/a9040321c3712d8fd0b0.txt",
+        "source": "https://static.crates.io/crates/sha1/sha1-0.11.3.crate: sha1-0.11.0/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/831e0f43ad0bf014c1c4.txt",
+        "source": "https://static.crates.io/crates/sha1/sha1-0.11.3.crate: sha1-0.11.0/LICENSE-MIT"
       }
     ]
   },

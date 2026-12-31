@@ -48,6 +48,61 @@ std::uint64_t HashShaderCode(const void* code, std::size_t size) {
   return hash ^ (hash >> 32);
 }
 
+std::uint64_t HashShaderMeaning(const void* code, std::size_t size) {
+  constexpr std::size_t kHeaderWords = 5;
+  constexpr std::uint32_t kOpExtInst = 12;
+  constexpr std::uint32_t kOpDecorate = 71;
+  constexpr std::uint32_t kOpFAdd = 129;
+  constexpr std::uint32_t kOpFSub = 131;
+  constexpr std::uint32_t kOpFMul = 133;
+  constexpr std::uint32_t kNoContraction = 42;
+  constexpr std::uint32_t kFMix = 46;
+  constexpr std::uint32_t kThreeWordResult = 5u << 16;
+  if (size % 4 != 0 || size / 4 <= kHeaderWords) return 0;
+  std::vector<std::uint32_t> words(size / 4);
+  std::memcpy(words.data(), code, size);
+  if (words[0] != kSpirvMagic) return 0;
+
+  std::uint64_t hash = 0xCBF29CE484222325ull;
+  const auto add = [&hash](std::uint32_t word) {
+    hash = (hash ^ word) * 0x100000001B3ull;
+    hash ^= hash >> 29;
+  };
+  const auto add_mix = [&add](const std::uint32_t* type_and_result, std::uint32_t x, std::uint32_t y, std::uint32_t a) {
+    for (const std::uint32_t word : {(8u << 16) | kOpExtInst, type_and_result[0], type_and_result[1], kFMix, x, y, a}) add(word);
+  };
+  std::size_t at = kHeaderWords;
+  while (at < words.size()) {
+    const std::uint32_t* op = words.data() + at;
+    const std::size_t length = op[0] >> 16;
+    if (length == 0 || length > words.size() - at) return 0;
+    if ((op[0] & 0xFFFF) == kOpDecorate && length >= 3 && op[2] == kNoContraction) {
+      at += length;
+      continue;
+    }
+    if (op[0] == ((8u << 16) | kOpExtInst) && op[4] == kFMix) {
+      add_mix(op + 1, op[5], op[6], op[7]);
+      at += length;
+      continue;
+    }
+    if (op[0] == (kThreeWordResult | kOpFMul) && words.size() - at >= 20) {
+      const std::uint32_t* rest = op + 5;
+      const std::uint32_t* second = op + 10;
+      const std::uint32_t* sum = op + 15;
+      if (rest[0] == (kThreeWordResult | kOpFSub) && second[0] == (kThreeWordResult | kOpFMul) &&
+          sum[0] == (kThreeWordResult | kOpFAdd) && rest[3] == op[3] && rest[4] == op[2] && second[4] == op[4] &&
+          sum[3] == rest[2] && sum[4] == second[2] && rest[1] == op[1] && second[1] == op[1] && sum[1] == op[1]) {
+        add_mix(sum + 1, op[3], second[3], op[4]);
+        at += 20;
+        continue;
+      }
+    }
+    for (std::size_t i = 0; i < length; ++i) add(op[i]);
+    at += length;
+  }
+  return hash ^ (hash >> 32);
+}
+
 bool ReadShaderPack(std::string_view bytes, std::vector<ShaderPackEntry>* entries) {
   entries->clear();
   if (bytes.size() < kHeaderBytes || bytes.substr(0, 4) != "RBXS") return false;

@@ -1445,7 +1445,7 @@ Te-handefa fomba fitsapana ve ianao?</value>
     <value>afaka</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>sembana</value>
+    <value>Tsy mandeha</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Fivoriana sy hetsika</value>
@@ -1984,29 +1984,8 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>tranainy</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Fitsidihana lava indrindra</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Anarana, miakatra</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Anarana, midina</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Ny mpizara rehetra</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>-bahoaka</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>TSY MIANKINA</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reserved</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Tsy voarakitra</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Mandika rohy</value>
@@ -2016,12 +1995,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Tsy misy fitsidihana aseho.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>TSY FANTATRA</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Voamarina: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Tsy afaka nandefa Roblox.</value>
@@ -2911,8 +2884,17 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Famoronana Frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Mampisy frame novokarina eo anelanelan'ny tena izy. Manampy fahatarana kely ny fampidirana. Miato izy rehefa efa mandeha haingana toy ny efijerinao i Roblox.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Fihetsehana malefaka kokoa miaraka amin'ny fahatarana kely. Mihoatra ny Hz an'ny efijerinao ny Tsy misy fetra ary mampiasa GPU bebe kokoa.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Maty</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Mandeha</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Mandeha + Tsy misy fetra</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Asehoy ireo frame novokarina</value>
@@ -2928,6 +2910,21 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>HERY</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Malefaka</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Antonony</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Mahery</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Feno</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Tsy mandeha</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Manaova tahaka</value>
@@ -3222,6 +3219,24 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Hafainganam-pandeha feno raha mifantoka amin'ny Roblox, voatsindry rehefa voasakana ianao.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Mampandeha ny Roblox amin'ny DirectX 12 amin'ny alalan'ny Windows, nefa tsy manova ny Roblox. Miankina amin'ny solosainao ny FPS ary mety ho ambany noho ny amin'ny DirectX 11, koa andramo izy roa.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Tsy afaka mampandeha ny Roblox amin'ny DirectX 12 ity solosaina ity. Tsy mahazaka izany ny karatra sary, ny mpamiliny na ity dikan'ny Windows ity.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Nianjera ny Roblox tamin'ny DirectX 12, ka novonoin'ny Voidstrap ny DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Nianjera na tapaka herinaratra ny solosainao raha nandeha tamin'ny DirectX 12 ny Roblox, ka novonoin'ny Voidstrap ny DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Nanomboka tsy nisy DirectX 12 ny Roblox, satria mila fomba sary hafa ny VR na fikirana hafa amin'ity solosaina ity.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Jeneraly Advanced</value>
@@ -5139,6 +5154,9 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Ny tarika dia amin'ny Hz. 0 dB dia tsy miandany, hatramin'ny plus na minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Ao amin'ny Linux, ny equalizer dia manova ny hira ao amin'ny tahirinao, fa tsy ny Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Preview:</value>
@@ -9822,16 +9840,16 @@ Ohatra:
     <value>Atsaharo ny compositor rehefa milalao</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Mampandeha ny shader fanodinana farany Vulkan an'ny RiShade, ny vokatry ny halalina ary ny fikirakira mialoha ny lanitra/toetrandro ao amin'ny Mocktail nefa tsy mikitika ny shader an'ny Roblox.</value>
+    <value>Mampandeha ny shader fanodinana farany Vulkan an'ny RiShade, ny vokatry ny halalina ary ny fikirakira mialoha ny lanitra/toetrandro ao amin'ny Sober / Mocktail nefa tsy mikitika ny shader an'ny Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Fanodinana farany Vulkan, vokatry ny halalina ary fikirakira mialoha ny lanitra/toetrandro ho an'ny Mocktail.</value>
+    <value>Fanodinana farany Vulkan, vokatry ny halalina ary fikirakira mialoha ny lanitra/toetrandro ho an'ny Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Tsy tohanan'ny fanitarana RiShade ny Sober. Ovay ho Mocktail ny tontolon'ny mpilalao mba hampiasana ny shader RiShade.</value>
+    <value>Ovay ho Sober / Mocktail ny tontolon'ny mpilalao mba hampiasana ny shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Lanitra sy toetrandro</value>
@@ -9912,7 +9930,7 @@ Ohatra:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Mampiasa ny fantsona shader Vulkan-ny ao amin'ny Mocktail ny RiShade nefa tsy mikitika ny shader an'ny Roblox. Tsy tohanana ny Sober.
+    <value>Mampiasa ny fantsona shader Vulkan-ny ao amin'ny Sober / Mocktail ny RiShade nefa tsy mikitika ny shader an'ny Roblox.
 
 Alefa ve ny RiShade?</value>
   </data>
@@ -10229,7 +10247,7 @@ Alefa ve ny RiShade?</value>
     <value>{0}o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Mampandeha shader ReShade tena izy ao amin'ny Sober sy Mocktail amin'ny Vulkan, miaraka amin'ny halalina avy amin'ny dingana fanaovana sary an'ny Roblox.</value>
+    <value>Mampandeha shader ReShade tena izy ao amin'ny Sober, Rosemary sy Mocktail amin'ny Vulkan, miaraka amin'ny halalina avy amin'ny dingana fanaovana sary an'ny Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Mifandray amin'ny dingana fanaovana sary Vulkan an'ny Roblox ny ReShade ary maka ny tahiry halalina miaraka amin'ny sary swapchain, ka mandeha ny vokatry ny halalina tsy mikitika ny shader an'ny Roblox.</value>
@@ -10247,7 +10265,7 @@ Alefa ve ny RiShade?</value>
     <value>Vokatra</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mandeha araka ny filaharana nifidianana azy ny vokatra voamarika amin'ny fanombohana manaraka ny Sober na Mocktail.</value>
+    <value>Mandeha araka ny filaharana nifidianana azy ny vokatra voamarika amin'ny fanombohana manaraka ny Sober, Rosemary na Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Sokafy ny lahatahiry shader</value>
@@ -10268,7 +10286,7 @@ Alefa ve ny RiShade?</value>
     <value>Mandeha amin'ny Sober sy Mocktail ny ReShade. Ovay ho iray amin'ireo ny tontolon'ny mpilalao.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Mandeha ny RiShade, ary tsy afaka miara-mandeha ao amin'ny Mocktail ny RiShade sy ReShade, ka nodinganina ny ReShade. Vonoy ny RiShade na ampiasao ny Sober.</value>
+    <value>Mandeha ny RiShade, ary tsy afaka miara-mandeha ao amin'ny Sober / Mocktail ny RiShade sy ReShade, ka nodinganina ny ReShade. Vonoy ny RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration sy credits</value>
@@ -11382,5 +11400,170 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hamafin'ny feo {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Tsy voapetraka ny {0}. Afaka manokatra Roblox amin'ity indray mitoraka ity ny {1}, ary mijanona ho safidinao mahazatra ny {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Ampiasao ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Tsy vita ara-potoana ny fanombohan'ny Mocktail.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Dingana vita farany: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Tsy voapetraka ny sosona Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Hanomboka tsy misy ireo vokatra ireo ny Roblox.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Voatahiry ny dika mitovy amin'ny rakitra tany am-boalohany.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>tsy anisan'ny Roblox voapetraka</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Tsy mamaky rakitra {0} ny Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Voapetraka ho an'ity mpampiasa ity ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Voapetraka ho an'ny rafitra manontolo ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Misy dika hafa amin'ny Sober voapetraka nefa tsy ampiasaina.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Mamadika ny frame tsirairay araka ny fihetsiky ny totozinao farany alohan'ny hahitanao azy, ka mamaly haingana kokoa ny fakan-tsary. Mamerina manamboatra ny NVIDIA Reflex 2 ho an'ny karatra sary rehetra.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Asehoy ny fahataran'ny fakan-tsary</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Mampiseho ny fotoana ilain'ny fakan-tsary hanarahana ny totozinao, tsy misy sy misy Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ampio amin'ny menu Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Ireo fanafohezana lalaonao</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Lalao eo amin'ny birao sy ao amin'ny menu Start, anisan'izany ireo nopetahana avy amin'ny Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Nampiana tao amin'ny menu Start ny fanafohezana ho an'i {0}.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Mpampiasa</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Hikaroka mpampiasa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Soraty ny anaran'ny mpampiasa na ny anarana aseho</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Manamarina ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Mandeha ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Feno ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Mihidy ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Fitsidihana: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Fotoana nilalaovana</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Rakitra: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Endritsoratra</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modely</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Nosoloina</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Tazony ny haben'ny sary tany am-boalohany</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Soloy koa ny dikan-teny @2x sy @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Mila rakitra {0} ity rakitra ity.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Manova ity rakitra ity koa ny mod {0} ary mandresy ny anao.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Dinganin'i Voidstrap ity rakitra ity rehefa manomboka satria tsy horaharahain'i Roblox na holaviny ny dika novaina.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Tsy hita ny rakitra Roblox. Alefaso indray mandeha amin'ny Voidstrap i Roblox, avy eo havaozy.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Fidirana haingana</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Amin'ny fitaovana efa niditra tao amin'ny Roblox, sokafy ny Quick Sign In ao amin'ny menio ary ampidiro ity kaody ity, na skanao ny sary.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Miandry ny fitaovanao hafa</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Hita i {0}. Hamafiso ny fidirana ao amin'ny fitaovanao hafa.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Nofoanana tao amin'ny fitaovanao hafa ny fidirana.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Rakikira</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ny filaharako</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Tsy mbola misy rakikira. Raketo ao amin'ny Roblox na amin'ny clipper Voidstrap, dia hiseho eto ny horonan-tsarinao.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Afindra any amin'ny Dabam-pako ve ireo horonan-tsary voafidy? Horonan-tsary: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ampiasaina ity horonan-tsary ity. Akatony ny programa mampiasa azy dia andramo indray.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Hofafana ve ny fanangonana {0}? Mijanona ao amin'ny solosainao ny horonan-tsariny.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Votoaty</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Tsy misy topi-maso ho an'ity karazan-drakitra ity.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Tsy azo nalaina ny endrika sasany, ka boaty no aseho ho solony.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Telolafy: {0:N0}</value>
   </data>
 </root>

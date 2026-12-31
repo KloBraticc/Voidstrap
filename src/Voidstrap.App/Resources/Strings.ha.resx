@@ -1984,29 +1984,8 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Mafi tsufa</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Mafi tsayi ziyara</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Suna, hawan</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Suna, saukowa</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Duk sabobin</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Jama'a</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Na sirri</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Ajiye</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ba a rubuta ba</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kwafi hanyar haɗi</value>
@@ -2016,12 +1995,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Babu ziyarar nunawa.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ba a sani ba</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Saukewa: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>An kasa ƙaddamar da Roblox.</value>
@@ -2911,8 +2884,17 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Samar da firam V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Yana ƙara firam ɗin da aka samar tsakanin ainihin. Yana ƙara ɗan jinkirin shigarwa. Yana dakatawa yayin da Roblox ya riga yana aiki da sauri kamar allonku.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Motsi mai santsi tare da ɗan jinkiri. Mara iyaka yana wuce Hz na allonku kuma yana amfani da GPU sosai.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Kashe</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Kunna</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Kunna + Mara iyaka</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Nuna firam ɗin da aka ƙirƙira</value>
@@ -2928,6 +2910,21 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Ƙarfi</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Kaɗan</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Matsakaici</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Mai ƙarfi</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Cikakke</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>An kashe</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Yi kwaikwayon maimakon</value>
@@ -3222,6 +3219,24 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Cikakken saurin gudu yayin da aka mayar da hankali kan Roblox, maƙarƙashiya yayin da aka fitar da ku.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Yana gudanar da Roblox a kan DirectX 12 ta hanyar Windows, ba tare da canza Roblox ba. FPS ya dogara da kwamfutarku kuma zai iya zama ƙasa da na DirectX 11, don haka ku gwada duka biyun.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Wannan kwamfutar ba za ta iya gudanar da Roblox a kan DirectX 12 ba. Katin zane-zane, direbansa ko wannan sigar Windows ba ta goyi bayansa ba.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ya faɗi a kan DirectX 12, don haka Voidstrap ya kashe DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kwamfutarku ta faɗi ko ta rasa wuta yayin da Roblox ke aiki a kan DirectX 12, don haka Voidstrap ya kashe DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ya fara ba tare da DirectX 12 ba, saboda VR ko wani saiti a wannan kwamfutar yana buƙatar wani yanayin zane-zane daban.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Babban Janar</value>
@@ -5139,6 +5154,9 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bands suna cikin Hz. 0 dB tsaka tsaki ne, har zuwa ƙari ko ragi 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>A Linux, mai daidaitawa yana sauya waƙoƙin laburarenka, amma ban da Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Dubawa:</value>
@@ -9822,16 +9840,16 @@ Misali:
     <value>Kashe mahaɗa yayin wasa</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Yana gudanar da shaders na sarrafawa bayan RiShade Vulkan, tasirin zurfi da saitunan sama/yanayi a kan Mocktail ba tare da taɓa shaders na Roblox ba.</value>
+    <value>Yana gudanar da shaders na sarrafawa bayan RiShade Vulkan, tasirin zurfi da saitunan sama/yanayi a kan Sober / Mocktail ba tare da taɓa shaders na Roblox ba.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders na RiShade (Mocktail)</value>
+    <value>Shaders na RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Sarrafawa bayan Vulkan, tasirin zurfi da saitunan sama/yanayi don Mocktail.</value>
+    <value>Sarrafawa bayan Vulkan, tasirin zurfi da saitunan sama/yanayi don Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ƙarin RiShade ba ya goyon bayan Sober. Canja yanayin gudanarwar ɗan wasa zuwa Mocktail don amfani da shaders na RiShade.</value>
+    <value>Canja yanayin gudanarwar ɗan wasa zuwa Sober / Mocktail don amfani da shaders na RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Sama da yanayi</value>
@@ -9912,7 +9930,7 @@ Misali:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade yana amfani da hanyar shaders ɗinsa na Vulkan a kan Mocktail ba tare da taɓa shaders na Roblox ba. Ba a goyon bayan Sober.
+    <value>RiShade yana amfani da hanyar shaders ɗinsa na Vulkan a kan Sober / Mocktail ba tare da taɓa shaders na Roblox ba.
 
 A kunna RiShade?</value>
   </data>
@@ -10229,7 +10247,7 @@ A kunna RiShade?</value>
     <value>{0}a</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Yana gudanar da ainihin shaders na ReShade a Sober da Mocktail ta Vulkan, da zurfi daga matakan zana Roblox.</value>
+    <value>Yana gudanar da ainihin shaders na ReShade a Sober, Rosemary da Mocktail ta Vulkan, da zurfi daga matakan zana Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade yana haɗuwa da matakan zana Vulkan na Roblox kuma yana ɗaukar ma'ajiyar zurfi tare da hotunan swapchain, don haka tasirin zurfi yana aiki ba tare da taɓa shaders na Roblox ba.</value>
@@ -10247,7 +10265,7 @@ A kunna RiShade?</value>
     <value>Tasiri</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Tasirin da aka zaɓa suna aiki a tsarin da aka zaɓe su idan Sober ko Mocktail ya sake farawa.</value>
+    <value>Tasirin da aka zaɓa suna aiki a tsarin da aka zaɓe su idan Sober, Rosemary ko Mocktail ya sake farawa.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buɗe babban fayil na shaders</value>
@@ -10268,7 +10286,7 @@ A kunna RiShade?</value>
     <value>ReShade yana aiki a Sober da Mocktail. Canja yanayin ɗan wasa zuwa ɗaya daga cikinsu.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Mocktail ba, don haka an tsallake ReShade. Kashe RiShade ko yi amfani da Sober.</value>
+    <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Sober / Mocktail ba, don haka an tsallake ReShade. Kashe RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ilham da daraja</value>
@@ -11382,5 +11400,170 @@ A kunna RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ƙarar sauti {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Ba a shigar da {0} ba. {1} zai iya buɗe Roblox a wannan karon, kuma {0} zai ci gaba da zama na asali.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Yi amfani da {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail bai gama farawa a kan lokaci ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Mataki na ƙarshe da aka kammala: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Ba a shigar da layin Vulkan na {0} ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox zai fara ba tare da waɗannan tasirin ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>An adana kwafin ainihin fayil ɗin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ba ya cikin Roblox da aka shigar</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ba ya loda fayilolin {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>An shigar da {0} don wannan mai amfani</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>An shigar da {0} don dukan tsarin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>An shigar da wani kwafin Sober kuma ba a amfani da shi.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Yana juya kowane firam bisa ga motsin linzamin kwamfutarku na ƙarshe kafin ku gan shi, don haka kyamara tana amsawa da sauri. Yana sake gina NVIDIA Reflex 2 don kowane katin zane-zane.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Nuna jinkirin kyamara</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Yana nuna tsawon lokacin da kyamara ke ɗauka don bin linzamin kwamfutarku, ba tare da Frame Warp ba da kuma tare da shi.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ƙara zuwa menu na Fara</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Gajerun hanyoyin wasanninku</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Wasannin da ke kan tebur da menu na Fara, har da waɗanda aka liƙa daga Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>An ƙara gajeriyar hanyar {0} zuwa menu na Fara.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Masu amfani</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Nemi masu amfani da Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Rubuta sunan mai amfani ko sunan nunawa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Ana duba uwar garke</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Uwar garke na aiki</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Uwar garke ta cika</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>An rufe uwar garke</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ziyara: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Lokacin wasa</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fayiloli: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Nau'in rubutu</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Samfura</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>An maye gurbinsu</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Riƙe ainihin girman hoton</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Maye gurbin nau'in @2x da @3x ma</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Wannan fayil yana buƙatar fayil ɗin {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod ɗin {0} ma yana canza wannan fayil kuma yana rinjaye naka.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap yana tsallake wannan fayil yayin farawa domin Roblox zai yi watsi da kwafin da aka canza ko ya ƙi shi.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Ba a sami fayilolin Roblox ba. Fara Roblox sau ɗaya ta Voidstrap, sannan sabunta.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Shiga cikin sauri</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>A na'urar da ka riga ka shiga Roblox, buɗe Quick Sign In a menu ka shigar da wannan lambar, ko ka duba hoton.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Ana jiran ɗayan na'urarka</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>An sami {0}. Tabbatar da shiga a ɗayan na'urarka.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>An soke shiga a ɗayan na'urarka.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Rikodi</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Tsarina</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Babu rikodi tukuna. Yi rikodi a Roblox ko da clipper ɗin Voidstrap, bidiyoyinka za su bayyana a nan.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>A matsar da bidiyoyin da aka zaɓa zuwa Recycle Bin? Bidiyoyi: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ana amfani da wannan bidiyon. Rufe shirin da ke amfani da shi ka sake gwadawa.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>A goge tarin {0}? Bidiyoyinsa za su zauna a kwamfutarka.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Abubuwan ciki</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Babu samfoti ga irin wannan fayil.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Ba a iya sauke wasu siffofi ba, don haka ana nuna akwatuna a maimakonsu.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Alwatika: {0:N0}</value>
   </data>
 </root>

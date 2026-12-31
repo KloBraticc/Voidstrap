@@ -2,51 +2,143 @@ use std::io::Cursor;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 
-use image::imageops::FilterType;
-use image::{DynamicImage, ImageDecoder, ImageReader, Limits, RgbaImage};
+use fast_image_resize::images::{Image, ImageRef};
+use fast_image_resize::{FilterType, PixelType, ResizeAlg, ResizeOptions, Resizer};
+use image::metadata::Orientation;
+use image::{ColorType, DynamicImage, ImageDecoder, ImageReader, Limits, RgbaImage};
 
 pub const VI_OK: i32 = 0;
 pub const VI_INVALID: i32 = 1;
 pub const VI_UNSUPPORTED: i32 = 2;
 pub const VI_TOO_LARGE: i32 = 3;
 pub const VI_FAILED: i32 = 4;
+pub const VI_END: i32 = 5;
+
+const BICUBIC: u32 = 0;
 
 #[no_mangle]
 pub extern "C" fn vi_version() -> u32 {
-    6
+    7
+}
+
+pub struct Picture {
+    decoder: Option<Box<dyn ImageDecoder>>,
+    orientation: Orientation,
+    width: u32,
+    height: u32,
+    scaled: bool,
+}
+
+impl Picture {
+    fn open(input: &'static [u8], max_width: u32, max_bytes: u64) -> Result<Self, i32> {
+        let mut decoder = open_reader(input)?.into_decoder().map_err(|_| VI_UNSUPPORTED)?;
+        let (mut width, mut height) = decoder.dimensions();
+        if width == 0 || height == 0 {
+            return Err(VI_INVALID);
+        }
+        if (width as u64) * (height as u64) * 4 > max_bytes {
+            return Err(VI_TOO_LARGE);
+        }
+        let mut limits = Limits::default();
+        limits.max_alloc = Some(max_bytes.saturating_mul(2));
+        decoder.set_limits(limits).map_err(|_| VI_TOO_LARGE)?;
+        let orientation = decoder.orientation().unwrap_or(Orientation::NoTransforms);
+        if matches!(orientation, Orientation::Rotate90 | Orientation::Rotate270 | Orientation::Rotate90FlipH | Orientation::Rotate270FlipH) {
+            (width, height) = (height, width);
+        }
+        let scaled = max_width > 0 && width > max_width;
+        if scaled {
+            height = ((height as f64) * (max_width as f64) / (width as f64)).round().max(1.0) as u32;
+            width = max_width;
+        }
+        Ok(Self { decoder: Some(Box::new(decoder)), orientation, width, height, scaled })
+    }
+
+    fn read(&mut self, output: &mut [u8]) -> Result<(), i32> {
+        let decoder = self.decoder.take().ok_or(VI_INVALID)?;
+        if self.orientation == Orientation::NoTransforms && !self.scaled {
+            match decoder.color_type() {
+                ColorType::Rgba8 => {
+                    decoder.read_image_boxed(output).map_err(|_| VI_FAILED)?;
+                    swap_channels(output);
+                    return Ok(());
+                }
+                ColorType::Rgb8 => {
+                    let start = output.len() / 4;
+                    decoder.read_image_boxed(&mut output[start..]).map_err(|_| VI_FAILED)?;
+                    for (to, from) in (0..output.len()).step_by(4).zip((start..).step_by(3)) {
+                        let pixel = [output[from + 2], output[from + 1], output[from], u8::MAX];
+                        output[to..to + 4].copy_from_slice(&pixel);
+                    }
+                    return Ok(());
+                }
+                _ => {}
+            }
+        }
+        let mut image = DynamicImage::from_decoder(decoder).map_err(|_| VI_FAILED)?;
+        image.apply_orientation(self.orientation);
+        let image = image.into_rgba8();
+        if !self.scaled {
+            copy_swapped(image.as_raw(), output);
+            return Ok(());
+        }
+        if resize(&mut Resizer::new(), image.as_raw(), image.dimensions(), output, (self.width, self.height), BICUBIC).is_none() {
+            let image = image::imageops::resize(&image, self.width, self.height, image::imageops::FilterType::CatmullRom);
+            output.copy_from_slice(image.as_raw());
+        }
+        swap_channels(output);
+        Ok(())
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vi_decode_bgra(
+pub unsafe extern "C" fn vi_decode_open(
     data: *const u8,
     length: usize,
     max_width: u32,
     max_bytes: u64,
     out_width: *mut u32,
     out_height: *mut u32,
-    out_pixels: *mut *mut u8,
-    out_length: *mut usize,
+    out_picture: *mut *mut Picture,
 ) -> i32 {
-    if data.is_null() || length == 0 || out_width.is_null() || out_height.is_null() || out_pixels.is_null() || out_length.is_null() {
+    if data.is_null() || length == 0 || out_width.is_null() || out_height.is_null() || out_picture.is_null() {
         return VI_INVALID;
     }
-    *out_pixels = std::ptr::null_mut();
-    *out_length = 0;
-    let input = std::slice::from_raw_parts(data, length);
-    let result = catch_unwind(AssertUnwindSafe(|| decode(input, max_width, max_bytes)));
-    match result {
-        Ok(Ok((width, height, mut pixels))) => {
-            pixels.shrink_to_fit();
-            let mut boxed = pixels.into_boxed_slice();
-            *out_width = width;
-            *out_height = height;
-            *out_length = boxed.len();
-            *out_pixels = boxed.as_mut_ptr();
-            std::mem::forget(boxed);
+    *out_picture = std::ptr::null_mut();
+    let input: &'static [u8] = std::slice::from_raw_parts(data, length);
+    match catch_unwind(AssertUnwindSafe(|| Picture::open(input, max_width, max_bytes))) {
+        Ok(Ok(picture)) => {
+            *out_width = picture.width;
+            *out_height = picture.height;
+            *out_picture = Box::into_raw(Box::new(picture));
             VI_OK
         }
         Ok(Err(code)) => code,
         Err(_) => VI_FAILED,
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_decode_read(picture: *mut Picture, pixels: *mut u8, length: usize) -> i32 {
+    if picture.is_null() || pixels.is_null() {
+        return VI_INVALID;
+    }
+    let picture = &mut *picture;
+    if length as u64 != (picture.width as u64) * (picture.height as u64) * 4 {
+        return VI_INVALID;
+    }
+    let output = std::slice::from_raw_parts_mut(pixels, length);
+    match catch_unwind(AssertUnwindSafe(|| picture.read(output))) {
+        Ok(Ok(())) => VI_OK,
+        Ok(Err(code)) => code,
+        Err(_) => VI_FAILED,
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_decode_close(picture: *mut Picture) {
+    if !picture.is_null() {
+        let _ = catch_unwind(AssertUnwindSafe(|| drop(Box::from_raw(picture))));
     }
 }
 
@@ -58,55 +150,29 @@ pub unsafe extern "C" fn vi_free(pixels: *mut u8, length: usize) {
     drop(Box::from_raw(std::ptr::slice_from_raw_parts_mut(pixels, length)));
 }
 
-fn decode(input: &[u8], max_width: u32, max_bytes: u64) -> Result<(u32, u32, Vec<u8>), i32> {
-    let reader = open_reader(input)?;
-    let mut decoder = reader.into_decoder().map_err(|_| VI_UNSUPPORTED)?;
-    let (width, height) = decoder.dimensions();
-    if width == 0 || height == 0 {
-        return Err(VI_INVALID);
-    }
-    if (width as u64) * (height as u64) * 4 > max_bytes {
-        return Err(VI_TOO_LARGE);
-    }
-    let mut limits = Limits::default();
-    limits.max_alloc = Some(max_bytes.saturating_mul(2));
-    decoder.set_limits(limits).map_err(|_| VI_TOO_LARGE)?;
-    let orientation = decoder.orientation().ok();
-    let mut image = DynamicImage::from_decoder(decoder).map_err(|_| VI_FAILED)?;
-    if let Some(orientation) = orientation {
-        image.apply_orientation(orientation);
-    }
-    let mut rgba = image.into_rgba8();
-    if max_width > 0 && rgba.width() > max_width {
-        let scaled = ((rgba.height() as f64) * (max_width as f64) / (rgba.width() as f64)).round().max(1.0) as u32;
-        rgba = resize_premultiplied(&rgba, max_width, scaled);
-    }
-    let (width, height) = rgba.dimensions();
-    let mut pixels = rgba.into_raw();
+fn swap_channels(pixels: &mut [u8]) {
     for pixel in pixels.chunks_exact_mut(4) {
         pixel.swap(0, 2);
     }
-    Ok((width, height, pixels))
 }
 
-fn resize_premultiplied(source: &RgbaImage, width: u32, height: u32) -> RgbaImage {
-    resize_with(source, width, height, 0).unwrap_or_else(|| image::imageops::resize(source, width, height, FilterType::CatmullRom))
+fn copy_swapped(source: &[u8], target: &mut [u8]) {
+    for (to, from) in target.chunks_exact_mut(4).zip(source.chunks_exact(4)) {
+        to.copy_from_slice(&[from[2], from[1], from[0], from[3]]);
+    }
 }
 
-fn resize_with(source: &RgbaImage, width: u32, height: u32, filter: u32) -> Option<RgbaImage> {
-    use fast_image_resize::images::Image;
-    use fast_image_resize::{FilterType as Kernel, PixelType, ResizeAlg, ResizeOptions, Resizer};
+fn resize(resizer: &mut Resizer, source: &[u8], from: (u32, u32), output: &mut [u8], to: (u32, u32), filter: u32) -> Option<()> {
     let algorithm = match filter {
-        0 => ResizeAlg::Convolution(Kernel::CatmullRom),
-        1 => ResizeAlg::Convolution(Kernel::Lanczos3),
-        2 => ResizeAlg::Convolution(Kernel::Bilinear),
+        BICUBIC => ResizeAlg::Convolution(FilterType::CatmullRom),
+        1 => ResizeAlg::Convolution(FilterType::Lanczos3),
+        2 => ResizeAlg::Convolution(FilterType::Bilinear),
         3 => ResizeAlg::Nearest,
         _ => return None,
     };
-    let input = Image::from_vec_u8(source.width(), source.height(), source.as_raw().clone(), PixelType::U8x4).ok()?;
-    let mut output = Image::new(width, height, PixelType::U8x4);
-    Resizer::new().resize(&input, &mut output, &ResizeOptions::new().resize_alg(algorithm).use_alpha(true)).ok()?;
-    RgbaImage::from_raw(width, height, output.into_vec())
+    let input = ImageRef::new(from.0, from.1, source, PixelType::U8x4).ok()?;
+    let mut output = Image::from_slice_u8(to.0, to.1, output, PixelType::U8x4).ok()?;
+    resizer.resize(&input, &mut output, &ResizeOptions::new().resize_alg(algorithm).use_alpha(true)).ok()
 }
 
 const MAX_EDGE: u32 = 16384;
@@ -120,7 +186,7 @@ unsafe fn give(mut bytes: Vec<u8>, out_bytes: *mut *mut u8, out_length: *mut usi
     std::mem::forget(boxed);
 }
 
-unsafe fn bgra_image(pixels: *const u8, length: usize, width: u32, height: u32) -> Option<RgbaImage> {
+unsafe fn bgra_pixels<'a>(pixels: *const u8, length: usize, width: u32, height: u32) -> Option<&'a [u8]> {
     if pixels.is_null() || width == 0 || height == 0 || width > MAX_EDGE || height > MAX_EDGE {
         return None;
     }
@@ -128,19 +194,14 @@ unsafe fn bgra_image(pixels: *const u8, length: usize, width: u32, height: u32) 
     if expected != length as u64 || expected > MAX_PIXEL_BYTES {
         return None;
     }
-    let mut data = std::slice::from_raw_parts(pixels, length).to_vec();
-    for pixel in data.chunks_exact_mut(4) {
-        pixel.swap(0, 2);
-    }
-    RgbaImage::from_raw(width, height, data)
+    Some(std::slice::from_raw_parts(pixels, length))
 }
 
-fn to_bgra(image: RgbaImage) -> Vec<u8> {
-    let mut data = image.into_raw();
-    for pixel in data.chunks_exact_mut(4) {
-        pixel.swap(0, 2);
-    }
-    data
+unsafe fn bgra_image(pixels: *const u8, length: usize, width: u32, height: u32) -> Option<RgbaImage> {
+    let source = bgra_pixels(pixels, length, width, height)?;
+    let mut data = vec![0; length];
+    copy_swapped(source, &mut data);
+    RgbaImage::from_raw(width, height, data)
 }
 
 #[no_mangle]
@@ -152,30 +213,26 @@ pub unsafe extern "C" fn vi_resize_bgra(
     new_width: u32,
     new_height: u32,
     filter: u32,
-    out_pixels: *mut *mut u8,
-    out_length: *mut usize,
+    output: *mut u8,
+    output_length: usize,
 ) -> i32 {
-    if out_pixels.is_null() || out_length.is_null() || new_width == 0 || new_height == 0 || new_width > MAX_EDGE || new_height > MAX_EDGE {
+    if output.is_null() || new_width == 0 || new_height == 0 || new_width > MAX_EDGE || new_height > MAX_EDGE || filter > 3 {
         return VI_INVALID;
     }
-    if (new_width as u64) * (new_height as u64) * 4 > MAX_PIXEL_BYTES {
+    let expected = (new_width as u64) * (new_height as u64) * 4;
+    if expected > MAX_PIXEL_BYTES {
         return VI_TOO_LARGE;
     }
-    *out_pixels = std::ptr::null_mut();
-    *out_length = 0;
-    let Some(source) = bgra_image(pixels, length, width, height) else {
-        return VI_INVALID;
-    };
-    if filter > 3 {
+    if output_length as u64 != expected {
         return VI_INVALID;
     }
-    match catch_unwind(AssertUnwindSafe(|| resize_with(&source, new_width, new_height, filter).map(to_bgra))) {
-        Ok(None) => VI_FAILED,
-        Ok(Some(data)) => {
-            give(data, out_pixels, out_length);
-            VI_OK
-        }
-        Err(_) => VI_FAILED,
+    let Some(source) = bgra_pixels(pixels, length, width, height) else {
+        return VI_INVALID;
+    };
+    let output = std::slice::from_raw_parts_mut(output, output_length);
+    match catch_unwind(AssertUnwindSafe(|| resize(&mut Resizer::new(), source, (width, height), output, (new_width, new_height), filter))) {
+        Ok(Some(())) => VI_OK,
+        _ => VI_FAILED,
     }
 }
 
@@ -284,7 +341,7 @@ fn fit_size(width: u32, height: u32, max_width: u32, max_height: u32) -> (u32, u
     (((width as f64 * scale).round().max(1.0)) as u32, ((height as f64 * scale).round().max(1.0)) as u32)
 }
 
-fn animation_frames<'a, T: AsRef<[u8]> + 'a>(input: T, format: image::ImageFormat) -> Option<image::Frames<'a>> {
+fn animation_frames(input: Arc<[u8]>, format: image::ImageFormat) -> Option<image::Frames<'static>> {
     use image::AnimationDecoder;
     match format {
         image::ImageFormat::Gif => image::codecs::gif::GifDecoder::new(Cursor::new(input)).ok().map(|decoder| decoder.into_frames()),
@@ -320,36 +377,44 @@ pub struct Animation {
     width: u32,
     height: u32,
     index: u32,
+    filter: u32,
+    repeat: bool,
+    resizer: Resizer,
 }
 
 impl Animation {
-    fn open(input: &[u8], max_width: u32, max_height: u32) -> Result<Self, i32> {
+    fn open(input: &[u8], max_width: u32, max_height: u32, max_bytes: u64, filter: u32, repeat: bool) -> Result<Self, i32> {
         let reader = open_reader(input)?;
         let format = reader.format().ok_or(VI_UNSUPPORTED)?;
         let (source_width, source_height) = reader.into_dimensions().map_err(|_| VI_UNSUPPORTED)?;
-        if source_width == 0 || source_height == 0 || source_width > MAX_EDGE || source_height > MAX_EDGE || (source_width as u64) * (source_height as u64) * 4 > MAX_PIXEL_BYTES {
+        if source_width == 0 || source_height == 0 || source_width > MAX_EDGE || source_height > MAX_EDGE || (source_width as u64) * (source_height as u64) * 4 > max_bytes.min(MAX_PIXEL_BYTES) {
             return Err(VI_TOO_LARGE);
         }
         let (width, height) = fit_size(source_width, source_height, max_width, max_height);
         let input: Arc<[u8]> = input.into();
         let frames = animation_frames(input.clone(), format).ok_or(VI_UNSUPPORTED)?;
-        Ok(Self { input, format, frames, width, height, index: 0 })
+        Ok(Self { input, format, frames, width, height, index: 0, filter, repeat, resizer: Resizer::new() })
     }
 
     fn next(&mut self, output: &mut [u8]) -> Result<(u32, u32), i32> {
         for _ in 0..2 {
-            if let Some(Ok(frame)) = self.frames.next() {
-                let delay = frame_delay(&frame);
-                let mut image = frame.into_buffer();
-                if image.width() != self.width || image.height() != self.height {
-                    image = resize_with(&image, self.width, self.height, 2).ok_or(VI_FAILED)?;
+            match self.frames.next() {
+                Some(Ok(frame)) => {
+                    let delay = frame_delay(&frame);
+                    let image = frame.into_buffer();
+                    if image.dimensions() == (self.width, self.height) {
+                        copy_swapped(image.as_raw(), output);
+                    } else {
+                        resize(&mut self.resizer, image.as_raw(), image.dimensions(), output, (self.width, self.height), self.filter).ok_or(VI_FAILED)?;
+                        swap_channels(output);
+                    }
+                    let index = self.index;
+                    self.index += 1;
+                    return Ok((delay, index));
                 }
-                for (target, source) in output.chunks_exact_mut(4).zip(image.as_raw().chunks_exact(4)) {
-                    target.copy_from_slice(&[source[2], source[1], source[0], source[3]]);
-                }
-                let index = self.index;
-                self.index += 1;
-                return Ok((delay, index));
+                None if !self.repeat => return Err(VI_END),
+                Some(Err(_)) if !self.repeat => return Err(VI_FAILED),
+                _ => {}
             }
             self.frames = animation_frames(self.input.clone(), self.format).ok_or(VI_FAILED)?;
             self.index = 0;
@@ -359,13 +424,24 @@ impl Animation {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vi_animation_open(data: *const u8, length: usize, max_width: u32, max_height: u32, out_width: *mut u32, out_height: *mut u32, out_animation: *mut *mut Animation) -> i32 {
-    if data.is_null() || length == 0 || out_width.is_null() || out_height.is_null() || out_animation.is_null() {
+pub unsafe extern "C" fn vi_animation_open(
+    data: *const u8,
+    length: usize,
+    max_width: u32,
+    max_height: u32,
+    max_bytes: u64,
+    filter: u32,
+    repeat: u32,
+    out_width: *mut u32,
+    out_height: *mut u32,
+    out_animation: *mut *mut Animation,
+) -> i32 {
+    if data.is_null() || length == 0 || filter > 3 || out_width.is_null() || out_height.is_null() || out_animation.is_null() {
         return VI_INVALID;
     }
     *out_animation = std::ptr::null_mut();
     let input = std::slice::from_raw_parts(data, length);
-    match catch_unwind(AssertUnwindSafe(|| Animation::open(input, max_width, max_height))) {
+    match catch_unwind(AssertUnwindSafe(|| Animation::open(input, max_width, max_height, max_bytes, filter, repeat != 0))) {
         Ok(Ok(animation)) => {
             *out_width = animation.width;
             *out_height = animation.height;
@@ -402,86 +478,6 @@ pub unsafe extern "C" fn vi_animation_next(animation: *mut Animation, pixels: *m
 pub unsafe extern "C" fn vi_animation_close(animation: *mut Animation) {
     if !animation.is_null() {
         drop(Box::from_raw(animation));
-    }
-}
-
-fn decode_animation(input: &[u8], max_width: u32, max_height: u32, max_frames: u32, max_bytes: u64) -> Result<(u32, u32, Vec<u8>, Vec<u8>), i32> {
-    let reader = open_reader(input)?;
-    let format = reader.format().ok_or(VI_UNSUPPORTED)?;
-    let (source_width, source_height) = reader.into_dimensions().map_err(|_| VI_UNSUPPORTED)?;
-    if source_width == 0 || source_height == 0 || (source_width as u64) * (source_height as u64) * 4 > max_bytes {
-        return Err(VI_TOO_LARGE);
-    }
-    let (width, height) = fit_size(source_width, source_height, max_width, max_height);
-    let frame_bytes = (width as u64) * (height as u64) * 4;
-    let budget = (max_bytes / frame_bytes).max(1).min(max_frames.max(1) as u64) as usize;
-    let mut pixels: Vec<u8> = Vec::new();
-    let mut delays: Vec<u8> = Vec::new();
-    if let Some(frames) = animation_frames(input, format) {
-        for frame in frames.take(budget) {
-            let frame = frame.map_err(|_| VI_FAILED)?;
-            let delay = frame_delay(&frame);
-            let mut buffer = frame.into_buffer();
-            if buffer.width() != width || buffer.height() != height {
-                buffer = resize_with(&buffer, width, height, 0).ok_or(VI_FAILED)?;
-            }
-            pixels.extend_from_slice(&to_bgra(buffer));
-            delays.extend_from_slice(&delay.to_le_bytes());
-        }
-    }
-    if pixels.is_empty() {
-        let (decoded_width, decoded_height, single) = decode(input, 0, max_bytes)?;
-        let image = RgbaImage::from_raw(decoded_width, decoded_height, single).ok_or(VI_FAILED)?;
-        let mut rgba = image;
-        for pixel in rgba.chunks_exact_mut(4) {
-            pixel.swap(0, 2);
-        }
-        let (fit_width, fit_height) = fit_size(decoded_width, decoded_height, max_width, max_height);
-        if fit_width != decoded_width || fit_height != decoded_height {
-            rgba = resize_with(&rgba, fit_width, fit_height, 0).ok_or(VI_FAILED)?;
-        }
-        if fit_width != width || fit_height != height {
-            return Ok((fit_width, fit_height, to_bgra(rgba), 0u32.to_le_bytes().to_vec()));
-        }
-        pixels = to_bgra(rgba);
-        delays = 0u32.to_le_bytes().to_vec();
-    }
-    Ok((width, height, pixels, delays))
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn vi_decode_animation_bgra(
-    data: *const u8,
-    length: usize,
-    max_width: u32,
-    max_height: u32,
-    max_frames: u32,
-    max_bytes: u64,
-    out_width: *mut u32,
-    out_height: *mut u32,
-    out_pixels: *mut *mut u8,
-    out_pixel_length: *mut usize,
-    out_delays: *mut *mut u8,
-    out_delay_length: *mut usize,
-) -> i32 {
-    if data.is_null() || length == 0 || out_width.is_null() || out_height.is_null() || out_pixels.is_null() || out_pixel_length.is_null() || out_delays.is_null() || out_delay_length.is_null() {
-        return VI_INVALID;
-    }
-    *out_pixels = std::ptr::null_mut();
-    *out_pixel_length = 0;
-    *out_delays = std::ptr::null_mut();
-    *out_delay_length = 0;
-    let input = std::slice::from_raw_parts(data, length);
-    match catch_unwind(AssertUnwindSafe(|| decode_animation(input, max_width, max_height, max_frames, max_bytes))) {
-        Ok(Ok((width, height, pixels, delays))) => {
-            *out_width = width;
-            *out_height = height;
-            give(pixels, out_pixels, out_pixel_length);
-            give(delays, out_delays, out_delay_length);
-            VI_OK
-        }
-        Ok(Err(code)) => code,
-        Err(_) => VI_FAILED,
     }
 }
 

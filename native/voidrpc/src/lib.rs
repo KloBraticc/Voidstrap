@@ -122,10 +122,6 @@ fn fill(stream: &mut transport::Stream, buffer: &mut [u8], shared: &Shared) -> b
         if shared.stop.load(Ordering::Acquire) {
             return false;
         }
-        match stream.wait_readable(&shared.stop) {
-            Ok(true) => {}
-            _ => return false,
-        }
         match stream.read(&mut buffer[offset..]) {
             Ok(0) => return false,
             Ok(read) => offset += read,

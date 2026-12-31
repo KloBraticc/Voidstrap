@@ -112,7 +112,11 @@ public static class MacOSBinaryCookies
 		WriteInt32Be(file, checksum);
 		file.Write(trailer);
 		Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
-		File.WriteAllBytes(outputPath, file.ToArray());
+		FileStreamOptions options = new() { Mode = FileMode.Create, Access = FileAccess.Write };
+		if (!OperatingSystem.IsWindows())
+			options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+		using (FileStream output = new(outputPath, options))
+			output.Write(file.ToArray());
 		return string.Equals(Find(outputPath, name, domain.TrimStart('.')), value, StringComparison.Ordinal);
 	}
 

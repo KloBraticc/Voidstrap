@@ -43,12 +43,9 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
         ["Loudness"] = new double[] { 6, 4, 0, -2, -3, -1, 2, 4, 6, 6 },
     };
 
-    private const string CustomPresetName = "Custom";
-
     private readonly IMusicPlayback _playback = MusicPlayback.Create();
     private readonly DispatcherTimer _timer;
     private readonly string _savePath = Path.Combine(Paths.Config, "music.json");
-    private readonly string _eqPath = Path.Combine(Paths.Config, "music_eq.json");
 
     private string _searchQuery = string.Empty;
     private SearchQuery _search = new("");
@@ -64,8 +61,9 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
     private bool _isShuffling = true;
     private bool _suppressAutoPlay;
     private bool _eqEnabled;
-    private string _selectedEqPreset = "Flat";
+    private string _selectedEqPreset = EqualizerSettings.FlatPreset;
     private bool _applyingPreset;
+    private double[] _customGains = new double[EqualizerSettings.BandCount];
     private TrackItem? _selectedTrack;
 
     private DiscordRpcClient? _rpcClient;
@@ -172,7 +170,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             IsMuted = !IsMuted;
         });
         ClearLibraryCommand = new RelayCommand(ClearLibrary);
-        ResetEqualizerCommand = new RelayCommand(() => SelectedEqPreset = "Flat");
+        ResetEqualizerCommand = new RelayCommand(() => SelectedEqPreset = EqualizerSettings.FlatPreset);
 
         LoadEqualizer();
         Tracks.CollectionChanged += Tracks_CollectionChanged;
@@ -187,7 +185,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
 
     public ObservableCollection<EqualizerBand> EqBands { get; } = new();
 
-    public IEnumerable<string> EqPresets => Presets.Keys;
+    public IReadOnlyList<string> EqPresets { get; } = [.. Presets.Keys, EqualizerSettings.CustomPreset];
 
     public TrackItem NowPlaying { get; private set; } =
         new TrackItem
@@ -350,7 +348,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             _playback.EqualizerEnabled = value;
             OnPropertyChanged();
             Status = value ? "Equalizer on" : "Equalizer off";
-            ScheduleSave(equalizer: true);
+            EqualizerChanged();
         }
     }
 
@@ -363,9 +361,8 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                 return;
             _selectedEqPreset = value;
             OnPropertyChanged();
-            if (value != CustomPresetName && Presets.TryGetValue(value, out double[]? gains))
-                ApplyPreset(gains);
-            ScheduleSave(equalizer: true);
+            ApplyPreset(Presets.TryGetValue(value, out double[]? gains) ? gains : _customGains);
+            EqualizerChanged();
         }
     }
 
@@ -430,13 +427,15 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
     private void OnBandChanged(EqualizerBand band)
     {
         _playback.SetBandGain(band.Index, (float)band.Gain);
-        if (!_applyingPreset && _selectedEqPreset != CustomPresetName)
+        if (_applyingPreset)
+            return;
+        _customGains = EqBands.Select(b => b.Gain).ToArray();
+        if (_selectedEqPreset != EqualizerSettings.CustomPreset)
         {
-            _selectedEqPreset = CustomPresetName;
+            _selectedEqPreset = EqualizerSettings.CustomPreset;
             OnPropertyChanged(nameof(SelectedEqPreset));
         }
-        if (!_applyingPreset)
-            ScheduleSave(equalizer: true);
+        EqualizerChanged();
     }
 
     private void ApplyPreset(double[] gains)
@@ -1348,62 +1347,35 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             : null;
     }
 
-    private void SaveEqualizer()
-    {
-        _equalizerDirty = false;
-        var data = new
+    private EqualizerSettings CurrentEqualizer() =>
+        new()
         {
             Enabled = _eqEnabled,
             Preset = _selectedEqPreset,
             Bands = EqBands.Select(b => b.Gain).ToArray(),
+            Custom = _customGains,
         };
-        QueueWrite(_eqPath, data);
+
+    private void SaveEqualizer()
+    {
+        _equalizerDirty = false;
+        QueueWrite(EqualizerSettings.FilePath, CurrentEqualizer());
+    }
+
+    private void EqualizerChanged()
+    {
+        Voidstrap.Integrations.SpotifyEngine.Shared.SetEqualizer(CurrentEqualizer().ActiveBands);
+        ScheduleSave(equalizer: true);
     }
 
     private void LoadEqualizer()
     {
-        try
-        {
-            if (!File.Exists(_eqPath))
-                return;
-            JsonElement root = Voidstrap.Utility.JsonFile.Deserialize<JsonElement>(
-                _eqPath,
-                Voidstrap.Utility.JsonOptions.Tolerant,
-                4194304
-            );
-            _eqEnabled = ReadBool(root, "Enabled") ?? false;
-            _playback.EqualizerEnabled = _eqEnabled;
-            string preset = ReadString(root, "Preset");
-            if (preset.Length > 0)
-                _selectedEqPreset = preset;
-            if (
-                root.ValueKind == JsonValueKind.Object
-                && root.TryGetProperty("Bands", out JsonElement bands)
-                && bands.ValueKind == JsonValueKind.Array
-            )
-            {
-                int i = 0;
-                _applyingPreset = true;
-                foreach (JsonElement g in bands.EnumerateArray())
-                {
-                    if (i >= EqBands.Count)
-                        break;
-                    double gain =
-                        g.ValueKind == JsonValueKind.Number && g.TryGetDouble(out double value) && double.IsFinite(value) ? value : 0.0;
-                    EqBands[i].SetGainSilent(gain);
-                    _playback.SetBandGain(i, (float)gain);
-                    i++;
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("MusicPlayer", "The equalizer settings could not be loaded: " + ex.Message);
-        }
-        finally
-        {
-            _applyingPreset = false;
-        }
+        EqualizerSettings saved = EqualizerSettings.Load();
+        _eqEnabled = saved.Enabled;
+        _playback.EqualizerEnabled = saved.Enabled;
+        _selectedEqPreset = Presets.ContainsKey(saved.Preset) ? saved.Preset : EqualizerSettings.CustomPreset;
+        _customGains = saved.Custom ?? _customGains;
+        ApplyPreset(saved.Bands);
     }
 
     private static BitmapSource? GetFileIcon(string path)

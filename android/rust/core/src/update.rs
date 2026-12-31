@@ -4,6 +4,7 @@ use serde_json::{Value, json};
 
 pub const RELEASES: &str = "https://api.github.com/repos/KloBraticc/Voidstrap/releases?per_page=20";
 pub const PAGE: &str = "https://github.com/KloBraticc/Voidstrap/releases";
+const DOWNLOADS: &str = "https://github.com/KloBraticc/Voidstrap/releases/download/";
 const MAX_BODY: i32 = 2 * 1024 * 1024;
 const MAX_NOTES: usize = 1200;
 pub const MIN_APK_BYTES: i64 = 1024 * 1024;
@@ -91,7 +92,7 @@ fn asset_of(release: &Value, flavor: &str) -> Option<(String, String, i64, Strin
         }
         let url = opt_str(a, "browser_download_url", "");
         let size = java::opt_long(a, "size", 0);
-        if !url.starts_with("https://github.com/") || !(MIN_APK_BYTES..=MAX_APK_BYTES).contains(&size) {
+        if !url.starts_with(DOWNLOADS) || !(MIN_APK_BYTES..=MAX_APK_BYTES).contains(&size) {
             continue;
         }
         return Some((name, url, size, asset_digest(a)));

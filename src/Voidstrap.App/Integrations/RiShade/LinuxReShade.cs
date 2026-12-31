@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Voidstrap.Integrations.RiShade
 {
-    // ReShade for Sober and Mocktail. Effects run through Voidstrap's ReShade
+    // ReShade for Sober, Rosemary and Mocktail. Effects run through Voidstrap's ReShade
     // Vulkan layer (native/reshade_overlay), which hooks Roblox's render passes,
     // captures the depth buffer next to the swapchain images and draws the
     // in-game ReShade menu, so depth aware effects work without changing any
@@ -60,9 +60,18 @@ namespace Voidstrap.Integrations.RiShade
 
         private const string OverlaySoberWrapper = """
             #!/bin/sh
-            target=/usr/lib/extensions/vulkan/VoidstrapReShade
-            if ! { mkdir -p "$target" && cp -f "$VOIDSTRAP_RESHADE_LAYER_SOURCE/libvoidstrap_reshade.so" "$VOIDSTRAP_RESHADE_LAYER_SOURCE/voidstrap_reshade.json" "$target/"; }; then
-                echo "Voidstrap: ReShade could not be copied to $target, starting Sober without it" >&2
+            target=
+            for parent in /usr/lib/*-linux-gnu/GL /usr/lib/extensions/vulkan; do
+                candidate="$parent/VoidstrapReShade"
+                if mkdir -p "$candidate" 2>/dev/null && cp -f "$VOIDSTRAP_RESHADE_LAYER_SOURCE/libvoidstrap_reshade.so" "$VOIDSTRAP_RESHADE_LAYER_SOURCE/voidstrap_reshade.json" "$candidate/"; then
+                    target="$candidate"
+                    break
+                fi
+            done
+            if [ -n "$target" ]; then
+                export VK_ADD_LAYER_PATH="$target"
+            else
+                echo "Voidstrap: ReShade could not be copied into the sandbox, starting Sober without it" >&2
                 unset VK_LOADER_LAYERS_ENABLE
             fi
             if [ "${VOIDSTRAP_MANGOHUD:-0}" = "1" ] && [ -x /usr/lib/extensions/vulkan/MangoHud/bin/mangohud ]; then
@@ -71,6 +80,37 @@ namespace Voidstrap.Integrations.RiShade
             exec /app/bin/sober "$@"
 
             """;
+
+        private const string ReflectionPass = "void PS_FilterV(";
+        private const string ReflectionStrength = "float alpha = reflection.w;";
+        private const string FlatnessFunction = """
+            float VoidstrapFlatness(float2 uv)
+            {
+                float3 sum = 0.0;
+                for (int x = -2; x <= 2; x++)
+                {
+                    for (int y = -2; y <= 2; y++)
+                        sum += tex2Dlod(sCommonTex1, float4(uv + (float2(x, y) * 2.0 + 0.5) * qUINT::PIXEL_SIZE, 0, 0)).xyz * 2.0 - 1.0;
+                }
+                return smoothstep(0.92, 0.99, length(sum) / 25.0);
+            }
+
+
+            """;
+
+        private sealed record ShaderRepair(string Folder, string File, string Problem, params (string Original, string Repaired)[] Changes);
+
+        private static readonly ShaderRepair[] ShaderRepairs =
+        [
+            new("qUINT", "qUINT_ssr.fx", "grain on grass and leaves",
+                (ReflectionPass, FlatnessFunction + ReflectionPass),
+                (ReflectionStrength, ReflectionStrength.TrimEnd(';') + " * VoidstrapFlatness(i.uv);")),
+            new("Insane-Shaders", "ReVeil.fx", "never finished loading in a square window",
+                ("int((b) > (a)) * (b)", "int((b) >= (a)) * (b)")),
+            new("Insane-Shaders", "BilateralComic.fx", "grey blocks in dark areas",
+                ("return (normalize(min(cross(-vDeriv, hDeriv), 0.00001)) * 0.5 + 0.5);",
+                 "float3 direction = min(cross(-vDeriv, hDeriv), 0.00001); return (dot(direction, direction) > 0.0 ? normalize(direction) : float3(0.0, 0.0, 0.0)) * 0.5 + 0.5;")),
+        ];
 
         public static event EventHandler? Changed;
 
@@ -111,11 +151,13 @@ namespace Voidstrap.Integrations.RiShade
 
         public static bool RuntimeSupported =>
             Voidstrap.Utility.Platform.UsesLinuxHost
-            && Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime is Voidstrap.Utility.LinuxRuntimeChoice.Sober or Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
+            && (
+                Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime is Voidstrap.Utility.LinuxRuntimeChoice.Sober or Voidstrap.Utility.LinuxRuntimeChoice.Mocktail
+                || (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary && !Voidstrap.Utility.Platform.IsFreeBSD)
+            );
 
         public static bool BlockedByRiShade =>
-            App.Settings.Prop.RiShadeEnabled
-            && Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
+            App.Settings.Prop.RiShadeEnabled && LinuxRiShadeShaders.RuntimeSupported;
 
         public static bool IsChecking { get; private set; }
 
@@ -190,6 +232,16 @@ namespace Voidstrap.Integrations.RiShade
             {
                 return Array.Empty<string>();
             }
+        }
+
+        public static IReadOnlyList<string> MissingEffects()
+        {
+            if (!ShadersInstalled)
+                return Array.Empty<string>();
+            return App.Settings.Prop.LinuxReShadeEffects
+                .Where(name => !File.Exists(Path.Combine(ShaderDirectory, name)))
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
         }
 
         public static IReadOnlyList<string> EnabledEffectPaths()
@@ -361,10 +413,52 @@ namespace Voidstrap.Integrations.RiShade
             }
         }
 
+        public static void RepairShaders() => RepairShaders(ShaderDirectory);
+
+        private static void RepairShaders(string shaderDirectory)
+        {
+            foreach (ShaderRepair repair in ShaderRepairs)
+                RepairShader(shaderDirectory, repair);
+        }
+
+        private static void RepairShader(string shaderDirectory, ShaderRepair repair)
+        {
+            string path = Path.Combine(shaderDirectory, repair.Folder, repair.File);
+            try
+            {
+                if (!File.Exists(path))
+                    return;
+                string source = File.ReadAllText(path);
+                if (repair.Changes.All(change => source.Contains(change.Repaired, StringComparison.Ordinal)))
+                    return;
+                if (repair.Changes.Any(change => source.Split(change.Original).Length != 2))
+                {
+                    App.Logger.WriteLine(LogIdent, $"{repair.File} has changed, leaving it as it was downloaded");
+                    return;
+                }
+                foreach ((string original, string repaired) in repair.Changes)
+                    source = source.Replace(original, repaired, StringComparison.Ordinal);
+                string temporary = path + ".tmp";
+                File.WriteAllText(temporary, source, new UTF8Encoding(false));
+                File.Move(temporary, path, true);
+                App.Logger.WriteLine(LogIdent, $"Repaired {repair.File}: {repair.Problem}");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteLine(LogIdent, $"{repair.File} could not be changed: {ex.Message}");
+            }
+        }
+
         private static void WriteIfChanged(string path, string text)
         {
             if (!File.Exists(path) || File.ReadAllText(path) != text)
                 File.WriteAllText(path, text, new UTF8Encoding(false));
+        }
+
+        private static void RestoreInterruptedUpdate()
+        {
+            if (!Directory.Exists(Root) && Directory.Exists(PreviousRoot))
+                Directory.Move(PreviousRoot, Root);
         }
 
         public static async Task<bool> EnsureShadersAsync(bool force = false, CancellationToken cancellationToken = default)
@@ -388,10 +482,9 @@ namespace Voidstrap.Integrations.RiShade
             string archives = Root + ".archives";
             try
             {
+                RestoreInterruptedUpdate();
                 if (ShadersInstalled && !force)
                     return true;
-                if (!Directory.Exists(Root) && Directory.Exists(PreviousRoot))
-                    Directory.Move(PreviousRoot, Root);
                 IsDownloading = true;
                 LastError = null;
                 Volatile.Write(ref _packagesDone, 0);
@@ -458,6 +551,7 @@ namespace Voidstrap.Integrations.RiShade
                 }
                 if (!File.Exists(Path.Combine(staging, "Shaders", "ReShade.fxh")))
                     throw new InvalidDataException("The standard ReShade effects could not be downloaded");
+                RepairShaders(Path.Combine(staging, "Shaders"));
                 File.WriteAllText(Path.Combine(staging, PackMarkerName), PackVersion);
                 KeepAddedFiles(Root, staging);
                 ReplaceDirectory(staging, Root, PreviousRoot);

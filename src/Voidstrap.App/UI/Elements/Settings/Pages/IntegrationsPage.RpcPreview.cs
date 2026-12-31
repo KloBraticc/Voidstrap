@@ -657,8 +657,8 @@ public partial class IntegrationsPage
                 Process.Start(startInfo);
                 return;
             }
-            if (!Voidstrap.Utility.PlatformShell.TryOpenUrl(url))
-                App.Logger.WriteLine("IntegrationsPage", "Preview button link could not be opened: " + url);
+            if (!Utilities.IsWebLink(url) || !Voidstrap.Utility.PlatformShell.TryOpenUrl(url))
+                App.Logger.WriteLine("IntegrationsPage", "Preview button link could not be opened");
         }
         catch (Exception ex)
         {

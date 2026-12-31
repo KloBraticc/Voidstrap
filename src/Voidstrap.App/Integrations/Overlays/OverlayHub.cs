@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using Voidstrap.Integrations.FrameGeneration;
 
 namespace Voidstrap.Integrations.Overlays
 {
@@ -87,6 +88,8 @@ namespace Voidstrap.Integrations.Overlays
                 && Volatile.Read(ref _linuxGameplayLeaseAcknowledgedGeneration) == Volatile.Read(ref _linuxGameplayLeaseCommandGeneration);
 
         public static bool CompositorCrosshairActive => _compositorLive && OverlayCrosshair.CanComposite();
+
+        private const int MostMissingChecks = 4;
 
         internal static void SetCompositorLive(bool live)
         {
@@ -192,7 +195,9 @@ namespace Voidstrap.Integrations.Overlays
             if (!Voidstrap.Utility.Platform.IsWindows || _robloxProcessRunning == running)
                 return;
             _robloxProcessRunning = running;
-            if (!running)
+            if (running)
+                FrameGenManager.Prepare();
+            else
             {
                 _inGame = false;
                 _gameTransition = false;
@@ -1076,11 +1081,13 @@ namespace Voidstrap.Integrations.Overlays
 
         private static void WatchRoblox(CancellationTokenSource runCts)
         {
+            int missing = 0;
             try
             {
                 while (!runCts.IsCancellationRequested)
                 {
-                    if (!RobloxLightingOverlay.RobloxWindow.TryGet(out _))
+                    missing = RobloxLightingOverlay.RobloxWindow.TryGet(out _) ? 0 : missing + 1;
+                    if (missing >= MostMissingChecks)
                     {
                         runCts.Cancel();
                         break;

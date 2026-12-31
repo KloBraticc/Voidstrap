@@ -141,6 +141,9 @@
             <MenuItem Header="{resources:Loc Accounts_SignInBrowser}" Command="{Binding SignInCommand}" Visibility="{Binding InteractiveSignInVisibility}">
               <MenuItem.Icon><ui:SymbolIcon Symbol="Globe24" /></MenuItem.Icon>
             </MenuItem>
+            <MenuItem Header="{resources:Loc Accounts_QuickSignIn}" Command="{Binding QuickSignInCommand}">
+              <MenuItem.Icon><ui:SymbolIcon Symbol="QrCode24" /></MenuItem.Icon>
+            </MenuItem>
             <MenuItem Header="{resources:Loc Accounts_CreateAccount}" Command="{Binding SignUpCommand}" Visibility="{Binding InteractiveSignInVisibility}">
               <MenuItem.Icon><ui:SymbolIcon Symbol="PersonAdd24" /></MenuItem.Icon>
             </MenuItem>

@@ -10,7 +10,6 @@ internal static partial class KeystrokeInputService
     private const uint RawInputData = 0x10000003;
     private const uint RawInputRemove = 0x1;
     private const uint RawInputInBackground = 0x100;
-    private const uint RawMouseType = 0;
     private const uint RawKeyboardType = 1;
     private const int SwapButtonsMetric = 23;
     private const int HeldCheckMilliseconds = 500;
@@ -44,15 +43,6 @@ internal static partial class KeystrokeInputService
         public nint Parameter;
     }
 
-    [StructLayout(LayoutKind.Explicit, Size = 24)]
-    private struct RawMouse
-    {
-        [FieldOffset(0)] public ushort Flags;
-        [FieldOffset(4)] public ushort ButtonFlags;
-        [FieldOffset(12)] public int DeltaX;
-        [FieldOffset(16)] public int DeltaY;
-    }
-
     [StructLayout(LayoutKind.Sequential)]
     private struct RawKeyboard
     {
@@ -66,7 +56,7 @@ internal static partial class KeystrokeInputService
 
     [LibraryImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static unsafe partial bool RegisterRawInputDevices(RawInputDevice* devices, uint count, uint size);
+    private static partial bool RegisterRawInputDevices(in RawInputDevice device, uint count, uint size);
 
     [LibraryImport("user32.dll")]
     private static unsafe partial uint GetRawInputData(nint input, uint command, void* data, ref uint size, uint headerSize);
@@ -94,6 +84,7 @@ internal static partial class KeystrokeInputService
                 App.Logger.WriteLine(LOG_IDENT, "Windows refused the key input registration, error " + Marshal.GetLastPInvokeError());
                 return;
             }
+            RawMouse.Reported += OnMouseReport;
             heldCheck.Start();
             using CancellationTokenRegistration stop = session.Register(() => dispatcher.BeginInvokeShutdown(DispatcherPriority.Send));
             Dispatcher.Run();
@@ -102,17 +93,16 @@ internal static partial class KeystrokeInputService
         {
             heldCheck.Stop();
             heldCheck.Tick -= OnHeldCheck;
+            RawMouse.Reported -= OnMouseReport;
             RegisterRawInput(RawInputRemove, 0);
             source.RemoveHook(OnWindowsMessage);
         }
     }
 
-    private static unsafe bool RegisterRawInput(uint flags, nint target)
+    private static bool RegisterRawInput(uint flags, nint target)
     {
-        RawInputDevice* devices = stackalloc RawInputDevice[2];
-        devices[0] = new() { UsagePage = 1, Usage = 2, Flags = flags, Target = target };
-        devices[1] = new() { UsagePage = 1, Usage = 6, Flags = flags, Target = target };
-        return RegisterRawInputDevices(devices, 2, (uint)sizeof(RawInputDevice));
+        RawInputDevice keyboard = new() { UsagePage = 1, Usage = 6, Flags = flags, Target = target };
+        return RegisterRawInputDevices(in keyboard, 1, (uint)Marshal.SizeOf<RawInputDevice>());
     }
 
     private static void OnHeldCheck(object? sender, EventArgs e) => ReleaseWhere(static code => GetAsyncKeyState(code & 0xFF) >= 0);
@@ -123,36 +113,25 @@ internal static partial class KeystrokeInputService
             return 0;
 
         uint headerSize = (uint)sizeof(RawInputHeader);
-        uint size = headerSize + (uint)sizeof(RawMouse);
+        uint size = headerSize + (uint)sizeof(RawKeyboard);
         byte* buffer = stackalloc byte[(int)size];
         uint read = GetRawInputData(lParam, RawInputData, buffer, ref size, headerSize);
-        if (read == uint.MaxValue || read <= headerSize)
-            return 0;
-
-        switch (((RawInputHeader*)buffer)->Type)
-        {
-            case RawMouseType:
-                ReadRawMouse(*(RawMouse*)(buffer + headerSize));
-                break;
-            case RawKeyboardType:
-                ReadRawKeyboard(*(RawKeyboard*)(buffer + headerSize));
-                break;
-        }
+        if (read != uint.MaxValue && read > headerSize && ((RawInputHeader*)buffer)->Type == RawKeyboardType)
+            ReadRawKeyboard(*(RawKeyboard*)(buffer + headerSize));
         return 0;
     }
 
-    private static void ReadRawMouse(in RawMouse mouse)
+    private static void OnMouseReport(MouseReport report)
     {
-        if ((mouse.Flags & 1) == 0)
-            AddMouseMotion(mouse.DeltaX, mouse.DeltaY);
-        if (mouse.ButtonFlags == 0)
+        AddMouseMotion(report.DeltaX, report.DeltaY);
+        if (report.Buttons == 0)
             return;
 
         foreach ((ushort down, ushort up, int code) in RawButtons)
         {
-            if ((mouse.ButtonFlags & down) != 0)
+            if ((report.Buttons & down) != 0)
                 Report(code, WindowsButtonName(code), true, _windowsSession);
-            if ((mouse.ButtonFlags & up) != 0)
+            if ((report.Buttons & up) != 0)
                 Report(code, WindowsButtonName(code), false, _windowsSession);
         }
     }

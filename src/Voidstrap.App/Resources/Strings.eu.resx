@@ -1445,7 +1445,7 @@ Proba modua gaitu nahi duzu?</value>
     <value>Gaituta</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Ezindua</value>
+    <value>Desgaituta</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Saioa eta jarduera</value>
@@ -1984,29 +1984,8 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Zaharrena</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Bisita luzeenak</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Izena, goranzkoa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Izena, beheranzkoa</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Zerbitzari guztiak</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publikoa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Pribatua</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Erreserbatuta</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Grabatu gabe</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiatu esteka</value>
@@ -2016,12 +1995,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ez dago bisitarik erakusteko.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ezezaguna</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Egiaztatuta: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ezin izan da Robloxabiarazi.</value>
@@ -2911,8 +2884,17 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Fotograma sortzea V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Sortutako fotogramak gehitzen ditu errealen artean. Sarrerako atzerapen txiki bat gehitzen du. Pausatu egiten da Roblox dagoeneko zure pantaila bezain azkar dabilenean.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mugimendu leunagoa atzerapen txiki batekin. Mugagabea zure pantailaren Hz-etatik haratago doa eta GPU gehiago erabiltzen du.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Desaktibatuta</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Aktibatuta</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Aktibatuta + Mugagabea</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Erakutsi sortutako fotogramak</value>
@@ -2928,6 +2910,21 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Indarra</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Arina</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Ertaina</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Indartsua</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Osoa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Desgaituta</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulatu beharrean</value>
@@ -3222,6 +3219,24 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Abiadura osoa Roblox fokatuta dagoen bitartean, uzkurtu fitxetan zauden bitartean.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox DirectX 12rekin exekutatzen du Windows bidez, Roblox aldatu gabe. FPSak zure PCaren araberakoak dira eta DirectX 11rekin baino baxuagoak izan daitezke, beraz, probatu biak.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>PC honek ezin du Roblox DirectX 12rekin exekutatu. Txartel grafikoak, haren kontrolatzaileak edo Windows bertsio honek ez du onartzen.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Robloxek huts egin du DirectX 12rekin, beraz, Voidstrapek DirectX 12 desaktibatu du.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Zure PCak huts egin du edo argindarrik gabe geratu da Roblox DirectX 12rekin zebilen bitartean, beraz, Voidstrapek DirectX 12 desaktibatu du.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12 gabe abiarazi da, VRak edo PC honetako beste ezarpen batek beste modu grafiko bat behar duelako.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Aurreratua Orokorra</value>
@@ -5139,6 +5154,9 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandak Hz-tan daude. 0 dB neutroa da, gehi edo ken 12 dB arte.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxen, berdingailuak zure liburutegiko abestiak aldatzen ditu, baina ez Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Aurrebista:</value>
@@ -9827,16 +9845,16 @@ Adibidea:
     <value>Desgaitu konposatzailea erreproduzitzen ari zaren bitartean</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>RiShade-ren Vulkan post-prozesatze itzalgailuak, sakonera-efektuak eta zeru/eguraldi aurrezarpenak exekutatzen ditu Mocktail-en, Roblox-en itzalgailuak ukitu gabe.</value>
+    <value>RiShade-ren Vulkan post-prozesatze itzalgailuak, sakonera-efektuak eta zeru/eguraldi aurrezarpenak exekutatzen ditu Sober / Mocktail-en, Roblox-en itzalgailuak ukitu gabe.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade itzalgailuak (Mocktail)</value>
+    <value>RiShade itzalgailuak</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan post-prozesatzea, sakonera-efektuak eta zeru/eguraldi aurrezarpenak Mocktail-entzat.</value>
+    <value>Vulkan post-prozesatzea, sakonera-efektuak eta zeru/eguraldi aurrezarpenak Sober / Mocktail-entzat.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade luzapenak ez du Sober onartzen. Aldatu jokalariaren exekuzio-ingurunea Mocktail-era RiShade itzalgailuak erabiltzeko.</value>
+    <value>Aldatu jokalariaren exekuzio-ingurunea Sober / Mocktail-era RiShade itzalgailuak erabiltzeko.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Zerua eta eguraldia</value>
@@ -9917,7 +9935,7 @@ Adibidea:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade-k bere Vulkan itzalgailu-katea erabiltzen du Mocktail-en, Roblox-en itzalgailuak ukitu gabe. Sober ez da onartzen.
+    <value>RiShade-k bere Vulkan itzalgailu-katea erabiltzen du Sober / Mocktail-en, Roblox-en itzalgailuak ukitu gabe.
 
 RiShade gaitu?</value>
   </data>
@@ -10234,7 +10252,7 @@ RiShade gaitu?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ReShade itzalgailu errealak exekutatzen ditu Sober eta Mocktail-en Vulkan bidez, sakonera Roblox-en errendatze-pausoetatik hartuta.</value>
+    <value>ReShade itzalgailu errealak exekutatzen ditu Sober, Rosemary eta Mocktail-en Vulkan bidez, sakonera Roblox-en errendatze-pausoetatik hartuta.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-en Vulkan errendatze-pausoetara lotzen da eta sakonera-bufferra swapchain irudiekin batera hartzen du, beraz sakonera-efektuek Roblox-en itzalgailuak ukitu gabe funtzionatzen dute.</value>
@@ -10252,7 +10270,7 @@ RiShade gaitu?</value>
     <value>Efektuak</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Markatutako efektuak aukeratutako ordenan exekutatzen dira Sober edo Mocktail hurrengoan abiaraztean.</value>
+    <value>Markatutako efektuak aukeratutako ordenan exekutatzen dira Sober, Rosemary edo Mocktail hurrengoan abiaraztean.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Ireki itzalgailuen karpeta</value>
@@ -10273,7 +10291,7 @@ RiShade gaitu?</value>
     <value>ReShade Sober eta Mocktail-en dabil. Aldatu jokalariaren exekuzio-ingurunea horietako batera.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade aktibatuta dago, eta RiShade eta ReShade ezin dira batera ibili Mocktail-en, beraz ReShade saltatu egiten da. Desaktibatu RiShade edo erabili Sober.</value>
+    <value>RiShade aktibatuta dago, eta RiShade eta ReShade ezin dira batera ibili Sober / Mocktail-en, beraz ReShade saltatu egiten da. Desaktibatu RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirazioa eta kredituak</value>
@@ -11387,5 +11405,170 @@ RiShade gaitu?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Bolumena {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ez dago instalatuta. {1} aplikazioak Roblox ireki dezake oraingoan, eta {0} izango da lehenetsia.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Erabili {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ez da garaiz abiarazi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Osatutako azken urratsa: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan geruza ez dago instalatuta.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox efektu horiek gabe abiaraziko da.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Jatorrizko fitxategiaren kopia bat gordetzen da.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ez da instalatutako Robloxen parte</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox-ek ez ditu {0} fitxategiak kargatzen</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} erabiltzaile honentzat instalatuta dago</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} sistema osorako instalatuta dago</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-en beste kopia bat instalatuta dago, eta ez da erabiltzen.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Fotograma bakoitza zure saguaren azken mugimenduaren arabera biratzen du, ikusi baino pixka bat lehenago, kamerak azkarrago erantzun dezan. NVIDIA Reflex 2 berregiten du edozein txartel grafikorentzat.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Erakutsi kameraren atzerapena</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Kamerak zure saguari jarraitzeko zenbat denbora behar duen erakusten du, Frame Warp gabe eta harekin.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Gehitu Hasi menuan</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Zure jokoen lasterbideak</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Zure mahaigaineko eta Hasi menuko jokoak, Robloxetik ainguratutakoak barne.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Gehitu da {0} jokoaren lasterbidea Hasi menuan.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Erabiltzaileak</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Bilatu Roblox erabiltzaileak</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Idatzi erabiltzaile izena edo bistaratzeko izena</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Zerbitzaria egiaztatzen</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Zerbitzaria martxan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Zerbitzaria beteta</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Zerbitzaria itxita</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Bisitak: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Jokatutako denbora</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fitxategiak: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Letra-tipoak</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeloak</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Ordezkatuak</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Mantendu irudiaren jatorrizko tamaina</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Ordeztu @2x eta @3x bertsioak ere</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Fitxategi honek {0} fitxategi bat behar du.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} modak ere fitxategi hau aldatzen du eta zure bertsioaren gainetik dago.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrapek fitxategi hau saltatzen du abiaraztean, Robloxek aldatutako kopia bat baztertuko lukeelako.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Ez dira Roblox fitxategiak aurkitu. Abiarazi Roblox behin Voidstrap bidez eta freskatu.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Saio-hasiera azkarra</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Robloxen saioa hasita duzun gailu batean, ireki Quick Sign In menuan eta sartu kode hau, edo eskaneatu irudia.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Zure beste gailuaren zain</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} aurkitu da. Berretsi saio-hasiera zure beste gailuan.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Saio-hasiera zure beste gailuan utzi da bertan behera.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Grabazioak</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Nire ordena</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Oraindik ez dago grabaziorik. Grabatu Robloxen edo Voidstrap klipperrarekin eta zure bideoak hemen agertuko dira.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Hautatutako bideoak zakarrontzira eraman? Bideoak: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bideo hau erabiltzen ari da. Itxi erabiltzen duen programa eta saiatu berriro.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} bilduma ezabatu? Bere bideoak zure ordenagailuan geratzen dira.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Edukia</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Fitxategi mota honek ez du aurrebistarik.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Forma batzuk ezin izan dira deskargatu, eta kutxak erakusten dira haien ordez.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangeluak: {0:N0}</value>
   </data>
 </root>

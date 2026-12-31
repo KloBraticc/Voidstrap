@@ -1445,7 +1445,7 @@ Dëshironi të aktivizoni modalitetin e testimit?</value>
     <value>Aktivizuar</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>I paaftë</value>
+    <value>Çaktivizuar</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesioni dhe aktiviteti</value>
@@ -1984,29 +1984,8 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Më e vjetra</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Vizitat më të gjata</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Emri, në rritje</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Emri, zbritës</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Të gjithë serverët</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publike</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervuar</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>I pa regjistruar</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopjo lidhjen</value>
@@ -2016,12 +1995,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nuk ka vizita për të shfaqur.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>E panjohur</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrolluar: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox nuk mund të nisej.</value>
@@ -2911,8 +2884,17 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Gjenerimi i kornizave V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Shton korniza të krijuara midis atyre reale. Shton një vonesë të vogël të hyrjes. Ndalet përkohësisht kur Roblox punon tashmë aq shpejt sa ekrani juaj.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Lëvizje më e rrjedhshme me pak vonesë. I pakufizuar kalon Hz e ekranit tuaj dhe përdor më shumë GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Joaktiv</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Aktiv + I pakufizuar</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Shfaq kornizat e krijuara</value>
@@ -2928,6 +2910,21 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Forca</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>E lehtë</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Mesatare</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>E fortë</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>E plotë</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Çaktivizuar</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simuloni në vend të kësaj</value>
@@ -3222,6 +3219,24 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Shpejtësia e plotë ndërsa Roblox është e fokusuar, e frenuar ndërsa jeni të bllokuar.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Ekzekuton Roblox në DirectX 12 përmes Windows, pa e ndryshuar Roblox. FPS varet nga kompjuteri yt dhe mund të jetë më i ulët se me DirectX 11, prandaj provoji të dyja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ky kompjuter nuk mund ta ekzekutojë Roblox në DirectX 12. Karta grafike, drejtuesi i saj ose ky version i Windows nuk e mbështet.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox u rrëzua në DirectX 12, prandaj Voidstrap e çaktivizoi DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kompjuteri yt u rrëzua ose mbeti pa energji ndërsa Roblox po punonte në DirectX 12, prandaj Voidstrap e çaktivizoi DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox u nis pa DirectX 12, sepse VR ose një cilësim tjetër në këtë kompjuter kërkon një modalitet tjetër grafik.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Gjeneral i avancuar</value>
@@ -5139,6 +5154,9 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandat janë në Hz. 0 dB është neutrale, deri në plus ose minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Në Linux, barazuesi ndryshon këngët nga biblioteka juaj, por jo Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Pamja paraprake:</value>
@@ -9828,16 +9846,16 @@ Shembull:
     <value>Çaktivizo kompozitorin gjatë lojës</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ekzekuton shaderat e përpunimit pasues Vulkan të RiShade, efektet e thellësisë dhe paracaktimet e qiellit/motit në Mocktail pa prekur shaderat e Roblox.</value>
+    <value>Ekzekuton shaderat e përpunimit pasues Vulkan të RiShade, efektet e thellësisë dhe paracaktimet e qiellit/motit në Sober / Mocktail pa prekur shaderat e Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaderat RiShade (Mocktail)</value>
+    <value>Shaderat RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Përpunim pasues Vulkan, efekte thellësie dhe paracaktime të qiellit/motit për Mocktail.</value>
+    <value>Përpunim pasues Vulkan, efekte thellësie dhe paracaktime të qiellit/motit për Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober nuk mbështetet nga shtesa RiShade. Kalo mjedisin e ekzekutimit të lojtarit në Mocktail për të përdorur shaderat RiShade.</value>
+    <value>Kalo mjedisin e ekzekutimit të lojtarit në Sober / Mocktail për të përdorur shaderat RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Qielli dhe moti</value>
@@ -9918,7 +9936,7 @@ Shembull:
     <value>Aurorë</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade përdor kanalin e vet të shaderave Vulkan në Mocktail pa prekur shaderat e Roblox. Sober nuk mbështetet.
+    <value>RiShade përdor kanalin e vet të shaderave Vulkan në Sober / Mocktail pa prekur shaderat e Roblox.
 
 Të aktivizohet RiShade?</value>
   </data>
@@ -10235,7 +10253,7 @@ Të aktivizohet RiShade?</value>
     <value>{0} o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ekzekuton shadera të vërtetë ReShade në Sober dhe Mocktail përmes Vulkan, me thellësi nga kalimet e renderimit të Roblox.</value>
+    <value>Ekzekuton shadera të vërtetë ReShade në Sober, Rosemary dhe Mocktail përmes Vulkan, me thellësi nga kalimet e renderimit të Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade lidhet me kalimet e renderimit Vulkan të Roblox dhe merr buferin e thellësisë bashkë me imazhet e swapchain, kështu efektet e thellësisë punojnë pa prekur shaderat e Roblox.</value>
@@ -10253,7 +10271,7 @@ Të aktivizohet RiShade?</value>
     <value>Efektet</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Efektet e shënuara ekzekutohen sipas radhës së zgjedhjes në nisjen e ardhshme të Sober ose Mocktail.</value>
+    <value>Efektet e shënuara ekzekutohen sipas radhës së zgjedhjes në nisjen e ardhshme të Sober, Rosemary ose Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Hap dosjen e shaderave</value>
@@ -10274,7 +10292,7 @@ Të aktivizohet RiShade?</value>
     <value>ReShade punon në Sober dhe Mocktail. Kalo mjedisin e lojtarit në njërin prej tyre.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade është aktiv, dhe RiShade e ReShade nuk mund të punojnë bashkë në Mocktail, ndaj ReShade kapërcehet. Çaktivizo RiShade ose përdor Sober.</value>
+    <value>RiShade është aktiv, dhe RiShade e ReShade nuk mund të punojnë bashkë në Sober / Mocktail, ndaj ReShade kapërcehet. Çaktivizo RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Frymëzimi dhe kreditet</value>
@@ -11388,5 +11406,170 @@ Të aktivizohet RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volumi {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nuk është i instaluar. Këtë herë {1} mund ta hapë Roblox, dhe {0} mbetet i parazgjedhur.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Përdor {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nuk e përfundoi nisjen në kohë.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Hapi i fundit i përfunduar: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Shtresa Vulkan {0} nuk është e instaluar.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox do të niset pa këto efekte.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Ruhet një kopje e skedarit origjinal.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nuk është pjesë e Roblox të instaluar</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nuk ngarkon skedarë {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} është i instaluar për këtë përdorues</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} është i instaluar për të gjithë sistemin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Është e instaluar një kopje tjetër e Sober që nuk përdoret.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Rrotullon çdo kornizë sipas lëvizjes suaj të fundit të miut pak para se ta shihni, kështu kamera reagon më shpejt. Rikrijon NVIDIA Reflex 2 për çdo kartë grafike.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Shfaq vonesën e kamerës</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Tregon sa kohë i duhet kamerës të ndjekë miun tuaj, pa dhe me Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Shto në menynë Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Shkurtoret e lojërave të tua</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Lojërat në desktopin tënd dhe në menynë Start, përfshirë ato të fiksuara nga Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Shkurtorja për {0} u shtua në menynë Start.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Përdoruesit</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Kërko përdorues Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Shkruani një emër përdoruesi ose emër të shfaqur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Po kontrollohet serveri</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serveri është aktiv</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serveri është plot</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serveri është mbyllur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Vizita: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Koha e lojës</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Skedarë: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fontet</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modelet</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Të zëvendësuar</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Ruaj madhësinë origjinale të figurës</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Zëvendëso edhe versionet @2x dhe @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ky skedar ka nevojë për një skedar {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modi {0} gjithashtu e ndryshon këtë skedar dhe ka përparësi ndaj versionit tuaj.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap e kapërcen këtë skedar në nisje sepse Roblox do ta shpërfillte ose refuzonte një kopje të ndryshuar.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Skedarët e Roblox nuk u gjetën. Nisni Roblox një herë përmes Voidstrap, pastaj rifreskoni.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Hyrje e shpejtë</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Në një pajisje ku keni hyrë tashmë në Roblox, hapni Quick Sign In në meny dhe shkruani këtë kod, ose skanoni figurën.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Po pritet pajisja juaj tjetër</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>U gjet {0}. Konfirmoni hyrjen në pajisjen tjetër.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Hyrja u anulua në pajisjen tjetër.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Regjistrimet</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Renditja ime</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ende nuk ka regjistrime. Regjistroni në Roblox ose me klipperin e Voidstrap dhe videot tuaja do të shfaqen këtu.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Të zhvendosen videot e zgjedhura në koshin e riciklimit? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Kjo video është në përdorim. Mbyllni programin që e përdor dhe provoni sërish.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Të fshihet koleksioni {0}? Videot e tij mbeten në kompjuterin tuaj.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Përmbajtja</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ky lloj skedari nuk ka shikim paraprak.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Disa forma nuk u shkarkuan dot, prandaj në vend të tyre shfaqen kuti.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trekëndësha: {0:N0}</value>
   </data>
 </root>

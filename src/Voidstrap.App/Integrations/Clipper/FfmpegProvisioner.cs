@@ -134,6 +134,8 @@ internal static class FfmpegProvisioner
                 .ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             string url = response.RequestMessage!.RequestUri!.AbsoluteUri;
+            if (Uri.Compare(new Uri(url), new Uri(latest), UriComponents.SchemeAndServer, UriFormat.UriEscaped, StringComparison.OrdinalIgnoreCase) != 0)
+                throw new InvalidDataException("The FFmpeg download moved to another host");
             return await ReadChecksumAsync(url, url + ".sha256", token).ConfigureAwait(false);
         }
         if (Utility.Platform.IsFreeBSD)

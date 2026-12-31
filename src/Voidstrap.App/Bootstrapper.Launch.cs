@@ -476,12 +476,15 @@ public partial class Bootstrapper
             .ConfigureAwait(false);
         if (startupCrash && !ct.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Roblox crashed before its renderer started, relaunching once as is");
-            Voidstrap.Utility.AppNotifications.RecordInfo(
-                "roblox:startupcrash",
-                "Roblox crashed while starting",
-                "Roblox crashed before it finished loading, so Voidstrap relaunched it automatically."
-            );
+            if (!RobloxDirectX12.TurnOffAfterCrash(AppData.ExecutablePath))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Roblox crashed before its renderer started, relaunching once as is");
+                Voidstrap.Utility.AppNotifications.RecordInfo(
+                    "roblox:startupcrash",
+                    "Roblox crashed while starting",
+                    "Roblox crashed before it finished loading, so Voidstrap relaunched it automatically."
+                );
+            }
             SetStatus("Roblox crashed while starting, trying again");
             existingLogs = GetExistingLogFiles(rbxLogDir);
             (logFile, timedOut, startupCrash) = await LaunchAndWaitForLogFileAsync(rbxLogDir, existingLogs, startInfo, ct)
@@ -588,6 +591,8 @@ public partial class Bootstrapper
                 LaunchRefused = true;
                 return (null, false, false);
             }
+            if (_launchMode == LaunchMode.Player && !ClosesAfterLaunch)
+                RobloxDirectX12.BeginSession();
             int initialProcessId = _robloxProcess.Id;
             if (_launchMode == LaunchMode.Player && FleasionBridge.ManagesPlayerLaunch)
                 _robloxProcess = await FleasionBridge.FollowPlayerAsync(_robloxProcess, AppData.ExecutablePath, ct).ConfigureAwait(false);

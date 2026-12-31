@@ -2104,29 +2104,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>الأقدم</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>الأطول زيارة</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>الاسم، تصاعديًا</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>الاسم، تنازليًا</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>جميع الخوادم</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>عام</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>خاص</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>محجوز</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>غير مسجّل</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>نسخ الرابط</value>
@@ -2136,12 +2115,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>لا توجد زيارات لعرضها.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>غير معروف</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>تم الفحص: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>تعذّر تشغيل Roblox.</value>
@@ -3157,8 +3130,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>توليد الإطارات V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>يضيف إطارات مولّدة بين الإطارات الحقيقية. يضيف تأخيرًا بسيطًا في الإدخال. يتوقف مؤقتًا عندما يعمل Roblox بسرعة شاشتك بالفعل.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>حركة أكثر سلاسة مع تأخير بسيط. وضع «غير محدود» يتجاوز هرتز شاشتك ويستهلك المزيد من معالج الرسوميات.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>تشغيل + غير محدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>إظهار الإطارات المولّدة</value>
@@ -3174,6 +3156,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>القوة</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>خفيفة</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>متوسطة</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>قوية</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>كاملة</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>معطّل</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>المحاكاة بدلًا من ذلك</value>
@@ -3468,6 +3465,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>سرعة كاملة أثناء تركيز Roblox، ومحدودة عند انتقالك إلى نافذة أخرى.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>يشغّل Roblox على DirectX 12 من خلال Windows دون تغيير Roblox. يعتمد معدل FPS على جهازك وقد يكون أقل من DirectX 11، لذا جرّب الاثنين.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>لا يمكن لهذا الكمبيوتر تشغيل Roblox على DirectX 12. بطاقة الرسوميات أو برنامج تشغيلها أو إصدار Windows هذا لا يدعمه.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>تعطّل Roblox على DirectX 12، لذلك أوقف Voidstrap تشغيل DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>تعطّل جهازك أو انقطعت عنه الكهرباء أثناء تشغيل Roblox على DirectX 12، لذلك أوقف Voidstrap تشغيل DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>بدأ Roblox بدون DirectX 12، لأن الواقع الافتراضي أو إعدادًا آخر على هذا الكمبيوتر يحتاج إلى وضع رسوميات مختلف.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>عام متقدم</value>
@@ -5334,6 +5349,9 @@
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>النطاقات بوحدة Hz. القيمة 0 dB محايدة، حتى زائد أو ناقص 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>على Linux، يغيّر المعادل الصوتي أغاني مكتبتك فقط، وليس Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>معاينة: </value>
@@ -10133,16 +10151,16 @@
     <value>تعطيل الملحن أثناء اللعب</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>يشغّل مظللات RiShade للمعالجة اللاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة على Mocktail دون المساس بمظللات Roblox.</value>
+    <value>يشغّل مظللات RiShade للمعالجة اللاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة على Sober / Mocktail دون المساس بمظللات Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>مظللات RiShade (Mocktail)</value>
+    <value>مظللات RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>معالجة لاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة لـ Mocktail.</value>
+    <value>معالجة لاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة لـ Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>إضافة RiShade لا تدعم Sober. بدّل بيئة تشغيل اللاعب إلى Mocktail لاستخدام مظللات RiShade.</value>
+    <value>بدّل بيئة تشغيل اللاعب إلى Sober / Mocktail لاستخدام مظللات RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>السماء والطقس</value>
@@ -10223,7 +10241,7 @@
     <value>الشفق القطبي</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>يستخدم RiShade مسار مظللات Vulkan الخاص به على Mocktail دون المساس بمظللات Roblox. لا يدعم Sober.
+    <value>يستخدم RiShade مسار مظللات Vulkan الخاص به على Sober / Mocktail دون المساس بمظللات Roblox.
 
 هل تريد تفعيل RiShade؟</value>
   </data>
@@ -10540,7 +10558,7 @@
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>يشغّل مظللات ReShade الحقيقية في Sober وMocktail عبر Vulkan، مع التقاط العمق من مراحل عرض Roblox.</value>
+    <value>يشغّل مظللات ReShade الحقيقية في Sober وRosemary وMocktail عبر Vulkan، مع التقاط العمق من مراحل عرض Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>يرتبط ReShade بمراحل عرض Vulkan في Roblox ويلتقط مخزن العمق مع صور سلسلة التبديل، فتعمل تأثيرات العمق دون المساس بمظللات Roblox.</value>
@@ -10558,7 +10576,7 @@
     <value>التأثيرات</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>تعمل التأثيرات المحددة بترتيب اختيارها عند تشغيل Sober أو Mocktail التالي.</value>
+    <value>تعمل التأثيرات المحددة بترتيب اختيارها عند تشغيل Sober أو Rosemary أو Mocktail التالي.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>فتح مجلد المظللات</value>
@@ -10579,7 +10597,7 @@
     <value>يعمل ReShade في Sober وMocktail. بدّل بيئة تشغيل اللاعب إلى أحدهما لاستخدامه.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Mocktail، لذا تم تخطي ReShade. أوقف RiShade أو استخدم Sober.</value>
+    <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Sober / Mocktail، لذا تم تخطي ReShade. أوقف RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>الإلهام والاعتمادات</value>
@@ -11693,5 +11711,170 @@
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>مستوى الصوت {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} غير مثبت. يمكن لـ {1} فتح Roblox هذه المرة، ويبقى {0} خيارك الافتراضي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>استخدام {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>لم يكتمل بدء Mocktail في الوقت المحدد.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>آخر خطوة مكتملة: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>طبقة Vulkan ‏{0} غير مثبتة.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>سيبدأ Roblox بدون هذه التأثيرات.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>تم الاحتفاظ بنسخة من الملف الأصلي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ليس جزءًا من Roblox المثبت</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>لا يحمّل Roblox ملفات {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} مثبت لهذا المستخدم</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} مثبت للنظام بأكمله</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>توجد نسخة أخرى مثبتة من Sober وهي غير مستخدمة.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>يدير كل إطار وفق آخر حركة للماوس قبل أن تراه مباشرة، فتستجيب الكاميرا بشكل أسرع. نسخة معاد بناؤها من NVIDIA Reflex 2 لكل بطاقات الرسوميات.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>إظهار تأخر الكاميرا</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>يعرض المدة التي تحتاجها الكاميرا لتتبع الماوس، بدون Frame Warp ومعه.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>إضافة إلى قائمة ابدأ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>اختصارات ألعابك</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>الألعاب الموجودة على سطح مكتبك وفي قائمة ابدأ، بما فيها الألعاب المثبتة من Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>تمت إضافة اختصار {0} إلى قائمة ابدأ.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>البحث عن مستخدمي Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>اكتب اسم مستخدم أو اسم العرض</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>جارٍ فحص الخادم</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>الخادم يعمل</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>الخادم ممتلئ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>الخادم مغلق</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>الزيارات: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>وقت اللعب</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>الملفات: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>الخطوط</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>النماذج</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>المستبدلة</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>الاحتفاظ بحجم الصورة الأصلي</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>استبدال نسختي @2x و@3x أيضًا</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>يحتاج هذا الملف إلى ملف {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>التعديل {0} يغيّر هذا الملف أيضًا وله الأولوية على نسختك.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>يتخطى Voidstrap هذا الملف عند التشغيل لأن Roblox سيتجاهل النسخة المعدلة أو يرفضها.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>لم يتم العثور على ملفات Roblox. شغّل Roblox مرة واحدة عبر Voidstrap ثم حدّث.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>تسجيل دخول سريع</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>على جهاز سجلت الدخول فيه إلى Roblox بالفعل، افتح Quick Sign In في القائمة وأدخل هذا الرمز، أو امسح الصورة ضوئيًا.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>في انتظار جهازك الآخر</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>تم العثور على {0}. أكد تسجيل الدخول على جهازك الآخر.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>تم إلغاء تسجيل الدخول على جهازك الآخر.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>التسجيلات</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ترتيبي</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>لا توجد تسجيلات بعد. سجّل في Roblox أو بأداة مقاطع Voidstrap وستظهر مقاطعك هنا.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>هل تريد نقل المقاطع المحددة إلى سلة المحذوفات؟ المقاطع: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>هذا الفيديو قيد الاستخدام. أغلق البرنامج الذي يستخدمه وحاول مرة أخرى.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>هل تريد حذف المجموعة {0}؟ ستبقى مقاطعها على جهازك.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>المحتويات</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>لا تتوفر معاينة لهذا النوع من الملفات.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>تعذّر تنزيل بعض الأشكال، لذلك تظهر مربعات بدلًا منها.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>المثلثات: {0:N0}</value>
   </data>
 </root>

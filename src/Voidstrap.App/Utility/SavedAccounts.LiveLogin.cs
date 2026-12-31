@@ -81,13 +81,7 @@ public static partial class SavedAccounts
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            using (FileStream stream = new(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-            {
-                byte[] bytes = Encoding.UTF8.GetBytes(RosemaryCookieName + "=" + cookie + "\n");
-                stream.Write(bytes);
-                stream.Flush(true);
-            }
-            File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+            Filesystem.WritePrivateFile(temporary, RosemaryCookieName + "=" + cookie + "\n");
             File.Move(temporary, path, true);
             _mocktailSecretReadAt = DateTime.MinValue;
             _mocktailSecretCookie = null;

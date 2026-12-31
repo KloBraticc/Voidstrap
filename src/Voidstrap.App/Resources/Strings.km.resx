@@ -1984,29 +1984,8 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ចាស់ជាងគេ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ការទស្សនាយូរបំផុត។</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ឈ្មោះ, ឡើង</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ឈ្មោះចុះក្រោម</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ម៉ាស៊ីនមេទាំងអស់។</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>សាធារណៈ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ឯកជន</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>កក់ទុក</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>មិនបានកត់ត្រាទេ។</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ចម្លងតំណ</value>
@@ -2016,12 +1995,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>គ្មានការចូលមើលដើម្បីបង្ហាញទេ។</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>មិនស្គាល់</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>បានពិនិត្យ៖ {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>មិនអាចបើកដំណើរការ Robloxបានទេ។</value>
@@ -2911,8 +2884,17 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ការបង្កើតស៊ុម V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>បន្ថែមស៊ុមដែលបានបង្កើតរវាងធាតុពិត។ បន្ថែមការពន្យាពេលបញ្ចូលបន្តិច។ ផ្អាកនៅពេល Roblox ដំណើរការលឿនស្មើអេក្រង់របស់អ្នករួចហើយ។</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ចលនារលូនជាងមុន ជាមួយការពន្យាពេលបន្តិច។ គ្មានដែនកំណត់ លើសពី Hz របស់អេក្រង់អ្នក ហើយប្រើ GPU ច្រើនជាង។</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>បើក</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>បើក + គ្មានដែនកំណត់</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>បង្ហាញស៊ុមដែលបានបង្កើត</value>
@@ -2928,6 +2910,21 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>កម្លាំង</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ស្រាល</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>មធ្យម</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ខ្លាំង</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ពេញលេញ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>បានបិទ</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ក្លែងធ្វើជំនួសវិញ។</value>
@@ -3222,6 +3219,24 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>ល្បឿនពេញខណៈពេលដែល Roblox ត្រូវបានផ្តោត, បិទបើកខណៈពេលដែលអ្នកត្រូវបានបិទផ្ទាំង។</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>ដំណើរការ Roblox លើ DirectX 12 តាមរយៈ Windows ដោយមិនកែប្រែ Roblox ទេ។ FPS អាស្រ័យលើកុំព្យូទ័ររបស់អ្នក ហើយអាចទាបជាង DirectX 11 ដូច្នេះសូមសាកល្បងទាំងពីរ។</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>កុំព្យូទ័រនេះមិនអាចដំណើរការ Roblox លើ DirectX 12 បានទេ។ កាតក្រាហ្វិក កម្មវិធីបញ្ជារបស់វា ឬកំណែ Windows នេះមិនគាំទ្រវាទេ។</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox បានគាំងលើ DirectX 12 ដូច្នេះ Voidstrap បានបិទ DirectX 12។</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>កុំព្យូទ័ររបស់អ្នកបានគាំង ឬដាច់ថាមពល ខណៈ Roblox កំពុងដំណើរការលើ DirectX 12 ដូច្នេះ Voidstrap បានបិទ DirectX 12។</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox បានចាប់ផ្តើមដោយគ្មាន DirectX 12 ព្រោះ VR ឬការកំណត់ផ្សេងទៀតលើកុំព្យូទ័រនេះត្រូវការរបៀបក្រាហ្វិកផ្សេង។</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>កម្រិតខ្ពស់ទូទៅ</value>
@@ -5139,6 +5154,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ក្រុមតន្រ្តីគឺគិតជា Hz ។ 0 dB គឺអព្យាក្រឹត រហូតដល់បូក ឬដក 12 dB។</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>នៅលើ Linux អេក្វាឡាយស័រកែប្រែចម្រៀងពីបណ្ណាល័យរបស់អ្នក ប៉ុន្តែមិនកែប្រែ Spotify ទេ។</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>មើលជាមុន៖</value>
@@ -9828,16 +9846,16 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>បិទកម្មវិធីតែងពេលកំពុងលេង</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>ដំណើរការ shader ក្រោយដំណើរការ RiShade Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុ នៅលើ Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។</value>
+    <value>ដំណើរការ shader ក្រោយដំណើរការ RiShade Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុ នៅលើ Sober / Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>ការដំណើរការក្រោយ Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុសម្រាប់ Mocktail។</value>
+    <value>ការដំណើរការក្រោយ Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុសម្រាប់ Sober / Mocktail។</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>កម្មវិធីបន្ថែម RiShade មិនគាំទ្រ Sober ទេ។ ប្ដូរបរិស្ថានដំណើរការអ្នកលេងទៅ Mocktail ដើម្បីប្រើ shader RiShade។</value>
+    <value>ប្ដូរបរិស្ថានដំណើរការអ្នកលេងទៅ Sober / Mocktail ដើម្បីប្រើ shader RiShade។</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>មេឃ និងអាកាសធាតុ</value>
@@ -9918,7 +9936,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>អ័រូរ៉ា</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ប្រើបំពង់ shader Vulkan របស់វានៅលើ Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។ Sober មិនត្រូវបានគាំទ្រទេ។
+    <value>RiShade ប្រើបំពង់ shader Vulkan របស់វានៅលើ Sober / Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។
 
 បើក RiShade ឬ?</value>
   </data>
@@ -10235,7 +10253,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>{0}ម</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ដំណើរការ shader ReShade ពិតនៅក្នុង Sober និង Mocktail តាម Vulkan ដោយយកជម្រៅពី render pass របស់ Roblox។</value>
+    <value>ដំណើរការ shader ReShade ពិតនៅក្នុង Sober, Rosemary និង Mocktail តាម Vulkan ដោយយកជម្រៅពី render pass របស់ Roblox។</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ភ្ជាប់ទៅ render pass Vulkan របស់ Roblox ហើយយក depth buffer ជាមួយរូបភាព swapchain ដូច្នេះប្រសិទ្ធភាពជម្រៅដំណើរការដោយមិនប៉ះ shader របស់ Roblox។</value>
@@ -10253,7 +10271,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ប្រសិទ្ធភាព</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ប្រសិទ្ធភាពដែលបានធីកដំណើរការតាមលំដាប់ជ្រើស នៅពេល Sober ឬ Mocktail ចាប់ផ្ដើមលើកក្រោយ។</value>
+    <value>ប្រសិទ្ធភាពដែលបានធីកដំណើរការតាមលំដាប់ជ្រើស នៅពេល Sober, Rosemary ឬ Mocktail ចាប់ផ្ដើមលើកក្រោយ។</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>បើកថត shader</value>
@@ -10274,7 +10292,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ReShade ដំណើរការក្នុង Sober និង Mocktail។ ប្ដូរបរិស្ថានដំណើរការអ្នកលេងទៅមួយក្នុងចំណោមពួកវា។</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade កំពុងបើក ហើយ RiShade និង ReShade មិនអាចដំណើរការជាមួយគ្នាក្នុង Mocktail ទេ ដូច្នេះ ReShade ត្រូវបានរំលង។ បិទ RiShade ឬប្រើ Sober។</value>
+    <value>RiShade កំពុងបើក ហើយ RiShade និង ReShade មិនអាចដំណើរការជាមួយគ្នាក្នុង Sober / Mocktail ទេ ដូច្នេះ ReShade ត្រូវបានរំលង។ បិទ RiShade។</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ការលើកទឹកចិត្ត និងក្រេឌីត</value>
@@ -11388,5 +11406,170 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>កម្រិតសំឡេង {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>មិនបានដំឡើង {0} ទេ។ លើកនេះ {1} អាចបើក Roblox បាន ហើយ {0} នៅតែជាលំនាំដើមរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ប្រើ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail មិនបានចាប់ផ្ដើមចប់ទាន់ពេលទេ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ជំហានចុងក្រោយដែលបានបញ្ចប់៖ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>មិនបានដំឡើងស្រទាប់ Vulkan {0} ទេ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox នឹងចាប់ផ្ដើមដោយគ្មានបែបផែនទាំងនោះ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ច្បាប់ចម្លងនៃឯកសារដើមត្រូវបានរក្សាទុក។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>មិនមែនជាផ្នែកនៃ Roblox ដែលបានដំឡើងទេ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox មិនផ្ទុកឯកសារ {0} ទេ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ត្រូវបានដំឡើងសម្រាប់អ្នកប្រើនេះ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ត្រូវបានដំឡើងសម្រាប់ប្រព័ន្ធទាំងមូល</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>មានច្បាប់ចម្លង Sober មួយទៀតត្រូវបានដំឡើង ហើយមិនត្រូវបានប្រើទេ។</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>បង្វិលស៊ុមនីមួយៗតាមចលនាកណ្ដុរចុងក្រោយរបស់អ្នក មុនពេលអ្នកឃើញវាបន្តិច ដូច្នេះកាមេរ៉ាឆ្លើយតបលឿនជាងមុន។ បង្កើត NVIDIA Reflex 2 ឡើងវិញសម្រាប់កាតក្រាហ្វិកទាំងអស់។</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>បង្ហាញភាពយឺតយ៉ាវរបស់កាមេរ៉ា</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>បង្ហាញថាតើកាមេរ៉ាត្រូវការពេលប៉ុន្មានដើម្បីតាមកណ្ដុររបស់អ្នក ដោយគ្មាន និងមាន Frame Warp។</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>បន្ថែមទៅម៉ឺនុយចាប់ផ្តើម</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ផ្លូវកាត់ហ្គេមរបស់អ្នក</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ហ្គេមនៅលើដេស្កថប និងក្នុងម៉ឺនុយចាប់ផ្តើមរបស់អ្នក រួមទាំងហ្គេមដែលបានខ្ទាស់ពី Roblox។</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>ផ្លូវកាត់សម្រាប់ {0} ត្រូវបានបន្ថែមទៅម៉ឺនុយចាប់ផ្តើមរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>អ្នកប្រើប្រាស់</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ស្វែងរកអ្នកប្រើប្រាស់ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>វាយឈ្មោះអ្នកប្រើប្រាស់ ឬឈ្មោះបង្ហាញ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>កំពុងពិនិត្យម៉ាស៊ីនមេ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេកំពុងដំណើរការ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេពេញ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេបានបិទ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ការចូលលេង៖ {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>រយៈពេលលេង</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ឯកសារ៖ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ពុម្ពអក្សរ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>គំរូ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>បានជំនួស</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>រក្សាទំហំរូបភាពដើម</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>ជំនួសកំណែ @2x និង @3x ផងដែរ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ឯកសារនេះត្រូវការឯកសារ {0}។</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>ម៉ូដ {0} ក៏ផ្លាស់ប្តូរឯកសារនេះ ហើយមានអាទិភាពលើកំណែរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap រំលងឯកសារនេះពេលចាប់ផ្តើម ព្រោះ Roblox នឹងមិនអើពើ ឬបដិសេធច្បាប់ចម្លងដែលបានកែ។</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>រកមិនឃើញឯកសារ Roblox ទេ។ ចាប់ផ្តើម Roblox ម្តងតាម Voidstrap រួចធ្វើឱ្យស្រស់។</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ចូលរហ័ស</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>នៅលើឧបករណ៍ដែលអ្នកបានចូល Roblox រួចហើយ សូមបើក Quick Sign In ក្នុងម៉ឺនុយ ហើយបញ្ចូលកូដនេះ ឬស្កេនរូបភាព។</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>កំពុងរង់ចាំឧបករណ៍ផ្សេងរបស់អ្នក</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>រកឃើញ {0}។ បញ្ជាក់ការចូលនៅលើឧបករណ៍ផ្សេងរបស់អ្នក។</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ការចូលត្រូវបានបោះបង់នៅលើឧបករណ៍ផ្សេងរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ការថតទុក</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>លំដាប់របស់ខ្ញុំ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>មិនទាន់មានការថតនៅឡើយ។ ថតក្នុង Roblox ឬដោយឧបករណ៍ថតរបស់ Voidstrap នោះវីដេអូរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ផ្លាស់ទីវីដេអូដែលបានជ្រើសទៅធុងសំរាម? វីដេអូ៖ {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>វីដេអូនេះកំពុងប្រើ។ បិទកម្មវិធីដែលកំពុងប្រើវា ហើយព្យាយាមម្តងទៀត។</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>លុបបណ្តុំ {0}? វីដេអូរបស់វានៅតែមានក្នុងកុំព្យូទ័ររបស់អ្នក។</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>មាតិកា</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ប្រភេទឯកសារនេះមិនមានការមើលជាមុនទេ។</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>រូបរាងមួយចំនួនមិនអាចទាញយកបានទេ ដូច្នេះបង្ហាញប្រអប់ជំនួសវិញ។</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ត្រីកោណ៖ {0:N0}</value>
   </data>
 </root>

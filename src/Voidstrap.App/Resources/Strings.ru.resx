@@ -2077,29 +2077,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Старые</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Самые долгие визиты</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Имя, по возрастанию</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Имя, по убыванию</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Все серверы</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Публичный</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Приватный</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Зарезервированный</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Не записано</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Копировать ссылку</value>
@@ -2109,12 +2088,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Нет визитов для отображения.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Неизвестно</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Проверено: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Не удалось запустить Roblox.</value>
@@ -3130,8 +3103,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Генерация кадров V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Добавляет сгенерированные кадры между настоящими. Немного увеличивает задержку ввода. Приостанавливается, когда Roblox уже работает так же быстро, как Ваш экран.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Более плавное движение с небольшой задержкой. Режим «Без ограничений» превышает герцы Вашего экрана и сильнее нагружает видеокарту.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Вкл. + Без ограничений</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Показывать сгенерированные кадры</value>
@@ -3147,6 +3129,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Сила</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Слабая</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Умеренная</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Сильная</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Полная</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Отключено</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Вместо этого имитировать</value>
@@ -3441,6 +3438,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Полная скорость, пока Roblox в фокусе, ограничение, когда Вы переключаетесь на другое окно.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Запускает Roblox на DirectX 12 через Windows, не изменяя сам Roblox. FPS зависит от вашего ПК и может быть ниже, чем с DirectX 11, поэтому попробуйте оба варианта.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Этот ПК не может запускать Roblox на DirectX 12. Видеокарта, её драйвер или эта версия Windows его не поддерживает.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox аварийно завершился на DirectX 12, поэтому Voidstrap отключил DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ваш ПК дал сбой или остался без питания, когда Roblox работал на DirectX 12, поэтому Voidstrap отключил DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox запустился без DirectX 12, потому что VR или другой настройке на этом ПК нужен другой графический режим.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Расширенные общие</value>
@@ -5307,6 +5322,9 @@
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Полосы в Гц. 0 дБ нейтрально, до плюс минус 12 дБ.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>В Linux эквалайзер меняет песни из Вашей библиотеки, но не Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Предпросмотр: </value>
@@ -10134,16 +10152,16 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Отключить композитор во время игры</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Запускает шейдеры постобработки RiShade Vulkan, эффекты глубины и пресеты неба/погоды в Mocktail, не затрагивая шейдеры Roblox.</value>
+    <value>Запускает шейдеры постобработки RiShade Vulkan, эффекты глубины и пресеты неба/погоды в Sober / Mocktail, не затрагивая шейдеры Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шейдеры RiShade (Mocktail)</value>
+    <value>Шейдеры RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Постобработка Vulkan, эффекты глубины и пресеты неба/погоды для Mocktail.</value>
+    <value>Постобработка Vulkan, эффекты глубины и пресеты неба/погоды для Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Расширение RiShade не поддерживает Sober. Переключите среду выполнения игрока на Mocktail, чтобы использовать шейдеры RiShade.</value>
+    <value>Переключите среду выполнения игрока на Sober / Mocktail, чтобы использовать шейдеры RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Небо и погода</value>
@@ -10224,7 +10242,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Северное сияние</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade использует свой конвейер шейдеров Vulkan в Mocktail, не затрагивая шейдеры Roblox. Sober не поддерживается.
+    <value>RiShade использует свой конвейер шейдеров Vulkan в Sober / Mocktail, не затрагивая шейдеры Roblox.
 
 Включить RiShade?</value>
   </data>
@@ -10541,7 +10559,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>{0} ч</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Запускает настоящие шейдеры ReShade в Sober и Mocktail через Vulkan, беря глубину из проходов рендеринга Roblox.</value>
+    <value>Запускает настоящие шейдеры ReShade в Sober, Rosemary и Mocktail через Vulkan, беря глубину из проходов рендеринга Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade подключается к проходам рендеринга Vulkan в Roblox и берёт буфер глубины вместе с изображениями swapchain, поэтому эффекты глубины работают без изменения шейдеров Roblox.</value>
@@ -10559,7 +10577,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Эффекты</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Отмеченные эффекты работают в порядке выбора при следующем запуске Sober или Mocktail.</value>
+    <value>Отмеченные эффекты работают в порядке выбора при следующем запуске Sober, Rosemary или Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Открыть папку шейдеров</value>
@@ -10580,7 +10598,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>ReShade работает в Sober и Mocktail. Переключите среду выполнения игрока на одну из них.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade включён, а RiShade и ReShade не могут работать вместе в Mocktail, поэтому ReShade пропущен. Выключите RiShade или используйте Sober.</value>
+    <value>RiShade включён, а RiShade и ReShade не могут работать вместе в Sober / Mocktail, поэтому ReShade пропущен. Выключите RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Вдохновение и кредиты</value>
@@ -11694,5 +11712,170 @@ Voidstrap блокирует программы, другие папки и Ва
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Громкость {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не установлен. В этот раз Roblox может открыть {1}, а {0} останется по умолчанию.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Использовать {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не успел запуститься вовремя.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Последний завершённый шаг: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Слой Vulkan {0} не установлен.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox запустится без этих эффектов.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Копия исходного файла сохраняется.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не входит в установленный Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не загружает файлы {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} установлен для этого пользователя</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} установлен для всей системы</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Установлена ещё одна копия Sober, она не используется.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Поворачивает каждый кадр по последнему движению Вашей мыши прямо перед показом, поэтому камера реагирует быстрее. Воссоздаёт NVIDIA Reflex 2 для любой видеокарты.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Показывать задержку камеры</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Показывает, с какой задержкой камера следует за Вашей мышью без Frame Warp и с ним.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Добавить в меню «Пуск»</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Ваши ярлыки игр</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Игры на рабочем столе и в меню «Пуск», включая закреплённые из Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Ярлык для {0} добавлен в меню «Пуск».</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Пользователи</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Поиск пользователей Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Введите имя пользователя или отображаемое имя</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Проверка сервера</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер работает</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер заполнен</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер закрыт</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Посещения: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Время в игре</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Файлы: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Шрифты</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Модели</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Заменённые</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Сохранять исходный размер изображения</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Также заменить версии @2x и @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Для этого файла нужен файл {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Мод {0} тоже изменяет этот файл и имеет приоритет над Вашей версией.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap пропускает этот файл при запуске, так как Roblox проигнорирует или отклонит изменённую копию.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Файлы Roblox не найдены. Запустите Roblox один раз через Voidstrap и обновите список.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Быстрый вход</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>На устройстве, где Вы уже вошли в Roblox, откройте в меню Quick Sign In и введите этот код или отсканируйте картинку.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Ожидание другого устройства</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Найден аккаунт {0}. Подтвердите вход на другом устройстве.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Вход отменён на другом устройстве.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Записи</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Мой порядок</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Записей пока нет. Записывайте в Roblox или клиппером Voidstrap, и Ваши видео появятся здесь.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Переместить выбранные видео в корзину? Видео: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Это видео используется. Закройте программу, которая его использует, и попробуйте снова.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Удалить коллекцию {0}? Её видео останутся на Вашем ПК.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Содержимое</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Для этого типа файлов нет предпросмотра.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Некоторые формы не удалось скачать, поэтому вместо них показаны блоки.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Треугольники: {0:N0}</value>
   </data>
 </root>

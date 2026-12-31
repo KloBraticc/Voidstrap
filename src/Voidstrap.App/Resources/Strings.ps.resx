@@ -1445,7 +1445,7 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>فعال شوی</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>معلول</value>
+    <value>غیر فعال</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>ناسته او فعالیت</value>
@@ -1984,29 +1984,8 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>زوړ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>تر ټولو اوږده لیدنې</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>نوم، پورته کېدل</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>نوم، نزول</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ټول سرورونه</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>عامه</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>شخصي</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ساتل شوی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>نه ثبت شوی</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>لینک کاپي کړئ</value>
@@ -2016,12 +1995,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>د ښودلو لپاره هیڅ لیدنه نشته.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامعلوم</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>چک شوی: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxنه شو پیل کولی</value>
@@ -2911,8 +2884,17 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>د چوکاټونو جوړول V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>د ریښتیني چوکاټونو ترمینځ رامینځته شوي چوکاټونه اضافه کوي. یو څه د ننوتلو ځنډ اضافه کوي. کله چې Roblox لا دمخه ستاسو د سکرین په څیر ګړندی چلیږي، دا ودریږي.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>د لږ ځنډ سره نور هم نرم حرکت. لامحدود ستاسو د سکرین له Hz څخه اوړي او ډېر GPU کاروي.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>چالان</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>چالان + لامحدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تولید شوي چوکاټونه وښایاست</value>
@@ -2928,6 +2910,21 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ځواک</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>کمزوری</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>منځنی</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>قوي</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>بشپړ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>غیر فعال</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>پرځای یې سمول</value>
@@ -3222,6 +3219,24 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>بشپړ سرعت پداسې حال کې چې Roblox متمرکزه وي، په داسې حال کې چې تاسو ټب شوي یاست.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox د Windows له لارې په DirectX 12 چلوي، پرته له دې چې Roblox بدل کړي. FPS ستاسو په کمپیوټر پورې اړه لري او کیدای شي د DirectX 11 په پرتله ټیټ وي، نو دواړه وازمویئ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>دا کمپیوټر نشي کولی Roblox په DirectX 12 وچلوي. ګرافیک کارت، د هغه ډرایور یا د Windows دا نسخه یې ملاتړ نه کوي.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox په DirectX 12 کې سقوط وکړ، نو Voidstrap DirectX 12 بند کړ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>ستاسو کمپیوټر سقوط وکړ یا یې بریښنا پرې شوه کله چې Roblox په DirectX 12 چلیده، نو Voidstrap DirectX 12 بند کړ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox پرته له DirectX 12 پیل شو، ځکه چې VR یا په دې کمپیوټر کې بل تنظیم بل ګرافیکي حالت ته اړتیا لري.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>پرمختللی جنرال</value>
@@ -5139,6 +5154,9 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>بندونه په Hz کې دي. 0 dB بې طرفه دی، تر جمع یا منفي 12 dB پورې.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>په Linux کې برابرونکی ستاسو د کتابتون سندرې بدلوي، خو Spotify نه.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>مخکتنه:</value>
@@ -9828,16 +9846,16 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>د لوبې کولو پرمهال کمپوزونکی غیر فعال کړئ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Mocktail کې د RiShade Vulkan وروسته پروسس شېډرونه، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات چلوي.</value>
+    <value>پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Sober / Mocktail کې د RiShade Vulkan وروسته پروسس شېډرونه، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات چلوي.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>د RiShade شېډرونه (Mocktail)</value>
+    <value>د RiShade شېډرونه</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>د Mocktail لپاره Vulkan وروسته پروسس، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات.</value>
+    <value>د Sober / Mocktail لپاره Vulkan وروسته پروسس، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>د RiShade غځونه Sober نه ملاتړ کوي. د RiShade شېډرونو کارولو لپاره د لوبغاړي چلولو چاپېریال Mocktail ته بدل کړئ.</value>
+    <value>د RiShade شېډرونو کارولو لپاره د لوبغاړي چلولو چاپېریال Sober / Mocktail ته بدل کړئ.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>اسمان او هوا</value>
@@ -9918,7 +9936,7 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>قطبي رڼا</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Mocktail کې خپل د Vulkan شېډر پایپ‌لاین کاروي. Sober ملاتړ نه لري.
+    <value>RiShade پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Sober / Mocktail کې خپل د Vulkan شېډر پایپ‌لاین کاروي.
 
 RiShade فعال شي؟</value>
   </data>
@@ -10235,7 +10253,7 @@ RiShade فعال شي؟</value>
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>په Sober او Mocktail کې د Vulkan له لارې اصلي ReShade شېډرونه چلوي، ژوروالی د Roblox د رنډر پړاوونو څخه اخلي.</value>
+    <value>په Sober، Rosemary او Mocktail کې د Vulkan له لارې اصلي ReShade شېډرونه چلوي، ژوروالی د Roblox د رنډر پړاوونو څخه اخلي.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade د Roblox د Vulkan رنډر پړاوونو سره نښلي او د swapchain انځورونو سره د ژوروالي بفر اخلي، نو د ژوروالي اغېزې د Roblox شېډرونو ته له لاس وړلو پرته کار کوي.</value>
@@ -10253,7 +10271,7 @@ RiShade فعال شي؟</value>
     <value>اغېزې</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ټاکل شوې اغېزې د Sober یا Mocktail په راتلونکي پیل کې د غوره کولو په ترتیب چلېږي.</value>
+    <value>ټاکل شوې اغېزې د Sober، Rosemary یا Mocktail په راتلونکي پیل کې د غوره کولو په ترتیب چلېږي.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>د شېډر فولډر پرانیزئ</value>
@@ -10274,7 +10292,7 @@ RiShade فعال شي؟</value>
     <value>ReShade په Sober او Mocktail کې چلېږي. د لوبغاړي چلولو چاپېریال یو یې ته بدل کړئ.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade فعال دی، او RiShade او ReShade په Mocktail کې یوځای نه شي چلېدای، نو ReShade پرېښودل شو. RiShade بند کړئ یا Sober وکاروئ.</value>
+    <value>RiShade فعال دی، او RiShade او ReShade په Sober / Mocktail کې یوځای نه شي چلېدای، نو ReShade پرېښودل شو. RiShade بند کړئ.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>الهام او کریډیټ</value>
@@ -11388,5 +11406,170 @@ RiShade فعال شي؟</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>د غږ کچه {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} نه دی لګول شوی. {1} دا ځل Roblox پرانیستلی شي، او {0} ستاسو تلواله پاتې کېږي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} وکاروئ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail پر خپل وخت پیل نه شو.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>وروستی بشپړ شوی ګام: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>د {0} Vulkan پرت نه دی لګول شوی.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox به پرته له دغو اغېزو پیل شي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>د اصلي فایل یوه کاپي ساتل کېږي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>د لګول شوي Roblox برخه نه ده</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox د {0} فایلونه نه پورته کوي</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} د دې کارونکي لپاره لګول شوی دی</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} د ټول سیسټم لپاره لګول شوی دی</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>د Sober بله کاپي لګول شوې ده او نه کارول کېږي.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>هر چوکاټ ستاسو د موږک د وروستي حرکت سره سم د لیدلو څخه لږ دمخه څرخوي، نو کیمره ګړندۍ غبرګون ښیي. د هر ګرافیک کارت لپاره NVIDIA Reflex 2 بیا جوړوي.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>د کیمرې ځنډ وښایاست</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ښیي چې کیمره ستاسو د موږک تعقیبولو لپاره څومره وخت نیسي، د Frame Warp پرته او ورسره.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>د پیل مینو ته یې ورزیات کړئ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ستاسو د لوبو لنډلارې</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ستاسو په ډیسکټاپ او د پیل مینو کې لوبې، د هغو په ګډون چې له Roblox څخه نښلول شوې دي.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>د {0} لنډلار ستاسو د پیل مینو ته اضافه شو.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>کاروونکي</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>د Roblox کاروونکي ولټوئ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>د کارن نوم یا د ښودنې نوم ولیکئ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>سرور کتل کېږي</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>سرور روان دی</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>سرور ډک دی</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>سرور بند دی</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>لیدنې: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>د لوبې وخت</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>فایلونه: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>لیکبڼې</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ماډلونه</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>بدل شوي</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>د انځور اصلي کچه وساتئ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>د @2x او @3x نسخې هم بدلې کړئ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>دا فایل د {0} فایل ته اړتیا لري.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>د {0} موډ هم دا فایل بدلوي او ستاسو له نسخې مخکې دی.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap د پیل پر مهال دا فایل پرېږدي ځکه چې Roblox به بدله شوې کاپي له پامه وغورځوي یا رد کړي.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>د Roblox فایلونه ونه موندل شول. یو ځل Roblox د Voidstrap له لارې پیل کړئ، بیا یې تازه کړئ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>چټک ننوتل</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>په هغه وسیله کې چې تاسو دمخه Roblox ته ننوتي یاست، په مینو کې Quick Sign In پرانیزئ او دا کوډ دننه کړئ، یا انځور سکین کړئ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ستاسو بلې وسیلې ته انتظار</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} وموندل شو. په خپله بله وسیله کې ننوتل تایید کړئ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ننوتل ستاسو په بله وسیله کې لغوه شول.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ثبتونه</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>زما ترتیب</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>تر اوسه کوم ثبت نشته. په Roblox کې یا د Voidstrap کلیپر سره ثبت کړئ، ستاسو ویډیوګانې به دلته ښکاره شي.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ټاکل شوې ویډیوګانې ریسایکل بین ته ولېږدول شي؟ ویډیوګانې: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>دا ویډیو کارول کېږي. هغه پروګرام بند کړئ چې کاروي یې او بیا هڅه وکړئ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>د {0} ټولګه ړنګه شي؟ ویډیوګانې یې ستاسو په کمپیوټر کې پاتې کېږي.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>منځپانګه</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>د دې ډول فایل مخکتنه نشته.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ځینې بڼې ډاونلوډ نه شوې، نو پر ځای یې بکسونه ښودل کېږي.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>مثلثونه: {0:N0}</value>
   </data>
 </root>

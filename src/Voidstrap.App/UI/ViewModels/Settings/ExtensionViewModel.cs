@@ -807,12 +807,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                             ? digestElement.GetString() ?? ""
                             : "";
                         if (
-                            !string.IsNullOrEmpty(url)
+                            Voidstrap.Utility.Http.IsGitHubReleaseUrl(url, "fleasion/Fleasion")
                             && assetDigest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)
                             && assetDigest.Length == 71
                         )
                         {
-                            urls.Add(url);
+                            urls.Add(url!);
                             digest = assetDigest.Substring(7);
                         }
                     }

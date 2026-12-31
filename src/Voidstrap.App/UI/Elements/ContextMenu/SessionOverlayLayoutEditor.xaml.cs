@@ -486,6 +486,7 @@ public partial class SessionOverlayLayoutEditor : Window
             KeystrokesShowMouseToggle.IsChecked = prop.KeystrokesShowMouseButtons;
             KeystrokesShowSpaceToggle.IsChecked = prop.KeystrokesShowSpaceAndShift;
             KeystrokesShowCpsToggle.IsChecked = prop.KeystrokesShowCps;
+            KeystrokesStatisticsRow.Visibility = KeystrokeThemeLook.HasStatistics(KeystrokeThemeManager.ActiveTheme.GetXml()) ? Visibility.Visible : Visibility.Collapsed;
             KeystrokesScaleSlider.Value = Math.Round(layout.SafeKeystrokesScale * 100);
             KeystrokesOpacitySlider.Value = Math.Round(layout.SafeKeystrokesOpacity * 100);
             KeystrokesEdgeSlider.Value = Math.Round(layout.SafeKeystrokesEdgeSpacing);
@@ -1827,6 +1828,13 @@ public partial class SessionOverlayLayoutEditor : Window
         SaveEditorSettingsDeferred();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
+    }
+
+    private void ResetKeystrokesStatistics_Click(object sender, RoutedEventArgs e)
+    {
+        App.Settings.Prop.KeystrokesStatisticsReset++;
+        KeystrokeOverlayWindow.Reconcile();
+        SaveEditorSettingsDeferred();
     }
 
     private void KeystrokesSlider_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)

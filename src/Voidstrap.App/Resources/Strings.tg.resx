@@ -1445,7 +1445,7 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
     <value>Фаъол</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Маъюб</value>
+    <value>Ғайрифаъол</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Сессия ва фаъолият</value>
@@ -1984,29 +1984,8 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>қадимтарин</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Боздидҳои тӯлонӣ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Ном, боло</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Ном, фуромадан</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Ҳама серверҳо</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>оммавй</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>хусусӣ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Захира карда шудааст</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Сабт карда нашудааст</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Истиноди нусхабардорӣ</value>
@@ -2016,12 +1995,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Боздидҳо барои нишон додан нест.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Номаълум</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Санҷида шуд: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxоғоз карда нашуд.</value>
@@ -2911,8 +2884,17 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Тавлиди кадрҳо V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Дар байни чаҳорчӯбаҳои воқеӣ чаҳорчӯбаҳои тавлидшуда илова мекунад. Каме таъхири вурудро илова мекунад. Вақте ки Roblox аллакай бо суръати экрани шумо кор мекунад, таваққуф мекунад.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Ҳаракати ҳамвортар бо таъхири кам. Бемаҳдуд аз Hz-и экрани шумо мегузарад ва GPU-ро бештар истифода мебарад.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Хомӯш</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Фаъол</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Фаъол + Бемаҳдуд</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Чорчӯбҳои тавлидшударо нишон диҳед</value>
@@ -2928,6 +2910,21 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Қувват</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Суст</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Миёна</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Қавӣ</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Пурра</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Ғайрифаъол</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Ба ҷои он симулятсия кунед</value>
@@ -3222,6 +3219,24 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Суръати пурра дар ҳоле, ки Roblox мутамарказ аст ва ҳангоми аз ҷадвал берун шуданатон пахш мешавад.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-ро бе тағйир додани он тавассути Windows дар DirectX 12 иҷро мекунад. FPS аз компютери шумо вобаста аст ва метавонад нисбат ба DirectX 11 пасттар бошад, бинобар ин ҳардуро санҷед.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ин компютер Roblox-ро дар DirectX 12 иҷро карда наметавонад. Корти графикӣ, драйвери он ё ин версияи Windows онро дастгирӣ намекунад.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox дар DirectX 12 аз кор монд, бинобар ин Voidstrap DirectX 12-ро хомӯш кард.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ҳангоми кори Roblox дар DirectX 12 компютери шумо аз кор монд ё барқаш қатъ шуд, бинобар ин Voidstrap DirectX 12-ро хомӯш кард.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox бе DirectX 12 оғоз ёфт, зеро VR ё танзимоти дигари ин компютер ба режими графикии дигар ниёз дорад.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Генерали мукаммал</value>
@@ -5139,6 +5154,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Гурӯҳҳо дар Гз. 0 дБ бетараф аст, то плюс ё минус 12 дБ.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Дар Linux эквалайзер сурудҳои китобхонаи шуморо тағйир медиҳад, аммо Spotify-ро не.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Пешнамоиш:</value>
@@ -9829,16 +9847,16 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Композиторро ҳангоми бозӣ хомӯш кунед</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Бе дахл ба шейдерҳои Roblox дар Mocktail шейдерҳои коркарди баъдии RiShade Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаворо иҷро мекунад.</value>
+    <value>Бе дахл ба шейдерҳои Roblox дар Sober / Mocktail шейдерҳои коркарди баъдии RiShade Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаворо иҷро мекунад.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шейдерҳои RiShade (Mocktail)</value>
+    <value>Шейдерҳои RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Коркарди баъдии Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаво барои Mocktail.</value>
+    <value>Коркарди баъдии Vulkan, эффектҳои амиқӣ ва танзимоти пешакии осмон/обу ҳаво барои Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Васеъкунии RiShade Sober-ро дастгирӣ намекунад. Барои истифодаи шейдерҳои RiShade муҳити иҷрои бозингарро ба Mocktail иваз кунед.</value>
+    <value>Барои истифодаи шейдерҳои RiShade муҳити иҷрои бозингарро ба Sober / Mocktail иваз кунед.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Осмон ва обу ҳаво</value>
@@ -9919,7 +9937,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Шафақи қутбӣ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade бе дахл ба шейдерҳои Roblox дар Mocktail қубури шейдерҳои Vulkan-и худро истифода мебарад. Sober дастгирӣ намешавад.
+    <value>RiShade бе дахл ба шейдерҳои Roblox дар Sober / Mocktail қубури шейдерҳои Vulkan-и худро истифода мебарад.
 
 RiShade фаъол карда шавад?</value>
   </data>
@@ -10236,7 +10254,7 @@ RiShade фаъол карда шавад?</value>
     <value>{0} с</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Дар Sober ва Mocktail тавассути Vulkan шейдерҳои ҳақиқии ReShade-ро иҷро мекунад ва амиқиро аз гузаришҳои рендери Roblox мегирад.</value>
+    <value>Дар Sober, Rosemary ва Mocktail тавассути Vulkan шейдерҳои ҳақиқии ReShade-ро иҷро мекунад ва амиқиро аз гузаришҳои рендери Roblox мегирад.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ба гузаришҳои рендери Vulkan-и Roblox пайваст шуда, буфери амиқиро бо тасвирҳои swapchain мегирад, бинобар ин эффектҳои амиқӣ бе дахл ба шейдерҳои Roblox кор мекунанд.</value>
@@ -10254,7 +10272,7 @@ RiShade фаъол карда шавад?</value>
     <value>Эффектҳо</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Эффектҳои қайдшуда дар оғози навбатии Sober ё Mocktail бо тартиби интихоб кор мекунанд.</value>
+    <value>Эффектҳои қайдшуда дар оғози навбатии Sober, Rosemary ё Mocktail бо тартиби интихоб кор мекунанд.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Кушодани ҷузвдони шейдерҳо</value>
@@ -10275,7 +10293,7 @@ RiShade фаъол карда шавад?</value>
     <value>ReShade дар Sober ва Mocktail кор мекунад. Муҳити иҷрои бозингарро ба яке аз онҳо иваз кунед.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade фаъол аст ва RiShade бо ReShade дар Mocktail якҷоя кор карда наметавонанд, бинобар ин ReShade гузаронида мешавад. RiShade-ро хомӯш кунед ё Sober-ро истифода баред.</value>
+    <value>RiShade фаъол аст ва RiShade бо ReShade дар Sober / Mocktail якҷоя кор карда наметавонанд, бинобар ин ReShade гузаронида мешавад. RiShade-ро хомӯш кунед.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Илҳом ва кредитҳо</value>
@@ -11389,5 +11407,170 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Баландии овоз {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} насб нашудааст. Ин дафъа {1} метавонад Roblox-ро кушояд ва {0} пешфарз мемонад.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Истифодаи {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail сари вақт оғоз нашуд.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Қадами охирини анҷомёфта: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Қабати Vulkan {0} насб нашудааст.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox бе ин эффектҳо оғоз мешавад.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Нусхаи файли аслӣ нигоҳ дошта мешавад.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>қисми Roblox-и насбшуда нест</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox файлҳои {0}-ро бор намекунад</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} барои ин корбар насб шудааст</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} барои тамоми система насб шудааст</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Нусхаи дигари Sober насб шудааст ва истифода намешавад.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Ҳар як чаҳорчӯбаро мувофиқи ҳаракати охирини муши шумо каме пеш аз дидани он мегардонад, аз ин рӯ камера тезтар вокуниш нишон медиҳад. NVIDIA Reflex 2-ро барои ҳар як корти графикӣ аз нав месозад.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Таъхири камераро нишон диҳед</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Нишон медиҳад, ки камера барои пайравӣ ба муши шумо чӣ қадар вақт сарф мекунад, бе Frame Warp ва бо он.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ба менюи Оғоз илова кардан</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Миёнбурҳои бозиҳои шумо</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Бозиҳо дар мизи корӣ ва менюи Оғоз, аз ҷумла онҳое, ки аз Roblox часпонида шудаанд.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Миёнбури {0} ба менюи Оғоз илова шуд.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Корбарон</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Ҷустуҷӯи корбарони Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Номи корбар ё номи намоишӣ ворид кунед</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Санҷиши сервер</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер кор мекунад</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер пур аст</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер баста аст</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Боздидҳо: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Вақти бозӣ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Файлҳо: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Шрифтҳо</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Моделҳо</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Иваз шуда</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Андозаи аслии тасвирро нигоҳ доштан</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Версияҳои @2x ва @3x-ро низ иваз кардан</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ба ин файл файли {0} лозим аст.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Моди {0} низ ин файлро тағйир медиҳад ва аз версияи шумо бартарӣ дорад.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ҳангоми оғоз ин файлро мегузаронад, зеро Roblox нусхаи тағйирёфтаро сарфи назар ё рад мекунад.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Файлҳои Roblox ёфт нашуданд. Roblox-ро як бор тавассути Voidstrap оғоз кунед ва навсозӣ намоед.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Воридшавии зуд</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Дар дастгоҳе, ки аллакай ба Roblox ворид шудаед, дар меню Quick Sign In-ро кушоед ва ин рамзро ворид кунед ё тасвирро скан кунед.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Интизори дастгоҳи дигари шумо</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ёфт шуд. Воридшавиро дар дастгоҳи дигаратон тасдиқ кунед.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Воридшавӣ дар дастгоҳи дигаратон бекор карда шуд.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Сабтҳо</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Тартиби ман</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ҳанӯз сабт нест. Дар Roblox ё бо клиппери Voidstrap сабт кунед ва видеоҳоятон дар ин ҷо пайдо мешаванд.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Видеоҳои интихобшуда ба сабад гузаронида шаванд? Видеоҳо: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ин видео истифода мешавад. Барномаеро, ки онро истифода мебарад, пӯшед ва дубора кӯшиш кунед.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Маҷмӯаи {0} нест карда шавад? Видеоҳои он дар компютери шумо мемонанд.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Мундариҷа</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ин навъи файл пешнамоиш надорад.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Баъзе шаклҳоро боргирӣ кардан нашуд, бинобар ин ба ҷои онҳо қуттиҳо нишон дода мешаванд.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Секунҷаҳо: {0:N0}</value>
   </data>
 </root>

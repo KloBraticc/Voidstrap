@@ -1284,9 +1284,15 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     {
         ServerHistory? existing = Application.Current.Windows.OfType<ServerHistory>().FirstOrDefault();
         if (existing != null)
+        {
+            if (existing.WindowState == System.Windows.WindowState.Minimized)
+                existing.WindowState = System.Windows.WindowState.Normal;
             existing.Activate();
+        }
         else
+        {
             new ServerHistory(_watcher).Show();
+        }
     }
 
     private void MusicPlayerWindow()

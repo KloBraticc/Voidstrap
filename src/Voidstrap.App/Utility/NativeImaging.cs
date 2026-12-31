@@ -12,22 +12,33 @@ internal static partial class NativeImaging
     private const int StateReady = 1;
     private const int StateMissing = 2;
 
+    private const int StatusOk = 0;
+    private const int StatusUnsupported = 2;
+    private const int StatusEnd = 5;
+
+    private const int FilterBicubic = 0;
+
     private static int _state;
 
     [LibraryImport(Library, EntryPoint = "vi_version")]
     private static partial uint Version();
 
-    [LibraryImport(Library, EntryPoint = "vi_decode_bgra")]
-    private static unsafe partial int DecodeBgra(
+    [LibraryImport(Library, EntryPoint = "vi_decode_open")]
+    private static unsafe partial int DecodeOpen(
         byte* data,
         nuint length,
         uint maxWidth,
         ulong maxBytes,
         out uint width,
         out uint height,
-        out IntPtr pixels,
-        out nuint pixelLength
+        out IntPtr picture
     );
+
+    [LibraryImport(Library, EntryPoint = "vi_decode_read")]
+    private static unsafe partial int DecodeRead(IntPtr picture, byte* pixels, nuint length);
+
+    [LibraryImport(Library, EntryPoint = "vi_decode_close")]
+    private static partial void DecodeClose(IntPtr picture);
 
     [LibraryImport(Library, EntryPoint = "vi_resize_bgra")]
     private static unsafe partial int ResizeBgra(
@@ -38,8 +49,8 @@ internal static partial class NativeImaging
         uint newWidth,
         uint newHeight,
         uint filter,
-        out IntPtr result,
-        out nuint resultLength
+        byte* result,
+        nuint resultLength
     );
 
     [LibraryImport(Library, EntryPoint = "vi_encode_bgra")]
@@ -57,21 +68,25 @@ internal static partial class NativeImaging
     [LibraryImport(Library, EntryPoint = "vi_identify")]
     private static unsafe partial int Identify(byte* data, nuint length, out uint width, out uint height);
 
-    [LibraryImport(Library, EntryPoint = "vi_decode_animation_bgra")]
-    private static unsafe partial int DecodeAnimationBgra(
+    [LibraryImport(Library, EntryPoint = "vi_animation_open")]
+    internal static unsafe partial int AnimationOpen(
         byte* data,
         nuint length,
         uint maxWidth,
         uint maxHeight,
-        uint maxFrames,
         ulong maxBytes,
+        uint filter,
+        uint repeat,
         out uint width,
         out uint height,
-        out IntPtr pixels,
-        out nuint pixelLength,
-        out IntPtr delays,
-        out nuint delayLength
+        out IntPtr animation
     );
+
+    [LibraryImport(Library, EntryPoint = "vi_animation_next")]
+    internal static unsafe partial int AnimationNext(IntPtr animation, byte* pixels, nuint length, out uint delay, out uint index);
+
+    [LibraryImport(Library, EntryPoint = "vi_animation_close")]
+    internal static partial void AnimationClose(IntPtr animation);
 
     [LibraryImport(Library, EntryPoint = "vi_encode_gif_frames")]
     private static unsafe partial int EncodeGifFrames(
@@ -98,7 +113,7 @@ internal static partial class NativeImaging
             int resolved;
             try
             {
-                resolved = Version() >= 6 ? StateReady : StateMissing;
+                resolved = Version() >= 7 ? StateReady : StateMissing;
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
@@ -118,43 +133,42 @@ internal static partial class NativeImaging
         pixels = Array.Empty<byte>();
         if (bytes == null || bytes.Length == 0 || maxBytes <= 0 || !IsAvailable)
             return false;
-        IntPtr native = IntPtr.Zero;
-        nuint length = 0;
+        IntPtr picture = IntPtr.Zero;
         try
         {
-            int status;
-            uint decodedWidth;
-            uint decodedHeight;
             fixed (byte* data = bytes)
-                status = DecodeBgra(
+            {
+                int status = DecodeOpen(
                     data,
                     (nuint)bytes.Length,
                     (uint)Math.Max(0, maxWidth),
                     (ulong)maxBytes,
-                    out decodedWidth,
-                    out decodedHeight,
-                    out native,
-                    out length
+                    out uint decodedWidth,
+                    out uint decodedHeight,
+                    out picture
                 );
-            if (status != 0 || native == IntPtr.Zero)
-                return false;
-            ulong expected = (ulong)decodedWidth * decodedHeight * 4;
-            if (
-                decodedWidth == 0
-                || decodedHeight == 0
-                || decodedWidth > int.MaxValue
-                || decodedHeight > int.MaxValue
-                || expected != length
-                || expected > (ulong)maxBytes
-                || expected > int.MaxValue
-            )
-                return false;
-            byte[] managed = GC.AllocateUninitializedArray<byte>((int)expected);
-            Marshal.Copy(native, managed, 0, managed.Length);
-            width = (int)decodedWidth;
-            height = (int)decodedHeight;
-            pixels = managed;
-            return true;
+                if (status != StatusOk || picture == IntPtr.Zero)
+                    return false;
+                ulong expected = (ulong)decodedWidth * decodedHeight * 4;
+                if (
+                    decodedWidth == 0
+                    || decodedHeight == 0
+                    || decodedWidth > int.MaxValue
+                    || decodedHeight > int.MaxValue
+                    || expected > (ulong)maxBytes
+                    || expected > int.MaxValue
+                )
+                    return false;
+                byte[] managed = GC.AllocateUninitializedArray<byte>((int)expected);
+                fixed (byte* output = managed)
+                    status = DecodeRead(picture, output, (nuint)managed.Length);
+                if (status != StatusOk)
+                    return false;
+                width = (int)decodedWidth;
+                height = (int)decodedHeight;
+                pixels = managed;
+                return true;
+            }
         }
         catch (Exception ex)
         {
@@ -163,8 +177,8 @@ internal static partial class NativeImaging
         }
         finally
         {
-            if (native != IntPtr.Zero)
-                Free(native, length);
+            if (picture != IntPtr.Zero)
+                DecodeClose(picture);
         }
     }
 
@@ -189,13 +203,16 @@ internal static partial class NativeImaging
             || !IsAvailable
         )
             return false;
-        IntPtr native = IntPtr.Zero;
-        nuint length = 0;
+        long expected = (long)newWidth * newHeight * 4;
+        if (expected > int.MaxValue)
+            return false;
         try
         {
-            int status;
+            byte[] resized = GC.AllocateUninitializedArray<byte>((int)expected);
             fixed (byte* data = pixels)
-                status = ResizeBgra(
+            fixed (byte* output = resized)
+            {
+                int status = ResizeBgra(
                     data,
                     (nuint)pixels.Length,
                     (uint)width,
@@ -203,26 +220,19 @@ internal static partial class NativeImaging
                     (uint)newWidth,
                     (uint)newHeight,
                     (uint)filter,
-                    out native,
-                    out length
+                    output,
+                    (nuint)resized.Length
                 );
-            long expected = (long)newWidth * newHeight * 4;
-            if (status != 0 || native == IntPtr.Zero || (long)length != expected || expected > int.MaxValue)
-                return false;
-            result = GC.AllocateUninitializedArray<byte>((int)expected);
-            Marshal.Copy(native, result, 0, result.Length);
+                if (status != StatusOk)
+                    return false;
+            }
+            result = resized;
             return true;
         }
         catch (Exception ex)
         {
             App.Logger?.WriteLine("NativeImaging", "Native resize failed: " + ex.Message);
-            result = Array.Empty<byte>();
             return false;
-        }
-        finally
-        {
-            if (native != IntPtr.Zero)
-                Free(native, length);
         }
     }
 
@@ -316,64 +326,61 @@ internal static partial class NativeImaging
         delays = Array.Empty<int>();
         if (bytes == null || bytes.Length == 0 || maxBytes <= 0 || maxFrames <= 0 || !IsAvailable)
             return false;
-        IntPtr native = IntPtr.Zero;
-        nuint length = 0;
-        IntPtr nativeDelays = IntPtr.Zero;
-        nuint delayLength = 0;
+        IntPtr animation = IntPtr.Zero;
         try
         {
+            List<byte[]> decodedFrames = [];
+            List<int> decodedDelays = [];
             int status;
             uint decodedWidth;
             uint decodedHeight;
             fixed (byte* data = bytes)
-                status = DecodeAnimationBgra(
+                status = AnimationOpen(
                     data,
                     (nuint)bytes.Length,
                     (uint)Math.Max(0, maxWidth),
                     (uint)Math.Max(0, maxHeight),
-                    (uint)maxFrames,
                     (ulong)maxBytes,
+                    FilterBicubic,
+                    0,
                     out decodedWidth,
                     out decodedHeight,
-                    out native,
-                    out length,
-                    out nativeDelays,
-                    out delayLength
+                    out animation
                 );
-            if (
-                status != 0
-                || native == IntPtr.Zero
-                || nativeDelays == IntPtr.Zero
-                || decodedWidth == 0
-                || decodedHeight == 0
-                || decodedWidth > int.MaxValue
-                || decodedHeight > int.MaxValue
-            )
-                return false;
-            ulong frameBytes = (ulong)decodedWidth * decodedHeight * 4;
-            ulong count = (ulong)delayLength / 4;
-            if (
-                count == 0
-                || count > (ulong)maxFrames
-                || (ulong)delayLength != count * 4
-                || (ulong)length != frameBytes * count
-                || (ulong)length > (ulong)maxBytes
-                || frameBytes > int.MaxValue
-            )
-                return false;
-            byte[][] decodedFrames = new byte[count][];
-            int[] decodedDelays = new int[count];
-            for (int index = 0; index < (int)count; index++)
+            if (status == StatusOk)
             {
-                byte[] frame = GC.AllocateUninitializedArray<byte>((int)frameBytes);
-                Marshal.Copy(IntPtr.Add(native, checked((int)(frameBytes * (ulong)index))), frame, 0, frame.Length);
-                decodedFrames[index] = frame;
-                decodedDelays[index] = Marshal.ReadInt32(nativeDelays, index * 4);
+                long frameBytes = (long)decodedWidth * decodedHeight * 4;
+                long budget = Math.Clamp(maxBytes / frameBytes, 1, maxFrames);
+                while (status == StatusOk && decodedFrames.Count < budget)
+                {
+                    byte[] frame = GC.AllocateUninitializedArray<byte>(checked((int)frameBytes));
+                    uint delay;
+                    fixed (byte* output = frame)
+                        status = AnimationNext(animation, output, (nuint)frame.Length, out delay, out _);
+                    if (status != StatusOk)
+                        break;
+                    decodedFrames.Add(frame);
+                    decodedDelays.Add(unchecked((int)delay));
+                }
+                if (status is not (StatusOk or StatusEnd))
+                    return false;
+            }
+            else if (status != StatusUnsupported)
+            {
+                return false;
+            }
+            if (decodedFrames.Count == 0)
+            {
+                if (!TryDecodeStill(bytes, maxWidth, maxHeight, maxBytes, out width, out height, out byte[] still))
+                    return false;
+                frames = [still];
+                delays = [0];
+                return true;
             }
             width = (int)decodedWidth;
             height = (int)decodedHeight;
-            frames = decodedFrames;
-            delays = decodedDelays;
+            frames = [.. decodedFrames];
+            delays = [.. decodedDelays];
             return true;
         }
         catch (Exception ex)
@@ -383,11 +390,36 @@ internal static partial class NativeImaging
         }
         finally
         {
-            if (native != IntPtr.Zero)
-                Free(native, length);
-            if (nativeDelays != IntPtr.Zero)
-                Free(nativeDelays, delayLength);
+            if (animation != IntPtr.Zero)
+                AnimationClose(animation);
         }
+    }
+
+    private static bool TryDecodeStill(
+        byte[] bytes,
+        int maxWidth,
+        int maxHeight,
+        long maxBytes,
+        out int width,
+        out int height,
+        out byte[] pixels
+    )
+    {
+        if (!TryDecodeBgra(bytes, 0, maxBytes, out width, out height, out pixels))
+            return false;
+        double scale = Math.Min(
+            maxWidth > 0 ? (double)maxWidth / width : double.MaxValue,
+            maxHeight > 0 ? (double)maxHeight / height : double.MaxValue
+        );
+        if (scale >= 1)
+            return true;
+        int newWidth = (int)Math.Max(1, Math.Round(width * scale, MidpointRounding.AwayFromZero));
+        int newHeight = (int)Math.Max(1, Math.Round(height * scale, MidpointRounding.AwayFromZero));
+        if (!TryResizeBgra(pixels, width, height, newWidth, newHeight, FilterBicubic, out pixels))
+            return false;
+        width = newWidth;
+        height = newHeight;
+        return true;
     }
 
     public static unsafe bool TryEncodeGifFrames(byte[] pixels, int width, int height, int count, int delayMs, out byte[] encoded)

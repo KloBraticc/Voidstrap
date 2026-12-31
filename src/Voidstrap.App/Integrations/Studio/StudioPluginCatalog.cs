@@ -72,16 +72,7 @@ public static partial class StudioPluginCatalog
 
     private static HttpClient CreateDownloadClient()
     {
-        HttpClient client = new(
-            new SocketsHttpHandler
-            {
-                AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
-                PooledConnectionLifetime = TimeSpan.FromMinutes(5),
-            }
-        )
-        {
-            Timeout = TimeSpan.FromSeconds(60),
-        };
+        HttpClient client = VpnHttpClient.Create(TimeSpan.FromSeconds(60));
         client.DefaultRequestHeaders.UserAgent.ParseAdd("Voidstrap");
         return client;
     }

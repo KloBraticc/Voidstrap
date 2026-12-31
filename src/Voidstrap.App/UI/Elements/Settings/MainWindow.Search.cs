@@ -82,7 +82,8 @@ public partial class MainWindow
     private void CommandPalette_EntryChosen(SearchEntry entry)
     {
         const string LOG_IDENT = "MainWindow::CommandPalette_EntryChosen";
-        SearchHistory.Remember(entry.Id);
+        if (entry.Group != SearchGroup.Users)
+            SearchHistory.Remember(entry.Id);
         CloseCommandPalette();
         try
         {

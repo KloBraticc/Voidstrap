@@ -1445,7 +1445,7 @@ Test rejimini aktiv etmək istərdinizmi?</value>
     <value>Aktivdir</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Əlil</value>
+    <value>Deaktiv edilib</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessiya və fəaliyyət</value>
@@ -1984,29 +1984,8 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ən köhnə</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ən uzun səfərlər</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Ad, yüksələn</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Ad, enən</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Bütün serverlər</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>İctimai</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Şəxsi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Qorunur</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Qeydə alınmayıb</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Linki kopyalayın</value>
@@ -2016,12 +1995,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Göstərmək üçün ziyarət yoxdur.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Naməlum</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Yoxlanılıb: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxişə salına bilmədi.</value>
@@ -2911,8 +2884,17 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Çərçivə generasiyası V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Yaradılmış çərçivələri real olanlar arasında əlavə edir. Bir az giriş gecikməsi əlavə edir. Roblox artıq ekranınız qədər sürətli işləyəndə fasilə verir.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Bir az gecikmə ilə daha hamar hərəkət. Limitsiz ekranınızın Hz sayını aşır və daha çox GPU istifadə edir.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Söndürülüb</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Aktiv + Limitsiz</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaradılmış çərçivələri göstərin</value>
@@ -2928,6 +2910,21 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Güc</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Zəif</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Güclü</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Tam</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Deaktiv edilib</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Bunun əvəzinə simulyasiya edin</value>
@@ -3222,6 +3219,24 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox fokuslanarkən tam sürət, tabdan çıxarıldığınız zaman tıxandı.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-u dəyişmədən Windows vasitəsilə DirectX 12 üzərində işlədir. FPS kompüterinizdən asılıdır və DirectX 11 ilə müqayisədə aşağı ola bilər, ona görə hər ikisini sınayın.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Bu kompüter Roblox-u DirectX 12 üzərində işlədə bilmir. Qrafik kartı, onun drayveri və ya bu Windows versiyası bunu dəstəkləmir.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12 üzərində çökdü, ona görə Voidstrap DirectX 12-ni söndürdü.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 üzərində işləyərkən kompüteriniz çökdü və ya enerjisi kəsildi, ona görə Voidstrap DirectX 12-ni söndürdü.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12 olmadan başladı, çünki VR və ya bu kompüterdəki başqa bir ayar fərqli qrafik rejimi tələb edir.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Qabaqcıl general</value>
@@ -5139,6 +5154,9 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Qruplar Hz. 0 dB neytraldır, müsbət və ya mənfi 12 dB-ə qədərdir.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux sistemində ekvalayzer kitabxananızdakı mahnıları dəyişir, Spotify-ı isə yox.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Önizləmə:</value>
@@ -9829,16 +9847,16 @@ Misal:
     <value>Oynayarkən kompozitoru deaktiv edin</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox şeyderlərinə toxunmadan Mocktail-də RiShade Vulkan son emal şeyderlərini, dərinlik effektlərini və səma/hava hazır ayarlarını işə salır.</value>
+    <value>Roblox şeyderlərinə toxunmadan Sober / Mocktail-də RiShade Vulkan son emal şeyderlərini, dərinlik effektlərini və səma/hava hazır ayarlarını işə salır.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade şeyderləri (Mocktail)</value>
+    <value>RiShade şeyderləri</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail üçün Vulkan son emalı, dərinlik effektləri və səma/hava hazır ayarları.</value>
+    <value>Sober / Mocktail üçün Vulkan son emalı, dərinlik effektləri və səma/hava hazır ayarları.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober RiShade genişlənməsi tərəfindən dəstəklənmir. RiShade şeyderlərindən istifadə etmək üçün oyunçu iş mühitini Mocktail-ə dəyişin.</value>
+    <value>RiShade şeyderlərindən istifadə etmək üçün oyunçu iş mühitini Sober / Mocktail-ə dəyişin.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Səma və hava</value>
@@ -9919,7 +9937,7 @@ Misal:
     <value>Qütb parıltısı</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox şeyderlərinə toxunmadan Mocktail-də öz Vulkan şeyder axınından istifadə edir. Sober dəstəklənmir.
+    <value>RiShade Roblox şeyderlərinə toxunmadan Sober / Mocktail-də öz Vulkan şeyder axınından istifadə edir.
 
 RiShade aktiv edilsin?</value>
   </data>
@@ -10236,7 +10254,7 @@ RiShade aktiv edilsin?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober və Mocktail-də Vulkan vasitəsilə əsl ReShade şeyderlərini işlədir, dərinliyi Roblox-un render keçidlərindən götürür.</value>
+    <value>Sober, Rosemary və Mocktail-də Vulkan vasitəsilə əsl ReShade şeyderlərini işlədir, dərinliyi Roblox-un render keçidlərindən götürür.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-un Vulkan render keçidlərinə qoşulur və dərinlik buferini swapchain şəkilləri ilə birlikdə götürür, beləliklə dərinlik effektləri Roblox şeyderlərinə toxunmadan işləyir.</value>
@@ -10254,7 +10272,7 @@ RiShade aktiv edilsin?</value>
     <value>Effektlər</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Seçilmiş effektlər seçildiyi ardıcıllıqla Sober və ya Mocktail növbəti dəfə başlayanda işləyir.</value>
+    <value>Seçilmiş effektlər seçildiyi ardıcıllıqla Sober, Rosemary və ya Mocktail növbəti dəfə başlayanda işləyir.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Şeyder qovluğunu aç</value>
@@ -10275,7 +10293,7 @@ RiShade aktiv edilsin?</value>
     <value>ReShade Sober və Mocktail-də işləyir. İstifadə üçün oyunçu iş mühitini onlardan birinə dəyişin.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade aktivdir, RiShade və ReShade Mocktail-də birlikdə işləyə bilməz, ona görə ReShade ötürülür. RiShade-i söndürün və ya Sober istifadə edin.</value>
+    <value>RiShade aktivdir, RiShade və ReShade Sober / Mocktail-də birlikdə işləyə bilməz, ona görə ReShade ötürülür. RiShade-i söndürün.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>İlham və kreditlər</value>
@@ -11389,5 +11407,170 @@ RiShade aktiv edilsin?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Səs səviyyəsi {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} quraşdırılmayıb. {1} bu dəfə Roblox-u aça bilər, {0} isə standart seçiminiz olaraq qalır.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} istifadə et</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail vaxtında işə düşmədi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Son tamamlanan addım: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan qatı quraşdırılmayıb.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox həmin effektlər olmadan başlayacaq.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Orijinal faylın surəti saxlanılır.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>quraşdırılmış Roblox-un bir hissəsi deyil</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} fayllarını yükləmir</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} bu istifadəçi üçün quraşdırılıb</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} bütün sistem üçün quraşdırılıb</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-in başqa bir nüsxəsi quraşdırılıb və istifadə olunmur.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Hər çərçivəni siz görməmişdən dərhal əvvəl son siçan hərəkətinizə görə döndərir, beləliklə kamera daha tez reaksiya verir. NVIDIA Reflex 2 texnologiyasını bütün qrafik kartları üçün yenidən yaradır.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kamera gecikməsini göstərin</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Kameranın siçanınızı nə qədər gec izlədiyini Frame Warp olmadan və onunla göstərir.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Başlat menyusuna əlavə et</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Oyun qısayollarınız</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Masaüstünüzdəki və Başlat menyusundakı oyunlar, Roblox-dan sancılanlar da daxil olmaqla.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} üçün qısayol Başlat menyunuza əlavə edildi.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>İstifadəçilər</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox istifadəçilərini axtar</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>İstifadəçi adı və ya görünən ad yazın</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Server yoxlanılır</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server işləyir</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server doludur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server bağlanıb</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Ziyarətlər: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oynanılan vaxt</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fayllar: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Şriftlər</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modellər</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Dəyişdirilənlər</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Orijinal şəkil ölçüsünü saxla</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x və @3x versiyalarını da dəyişdir</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Bu fayl üçün {0} faylı lazımdır.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} modu da bu faylı dəyişir və sizin versiyanızdan üstündür.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox dəyişdirilmiş nüsxəni nəzərə almayacağı və ya rədd edəcəyi üçün Voidstrap başlanğıcda bu faylı ötürür.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox faylları tapılmadı. Roblox-u bir dəfə Voidstrap ilə başladın, sonra yeniləyin.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Sürətli giriş</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox-a artıq daxil olduğunuz cihazda menyudan Quick Sign In açın və bu kodu yazın və ya şəkli skan edin.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Digər cihazınız gözlənilir</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} tapıldı. Girişi digər cihazınızda təsdiqləyin.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Giriş digər cihazınızda ləğv edildi.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Yazılar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mənim sıram</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Hələ yazı yoxdur. Roblox-da və ya Voidstrap klipperi ilə çəkin, videolarınız burada görünəcək.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Seçilmiş videolar Zibil qutusuna köçürülsün? Videolar: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bu video istifadə olunur. Onu istifadə edən proqramı bağlayıb yenidən cəhd edin.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} kolleksiyası silinsin? Videoları kompüterinizdə qalacaq.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Məzmun</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Bu fayl növünün önizləməsi yoxdur.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Bəzi formaları endirmək mümkün olmadı, ona görə onların yerinə qutular göstərilir.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Üçbucaqlar: {0:N0}</value>
   </data>
 </root>

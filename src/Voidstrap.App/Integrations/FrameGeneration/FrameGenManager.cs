@@ -1,3 +1,4 @@
+using Voidstrap.Integrations.FrameWarp;
 using Voidstrap.Integrations.MotionBlur;
 using Voidstrap.Integrations.Overlays;
 
@@ -11,13 +12,28 @@ namespace Voidstrap.Integrations.FrameGeneration
         private static int _transitionGeneration;
         private static CancellationTokenSource? _transitionTimeout;
 
-        public static void SetEnabled(bool enabled)
+        public static void SetEnabled(bool enabled) => SetMode(!enabled ? 0 : App.Settings.Prop.FrameGenUnlimited ? 2 : 1);
+
+        public static void SetMode(int modeIndex)
         {
-            const string LOG_IDENT = "FrameGenManager::SetEnabled";
-            App.Settings.Prop.FrameGenModeIndex = enabled ? 1 : 0;
+            const string LOG_IDENT = "FrameGenManager::SetMode";
+            App.Settings.Prop.FrameGenModeIndex = modeIndex > 0 ? 1 : 0;
+            if (modeIndex > 0)
+                App.Settings.Prop.FrameGenUnlimited = modeIndex > 1;
             App.Settings.SaveDeferred();
-            App.Logger.WriteLine(LOG_IDENT, enabled ? "Frame Generation turned on" : "Frame Generation turned off");
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                modeIndex > 1 ? "Frame Generation turned on, unlimited" : modeIndex > 0 ? "Frame Generation turned on" : "Frame Generation turned off"
+            );
             OverlayHub.Refresh();
+        }
+
+        public static void Prepare()
+        {
+            if (Voidstrap.Utility.Platform.IsWindows && (FrameGenSettings.Enabled || MotionBlurSettings.StrengthIndex > 0))
+                MotionPreparation.Start();
+            if (FrameWarpSettings.Enabled)
+                WarpPreparation.Start();
         }
 
         public static void OnGameJoinStarting()
@@ -30,8 +46,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 _gameTransitionActive = true;
                 if (OverlaySettings.GameEffectsEnabled)
                     App.Logger.WriteLine(LOG_IDENT, "Game transition started, game effects wait until the server is ready");
-                if (Voidstrap.Utility.Platform.IsWindows && (FrameGenSettings.Enabled || MotionBlurSettings.StrengthIndex > 0))
-                    MotionPreparation.Start();
+                Prepare();
                 OverlayHub.OnGameTransitionStarted();
                 _transitionTimeout = new CancellationTokenSource();
                 _ = ExpireTransitionAsync(++_transitionGeneration, _transitionTimeout.Token);

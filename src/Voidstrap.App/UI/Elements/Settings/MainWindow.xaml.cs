@@ -258,6 +258,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["LibraryPage"] = "Library",
         ["PrivateServersPage"] = "Private Servers",
         ["NewsPage"] = "News",
+        ["RecordingsPage"] = "Recordings",
         ["VoidstrapModsPage"] = "Voidstrap Mods",
         ["FriendsPage"] = "Friends",
         ["AccountsPage"] = "Account Manager",
@@ -267,6 +268,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["NvidiaFastFlagsPage"] = "NVIDIA FastFlags",
         ["AdvancedFastFlagsPage"] = "Advanced FFlags",
         ["ModGeneratorPage"] = "Mod Generator",
+        ["ModExplorerPage"] = "Mod Explorer",
         ["EmoteManagerPage"] = "Emote Manager",
         ["AdvancedMatchmakerPage"] = "Advanced Matchmaker",
         ["AdvancedGeneralPage"] = "Advanced General",
@@ -804,6 +806,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             || ReferenceEquals(page, _accountsPage)
             || ReferenceEquals(page, _robloxNewsPage)
             || ReferenceEquals(page, _voidstrapModsPage)
+            || ReferenceEquals(page, _recordingsPage)
             || ReferenceEquals(page, _modPacksPage)
             || ReferenceEquals(page, _themeEditorPage)
             || ReferenceEquals(page, _effectsPage)
@@ -952,7 +955,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (content is not DownloadsPage)
             SetClientBackdrop(null);
         bool hasOwnSidebar = content is LibraryPage or PrivateServersPage or AccountsPage;
-        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or UserProfilePage or ThemeEditorPage or EffectsPage;
+        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or RecordingsPage or ExtensionPage or FriendsPage or AvatarPage or UserProfilePage or ThemeEditorPage or EffectsPage;
         SetRootNavigationShown(!hasOwnSidebar && !hidesSidebar);
         SidebarToggle.Visibility = hidesSidebar ? Visibility.Collapsed : Visibility.Visible;
         SynchronizeSidebarSelection(content);
@@ -1070,6 +1073,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         TopNavServers.Tag = content is PrivateServersPage ? "Active" : null;
         TopNavManager.Tag = content is DownloadsPage ? "Active" : null;
         TopNavNews.Tag = content is NewsPage ? "Active" : null;
+        TopNavRecordings.Tag = content is RecordingsPage ? "Active" : null;
         TopNavVoidstrapMods.Tag = content is VoidstrapModsPage ? "Active" : null;
     }
 
@@ -2195,6 +2199,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private NewsPage? _newsPage;
 
+    private RecordingsPage? _recordingsPage;
+
+    private void TopNavRecordings_Click(object sender, RoutedEventArgs e) => OpenRecordingsPage();
+
     private void TopNavNews_Click(object sender, RoutedEventArgs e)
     {
         PagesMenuPopup.IsOpen = false;
@@ -2412,6 +2420,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         _checkingForUpdates = true;
+        bool retry = false;
+        GitHubCache.ForgetFailures();
         try
         {
             string currentText = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0.0";
@@ -2449,12 +2459,21 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         catch (Exception ex)
         {
             App.Logger.WriteException("MainWindow::CheckForUpdates", ex);
-            Frontend.ShowMessageBox("Error checking for updates:\n" + ex.Message);
+            retry =
+                Frontend.ShowMessageBox(
+                    "Error checking for updates:\n" + ex.Message,
+                    MessageBoxImage.Warning,
+                    Strings.Ui_Session_TryAgain,
+                    "",
+                    Strings.Common_Close
+                ) == MessageBoxResult.Yes;
         }
         finally
         {
             _checkingForUpdates = false;
         }
+        if (retry)
+            await CheckForUpdatesAsync();
     }
 
     private async void AppMenuReleases_Click(object sender, RoutedEventArgs e)
@@ -3528,6 +3547,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void PlaceBreadcrumb() => PlaceBreadcrumb(false);
 
+    internal void ReserveCaptionButtons(double width)
+    {
+        TopNavPanel.Margin = new Thickness(10.0 + width, 0, 0, 0);
+        PlaceBreadcrumb();
+    }
+
     private void BreadcrumbHost_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (_breadcrumbDocked && e.WidthChanged)
@@ -3564,6 +3589,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         BreadcrumbHost.MaxWidth = docked
             ? Math.Max(0.0, rightEdge - movableFull - BreadcrumbGap - dockedLeft)
             : Math.Max(0.0, ActualWidth - CaptionReserve - left);
+        PageBreadcrumb.MaxWidth = Math.Max(0.0, BreadcrumbHost.MaxWidth - BreadcrumbPanel.Margin.Right);
         double crumbTarget = docked ? dockedLeft - left : 0.0;
         double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right - 10.0 : 0.0;
         bool changed = docked != _breadcrumbDocked;
@@ -5990,6 +6016,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _accountsPage?.Release();
         _accountsPage = null;
         _robloxNewsPage = null;
+        _recordingsPage?.Release();
+        _recordingsPage = null;
         try
         {
             RootNavigation.ClearCache();

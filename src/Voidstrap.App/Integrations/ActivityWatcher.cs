@@ -1256,6 +1256,12 @@ public partial class ActivityWatcher : IDisposable
             RaiseEvent(OnGameLeave, "OnGameLeave");
     }
 
+    internal void FinishSession()
+    {
+        if (InGame && Data.PlaceId > 0 && !Data.TimeLeft.HasValue)
+            SaveCompletedSession();
+    }
+
     private void SaveCompletedSession()
     {
         ActivityData session = Data;

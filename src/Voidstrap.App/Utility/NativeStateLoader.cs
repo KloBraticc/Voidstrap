@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
@@ -144,13 +145,47 @@ internal static partial class NativeStateLoader
     {
         public required PropertyInfo Property { get; init; }
 
+        public required FieldInfo? Storage { get; init; }
+
         public required bool UseSerializer { get; init; }
+
+        public void Set(object instance, object? value)
+        {
+            if (Storage != null)
+                Storage.SetValue(instance, value);
+            else
+                Property.SetValue(instance, value);
+        }
     }
 
     private static TypePlan? GetPlan(Type type) => Plans.GetOrAdd(type, BuildPlan);
 
     private static bool IsSerializerAttribute(Attribute attribute) =>
         attribute.GetType().Namespace == typeof(JsonIgnoreAttribute).Namespace;
+
+    private static Dictionary<string, FieldInfo> GetStorage(Type type)
+    {
+        Dictionary<string, FieldInfo> storage = new Dictionary<string, FieldInfo>(StringComparer.Ordinal);
+        foreach (FieldInfo field in type.GetFields(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+        {
+            if (!field.IsInitOnly)
+                storage[field.Name] = field;
+        }
+        return storage;
+    }
+
+    private static FieldInfo? FindStorage(Dictionary<string, FieldInfo> storage, Type type, PropertyInfo property, MethodInfo setter)
+    {
+        if (
+            property.DeclaringType != type
+            || setter.IsVirtual
+            || !storage.TryGetValue("<" + property.Name + ">k__BackingField", out FieldInfo? field)
+            || field.FieldType != property.PropertyType
+            || !setter.IsDefined(typeof(CompilerGeneratedAttribute), false)
+        )
+            return null;
+        return field;
+    }
 
     private static TypePlan? BuildPlan(Type type)
     {
@@ -170,6 +205,7 @@ internal static partial class NativeStateLoader
                 return null;
         }
         Dictionary<string, PropertyPlan> properties = new Dictionary<string, PropertyPlan>(StringComparer.OrdinalIgnoreCase);
+        Dictionary<string, FieldInfo> storage = GetStorage(type);
         foreach (PropertyInfo property in type.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
         {
             if (property.GetIndexParameters().Length != 0)
@@ -177,7 +213,8 @@ internal static partial class NativeStateLoader
             bool useSerializer = false;
             bool ignored = false;
             string name = property.Name;
-            foreach (Attribute attribute in property.GetCustomAttributes(true))
+            Attribute[] attributes = property.IsDefined(typeof(JsonAttribute), true) ? Attribute.GetCustomAttributes(property, typeof(JsonAttribute), true) : [];
+            foreach (Attribute attribute in attributes)
             {
                 switch (attribute)
                 {
@@ -196,7 +233,7 @@ internal static partial class NativeStateLoader
                         break;
                 }
             }
-            if (property.IsDefined(typeof(System.Runtime.CompilerServices.RequiredMemberAttribute), false))
+            if (property.IsDefined(typeof(RequiredMemberAttribute), false))
                 return null;
             MethodInfo? getter = property.GetMethod;
             MethodInfo? setter = property.SetMethod;
@@ -216,7 +253,12 @@ internal static partial class NativeStateLoader
             }
             if (properties.ContainsKey(name))
                 return null;
-            properties[name] = new PropertyPlan { Property = property, UseSerializer = useSerializer };
+            properties[name] = new PropertyPlan
+            {
+                Property = property,
+                Storage = FindStorage(storage, type, property, setter!),
+                UseSerializer = useSerializer,
+            };
         }
         return new TypePlan { Constructor = constructor, Properties = properties };
     }
@@ -374,6 +416,8 @@ internal static partial class NativeStateLoader
                 _index++;
                 return ReadNumber(type, Data(Next(), Next()));
             }
+            if (type == typeof(DateTime) || type == typeof(DateTimeOffset))
+                return ReadDate(type) ?? Serializer(type);
             if (type.IsArray && type.GetArrayRank() == 1)
             {
                 if (tag != TagArray)
@@ -482,9 +526,39 @@ internal static partial class NativeStateLoader
                 }
                 Type propertyType = property.Property.PropertyType;
                 object? value = property.UseSerializer ? Serializer(propertyType) : ReadValue(propertyType);
-                property.Property.SetValue(instance, value);
+                property.Set(instance, value);
             }
             return instance;
+        }
+
+        private object? ReadDate(Type type)
+        {
+            const int MaximumLength = 64;
+
+            if (PeekTag() != TagString)
+                return null;
+            ReadOnlySpan<byte> text = Data(Token(_index + 1), Token(_index + 2));
+            if (text.Length > MaximumLength || text.IndexOfAnyExceptInRange((byte)'+', (byte)'Z') >= 0)
+                return null;
+            Span<byte> quoted = stackalloc byte[text.Length + 2];
+            quoted[0] = (byte)'"';
+            text.CopyTo(quoted[1..]);
+            quoted[^1] = (byte)'"';
+            Utf8JsonReader reader = new Utf8JsonReader(quoted);
+            reader.Read();
+            object? result = null;
+            if (type == typeof(DateTime))
+            {
+                if (reader.TryGetDateTime(out DateTime date))
+                    result = date;
+            }
+            else if (reader.TryGetDateTimeOffset(out DateTimeOffset offset))
+            {
+                result = offset;
+            }
+            if (result != null)
+                _index += 3;
+            return result;
         }
 
         private object ReadEnum(Type type)

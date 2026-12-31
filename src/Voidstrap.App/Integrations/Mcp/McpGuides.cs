@@ -140,11 +140,15 @@ public static class McpGuides
 		1. open_editor type "keystroke", name "<Name>", activate true (optionally baseTheme to start from a built in theme).
 		2. get_editor_code to read the current theme. The guidance on the editor lists every element and attribute.
 		3. set_editor_code or edit_editor, read the reply, then save_editor.
-		<KeyStyle> sets the look shared by every <Key Input="W" />, and a Key can override any of it. <CpsText> shows clicks per
-		second and <MouseCircle> follows the mouse. Layout uses Grid, StackPanel, Border, TextBlock, Image and the shapes, brushes,
-		transforms and effects from launcher themes. TitleBar, Button, ProgressBar, ProgressRing and WebPanel are launcher only.
-		Colors are #RRGGBB or #AARRGGBB, the word Accent, or {ResourceName}. Images use theme://file.png. The preview in the
-		editor window updates after every change. A reply that is not a success means nothing was applied.
+		<KeyStyle> sets the look shared by every <Key Input="W" />, and a Key can override any of it. <CpsText> shows one
+		input's clicks per second and <MouseCircle> follows the mouse. <StatText Metric="Kps|MaxKps|Total|Bpm" /> shows live
+		statistics across the visible keys (or an explicit Inputs="D,F,J,K" list). Optional PressTrailHeight, PressTrailMs,
+		PressTrailBlockHeight and PressTrailBrush on Key or KeyStyle emit a block that stretches while held, then lifts off
+		and rises while fading; PressTrailHeight defaults to 0, so trails are opt-in. Layout uses Grid, StackPanel, Border,
+		TextBlock, Image and the shapes, brushes, transforms and
+		effects from launcher themes. TitleBar, Button, ProgressBar, ProgressRing and WebPanel are launcher only. Colors are
+		#RRGGBB or #AARRGGBB, the word Accent, or {ResourceName}. Images use theme://file.png. The preview in the editor window
+		updates after every change. A reply that is not a success means nothing was applied.
 		""";
 
     public const string AppTheme = """
@@ -203,8 +207,8 @@ public static class McpGuides
 		    PluginHost. They render panes, banners, widgets, dialogs, sidebar pages and keyboard anchors, react to events
 		    (session.start, roblox.launch, cursor.move and more) and get the $ API. PluginHost.MutationGate serializes reloads with
 		    folder edits, so a save during a reload heals instead of breaking.
-		  3 RiShade and friends. Integrations/RiShade, AntiAliasing and FrameGeneration manage shaders, upscalers and frame
-		    generation around the Roblox process, with overlays in Integrations/Overlays.
+		  3 RiShade and friends. Integrations/RiShade, AntiAliasing, FrameGeneration and FrameWarp manage shaders, upscalers,
+		    frame generation and low latency camera turning around the Roblox process, with overlays in Integrations/Overlays.
 
 		KEY SERVICES TO KNOW
 		  GlobalBackground            the app wide background (image or video, gradient, shade) driven by BackgroundSettings.json.

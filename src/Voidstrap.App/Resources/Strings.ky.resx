@@ -1984,29 +1984,8 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Эң эски</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Эң узак сапарлар</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Аты-жөнү, жогорулоо</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Аты-жөнү, төмөндөө</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Бардык серверлер</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Коомдук</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Жеке</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Резервге коюлган</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Жазылган эмес</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Шилтемени көчүрүү</value>
@@ -2016,12 +1995,6 @@ Windows кийинки сертификатты жок кылууну ыраст
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Көрсөтүү үчүн баруулар жок.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Белгисиз</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Текшерилди: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxишке киргизилген жок.</value>
@@ -2911,8 +2884,17 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Кадр түзүү V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Чыныгы кадрлардын ортосуна түзүлгөн кадрларды кошот. Бир аз киргизүү кечигүүсүн кошот. Roblox экраныңыздай тез иштеп жатканда тындырылат.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Бир аз кечигүү менен жылмакайыраак кыймыл. Чексиз экраныңыздын Hz санынан ашып, GPU-ну көбүрөөк колдонот.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Өчүк</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Күйүк</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Күйүк + Чексиз</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Түзүлгөн кадрларды көрсөтүү</value>
@@ -2928,6 +2910,21 @@ Windows кийинки сертификатты жок кылууну ыраст
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Күч</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Алсыз</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Орточо</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Күчтүү</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Толук</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Өчүрүлгөн</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Анын ордуна окшоштуруңуз</value>
@@ -3222,6 +3219,24 @@ Windows кийинки сертификатты жок кылууну ыраст
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox фокусталып турганда толук ылдамдык, сиз чыкылдатып жатканда дроссель.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox'ту өзгөртпөстөн, Windows аркылуу DirectX 12'де иштетет. FPS компьютериңизге жараша болот жана DirectX 11'ден төмөн болушу мүмкүн, ошондуктан экөөнү тең сынап көрүңүз.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Бул компьютер Roblox'ту DirectX 12'де иштете албайт. Графикалык карта, анын драйвери же Windows'тун бул версиясы аны колдобойт.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12'де кыйрап калды, ошондуктан Voidstrap DirectX 12'ни өчүрдү.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12'де иштеп жатканда компьютериңиз кыйрап калды же токтон ажырады, ошондуктан Voidstrap DirectX 12'ни өчүрдү.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12'сиз ишке кирди, анткени VR же бул компьютердеги башка жөндөө башка графикалык режимди талап кылат.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Өркүндөтүлгөн генерал</value>
@@ -5139,6 +5154,9 @@ Windows кийинки сертификатты жок кылууну ыраст
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Топтор Hz. 0 дБ нейтралдуу, плюс же минус 12 дБ чейин.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux тутумунда эквалайзер китепканаңыздагы ырларды өзгөртөт, бирок Spotify'ды өзгөртпөйт.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Алдын ала көрүү:</value>
@@ -9830,16 +9848,16 @@ SteamVR азыр орнотулбу?</value>
     <value>Ойноп жатканда түзүүчүнү өчүрүңүз</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox шейдерлерине тийбестен Mocktail'де RiShade Vulkan кийинки иштетүү шейдерлерин, тереңдик эффекттерин жана асман/аба ырайы алдын ала коюлган жөндөөлөрүн иштетет.</value>
+    <value>Roblox шейдерлерине тийбестен Sober / Mocktail'де RiShade Vulkan кийинки иштетүү шейдерлерин, тереңдик эффекттерин жана асман/аба ырайы алдын ала коюлган жөндөөлөрүн иштетет.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade шейдерлери (Mocktail)</value>
+    <value>RiShade шейдерлери</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail үчүн Vulkan кийинки иштетүү, тереңдик эффекттери жана асман/аба ырайы алдын ала коюлган жөндөөлөрү.</value>
+    <value>Sober / Mocktail үчүн Vulkan кийинки иштетүү, тереңдик эффекттери жана асман/аба ырайы алдын ала коюлган жөндөөлөрү.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade кеңейтүүсү Sober'ди колдобойт. RiShade шейдерлерин колдонуу үчүн оюнчунун иштөө чөйрөсүн Mocktail'ге которуңуз.</value>
+    <value>RiShade шейдерлерин колдонуу үчүн оюнчунун иштөө чөйрөсүн Sober / Mocktail'ге которуңуз.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Асман жана аба ырайы</value>
@@ -9920,7 +9938,7 @@ SteamVR азыр орнотулбу?</value>
     <value>Түндүк жаркылы</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox шейдерлерине тийбестен Mocktail'де өзүнүн Vulkan шейдер конвейерин колдонот. Sober колдоого алынбайт.
+    <value>RiShade Roblox шейдерлерине тийбестен Sober / Mocktail'де өзүнүн Vulkan шейдер конвейерин колдонот.
 
 RiShade күйгүзүлсүнбү?</value>
   </data>
@@ -10237,7 +10255,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>{0} с</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober жана Mocktail'де Vulkan аркылуу чыныгы ReShade шейдерлерин иштетет, тереңдикти Roblox рендер өтүүлөрүнөн алат.</value>
+    <value>Sober, Rosemary жана Mocktail'де Vulkan аркылуу чыныгы ReShade шейдерлерин иштетет, тереңдикти Roblox рендер өтүүлөрүнөн алат.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox'тун Vulkan рендер өтүүлөрүнө туташып, тереңдик буферин swapchain сүрөттөрү менен кошо алат, ошондуктан тереңдик эффекттери Roblox шейдерлерине тийбей иштейт.</value>
@@ -10255,7 +10273,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>Эффекттер</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Белгиленген эффекттер Sober же Mocktail кийинки жолу башталганда тандалган тартипте иштейт.</value>
+    <value>Белгиленген эффекттер Sober, Rosemary же Mocktail кийинки жолу башталганда тандалган тартипте иштейт.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Шейдер папкасын ачуу</value>
@@ -10276,7 +10294,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>ReShade Sober жана Mocktail'де иштейт. Оюнчунун иштөө чөйрөсүн алардын бирине которуңуз.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade күйүк, ал эми RiShade менен ReShade Mocktail'де бирге иштей албайт, ошондуктан ReShade өткөрүлөт. RiShade'ди өчүрүңүз же Sober колдонуңуз.</value>
+    <value>RiShade күйүк, ал эми RiShade менен ReShade Sober / Mocktail'де бирге иштей албайт, ошондуктан ReShade өткөрүлөт. RiShade'ди өчүрүңүз.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Илхам жана кредиттер</value>
@@ -11390,5 +11408,170 @@ RiShade күйгүзүлсүнбү?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Үн деңгээли {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} орнотулган эмес. Бул жолу Roblox'ту {1} ача алат, {0} демейки бойдон калат.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} колдонуу</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail убагында ишке кирген жок.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Акыркы бүткөн кадам: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan катмары орнотулган эмес.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ал эффекттерсиз башталат.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Баштапкы файлдын көчүрмөсү сакталат.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>орнотулган Roblox'тун бөлүгү эмес</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} файлдарын жүктөбөйт</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ушул колдонуучу үчүн орнотулган</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} бүт система үчүн орнотулган</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober'дин дагы бир көчүрмөсү орнотулган, ал колдонулбайт.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Ар бир кадрды сиз көрөр алдында чычканыңыздын акыркы кыймылына жараша бурат, ошондуктан камера тезирээк жооп берет. NVIDIA Reflex 2 мүмкүнчүлүгүн бардык графикалык карталар үчүн кайра жаратат.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Камеранын кечигүүсүн көрсөтүү</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Камера чычканыңызды канча убакытта ээрчий турганын Frame Warp жок жана аны менен көрсөтөт.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Баштоо менюсуна кошуу</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Оюндарыңыздын кыска жолдору</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Иш столуңуздагы жана Баштоо менюсундагы оюндар, анын ичинде Roblox аркылуу бекитилгендер.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} оюнунун кыска жолу Баштоо менюсуна кошулду.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Колдонуучулар</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox колдонуучуларын издөө</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Колдонуучу атын же көрсөтүлгөн атын териңиз</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Сервер текшерилүүдө</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер иштеп жатат</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер толук</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер жабык</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Кирүүлөр: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ойногон убакыт</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Файлдар: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Ариптер</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Моделдер</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Алмаштырылган</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Сүрөттүн баштапкы өлчөмүн сактоо</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x жана @3x версияларын да алмаштыруу</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Бул файлга {0} файлы керек.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} моду да бул файлды өзгөртөт жана сиздин версияңыздан артык турат.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox өзгөртүлгөн көчүрмөнү көз жаздымда калтырат же четке кагат, ошондуктан Voidstrap ишке киргизгенде бул файлды өткөрүп жиберет.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox файлдары табылган жок. Roblox оюнун Voidstrap аркылуу бир жолу ачып, жаңыртыңыз.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Тез кирүү</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox'ко мурунтан кирген түзмөктө менюдан Quick Sign In ачып, бул кодду киргизиңиз же сүрөттү сканерлеңиз.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Башка түзмөгүңүз күтүлүүдө</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} табылды. Кирүүнү башка түзмөгүңүздө ырастаңыз.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Кирүү башка түзмөгүңүздө токтотулду.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Жазуулар</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Менин ирээтим</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Азырынча жазуу жок. Roblox'то же Voidstrap клиппери менен жаздырыңыз, видеолоруңуз ушул жерде көрүнөт.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Тандалган видеолор Себетке жылдырылсынбы? Видеолор: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Бул видео колдонулуп жатат. Аны колдонгон программаны жаап, кайра аракет кылыңыз.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} жыйнагы өчүрүлсүнбү? Видеолору компьютериңизде калат.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Мазмуну</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Бул файл түрүнүн алдын ала көрүнүшү жок.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Айрым формаларды жүктөп алуу мүмкүн болгон жок, ошондуктан алардын ордуна кутулар көрсөтүлөт.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Үч бурчтуктар: {0:N0}</value>
   </data>
 </root>

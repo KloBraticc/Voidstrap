@@ -1355,7 +1355,7 @@ Adakah anda ingin mengaktifkan mod pengujian?</value>
     <value>Didayakan</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Dilumpuhkan</value>
+    <value>Dinyahdayakan</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesi dan aktiviti</value>
@@ -2053,29 +2053,8 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Terlama</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Lawatan terpanjang</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nama, menaik</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nama, menurun</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Semua pelayan</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Awam</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Peribadi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Dikhaskan</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Tidak direkodkan</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Salin pautan</value>
@@ -2085,12 +2064,6 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Tiada lawatan untuk ditunjukkan.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Tidak diketahui</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Disemak: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Tidak dapat melancarkan Roblox.</value>
@@ -3103,8 +3076,17 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Penjanaan bingkai V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Menambah bingkai yang dijana antara bingkai sebenar. Menambah sedikit lengah input. Berhenti seketika apabila Roblox sudah berjalan sepantas skrin anda.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Pergerakan lebih lancar dengan sedikit lengah. Tanpa had melepasi Hz skrin anda dan menggunakan lebih banyak GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Mati</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Hidup</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Hidup + Tanpa had</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Paparkan bingkai yang dijana</value>
@@ -3120,6 +3102,21 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Kekuatan</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ringan</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Sederhana</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Kuat</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Penuh</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Dinyahdayakan</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulasikan sahaja</value>
@@ -3414,6 +3411,24 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Kelajuan penuh semasa Roblox difokuskan, dihadkan apabila anda beralih ke tempat lain.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Menjalankan Roblox pada DirectX 12 melalui Windows, tanpa mengubah Roblox. FPS bergantung pada PC anda dan mungkin lebih rendah berbanding DirectX 11, jadi cubalah kedua-duanya.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>PC ini tidak dapat menjalankan Roblox pada DirectX 12. Kad grafik, pemacunya atau versi Windows ini tidak menyokongnya.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ranap pada DirectX 12, jadi Voidstrap mematikan DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC anda ranap atau terputus kuasa semasa Roblox berjalan pada DirectX 12, jadi Voidstrap mematikan DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox bermula tanpa DirectX 12 kerana VR atau tetapan lain pada PC ini memerlukan mod grafik yang berbeza.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Umum lanjutan</value>
@@ -5280,6 +5295,9 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Jalur dalam Hz. 0 dB neutral, sehingga tambah atau tolak 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Di Linux, penyama mengubah lagu daripada pustaka anda, tetapi bukan Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Pratonton: </value>
@@ -10134,16 +10152,16 @@ Contoh:
     <value>Lumpuhkan penggubah semasa bermain</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Menjalankan shader pascapemprosesan Vulkan RiShade, kesan kedalaman dan pratetap langit/cuaca pada Mocktail tanpa menyentuh shader Roblox.</value>
+    <value>Menjalankan shader pascapemprosesan Vulkan RiShade, kesan kedalaman dan pratetap langit/cuaca pada Sober / Mocktail tanpa menyentuh shader Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Pascapemprosesan Vulkan, kesan kedalaman dan pratetap langit/cuaca untuk Mocktail.</value>
+    <value>Pascapemprosesan Vulkan, kesan kedalaman dan pratetap langit/cuaca untuk Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober tidak disokong oleh sambungan RiShade. Tukar masa jalan pemain kepada Mocktail untuk menggunakan shader RiShade.</value>
+    <value>Tukar masa jalan pemain kepada Sober / Mocktail untuk menggunakan shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Langit &amp; Cuaca</value>
@@ -10224,7 +10242,7 @@ Contoh:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade menggunakan saluran paip shader Vulkan miliknya pada Mocktail tanpa menyentuh shader Roblox. Sober tidak disokong.
+    <value>RiShade menggunakan saluran paip shader Vulkan miliknya pada Sober / Mocktail tanpa menyentuh shader Roblox.
 
 Dayakan RiShade?</value>
   </data>
@@ -10541,7 +10559,7 @@ Dayakan RiShade?</value>
     <value>{0}j</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Menjalankan shader ReShade sebenar dalam Sober dan Mocktail melalui Vulkan, dengan kedalaman daripada laluan render Roblox.</value>
+    <value>Menjalankan shader ReShade sebenar dalam Sober, Rosemary dan Mocktail melalui Vulkan, dengan kedalaman daripada laluan render Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade bersambung ke laluan render Vulkan Roblox dan mengambil penimbal kedalaman bersama imej swapchain, jadi kesan kedalaman berfungsi tanpa menyentuh shader Roblox.</value>
@@ -10559,7 +10577,7 @@ Dayakan RiShade?</value>
     <value>Kesan</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Kesan yang ditanda berjalan mengikut susunan dipilih apabila Sober atau Mocktail dimulakan seterusnya.</value>
+    <value>Kesan yang ditanda berjalan mengikut susunan dipilih apabila Sober, Rosemary atau Mocktail dimulakan seterusnya.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buka folder shader</value>
@@ -10580,7 +10598,7 @@ Dayakan RiShade?</value>
     <value>ReShade berjalan dalam Sober dan Mocktail. Tukar masa jalan pemain kepada salah satunya.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade dihidupkan, dan RiShade serta ReShade tidak boleh berjalan bersama dalam Mocktail, jadi ReShade dilangkau. Matikan RiShade atau gunakan Sober.</value>
+    <value>RiShade dihidupkan, dan RiShade serta ReShade tidak boleh berjalan bersama dalam Sober / Mocktail, jadi ReShade dilangkau. Matikan RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasi dan kredit</value>
@@ -11694,5 +11712,170 @@ Dayakan RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Kelantangan {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} tidak dipasang. {1} boleh membuka Roblox kali ini, dan {0} kekal sebagai lalai anda.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Guna {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail tidak selesai bermula tepat pada masanya.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Langkah terakhir yang selesai: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Lapisan Vulkan {0} tidak dipasang.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox akan bermula tanpa kesan tersebut.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Salinan fail asal disimpan.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>bukan sebahagian daripada Roblox yang dipasang</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox tidak memuatkan fail {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} dipasang untuk pengguna ini</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} dipasang untuk seluruh sistem</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Satu lagi salinan Sober dipasang dan tidak digunakan.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Memutar setiap bingkai mengikut pergerakan tetikus terkini anda sejurus sebelum anda melihatnya, jadi kamera bertindak balas lebih pantas. Membina semula NVIDIA Reflex 2 untuk semua kad grafik.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Paparkan latensi kamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Memaparkan berapa lama kamera mengambil masa untuk mengikut tetikus anda, tanpa dan dengan Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Tambah ke menu Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Pintasan permainan anda</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Permainan pada desktop dan menu Start anda, termasuk yang disemat dari Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Pintasan untuk {0} ditambah ke menu Start anda.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Cari pengguna Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Taip nama pengguna atau nama paparan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Menyemak pelayan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Pelayan berjalan</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Pelayan penuh</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Pelayan ditutup</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Lawatan: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Masa bermain</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fail: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fon</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Diganti</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Kekalkan saiz asal imej</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Ganti juga versi @2x dan @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Fail ini memerlukan fail {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} juga mengubah fail ini dan mengatasi versi anda.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap melangkau fail ini semasa pelancaran kerana Roblox akan mengabaikan atau menolak salinan yang diubah.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Fail Roblox tidak ditemui. Mulakan Roblox sekali melalui Voidstrap, kemudian muat semula.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Log masuk pantas</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Pada peranti yang sudah log masuk ke Roblox, buka Quick Sign In dalam menu dan masukkan kod ini, atau imbas gambar.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Menunggu peranti anda yang lain</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ditemui. Sahkan log masuk pada peranti anda yang lain.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Log masuk dibatalkan pada peranti anda yang lain.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Rakaman</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Susunan saya</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Belum ada rakaman. Rakam dalam Roblox atau dengan clipper Voidstrap dan video anda akan muncul di sini.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Alihkan video yang dipilih ke Tong Kitar Semula? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video ini sedang digunakan. Tutup program yang menggunakannya dan cuba lagi.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Padam koleksi {0}? Videonya kekal pada PC anda.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Kandungan</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Jenis fail ini tiada pratonton.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Sesetengah bentuk tidak dapat dimuat turun, jadi kotak ditunjukkan sebagai ganti.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Segi tiga: {0:N0}</value>
   </data>
 </root>

@@ -1984,29 +1984,8 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ਸਭ ਤੋਂ ਪੁਰਾਣਾ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ਸਭ ਤੋਂ ਲੰਬੇ ਦੌਰੇ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ਨਾਮ, ਚੜ੍ਹਦਾ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ਨਾਮ, ਉਤਰਦੇ ਹੋਏ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ਸਾਰੇ ਸਰਵਰ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ਜਨਤਕ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ਨਿਜੀ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ਰਾਖਵਾਂ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ਦਰਜ ਨਹੀਂ ਹੈ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ਲਿੰਕ ਕਾਪੀ ਕਰੋ</value>
@@ -2016,12 +1995,6 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ਦਿਖਾਉਣ ਲਈ ਕੋਈ ਮੁਲਾਕਾਤਾਂ ਨਹੀਂ ਹਨ।</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ਅਗਿਆਤ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ਜਾਂਚਿਆ ਗਿਆ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxਨੂੰ ਲਾਂਚ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</value>
@@ -2911,8 +2884,17 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ਫਰੇਮ ਜਨਰੇਸ਼ਨ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>ਅਸਲ ਫਰੇਮਾਂ ਵਿਚਕਾਰ ਤਿਆਰ ਕੀਤੇ ਫਰੇਮਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਥੋੜ੍ਹੀ ਜਿਹੀ ਇੰਪੁੱਟ ਦੇਰੀ ਜੋੜਦਾ ਹੈ। ਜਦੋਂ Roblox ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਜਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਚੱਲਦਾ ਹੈ, ਇਹ ਰੁਕ ਜਾਂਦਾ ਹੈ।</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ਥੋੜ੍ਹੀ ਦੇਰੀ ਨਾਲ ਵਧੇਰੇ ਨਿਰਵਿਘਨ ਹਿਲਜੁਲ। ਅਸੀਮਤ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਦੇ Hz ਤੋਂ ਅੱਗੇ ਜਾਂਦਾ ਹੈ ਅਤੇ ਵੱਧ GPU ਵਰਤਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ਬੰਦ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ਚਾਲੂ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ਚਾਲੂ + ਅਸੀਮਤ</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ਤਿਆਰ ਕੀਤੇ ਫਰੇਮ ਦਿਖਾਓ</value>
@@ -2928,6 +2910,21 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ਤਾਕਤ</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ਹਲਕੀ</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>ਦਰਮਿਆਨੀ</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ਤੇਜ਼</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ਪੂਰੀ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ਅਯੋਗ</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ਇਸਦੀ ਬਜਾਏ ਸਿਮੂਲੇਟ ਕਰੋ</value>
@@ -3222,6 +3219,24 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ਫੋਕਸ ਹੋਣ 'ਤੇ ਪੂਰੀ ਸਪੀਡ, ਜਦੋਂ ਤੁਸੀਂ ਟੈਬ ਆਊਟ ਹੁੰਦੇ ਹੋ ਤਾਂ ਥ੍ਰੋਟਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox ਨੂੰ ਬਦਲੇ ਬਿਨਾਂ ਇਸਨੂੰ Windows ਰਾਹੀਂ DirectX 12 'ਤੇ ਚਲਾਉਂਦਾ ਹੈ। FPS ਤੁਹਾਡੇ PC 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਅਤੇ DirectX 11 ਨਾਲੋਂ ਘੱਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਦੋਵੇਂ ਅਜ਼ਮਾਓ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ਇਹ PC Roblox ਨੂੰ DirectX 12 'ਤੇ ਨਹੀਂ ਚਲਾ ਸਕਦਾ। ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ, ਇਸਦਾ ਡਰਾਈਵਰ ਜਾਂ Windows ਦਾ ਇਹ ਸੰਸਕਰਣ ਇਸਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦਾ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 'ਤੇ Roblox ਕਰੈਸ਼ ਹੋ ਗਿਆ, ਇਸ ਲਈ Voidstrap ਨੇ DirectX 12 ਬੰਦ ਕਰ ਦਿੱਤਾ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>DirectX 12 'ਤੇ Roblox ਚੱਲਣ ਦੌਰਾਨ ਤੁਹਾਡਾ PC ਕਰੈਸ਼ ਹੋ ਗਿਆ ਜਾਂ ਬਿਜਲੀ ਚਲੀ ਗਈ, ਇਸ ਲਈ Voidstrap ਨੇ DirectX 12 ਬੰਦ ਕਰ ਦਿੱਤਾ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12 ਤੋਂ ਬਿਨਾਂ ਸ਼ੁਰੂ ਹੋਇਆ, ਕਿਉਂਕਿ VR ਜਾਂ ਇਸ PC ਦੀ ਕਿਸੇ ਹੋਰ ਸੈਟਿੰਗ ਨੂੰ ਵੱਖਰਾ ਗ੍ਰਾਫਿਕਸ ਮੋਡ ਚਾਹੀਦਾ ਹੈ।</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ਐਡਵਾਂਸਡ ਜਨਰਲ</value>
@@ -5139,6 +5154,9 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ਬੈਂਡ Hz ਵਿੱਚ ਹਨ। 0 dB ਨਿਰਪੱਖ ਹੈ, ਪਲੱਸ ਜਾਂ ਘਟਾਓ 12 dB ਤੱਕ।</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux 'ਤੇ ਇਕੁਅਲਾਈਜ਼ਰ ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਦੇ ਗੀਤ ਬਦਲਦਾ ਹੈ, ਪਰ Spotify ਨਹੀਂ।</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ਝਲਕ:</value>
@@ -9828,16 +9846,16 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਚਲਾਉਣ ਵੇਲੇ ਕੰਪੋਜ਼ਿਟਰ ਨੂੰ ਅਯੋਗ ਕਰੋ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ Mocktail 'ਤੇ RiShade Vulkan ਪੋਸਟ ਪ੍ਰੋਸੈਸਿੰਗ ਸ਼ੇਡਰ, ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਅਤੇ ਅਸਮਾਨ/ਮੌਸਮ ਪ੍ਰੀਸੈੱਟ ਚਲਾਉਂਦਾ ਹੈ।</value>
+    <value>Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ Sober / Mocktail 'ਤੇ RiShade Vulkan ਪੋਸਟ ਪ੍ਰੋਸੈਸਿੰਗ ਸ਼ੇਡਰ, ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਅਤੇ ਅਸਮਾਨ/ਮੌਸਮ ਪ੍ਰੀਸੈੱਟ ਚਲਾਉਂਦਾ ਹੈ।</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ਸ਼ੇਡਰ (Mocktail)</value>
+    <value>RiShade ਸ਼ੇਡਰ</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail ਲਈ Vulkan ਪੋਸਟ ਪ੍ਰੋਸੈਸਿੰਗ, ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਅਤੇ ਅਸਮਾਨ/ਮੌਸਮ ਪ੍ਰੀਸੈੱਟ।</value>
+    <value>Sober / Mocktail ਲਈ Vulkan ਪੋਸਟ ਪ੍ਰੋਸੈਸਿੰਗ, ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਅਤੇ ਅਸਮਾਨ/ਮੌਸਮ ਪ੍ਰੀਸੈੱਟ।</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade ਐਕਸਟੈਂਸ਼ਨ Sober ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀ। RiShade ਸ਼ੇਡਰ ਵਰਤਣ ਲਈ ਪਲੇਅਰ ਰਨਟਾਈਮ ਨੂੰ Mocktail 'ਤੇ ਬਦਲੋ।</value>
+    <value>RiShade ਸ਼ੇਡਰ ਵਰਤਣ ਲਈ ਪਲੇਅਰ ਰਨਟਾਈਮ ਨੂੰ Sober / Mocktail 'ਤੇ ਬਦਲੋ।</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ਅਸਮਾਨ ਅਤੇ ਮੌਸਮ</value>
@@ -9918,7 +9936,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਧਰੁਵੀ ਜੋਤ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ Mocktail 'ਤੇ ਆਪਣੀ Vulkan ਸ਼ੇਡਰ ਪਾਈਪਲਾਈਨ ਵਰਤਦਾ ਹੈ। Sober ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ।
+    <value>RiShade, Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ Sober / Mocktail 'ਤੇ ਆਪਣੀ Vulkan ਸ਼ੇਡਰ ਪਾਈਪਲਾਈਨ ਵਰਤਦਾ ਹੈ।
 
 ਕੀ RiShade ਚਾਲੂ ਕਰਨਾ ਹੈ?</value>
   </data>
@@ -10235,7 +10253,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>{0}ਘੰ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ਅਤੇ Mocktail ਵਿੱਚ Vulkan ਰਾਹੀਂ ਅਸਲ ReShade ਸ਼ੇਡਰ ਚਲਾਉਂਦਾ ਹੈ, Roblox ਦੇ ਰੈਂਡਰ ਪਾਸਾਂ ਤੋਂ ਡੂੰਘਾਈ ਲੈ ਕੇ।</value>
+    <value>Sober, Rosemary ਅਤੇ Mocktail ਵਿੱਚ Vulkan ਰਾਹੀਂ ਅਸਲ ReShade ਸ਼ੇਡਰ ਚਲਾਉਂਦਾ ਹੈ, Roblox ਦੇ ਰੈਂਡਰ ਪਾਸਾਂ ਤੋਂ ਡੂੰਘਾਈ ਲੈ ਕੇ।</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox ਦੇ Vulkan ਰੈਂਡਰ ਪਾਸਾਂ ਨਾਲ ਜੁੜਦਾ ਹੈ ਅਤੇ swapchain ਤਸਵੀਰਾਂ ਨਾਲ ਡੈਪਥ ਬਫ਼ਰ ਲੈਂਦਾ ਹੈ, ਇਸ ਲਈ Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਕੰਮ ਕਰਦੇ ਹਨ।</value>
@@ -10253,7 +10271,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਪ੍ਰਭਾਵ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ਚੁਣੇ ਪ੍ਰਭਾਵ Sober ਜਾਂ Mocktail ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਚੁਣਨ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਚੱਲਦੇ ਹਨ।</value>
+    <value>ਚੁਣੇ ਪ੍ਰਭਾਵ Sober, Rosemary ਜਾਂ Mocktail ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਚੁਣਨ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਚੱਲਦੇ ਹਨ।</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ਸ਼ੇਡਰ ਫੋਲਡਰ ਖੋਲ੍ਹੋ</value>
@@ -10274,7 +10292,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ReShade Sober ਅਤੇ Mocktail ਵਿੱਚ ਚੱਲਦਾ ਹੈ। ਪਲੇਅਰ ਰਨਟਾਈਮ ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ 'ਤੇ ਬਦਲੋ।</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ਚਾਲੂ ਹੈ, ਅਤੇ RiShade ਤੇ ReShade Mocktail ਵਿੱਚ ਇਕੱਠੇ ਨਹੀਂ ਚੱਲ ਸਕਦੇ, ਇਸ ਲਈ ReShade ਛੱਡਿਆ ਗਿਆ। RiShade ਬੰਦ ਕਰੋ ਜਾਂ Sober ਵਰਤੋ।</value>
+    <value>RiShade ਚਾਲੂ ਹੈ, ਅਤੇ RiShade ਤੇ ReShade Sober / Mocktail ਵਿੱਚ ਇਕੱਠੇ ਨਹੀਂ ਚੱਲ ਸਕਦੇ, ਇਸ ਲਈ ReShade ਛੱਡਿਆ ਗਿਆ। RiShade ਬੰਦ ਕਰੋ।</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ਪ੍ਰੇਰਨਾ ਅਤੇ ਕ੍ਰੈਡਿਟ</value>
@@ -11388,5 +11406,170 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ਵਾਲੀਅਮ {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ। ਇਸ ਵਾਰ {1} Roblox ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ, ਅਤੇ {0} ਤੁਹਾਡਾ ਡਿਫਾਲਟ ਰਹੇਗਾ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ਵਰਤੋ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ਸਮੇਂ ਸਿਰ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ਆਖਰੀ ਪੂਰਾ ਹੋਇਆ ਕਦਮ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan ਲੇਅਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ਉਹਨਾਂ ਪ੍ਰਭਾਵਾਂ ਤੋਂ ਬਿਨਾਂ ਸ਼ੁਰੂ ਹੋਵੇਗਾ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ਅਸਲੀ ਫਾਈਲ ਦੀ ਇੱਕ ਕਾਪੀ ਰੱਖੀ ਗਈ ਹੈ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ਇੰਸਟਾਲ ਕੀਤੇ Roblox ਦਾ ਹਿੱਸਾ ਨਹੀਂ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ਫਾਈਲਾਂ ਲੋਡ ਨਹੀਂ ਕਰਦਾ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ਇਸ ਵਰਤੋਂਕਾਰ ਲਈ ਇੰਸਟਾਲ ਹੈ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ਪੂਰੇ ਸਿਸਟਮ ਲਈ ਇੰਸਟਾਲ ਹੈ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober ਦੀ ਇੱਕ ਹੋਰ ਕਾਪੀ ਇੰਸਟਾਲ ਹੈ ਅਤੇ ਵਰਤੀ ਨਹੀਂ ਜਾਂਦੀ।</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਦੇਖਣ ਤੋਂ ਠੀਕ ਪਹਿਲਾਂ ਹਰ ਫਰੇਮ ਨੂੰ ਤੁਹਾਡੇ ਮਾਊਸ ਦੀ ਤਾਜ਼ਾ ਹਿੱਲਜੁਲ ਅਨੁਸਾਰ ਘੁਮਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਕੈਮਰਾ ਤੇਜ਼ੀ ਨਾਲ ਜਵਾਬ ਦਿੰਦਾ ਹੈ। ਹਰ ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਲਈ NVIDIA Reflex 2 ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ਕੈਮਰੇ ਦੀ ਦੇਰੀ ਦਿਖਾਓ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ Frame Warp ਤੋਂ ਬਿਨਾਂ ਅਤੇ ਇਸਦੇ ਨਾਲ ਕੈਮਰੇ ਨੂੰ ਤੁਹਾਡੇ ਮਾਊਸ ਦਾ ਪਿੱਛਾ ਕਰਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ਸਟਾਰਟ ਮੀਨੂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਗੇਮ ਸ਼ਾਰਟਕੱਟ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਡੈਸਕਟਾਪ ਅਤੇ ਸਟਾਰਟ ਮੀਨੂ ਵਿਚਲੀਆਂ ਗੇਮਾਂ, Roblox ਤੋਂ ਪਿੰਨ ਕੀਤੀਆਂ ਸਮੇਤ।</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} ਲਈ ਸ਼ਾਰਟਕੱਟ ਤੁਹਾਡੇ ਸਟਾਰਟ ਮੀਨੂ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ਵਰਤੋਂਕਾਰ</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ਵਰਤੋਂਕਾਰ ਖੋਜੋ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ਵਰਤੋਂਕਾਰ ਨਾਮ ਜਾਂ ਡਿਸਪਲੇ ਨਾਮ ਟਾਈਪ ਕਰੋ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ਸਰਵਰ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ਸਰਵਰ ਚੱਲ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ਸਰਵਰ ਭਰਿਆ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ਸਰਵਰ ਬੰਦ ਹੈ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ਫੇਰੀਆਂ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ਖੇਡਣ ਦਾ ਸਮਾਂ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ਫਾਈਲਾਂ: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ਫੌਂਟ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ਮਾਡਲ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ਬਦਲੀਆਂ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ਤਸਵੀਰ ਦਾ ਅਸਲ ਆਕਾਰ ਰੱਖੋ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x ਅਤੇ @3x ਸੰਸਕਰਣ ਵੀ ਬਦਲੋ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ਇਸ ਫਾਈਲ ਲਈ {0} ਫਾਈਲ ਚਾਹੀਦੀ ਹੈ।</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} ਮੋਡ ਵੀ ਇਹ ਫਾਈਲ ਬਦਲਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਸੰਸਕਰਣ ਤੋਂ ਉੱਪਰ ਰਹਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox ਬਦਲੀ ਕਾਪੀ ਨੂੰ ਅਣਡਿੱਠਾ ਜਾਂ ਰੱਦ ਕਰੇਗਾ, ਇਸ ਲਈ Voidstrap ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ ਇਹ ਫਾਈਲ ਛੱਡ ਦਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ਫਾਈਲਾਂ ਨਹੀਂ ਮਿਲੀਆਂ। Voidstrap ਰਾਹੀਂ ਇੱਕ ਵਾਰ Roblox ਸ਼ੁਰੂ ਕਰੋ, ਫਿਰ ਰਿਫ੍ਰੈਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ਤੇਜ਼ ਸਾਈਨ ਇਨ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ਜਿਸ ਡਿਵਾਈਸ ਤੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ Roblox ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੋ, ਉੱਥੇ ਮੀਨੂ ਵਿੱਚ Quick Sign In ਖੋਲ੍ਹੋ ਅਤੇ ਇਹ ਕੋਡ ਪਾਓ, ਜਾਂ ਤਸਵੀਰ ਸਕੈਨ ਕਰੋ।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਦੂਜੇ ਡਿਵਾਈਸ ਦੀ ਉਡੀਕ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ਮਿਲਿਆ। ਆਪਣੇ ਦੂਜੇ ਡਿਵਾਈਸ ਤੇ ਸਾਈਨ ਇਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਦੂਜੇ ਡਿਵਾਈਸ ਤੇ ਸਾਈਨ ਇਨ ਰੱਦ ਕੀਤਾ ਗਿਆ।</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ਰਿਕਾਰਡਿੰਗਾਂ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ਮੇਰੀ ਤਰਤੀਬ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ਹਾਲੇ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ। Roblox ਵਿੱਚ ਜਾਂ Voidstrap ਕਲਿੱਪਰ ਨਾਲ ਰਿਕਾਰਡ ਕਰੋ, ਤੁਹਾਡੀਆਂ ਵੀਡੀਓ ਇੱਥੇ ਦਿਖਣਗੀਆਂ।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ਚੁਣੀਆਂ ਵੀਡੀਓ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਭੇਜਣੀਆਂ ਹਨ? ਵੀਡੀਓ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ਇਹ ਵੀਡੀਓ ਵਰਤੋਂ ਵਿੱਚ ਹੈ। ਇਸਨੂੰ ਵਰਤ ਰਿਹਾ ਪ੍ਰੋਗਰਾਮ ਬੰਦ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ਸੰਗ੍ਰਹਿ {0} ਮਿਟਾਉਣਾ ਹੈ? ਇਸ ਦੀਆਂ ਵੀਡੀਓ ਤੁਹਾਡੇ ਪੀਸੀ ਤੇ ਰਹਿਣਗੀਆਂ।</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ਸਮੱਗਰੀ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ਇਸ ਕਿਸਮ ਦੀ ਫਾਈਲ ਦੀ ਕੋਈ ਝਲਕ ਨਹੀਂ ਹੈ।</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ਕੁਝ ਆਕਾਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ, ਇਸ ਲਈ ਉਹਨਾਂ ਦੀ ਥਾਂ ਡੱਬੇ ਦਿਖਾਏ ਗਏ ਹਨ।</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ਤਿਕੋਣ: {0:N0}</value>
   </data>
 </root>

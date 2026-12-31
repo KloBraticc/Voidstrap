@@ -1984,29 +1984,8 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Nke kacha ochie</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Nleta kacha ogologo</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Aha, na-arịgo</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Aha, na-agbada</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Sava niile</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Ọha</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Nkeonwe</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Echekwara</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Edekọghị ya</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Detuo njikọ</value>
@@ -2016,12 +1995,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Enweghị nleta igosi.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Amaghi ama</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Achọpụtara: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Enweghị ike ịmalite Roblox.</value>
@@ -2911,8 +2884,17 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Mmepụta frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Na-agbakwụnye okpokolo agba emepụtara n'etiti ndị dị adị. Na-agbakwụnye ntakịrị oge ntinye. Ọ na-akwụsịtụ mgbe Roblox na-agbadị ọsọ ka ihuenyo gị.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mmegharị dị nro karịa nke nwere ntakịrị igbu oge. Enweghị oke gafere Hz nke ihuenyo gị ma na-eji GPU karịa.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Gbanyụọ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Gbanye</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Gbanye + Enweghị oke</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Gosi okpokolo agba emepụtara</value>
@@ -2928,6 +2910,21 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Ike</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Nta</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Etiti</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Siri ike</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Zuru ezu</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Agbanyụrụ</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Mee ihe kama ime</value>
@@ -3222,6 +3219,24 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Ọsọ zuru oke mgbe Roblox na-elekwasị anya, na-atụgharị mgbe ị na-apụ apụ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Na-agba Roblox na DirectX 12 site na Windows, na-agbanweghị Roblox. FPS dabere na PC gị ma nwee ike ịdị ala karịa nke DirectX 11, ya mere nwaa ha abụọ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>PC a enweghị ike ịgba Roblox na DirectX 12. Kaadị eserese ya, draịva ya ma ọ bụ ụdị Windows a anaghị akwado ya.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox dara na DirectX 12, ya mere Voidstrap agbanyụọla DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC gị dara ma ọ bụ ọkụ gwụrụ ya mgbe Roblox na-agba na DirectX 12, ya mere Voidstrap agbanyụọla DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox malitere na-enweghị DirectX 12, n'ihi na VR ma ọ bụ ntọala ọzọ na PC a chọrọ ụdị eserese dị iche.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Onye isi ala</value>
@@ -5139,6 +5154,9 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Ndị egwu dị na Hz. 0 dB na-anọpụ iche, ruo gbakwunyere ma ọ bụ mwepu 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Na Linux, ihe nha nhata na agbanwe egwu ndị dị n'ọbá gị, mana ọ bụghị Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Nhụchalụ:</value>
@@ -9822,16 +9840,16 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Gbanyụọ onye na-ede ihe mgbe ị na-egwu egwu</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Na-agba ihe nkwụnye mmezi Vulkan nke RiShade, mmetụta omimi na ntọala eluigwe/ihu igwe na Mocktail na-emetụghị ihe nkwụnye Roblox.</value>
+    <value>Na-agba ihe nkwụnye mmezi Vulkan nke RiShade, mmetụta omimi na ntọala eluigwe/ihu igwe na Sober / Mocktail na-emetụghị ihe nkwụnye Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ihe nkwụnye RiShade (Mocktail)</value>
+    <value>Ihe nkwụnye RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mmezi Vulkan, mmetụta omimi na ntọala eluigwe/ihu igwe maka Mocktail.</value>
+    <value>Mmezi Vulkan, mmetụta omimi na ntọala eluigwe/ihu igwe maka Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ndọtị RiShade anaghị akwado Sober. Gbanwee gburugburu ọrụ onye egwuregwu ka ọ bụrụ Mocktail iji jiri ihe nkwụnye RiShade.</value>
+    <value>Gbanwee gburugburu ọrụ onye egwuregwu ka ọ bụrụ Sober / Mocktail iji jiri ihe nkwụnye RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Eluigwe na ihu igwe</value>
@@ -9912,7 +9930,7 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade na-eji usoro ihe nkwụnye Vulkan ya na Mocktail na-emetụghị ihe nkwụnye Roblox. Akwadoghị Sober.
+    <value>RiShade na-eji usoro ihe nkwụnye Vulkan ya na Sober / Mocktail na-emetụghị ihe nkwụnye Roblox.
 
 Mee ka RiShade rụọ ọrụ?</value>
   </data>
@@ -10229,7 +10247,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>{0}e</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Na-agba ezigbo ihe nkwụnye ReShade na Sober na Mocktail site na Vulkan, ya na omimi sitere na usoro nsere Roblox.</value>
+    <value>Na-agba ezigbo ihe nkwụnye ReShade na Sober, Rosemary na Mocktail site na Vulkan, ya na omimi sitere na usoro nsere Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade na-ejikọ na usoro nsere Vulkan nke Roblox ma were ebe nchekwa omimi ya na onyonyo swapchain, ka mmetụta omimi rụọ ọrụ na-emetụghị ihe nkwụnye Roblox.</value>
@@ -10247,7 +10265,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>Mmetụta</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mmetụta akara na-agba n'usoro a họọrọ ha mgbe Sober ma ọ bụ Mocktail malitere ọzọ.</value>
+    <value>Mmetụta akara na-agba n'usoro a họọrọ ha mgbe Sober, Rosemary ma ọ bụ Mocktail malitere ọzọ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Mepee nchekwa ihe nkwụnye</value>
@@ -10268,7 +10286,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>ReShade na-arụ ọrụ na Sober na Mocktail. Gbanwee gburugburu ọrụ onye egwuregwu gaa n'otu n'ime ha.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade ma ọ bụ jiri Sober.</value>
+    <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Sober / Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Mkpali na kredit</value>
@@ -11382,5 +11400,170 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Olu {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Etinyeghị {0}. {1} nwere ike imepe Roblox oge a, {0} ka ga-abụ nke ndabara gị.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Jiri {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail amalitechaghị n'oge.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Usoro ikpeazụ emechara: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Etinyeghị oyi akwa Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ga-amalite na-enweghị mmetụta ndị ahụ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Edebere otu nnomi nke faịlụ mbụ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>esoghị na Roblox etinyere</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox anaghị ebu faịlụ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Etinyere {0} maka onye ọrụ a</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Etinyere {0} maka sistemụ dum</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Etinyere nnomi Sober ọzọ, a naghị eji ya.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Na-atụgharị okpokolo agba ọ bụla dịka mmegharị òké gị kacha ọhụrụ si dị tupu ị hụ ya, ya mere igwefoto na-azaghachi ngwa ngwa. Na-emegharị NVIDIA Reflex 2 maka kaadị eserese ọ bụla.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Gosi igbu oge nke igwefoto</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Na-egosi ogologo oge igwefoto na-ewe iji soro òké gị, na-enweghị Frame Warp na iji ya.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Tinye na menu Mmalite</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Ụzọ mkpirisi egwuregwu gị</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Egwuregwu dị na deskitọpụ gị na na menu Mmalite, gụnyere ndị a kpadoro site na Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Etinyela ụzọ mkpirisi maka {0} na menu Mmalite gị.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Ndị ọrụ</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Chọọ ndị ọrụ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Pịnye aha njirimara ma ọ bụ aha ngosi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Na-enyocha ihe nkesa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Ihe nkesa na-arụ ọrụ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Ihe nkesa juru</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Ihe nkesa mechiri</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Nleta: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oge egwuregwu</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Faịlụ: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Mkpụrụ edemede</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Ụdị</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Edochiri</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Debe nha onyonyo mbụ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Dochiekwa ụdị @2x na @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Faịlụ a chọrọ faịlụ {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} na-agbanwekwa faịlụ a ma na-akarị ụdị nke gị.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap na-amafe faịlụ a na mmalite n'ihi na Roblox ga-eleghara oyiri agbanwere anya ma ọ bụ jụ ya.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Ahụghị faịlụ Roblox. Malite Roblox otu ugboro site na Voidstrap, wee megharịa.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Nbanye ngwa ngwa</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Na ngwaọrụ ebe ị banyelarị na Roblox, mepee Quick Sign In na menu ma tinye koodu a, ma ọ bụ nyochaa foto ahụ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Na-eche ngwaọrụ gị ọzọ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Ahụrụ {0}. Kwado nbanye na ngwaọrụ gị ọzọ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>A kagburu nbanye na ngwaọrụ gị ọzọ.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ndekọ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Usoro m</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Enwebeghị ndekọ. Dekọọ na Roblox ma ọ bụ jiri clipper Voidstrap, vidiyo gị ga-apụta ebe a.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Bugharịa vidiyo ndị ahọpụtara na Recycle Bin? Vidiyo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>A na-eji vidiyo a eme ihe. Mechie mmemme na-eji ya wee nwaa ọzọ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Hichapụ nchịkọta {0}? Vidiyo ya na-anọ na kọmputa gị.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Ọdịnaya</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ụdị faịlụ a enweghị nlele.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Enweghị ike ibudata ụfọdụ ụdịdị, ya mere a na-egosi igbe n'ọnọdụ ha.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangul: {0:N0}</value>
   </data>
 </root>

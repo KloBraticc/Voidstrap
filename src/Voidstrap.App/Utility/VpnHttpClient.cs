@@ -8,6 +8,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
+using Voidstrap.Integrations;
 
 namespace Voidstrap.Utility;
 
@@ -99,7 +100,7 @@ public static class VpnHttpClient
                 Transport transport = GetTransport();
                 try
                 {
-                    HttpResponseMessage response = await transport.Invoker.SendAsync(current, cancellationToken).ConfigureAwait(false);
+                    HttpResponseMessage response = await SendOnceAsync(transport, current, cancellationToken).ConfigureAwait(false);
                     if (!retryable || attempt >= MaxResponseRetries || !IsTransient(response.StatusCode))
                         return response;
                     response.Dispose();
@@ -121,6 +122,58 @@ public static class VpnHttpClient
                 await Task.Delay(RetryDelaysMs[attempt], cancellationToken).ConfigureAwait(false);
             }
         }
+
+        private static async Task<HttpResponseMessage> SendOnceAsync(
+            Transport transport,
+            HttpRequestMessage request,
+            CancellationToken cancellationToken
+        )
+        {
+            if (transport.LoginInvoker is not { } invoker || !request.Headers.Contains(CookieHeader))
+                return await transport.Invoker.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            HttpResponseMessage response = await invoker.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            for (int hop = 0; hop < MaxRedirects && GetRedirect(request, response) is { } target; hop++)
+            {
+                HttpRequestMessage next = RequestSnapshot.Capture(request).Create();
+                next.RequestUri = target;
+                if (!SharesLogin(request.RequestUri!, target))
+                    next.Headers.Remove(CookieHeader);
+                response.Dispose();
+                request = next;
+                response = await invoker.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            }
+            return response;
+        }
+
+        private static Uri? GetRedirect(HttpRequestMessage request, HttpResponseMessage response)
+        {
+            if (
+                (request.Method != HttpMethod.Get && request.Method != HttpMethod.Head)
+                || response.StatusCode
+                    is not (
+                        HttpStatusCode.MovedPermanently
+                        or HttpStatusCode.Found
+                        or HttpStatusCode.SeeOther
+                        or HttpStatusCode.TemporaryRedirect
+                        or HttpStatusCode.PermanentRedirect
+                    )
+                || response.Headers.Location is not { } location
+                || request.RequestUri is not { } source
+            )
+                return null;
+            Uri target = location.IsAbsoluteUri ? location : new Uri(source, location);
+            return target.Scheme == Uri.UriSchemeHttps || (target.Scheme == Uri.UriSchemeHttp && source.Scheme == Uri.UriSchemeHttp)
+                ? target
+                : null;
+        }
+
+        private static bool SharesLogin(Uri source, Uri target) =>
+            Uri.Compare(source, target, UriComponents.SchemeAndServer, UriFormat.UriEscaped, StringComparison.OrdinalIgnoreCase) == 0
+            || (RobloxCookie.IsRobloxUrl(source) && RobloxCookie.IsRobloxUrl(target));
+
+        private const string CookieHeader = "Cookie";
+
+        private const int MaxRedirects = 10;
 
         private const int MaxResponseRetries = 2;
 
@@ -181,6 +234,19 @@ public static class VpnHttpClient
 
         private Transport CreateTransport(int version)
         {
+            SocketsHttpHandler handler = CreateHandler();
+            HttpMessageInvoker? login = null;
+            if (handler.AllowAutoRedirect)
+            {
+                SocketsHttpHandler direct = CreateHandler();
+                direct.AllowAutoRedirect = false;
+                login = new HttpMessageInvoker(direct, true);
+            }
+            return new Transport(version, new HttpMessageInvoker(handler, true), login);
+        }
+
+        private SocketsHttpHandler CreateHandler()
+        {
             SocketsHttpHandler handler = new()
             {
                 AutomaticDecompression = DecompressionMethods.All,
@@ -197,7 +263,7 @@ public static class VpnHttpClient
                 MaxConnectionsPerServer = 512,
             };
             _configure?.Invoke(handler);
-            return new Transport(version, new HttpMessageInvoker(handler, true));
+            return handler;
         }
 
         private static bool IsTransient(HttpStatusCode status)
@@ -236,12 +302,17 @@ public static class VpnHttpClient
         }
     }
 
-    private sealed class Transport(int version, HttpMessageInvoker invoker) : IDisposable
+    private sealed class Transport(int version, HttpMessageInvoker invoker, HttpMessageInvoker? loginInvoker) : IDisposable
     {
         public int Version { get; } = version;
         public HttpMessageInvoker Invoker { get; } = invoker;
+        public HttpMessageInvoker? LoginInvoker { get; } = loginInvoker;
 
-        public void Dispose() => Invoker.Dispose();
+        public void Dispose()
+        {
+            Invoker.Dispose();
+            LoginInvoker?.Dispose();
+        }
     }
 
     private sealed class RequestSnapshot

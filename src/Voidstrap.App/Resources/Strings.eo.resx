@@ -1445,7 +1445,7 @@ Dum ĝi estas ebligita, ĝi aŭtomate lanĉos Robloxpost fermo de Agordoj, kaj r
     <value>Ebligita</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Malebligita</value>
+    <value>Malŝaltita</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesio kaj agado</value>
@@ -1984,29 +1984,8 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Plej malnova</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Plej longaj vizitoj</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nomo, supreniranta</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nomo, descendanta</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Ĉiuj serviloj</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publiko</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privata</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervita</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ne registrita</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiu ligilon</value>
@@ -2016,12 +1995,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Neniuj vizitoj por montri.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Nekonata</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrolita: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ne eblis lanĉi Roblox.</value>
@@ -2911,8 +2884,17 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadra generacio V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Aldonas generitajn kadrojn inter realaj. Aldonas iom da enigo prokrasto. Paŭzas dum Roblox jam funkcias tiel rapide kiel via ekrano.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Pli glata movado kun iom da prokrasto. Senlima superas la Hz de via ekrano kaj uzas pli da GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Malŝaltita</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ŝaltita</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ŝaltita + Senlima</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Montru generitajn kadrojn</value>
@@ -2928,6 +2910,21 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Forto</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Milda</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Modera</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Forta</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Plena</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Malŝaltita</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simuli anstataŭe</value>
@@ -3222,6 +3219,24 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Plena rapideco dum Roblox estas fokusita, strolita dum vi estas klapeta.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Rulas Roblox per DirectX 12 tra Windows, sen ŝanĝi Roblox. La FPS dependas de via komputilo kaj povas esti pli malalta ol per DirectX 11, do provu ambaŭ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ĉi tiu komputilo ne povas ruli Roblox per DirectX 12. La grafika karto, ĝia pelilo aŭ ĉi tiu versio de Windows ne subtenas ĝin.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox kraŝis sub DirectX 12, do Voidstrap malŝaltis DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Via komputilo kraŝis aŭ perdis kurenton dum Roblox ruliĝis per DirectX 12, do Voidstrap malŝaltis DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox lanĉiĝis sen DirectX 12, ĉar VR aŭ alia agordo en ĉi tiu komputilo bezonas alian grafikan reĝimon.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Altnivela Generalo</value>
@@ -5139,6 +5154,9 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandoj estas en Hz. 0 dB estas neŭtrala, ĝis plus aŭ minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>En Linukso la ekvalizilo ŝanĝas kantojn el via biblioteko, sed ne Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Antaŭrigardo:</value>
@@ -9827,16 +9845,16 @@ Ekzemplo:
     <value>Malebligu kompostiston dum ludado</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Rulas RiShade Vulkan-postprilaborajn ombrumilojn, profundecajn efikojn kaj ĉielajn/veterajn antaŭagordojn en Mocktail sen tuŝi la ombrumilojn de Roblox.</value>
+    <value>Rulas RiShade Vulkan-postprilaborajn ombrumilojn, profundecajn efikojn kaj ĉielajn/veterajn antaŭagordojn en Sober / Mocktail sen tuŝi la ombrumilojn de Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-ombrumiloj (Mocktail)</value>
+    <value>RiShade-ombrumiloj</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-postprilaborado, profundecaj efikoj kaj ĉielaj/veteraj antaŭagordoj por Mocktail.</value>
+    <value>Vulkan-postprilaborado, profundecaj efikoj kaj ĉielaj/veteraj antaŭagordoj por Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober ne estas subtenata de la RiShade-etendaĵo. Ŝanĝu la ludantan rultempon al Mocktail por uzi RiShade-ombrumilojn.</value>
+    <value>Ŝanĝu la ludantan rultempon al Sober / Mocktail por uzi RiShade-ombrumilojn.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ĉielo kaj vetero</value>
@@ -9917,7 +9935,7 @@ Ekzemplo:
     <value>Aŭroro</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade uzas sian Vulkan-ombrumilan dukton en Mocktail sen tuŝi la ombrumilojn de Roblox. Sober ne estas subtenata.
+    <value>RiShade uzas sian Vulkan-ombrumilan dukton en Sober / Mocktail sen tuŝi la ombrumilojn de Roblox.
 
 Ŝalti RiShade?</value>
   </data>
@@ -10234,7 +10252,7 @@ Ekzemplo:
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Rulas verajn ReShade-ombrumilojn en Sober kaj Mocktail per Vulkan, kun profundo el la bildigaj paŝoj de Roblox.</value>
+    <value>Rulas verajn ReShade-ombrumilojn en Sober, Rosemary kaj Mocktail per Vulkan, kun profundo el la bildigaj paŝoj de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hokas en la Vulkan-bildigajn paŝojn de Roblox kaj prenas la profundan bufron kun la swapchain-bildoj, do profundaj efikoj funkcias sen tuŝi la ombrumilojn de Roblox.</value>
@@ -10252,7 +10270,7 @@ Ekzemplo:
     <value>Efikoj</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Markitaj efikoj ruliĝas laŭ la elekta ordo je la sekva lanĉo de Sober aŭ Mocktail.</value>
+    <value>Markitaj efikoj ruliĝas laŭ la elekta ordo je la sekva lanĉo de Sober, Rosemary aŭ Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Malfermi ombrumilan dosierujon</value>
@@ -10273,7 +10291,7 @@ Ekzemplo:
     <value>ReShade funkcias en Sober kaj Mocktail. Ŝanĝu la ludantan rultempon al unu el ili.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade estas ŝaltita, kaj RiShade kaj ReShade ne povas funkcii kune en Mocktail, do ReShade estas preterlasita. Malŝaltu RiShade aŭ uzu Sober.</value>
+    <value>RiShade estas ŝaltita, kaj RiShade kaj ReShade ne povas funkcii kune en Sober / Mocktail, do ReShade estas preterlasita. Malŝaltu RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiro kaj kreditoj</value>
@@ -11387,5 +11405,170 @@ Ekzemplo:
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Laŭteco {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ne estas instalita. {1} povas malfermi Roblox ĉi-foje, kaj {0} restas via defaŭlto.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Uzi {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ne finis la lanĉon ĝustatempe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Lasta finita paŝo: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>La Vulkan-tavolo {0} ne estas instalita.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox lanĉiĝos sen tiuj efektoj.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopio de la originala dosiero estas konservita.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ne estas parto de la instalita Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ne ŝargas dosierojn {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} estas instalita por ĉi tiu uzanto</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} estas instalita por la tuta sistemo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Alia kopio de Sober estas instalita kaj ne estas uzata.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Turnas ĉiun kadron laŭ via lasta musmovo tuj antaŭ ol vi vidas ĝin, do la kamerao reagas pli rapide. Rekreas NVIDIA Reflex 2 por ĉiu grafika karto.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Montru la prokraston de la kamerao</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Montras, kiom longe la kamerao bezonas por sekvi vian muson, sen kaj kun Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Aldoni al la Komenca menuo</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Viaj ludaj ŝparvojoj</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Ludoj sur via labortablo kaj en la Komenca menuo, inkluzive de tiuj alpinglitaj el Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Ŝparvojo por {0} aldoniĝis al via Komenca menuo.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Uzantoj</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Serĉi Roblox uzantojn</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Tajpu uzantnomon aŭ montratan nomon</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Kontrolas servilon</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Servilo funkcias</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Servilo plena</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Servilo fermita</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Vizitoj: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ludita tempo</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Dosieroj: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Tiparoj</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeloj</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Anstataŭigitaj</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Konservi la originan bildgrandon</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Anstataŭigi ankaŭ la versiojn @2x kaj @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ĉi tiu dosiero bezonas {0}-dosieron.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>La modifo {0} ankaŭ ŝanĝas ĉi tiun dosieron kaj superas vian version.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap preterlasas ĉi tiun dosieron ĉe lanĉo, ĉar Roblox ignorus aŭ rifuzus ŝanĝitan kopion.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>La dosieroj de Roblox ne troviĝis. Lanĉu Roblox unufoje per Voidstrap, poste aktualigu.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Rapida ensaluto</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Sur aparato, kie vi jam ensalutis al Roblox, malfermu Quick Sign In en la menuo kaj enigu ĉi tiun kodon, aŭ skanu la bildon.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Atendas vian alian aparaton</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Trovis {0}. Konfirmu la ensaluton sur via alia aparato.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>La ensaluto estis nuligita sur via alia aparato.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Registraĵoj</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mia ordo</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ankoraŭ neniuj registraĵoj. Registru en Roblox aŭ per la klipilo de Voidstrap kaj viaj videoj aperos ĉi tie.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Ĉu movi la elektitajn videojn al la Rubujo? Videoj: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ĉi tiu video estas uzata. Fermu la programon, kiu uzas ĝin, kaj provu denove.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ĉu forigi la kolekton {0}? Ĝiaj videoj restas en via komputilo.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Enhavo</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ĉi tiu dosiertipo ne havas antaŭrigardon.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Iuj formoj ne povis esti elŝutitaj, do anstataŭe montriĝas skatoloj.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trianguloj: {0:N0}</value>
   </data>
 </root>
