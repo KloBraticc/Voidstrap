@@ -952,9 +952,9 @@ public partial class Bootstrapper
             }
             App.State.Save();
         }
-        catch (Exception ex) when (ex is TimeoutException or OperationCanceledException)
+        catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "GitHub did not answer in time, the next launch looks for updates again");
+            App.Logger.WriteLine(LOG_IDENT, "The next launch looks for updates again: " + ex.Message);
         }
     }
 

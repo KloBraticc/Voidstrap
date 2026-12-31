@@ -2307,6 +2307,7 @@ public static class LaunchHandler
         if (!search.IsCompleted && Voidstrap.Utility.Platform.UsesLinuxHost)
             SetPortableLaunchStatus("Finding the closest server");
         string rewritten = await search.WaitAsync(cancellation);
+        cancellation.ThrowIfCancellationRequested();
         if (!string.Equals(rewritten, launchTarget, StringComparison.Ordinal))
             App.LaunchSettings.RobloxLaunchArgs = rewritten;
         return rewritten;
