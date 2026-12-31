@@ -38,21 +38,9 @@
         <Setter Property="FontSize" Value="12.5" />
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
       </Style>
-      <Style x:Key="EditorFieldBox" TargetType="TextBox">
-        <Setter Property="Height" Value="32" />
-        <Setter Property="Padding" Value="8,4" />
+      <Style x:Key="EditorFieldBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
         <Setter Property="FontSize" Value="12.5" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
-        <Setter Property="CaretBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-        <Setter Property="SelectionBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
-      </Style>
-      <Style x:Key="EditorFieldButton" TargetType="Button">
-        <Setter Property="MinHeight" Value="30" />
-        <Setter Property="Padding" Value="12,4" />
-        <Setter Property="VerticalAlignment" Value="Center" />
       </Style>
     </ResourceDictionary>
   </FrameworkElement.Resources>

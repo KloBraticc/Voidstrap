@@ -181,7 +181,6 @@ public partial class SessionOverlayLayoutEditor : Window
         _gameIcon = gameIcon;
         Resources[SidebarIconPickerDialog.IconFontResourceKey] = SidebarIconPickerDialog.FullIconFont;
         InitializeComponent();
-        KeystrokesStylePicker.Loaded += ConfigureKeystrokesStylePicker;
         NotificationSettings.Initialize(sendTestNotification);
         NotificationSettings.AppearanceChanged += NotificationSettings_AppearanceChanged;
         MusicSettings.Initialize();
@@ -270,19 +269,6 @@ public partial class SessionOverlayLayoutEditor : Window
         Closed += OnEditorClosed;
         PreviewKeyDown += OnEditorPreviewKeyDown;
         _presetPickerTimer.Tick += OnPresetPickerTick;
-    }
-
-    private void ConfigureKeystrokesStylePicker(object sender, RoutedEventArgs e)
-    {
-        if (sender is not ComboBox picker)
-            return;
-        picker.Loaded -= ConfigureKeystrokesStylePicker;
-        picker.ApplyTemplate();
-        if (picker.Template.FindName("Popup", picker) is not System.Windows.Controls.Primitives.Popup popup)
-            return;
-        Wpf.Ui.Controls.ComboBoxDropDown.SetIsEnabled(popup, false);
-        popup.CustomPopupPlacementCallback = null;
-        popup.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
     }
 
     private Border WrapStageElement(OverlayStudioLayer layer, UIElement child)

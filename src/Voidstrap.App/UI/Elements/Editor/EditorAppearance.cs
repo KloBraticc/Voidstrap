@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using ICSharpCode.AvalonEdit;
@@ -223,14 +222,6 @@ internal sealed class EditorSettingsWindow : WpfUiWindow
         ExtendsContentIntoTitleBar = true;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         VisualStudioTheme.Apply(this);
-
-        Style fieldStyle = new(typeof(TextBox));
-        fieldStyle.Setters.Add(new Setter(Control.BackgroundProperty, new DynamicResourceExtension("ControlFillColorDefaultBrush")));
-        fieldStyle.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("TextFillColorPrimaryBrush")));
-        fieldStyle.Setters.Add(new Setter(Control.BorderBrushProperty, new DynamicResourceExtension("ControlStrokeColorDefaultBrush")));
-        fieldStyle.Setters.Add(new Setter(TextBoxBase.CaretBrushProperty, new DynamicResourceExtension("TextFillColorPrimaryBrush")));
-        fieldStyle.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(9, 5, 9, 5)));
-        Resources.Add(typeof(TextBox), fieldStyle);
     }
 
     private void FinishWindow(double imageOpacity, Action<double> setImageOpacity)
