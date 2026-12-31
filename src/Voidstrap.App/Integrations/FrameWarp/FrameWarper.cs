@@ -65,7 +65,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public FrameWarper(ID3D11Device device, ID3D11DeviceContext context)
         {
-            _motion = new MotionEstimator(device, context, false) { Faint = true };
+            _motion = new MotionEstimator(device, context) { Faint = true };
             _gpu = _motion.Gpu;
             _camera = new CameraMotion(_motion);
             _matte = new FrameMatte(_gpu);

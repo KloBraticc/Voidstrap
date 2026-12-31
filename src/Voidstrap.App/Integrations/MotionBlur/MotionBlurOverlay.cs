@@ -50,7 +50,7 @@ namespace Voidstrap.Integrations.MotionBlur
             try
             {
                 CreatePipeline();
-                _motion = new MotionEstimator(device, context, false);
+                _motion = new MotionEstimator(device, context);
                 _motion.Resize(_width, _height, WorkPixels);
             }
             catch

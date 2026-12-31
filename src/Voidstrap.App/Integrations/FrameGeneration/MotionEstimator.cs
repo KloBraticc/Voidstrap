@@ -14,13 +14,13 @@ namespace Voidstrap.Integrations.FrameGeneration
         private readonly ID3D11ComputeShader _flowShader;
         private readonly ID3D11ComputeShader _smoothShader;
         private readonly ID3D11ComputeShader _courseShader;
-        private readonly Direction[] _directions;
+        private readonly Direction _direction = new();
         private readonly GpuImage[][] _luma = [[], []];
         private GpuImage[] _spare = [];
         private int _current;
         private int _frames;
 
-        public MotionEstimator(ID3D11Device device, ID3D11DeviceContext context, bool forward)
+        public MotionEstimator(ID3D11Device device, ID3D11DeviceContext context)
         {
             Gpu = new MotionGpu(device, context);
             try
@@ -37,18 +37,15 @@ namespace Voidstrap.Integrations.FrameGeneration
                 Gpu.Dispose();
                 throw;
             }
-            _directions = forward ? [new Direction(), new Direction()] : [new Direction()];
         }
 
         public MotionGpu Gpu { get; }
 
         public bool Faint { get; init; }
 
-        public GpuImage Backward => _directions[0].Result!;
+        public GpuImage Backward => _direction.Result!;
 
-        public GpuImage PreviousBackward => _directions[0].Previous!;
-
-        public GpuImage Forward => _directions[1].Result!;
+        public GpuImage PreviousBackward => _direction.Previous!;
 
         public GpuImage PreviousLuma => _luma[_current ^ 1][0];
 
@@ -67,15 +64,12 @@ namespace Voidstrap.Integrations.FrameGeneration
             Gpu.Work = new Vector4((float)(width / scale), (float)(height / scale), (float)(scale / width), (float)(scale / height));
             int w = (int)Math.Ceiling(width / scale - 0.01), h = (int)Math.Ceiling(height / scale - 0.01);
             int levels = Math.Clamp((int)Math.Log2(Math.Min(w, h) / 32.0) + 1, 1, 5);
-            foreach (Direction direction in _directions)
-            {
-                direction.Levels = new GpuImage[levels];
-                direction.Result = CreateFlow(w, h);
-                direction.Previous = CreateFlow(w, h);
-                direction.Course = CreateFlow(w, h);
-                direction.OldCourse = CreateFlow(w, h);
-                direction.Steered = false;
-            }
+            _direction.Levels = new GpuImage[levels];
+            _direction.Result = CreateFlow(w, h);
+            _direction.Previous = CreateFlow(w, h);
+            _direction.Course = CreateFlow(w, h);
+            _direction.OldCourse = CreateFlow(w, h);
+            _direction.Steered = false;
             _luma[0] = new GpuImage[levels];
             _luma[1] = new GpuImage[levels];
             _spare = new GpuImage[levels];
@@ -84,8 +78,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 _luma[0][l] = new GpuImage(Gpu.Device, w, h, Format.R8_UNorm);
                 _luma[1][l] = new GpuImage(Gpu.Device, w, h, Format.R8_UNorm);
                 _spare[l] = CreateFlow(w, h);
-                foreach (Direction direction in _directions)
-                    direction.Levels[l] = CreateFlow(w, h);
+                _direction.Levels[l] = CreateFlow(w, h);
                 w = (w + 1) / 2;
                 h = (h + 1) / 2;
             }
@@ -114,10 +107,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 Gpu.Run(_downShader, luma[l], null, 8, luma[l - 1].Read);
             }
             if (HasFlow)
-            {
-                for (int d = 0; d < _directions.Length; d++)
-                    Estimate(_directions[d], _luma[_current ^ d], _luma[_current ^ d ^ 1], foreseen, d == 0 ? turn : turn * new Vector4(-1, -1, -1, 1));
-            }
+                Estimate(_direction, luma, _luma[_current ^ 1], foreseen, turn);
             Gpu.EndCompute();
             return HasFlow;
         }
@@ -162,8 +152,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         {
             foreach (GpuImage? image in _luma[0].Concat(_luma[1]).Concat(_spare))
                 image?.Dispose();
-            foreach (Direction direction in _directions)
-                direction.Release();
+            _direction.Release();
             _luma[0] = [];
             _luma[1] = [];
             _spare = [];
