@@ -396,12 +396,16 @@ public static partial class McpTools
         );
     }
 
+    private static readonly string[] PrivateFolders = ["WebView", "WebView2", "SpotifyWebView", "ModWeb"];
+
     private static bool IsPrivatePath(string full)
     {
         string backups = Path.GetFullPath(Paths.AccountBackups);
         return full.StartsWith(Path.TrimEndingDirectorySeparator(backups), StringComparison.OrdinalIgnoreCase)
             || Path.GetExtension(full).Equals(".dat", StringComparison.OrdinalIgnoreCase)
-            || Path.GetFileName(full).Contains("cookie", StringComparison.OrdinalIgnoreCase);
+            || Path.GetFileName(full).Contains("cookie", StringComparison.OrdinalIgnoreCase)
+            || Path.GetFileName(full).Contains("token", StringComparison.OrdinalIgnoreCase)
+            || full.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(part => PrivateFolders.Contains(part, StringComparer.OrdinalIgnoreCase));
     }
 
     private static McpToolResult ListVoidstrapFolder(string root, string folder)
