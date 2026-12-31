@@ -9,6 +9,7 @@ namespace Voidstrap.Utility
         private const int BatchCount = 48;
         private const int BatchChars = 4000;
         private const int NumberVariants = 3;
+        private const int GatherMilliseconds = 40;
         private const int PauseMilliseconds = 30000;
 
         private static readonly string UserFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -298,6 +299,8 @@ namespace Voidstrap.Utility
             {
                 while (!_queue.IsEmpty)
                 {
+                    await Task.Delay(GatherMilliseconds).ConfigureAwait(false);
+
                     var byLang = new Dictionary<string, List<string>>();
                     int taken = 0;
                     while (taken < BatchCount * 6 && _queue.TryDequeue(out var item))
@@ -314,20 +317,12 @@ namespace Voidstrap.Utility
                     foreach (string lang in byLang.Keys)
                         EnsureCommunityLoaded(lang);
 
-                    var jobs = new List<Task<bool>>();
+                    var jobs = new List<Task>();
                     foreach (var kv in byLang)
                         foreach (var chunk in Chunk(kv.Value))
                             jobs.Add(TranslateChunkAsync(chunk, kv.Key));
 
-                    bool any = false;
-                    foreach (bool changed in await Task.WhenAll(jobs).ConfigureAwait(false))
-                        any |= changed;
-
-                    if (any)
-                    {
-                        QueueSave();
-                        Voidstrap.UI.LiveLanguageRefresher.TranslateOpenWindows();
-                    }
+                    await Task.WhenAll(jobs).ConfigureAwait(false);
                 }
             }
             catch (Exception ex)
@@ -363,7 +358,7 @@ namespace Voidstrap.Utility
                 yield return current;
         }
 
-        private static async Task<bool> TranslateChunkAsync(List<string> texts, string lang)
+        private static async Task TranslateChunkAsync(List<string> texts, string lang)
         {
             var bucket = _cache.GetOrAdd(lang, _ => new ConcurrentDictionary<string, string>());
             var need = texts.Where(t => !bucket.ContainsKey(t)).Distinct().ToList();
@@ -399,8 +394,8 @@ namespace Voidstrap.Utility
 
             if (stored)
                 QueueSave();
-
-            return any;
+            if (any)
+                LiveLanguageRefresher.TranslateOpenWindows();
         }
 
         private static long _pausedUntilTicks;
