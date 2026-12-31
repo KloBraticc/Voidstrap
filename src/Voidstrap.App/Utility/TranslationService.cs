@@ -8,6 +8,7 @@ namespace Voidstrap.Utility
     {
         private const int BatchCount = 48;
         private const int BatchChars = 4000;
+        private const int NumberVariants = 3;
         private const int PauseMilliseconds = 30000;
 
         private static readonly string UserFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -20,6 +21,7 @@ namespace Voidstrap.Utility
         private static ConcurrentDictionary<string, ConcurrentDictionary<string, string>> _cache = new();
         private static readonly ConcurrentDictionary<string, string> _sources = new();
         private static readonly ConcurrentDictionary<string, byte> _pending = new();
+        private static readonly ConcurrentDictionary<string, HashSet<string>> _variants = new();
         private static readonly ConcurrentQueue<(string Text, string TargetLang)> _queue = new();
         private static readonly SemaphoreSlim _net = new SemaphoreSlim(6, 6);
 
@@ -77,13 +79,59 @@ namespace Voidstrap.Utility
         public static bool TryGetCached(string text, string targetLanguage, out string translated)
         {
             EnsureCacheLoaded();
-            if (_cache.TryGetValue(NormalizeLang(targetLanguage), out var bucket) && bucket.TryGetValue(text, out string? cached))
+            string? known = Find(NormalizeLang(targetLanguage), text);
+            translated = known ?? text;
+            return known != null;
+        }
+
+        private static string? Find(string lang, string text)
+        {
+            if (!_cache.TryGetValue(lang, out var bucket))
+                return null;
+            if (bucket.TryGetValue(text, out string? known))
+                return known;
+            string shared = HideNumbers(text, out List<string> numbers);
+            return numbers.Count > 0 && bucket.TryGetValue(shared, out known) ? ShowNumbers(known, numbers) : null;
+        }
+
+        [GeneratedRegex(@"[0-9]+(?:[.,:][0-9]+)*")]
+        private static partial Regex NumberRegex { get; }
+
+        private static string HideNumbers(string text, out List<string> numbers)
+        {
+            List<string> found = [];
+            numbers = found;
+            if (text.Contains('{'))
+                return text;
+            return NumberRegex.Replace(
+                text,
+                match =>
+                {
+                    found.Add(match.Value);
+                    return $"{{{found.Count - 1}}}";
+                }
+            );
+        }
+
+        private static string ShowNumbers(string text, List<string> numbers)
+        {
+            for (int i = 0; i < numbers.Count; i++)
+                text = text.Replace($"{{{i}}}", numbers[i], StringComparison.Ordinal);
+            return text;
+        }
+
+        private static string ChooseRequest(string lang, string text)
+        {
+            string shared = HideNumbers(text, out List<string> numbers);
+            if (numbers.Count == 0)
+                return text;
+            HashSet<string> variants = _variants.GetOrAdd(Key(lang, shared), _ => []);
+            lock (variants)
             {
-                translated = cached;
-                return true;
+                if (variants.Count < NumberVariants)
+                    variants.Add(text);
+                return variants.Contains(text) ? text : shared;
             }
-            translated = text;
-            return false;
         }
 
         public static string Translate(string text, string targetLanguage)
@@ -100,13 +148,13 @@ namespace Voidstrap.Utility
                 Initialize();
             EnsureCacheLoaded();
 
-            var bucket = _cache.GetOrAdd(targetLanguage, _ => new ConcurrentDictionary<string, string>());
-            if (bucket.TryGetValue(text, out string? cached))
-                return cached;
+            if (Find(targetLanguage, text) is { } known)
+                return known;
 
-            if (_pending.TryAdd(Key(targetLanguage, text), 0))
+            string request = ChooseRequest(targetLanguage, text);
+            if (_pending.TryAdd(Key(targetLanguage, request), 0))
             {
-                _queue.Enqueue((text, targetLanguage));
+                _queue.Enqueue((request, targetLanguage));
                 StartProcessor();
             }
 
@@ -121,7 +169,19 @@ namespace Voidstrap.Utility
                 return false;
             }
             EnsureCacheLoaded();
-            return _sources.TryGetValue(Key(NormalizeLang(targetLanguage), text), out original!);
+            string lang = NormalizeLang(targetLanguage);
+            if (_sources.TryGetValue(Key(lang, text), out string? source))
+            {
+                original = source;
+                return true;
+            }
+            string shared = HideNumbers(text, out List<string> numbers);
+            if (numbers.Count == 0 || !_sources.TryGetValue(Key(lang, shared), out source))
+            {
+                return false;
+            }
+            original = ShowNumbers(source, numbers);
+            return true;
         }
 
         private static string Store(string lang, ConcurrentDictionary<string, string> bucket, string source, string translated)
