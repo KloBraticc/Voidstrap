@@ -11,7 +11,9 @@ public static partial class VoidstrapMatchmaker
 
     private const int MaxLearnedPerSession = 40;
 
-    private static readonly TimeSpan SettleTime = TimeSpan.FromMilliseconds(150);
+    private static readonly TimeSpan SettleTime = TimeSpan.FromMilliseconds(40);
+
+    private static readonly TimeSpan PlayerCountWait = TimeSpan.FromMilliseconds(100);
 
     private static readonly TimeSpan LaunchLimit = TimeSpan.FromSeconds(5);
 
@@ -52,34 +54,26 @@ public static partial class VoidstrapMatchmaker
     {
         private readonly ConcurrentQueue<MatchmakerCandidate> _found = new();
 
-        private readonly TaskCompletionSource _finished = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private readonly TaskCompletionSource<bool> _finished = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        private int _running;
-
-        public Task Finished => _finished.Task;
+        public Task<bool> Finished => _finished.Task;
 
         public List<MatchmakerCandidate> Found => [.. _found];
 
-        public void Add(MatchmakerCandidate server)
+        public void Add(IEnumerable<MatchmakerCandidate> servers, bool tested)
         {
-            server.MeetsGoal = goal.IsMetBy(server);
-            _found.Enqueue(server);
-            if (server.MeetsGoal)
-                _finished.TrySetResult();
+            bool met = false;
+            foreach (MatchmakerCandidate server in servers)
+            {
+                server.MeetsGoal = goal.IsMetBy(server);
+                met |= server.MeetsGoal;
+                _found.Enqueue(server);
+            }
+            if (met)
+                _finished.TrySetResult(tested);
         }
 
         public bool IsGoodEnough(TimeSpan waited) => _found.Any(server => goal.IsNearlyMetBy(server, waited));
-
-        public void Begin() => Interlocked.Increment(ref _running);
-
-        public void End() => Interlocked.Decrement(ref _running);
-
-        public async Task SettleAsync(CancellationToken token)
-        {
-            Stopwatch waited = Stopwatch.StartNew();
-            while (Volatile.Read(ref _running) > 0 && waited.Elapsed < SettleTime)
-                await Task.Delay(10, token).ConfigureAwait(false);
-        }
     }
 
     private static async Task<MatchmakerCandidate?> PickBestCoreAsync(
@@ -137,7 +131,8 @@ public static partial class VoidstrapMatchmaker
                 limit.Token.ThrowIfCancellationRequested();
                 await Task.WhenAny(progress.Finished, probing, Task.Delay(RecheckTime, limit.Token)).ConfigureAwait(false);
             }
-            await progress.SettleAsync(limit.Token).ConfigureAwait(false);
+            if (progress.Finished.IsCompleted && await progress.Finished.ConfigureAwait(false))
+                await Task.Delay(SettleTime, limit.Token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (!token.IsCancellationRequested) { }
         finally
@@ -210,6 +205,8 @@ public static partial class VoidstrapMatchmaker
             }
         );
 
+        private readonly Channel<ServerListItem[]> _known = Channel.CreateUnbounded<ServerListItem[]>();
+
         private volatile Func<string, bool>? _isGoodPlace;
 
         public Func<string, bool> IsGoodPlace
@@ -221,7 +218,9 @@ public static partial class VoidstrapMatchmaker
 
         public int KnownAtStart { get; private set; }
 
-        public IAsyncEnumerable<(ServerListItem Server, double Order)> TakeAllAsync(CancellationToken token) => _waiting.Reader.ReadAllAsync(token);
+        public IAsyncEnumerable<(ServerListItem Server, double Order)> TakeUnknownAsync(CancellationToken token) => _waiting.Reader.ReadAllAsync(token);
+
+        public IAsyncEnumerable<ServerListItem[]> TakeKnownAsync(CancellationToken token) => _known.Reader.ReadAllAsync(token);
 
         public async Task FillAsync(string cookie, Task<ServerListItem?>? askingRoblox, CancellationToken token)
         {
@@ -230,7 +229,7 @@ public static partial class VoidstrapMatchmaker
             {
                 if (askingRoblox != null && await askingRoblox.ConfigureAwait(false) is { } pick)
                 {
-                    await Task.WhenAny(_firstPage.Task, listing, Task.Delay(SettleTime, token)).ConfigureAwait(false);
+                    await Task.WhenAny(_firstPage.Task, listing, Task.Delay(PlayerCountWait, token)).ConfigureAwait(false);
                     Add([_listed.GetValueOrDefault(pick.JobId, pick)]);
                 }
                 await listing.ConfigureAwait(false);
@@ -238,6 +237,7 @@ public static partial class VoidstrapMatchmaker
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             finally
             {
+                _known.Writer.TryComplete();
                 _waiting.Writer.TryComplete();
             }
         }
@@ -259,16 +259,15 @@ public static partial class VoidstrapMatchmaker
             Add(page);
         }
 
-        private void Add(IEnumerable<ServerListItem> servers)
+        private void Add(List<ServerListItem> servers)
         {
-            foreach (ServerListItem server in servers)
-            {
-                if (_skipped.Contains(server.JobId))
-                    continue;
-                bool known = KnownServers.TryGet(placeId, server.JobId, out _, out _);
-                double penalty = server.MaxPlayers > 0 ? PopulationPenaltyMs(server.Playing, server.MaxPlayers, preferEmpty) : 0.0;
-                _waiting.Writer.TryWrite((server, known ? penalty - 10000.0 : penalty));
-            }
+            ILookup<bool, ServerListItem> usable = servers
+                .Where(server => !_skipped.Contains(server.JobId))
+                .ToLookup(server => KnownServers.TryGet(placeId, server.JobId, out _, out _));
+            if (usable.Contains(true))
+                _known.Writer.TryWrite([.. usable[true]]);
+            foreach (ServerListItem server in usable[false])
+                _waiting.Writer.TryWrite((server, server.MaxPlayers > 0 ? PopulationPenaltyMs(server.Playing, server.MaxPlayers, preferEmpty) : 0.0));
         }
     }
 
@@ -289,38 +288,34 @@ public static partial class VoidstrapMatchmaker
 
         async Task WorkAsync()
         {
-            await foreach ((ServerListItem server, _) in queue.TakeAllAsync(stop.Token).ConfigureAwait(false))
+            await foreach ((ServerListItem server, _) in queue.TakeUnknownAsync(stop.Token).ConfigureAwait(false))
             {
-                if (progress.Finished.IsCompleted)
+                if (progress.Finished.IsCompleted || Interlocked.Decrement(ref budget) < 0)
                     return;
-                progress.Begin();
-                try
+                await priming.WaitAsync(stop.Token).ConfigureAwait(false);
+                if (await ResolveServerAsync(placeId, server.JobId, cookie, rateLimitVersion, stop.Token).ConfigureAwait(false) is not { } address)
                 {
-                    if (!KnownServers.TryGet(placeId, server.JobId, out _, out _))
-                    {
-                        if (Interlocked.Decrement(ref budget) < 0)
-                            return;
-                        await priming.WaitAsync(stop.Token).ConfigureAwait(false);
-                    }
-                    if (await ResolveServerAsync(placeId, server.JobId, cookie, rateLimitVersion, stop.Token).ConfigureAwait(false) is not { } address)
-                    {
-                        if (JoinProbesPaused(rateLimitVersion) || Volatile.Read(ref _joinFailuresInARow) >= MaxJoinFailuresInARow)
-                            stop.Cancel();
-                        continue;
-                    }
-                    if (DescribeServer(server, address.Ip, address.Port, geo, preferEmpty) is { } candidate)
-                        progress.Add(candidate);
+                    if (JoinProbesPaused(rateLimitVersion) || Volatile.Read(ref _joinFailuresInARow) >= MaxJoinFailuresInARow)
+                        stop.Cancel();
+                    continue;
                 }
-                finally
-                {
-                    progress.End();
-                }
+                if (DescribeServer(server, address.Ip, address.Port, geo, preferEmpty) is { } candidate)
+                    progress.Add([candidate], tested: true);
             }
         }
 
+        async Task AddKnownAsync()
+        {
+            await foreach (ServerListItem[] servers in queue.TakeKnownAsync(token).ConfigureAwait(false))
+                progress.Add(servers.Select(DescribeKnown).OfType<MatchmakerCandidate>(), tested: false);
+        }
+
+        MatchmakerCandidate? DescribeKnown(ServerListItem server) =>
+            KnownServers.TryGet(placeId, server.JobId, out string ip, out int port) ? DescribeServer(server, ip, port, geo, preferEmpty) : null;
+
         try
         {
-            await Task.WhenAll(Enumerable.Range(0, ProbeConcurrency).Select(_ => Task.Run(WorkAsync, stop.Token))).ConfigureAwait(false);
+            await Task.WhenAll([AddKnownAsync(), .. Enumerable.Range(0, ProbeConcurrency).Select(_ => Task.Run(WorkAsync, stop.Token))]).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
     }

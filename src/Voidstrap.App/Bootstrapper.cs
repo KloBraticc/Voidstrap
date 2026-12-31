@@ -981,7 +981,8 @@ public partial class Bootstrapper
         if (!Voidstrap.Utility.Connectivity.IsNetworkAvailable)
             return false;
         await Task.WhenAny(versionInfo, Task.Delay(VersionAnswerGrace, _cancelTokenSource.Token)).ConfigureAwait(false);
-        return versionInfo.IsCompletedSuccessfully || await Voidstrap.Utility.Connectivity.IsOnlineAsync(_cancelTokenSource.Token);
+        return (versionInfo.IsCompletedSuccessfully && Deployment.Answered)
+            || await Voidstrap.Utility.Connectivity.IsOnlineAsync(_cancelTokenSource.Token);
     }
 
     private const int ConnectAttempts = 3;

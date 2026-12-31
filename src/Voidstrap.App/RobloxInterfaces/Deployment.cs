@@ -47,6 +47,8 @@ public static class Deployment
 
     public static string BaseUrl { get; private set; }
 
+    public static bool Answered { get; private set; }
+
     private static string? _preferredBaseUrl;
 
     public static string PreferredBaseUrl
@@ -158,6 +160,7 @@ public static class Deployment
         try
         {
             ClientVersion clientVersion = await FetchVersionAsync(channel, binaryType, cancellationToken);
+            Answered = true;
             CacheVersion(cacheKey, clientVersion);
             resolvedChannel?.Invoke(channel);
             return clientVersion;
@@ -168,6 +171,7 @@ public static class Deployment
                 "Deployment::GetInfo",
                 "Roblox deployment services could not be reached (" + ex.Message + "), using the last known version " + known.VersionGuid
             );
+            Answered = false;
             ClientVersionCache[cacheKey] = (known, Stopwatch.GetTimestamp());
             resolvedChannel?.Invoke(channel);
             return known;
