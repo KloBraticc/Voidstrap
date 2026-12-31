@@ -6210,6 +6210,12 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Kesilen klip saklandy</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tutawaçlary ýa-da aralygy süýşüriň, deslapky görnüş üçin basyň, kiçi ädimler üçin ok düwmelerini ulanyň</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Saýlanan uzynlyk</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

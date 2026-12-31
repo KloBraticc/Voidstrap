@@ -6204,6 +6204,12 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>קליפ קצוץ נשמר</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>גררו את הידיות או את הטווח, לחצו לתצוגה מקדימה, והשתמשו במקשי החיצים לכוונון עדין</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>האורך שנבחר</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

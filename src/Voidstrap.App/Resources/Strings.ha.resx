@@ -6204,6 +6204,12 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>An gyara shirin da aka gyara</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Ja maƙallan ko zangon, danna don dubawa, yi amfani da maɓallan kibiya don ƙananan matakai</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Tsawon da aka zaɓa</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

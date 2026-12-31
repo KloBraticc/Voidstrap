@@ -6204,6 +6204,12 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Sekotwana se khaotsoeng se bolokiloe</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Hula litšoaro kapa karolo, tobetsa ho sheba esale pele, sebelisa likonopo tsa metsu bakeng sa mehato e menyane</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Bolelele bo khethiloeng</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

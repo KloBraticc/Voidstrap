@@ -6204,6 +6204,12 @@ Voidstrap ko le kọ si folda tabili.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Agekuru gige ti o ti fipamọ</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Fa àwọn ìmú tàbí ààlà náà, tẹ láti rí àwòtẹ́lẹ̀, lo àwọn bọ́tìnì ọfà fún ìgbésẹ̀ kékeré</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Gígùn tí a yàn</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

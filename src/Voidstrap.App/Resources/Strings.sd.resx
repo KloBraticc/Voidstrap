@@ -6210,6 +6210,12 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>تراشيل ڪلپ محفوظ ڪيو ويو</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>هينڊل يا حد کي ڇڪيو، ڏيکاءُ لاءِ ڪلڪ ڪريو، ننڍن قدمن لاءِ تير واريون ڪيز استعمال ڪريو</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>چونڊيل ڊيگهه</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>آر اي سي</value>
   </data>

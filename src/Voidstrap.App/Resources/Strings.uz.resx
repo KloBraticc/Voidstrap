@@ -6210,6 +6210,12 @@ xatosi: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Kesilgan klip saqlandi</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tutqichlarni yoki oraliqni suring, oldindan ko‘rish uchun bosing, kichik qadamlar uchun strelka tugmalaridan foydalaning</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Tanlangan uzunlik</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

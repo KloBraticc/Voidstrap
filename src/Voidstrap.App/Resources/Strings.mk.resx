@@ -6210,6 +6210,12 @@ Voidstrap не можеше да запише во папката на рабо�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Исечениот клип е зачуван</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Повлечете ги рачките или опсегот, кликнете за преглед, користете ги стрелките за фини чекори</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Избрана должина</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

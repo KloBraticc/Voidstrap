@@ -6423,6 +6423,12 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>บันทึกคลิปที่ตัดแต่งแล้ว</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ลากที่จับหรือช่วง คลิกเพื่อดูตัวอย่าง ใช้ปุ่มลูกศรเพื่อปรับอย่างละเอียด</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ความยาวที่เลือก</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>บันทึก</value>
   </data>

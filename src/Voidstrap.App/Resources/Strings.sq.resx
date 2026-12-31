@@ -6210,6 +6210,12 @@ Voidstrap nuk mund të shkruante në dosjen e desktopit.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Klipi i prerë u ruajt</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tërhiqni dorezat ose intervalin, klikoni për parapamje, përdorni tastet me shigjeta për hapa të vegjël</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Gjatësia e zgjedhur</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

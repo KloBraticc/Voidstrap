@@ -6210,6 +6210,12 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ບັນທຶກຄລິບຕັດແລ້ວ</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ລາກດ້າມຈັບ ຫຼື ຊ່ວງ, ຄລິກເພື່ອເບິ່ງຕົວຢ່າງ, ໃຊ້ປຸ່ມລູກສອນເພື່ອປັບລະອຽດ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ຄວາມຍາວທີ່ເລືອກ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

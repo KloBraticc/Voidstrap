@@ -6210,6 +6210,12 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ଟ୍ରିମଡ୍ କ୍ଲିପ୍ ସେଭ୍ ହୋଇଛି |</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ହ୍ୟାଣ୍ଡେଲ୍ କିମ୍ବା ପରିସରକୁ ଟାଣନ୍ତୁ, ପ୍ରିଭ୍ୟୁ ପାଇଁ କ୍ଲିକ୍ କରନ୍ତୁ, ଛୋଟ ପଦକ୍ଷେପ ପାଇଁ ତୀର କୀ ବ୍ୟବହାର କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ଚୟନିତ ଲମ୍ବ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

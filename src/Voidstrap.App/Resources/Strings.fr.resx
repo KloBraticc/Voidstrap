@@ -6356,6 +6356,12 @@ Erreur : {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Clip rogné enregistré</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Faites glisser les poignées ou la plage, cliquez pour un aperçu, utilisez les flèches pour affiner</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Durée sélectionnée</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ENR</value>
   </data>

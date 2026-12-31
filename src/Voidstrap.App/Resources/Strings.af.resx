@@ -6210,6 +6210,12 @@ Fout: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Afgesnyde snit is gestoor</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Sleep die handvatsels of die reeks, klik vir 'n voorskou, gebruik die pyltjiesleutels vir klein stappe</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Gekose lengte</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

@@ -6204,6 +6204,12 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Chekwaa obere mkpachị ewepụchara</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Dọrọ aka njide ma ọ bụ oke ahụ, pịa ka ị hụ nlele, jiri igodo akụ mee obere nzọụkwụ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Ogologo ahọpụtara</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

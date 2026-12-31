@@ -6210,6 +6210,12 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>කැපූ පසුරු සුරකින ලදී</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>හැඬල හෝ පරාසය අදින්න, පෙරදසුනට ක්ලික් කරන්න, කුඩා පියවර සඳහා ඊතල යතුරු භාවිත කරන්න</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>තෝරාගත් දිග</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

@@ -6426,6 +6426,12 @@ Hata: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Kırpılan klip kaydedildi</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tutamaçları veya aralığı sürükleyin, önizlemek için tıklayın, ince ayar için ok tuşlarını kullanın</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Seçilen süre</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>KAYIT</value>
   </data>

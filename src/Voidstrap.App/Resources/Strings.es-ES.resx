@@ -6420,6 +6420,12 @@ Error: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Clip recortado guardado</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Arrastra los controles o el intervalo, haz clic para previsualizar y usa las flechas para ajustes finos</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Duración seleccionada</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>GRAB</value>
   </data>

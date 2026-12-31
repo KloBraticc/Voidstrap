@@ -6210,6 +6210,12 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ट्रिम केलेली क्लिप जतन केली</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>हँडल किंवा श्रेणी ड्रॅग करा, पूर्वावलोकनासाठी क्लिक करा, बारीक बदलांसाठी बाण की वापरा</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>निवडलेली लांबी</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>आरईसी</value>
   </data>

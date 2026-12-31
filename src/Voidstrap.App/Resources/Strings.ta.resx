@@ -6210,6 +6210,12 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>டிரிம் செய்யப்பட்ட கிளிப் சேமிக்கப்பட்டது</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>கைப்பிடிகளை அல்லது வரம்பை இழுக்கவும், முன்னோட்டத்திற்குக் கிளிக் செய்யவும், நுண்ணிய மாற்றங்களுக்கு அம்பு விசைகளைப் பயன்படுத்தவும்</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>தேர்ந்தெடுத்த நீளம்</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

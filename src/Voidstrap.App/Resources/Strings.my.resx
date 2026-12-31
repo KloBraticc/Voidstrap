@@ -6210,6 +6210,12 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ဖြတ်တောက်ထားသောအပိုင်းကို သိမ်းဆည်းပြီးပါပြီ။</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>လက်ကိုင်များ သို့မဟုတ် အပိုင်းအခြားကို ဆွဲပါ၊ အစမ်းကြည့်ရန် နှိပ်ပါ၊ အနည်းငယ်စီ ချိန်ရန် မြှားခလုတ်များကို သုံးပါ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ရွေးထားသော အရှည်</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

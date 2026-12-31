@@ -6432,6 +6432,12 @@ Hiba: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Megvágott klip mentve</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Húzd a fogantyúkat vagy a tartományt, kattints az előnézethez, a nyílbillentyűkkel finoman állíthatsz</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Kijelölt hossz</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>FELV</value>
   </data>

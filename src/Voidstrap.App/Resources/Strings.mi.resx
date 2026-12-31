@@ -6209,6 +6209,12 @@ Hapa: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Kua tiakina te topenga kuti</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tōia ngā kakau, te awhe rānei, pāwhiria hei arokite, whakamahia ngā pātuhi pere mō ngā hipanga iti</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Te roa kua tīpakohia</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

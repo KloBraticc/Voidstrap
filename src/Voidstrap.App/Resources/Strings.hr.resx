@@ -6429,6 +6429,12 @@ Pogreška: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Izrezani isječak spremljen</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Povuci ručke ili raspon, klikni za pregled, koristi tipke sa strelicama za fine korake</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Odabrana duljina</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>SNIM</value>
   </data>

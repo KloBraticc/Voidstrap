@@ -6210,6 +6210,12 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>የተከረከመ ቅንጥብ ተቀምጧል</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>መያዣዎቹን ወይም ክልሉን ይጎትቱ፣ ለቅድመ እይታ ጠቅ ያድርጉ፣ ለጥቃቅን እርምጃዎች የቀስት ቁልፎችን ይጠቀሙ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>የተመረጠው ርዝመት</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

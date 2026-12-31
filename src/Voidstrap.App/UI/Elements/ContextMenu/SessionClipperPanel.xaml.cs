@@ -60,6 +60,7 @@ public partial class SessionClipperPanel : Window
         _settings.Refresh();
         UpdateStatus();
         _ = RefreshClipsAsync();
+        ShowCut();
     }
 
     private void OnStateChanged() =>
@@ -130,6 +131,7 @@ public partial class SessionClipperPanel : Window
         SaveButton.IsEnabled = !_busy && status.BufferedMs >= ClipItemViewModel.ShortestClipMs;
         SaveButtonText.Text = _saving ? Strings.Ui_Clipper_Saving : Strings.Ui_Clipper_SaveClip;
         RewindButton.IsEnabled = SaveButton.IsEnabled;
+        CutCard.IsEnabled = !_busy;
     }
 
     private async void RecordButton_Click(object sender, RoutedEventArgs e)

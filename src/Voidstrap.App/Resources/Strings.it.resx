@@ -6408,6 +6408,12 @@ Errore: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Clip ritagliata salvata</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Trascina le maniglie o l'intervallo, fai clic per l'anteprima, usa i tasti freccia per i piccoli passi</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Durata selezionata</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REG</value>
   </data>

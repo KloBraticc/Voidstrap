@@ -6435,6 +6435,12 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>トリム済みクリップを保存しました</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ハンドルまたは範囲をドラッグし、クリックでプレビュー、矢印キーで細かく調整できます</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>選択した長さ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>録画中</value>
   </data>
