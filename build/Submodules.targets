@@ -1,0 +1,6 @@
+<Project InitialTargets="GetSubmodules">
+	<Target Name="GetSubmodules" Condition="!Exists('$(MSBuildThisFileDirectory)../external/wpfui/src/Wpf.Ui/Wpf.Ui.csproj') And Exists('$(MSBuildThisFileDirectory)../.git')">
+		<Message Importance="high" Text="Getting the submodules, this is only needed once" />
+		<Exec Command="git submodule update --init --depth 1" WorkingDirectory="$(MSBuildThisFileDirectory).." />
+	</Target>
+</Project>

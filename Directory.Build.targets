@@ -1,4 +1,6 @@
 <Project>
+	<Import Project="build/Submodules.targets" />
+
 	<ItemGroup Condition="'$(MSBuildProjectName)' == 'Voidstrap.Cross'">
 		<RuntimeHostConfigurationOption Include="System.Threading.ThreadPool.UnfairSemaphoreSpinLimit" Value="0" />
 	</ItemGroup>
