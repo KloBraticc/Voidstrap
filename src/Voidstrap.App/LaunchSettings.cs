@@ -161,7 +161,7 @@ public class LaunchSettings
             string text2 = Args[k];
             if (!text2.StartsWith('-'))
             {
-                App.Logger.WriteLine("LaunchSettings", "Invalid argument: " + text2);
+                App.Logger.WriteLine("LaunchSettings", "Ignored an argument that is not an option, length " + text2.Length);
                 continue;
             }
             string text3 = text2.Substring(1);
