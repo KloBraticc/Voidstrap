@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using ICSharpCode.AvalonEdit;
@@ -216,26 +217,57 @@ internal sealed class EditorSettingsWindow : WpfUiWindow
     private void BuildWindow()
     {
         Title = Strings.Ui_EditorSettings_Title;
-        Width = 420;
+        Width = 520;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
         ExtendsContentIntoTitleBar = true;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         VisualStudioTheme.Apply(this);
+
+        Style fieldStyle = new(typeof(TextBox));
+        fieldStyle.Setters.Add(new Setter(Control.BackgroundProperty, new DynamicResourceExtension("ControlFillColorDefaultBrush")));
+        fieldStyle.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("TextFillColorPrimaryBrush")));
+        fieldStyle.Setters.Add(new Setter(Control.BorderBrushProperty, new DynamicResourceExtension("ControlStrokeColorDefaultBrush")));
+        fieldStyle.Setters.Add(new Setter(TextBoxBase.CaretBrushProperty, new DynamicResourceExtension("TextFillColorPrimaryBrush")));
+        fieldStyle.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(9, 5, 9, 5)));
+        Resources.Add(typeof(TextBox), fieldStyle);
     }
 
     private void FinishWindow(double imageOpacity, Action<double> setImageOpacity)
     {
         if (!Voidstrap.Utility.Platform.IsMacOS)
             AddImageRow(imageOpacity, setImageOpacity);
-        Wpf.Ui.Controls.Button reset = new() { Content = Strings.Common_Reset, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Right };
+        Wpf.Ui.Controls.Button reset = new() { Content = Strings.Common_Reset, Appearance = ControlAppearance.Secondary, Padding = new Thickness(14, 6, 14, 6), HorizontalAlignment = HorizontalAlignment.Right };
         reset.Click += Reset_Click;
-        StackPanel body = new() { Margin = new Thickness(14, 4, 14, 14) };
-        body.Children.Add(_fields);
-        body.Children.Add(reset);
+        Border fieldsCard = new()
+        {
+            Background = (Brush)FindResource("CardBackgroundFillColorDefaultBrush"),
+            BorderBrush = (Brush)FindResource("CardStrokeColorDefaultBrush"),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(10),
+            Padding = new Thickness(16, 8, 16, 8),
+            Child = _fields,
+        };
+        StackPanel body = new() { Margin = new Thickness(18, 8, 18, 18) };
+        Border header = new() { Margin = new Thickness(0, 0, 0, 14) };
+        StackPanel heading = new() { Orientation = Orientation.Horizontal };
+        Wpf.Ui.Controls.SymbolIcon icon = new() { Symbol = SymbolRegular.Settings24, FontSize = 20, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
+        icon.SetResourceReference(Wpf.Ui.Controls.SymbolIcon.ForegroundProperty, "AccentTextFillColorPrimaryBrush");
+        TextBlock title = new() { Text = Strings.Ui_EditorSettings_Title, FontSize = 18, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        title.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
+        heading.Children.Add(icon);
+        heading.Children.Add(title);
+        header.Child = heading;
+        body.Children.Add(header);
+        body.Children.Add(fieldsCard);
+        DockPanel footer = new() { Margin = new Thickness(0, 14, 0, 0) };
+        DockPanel.SetDock(reset, Dock.Right);
+        footer.Children.Add(reset);
+        body.Children.Add(footer);
         Grid root = new();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        root.Background = (Brush)FindResource("CardBackgroundFillColorDefaultBrush");
         root.Children.Add(new Wpf.Ui.Controls.TitleBar { Title = Title, Padding = new Thickness(8), ShowMinimize = false, ShowMaximize = false, CanMaximize = false, ForceShutdown = false, MinimizeToTray = false });
         Grid.SetRow(body, 1);
         root.Children.Add(body);

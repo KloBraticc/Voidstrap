@@ -115,6 +115,8 @@ internal static class KeystrokeThemeManager
 
     public static event Action? ActiveThemeChanged;
 
+    public static event Action? ThemesChanged;
+
     public static IReadOnlyList<KeystrokeTheme> GetBuiltInThemes() => BuiltIns;
 
     public static IReadOnlyList<string> GetCustomThemeNames()
@@ -195,6 +197,8 @@ internal static class KeystrokeThemeManager
         ActiveThemeChanged?.Invoke();
     }
 
+    public static void NotifyThemesChanged() => ThemesChanged?.Invoke();
+
     public static void ActivateTheme(string name)
     {
         App.Settings.Prop.KeystrokesThemeName = name;
@@ -227,6 +231,7 @@ internal static class KeystrokeThemeManager
         }
         if (IsActive(theme.Name))
             NotifyThemeChanged();
+        NotifyThemesChanged();
         return true;
     }
 
@@ -252,6 +257,7 @@ internal static class KeystrokeThemeManager
         KeystrokeThemeLook.Store(name, new());
         if (IsActive(name))
             ActivateTheme(DefaultThemeName);
+        NotifyThemesChanged();
         return true;
     }
 
@@ -280,6 +286,7 @@ internal static class KeystrokeThemeManager
         KeystrokeThemeLook.Store(newName, look);
         if (IsActive(oldName))
             ActivateTheme(newName);
+        NotifyThemesChanged();
         return true;
     }
 
@@ -342,6 +349,7 @@ internal static class KeystrokeThemeManager
             }
         }
         importedName = name;
+        NotifyThemesChanged();
         return true;
     }
 

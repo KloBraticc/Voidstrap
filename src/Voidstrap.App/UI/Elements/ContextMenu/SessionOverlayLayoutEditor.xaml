@@ -987,9 +987,9 @@
       </StackPanel>
       <StackPanel x:Name="KeystrokesInspector" Margin="0,12,0,0" Visibility="Collapsed">
         <TextBlock Text="{resources:Loc Ui_OverlayStudio_Section_General}" Style="{StaticResource Section}" Margin="2,0,0,10" />
-        <Border Style="{StaticResource Card}">
+        <Border x:Name="KeystrokesGeneralCard" Style="{StaticResource Card}">
           <StackPanel>
-            <Border Style="{StaticResource LastRow}">
+            <Border Style="{StaticResource Row}">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
@@ -1002,7 +1002,7 @@
                 <ui:ToggleSwitch x:Name="KeystrokesEnableToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
             </Border>
-            <Border x:Name="KeystrokesMacInputRow" Style="{StaticResource LastRow}" BorderThickness="0,1,0,0" Visibility="Collapsed">
+            <Border x:Name="KeystrokesMacInputRow" Style="{StaticResource Row}" Visibility="Collapsed">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
@@ -1015,72 +1015,22 @@
                 <ui:Button Grid.Column="1" Content="{resources:Loc Ui_Integrations_GrantAccess}" Padding="10,5" Appearance="Secondary" VerticalAlignment="Center" Focusable="False" Click="GrantKeystrokesAccess_Click" />
               </Grid>
             </Border>
-          </StackPanel>
-        </Border>
-
-        <TextBlock Text="{resources:Loc Ui_Keystrokes_VisibleKeys}" Style="{StaticResource Section}" />
-        <Border Style="{StaticResource Card}">
-          <StackPanel>
-            <Border Style="{StaticResource Row}">
+            <Border x:Name="KeystrokesStyleRow" Style="{StaticResource LastRow}">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowKeys}" Style="{StaticResource Label}" />
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowKeysHint}" Style="{StaticResource Hint}" />
+                  <TextBlock Text="{resources:Loc Ui_Keystrokes_Theme}" Style="{StaticResource Label}" />
+                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ThemeDescription}" Style="{StaticResource Hint}" TextWrapping="Wrap" />
                 </StackPanel>
-                <ui:ToggleSwitch x:Name="KeystrokesShowKeysToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
-              </Grid>
-            </Border>
-            <Border Style="{StaticResource Row}">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowMouseButtons}" Style="{StaticResource Label}" />
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowMouseButtonsHint}" Style="{StaticResource Hint}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                  <ComboBox x:Name="KeystrokesStylePicker" MinWidth="210" Padding="8,4" MaxDropDownHeight="320"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True"
+                            VerticalAlignment="Center" SelectionChanged="KeystrokesStyle_SelectionChanged" />
+                  <ui:Button Margin="8,0,0,0" Icon="DesktopEdit24" Content="{resources:Loc Ui_Appearance_OpenEditor}" VerticalAlignment="Center" Focusable="False" Click="EditKeystrokesStyle_Click" />
                 </StackPanel>
-                <ui:ToggleSwitch x:Name="KeystrokesShowMouseToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
-              </Grid>
-            </Border>
-            <Border Style="{StaticResource Row}">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowSpaceAndShift}" Style="{StaticResource Label}" />
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowSpaceAndShiftHint}" Style="{StaticResource Hint}" />
-                </StackPanel>
-                <ui:ToggleSwitch x:Name="KeystrokesShowSpaceToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
-              </Grid>
-            </Border>
-            <Border x:Name="KeystrokesStatisticsRow" Style="{StaticResource Row}">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Text="{resources:Loc Stats_Title}" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,12,0" />
-                <ui:Button Grid.Column="1" Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Padding="10,5" Appearance="Secondary" VerticalAlignment="Center" Focusable="False" Click="ResetKeystrokesStatistics_Click" />
-              </Grid>
-            </Border>
-            <Border Style="{StaticResource LastRow}">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowCps}" Style="{StaticResource Label}" />
-                  <TextBlock Text="{resources:Loc Ui_Keystrokes_ShowCpsHint}" Style="{StaticResource Hint}" />
-                </StackPanel>
-                <ui:ToggleSwitch x:Name="KeystrokesShowCpsToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
             </Border>
           </StackPanel>
@@ -1123,6 +1073,36 @@
                 <TextBlock Text="{resources:Loc Ui_OverlayStudio_KeystrokesEdgeSpacing}" Style="{StaticResource Label}" />
                 <Slider x:Name="KeystrokesEdgeSlider" Grid.Column="1" Minimum="0" Maximum="64" TickFrequency="2" Style="{StaticResource RowSlider}" ValueChanged="KeystrokesSlider_Changed" />
                 <TextBlock x:Name="KeystrokesEdgeText" Grid.Column="2" Style="{StaticResource Value}" />
+              </Grid>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <TextBlock Text="{resources:Loc Ui_SessionNotify_Position}" Style="{StaticResource Section}" />
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <Border Style="{StaticResource Row}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="170" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{resources:Loc Ui_MusicIsland_Horizontal}" Style="{StaticResource Label}" />
+                <Slider x:Name="KeystrokesHorizontalSlider" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="KeystrokesSlider_Changed" />
+                <TextBlock x:Name="KeystrokesHorizontalText" Grid.Column="2" Style="{StaticResource Value}" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource LastRow}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="170" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{resources:Loc Ui_MusicIsland_Vertical}" Style="{StaticResource Label}" />
+                <Slider x:Name="KeystrokesVerticalSlider" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="1" Style="{StaticResource RowSlider}" ValueChanged="KeystrokesSlider_Changed" />
+                <TextBlock x:Name="KeystrokesVerticalText" Grid.Column="2" Style="{StaticResource Value}" />
               </Grid>
             </Border>
           </StackPanel>
