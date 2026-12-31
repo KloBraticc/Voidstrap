@@ -4,6 +4,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      nuget:
+        update-types: ["minor", "patch"]
     ignore:
       - dependency-name: "Microsoft.ML.OnnxRuntime.Managed"
         versions: [">= 1.25.0"]
@@ -22,12 +25,21 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: "gradle"
     directory: "/android"
     schedule:
       interval: "weekly"
+    groups:
+      android:
+        patterns: ["*"]
   - package-ecosystem: "cargo"
     directories:
       - "/native/voidpkg"
     schedule:
       interval: "weekly"
+    groups:
+      rust:
+        patterns: ["*"]
