@@ -88,7 +88,7 @@ namespace Voidstrap.Integrations.RiShade
             if (
                 finalUri is null
                 || finalUri.Scheme != Uri.UriSchemeHttps
-                || !finalUri.Host.EndsWith(expectedHost, StringComparison.OrdinalIgnoreCase)
+                || !("." + finalUri.Host).EndsWith("." + expectedHost, StringComparison.OrdinalIgnoreCase)
             )
                 throw new InvalidDataException("The download did not come from the official HTTPS host");
             if (response.Content.Headers.ContentLength is long length && (length <= 0 || length > MaxDownloadBytes))

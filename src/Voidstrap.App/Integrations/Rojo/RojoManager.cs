@@ -205,9 +205,7 @@ namespace Voidstrap.Integrations.Rojo
                     || size <= 0
                     || size > MaxReleaseBytes
                     || !string.Equals(state, "uploaded", StringComparison.OrdinalIgnoreCase)
-                    || !Uri.TryCreate(url, UriKind.Absolute, out Uri? assetUri)
-                    || assetUri.Scheme != Uri.UriSchemeHttps
-                    || !assetUri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase)
+                    || !Voidstrap.Utility.Http.IsGitHubReleaseUrl(url, "rojo-rbx/rojo")
                 )
                     continue;
 

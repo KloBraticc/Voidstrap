@@ -113,6 +113,14 @@ internal static class Http
         }
     }
 
+    public static bool IsGitHubReleaseUrl(string? url, string repository) =>
+        Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)
+        && uri.Scheme == Uri.UriSchemeHttps
+        && uri.IsDefaultPort
+        && uri.UserInfo.Length == 0
+        && uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase)
+        && uri.AbsolutePath.StartsWith("/" + repository + "/releases/download/", StringComparison.OrdinalIgnoreCase);
+
     public static async Task<string> ReadStringBoundedAsync(HttpContent content, int maxBytes, CancellationToken token)
     {
         byte[] bytes = await ReadBytesBoundedAsync(content, maxBytes, token).ConfigureAwait(false);

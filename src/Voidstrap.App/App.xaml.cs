@@ -64,7 +64,11 @@ public partial class App : Application
     public const string ProjectFallbackRepository = "https://github.com/KloBraticc/Voidstrap";
     public const string ProjectFallbackDownloadLink = ProjectFallbackRepository + "/releases";
 
-    private static string ReleaseFeed(string path)
+    internal static string UpdateRepository { get; } = ResolveUpdateRepository();
+
+    private static string ReleaseFeed(string path) => "https://api.github.com/repos/" + UpdateRepository + "/" + path;
+
+    private static string ResolveUpdateRepository()
     {
         string? repository = Environment.GetEnvironmentVariable("VOIDSTRAP_UPDATE_REPOSITORY");
         if (
@@ -72,7 +76,7 @@ public partial class App : Application
             || !System.Text.RegularExpressions.Regex.IsMatch(repository, "^KloBraticc/[A-Za-z0-9._-]+$")
         )
             repository = DefaultUpdateRepository;
-        return "https://api.github.com/repos/" + repository + "/" + path;
+        return repository;
     }
 
     public static readonly string ProjectReleaseApi = ReleaseFeed("releases/latest");
