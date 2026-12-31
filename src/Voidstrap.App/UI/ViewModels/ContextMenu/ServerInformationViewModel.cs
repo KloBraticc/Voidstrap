@@ -633,7 +633,7 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
         catch (Exception ex)
         {
             App.Logger.WriteLine("ServerInformationViewModel::RefreshPlayerCount", "The player count could not be shown: " + ex.Message);
-            PlayerCount = Strings.Common_ErrorFetchingPlayerCount;
+            PlayerCount = Strings.ServerInfo_PlayerCount_Unknown;
             PlayerCountHint = string.Empty;
         }
     }
