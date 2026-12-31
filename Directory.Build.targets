@@ -347,6 +347,17 @@
 	</ItemGroup>
 
 	<PropertyGroup>
+		<UnusedGenerators>;Microsoft.Extensions.Logging.Generators;Microsoft.Extensions.Options.SourceGeneration;Microsoft.Interop.JavaScript.JSImportGenerator;System.ClientModel.SourceGeneration;System.Windows.Forms.Analyzers.CSharp;Tomlyn.SourceGeneration;</UnusedGenerators>
+		<UnusedGenerators Condition="'$(VoidstrapCheck)' == 'true'">$(UnusedGenerators)WinRT.SourceGenerator;</UnusedGenerators>
+	</PropertyGroup>
+
+	<Target Name="RemoveUnusedGenerators" BeforeTargets="CoreCompile">
+		<ItemGroup>
+			<Analyzer Remove="@(Analyzer)" Condition="$(UnusedGenerators.Contains(';%(Filename);'))" />
+		</ItemGroup>
+	</Target>
+
+	<PropertyGroup>
 		<CheckDependsOn>Build</CheckDependsOn>
 		<CheckDependsOn Condition="'$(UseWPF)' == 'true' Or '$(ProGpuWpfUsePortableFrameworkReferences)' == 'true'">ResolveReferences;PrepareResources</CheckDependsOn>
 	</PropertyGroup>
