@@ -84,9 +84,6 @@ public partial class SessionOverlayLayoutEditor : Window
     private bool _refreshingPresetPicker;
     private bool _notificationStageRefreshQueued;
     private bool _applyingCrosshair;
-    private IReadOnlyList<string> _keystrokeStyleNames = [];
-    private bool _refreshingKeystrokeStyle;
-    private bool _applyingKeystrokeStyle;
 
     private static readonly (string Id, Func<string> Label)[] BuiltInPresetDefinitions =
     [
@@ -1854,69 +1851,27 @@ public partial class SessionOverlayLayoutEditor : Window
     private void RefreshKeystrokeStylePicker()
     {
         IReadOnlyList<string> names = KeystrokeThemeManager.GetAllThemeNames();
-        if (!_keystrokeStyleNames.SequenceEqual(names))
-        {
-            _keystrokeStyleNames = names;
-            _refreshingKeystrokeStyle = true;
-            try
-            {
-                KeystrokesStylePicker.ItemsSource = names;
-            }
-            finally
-            {
-                _refreshingKeystrokeStyle = false;
-            }
-        }
-        string selected =
-            names.FirstOrDefault(name => name.Equals(App.Settings.Prop.KeystrokesThemeName, StringComparison.OrdinalIgnoreCase))
+        if (KeystrokesStylePicker.ItemsSource is not IReadOnlyList<string> shown || !shown.SequenceEqual(names))
+            KeystrokesStylePicker.ItemsSource = names;
+        KeystrokesStylePicker.SelectedItem =
+            names.FirstOrDefault(static name => name.Equals(App.Settings.Prop.KeystrokesThemeName, StringComparison.OrdinalIgnoreCase))
             ?? KeystrokeThemeManager.DefaultThemeName;
-        if (string.Equals(KeystrokesStylePicker.SelectedItem as string, selected, StringComparison.Ordinal))
-            return;
-        _refreshingKeystrokeStyle = true;
-        try
-        {
-            KeystrokesStylePicker.SelectedItem = selected;
-        }
-        finally
-        {
-            _refreshingKeystrokeStyle = false;
-        }
     }
 
     private void KeystrokesStyle_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (!_ready || _loading || _refreshingKeystrokeStyle || _applyingKeystrokeStyle)
-            return;
-        if (KeystrokesStylePicker.SelectedItem is not string style || style.Length == 0)
-            return;
-        if (style.Equals(App.Settings.Prop.KeystrokesThemeName, StringComparison.OrdinalIgnoreCase))
-            return;
-        _applyingKeystrokeStyle = true;
-        try
-        {
+        if (_ready && !_loading && KeystrokesStylePicker.SelectedItem is string style)
             KeystrokeThemeManager.ActivateTheme(style);
-        }
-        finally
-        {
-            _applyingKeystrokeStyle = false;
-        }
-        KeystrokeOverlayWindow.Reconcile();
-        SaveEditorSettingsDeferred();
-        LoadAllControls();
-        LayoutStagePreview();
-        _screenDragWindow?.RefreshFromEditor(_selectedLayer);
     }
 
     private void OnKeystrokeThemeChanged()
     {
-        if (_closed)
-            return;
         if (!Dispatcher.CheckAccess())
         {
             Dispatcher.BeginInvoke(new Action(OnKeystrokeThemeChanged));
             return;
         }
-        if (_loading || _applyingKeystrokeStyle)
+        if (_closed || _loading)
             return;
         LoadAllControls();
         LayoutStagePreview();
@@ -1925,34 +1880,13 @@ public partial class SessionOverlayLayoutEditor : Window
 
     private void EditKeystrokesStyle_Click(object sender, RoutedEventArgs e)
     {
-        if (_closed)
-            return;
-        string selected =
-            KeystrokeThemeManager.GetAllThemeNames().FirstOrDefault(name => name.Equals(App.Settings.Prop.KeystrokesThemeName, StringComparison.OrdinalIgnoreCase))
-            ?? KeystrokeThemeManager.DefaultThemeName;
-        KeystrokeThemeEditorWindow editor = new(selected);
-        Window? owner = Window.GetWindow(StageCanvas) ?? Window.GetWindow(this);
+        KeystrokeThemeEditorWindow editor = new(KeystrokesStylePicker.SelectedItem as string ?? KeystrokeThemeManager.DefaultThemeName);
+        Window? owner = Window.GetWindow(StageCanvas);
         if (owner is { IsVisible: true } && new System.Windows.Interop.WindowInteropHelper(owner).Handle != IntPtr.Zero)
-        {
-            try
-            {
-                editor.Owner = owner;
-            }
-            catch
-            {
-                editor.Topmost = true;
-            }
-        }
+            editor.Owner = owner;
         else
-        {
             editor.Topmost = true;
-        }
         editor.ShowOwnedDialog();
-        if (_closed)
-            return;
-        LoadAllControls();
-        LayoutStagePreview();
-        _screenDragWindow?.RefreshFromEditor(_selectedLayer);
     }
 
     private void KeystrokesControl_Changed(object sender, RoutedEventArgs e)
