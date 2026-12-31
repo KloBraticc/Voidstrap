@@ -6210,6 +6210,12 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>تراشی ہوئی کلپ محفوظ ہو گئی۔</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ہینڈلز یا حد کو گھسیٹیں، پیش نظارہ کے لیے کلک کریں، باریک تبدیلیوں کے لیے تیر والی کلیدیں استعمال کریں</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>منتخب لمبائی</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>آر ای سی</value>
   </data>

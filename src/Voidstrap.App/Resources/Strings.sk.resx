@@ -6210,6 +6210,12 @@ Chyba: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Orezaný klip bol uložený</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Potiahnite úchytky alebo rozsah, kliknutím zobrazíte náhľad, šípkami dolaďte po malých krokoch</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Vybraná dĺžka</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

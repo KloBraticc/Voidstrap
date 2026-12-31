@@ -6402,6 +6402,12 @@ Ralat: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Klip yang dipotong disimpan</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Seret pemegang atau julat, klik untuk pratonton, gunakan kekunci anak panah untuk langkah kecil</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Tempoh dipilih</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>RAKAM</value>
   </data>

@@ -6210,6 +6210,12 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>טריממעד קליפּ געראטעוועט</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>שלעפּט די הענטלעך אָדער דעם קייט, גיט אַ קליק פֿאַר אַ פֿאָרויסקוק, ניצט די פֿײַל קלאַווישן פֿאַר קליינע טריט</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>אויסגעקליבענע לענג</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

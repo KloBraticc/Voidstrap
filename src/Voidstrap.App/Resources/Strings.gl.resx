@@ -6210,6 +6210,12 @@ Erro: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Gardouse o clip recortado</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Arrastra os controis ou o intervalo, fai clic para ver a vista previa e usa as frechas para axustes finos</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Duración seleccionada</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

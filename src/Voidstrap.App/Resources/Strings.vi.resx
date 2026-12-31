@@ -6432,6 +6432,12 @@ Lỗi: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Đã lưu clip đã cắt</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Kéo các tay nắm hoặc đoạn chọn, nhấp để xem trước, dùng phím mũi tên để chỉnh từng chút</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Độ dài đã chọn</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>GHI</value>
   </data>

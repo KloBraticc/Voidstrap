@@ -6426,6 +6426,12 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>已儲存裁剪後的片段</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>拖曳控點或選取範圍，點一下可預覽，使用方向鍵微調</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>所選長度</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>錄製</value>
   </data>

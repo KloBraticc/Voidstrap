@@ -6210,6 +6210,12 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ટ્રિમ કરેલી ક્લિપ સાચવી</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>હેન્ડલ અથવા શ્રેણી ખેંચો, પૂર્વદર્શન માટે ક્લિક કરો, નાનાં પગલાં માટે એરો કીનો ઉપયોગ કરો</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>પસંદ કરેલી લંબાઈ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>આરઈસી</value>
   </data>

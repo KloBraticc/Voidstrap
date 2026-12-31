@@ -6210,6 +6210,12 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ছাঁটা ক্লিপ সংরক্ষিত</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>হ্যান্ডেল বা পরিসর টেনে সরান, প্রিভিউ দেখতে ক্লিক করুন, সূক্ষ্ম ধাপের জন্য তীর কী ব্যবহার করুন</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>নির্বাচিত দৈর্ঘ্য</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>আরইসি</value>
   </data>

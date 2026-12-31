@@ -6456,6 +6456,12 @@
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>تم حفظ المقطع المقصوص</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>اسحب المقبضين أو النطاق، وانقر للمعاينة، واستخدم مفاتيح الأسهم للضبط الدقيق</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>المدة المحددة</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>تسجيل</value>
   </data>

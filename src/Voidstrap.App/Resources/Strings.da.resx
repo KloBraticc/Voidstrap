@@ -6210,6 +6210,12 @@ Fejl: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Trimmet klip gemt</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Træk i håndtagene eller området, klik for at se et billede, brug piletasterne til små trin</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Valgt længde</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

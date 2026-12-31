@@ -6435,6 +6435,12 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>자른 클립이 저장되었습니다</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>핸들이나 범위를 끌고, 클릭하여 미리 보고, 화살표 키로 세밀하게 조정하십시오</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>선택한 길이</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>녹화</value>
   </data>

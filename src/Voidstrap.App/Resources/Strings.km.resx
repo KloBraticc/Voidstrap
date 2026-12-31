@@ -6210,6 +6210,12 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ឈុតកាត់ត្រូវបានរក្សាទុក</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>អូសចំណុចទាញ ឬចន្លោះ ចុចដើម្បីមើលជាមុន ប្រើគ្រាប់ចុចព្រួញសម្រាប់ជំហានតូចៗ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ប្រវែងដែលបានជ្រើស</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

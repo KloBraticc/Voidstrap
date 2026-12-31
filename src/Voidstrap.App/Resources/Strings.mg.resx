@@ -6204,6 +6204,12 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Voatahiry ny clip voatetika</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tariho ny tahony na ny elanelana, tsindrio raha hijery mialoha, ampiasao ny fanalahidy zana-tsipìka ho an'ny dingana kely</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Halavany voafidy</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

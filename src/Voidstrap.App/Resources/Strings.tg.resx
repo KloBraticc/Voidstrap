@@ -6210,6 +6210,12 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Клипи бурида захира карда шуд</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Дастакҳо ё фосиларо кашед, барои пешнамоиш клик кунед, барои қадамҳои хурд тугмаҳои тирчаро истифода баред</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Дарозии интихобшуда</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

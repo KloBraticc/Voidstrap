@@ -6210,6 +6210,12 @@
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Το κομμένο κλιπ αποθηκεύτηκε</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Σύρετε τις λαβές ή το εύρος, κάντε κλικ για προεπισκόπηση, χρησιμοποιήστε τα βέλη για μικρά βήματα</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Επιλεγμένη διάρκεια</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

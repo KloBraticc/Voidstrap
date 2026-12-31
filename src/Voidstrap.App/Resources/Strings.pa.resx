@@ -6210,6 +6210,12 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ਕੱਟੀ ਹੋਈ ਕਲਿੱਪ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ਹੈਂਡਲ ਜਾਂ ਰੇਂਜ ਨੂੰ ਖਿੱਚੋ, ਝਲਕ ਲਈ ਕਲਿੱਕ ਕਰੋ, ਬਾਰੀਕ ਤਬਦੀਲੀਆਂ ਲਈ ਤੀਰ ਕੁੰਜੀਆਂ ਵਰਤੋ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ਚੁਣੀ ਗਈ ਲੰਬਾਈ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ਆਰ.ਈ.ਸੀ</value>
   </data>

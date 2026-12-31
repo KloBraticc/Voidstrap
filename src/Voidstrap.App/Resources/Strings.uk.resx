@@ -6438,6 +6438,12 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Обрізаний кліп збережено</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Перетягуйте маркери або діапазон, натисніть для перегляду кадру, стрілками налаштовуйте точніше</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Вибрана тривалість</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ЗАП</value>
   </data>

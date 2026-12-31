@@ -6257,6 +6257,12 @@ Error: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Na save ang na trim na clip</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>I-drag ang mga handle o ang saklaw, i-click para sa preview, gamitin ang mga arrow key para sa maliliit na hakbang</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Napiling haba</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REK</value>
   </data>

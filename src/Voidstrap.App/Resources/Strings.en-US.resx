@@ -6517,6 +6517,12 @@ Error: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Trimmed clip saved</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Drag the handles or the range, click to preview, use the arrow keys for fine steps</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Selected length</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

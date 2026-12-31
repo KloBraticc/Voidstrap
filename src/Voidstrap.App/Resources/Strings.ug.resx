@@ -6210,6 +6210,12 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>بېسىلغان قىستۇرما ساقلاندى</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>تۇتقۇچنى ياكى دائىرىنى سۆرەڭ، ئالدىن كۆرۈش ئۈچۈن چېكىڭ، ئىنچىكە تەڭشەش ئۈچۈن يا ئوق كۇنۇپكىلىرىنى ئىشلىتىڭ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>تاللانغان ئۇزۇنلۇق</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

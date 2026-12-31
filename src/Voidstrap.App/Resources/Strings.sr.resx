@@ -6210,6 +6210,12 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Исечени клип је сачуван</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Превуците ручице или опсег, кликните за преглед, користите тастере са стрелицама за фине кораке</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Изабрана дужина</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>РЕЦ</value>
   </data>

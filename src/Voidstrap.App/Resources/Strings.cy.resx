@@ -6210,6 +6210,12 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Clip wedi'i docio wedi'i gadw</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Llusgwch y dolenni neu'r ystod, cliciwch i gael rhagolwg, defnyddiwch y bysellau saeth ar gyfer camau mân</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Hyd a ddewiswyd</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

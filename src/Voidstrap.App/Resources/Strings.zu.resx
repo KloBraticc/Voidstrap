@@ -6208,6 +6208,12 @@ Iphutha: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Isiqeshana esisikiwe silondoloziwe</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Donsa izibambo noma ububanzi, chofoza ukuze ubuke kuqala, sebenzisa okhiye bemicibisholo ngezinyathelo ezincane</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Ubude obukhethiwe</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

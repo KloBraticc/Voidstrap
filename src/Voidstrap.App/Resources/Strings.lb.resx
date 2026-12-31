@@ -6210,6 +6210,12 @@ Feeler: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Trimméiert Clip gespäichert</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Zitt d'Grëffer oder de Beräich, klickt fir eng Virschau, benotzt d'Feiltaste fir kleng Schrëtt</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Gewielte Längt</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

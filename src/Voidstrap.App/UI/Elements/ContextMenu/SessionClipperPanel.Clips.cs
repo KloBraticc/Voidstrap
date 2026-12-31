@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Media;
 using Voidstrap.Integrations.Clipper;
 using Voidstrap.UI.ViewModels.ContextMenu;
 
@@ -19,6 +20,8 @@ public partial class SessionClipperPanel
     private long _cutStartMs;
 
     private long _cutEndMs;
+
+    private bool _loadingFrames;
 
     private async Task RefreshClipsAsync()
     {
@@ -97,18 +100,17 @@ public partial class SessionClipperPanel
             replay ? clip.DurationMs : 0,
             ClipItemViewModel.ShortestClipMs
         );
-        _preview?.SetVisible(TitleScrollHost.IsVisible);
-        _preview?.Begin(clip);
+        ShowFrame(null, true);
         ShowCut();
     }
 
     private void CloseCutter()
     {
-        _preview?.End();
         if (_cut == null)
             return;
         _cut = null;
         CutCard.Visibility = Visibility.Collapsed;
+        CutPicture.Source = null;
         if (_cutsReplay)
             ClipLibrary.DiscardRewind();
         _cutsReplay = false;
@@ -129,14 +131,50 @@ public partial class SessionClipperPanel
     {
         if (_cut is not { } clip)
             return;
-        long position = Math.Clamp(CutTimeline.PreviewPositionMs, 0, clip.DurationMs);
+        long position = CutTimeline.PreviewPositionMs;
         CutStartTime.Text = Moment(_cutStartMs);
         CutEndTime.Text = Moment(_cutEndMs);
         CutLength.Text = string.Format(Strings.Ui_Clipper_Seconds, Seconds(_cutEndMs - _cutStartMs));
         CutTime.Text = _cutsReplay
             ? string.Format(Strings.Ui_Clipper_SecondsAgo, Seconds(clip.DurationMs - position))
             : Moment(position);
-        _preview?.Request(clip, position);
+        if (!_loadingFrames)
+            _ = LoadFramesAsync();
+    }
+
+    private async Task LoadFramesAsync()
+    {
+        const string LOG_IDENT = "SessionClipperPanel::LoadFramesAsync";
+        _loadingFrames = true;
+        try
+        {
+            SavedClipInfo? shown = null;
+            long shownMs = 0;
+            while (TitleScrollHost.IsVisible && _cut is { } clip && (clip != shown || shownMs != CutTimeline.PreviewPositionMs))
+            {
+                (shown, shownMs) = (clip, CutTimeline.PreviewPositionMs);
+                ImageSource? picture = await ClipLibrary.FrameAsync(clip, shownMs, _closing.SafeToken());
+                if (clip == _cut)
+                    ShowFrame(picture, false);
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+            ShowFrame(null, false);
+        }
+        finally
+        {
+            _loadingFrames = false;
+        }
+    }
+
+    private void ShowFrame(ImageSource? picture, bool loading)
+    {
+        CutPicture.Source = picture;
+        CutPictureLoading.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
+        CutPictureMissing.Visibility = picture == null && !loading ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private async void SaveReplay_Click(object sender, RoutedEventArgs e)

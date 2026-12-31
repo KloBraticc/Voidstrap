@@ -6210,6 +6210,12 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ട്രിം ചെയ്ത ക്ലിപ്പ് സംരക്ഷിച്ചു</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ഹാൻഡിലുകളോ പരിധിയോ വലിച്ചിടുക, പ്രിവ്യൂവിനായി ക്ലിക്ക് ചെയ്യുക, ചെറിയ മാറ്റങ്ങൾക്ക് ആരോ കീകൾ ഉപയോഗിക്കുക</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത ദൈർഘ്യം</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

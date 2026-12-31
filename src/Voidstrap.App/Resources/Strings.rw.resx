@@ -6210,6 +6210,12 @@ Ikosa: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Amashusho yatunganijwe yabitswe</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Kurura udufashi cyangwa urutonde, kanda urebe ibanzirizasuzuma, koresha utwambi ku ntambwe nto</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Uburebure bwahiswemo</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

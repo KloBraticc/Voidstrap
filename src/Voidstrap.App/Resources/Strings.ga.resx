@@ -6210,6 +6210,12 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Gearrthóg bearrtha sábháilte</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Tarraing na hanlaí nó an raon, cliceáil le haghaidh réamhamhairc, úsáid na saigheadeochracha le haghaidh céimeanna beaga</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Fad roghnaithe</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

@@ -134,26 +134,16 @@
             <ui:Button DockPanel.Dock="Right" Style="{StaticResource Command}" Margin="8,0,0,0" Content="{resources:Loc Ui_Clipper_Close}" Click="CloseCutter_Click" />
             <StackPanel>
               <TextBlock x:Name="CutTitle" Style="{StaticResource Title}" />
-              <TextBlock x:Name="CutRange" Style="{StaticResource Hint}" Margin="0,2,0,0" Text="{resources:Loc Ui_Clipper_TrimHint}" />
+              <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="{resources:Loc Ui_Clipper_TrimHint}" />
             </StackPanel>
           </DockPanel>
-          <Border x:Name="CutPreviewSurface" Margin="0,12,0,0" CornerRadius="6" Background="Black" Height="240" ClipToBounds="True">
+          <Border Margin="0,12,0,0" CornerRadius="6" Background="Black" Height="240">
             <Grid>
-              <Image x:Name="CutPicture" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
-              <Border x:Name="CutPreviewShade" Background="#66000000" Visibility="Collapsed" />
-              <StackPanel x:Name="CutPreviewLoading" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
-                <ui:ProgressRing Width="20" Height="20" IsIndeterminate="True" />
-                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="White" Text="{resources:Loc Ui_Clipper_PreviewLoading}" />
-              </StackPanel>
-              <StackPanel x:Name="CutPreviewUnavailable" MaxWidth="380" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
-                <ui:SymbolIcon Symbol="VideoClip24" FontSize="30" HorizontalAlignment="Center" Foreground="#CCFFFFFF" />
-                <TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Foreground="#D9FFFFFF" Text="{resources:Loc Ui_Clipper_PreviewUnavailable}" />
-              </StackPanel>
+              <Image x:Name="CutPicture" Stretch="Uniform" />
+              <ui:ProgressRing x:Name="CutPictureLoading" Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="True" Visibility="Collapsed" />
+              <TextBlock x:Name="CutPictureMissing" Style="{StaticResource Hint}" Margin="16" HorizontalAlignment="Center" TextAlignment="Center" Foreground="#D9FFFFFF" Text="{resources:Loc Ui_CouldNotLoadPreview}" Visibility="Collapsed" />
               <Border Margin="8" Padding="7,3" CornerRadius="4" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#B3000000">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock VerticalAlignment="Center" FontSize="11.5" Foreground="#BFFFFFFF" Text="{resources:Loc Ui_Clipper_PreviewLabel}" />
-                  <TextBlock x:Name="CutTime" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="11.5" FontWeight="SemiBold" Foreground="White" />
-                </StackPanel>
+                <TextBlock x:Name="CutTime" FontSize="11.5" FontWeight="SemiBold" Foreground="White" />
               </Border>
             </Grid>
           </Border>
@@ -165,7 +155,7 @@
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <StackPanel>
-              <TextBlock Style="{StaticResource Hint}" Text="{resources:Loc Ui_Clipper_Start}" />
+              <TextBlock Style="{StaticResource Hint}" Text="{resources:Loc Ui_ModGen_Start}" />
               <TextBlock x:Name="CutStartTime" Margin="0,1,0,0" Style="{StaticResource Title}" FontSize="15" />
             </StackPanel>
             <StackPanel Grid.Column="1" HorizontalAlignment="Center">
@@ -173,7 +163,7 @@
               <TextBlock x:Name="CutLength" Margin="0,1,0,0" HorizontalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" />
             </StackPanel>
             <StackPanel Grid.Column="2" HorizontalAlignment="Right">
-              <TextBlock Style="{StaticResource Hint}" HorizontalAlignment="Right" Text="{resources:Loc Ui_Clipper_End}" />
+              <TextBlock Style="{StaticResource Hint}" HorizontalAlignment="Right" Text="{resources:Loc Ui_ModGen_End}" />
               <TextBlock x:Name="CutEndTime" Margin="0,1,0,0" HorizontalAlignment="Right" Style="{StaticResource Title}" FontSize="15" />
             </StackPanel>
           </Grid>

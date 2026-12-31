@@ -6210,6 +6210,12 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>کټ شوی کلیپ خوندي شو</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>لاستي یا لړۍ راکاږئ، د مخکتنې لپاره کلیک وکړئ، د وړو ګامونو لپاره د غشي تڼۍ وکاروئ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ټاکل شوی اوږدوالی</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

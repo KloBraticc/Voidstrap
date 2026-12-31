@@ -6392,6 +6392,12 @@ Fel: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Beskuret klipp sparat</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Dra i handtagen eller intervallet, klicka för att förhandsvisa, använd piltangenterna för små steg</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Vald längd</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>INSP</value>
   </data>

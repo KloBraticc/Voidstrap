@@ -6210,6 +6210,12 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Кесилген клип сакталды</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Туткаларды же аралыкты сүйрөңүз, алдын ала көрүү үчүн басыңыз, майда кадамдар үчүн жебе баскычтарын колдонуңуз</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Тандалган узундук</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

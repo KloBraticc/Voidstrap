@@ -6210,6 +6210,12 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Кесілген клип сақталды</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Тұтқаларды немесе аралықты сүйреңіз, алдын ала қарау үшін басыңыз, ұсақ қадамдар үшін көрсеткі пернелерін пайдаланыңыз</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Таңдалған ұзақтық</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

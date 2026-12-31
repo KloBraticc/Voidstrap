@@ -6210,6 +6210,12 @@ Errorea: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Moztutako klipa gorde da</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Arrastatu heldulekuak edo tartea, egin klik aurrebista ikusteko, erabili gezi-teklak urrats txikietarako</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Hautatutako iraupena</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

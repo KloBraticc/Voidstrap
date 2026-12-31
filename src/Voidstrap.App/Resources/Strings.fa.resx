@@ -6462,6 +6462,12 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>کلیپ برش‌خورده ذخیره شد</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>دستگیره‌ها یا بازه را بکشید، برای پیش‌نمایش کلیک کنید، برای گام‌های ریز از کلیدهای جهت‌دار استفاده کنید</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>طول انتخاب‌شده</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ضبط</value>
   </data>

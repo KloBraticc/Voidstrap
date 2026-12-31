@@ -6429,6 +6429,12 @@ Błąd: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Przycięty klip zapisany</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Przeciągnij uchwyty lub zakres, kliknij, aby zobaczyć podgląd, użyj strzałek do drobnych kroków</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Wybrana długość</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>NAGR</value>
   </data>

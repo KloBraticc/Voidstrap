@@ -6210,6 +6210,12 @@ Kļūda: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Apgrieztais klips ir saglabāts</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Velciet rokturus vai diapazonu, noklikšķiniet, lai priekšskatītu, izmantojiet bultiņu taustiņus maziem soļiem</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Atlasītais garums</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

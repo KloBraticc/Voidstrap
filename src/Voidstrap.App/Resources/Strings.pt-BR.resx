@@ -6414,6 +6414,12 @@ Erro: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Clipe cortado salvo</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Arraste as alças ou o intervalo, clique para pré-visualizar e use as setas para ajustes finos</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Duração selecionada</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>GRAV</value>
   </data>

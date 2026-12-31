@@ -6210,6 +6210,12 @@ Villa: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Klippt myndband vistað</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Dragðu handföngin eða sviðið, smelltu til að forskoða, notaðu örvalyklana fyrir fín skref</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Valin lengd</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

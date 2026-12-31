@@ -6210,6 +6210,12 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>ಟ್ರಿಮ್ ಮಾಡಿದ ಕ್ಲಿಪ್ ಉಳಿಸಲಾಗಿದೆ</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>ಹಿಡಿಕೆಗಳನ್ನು ಅಥವಾ ವ್ಯಾಪ್ತಿಯನ್ನು ಎಳೆಯಿರಿ, ಮುನ್ನೋಟಕ್ಕೆ ಕ್ಲಿಕ್ ಮಾಡಿ, ಸಣ್ಣ ಹಂತಗಳಿಗೆ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ಆಯ್ಕೆಮಾಡಿದ ಉದ್ದ</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

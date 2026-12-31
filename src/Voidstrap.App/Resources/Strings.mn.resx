@@ -6210,6 +6210,12 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Тайрсан клипийг хадгалсан</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Бариул эсвэл мужийг чирж, урьдчилан харахын тулд дарж, нарийн алхамд сумтай товчийг ашиглана уу</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Сонгосон урт</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

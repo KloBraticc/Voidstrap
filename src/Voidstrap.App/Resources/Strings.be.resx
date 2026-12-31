@@ -6210,6 +6210,12 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Абрэзаны кліп захаваны</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Перацягвайце маркеры або дыяпазон, націскайце для прагляду, стрэлкамі рабіце дробныя крокі</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Выбраная працягласць</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>ЗАПІС</value>
   </data>

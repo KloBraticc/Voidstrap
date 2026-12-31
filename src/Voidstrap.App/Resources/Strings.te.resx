@@ -6210,6 +6210,12 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>కత్తిరించిన క్లిప్ సేవ్ చేయబడింది</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>హ్యాండిల్స్ లేదా పరిధిని లాగండి, ప్రివ్యూ కోసం క్లిక్ చేయండి, చిన్న మార్పులకు బాణం కీలను ఉపయోగించండి</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>ఎంచుకున్న పొడవు</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>

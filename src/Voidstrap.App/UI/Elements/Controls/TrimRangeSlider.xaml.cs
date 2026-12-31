@@ -1,18 +1,11 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 namespace Voidstrap.UI.Elements.Controls;
 
 public partial class TrimRangeSlider : UserControl
 {
-    public enum TrimBoundary
-    {
-        Start,
-        End,
-    }
-
     private enum DragMode
     {
         None,
@@ -23,16 +16,29 @@ public partial class TrimRangeSlider : UserControl
         Range,
     }
 
-    private const double HandleWidth = 20;
+    private const double HandleRadius = 10;
+
     private const double HandleHitRadius = 13;
+
     private const double RangeDragThreshold = 4;
 
+    private const long FineStepMs = 100;
+
+    private const long CoarseStepMs = 1000;
+
     private DragMode _dragging;
-    private Point _dragOrigin;
+
+    private double _dragOriginX;
+
+    private double _grabOffset;
+
     private long _dragStartMs;
-    private long _dragEndMs;
+
     private long _dragPreviewMs;
-    private long _dragOffsetMs;
+
+    private long _durationMs;
+
+    private long _minimumLengthMs;
 
     public TrimRangeSlider()
     {
@@ -41,225 +47,176 @@ public partial class TrimRangeSlider : UserControl
 
     public event EventHandler? Changed;
 
-    public long DurationMs { get; private set; }
-
-    public long MinimumLengthMs { get; private set; }
-
     public long SelectionStartMs { get; private set; }
 
     public long SelectionEndMs { get; private set; }
 
     public long PreviewPositionMs { get; private set; }
 
-    public TrimBoundary ActiveBoundary { get; private set; }
+    private bool CanMoveRange => SelectionStartMs > 0 || SelectionEndMs < _durationMs;
 
     public void Configure(long durationMs, long startMs, long endMs, long previewMs, long minimumLengthMs)
     {
         _dragging = DragMode.None;
-        if (Surface.IsMouseCaptured)
-            Surface.ReleaseMouseCapture();
-        DurationMs = Math.Max(0, durationMs);
-        MinimumLengthMs = Math.Min(Math.Max(0, minimumLengthMs), DurationMs);
-        SelectionEndMs = Math.Clamp(endMs, MinimumLengthMs, DurationMs);
-        SelectionStartMs = Math.Clamp(startMs, 0, Math.Max(0, SelectionEndMs - MinimumLengthMs));
-        PreviewPositionMs = Math.Clamp(previewMs, 0, DurationMs);
-        ActiveBoundary = PreviewPositionMs >= SelectionEndMs && SelectionEndMs > SelectionStartMs
-            ? TrimBoundary.End
-            : TrimBoundary.Start;
+        _durationMs = Math.Max(0, durationMs);
+        _minimumLengthMs = Math.Clamp(minimumLengthMs, 0, _durationMs);
+        SelectionEndMs = Math.Clamp(endMs, _minimumLengthMs, _durationMs);
+        SelectionStartMs = Math.Clamp(startMs, 0, SelectionEndMs - _minimumLengthMs);
+        PreviewPositionMs = Math.Clamp(previewMs, 0, _durationMs);
         UpdateVisuals();
     }
 
-    private void Surface_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateVisuals();
+    private void OnResized(object sender, SizeChangedEventArgs e) => UpdateVisuals();
 
-    private void Surface_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    private void OnPressed(object sender, MouseButtonEventArgs e)
     {
-        if (DurationMs <= 0 || e.LeftButton != MouseButtonState.Pressed)
+        if (_durationMs <= 0)
             return;
-        Point point = e.GetPosition(Parts);
+        e.Handled = true;
+        double x = e.GetPosition(Parts).X;
         double startX = TimeToX(SelectionStartMs);
         double endX = TimeToX(SelectionEndMs);
-        double startDistance = Math.Abs(point.X - startX);
-        double endDistance = Math.Abs(point.X - endX);
-        _dragOrigin = point;
+        double startDistance = Math.Abs(x - startX);
+        double endDistance = Math.Abs(x - endX);
+        UIElement captured = this;
         if (Math.Min(startDistance, endDistance) <= HandleHitRadius)
         {
             bool start = startDistance <= endDistance;
-            ActiveBoundary = start ? TrimBoundary.Start : TrimBoundary.End;
+            captured = start ? StartHandle : EndHandle;
+            _grabOffset = x - (start ? startX : endX);
+            captured.Focus();
+            BringToFront(captured);
+            Apply(SelectionStartMs, SelectionEndMs, start ? SelectionStartMs : SelectionEndMs);
             _dragging = start ? DragMode.Start : DragMode.End;
-            _dragOffsetMs = XToTime(point.X) - (start ? SelectionStartMs : SelectionEndMs);
-            (start ? StartHandle : EndHandle).Focus();
-            UpdateVisuals();
-            ApplyValues(
-                SelectionStartMs,
-                SelectionEndMs,
-                start ? SelectionStartMs : SelectionEndMs
-            );
         }
-        else if (point.X >= startX && point.X <= endX)
+        else if (CanMoveRange && x >= startX && x <= endX)
         {
-            _dragging = DragMode.PendingRange;
+            _dragOriginX = x;
             _dragStartMs = SelectionStartMs;
-            _dragEndMs = SelectionEndMs;
             _dragPreviewMs = PreviewPositionMs;
+            _dragging = DragMode.PendingRange;
         }
         else
         {
+            Apply(SelectionStartMs, SelectionEndMs, XToTime(x));
             _dragging = DragMode.Scrub;
-            ApplyValues(SelectionStartMs, SelectionEndMs, XToTime(point.X));
         }
-        Surface.CaptureMouse();
-        UpdateCursor(point);
-        e.Handled = true;
+        if (!captured.CaptureMouse())
+            _dragging = DragMode.None;
     }
 
-    private void Surface_PreviewMouseMove(object sender, MouseEventArgs e)
+    private void OnPointerMoved(object sender, MouseEventArgs e)
     {
-        Point point = e.GetPosition(Parts);
-        if (_dragging == DragMode.None)
-        {
-            UpdateCursor(point);
-            return;
-        }
-        if (e.LeftButton != MouseButtonState.Pressed)
-        {
-            FinishDrag();
-            return;
-        }
+        double x = e.GetPosition(Parts).X;
         switch (_dragging)
         {
+            case DragMode.None:
+                UpdateCursor(x);
+                return;
             case DragMode.Start:
-                MoveBoundary(true, XToTime(point.X) - _dragOffsetMs);
+                MoveBoundary(true, XToTime(x - _grabOffset));
                 break;
             case DragMode.End:
-                MoveBoundary(false, XToTime(point.X) - _dragOffsetMs);
+                MoveBoundary(false, XToTime(x - _grabOffset));
                 break;
             case DragMode.Scrub:
-                ApplyValues(SelectionStartMs, SelectionEndMs, XToTime(point.X));
+                Apply(SelectionStartMs, SelectionEndMs, XToTime(x));
+                break;
+            case DragMode.PendingRange when Math.Abs(x - _dragOriginX) < RangeDragThreshold:
                 break;
             case DragMode.PendingRange:
-                if (Math.Abs(point.X - _dragOrigin.X) < RangeDragThreshold)
-                    return;
-                _dragging = DragMode.Range;
-                MoveRange(point);
-                break;
             case DragMode.Range:
-                MoveRange(point);
+                _dragging = DragMode.Range;
+                MoveRange(x);
                 break;
-            default:
-                return;
         }
         e.Handled = true;
     }
 
-    private void Surface_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    private void OnReleased(object sender, MouseButtonEventArgs e)
     {
         if (_dragging == DragMode.None)
             return;
         if (_dragging == DragMode.PendingRange)
-            ApplyValues(SelectionStartMs, SelectionEndMs, XToTime(_dragOrigin.X));
-        FinishDrag();
+            Apply(SelectionStartMs, SelectionEndMs, XToTime(_dragOriginX));
+        _dragging = DragMode.None;
+        Mouse.Capture(null);
+        UpdateCursor(e.GetPosition(Parts).X);
         e.Handled = true;
     }
 
-    private void Surface_MouseLeave(object sender, MouseEventArgs e)
-    {
-        if (_dragging == DragMode.None)
-            Cursor = Cursors.Arrow;
-    }
-
-    private void Surface_LostMouseCapture(object sender, MouseEventArgs e)
-    {
-        if (_dragging != DragMode.None)
-        {
-            _dragging = DragMode.None;
-            Cursor = Cursors.Arrow;
-        }
-    }
-
-    private void Handle_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
-    {
-        ActiveBoundary = ReferenceEquals(sender, EndHandle) ? TrimBoundary.End : TrimBoundary.Start;
-        UpdateVisuals();
-    }
+    private void OnCaptureLost(object sender, MouseEventArgs e) => _dragging = DragMode.None;
 
     private void Handle_KeyDown(object sender, KeyEventArgs e)
     {
         bool start = ReferenceEquals(sender, StartHandle);
-        long step = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? 1000 : 100;
         long current = start ? SelectionStartMs : SelectionEndMs;
+        long step = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? CoarseStepMs : FineStepMs;
+        if (FlowDirection == FlowDirection.RightToLeft)
+            step = -step;
         long? target = e.Key switch
         {
             Key.Left => current - step,
             Key.Right => current + step,
-            Key.Home => start ? 0 : SelectionStartMs + MinimumLengthMs,
-            Key.End => start ? SelectionEndMs - MinimumLengthMs : DurationMs,
+            Key.Home => 0,
+            Key.End => _durationMs,
             _ => null,
         };
-        if (target is null)
+        if (target is not { } targetMs)
             return;
-        ActiveBoundary = start ? TrimBoundary.Start : TrimBoundary.End;
-        MoveBoundary(start, target.Value);
+        BringToFront((UIElement)sender);
+        MoveBoundary(start, targetMs);
         e.Handled = true;
     }
 
     private void MoveBoundary(bool start, long targetMs)
     {
-        long startMs = SelectionStartMs;
-        long endMs = SelectionEndMs;
         if (start)
-            startMs = Math.Clamp(targetMs, 0, Math.Max(0, endMs - MinimumLengthMs));
+        {
+            long startMs = Math.Clamp(targetMs, 0, SelectionEndMs - _minimumLengthMs);
+            Apply(startMs, SelectionEndMs, startMs);
+        }
         else
-            endMs = Math.Clamp(targetMs, Math.Min(DurationMs, startMs + MinimumLengthMs), DurationMs);
-        ApplyValues(startMs, endMs, start ? startMs : endMs);
+        {
+            long endMs = Math.Clamp(targetMs, SelectionStartMs + _minimumLengthMs, _durationMs);
+            Apply(SelectionStartMs, endMs, endMs);
+        }
     }
 
-    private void MoveRange(Point point)
+    private void MoveRange(double x)
     {
-        double width = Parts.ActualWidth;
-        if (width <= 0)
+        if (Parts.ActualWidth <= 0)
             return;
-        long requested = (long)Math.Round((point.X - _dragOrigin.X) / width * DurationMs);
-        long delta = Math.Clamp(requested, -_dragStartMs, DurationMs - _dragEndMs);
-        long startMs = _dragStartMs + delta;
-        long endMs = _dragEndMs + delta;
-        long previewMs = Math.Clamp(_dragPreviewMs + delta, startMs, endMs);
-        ApplyValues(startMs, endMs, previewMs);
+        long lengthMs = SelectionEndMs - SelectionStartMs;
+        long movedMs = (long)Math.Round((x - _dragOriginX) / Parts.ActualWidth * _durationMs);
+        long startMs = Math.Clamp(_dragStartMs + movedMs, 0, _durationMs - lengthMs);
+        long previewMs = Math.Clamp(_dragPreviewMs + startMs - _dragStartMs, startMs, startMs + lengthMs);
+        Apply(startMs, startMs + lengthMs, previewMs);
     }
 
-    private void ApplyValues(long startMs, long endMs, long previewMs)
+    private void Apply(long startMs, long endMs, long previewMs)
     {
-        startMs = Math.Clamp(startMs, 0, Math.Max(0, DurationMs - MinimumLengthMs));
-        endMs = Math.Clamp(endMs, Math.Min(DurationMs, startMs + MinimumLengthMs), DurationMs);
-        previewMs = Math.Clamp(previewMs, 0, DurationMs);
-        bool changed = startMs != SelectionStartMs || endMs != SelectionEndMs || previewMs != PreviewPositionMs;
+        if (startMs == SelectionStartMs && endMs == SelectionEndMs && previewMs == PreviewPositionMs)
+            return;
         SelectionStartMs = startMs;
         SelectionEndMs = endMs;
         PreviewPositionMs = previewMs;
         UpdateVisuals();
-        if (changed)
-            Changed?.Invoke(this, EventArgs.Empty);
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    private void FinishDrag()
+    private void BringToFront(UIElement handle)
     {
-        _dragging = DragMode.None;
-        if (Surface.IsMouseCaptured)
-            Surface.ReleaseMouseCapture();
-        Cursor = Cursors.Arrow;
+        Panel.SetZIndex(StartHandle, handle == StartHandle ? 1 : 0);
+        Panel.SetZIndex(EndHandle, handle == EndHandle ? 1 : 0);
     }
 
-    private void UpdateCursor(Point point)
+    private void UpdateCursor(double x)
     {
-        if (_dragging != DragMode.None)
-        {
-            Cursor = Cursors.SizeWE;
-            return;
-        }
         double startX = TimeToX(SelectionStartMs);
         double endX = TimeToX(SelectionEndMs);
-        bool onHandle =
-            Math.Abs(point.X - startX) <= HandleHitRadius || Math.Abs(point.X - endX) <= HandleHitRadius;
-        Cursor = onHandle || point.X >= startX && point.X <= endX ? Cursors.SizeWE : Cursors.Hand;
+        bool onHandle = Math.Min(Math.Abs(x - startX), Math.Abs(x - endX)) <= HandleHitRadius;
+        Cursor = onHandle || CanMoveRange && x >= startX && x <= endX ? Cursors.SizeWE : Cursors.Hand;
     }
 
     private void UpdateVisuals()
@@ -267,27 +224,13 @@ public partial class TrimRangeSlider : UserControl
         double startX = TimeToX(SelectionStartMs);
         double endX = TimeToX(SelectionEndMs);
         Canvas.SetLeft(RangeFill, startX);
-        RangeFill.Width = Math.Max(0, endX - startX);
-        Canvas.SetLeft(Playhead, TimeToX(PreviewPositionMs) - 1);
-        Canvas.SetLeft(StartHandle, startX - HandleWidth / 2);
-        Canvas.SetLeft(EndHandle, endX - HandleWidth / 2);
-        Panel.SetZIndex(StartHandle, ActiveBoundary == TrimBoundary.Start ? 3 : 2);
-        Panel.SetZIndex(EndHandle, ActiveBoundary == TrimBoundary.End ? 3 : 2);
+        RangeFill.Width = endX - startX;
+        Canvas.SetLeft(Playhead, TimeToX(PreviewPositionMs) - Playhead.Width / 2);
+        Canvas.SetLeft(StartHandle, startX - HandleRadius);
+        Canvas.SetLeft(EndHandle, endX - HandleRadius);
     }
 
-    private double TimeToX(long milliseconds)
-    {
-        double width = Parts.ActualWidth;
-        if (width <= 0 || DurationMs <= 0)
-            return 0;
-        return Math.Clamp((double)milliseconds / DurationMs, 0, 1) * width;
-    }
+    private double TimeToX(long milliseconds) => _durationMs <= 0 ? 0 : (double)milliseconds / _durationMs * Parts.ActualWidth;
 
-    private long XToTime(double x)
-    {
-        double width = Parts.ActualWidth;
-        if (width <= 0 || DurationMs <= 0)
-            return 0;
-        return (long)Math.Round(Math.Clamp(x / width, 0, 1) * DurationMs);
-    }
+    private long XToTime(double x) => Parts.ActualWidth <= 0 ? 0 : (long)Math.Round(Math.Clamp(x / Parts.ActualWidth, 0, 1) * _durationMs);
 }

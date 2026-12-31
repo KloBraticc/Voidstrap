@@ -6210,6 +6210,12 @@ Eraro: {0}</value>
   <data name="Ui.Clipper.TrimSaved" xml:space="preserve">
     <value>Tondita klipo konservita</value>
   </data>
+  <data name="Ui.Clipper.TrimHint" xml:space="preserve">
+    <value>Trenu la tenilojn aŭ la intervalon, alklaku por antaŭrigardi, uzu la sagoklavojn por etaj paŝoj</value>
+  </data>
+  <data name="Ui.Clipper.SelectedLength" xml:space="preserve">
+    <value>Elektita daŭro</value>
+  </data>
   <data name="Ui.Clipper.BadgeRec" xml:space="preserve">
     <value>REC</value>
   </data>
