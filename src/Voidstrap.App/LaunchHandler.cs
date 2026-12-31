@@ -803,8 +803,11 @@ public static class LaunchHandler
     private static void RunPortableLaunch(LaunchMode launchMode)
     {
         PortableSessionActive = true;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            _ = Task.Run(() => LaunchPortableRuntimeAsync(launchMode));
         KeepAliveUntilPortableSessionEnds();
-        _ = LaunchPortableRuntimeAsync(launchMode);
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            _ = LaunchPortableRuntimeAsync(launchMode);
     }
 
     private const string LaunchKeepAliveTitle = "Voidstrap Launch";
@@ -2473,7 +2476,7 @@ public static class LaunchHandler
             }
             else
             {
-                application.Dispatcher.Invoke(show);
+                application.Dispatcher.BeginInvoke(show);
             }
         }
         catch (Exception ex)
@@ -2897,16 +2900,14 @@ public static class LaunchHandler
 
     private static void SetPortableLaunchStatus(string message)
     {
-        IBootstrapperDialog? dialog = _portableDialog;
-        if (dialog is null)
+        if (Application.Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
         {
+            dispatcher.BeginInvoke(new Action<string>(SetPortableLaunchStatus), message);
             return;
         }
 
-        Dispatcher? dispatcher = (dialog as DispatcherObject)?.Dispatcher ?? Application.Current?.Dispatcher;
-        if (dispatcher is not null && !dispatcher.CheckAccess())
+        if (_portableDialog is not { } dialog)
         {
-            dispatcher.BeginInvoke(new Action<string>(SetPortableLaunchStatus), message);
             return;
         }
 
@@ -2944,25 +2945,22 @@ public static class LaunchHandler
 
     private static void ClosePortableLaunchDialog()
     {
-        IBootstrapperDialog? dialog = Interlocked.Exchange(ref _portableDialog, null);
-        if (dialog is null)
-        {
-            return;
-        }
-
         try
         {
-            void close()
+            if (Application.Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
             {
-                _portableDownloadStatus?.Dispose();
-                _portableDownloadStatus = null;
-                dialog.CloseBootstrapper();
+                dispatcher.Invoke(ClosePortableLaunchDialog, DispatcherPriority.Normal);
+                return;
             }
-            Dispatcher? dispatcher = (dialog as DispatcherObject)?.Dispatcher ?? Application.Current?.Dispatcher;
-            if (dispatcher is not null && !dispatcher.CheckAccess())
-                dispatcher.Invoke(close);
-            else
-                close();
+
+            if (Interlocked.Exchange(ref _portableDialog, null) is not { } dialog)
+            {
+                return;
+            }
+
+            _portableDownloadStatus?.Dispose();
+            _portableDownloadStatus = null;
+            dialog.CloseBootstrapper();
         }
         catch (Exception ex)
         {
@@ -3072,7 +3070,7 @@ public static class LaunchHandler
             return;
         }
 
-        application.Dispatcher.Invoke(show);
+        application.Dispatcher.Invoke(show, DispatcherPriority.Normal);
     }
 
     private static bool AwaitsPlayerConfirmation(LaunchMode launchMode) =>
