@@ -21,8 +21,10 @@ internal static class VoidstrapNewsFeed
     private static readonly HttpClient Http = CreateClient();
     private static readonly SemaphoreSlim CacheLock = new(1, 1);
     private static readonly object NotifyLock = new();
-    private static string? _etag;
+    private static FeedCopy? _latest;
     private static int _watching;
+
+    private sealed record FeedCopy(EntityTagHeaderValue Tag, string Json);
 
     private static string CachePath => Path.Combine(Paths.Cache, "NewsFeed.json");
 
@@ -48,8 +50,8 @@ internal static class VoidstrapNewsFeed
             {
                 try
                 {
-                    string? json = await FetchAsync(token).ConfigureAwait(false);
-                    if (json != null && Parse(json) is { Count: > 0 } posts)
+                    string json = await FetchAsync(token).ConfigureAwait(false);
+                    if (Parse(json) is { Count: > 0 } posts)
                     {
                         NotifyNewPosts(posts);
                         RemoveOldNotifications(posts);
@@ -78,24 +80,22 @@ internal static class VoidstrapNewsFeed
         }
     }
 
-    internal static async Task<string?> FetchAsync(CancellationToken token)
+    internal static async Task<string> FetchAsync(CancellationToken token)
     {
         const string LOG_IDENT = "VoidstrapNewsFeed::FetchAsync";
         try
         {
-            using HttpRequestMessage request = new(HttpMethod.Get, ApiUrl);
-            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github.raw+json"));
-            if (_etag != null && EntityTagHeaderValue.TryParse(_etag, out EntityTagHeaderValue? tag))
-                request.Headers.IfNoneMatch.Add(tag);
+            FeedCopy? latest = Volatile.Read(ref _latest);
+            using HttpRequestMessage request = new(HttpMethod.Get, RawUrl);
+            if (latest != null)
+                request.Headers.IfNoneMatch.Add(latest.Tag);
             using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token);
-            if (response.StatusCode == HttpStatusCode.NotModified)
-                return null;
-            if (response.IsSuccessStatusCode)
-            {
-                _etag = response.Headers.ETag?.ToString();
-                return await Voidstrap.Utility.Http.ReadStringBoundedAsync(response.Content, MaxFeedBytes, token);
-            }
-            App.Logger.WriteLine(LOG_IDENT, "GitHub API returned " + (int)response.StatusCode + ", using the raw file");
+            if (latest != null && response.StatusCode == HttpStatusCode.NotModified)
+                return latest.Json;
+            response.EnsureSuccessStatusCode();
+            string json = await Voidstrap.Utility.Http.ReadStringBoundedAsync(response.Content, MaxFeedBytes, token);
+            Volatile.Write(ref _latest, response.Headers.ETag is { } tag ? new FeedCopy(tag, json) : null);
+            return json;
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
@@ -103,13 +103,13 @@ internal static class VoidstrapNewsFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "GitHub API failed: " + ex.GetType().Name + ", using the raw file");
+            App.Logger.WriteLine(LOG_IDENT, "Raw file failed: " + ex.GetType().Name + ", using the GitHub API");
         }
-        using HttpRequestMessage rawRequest = new(HttpMethod.Get, RawUrl + "?t=" + DateTimeOffset.UtcNow.ToUnixTimeSeconds());
-        rawRequest.Headers.CacheControl = new CacheControlHeaderValue { NoCache = true };
-        using HttpResponseMessage rawResponse = await Http.SendAsync(rawRequest, HttpCompletionOption.ResponseHeadersRead, token);
-        rawResponse.EnsureSuccessStatusCode();
-        return await Voidstrap.Utility.Http.ReadStringBoundedAsync(rawResponse.Content, MaxFeedBytes, token);
+        using HttpRequestMessage apiRequest = new(HttpMethod.Get, ApiUrl);
+        apiRequest.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github.raw+json"));
+        using HttpResponseMessage apiResponse = await Http.SendAsync(apiRequest, HttpCompletionOption.ResponseHeadersRead, token);
+        apiResponse.EnsureSuccessStatusCode();
+        return await Voidstrap.Utility.Http.ReadStringBoundedAsync(apiResponse.Content, MaxFeedBytes, token);
     }
 
     internal static List<NewsPost>? Parse(string json)

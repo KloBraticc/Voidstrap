@@ -6016,6 +6016,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _accountsPage?.Release();
         _accountsPage = null;
         _robloxNewsPage = null;
+        _newsPage?.Release();
+        _newsPage = null;
         _recordingsPage?.Release();
         _recordingsPage = null;
         try

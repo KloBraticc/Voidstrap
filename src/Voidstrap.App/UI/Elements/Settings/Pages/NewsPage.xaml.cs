@@ -10,7 +10,7 @@ public partial class NewsPage : UiPage
 {
     private readonly NewsViewModel _viewModel = new();
     private readonly DispatcherTimer _rotation = new() { Interval = TimeSpan.FromSeconds(7) };
-    private readonly DispatcherTimer _livePoll = new() { Interval = TimeSpan.FromSeconds(15) };
+    private readonly DispatcherTimer _livePoll = new() { Interval = TimeSpan.FromMinutes(1) };
     private bool _hoveringFeatured;
 
     public NewsPage()
@@ -83,5 +83,10 @@ public partial class NewsPage : UiPage
 
     private void Featured_MouseEnter(object sender, MouseEventArgs e) => _hoveringFeatured = true;
 
-    private void Featured_MouseLeave(object sender, MouseEventArgs e) => _hoveringFeatured = false;
+    private void Featured_MouseLeave(object sender, MouseEventArgs e)
+    {
+        _hoveringFeatured = false;
+        _rotation.Stop();
+        _rotation.IsEnabled = IsVisible;
+    }
 }

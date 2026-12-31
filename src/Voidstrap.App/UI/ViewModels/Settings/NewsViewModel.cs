@@ -24,16 +24,25 @@ public sealed partial class NewsViewModel : ObservableObject, IDisposable
 
     public bool HasFeatured => FeaturedPost != null;
 
+    public bool HasSeveralFeatured => Featured.Count > 1;
+
     public bool HasPosts => Posts.Count > 0;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowEmpty))]
+    [NotifyPropertyChangedFor(nameof(ShowEmpty), nameof(ShowError))]
     public partial bool IsLoading { get; set; }
 
-    public bool ShowEmpty => !IsLoading && Featured.Count == 0;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowEmpty), nameof(ShowError))]
+    public partial bool LoadFailed { get; set; }
+
+    public bool ShowEmpty => !IsLoading && !LoadFailed && Featured.Count == 0;
+
+    public bool ShowError => !IsLoading && LoadFailed && Featured.Count == 0;
 
     public NewsViewModel()
     {
+        IsLoading = true;
         ModVotes.Changed += OnVotesChanged;
         _ = InitializeAsync();
         _ = ModVotes.RefreshAsync(CancellationToken.None);
@@ -82,7 +91,7 @@ public sealed partial class NewsViewModel : ObservableObject, IDisposable
 
     internal void StepFeatured(int step)
     {
-        if (Featured.Count == 0)
+        if (Featured.Count < 2)
             return;
         int index = FeaturedPost == null ? 0 : Math.Max(0, Featured.IndexOf(FeaturedPost));
         SetFeatured(Featured[((index + step) % Featured.Count + Featured.Count) % Featured.Count]);
@@ -116,9 +125,10 @@ public sealed partial class NewsViewModel : ObservableObject, IDisposable
             IsLoading = true;
         try
         {
-            string? json = await VoidstrapNewsFeed.FetchAsync(token);
-            if (token.IsCancellationRequested || _disposed || json == null)
+            string json = await VoidstrapNewsFeed.FetchAsync(token);
+            if (token.IsCancellationRequested || _disposed)
                 return;
+            LoadFailed = false;
             if (Apply(json))
                 await VoidstrapNewsFeed.WriteCacheAsync(json);
         }
@@ -127,6 +137,8 @@ public sealed partial class NewsViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex)
         {
+            if (!token.IsCancellationRequested && !_disposed)
+                LoadFailed = true;
             App.Logger.WriteLine(LOG_IDENT, "Feed load failed: " + ex.GetType().Name);
         }
         finally
@@ -143,7 +155,7 @@ public sealed partial class NewsViewModel : ObservableObject, IDisposable
         if (VoidstrapNewsFeed.Parse(json) is not { Count: > 0 } posts)
             return false;
         VoidstrapNewsFeed.NotifyNewPosts(posts);
-        string? currentTitle = FeaturedPost?.Title;
+        NewsPost? current = FeaturedPost;
         _shownJson = json;
         Posts.Clear();
         Featured.Clear();
@@ -155,10 +167,12 @@ public sealed partial class NewsViewModel : ObservableObject, IDisposable
             else
                 Posts.Add(post);
         }
-        SetFeatured(Featured.FirstOrDefault(post => post.Title == currentTitle) ?? Featured[0]);
+        SetFeatured(Featured.FirstOrDefault(post => post.Id == current?.Id && post.Title == current?.Title) ?? Featured[0]);
         LoadVotes();
+        OnPropertyChanged(nameof(HasSeveralFeatured));
         OnPropertyChanged(nameof(HasPosts));
         OnPropertyChanged(nameof(ShowEmpty));
+        OnPropertyChanged(nameof(ShowError));
         return true;
     }
 
