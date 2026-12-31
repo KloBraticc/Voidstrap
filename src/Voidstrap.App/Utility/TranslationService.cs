@@ -4,7 +4,7 @@ using System.Windows.Threading;
 
 namespace Voidstrap.Utility
 {
-    public static class TranslationService
+    public static partial class TranslationService
     {
         private const int BatchCount = 48;
         private const int BatchChars = 4000;
@@ -122,12 +122,31 @@ namespace Voidstrap.Utility
             return _sources.TryGetValue(Key(NormalizeLang(targetLanguage), text), out original!);
         }
 
-        private static void Store(string lang, ConcurrentDictionary<string, string> bucket, string source, string translated)
+        private static string Store(string lang, ConcurrentDictionary<string, string> bucket, string source, string translated)
         {
+            translated = KeepFixedParts(source, translated);
             bucket[source] = translated;
             if (translated != source)
                 _sources.TryAdd(Key(lang, translated), source);
+            return translated;
         }
+
+        [GeneratedRegex(@"\{[^{}]*\}|\|\s*\*.*", RegexOptions.Singleline)]
+        private static partial Regex FixedPartRegex { get; }
+
+        private static string KeepFixedParts(string source, string translated)
+        {
+            if (!FixedPartRegex.IsMatch(source))
+                return translated;
+            string[] expected = FindFixedParts(source);
+            string[] found = FindFixedParts(translated);
+            if (expected.Length == 1 && found.Length == 1)
+                return translated.Replace(found[0], expected[0], StringComparison.Ordinal);
+            return expected.SequenceEqual(found) ? translated : source;
+        }
+
+        private static string[] FindFixedParts(string text) =>
+            [.. FixedPartRegex.Matches(text).Select(match => match.Value).Order(StringComparer.Ordinal)];
 
         private static bool LooksLikeUrl(string text)
         {
@@ -295,8 +314,7 @@ namespace Voidstrap.Utility
                             continue;
 
                         stored = true;
-                        any |= translated != need[i];
-                        Store(lang, bucket, need[i], translated);
+                        any |= Store(lang, bucket, need[i], translated) != need[i];
                     }
                 }
             }
