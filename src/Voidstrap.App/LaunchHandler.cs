@@ -3078,17 +3078,40 @@ public static class LaunchHandler
 
     internal static Task ClosingOtherInstances { get; private set; } = Task.CompletedTask;
 
+    internal static Task ClosingOtherLaunches { get; private set; } = Task.CompletedTask;
+
     internal static void BeginClosingOtherInstances(bool preserveSettings)
     {
-        Task earlier = ClosingOtherInstances;
-        ClosingOtherInstances = Task.Run(async () =>
+        if (!ClosingOtherInstances.IsCompleted)
+            return;
+        TaskCompletionSource launchesClosed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        ClosingOtherLaunches = launchesClosed.Task;
+        ClosingOtherInstances = Task.Run(() =>
         {
-            await earlier;
-            CloseOtherInstances(preserveSettings);
+            try
+            {
+                CloseOtherInstances(preserveSettings, launchesClosed: launchesClosed);
+            }
+            finally
+            {
+                launchesClosed.TrySetResult();
+            }
         });
     }
 
-    internal static void CloseOtherInstances(bool preserveSettings = false, bool closeSessions = false)
+    private static bool ShowsSettings(Process process)
+    {
+        try
+        {
+            return process.MainWindowTitle == Strings.Menu_Title;
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
+    }
+
+    internal static void CloseOtherInstances(bool preserveSettings = false, bool closeSessions = false, TaskCompletionSource? launchesClosed = null)
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
             return;
@@ -3104,7 +3127,7 @@ public static class LaunchHandler
                 return;
             }
             int processId = Environment.ProcessId;
-            Process[] processesByName = Process.GetProcessesByName("Voidstrap");
+            Process[] processesByName = [.. Process.GetProcessesByName("Voidstrap").OrderBy(ShowsSettings)];
             foreach (Process process in processesByName)
             {
                 try
@@ -3113,8 +3136,12 @@ public static class LaunchHandler
                     {
                         continue;
                     }
-                    if (preserveSettings && process.MainWindowTitle == Strings.Menu_Title)
-                        continue;
+                    if (ShowsSettings(process))
+                    {
+                        launchesClosed?.TrySetResult();
+                        if (preserveSettings)
+                            continue;
+                    }
                     if (!closeSessions && Watcher.IsHostingSession(process.Id) && process.Responding)
                     {
                         App.Logger.WriteLine(

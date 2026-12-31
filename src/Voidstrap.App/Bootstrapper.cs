@@ -670,7 +670,7 @@ public partial class Bootstrapper
         bool mutexExists = IsAnotherLaunchRunning();
         if (mutexExists)
         {
-            await LaunchHandler.ClosingOtherInstances.WaitAsync(_cancelTokenSource.Token);
+            await LaunchHandler.ClosingOtherLaunches.WaitAsync(_cancelTokenSource.Token);
             mutexExists = IsAnotherLaunchRunning();
         }
         if (mutexExists)
@@ -810,6 +810,7 @@ public partial class Bootstrapper
             await StartRoblox(_cancelTokenSource.Token);
         }
         Dialog?.CloseBootstrapper();
+        await LaunchHandler.ClosingOtherInstances;
         await RememberFoundUpdateAsync();
         if (InstallOnly)
         {

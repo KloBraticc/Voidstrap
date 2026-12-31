@@ -119,7 +119,7 @@ public partial class Bootstrapper
         }
         try
         {
-            await LaunchHandler.ClosingOtherInstances.WaitAsync(ct);
+            await LaunchHandler.ClosingOtherLaunches.WaitAsync(ct);
             if (!_safeMode)
                 await LaunchCustomIntegrations(LOG_IDENT, preLaunch: true, ct);
             if (_launchMode == LaunchMode.Player && !_noConnection)
