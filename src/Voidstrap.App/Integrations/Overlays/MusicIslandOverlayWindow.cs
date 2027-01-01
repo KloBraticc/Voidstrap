@@ -284,6 +284,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
+        UpdateClock();
         if (IsVisible && !_initialRefreshPending)
             _ = RefreshNowAsync();
     }
@@ -438,7 +439,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     private void UpdateClock()
     {
-        _clock.IsEnabled = _shown && (_expanded || _hovered);
+        _clock.IsEnabled = IsVisible && _shown && (_expanded || _hovered);
         MemoryManager.SetOverlayActive(ResourceKey, _clock.IsEnabled);
     }
 
