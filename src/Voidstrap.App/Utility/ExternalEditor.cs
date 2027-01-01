@@ -110,7 +110,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not open " + editor.Name + ": " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not open " + editor.Name + ": " + ex.Message);
                 return PlatformShell.TryOpenUrl(filePath);
             }
         }
@@ -133,7 +133,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Editor detection failed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Editor detection failed: " + ex.Message);
             }
             return found;
         }
@@ -164,7 +164,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not open " + editor.Name + ": " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not open " + editor.Name + ": " + ex.Message);
                 return false;
             }
         }
@@ -231,7 +231,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Editor detection failed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Editor detection failed: " + ex.Message);
             }
 
             if (Voidstrap.Utility.Platform.IsWindows)
@@ -283,7 +283,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not open " + editor.Name + ": " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not open " + editor.Name + ": " + ex.Message);
                 return false;
             }
         }

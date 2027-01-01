@@ -27,7 +27,7 @@ public partial class RobloxFullscreen
 
     public static async Task WaitAndTriggerFullscreenAsync(CancellationToken cancellationToken)
     {
-        const string LOG_IDENT = "RobloxFullscreen::WaitAndTriggerAltEnter";
+        const string LOG_IDENT = "RobloxFullscreen::WaitAndTriggerFullscreenAsync";
 
         string processName = Voidstrap.App.RobloxPlayerAppName.Split('.')[0];
         Voidstrap.App.Logger.WriteLine(LOG_IDENT, $"Waiting for {processName} to start and become visible...");
@@ -71,7 +71,7 @@ public partial class RobloxFullscreen
         }
 
         if (!cancellationToken.IsCancellationRequested)
-            Voidstrap.App.Logger.WriteLine(LOG_IDENT, "Timed out waiting for Roblox window");
+            Voidstrap.App.Logger.WriteWarning(LOG_IDENT, "Timed out waiting for Roblox window");
     }
 
     private static void SendAltEnter()

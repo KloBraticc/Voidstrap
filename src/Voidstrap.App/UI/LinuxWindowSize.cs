@@ -92,7 +92,7 @@ internal static class LinuxWindowSize
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxWindowSize::MoveTopRight", "The window could not be positioned: " + ex.Message);
+            App.Logger.WriteWarning("LinuxWindowSize::MoveTopRight", "The window could not be positioned: " + ex.Message);
             return false;
         }
     }
@@ -114,7 +114,7 @@ internal static class LinuxWindowSize
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxWindowSize::TryGet", "The window size could not be read: " + ex.Message);
+            App.Logger.WriteWarning("LinuxWindowSize::TryGet", "The window size could not be read: " + ex.Message);
             return false;
         }
     }
@@ -150,7 +150,7 @@ internal static class LinuxWindowSize
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxWindowSize::TryApply", "The window size could not be applied: " + ex.Message);
+            App.Logger.WriteWarning("LinuxWindowSize::TryApply", "The window size could not be applied: " + ex.Message);
             return true;
         }
     }

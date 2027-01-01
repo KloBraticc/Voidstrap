@@ -115,7 +115,7 @@ public static partial class SavedAccounts
             }
             catch (Exception ex) when (!token.IsCancellationRequested && IsConnectionFailure(ex))
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Roblox did not answer for one saved account, its state is unchanged: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Roblox did not answer for one saved account, its state is unchanged: " + ex.Message);
             }
         }
         if (results.Count == 0 && accounts.Count > 0)
@@ -257,7 +257,7 @@ public static partial class SavedAccounts
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The signed in account could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The signed in account could not be saved: " + ex.Message);
         }
         return CurrentAccountSave.Failed;
     }
@@ -351,7 +351,7 @@ public static partial class SavedAccounts
                 }
                 catch (Exception ex) when (!token.IsCancellationRequested && IsConnectionFailure(ex))
                 {
-                    App.Logger?.WriteLine(LOG_IDENT, "Roblox did not answer for a saved login, it is added on the next refresh: " + ex.Message);
+                    App.Logger?.WriteWarning(LOG_IDENT, "Roblox did not answer for a saved login, it is added on the next refresh: " + ex.Message);
                     continue;
                 }
             }
@@ -382,7 +382,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The removed account list could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The removed account list could not be read: " + ex.Message);
             return [];
         }
     }
@@ -403,7 +403,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The removed account list could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The removed account list could not be saved: " + ex.Message);
         }
     }
 
@@ -418,7 +418,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The saved account list could not be updated: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The saved account list could not be updated: " + ex.Message);
         }
     }
 
@@ -431,11 +431,11 @@ public static partial class SavedAccounts
         {
             if (File.Exists(AccountMetaPath))
                 throw new IOException("The saved account list could not be read", failure);
-            App.Logger?.WriteLine(LOG_IDENT, "The saved account list was damaged and is rebuilt from the saved logins: " + failure?.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The saved account list was damaged and is rebuilt from the saved logins: " + failure?.Message);
             return [];
         }
         if (recovered)
-            App.Logger?.WriteLine(LOG_IDENT, "The saved account list was damaged and is restored from its backup");
+            App.Logger?.WriteWarning(LOG_IDENT, "The saved account list was damaged and is restored from its backup");
         return accounts!.Where(static account => account != null && IsLoginFileName(account.DatFile)).ToList();
     }
 
@@ -448,7 +448,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The saved accounts could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The saved accounts could not be read: " + ex.Message);
             return [];
         }
     }

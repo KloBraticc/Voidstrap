@@ -117,7 +117,7 @@ public class ExtractIconsTask : BoolBaseTask
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("ExtractIconsTask::ReadPackedIcon", "Could not read " + candidate + ": " + ex.Message);
+                App.Logger?.WriteWarning("ExtractIconsTask::ReadPackedIcon", "Could not read " + candidate + ": " + ex.Message);
             }
         }
 
@@ -148,7 +148,7 @@ public class ExtractIconsTask : BoolBaseTask
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ExtractIconsTask::WritePortableIcon", "Could not convert " + Path.GetFileName(destination) + ": " + ex.Message);
+            App.Logger?.WriteWarning("ExtractIconsTask::WritePortableIcon", "Could not convert " + Path.GetFileName(destination) + ": " + ex.Message);
         }
     }
 
@@ -179,7 +179,7 @@ public class ExtractIconsTask : BoolBaseTask
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ExtractIconsTask::RemoveAll", "Could not remove extracted icons: " + ex.Message);
+            App.Logger?.WriteWarning("ExtractIconsTask::RemoveAll", "Could not remove extracted icons: " + ex.Message);
         }
     }
 

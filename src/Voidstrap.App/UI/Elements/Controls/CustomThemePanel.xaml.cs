@@ -165,7 +165,7 @@ public partial class CustomThemePanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not read the custom theme: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not read the custom theme: " + ex.Message);
             xaml = string.Empty;
         }
         ThemeValidationResult result = string.IsNullOrEmpty(xaml)
@@ -446,7 +446,7 @@ public partial class CustomThemePanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The gradient preview could not be drawn: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The gradient preview could not be drawn: " + ex.Message);
         }
     }
 
@@ -656,7 +656,7 @@ public partial class CustomThemePanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Colour picker failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Colour picker failed: " + ex.Message);
             return false;
         }
     }
@@ -1075,7 +1075,7 @@ public partial class CustomThemePanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The code editor could not be created: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The code editor could not be created: " + ex.Message);
         }
     }
 
@@ -1120,7 +1120,7 @@ public partial class CustomThemePanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Copy failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Copy failed: " + ex.Message);
         }
     }
 
@@ -1177,7 +1177,7 @@ public partial class CustomThemePanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not watch the theme file: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not watch the theme file: " + ex.Message);
         }
     }
 
@@ -1196,7 +1196,7 @@ public partial class CustomThemePanel : UserControl
 
     private void Watcher_Error(object sender, ErrorEventArgs e)
     {
-        App.Logger?.WriteLine(LOG_IDENT, "The theme file watch hit an error: " + e.GetException().Message);
+        App.Logger?.WriteWarning(LOG_IDENT, "The theme file watch hit an error: " + e.GetException().Message);
     }
 
     private void Watcher_Changed(object sender, FileSystemEventArgs e)
@@ -1207,7 +1207,7 @@ public partial class CustomThemePanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Theme file change could not be handled: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Theme file change could not be handled: " + ex.Message);
         }
     }
 

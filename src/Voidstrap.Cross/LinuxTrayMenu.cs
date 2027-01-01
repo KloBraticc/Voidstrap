@@ -199,8 +199,8 @@ public sealed class DbusMenuObject : IDbusMenu
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine(
-                "LinuxTrayMenu::NotifyLayoutUpdated",
+            Voidstrap.App.Logger?.WriteWarning(
+                "DbusMenuObject::NotifyLayoutUpdated",
                 "The layout change could not be announced: " + ex.Message
             );
         }
@@ -358,7 +358,7 @@ public sealed class DbusMenuObject : IDbusMenu
             {
                 _timeoutLogged = true;
                 Voidstrap.App.Logger?.WriteLine(
-                    "LinuxTrayMenu::Refresh",
+                    "DbusMenuObject::RefreshCoreAsync",
                     "The interface was busy, the tray shows the last menu until it answers"
                 );
             }
@@ -366,7 +366,7 @@ public sealed class DbusMenuObject : IDbusMenu
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTrayMenu::Refresh", "The tray menu could not be rebuilt: " + ex.Message);
+            Voidstrap.App.Logger?.WriteWarning("DbusMenuObject::RefreshCoreAsync", "The tray menu could not be rebuilt: " + ex.Message);
             return false;
         }
         finally
@@ -453,7 +453,7 @@ public sealed class DbusMenuObject : IDbusMenu
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTrayMenu::Event", "The tray menu action failed: " + ex.Message);
+            Voidstrap.App.Logger?.WriteWarning("DbusMenuObject::EventAsync", "The tray menu action failed: " + ex.Message);
         }
 
         _ = RefreshAfterClickAsync();
@@ -469,7 +469,7 @@ public sealed class DbusMenuObject : IDbusMenu
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTrayMenu::Event", "The tray menu could not refresh after a click: " + ex.Message);
+            Voidstrap.App.Logger?.WriteWarning("DbusMenuObject::RefreshAfterClickAsync", "The tray menu could not refresh after a click: " + ex.Message);
         }
     }
 

@@ -492,7 +492,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine("CustomDialog::CopySystemAccent", "Could not copy " + key + ": " + ex.Message);
+                    App.Logger?.WriteWarning("CustomDialog::CopySystemAccent", "Could not copy " + key + ": " + ex.Message);
                 }
             }
         }
@@ -919,7 +919,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             {
                 if (!Voidstrap.Utility.Platform.UsesLinuxHost || !Voidstrap.UI.LinuxWebPanel.IsSupported)
                 {
-                    App.Logger.WriteLine("CustomDialog::CreateWebPanel", "The portable web engine is unavailable, this panel stays empty");
+                    App.Logger.WriteWarning("CustomDialog::HandleXmlElement_WebPanel", "The portable web engine is unavailable, this panel stays empty");
                     return host;
                 }
 
@@ -1055,7 +1055,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                 Voidstrap.Utility.RenderAcceleration.ApplyToBrowserArguments(WebPanelBrowserArgs),
                 core => OpenWebPanelAsync(dialog, core, host, folder, file),
                 core => ReleaseWebPanel(dialog, core, host),
-                () => App.Logger.WriteLine(LOG_IDENT, "A web panel stays empty")
+                () => App.Logger.WriteWarning(LOG_IDENT, "A web panel stays empty")
             )
             {
                 PageBackground = System.Drawing.Color.Transparent,
@@ -1237,7 +1237,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             catch (Exception ex)
                 when (ex is System.IO.IOException or UnauthorizedAccessException or UriFormatException or ArgumentException)
             {
-                App.Logger.WriteLine("CustomDialog::TryServeThemePage", ex.Message);
+                App.Logger.WriteWarning("CustomDialog::TryServeThemePage", ex.Message);
                 return null;
             }
         }

@@ -11,7 +11,7 @@ namespace Voidstrap.Integrations;
 
 internal static class LinuxAudioDucker
 {
-    private const string LOG_IDENT = "AudioDucker";
+    private const string LOG_IDENT = "LinuxAudioDucker";
     private const float DuckLevel = 0.2f;
     private const int FadeSteps = 4;
     private const int FadeIntervalMs = 150;
@@ -36,7 +36,7 @@ internal static class LinuxAudioDucker
                 return true;
             if (!LinuxAudioSessions.IsAvailable)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "PipeWire tools were not found, so Roblox audio cannot be lowered while it is unfocused");
+                App.Logger?.WriteWarning(LOG_IDENT, "PipeWire tools were not found, so Roblox audio cannot be lowered while it is unfocused");
                 return false;
             }
             CancellationTokenSource source = new();
@@ -130,7 +130,7 @@ internal static class LinuxAudioDucker
                     if (!waylandReported)
                     {
                         waylandReported = true;
-                        App.Logger?.WriteLine(
+                        App.Logger?.WriteWarning(
                             LOG_IDENT,
                             "Roblox is playing audio but its window is not on X11, so Voidstrap cannot tell when it loses focus"
                         );
@@ -268,7 +268,8 @@ internal static class LinuxAudioDucker
         }
         if (allRestored)
             DeleteRestoreFile();
-        App.Logger?.WriteLine(
+        App.Logger?.Write(
+            allRestored ? LogSeverity.Info : LogSeverity.Warning,
             LOG_IDENT,
             allRestored
                 ? "Roblox audio was put back to its normal volume"

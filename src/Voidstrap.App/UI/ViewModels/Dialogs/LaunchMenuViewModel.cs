@@ -127,7 +127,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The account switch failed: " + ex);
+                App.Logger.WriteWarning(LOG_IDENT, "The account switch failed: " + ex);
                 Frontend.ShowMessageBox(AccountException.Describe(ex), MessageBoxImage.Warning);
             }
             finally
@@ -164,7 +164,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
                 _accountStatus = AccountException.Describe(ex);
             }
             finally
@@ -197,7 +197,7 @@ namespace Voidstrap.UI.ViewModels.Installer
                 }
                 catch (Exception ex) when (!token.IsCancellationRequested)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "The current account could not be refreshed: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "The current account could not be refreshed: " + ex.Message);
                 }
 
                 List<SavedAccount> saved = await SavedAccounts.LoadAsync(token);
@@ -211,7 +211,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Saved accounts could not be reloaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Saved accounts could not be reloaded: " + ex.Message);
             }
         }
 
@@ -273,7 +273,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The account avatar could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The account avatar could not be loaded: " + ex.Message);
             }
             finally
             {

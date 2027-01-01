@@ -175,7 +175,7 @@ internal static class RobloxAssetCache
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not replace cached asset " + entry.Hash + ": " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not replace cached asset " + entry.Hash + ": " + ex.Message);
             }
         }
         RobloxCacheIndex.Sync(manifest);
@@ -187,7 +187,7 @@ internal static class RobloxAssetCache
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The asset cache manifest could not be written: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The asset cache manifest could not be written: " + ex.Message);
             }
         }
         App.Logger?.WriteLine(LogIdent, "Replaced " + installed + " cached Roblox assets and locked them against redownload");
@@ -238,7 +238,7 @@ internal static class RobloxAssetCache
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not restore cached asset " + hash + ": " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not restore cached asset " + hash + ": " + ex.Message);
             }
         }
         App.Logger?.WriteLine(LogIdent, "Restored " + restored.Count + " cached Roblox assets");
@@ -280,7 +280,7 @@ internal static class RobloxAssetCache
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not reapply cached asset " + hash + ": " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not reapply cached asset " + hash + ": " + ex.Message);
             }
         }
         App.Logger?.WriteLine(LogIdent, "Reapplied " + applied.Count + " cached Roblox assets");
@@ -307,7 +307,7 @@ internal static class RobloxAssetCache
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The asset cache manifest could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The asset cache manifest could not be read: " + ex.Message);
             return Array.Empty<string>();
         }
         return lines.Select(line => line.Trim()).Where(IsValidHash);
@@ -321,7 +321,7 @@ internal static class RobloxAssetCache
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not lock " + Path.GetFileName(path) + ": " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not lock " + Path.GetFileName(path) + ": " + ex.Message);
         }
     }
 
@@ -336,7 +336,7 @@ internal static class RobloxAssetCache
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not unlock " + Path.GetFileName(path) + ": " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not unlock " + Path.GetFileName(path) + ": " + ex.Message);
         }
     }
 

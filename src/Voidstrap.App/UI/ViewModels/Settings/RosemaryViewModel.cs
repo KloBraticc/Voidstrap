@@ -166,7 +166,7 @@ public sealed class RosemaryViewModel : NotifyPropertyChangedViewModel
                     continue;
                 Voidstrap.Platform.OperationResult<string> roblox = await LinuxRosemary.EnsureRobloxAsync(application, options, ReportProgress);
                 if (!roblox.Succeeded)
-                    App.Logger.WriteLine("RosemaryViewModel::Update", roblox.Failure?.Message ?? "Roblox could not be updated");
+                    App.Logger.WriteWarning("RosemaryViewModel::Update", roblox.Failure?.Message ?? "Roblox could not be updated");
             }
         }
         catch (Exception ex)
@@ -209,7 +209,7 @@ public sealed class RosemaryViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RosemaryViewModel::OpenFolder", "The Rosemary folder could not be opened: " + ex.Message);
+            App.Logger.WriteWarning("RosemaryViewModel::OpenFolder", "The Rosemary folder could not be opened: " + ex.Message);
         }
     }
 }

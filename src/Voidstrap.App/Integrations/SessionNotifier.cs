@@ -93,7 +93,7 @@ public sealed class SessionNotifier : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Stopped watching friends and badges: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Stopped watching friends and badges: " + ex.Message);
         }
     }
 
@@ -173,7 +173,7 @@ public sealed class SessionNotifier : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Friends could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Friends could not be checked: " + ex.Message);
         }
     }
 
@@ -254,7 +254,7 @@ public sealed class SessionNotifier : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Badges could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Badges could not be checked: " + ex.Message);
         }
     }
 
@@ -295,7 +295,7 @@ public sealed class SessionNotifier : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A notification could not be shown: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "A notification could not be shown: " + ex.Message);
         }
     }
 
@@ -311,7 +311,7 @@ public sealed class SessionNotifier : IDisposable
         _lastStatus = response.StatusCode;
         if (!response.IsSuccessStatusCode)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
+            App.Logger.WriteWarning(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
             return null;
         }
         return JsonDocument.Parse(

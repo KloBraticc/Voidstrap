@@ -118,13 +118,13 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
             catch (IOException ex) when (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
-                App.Logger?.WriteLine("Releases::CacheWatcher", "The release cache could not be watched: " + ex.Message);
+                App.Logger?.WriteWarning("ReleasesPage::StartCacheWatcher", "The release cache could not be watched: " + ex.Message);
             }
         }
 
         private void OnCacheWatcherError(object sender, ErrorEventArgs e)
         {
-            App.Logger?.WriteLine("Releases::CacheWatcher", "The release cache watch hit an error: " + e.GetException().Message);
+            App.Logger?.WriteWarning("ReleasesPage::OnCacheWatcherError", "The release cache watch hit an error: " + e.GetException().Message);
         }
 
         private void OnCacheFileChanged(object sender, FileSystemEventArgs e)

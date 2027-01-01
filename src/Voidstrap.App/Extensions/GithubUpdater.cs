@@ -85,7 +85,7 @@ public static class GithubUpdater
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GitHubUpdater", $"Failed to get latest release tag: {ex}");
+            App.Logger.WriteWarning("GitHubUpdater", $"Failed to get latest release tag: {ex}");
             return null;
         }
     }
@@ -153,7 +153,7 @@ public static class GithubUpdater
                     cancellationToken
                 );
 
-            App.Logger.WriteLine("GitHubUpdater", "No valid Voidstrap executable asset found.");
+            App.Logger.WriteWarning("GitHubUpdater", "No valid Voidstrap executable asset found.");
             return false;
         }
         catch (OperationCanceledException)
@@ -162,7 +162,7 @@ public static class GithubUpdater
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GitHubUpdater", $"Update failed: {ex}");
+            App.Logger.WriteWarning("GitHubUpdater", $"Update failed: {ex}");
             return false;
         }
     }
@@ -295,7 +295,7 @@ public static class GithubUpdater
         string? bundle = CurrentMacBundle();
         if (asset == null || bundle == null)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "GitHubUpdater",
                 asset == null
                     ? "The release " + tag + " has no macOS build for this Mac"
@@ -312,7 +312,7 @@ public static class GithubUpdater
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("GitHubUpdater", "The folder holding Voidstrap is not writable, so the update was skipped: " + parent);
+            App.Logger.WriteWarning("GitHubUpdater", "The folder holding Voidstrap is not writable, so the update was skipped: " + parent);
             return false;
         }
 
@@ -332,7 +332,7 @@ public static class GithubUpdater
             string? fresh = Directory.GetDirectories(extracted, "*.app").FirstOrDefault();
             if (fresh == null || !File.Exists(Path.Combine(fresh, "Contents", "MacOS", Path.GetFileName(Paths.Process))))
             {
-                App.Logger.WriteLine("GitHubUpdater", "The downloaded macOS build did not contain Voidstrap");
+                App.Logger.WriteWarning("GitHubUpdater", "The downloaded macOS build did not contain Voidstrap");
                 return false;
             }
             await RunMacToolAsync("/usr/bin/ditto", [fresh, staging], cancellationToken).ConfigureAwait(false);
@@ -390,7 +390,7 @@ public static class GithubUpdater
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
+            App.Logger.WriteWarning("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
         }
     }
 
@@ -457,7 +457,7 @@ public static class GithubUpdater
             && !LinuxBundleInstaller.CanUpdateInPlace(installation.ExecutablePath)
         )
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "GitHubUpdater",
                 "The folder holding Voidstrap is not writable, so the update was skipped: " + installation.ExecutablePath
             );
@@ -508,7 +508,7 @@ public static class GithubUpdater
         {
             App.State.Prop.StagedLinuxUpdateTag = tag;
             App.State.Save();
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "GitHubUpdater",
                 "The " + installation.Kind + " update to " + tag + " is staged, restart the computer to finish installing it"
             );
@@ -521,7 +521,7 @@ public static class GithubUpdater
                 App.State.Prop.DeclinedLinuxUpdateTag = tag;
                 App.State.Save();
             }
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "GitHubUpdater",
                 "The " + installation.Kind + " update could not be installed: " + (result.Failure?.Message ?? "Unknown package error")
             );
@@ -533,7 +533,7 @@ public static class GithubUpdater
                 .ConfigureAwait(false)
         )
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "GitHubUpdater",
                 "The package manager finished but " + installation.PackageName + " is still older than " + tag
             );
@@ -579,7 +579,7 @@ public static class GithubUpdater
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
+                App.Logger.WriteWarning("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
             }
         }
     }
@@ -642,7 +642,7 @@ public static class GithubUpdater
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
+                App.Logger.WriteWarning("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
             }
         }
     }
@@ -692,7 +692,7 @@ public static class GithubUpdater
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
+                App.Logger.WriteWarning("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
             }
         }
     }
@@ -729,7 +729,7 @@ public static class GithubUpdater
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
+                App.Logger.WriteWarning("GitHubUpdater", "Temporary update cleanup failed: " + ex.Message);
             }
         }
     }
@@ -760,7 +760,7 @@ public static class GithubUpdater
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 backupExe = currentExe + "." + Guid.NewGuid().ToString("N") + ".old";
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "GitHubUpdater",
                     "The previous backup is still in use, keeping this one as " + Path.GetFileName(backupExe)
                 );
@@ -827,7 +827,7 @@ public static class GithubUpdater
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GitHubUpdater", "Installed version metadata update failed: " + ex.Message);
+            App.Logger.WriteWarning("GitHubUpdater", "Installed version metadata update failed: " + ex.Message);
         }
     }
 

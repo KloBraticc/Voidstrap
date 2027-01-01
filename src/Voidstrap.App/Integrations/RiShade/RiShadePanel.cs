@@ -32,7 +32,7 @@ namespace Voidstrap.Integrations.RiShade
 
             if (!LinuxRiShadeShaders.RuntimeSupported)
             {
-                App.Logger.WriteLine("RiShadePanel", LinuxRiShadeShaders.UnsupportedRuntimeMessage);
+                App.Logger.WriteWarning("RiShadePanel", LinuxRiShadeShaders.UnsupportedRuntimeMessage);
                 return;
             }
             ToggleLinuxPanel();

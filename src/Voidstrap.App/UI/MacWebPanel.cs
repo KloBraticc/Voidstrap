@@ -121,7 +121,7 @@ internal sealed class MacWebPanel : FrameworkElement, IDisposable
     {
         bool allowed = LinuxWebPanel.IsAllowed(folder, uri);
         if (!allowed)
-            App.Logger?.WriteLine("MacWebPanel::IsAllowed", "Blocked navigation to " + uri);
+            App.Logger?.WriteWarning("MacWebPanel::IsAllowed", "Blocked navigation to " + uri);
         return allowed;
     }
 

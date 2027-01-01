@@ -67,7 +67,7 @@ public partial class VoidstrapModsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("VoidstrapModsPage::LibraryPoll_Tick", "Could not check the library: " + ex.Message);
+            App.Logger.WriteWarning("VoidstrapModsPage::LibraryPoll_Tick", "Could not check the library: " + ex.Message);
         }
     }
 
@@ -166,7 +166,7 @@ public partial class VoidstrapModsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("VoidstrapModsPage::RenderMods", ex);
+            App.Logger.WriteException("VoidstrapModsPage::RenderTimer_Tick", ex);
         }
         finally
         {
@@ -643,7 +643,7 @@ public partial class VoidstrapModsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("VoidstrapMods", "The mod list could not be rendered: " + ex.Message);
+            App.Logger.WriteWarning("VoidstrapMods", "The mod list could not be rendered: " + ex.Message);
         }
     }
 
@@ -866,7 +866,7 @@ public partial class VoidstrapModsPage : UiPage
         {
             if (known != null)
             {
-                App.Logger.WriteLine("VoidstrapModsPage::LoadLibraryAsync", "Showing the saved library: " + ex.Message);
+                App.Logger.WriteWarning("VoidstrapModsPage::LoadLibraryAsync", "Showing the saved library: " + ex.Message);
                 return;
             }
             LibraryHost.Items.Clear();
@@ -923,7 +923,7 @@ public partial class VoidstrapModsPage : UiPage
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            App.Logger.WriteLine("VoidstrapModsPage::LoadLibraryIconAsync", mod.Name + " icon failed: " + ex.Message);
+            App.Logger.WriteWarning("VoidstrapModsPage::LoadLibraryIconAsync", mod.Name + " icon failed: " + ex.Message);
             return (mod.Id, null);
         }
     }
@@ -1347,7 +1347,7 @@ public partial class VoidstrapModsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The history of " + mod.Id + " could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The history of " + mod.Id + " could not be loaded: " + ex.Message);
             if (_detailMod?.Id != mod.Id)
                 return;
             ShowHistoryMessage(ChangelogHost, Strings.ContextMenu_GameHistory_LoadFailed, false);
@@ -1606,7 +1606,7 @@ public partial class VoidstrapModsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The library could not be loaded for " + id + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The library could not be loaded for " + id + ": " + ex.Message);
             return;
         }
         _libraryIndex ??= index;

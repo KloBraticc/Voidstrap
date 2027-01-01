@@ -41,7 +41,7 @@ public class ModPresetFileData
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ModPresetFileData", "Could not read the built in file " + resource + ": " + ex.Message);
+            App.Logger?.WriteWarning("ModPresetFileData", "Could not read the built in file " + resource + ": " + ex.Message);
         }
     }
 
@@ -75,7 +75,7 @@ public class ModPresetFileData
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ModPresetFileData", "Could not read " + FullFilePath + ": " + ex.Message);
+            App.Logger?.WriteWarning("ModPresetFileData", "Could not read " + FullFilePath + ": " + ex.Message);
             return null;
         }
     }

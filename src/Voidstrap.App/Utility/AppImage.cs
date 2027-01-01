@@ -449,7 +449,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("AppImage::DiskCache", ex.Message);
+                App.Logger.WriteWarning("AppImage::DiskCache", ex.Message);
             }
         }
 
@@ -473,7 +473,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("AppImage::DiskCache", "Prune failed: " + ex.Message);
+                App.Logger.WriteWarning("AppImage::DiskCache", "Prune failed: " + ex.Message);
             }
         }
 

@@ -93,7 +93,7 @@ internal static class PinnedGames
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("PinnedGames::Read", "Skipped " + Path.GetFileName(path) + ": " + ex.Message);
+            App.Logger.WriteWarning("PinnedGames::Read", "Skipped " + Path.GetFileName(path) + ": " + ex.Message);
             return null;
         }
     }

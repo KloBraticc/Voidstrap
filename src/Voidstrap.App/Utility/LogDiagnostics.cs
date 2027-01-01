@@ -10,7 +10,7 @@ namespace Voidstrap.Utility;
 
 internal static class LogDiagnostics
 {
-    private const string LOG_IDENT = "App::Diagnostics";
+    private const string LOG_IDENT = "LogDiagnostics";
 
     internal const string MarkerExtension = ".running";
 
@@ -35,7 +35,7 @@ internal static class LogDiagnostics
                 + RuntimeInformation.ProcessArchitecture
                 + " process",
             ".NET " + Environment.Version + ", " + Environment.ProcessorCount + " logical cores, " + TotalMemory(),
-            "Interface language " + CultureInfo.CurrentUICulture.Name,
+            "Interface language " + (CultureInfo.CurrentUICulture.Name.Length > 0 ? CultureInfo.CurrentUICulture.Name : "neutral"),
             "Started "
                 + (Paths.StartedByLauncher ? "through the launcher" : "directly")
                 + ", "

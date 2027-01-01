@@ -105,7 +105,7 @@ internal static class SoberOnboarding
                     nextConnect = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                     if (bus is null && DateTime.UtcNow - started > BusDeadline)
                     {
-                        App.Logger.WriteLine(Tag, "The accessibility bus is unavailable, Sober setup needs a click");
+                        App.Logger.WriteWarning(Tag, "The accessibility bus is unavailable, Sober setup needs a click");
                         Reveal(hidden, cloak);
                         return false;
                     }
@@ -173,7 +173,7 @@ internal static class SoberOnboarding
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(Tag, "Could not get past the Sober setup automatically: " + ex.Message);
+            App.Logger.WriteWarning(Tag, "Could not get past the Sober setup automatically: " + ex.Message);
             Reveal(hidden, cloak);
             return false;
         }
@@ -262,7 +262,7 @@ internal static class SoberOnboarding
             catch (Exception ex)
             {
                 bus.Dispose();
-                App.Logger.WriteLine(Tag, "The accessibility bus at " + address + " could not be reached: " + ex.Message);
+                App.Logger.WriteWarning(Tag, "The accessibility bus at " + address + " could not be reached: " + ex.Message);
             }
         }
         return null;

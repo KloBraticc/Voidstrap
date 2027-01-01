@@ -96,7 +96,7 @@ namespace Voidstrap.Utility
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LogTag, $"Enumerate failed for {folder}: {ex.Message}");
+                    App.Logger.WriteWarning(LogTag, $"Enumerate failed for {folder}: {ex.Message}");
                 }
             }
             return images;
@@ -109,7 +109,7 @@ namespace Voidstrap.Utility
                 var root = FindRobloxContentDir();
                 if (root == null)
                 {
-                    App.Logger.WriteLine(LogTag, "Could not find the Roblox install directory.");
+                    App.Logger.WriteWarning(LogTag, "Could not find the Roblox install directory.");
                     return 0;
                 }
 
@@ -134,7 +134,7 @@ namespace Voidstrap.Utility
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(LogTag, $"Skip {Path.GetFileName(src)}: {ex.Message}");
+                        App.Logger.WriteWarning(LogTag, $"Skip {Path.GetFileName(src)}: {ex.Message}");
                     }
 
                     done++;
@@ -161,7 +161,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogTag, $"Clear failed: {ex.Message}");
+                App.Logger.WriteWarning(LogTag, $"Clear failed: {ex.Message}");
             }
         }
 

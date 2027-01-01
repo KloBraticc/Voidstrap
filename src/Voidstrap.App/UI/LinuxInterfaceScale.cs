@@ -103,7 +103,7 @@ internal static class LinuxInterfaceScale
         }
         catch (ArgumentException ex)
         {
-            App.Logger.WriteLine(LogIdent, type.Name + " keeps its own size: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, type.Name + " keeps its own size: " + ex.Message);
         }
     }
 
@@ -117,7 +117,7 @@ internal static class LinuxInterfaceScale
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
         {
-            App.Logger.WriteLine(LogIdent, "Effects stay on: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Effects stay on: " + ex.Message);
         }
     }
 
@@ -138,7 +138,7 @@ internal static class LinuxInterfaceScale
                 source = "VOIDSTRAP_SCALE";
                 return Math.Round(requested, 2);
             }
-            App.Logger.WriteLine(LogIdent, "VOIDSTRAP_SCALE was ignored because it is not a number from 0.5 to 4");
+            App.Logger.WriteWarning(LogIdent, "VOIDSTRAP_SCALE was ignored because it is not a number from 0.5 to 4");
         }
 
         if (Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetXftDpi(out double dpi))

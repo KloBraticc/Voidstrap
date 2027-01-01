@@ -315,7 +315,7 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or PlatformNotSupportedException)
 		{
-			App.Logger?.WriteLine("MocktailViewModel::Load", ex.Message);
+			App.Logger?.WriteWarning("MocktailViewModel::Load", ex.Message);
 			ConfigPath = LinuxMocktailRuntimeProvider.MocktailConfigRoot(false) + Path.DirectorySeparatorChar + "config.yaml";
 		}
 
@@ -333,7 +333,7 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
 		{
-			App.Logger?.WriteLine("MocktailViewModel::Load", ex.Message);
+			App.Logger?.WriteWarning("MocktailViewModel::Load", ex.Message);
 		}
 		OnPropertyChanged(string.Empty);
 	}

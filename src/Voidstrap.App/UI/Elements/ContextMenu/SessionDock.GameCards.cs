@@ -250,7 +250,7 @@ public partial class SessionDock
             }
             catch (Exception ex) when (!token.IsCancellationRequested)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not refresh recent game details: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Could not refresh recent game details: " + ex.Message);
             }
             token.ThrowIfCancellationRequested();
             if (ReferenceEquals(_data, current) && current.UniverseDetails?.Data?.Name is { Length: > 0 } currentName)
@@ -272,7 +272,7 @@ public partial class SessionDock
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not load the game cards: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not load the game cards: " + ex.Message);
         }
         finally
         {
@@ -388,7 +388,7 @@ public partial class SessionDock
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not refresh game icons: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not refresh game icons: " + ex.Message);
         }
     }
 
@@ -402,7 +402,7 @@ public partial class SessionDock
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not load game covers: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not load game covers: " + ex.Message);
         }
     }
 
@@ -976,7 +976,7 @@ public partial class SessionDock
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The selected game could not be opened: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The selected game could not be opened: " + ex.Message);
             launched = false;
         }
         finally

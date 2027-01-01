@@ -57,7 +57,7 @@ public static class RoundedWindowChrome
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RoundedWindowChrome::Prepare", "Could not enable transparency: " + ex.Message);
+            App.Logger?.WriteWarning("RoundedWindowChrome::Prepare", "Could not enable transparency: " + ex.Message);
         }
     }
 
@@ -96,7 +96,7 @@ public static class RoundedWindowChrome
 
                 if (Voidstrap.Utility.Platform.UsesLinuxHost && !window.AllowsTransparency)
                 {
-                    App.Logger?.WriteLine(
+                    App.Logger?.WriteWarning(
                         "RoundedWindowChrome::ApplyTransparentStyle",
                         "AllowsTransparency did not take effect for " + window.Title + ", the platform ignored it"
                     );
@@ -105,7 +105,7 @@ public static class RoundedWindowChrome
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "RoundedWindowChrome::ApplyTransparentStyle",
                 "Transparency could not be enabled for " + window.Title + ": " + ex.Message
             );
@@ -422,7 +422,7 @@ public static class RoundedWindowChrome
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RoundedWindowChrome::ApplyStartupLocation", "Could not position window: " + ex.Message);
+            App.Logger?.WriteWarning("RoundedWindowChrome::ApplyStartupLocation", "Could not position window: " + ex.Message);
         }
     }
 
@@ -589,7 +589,7 @@ public static class RoundedWindowChrome
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RoundedWindowChrome::ApplyNativeRounding", "Native rounding failed: " + ex.Message);
+            App.Logger?.WriteWarning("RoundedWindowChrome::ApplyNativeRounding", "Native rounding failed: " + ex.Message);
         }
     }
 

@@ -175,7 +175,7 @@ public partial class FastFlagEditorPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("FastFlagEditor::KnownFlags", "Known flag list unavailable: " + ex.Message);
+            App.Logger.WriteWarning("FastFlagEditorPage::Page_Loaded", "Known flag list unavailable: " + ex.Message);
             _knownFlagsTask = null;
             return;
         }
@@ -282,7 +282,7 @@ public partial class FastFlagEditorPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("FastFlagEditor::KnownFlags", "Failed to fetch " + url + ": " + ex.Message);
+            App.Logger.WriteWarning("FastFlagEditorPage::FetchFlagNamesAsync", "Failed to fetch " + url + ": " + ex.Message);
         }
         return names;
     }
@@ -363,7 +363,7 @@ public partial class FastFlagEditorPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("FastFlagEditor::KnownFlags", "Known flag list unavailable: " + ex.Message);
+            App.Logger.WriteWarning("FastFlagEditorPage::KickKnownFlagsRefresh", "Known flag list unavailable: " + ex.Message);
             _knownFlagsTask = null;
             return;
         }
@@ -560,7 +560,7 @@ public partial class FastFlagEditorPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FastFlagEditor::StepUndo", ex);
+            App.Logger.WriteException("FastFlagEditorPage::StepUndo", ex);
         }
         _lastState = SnapshotProp();
         ReloadList();
@@ -687,7 +687,7 @@ public partial class FastFlagEditorPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FastFlagEditor::Undo", ex);
+            App.Logger.WriteException("FastFlagEditorPage::UndoEntry", ex);
             Frontend.ShowMessageBox("That change could not be reverted: " + ex.Message, MessageBoxImage.Hand);
             return;
         }
@@ -989,7 +989,7 @@ public partial class FastFlagEditorPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FastFlagEditor::Profiles", ex);
+            App.Logger.WriteException("FastFlagEditorPage::ShowProfilesDialog", ex);
             Frontend.ShowMessageBox("That profile could not be applied: " + ex.Message, MessageBoxImage.Hand);
             return;
         }
@@ -1227,7 +1227,7 @@ public partial class FastFlagEditorPage : UiPage
         catch (Exception ex)
         {
             Frontend.ShowMessageBox("An error occurred while deleting flags:\n" + ex.Message, MessageBoxImage.Hand);
-            App.Logger.WriteException("FastFlagEditor::DeleteAll", ex);
+            App.Logger.WriteException("FastFlagEditorPage::DeleteAllButton_Click", ex);
         }
     }
 
@@ -1372,7 +1372,7 @@ public partial class FastFlagEditorPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FastFlagEditor::Export", ex);
+            App.Logger.WriteException("FastFlagEditorPage::SaveJSONToFile", ex);
             Frontend.ShowMessageBox("The file could not be saved: " + ex.Message, MessageBoxImage.Hand);
         }
     }

@@ -324,7 +324,7 @@ public partial class FastFlagsPage : UiPage, ISubPageHost
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FastFlagsPage::ApplyRecommended", ex);
+            App.Logger.WriteException("FastFlagsPage::CheckSystemButton_Click", ex);
             Frontend.ShowMessageBox("The recommended flags could not be applied: " + ex.Message, MessageBoxImage.Hand);
         }
         finally

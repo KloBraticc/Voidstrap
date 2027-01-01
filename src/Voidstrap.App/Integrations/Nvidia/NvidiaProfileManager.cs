@@ -128,7 +128,7 @@ public static class NvidiaProfileManager
             }
             catch (NvidiaDriverException ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Restoring the whole profile failed, resetting each setting instead: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Restoring the whole profile failed, resetting each setting instead: " + ex.Message);
             }
         }
         using (NvidiaDriverSession session = new())
@@ -265,7 +265,7 @@ public static class NvidiaProfileManager
         }
         catch (Win32Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Administrator access was not granted: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Administrator access was not granted: " + ex.Message);
             return false;
         }
         finally
@@ -304,7 +304,7 @@ public static class NvidiaProfileManager
         }
         catch (JsonException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The list of applied NVIDIA settings is damaged: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The list of applied NVIDIA settings is damaged: " + ex.Message);
             return [];
         }
     }

@@ -199,7 +199,7 @@ public static unsafe partial class SnapTapHook
         if (session.Worker != null && session.Worker.Join(1000))
             session.StopEvent.Dispose();
         else
-            App.Logger?.WriteLine(LOG_IDENT, "Snap Tap thread did not exit in time");
+            App.Logger?.WriteWarning(LOG_IDENT, "Snap Tap thread did not exit in time");
         App.Logger?.WriteLine(LOG_IDENT, "Snap Tap stopped");
     }
 
@@ -293,7 +293,7 @@ public static unsafe partial class SnapTapHook
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteException("SnapTap::RunSession", ex);
+            App.Logger?.WriteException("SnapTapHook::RunSession", ex);
         }
         finally
         {

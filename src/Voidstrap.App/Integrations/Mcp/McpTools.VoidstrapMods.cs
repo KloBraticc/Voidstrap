@@ -473,7 +473,7 @@ public static partial class McpTools
                         .ConfigureAwait(false);
                     if (preflight.Errors > 0)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "McpTools::ManageVoidstrapMods",
                             "Publish blocked for " + mod + " with " + preflight.Errors + " preflight failure(s)"
                         );

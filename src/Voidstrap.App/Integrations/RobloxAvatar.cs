@@ -174,7 +174,7 @@ internal static partial class RobloxAvatar
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The last avatar could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The last avatar could not be read: " + ex.Message);
             return null;
         }
     }
@@ -191,7 +191,7 @@ internal static partial class RobloxAvatar
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, Path.GetFileName(path) + " could not be saved for next time: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, Path.GetFileName(path) + " could not be saved for next time: " + ex.Message);
             try
             {
                 File.Delete(partial);
@@ -272,7 +272,7 @@ internal static partial class RobloxAvatar
         }
         catch (JsonException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The avatar response could not be parsed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The avatar response could not be parsed: " + ex.Message);
             return null;
         }
     }
@@ -312,7 +312,7 @@ internal static partial class RobloxAvatar
     private static async Task<AvatarRules> FetchRulesAsync()
     {
         CancellationToken token = CancellationToken.None;
-        const string LOG_IDENT = "RobloxAvatar::LoadRulesAsync";
+        const string LOG_IDENT = "RobloxAvatar::FetchRulesAsync";
         Dictionary<string, (int Id, int Max)> types = new(StringComparer.Ordinal);
         List<string> palette = new();
         Dictionary<string, (double Min, double Max)> bounds = new(StringComparer.Ordinal);
@@ -373,7 +373,7 @@ internal static partial class RobloxAvatar
         }
         catch (JsonException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The avatar rules could not be parsed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The avatar rules could not be parsed: " + ex.Message);
         }
         return rules;
     }
@@ -418,7 +418,7 @@ internal static partial class RobloxAvatar
         RobloxApiResponse response = await UpdateAsync([updateType], model, config, cookie, token);
         if (response.StatusCode == 200 && !ReportsFailure(response.Body))
             return true;
-        App.Logger?.WriteLine(LOG_IDENT, "Roblox refused " + updateType + " with status " + response.StatusCode + ": " + response.Body);
+        App.Logger?.WriteWarning(LOG_IDENT, "Roblox refused " + updateType + " with status " + response.StatusCode + ": " + response.Body);
         return false;
     }
 
@@ -484,11 +484,11 @@ internal static partial class RobloxAvatar
             }
             catch (JsonException ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The emotes could not be parsed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The emotes could not be parsed: " + ex.Message);
                 return null;
             }
         }
-        App.Logger?.WriteLine(LOG_IDENT, "The equipped emotes could not be read, status " + response.StatusCode);
+        App.Logger?.WriteWarning(LOG_IDENT, "The equipped emotes could not be read, status " + response.StatusCode);
         return null;
     }
 
@@ -554,7 +554,7 @@ internal static partial class RobloxAvatar
             }
             catch (JsonException ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The inventory response could not be parsed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The inventory response could not be parsed: " + ex.Message);
                 break;
             }
             if (string.IsNullOrEmpty(cursor))
@@ -646,7 +646,7 @@ internal static partial class RobloxAvatar
         }
         catch (IOException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The saved copy of asset " + number + " could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The saved copy of asset " + number + " could not be read: " + ex.Message);
         }
         return await FetchAssetAsync(id, cookie, token);
     }
@@ -661,7 +661,7 @@ internal static partial class RobloxAvatar
                 return bytes;
             if (RefusedAssets.ContainsKey((id, !string.IsNullOrEmpty(cookie))) || attempt == AssetRetryDelaysMs.Length)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Asset " + id.ToString(CultureInfo.InvariantCulture) + " could not be downloaded: " + problem);
+                App.Logger?.WriteWarning(LOG_IDENT, "Asset " + id.ToString(CultureInfo.InvariantCulture) + " could not be downloaded: " + problem);
                 return null;
             }
             await Task.Delay(AssetRetryDelaysMs[attempt], token);
@@ -736,13 +736,13 @@ internal static partial class RobloxAvatar
             {
                 string hosts = string.Join(", ", found.Select(candidate => Uri.TryCreate(candidate, UriKind.Absolute, out Uri? uri) ? uri.Host : "unreadable"));
                 string detail = found.Count > 0 ? "hosts " + hosts : response.Body.Length > 200 ? response.Body[..200] : response.Body;
-                App.Logger?.WriteLine(LOG_IDENT, "No usable location from " + new Uri(url).AbsolutePath + (cookie == null ? " without sign in: " : ": ") + detail);
+                App.Logger?.WriteWarning(LOG_IDENT, "No usable location from " + new Uri(url).AbsolutePath + (cookie == null ? " without sign in: " : ": ") + detail);
             }
             return (location, true);
         }
         catch (JsonException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The asset location could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The asset location could not be read: " + ex.Message);
             return (null, false);
         }
     }
@@ -820,7 +820,7 @@ internal static partial class RobloxAvatar
             string? root = await ClassicTopBar.ClassicTopBarMod.FindRobloxInstallAsync(token);
             if (root == null)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The Roblox install was not found, so the live preview is unavailable");
+                App.Logger?.WriteWarning(LOG_IDENT, "The Roblox install was not found, so the live preview is unavailable");
                 return null;
             }
             Task<AvatarScene?> Build() =>
@@ -828,11 +828,11 @@ internal static partial class RobloxAvatar
             AvatarScene? scene = await Task.Run(Build, token);
             if (requireEveryItem && itemMissing)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Some items could not be downloaded, so the Roblox render is shown");
+                App.Logger?.WriteWarning(LOG_IDENT, "Some items could not be downloaded, so the Roblox render is shown");
                 return null;
             }
             if (scene == null)
-                App.Logger?.WriteLine(LOG_IDENT, "The live preview could not be built, so the Roblox render is shown");
+                App.Logger?.WriteWarning(LOG_IDENT, "The live preview could not be built, so the Roblox render is shown");
             else if (complete)
                 KeepScene(signature, scene);
             else
@@ -845,7 +845,7 @@ internal static partial class RobloxAvatar
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The live preview failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The live preview failed: " + ex.Message);
             return null;
         }
     }
@@ -885,7 +885,7 @@ internal static partial class RobloxAvatar
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The 3D avatar could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -1014,7 +1014,7 @@ internal static partial class RobloxAvatar
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The background could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The background could not be loaded: " + ex.Message);
             return null;
         }
     }

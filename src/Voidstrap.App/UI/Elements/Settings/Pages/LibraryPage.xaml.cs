@@ -352,7 +352,7 @@ public partial class LibraryPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 

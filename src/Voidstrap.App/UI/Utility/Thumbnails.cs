@@ -43,7 +43,7 @@ namespace Voidstrap.Utility
                     break;
 
                 if (attempt == RETRIES)
-                    App.Logger.WriteLine(LOG_IDENT, "Ran out of retries");
+                    App.Logger.WriteWarning(LOG_IDENT, "Ran out of retries");
                 else
                     await Task.Delay(RETRY_TIME_INCREMENT * attempt, token);
             }
@@ -53,9 +53,9 @@ namespace Voidstrap.Utility
                 if (item.State == "Pending")
                     App.Logger.WriteLine(LOG_IDENT, $"{item.TargetId} is still pending");
                 else if (item.State == "Error")
-                    App.Logger.WriteLine(LOG_IDENT, $"{item.TargetId} got error code {item.ErrorCode} ({item.ErrorMessage})");
+                    App.Logger.WriteWarning(LOG_IDENT, $"{item.TargetId} got error code {item.ErrorCode} ({item.ErrorMessage})");
                 else if (item.State != "Completed")
-                    App.Logger.WriteLine(LOG_IDENT, $"{item.TargetId} got \"{item.State}\"");
+                    App.Logger.WriteWarning(LOG_IDENT, $"{item.TargetId} got \"{item.State}\"");
 
                 urls[int.Parse(item.RequestId)] = item.ImageUrl;
             }
@@ -84,7 +84,7 @@ namespace Voidstrap.Utility
                     break;
 
                 if (attempt == RETRIES)
-                    App.Logger.WriteLine(LOG_IDENT, "Ran out of retries");
+                    App.Logger.WriteWarning(LOG_IDENT, "Ran out of retries");
                 else
                     await Task.Delay(RETRY_TIME_INCREMENT * attempt, token);
             }
@@ -92,9 +92,9 @@ namespace Voidstrap.Utility
             if (response.State == "Pending")
                 App.Logger.WriteLine(LOG_IDENT, $"{response.TargetId} is still pending");
             else if (response.State == "Error")
-                App.Logger.WriteLine(LOG_IDENT, $"{response.TargetId} got error code {response.ErrorCode} ({response.ErrorMessage})");
+                App.Logger.WriteWarning(LOG_IDENT, $"{response.TargetId} got error code {response.ErrorCode} ({response.ErrorMessage})");
             else if (response.State != "Completed")
-                App.Logger.WriteLine(LOG_IDENT, $"{response.TargetId} got \"{response.State}\"");
+                App.Logger.WriteWarning(LOG_IDENT, $"{response.TargetId} got \"{response.State}\"");
 
             return response.ImageUrl;
         }
@@ -113,7 +113,7 @@ namespace Voidstrap.Utility
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("Thumbnails::PostWithRetriesAsync", $"Attempt {attempt} failed: {ex.Message}");
+                    App.Logger.WriteWarning("Thumbnails::PostWithRetriesAsync", $"Attempt {attempt} failed: {ex.Message}");
                 }
 
                 await Task.Delay(RETRY_TIME_INCREMENT * attempt, token);

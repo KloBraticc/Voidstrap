@@ -241,7 +241,7 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
     {
         if (!await TrySaveSettingsAsync(false, false))
         {
-            App.Logger.WriteLine("MainWindowViewModel::LaunchForTestMode", "Settings could not be saved, continuing the test mode launch with what was stored");
+            App.Logger.WriteWarning("MainWindowViewModel::LaunchForTestMode", "Settings could not be saved, continuing the test mode launch with what was stored");
         }
         try
         {

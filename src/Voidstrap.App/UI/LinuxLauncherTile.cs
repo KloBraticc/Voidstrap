@@ -44,7 +44,7 @@ internal static class LinuxLauncherTile
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The launcher opens without a size limit: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The launcher opens without a size limit: " + ex.Message);
         }
     }
 #endif

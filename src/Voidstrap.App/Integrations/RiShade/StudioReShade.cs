@@ -64,7 +64,7 @@ namespace Voidstrap.Integrations.RiShade
                     {
                         if (!OwnedHashes(studioDirectory).Contains(targetHash, StringComparer.OrdinalIgnoreCase))
                         {
-                            App.Logger.WriteLine(
+                            App.Logger.WriteWarning(
                                 LogIdent,
                                 "Studio already has a dxgi.dll that Voidstrap did not install, it is left untouched"
                             );
@@ -167,7 +167,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LogIdent,
                     "ReShade could not be removed from Studio while it is running, it is removed on the next Studio launch"
                 );

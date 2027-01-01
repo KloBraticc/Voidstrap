@@ -27,7 +27,7 @@ public static class LinuxWindowGlContext
 
 		if (inner is null)
 		{
-			App.Logger.WriteLine(LogIdent, "No window platform was found, transparent windows keep their GL context current");
+			App.Logger.WriteWarning(LogIdent, "No window platform was found, transparent windows keep their GL context current");
 			return;
 		}
 
@@ -48,7 +48,7 @@ public static class LinuxWindowGlContext
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine(LogIdent, "Could not release a window GL context: " + ex.Message);
+			App.Logger.WriteWarning(LogIdent, "Could not release a window GL context: " + ex.Message);
 		}
 	}
 

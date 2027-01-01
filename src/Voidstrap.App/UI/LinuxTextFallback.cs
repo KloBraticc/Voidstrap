@@ -201,7 +201,7 @@ internal static class LinuxTextFallback
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxTextFallback", "The emoji font could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning("LinuxTextFallback", "The emoji font could not be prepared: " + ex.Message);
         }
     }
 
@@ -245,12 +245,12 @@ internal static class LinuxTextFallback
                 }
                 else
                 {
-                    App.Logger.WriteLine("LinuxTextFallback", "The bundled emoji font could not be read, emoji stay hidden");
+                    App.Logger.WriteWarning("LinuxTextFallback", "The bundled emoji font could not be read, emoji stay hidden");
                 }
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxTextFallback", "The bundled emoji font could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning("LinuxTextFallback", "The bundled emoji font could not be loaded: " + ex.Message);
             }
 
             return _emoji;
@@ -646,7 +646,7 @@ internal static class LinuxTextFallback
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxTextFallback", "Font coverage could not be read, checking fonts directly: " + ex.Message);
+			App.Logger.WriteWarning("LinuxTextFallback", "Font coverage could not be read, checking fonts directly: " + ex.Message);
 			_fontFiles = new Dictionary<string, ProGPU.Text.FontInfo>(StringComparer.OrdinalIgnoreCase);
 			return null;
 		}
@@ -681,7 +681,7 @@ internal static class LinuxTextFallback
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxTextFallback", "Installed fonts could not be listed: " + ex.Message);
+            App.Logger.WriteWarning("LinuxTextFallback", "Installed fonts could not be listed: " + ex.Message);
         }
 
         foreach (string name in PreferredFamilies)

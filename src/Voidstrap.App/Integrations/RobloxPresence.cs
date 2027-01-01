@@ -256,7 +256,7 @@ public static class RobloxPresence
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Friends in this server could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Friends in this server could not be checked: " + ex.Message);
             return new FriendsInServerResult { Status = FriendsInServerStatus.Unavailable };
         }
     }
@@ -287,7 +287,7 @@ public static class RobloxPresence
             if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
             {
                 _signIn = (hash, false, DateTime.UtcNow);
-                App.Logger.WriteLine(LOG_IDENT, "The saved Roblox sign in was rejected, friends in this server need a fresh sign in");
+                App.Logger.WriteWarning(LOG_IDENT, "The saved Roblox sign in was rejected, friends in this server need a fresh sign in");
                 return false;
             }
         }
@@ -297,7 +297,7 @@ public static class RobloxPresence
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Roblox sign in could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The Roblox sign in could not be checked: " + ex.Message);
         }
 
         return null;
@@ -459,7 +459,7 @@ public static class RobloxPresence
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Friend names could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Friend names could not be loaded: " + ex.Message);
             }
         }
 
@@ -529,7 +529,7 @@ public static class RobloxPresence
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Friend pictures could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Friend pictures could not be loaded: " + ex.Message);
         }
     }
 
@@ -543,7 +543,7 @@ public static class RobloxPresence
             .ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
+            App.Logger.WriteWarning(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
             return null;
         }
 
@@ -582,13 +582,13 @@ public static class RobloxPresence
 
             if ((int)response.StatusCode == 429)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Roblox is rate limiting presence checks, trying again later");
+                App.Logger.WriteWarning(LOG_IDENT, "Roblox is rate limiting presence checks, trying again later");
                 return null;
             }
 
             if (!response.IsSuccessStatusCode)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Presence check answered {(int)response.StatusCode} {response.StatusCode}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Presence check answered {(int)response.StatusCode} {response.StatusCode}");
                 return null;
             }
 

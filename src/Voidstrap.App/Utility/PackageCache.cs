@@ -50,7 +50,7 @@ public static class PackageCache
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Classic cache read failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Classic cache read failed: " + ex.Message);
             return false;
         }
     }
@@ -67,7 +67,7 @@ public static class PackageCache
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Classic cache write failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Classic cache write failed: " + ex.Message);
         }
     }
 
@@ -101,14 +101,14 @@ public static class PackageCache
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not evict " + file.Name + ": " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not evict " + file.Name + ": " + ex.Message);
                 }
             }
             App.Logger.WriteLine(LOG_IDENT, $"Cache holds {total / 1048576} MB, budget {budget / 1048576} MB");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Trim failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Trim failed: " + ex.Message);
         }
     }
 }

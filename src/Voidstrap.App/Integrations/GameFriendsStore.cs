@@ -50,7 +50,7 @@ internal static class GameFriendsStore
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Friends who play could not be saved: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Friends who play could not be saved: " + ex.Message);
             }
         }
     }
@@ -68,7 +68,7 @@ internal static class GameFriendsStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Saved friends who play could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Saved friends who play could not be read: " + ex.Message);
         }
         return _games ??= [];
     }

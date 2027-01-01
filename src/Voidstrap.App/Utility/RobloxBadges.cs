@@ -268,7 +268,7 @@ public static class RobloxBadges
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxBadges", "Stored badge progress could not be read: " + ex.Message);
+            App.Logger.WriteWarning("RobloxBadges", "Stored badge progress could not be read: " + ex.Message);
         }
         _store ??= new Dictionary<string, StoredSummary>();
         return _store;
@@ -311,7 +311,7 @@ public static class RobloxBadges
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxBadges", "Badge progress could not be saved: " + ex.Message);
+            App.Logger.WriteWarning("RobloxBadges", "Badge progress could not be saved: " + ex.Message);
         }
     }
 
@@ -357,7 +357,7 @@ public static class RobloxBadges
             }
             catch (AwardedRefusedException)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "RobloxBadges",
                     "Roblox refused the earned badge list for universe " + universeId + ", showing the badges without progress"
                 );
@@ -676,7 +676,7 @@ public static class RobloxBadges
     {
         const string LOG_IDENT = "RobloxBadges::LogSlowDown";
 
-        App.Logger.WriteLine(LOG_IDENT, "Roblox asked to slow down, waiting " + (waitMs + 999) / 1000 + " seconds before asking again");
+        App.Logger.WriteWarning(LOG_IDENT, "Roblox asked to slow down, waiting " + (waitMs + 999) / 1000 + " seconds before asking again");
     }
 
     private static async Task WaitForRequestSlotAsync(CancellationToken token, bool foreground, RateBucket? bucket)

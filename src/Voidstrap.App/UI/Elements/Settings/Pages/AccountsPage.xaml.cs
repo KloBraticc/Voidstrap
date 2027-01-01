@@ -196,7 +196,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("AccountsPage::SidebarDrag", "The account could not be dragged: " + ex.Message);
+                App.Logger.WriteWarning("AccountsPage::SidebarList_PreviewMouseMove", "The account could not be dragged: " + ex.Message);
             }
             finally
             {
@@ -224,7 +224,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("AccountsPage::SidebarDrop", ex);
+                App.Logger.WriteException("AccountsPage::SidebarList_Drop", ex);
             }
         }
 

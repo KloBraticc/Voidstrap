@@ -103,7 +103,7 @@ public partial class SessionDock
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The shortcut could not change the setting: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The shortcut could not change the setting: " + ex.Message);
         }
         UpdateActiveButtons();
     }

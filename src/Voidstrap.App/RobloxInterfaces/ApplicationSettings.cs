@@ -77,7 +77,7 @@ public class ApplicationSettings
                 && !string.Equals(_channelName, "production", StringComparison.OrdinalIgnoreCase)
             )
             {
-                App.Logger.WriteLine(logIdent, "Invalid bucket '" + _channelName + "'. Falling back to default channel...");
+                App.Logger.WriteWarning(logIdent, "Invalid bucket '" + _channelName + "'. Falling back to default channel...");
                 path = "/v2/settings/application/" + _applicationName;
                 result = await FetchFromSourcesAsync(path, logIdent).ConfigureAwait(false);
             }
@@ -167,7 +167,7 @@ public class ApplicationSettings
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Error contacting " + source + ": " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Error contacting " + source + ": " + ex.Message);
             return new SourceResult(null, false, ex);
         }
     }

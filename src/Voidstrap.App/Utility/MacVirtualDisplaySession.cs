@@ -47,7 +47,7 @@ internal sealed partial class MacVirtualDisplaySession : IDisposable
         }
         catch (TimeoutException)
         {
-            App.Logger.WriteLine(LogIdent, "The virtual display was not ready in time, starting Roblox anyway");
+            App.Logger.WriteWarning(LogIdent, "The virtual display was not ready in time, starting Roblox anyway");
             return false;
         }
     }
@@ -83,7 +83,7 @@ internal sealed partial class MacVirtualDisplaySession : IDisposable
                 string executable = Path.Combine(AppContext.BaseDirectory, "voidstrap-virtualdisplay");
                 if (!File.Exists(executable))
                 {
-                    App.Logger.WriteLine(LogIdent, "The virtual display helper is missing, reinstall the macOS package");
+                    App.Logger.WriteWarning(LogIdent, "The virtual display helper is missing, reinstall the macOS package");
                     return;
                 }
                 ProcessStartInfo info = new(executable)
@@ -109,7 +109,7 @@ internal sealed partial class MacVirtualDisplaySession : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The virtual display could not start: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The virtual display could not start: " + ex.Message);
         }
         finally
         {
@@ -159,7 +159,7 @@ internal sealed partial class MacVirtualDisplaySession : IDisposable
             {
                 if (!process.HasExited)
                 {
-                    App.Logger.WriteLine(LogIdent, "The virtual display timed out, closing its process");
+                    App.Logger.WriteWarning(LogIdent, "The virtual display timed out, closing its process");
                     if (OperatingSystem.IsMacOS())
                         _ = kill(process.Id, TerminateSignal);
                     using CancellationTokenSource grace = new(TimeSpan.FromSeconds(3));
@@ -169,7 +169,7 @@ internal sealed partial class MacVirtualDisplaySession : IDisposable
                     }
                     catch (OperationCanceledException)
                     {
-                        App.Logger.WriteLine(LogIdent, "The virtual display ignored the stop request, forcing it to close");
+                        App.Logger.WriteWarning(LogIdent, "The virtual display ignored the stop request, forcing it to close");
                         process.Kill();
                         await process.WaitForExitAsync().ConfigureAwait(false);
                     }
@@ -177,12 +177,12 @@ internal sealed partial class MacVirtualDisplaySession : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogIdent, "The virtual display process could not be closed: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The virtual display process could not be closed: " + ex.Message);
             }
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The virtual display monitor stopped: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The virtual display monitor stopped: " + ex.Message);
         }
         finally
         {
@@ -215,11 +215,11 @@ internal sealed partial class MacVirtualDisplaySession : IDisposable
             {
                 _process?.StandardInput.Close();
                 if (_process is { HasExited: false } running && OperatingSystem.IsMacOS() && kill(running.Id, TerminateSignal) != 0)
-                    App.Logger.WriteLine(LogIdent, "The virtual display did not accept the stop signal");
+                    App.Logger.WriteWarning(LogIdent, "The virtual display did not accept the stop signal");
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogIdent, "The virtual display shutdown request failed: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The virtual display shutdown request failed: " + ex.Message);
             }
             if (_process != null)
                 _cancellation.CancelAfter(TimeSpan.FromSeconds(10));

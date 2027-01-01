@@ -24,7 +24,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The page preview warm up failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The page preview warm up failed: " + ex.Message);
             }
         }
     }

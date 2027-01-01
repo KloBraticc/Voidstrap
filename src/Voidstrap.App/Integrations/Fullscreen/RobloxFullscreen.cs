@@ -174,11 +174,11 @@ namespace Voidstrap.Integrations.Fullscreen
                     if (done)
                         return;
                 }
-                App.Logger.WriteLine(LOG_IDENT, "The Roblox window never appeared, fullscreen was not applied");
+                App.Logger.WriteWarning(LOG_IDENT, "The Roblox window never appeared, fullscreen was not applied");
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Waiting for the Roblox window failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Waiting for the Roblox window failed: " + ex.Message);
             }
             finally
             {
@@ -297,7 +297,7 @@ namespace Voidstrap.Integrations.Fullscreen
             if (++_burstCount <= BurstLimit)
                 return false;
             if (_burstCount == BurstLimit + 1)
-                App.Logger.WriteLine(LOG_IDENT, "Roblox keeps resizing its window, pausing corrections for a moment");
+                App.Logger.WriteWarning(LOG_IDENT, "Roblox keeps resizing its window, pausing corrections for a moment");
             return true;
         }
 

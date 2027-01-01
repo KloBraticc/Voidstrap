@@ -61,7 +61,7 @@ internal static partial class ModInstallLink
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The website install could not be queued: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The website install could not be queued: " + ex.Message);
         }
     }
 

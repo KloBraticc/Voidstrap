@@ -269,7 +269,7 @@ internal static class LinuxWindowMode
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("LinuxWindowMode::ApplySizeLimits", "Window size limits could not be applied: " + ex.Message);
+			App.Logger?.WriteWarning("LinuxWindowMode::ApplySizeLimits", "Window size limits could not be applied: " + ex.Message);
 		}
 #endif
     }
@@ -343,7 +343,7 @@ internal static class LinuxWindowMode
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("LinuxWindowMode", "The native window state could not be followed for " + window.Title + ": " + ex.Message);
+			App.Logger?.WriteWarning("LinuxWindowMode", "The native window state could not be followed for " + window.Title + ": " + ex.Message);
 		}
 #endif
     }
@@ -574,7 +574,7 @@ internal static class LinuxWindowMode
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxWindowMode::SynchronizeMaximizeAsync", "Window maximize synchronization failed: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxWindowMode::SynchronizeMaximizeAsync", "Window maximize synchronization failed: " + ex.Message);
         }
     }
 
@@ -778,7 +778,7 @@ internal static class LinuxWindowMode
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxWindowMode::SynchronizeFullscreenAsync", "Window mode synchronization failed: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxWindowMode::SynchronizeFullscreenAsync", "Window mode synchronization failed: " + ex.Message);
         }
     }
 

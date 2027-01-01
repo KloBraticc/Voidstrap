@@ -206,7 +206,7 @@ internal sealed class LinuxHomepageBackgroundOverlayRenderer : IDisposable
         if (_nativeFinalizeAttempts < NativeFinalizeMaxAttempts)
             return;
         StopNativeFinalization();
-        App.Logger.WriteLine("LinuxHomepageBackground", "The native X11 homepage surface did not become input-transparent");
+        App.Logger.WriteWarning("LinuxHomepageBackground", "The native X11 homepage surface did not let input pass through");
         if (Interlocked.Exchange(ref _nativeFailureQueued, 1) == 0)
             _window.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RestartAfterNativeFailure));
     }
@@ -387,7 +387,7 @@ internal sealed class LinuxHomepageBackgroundOverlayRenderer : IDisposable
 
     private async Task RunAsync(CancellationToken token)
     {
-        const string LOG_IDENT = "LinuxHomepageBackground::Run";
+        const string LOG_IDENT = "LinuxHomepageBackgroundOverlayRenderer::RunAsync";
         using HomepageComposer composer = new(LinuxStartup.OpaqueWindows);
         using LinuxHomepageCapture capture = new();
         bool firstFrame = true;
@@ -520,7 +520,7 @@ internal sealed class LinuxHomepageBackgroundOverlayRenderer : IDisposable
         if (_lastProblem == problem)
             return;
         _lastProblem = problem;
-        App.Logger.WriteLine("LinuxHomepageBackground", problem);
+        App.Logger.WriteWarning("LinuxHomepageBackground", problem);
     }
 
     private async Task HideAsync(CancellationToken token)

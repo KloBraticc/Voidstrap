@@ -262,7 +262,7 @@ public static partial class WindowBackdrop
         ApplySurface(window, backgroundType);
         if (!applied)
         {
-            App.Logger.WriteLine("WindowBackdrop::ApplyBackdrop", $"Backdrop unavailable: {requestedBackgroundType}, using solid surface");
+            App.Logger.WriteWarning("WindowBackdrop::ApplyBackdrop", $"Backdrop unavailable: {requestedBackgroundType}, using solid surface");
         }
         else if (backgroundType != Wpf.Ui.Appearance.BackgroundType.None)
         {
@@ -416,7 +416,7 @@ public static partial class WindowBackdrop
         bool fallback =
             DwmSetWindowAttribute(handle, DwmwaSystemBackdropType, ref transient, sizeof(int)) == 0
             && VerifySystemBackdrop(handle, transient);
-        App.Logger.WriteLine("WindowBackdrop::ApplyAeroBlur", $"Accent glass unavailable, acrylic fallback: {fallback}");
+        App.Logger.WriteWarning("WindowBackdrop::ApplyAeroBlur", $"Accent glass unavailable, acrylic fallback: {fallback}");
         return fallback;
     }
 
@@ -566,7 +566,7 @@ public static partial class WindowBackdrop
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("WindowBackdrop::RefreshAccentTint", "The window tint could not be refreshed: " + ex.Message);
+                App.Logger?.WriteWarning("WindowBackdrop::RefreshAccentTint", "The window tint could not be refreshed: " + ex.Message);
             }
         }
     }
@@ -786,7 +786,7 @@ public static partial class WindowBackdrop
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("WindowBackdrop::ResolveAccentColor", "The system accent colour could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("WindowBackdrop::ResolveAccentColor", "The system accent colour could not be read: " + ex.Message);
             _accentColor = Colors.Transparent;
         }
         Volatile.Write(ref _accentReadTicks, now);
@@ -910,7 +910,7 @@ public static partial class WindowBackdrop
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("WindowBackdrop::CreateCustomGradientBrush", "The custom gradient could not be drawn: " + ex.Message);
+            App.Logger?.WriteWarning("WindowBackdrop::CreateCustomGradientBrush", "The custom gradient could not be drawn: " + ex.Message);
             return null;
         }
     }

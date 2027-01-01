@@ -196,7 +196,7 @@ public partial class FluentMessageBox : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("FluentMessageBox::ShrinkPortableHeight", "Could not size the dialog: " + ex.Message);
+            App.Logger?.WriteWarning("FluentMessageBox::ShrinkPortableHeight", "Could not size the dialog: " + ex.Message);
         }
     }
 

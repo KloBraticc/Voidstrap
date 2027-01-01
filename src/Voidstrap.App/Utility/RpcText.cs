@@ -107,7 +107,7 @@ internal static partial class RpcText
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RpcText::Translate", "The Discord status text could not be translated: " + ex.Message);
+            App.Logger?.WriteWarning("RpcText::Translate", "The Discord status text could not be translated: " + ex.Message);
             return phrase;
         }
     }

@@ -109,7 +109,7 @@ internal static class Filesystem
                     {
                         if (!TryOverwriteInPlace(filePath, contents))
                             throw;
-                        App.Logger?.WriteLine(LOG_IDENT, "Another app keeps " + Path.GetFileName(filePath) + " open, so it was updated in place");
+                        App.Logger?.WriteWarning(LOG_IDENT, "Another app keeps " + Path.GetFileName(filePath) + " open, so it was updated in place");
                         return;
                     }
                 }
@@ -160,7 +160,7 @@ internal static class Filesystem
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PrivilegeNotHeldException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The permissions of " + Path.GetFileName(filePath) + " could not be repaired: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The permissions of " + Path.GetFileName(filePath) + " could not be repaired: " + ex.Message);
         }
     }
 
@@ -195,7 +195,7 @@ internal static class Filesystem
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "Filesystem::AssertReadOnlyDirectory",
                     "Failed to change attributes for " + fileSystemInfo.FullName + ": " + ex.Message
                 );
@@ -218,7 +218,7 @@ internal static class Filesystem
         }
         catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("Filesystem::DeleteDirectoryRobust", "Bulk delete failed, removing file by file: " + ex.Message);
+            App.Logger.WriteWarning("Filesystem::DeleteDirectoryRobust", "Bulk delete failed, removing file by file: " + ex.Message);
         }
         List<string> stubborn = new List<string>();
         foreach (string file in Directory.EnumerateFiles(directoryPath, "*", SearchOption.AllDirectories))
@@ -247,7 +247,7 @@ internal static class Filesystem
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("Filesystem::DeleteDirectoryRobust", "Could not remove " + file + ": " + ex.Message);
+                    App.Logger.WriteWarning("Filesystem::DeleteDirectoryRobust", "Could not remove " + file + ": " + ex.Message);
                 }
             }
         }
@@ -272,7 +272,7 @@ internal static class Filesystem
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("Filesystem::DeleteDirectoryRobust", "Could not remove folder " + dir + ": " + ex.Message);
+                App.Logger.WriteWarning("Filesystem::DeleteDirectoryRobust", "Could not remove folder " + dir + ": " + ex.Message);
             }
         }
         Directory.Delete(directoryPath, true);
@@ -293,7 +293,7 @@ internal static class Filesystem
             }
             catch (IOException ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Copying " + source + " because it could not be moved directly: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Copying " + source + " because it could not be moved directly: " + ex.Message);
             }
         }
         try
@@ -312,7 +312,7 @@ internal static class Filesystem
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The old copy in " + source + " could not be removed fully: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The old copy in " + source + " could not be removed fully: " + ex.Message);
         }
     }
 

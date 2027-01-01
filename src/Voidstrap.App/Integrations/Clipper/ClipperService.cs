@@ -294,7 +294,7 @@ internal static class ClipperService
         if (error == ClipperError.None)
             error = NativeClipper.Save(path, BufferSeconds);
         if (error != ClipperError.None)
-            App.Logger.WriteLine(LOG_IDENT, $"The last seconds could not be saved, {error}: {NativeClipper.Detail}");
+            App.Logger.WriteWarning(LOG_IDENT, $"The last seconds could not be saved, {error}: {NativeClipper.Detail}");
         return error;
     }
 
@@ -364,7 +364,7 @@ internal static class ClipperService
         ClipperError error = NativeClipper.Start(config);
         if (error != ClipperError.None)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"The capture could not start, {error}: {NativeClipper.Detail}");
+            App.Logger.WriteWarning(LOG_IDENT, $"The capture could not start, {error}: {NativeClipper.Detail}");
             return error;
         }
         _applied = wanted;
@@ -413,7 +413,7 @@ internal static class ClipperService
         if (error is ClipperError.DiskFull or ClipperError.Write)
             _wantsRecording = false;
         if (error != ClipperError.None)
-            App.Logger.WriteLine(LOG_IDENT, $"The recording did not end normally, {error}: {NativeClipper.Detail}");
+            App.Logger.WriteWarning(LOG_IDENT, $"The recording did not end normally, {error}: {NativeClipper.Detail}");
         if (!File.Exists(recording.Path))
             return new ClipperResult(null, error.Describe(Strings.Ui_Clipper_SaveFailed));
 
@@ -429,7 +429,7 @@ internal static class ClipperService
             }
             catch (IOException ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The recording keeps its first name: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The recording keeps its first name: " + ex.Message);
             }
         }
         return Publish(path, error);
@@ -565,7 +565,7 @@ internal static class ClipperService
         }
         else
         {
-            App.Logger.WriteLine(LOG_IDENT, $"The capture stopped, {status.Error}: {NativeClipper.Detail}");
+            App.Logger.WriteWarning(LOG_IDENT, $"The capture stopped, {status.Error}: {NativeClipper.Detail}");
             StopCapture();
             if (status is { Error: ClipperError.NoCapture, Width: not 0 })
                 _retryAt = Environment.TickCount64 + RefreshDelayMs;

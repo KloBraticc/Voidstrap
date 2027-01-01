@@ -20,7 +20,7 @@ public static class Utilities
     {
         if (!IsWebLink(url))
         {
-            App.Logger?.WriteLine("Utilities::OpenWebLink", "Blocked a link that is not http or https");
+            App.Logger?.WriteWarning("Utilities::OpenWebLink", "Blocked a link that is not http or https");
             return;
         }
         if (Voidstrap.UI.Elements.Settings.MainWindow.TryShowProfileLink(url))
@@ -50,7 +50,7 @@ public static class Utilities
         {
             return;
         }
-        App.Logger?.WriteLine("Utilities::ShellExecute", "Windows could not open " + website + ": " + failure);
+        App.Logger?.WriteWarning("Utilities::ShellExecute", "Windows could not open " + website + ": " + failure);
         Frontend.ShowMessageBox(
             "Windows has no app set up to open this link. Copy it into your browser instead:" + Environment.NewLine + website,
             System.Windows.MessageBoxImage.Warning
@@ -86,7 +86,7 @@ public static class Utilities
         }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
         {
-            App.Logger?.WriteLine("Utilities::OpenTextFile", "Windows could not open " + path + ": " + ex.Message);
+            App.Logger?.WriteWarning("Utilities::OpenTextFile", "Windows could not open " + path + ": " + ex.Message);
             return false;
         }
     }
@@ -123,7 +123,7 @@ public static class Utilities
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("App::GetVersionFromString", "Invalid version string '" + version + "': " + ex.Message);
+            App.Logger.WriteWarning("Utilities::GetVersionFromString", "Invalid version string '" + version + "': " + ex.Message);
             return null;
         }
     }
@@ -138,8 +138,7 @@ public static class Utilities
         }
         catch (Exception)
         {
-            App.Logger.WriteLine("Utilities::CompareVersions", "An exception occurred when comparing versions");
-            App.Logger.WriteLine("Utilities::CompareVersions", "versionStr1=" + versionStr1 + " versionStr2=" + versionStr2);
+            App.Logger.WriteWarning("Utilities::CompareVersions", $"Could not compare version '{versionStr1}' with '{versionStr2}'");
             throw;
         }
     }
@@ -148,7 +147,7 @@ public static class Utilities
     {
         if (!Version.TryParse(versionStr, out Version? result))
         {
-            App.Logger.WriteLine("Utilities::ParseVersionSafe", "Failed to convert " + versionStr + " to a valid Version type");
+            App.Logger.WriteWarning("Utilities::ParseVersionSafe", "Failed to convert " + versionStr + " to a valid Version type");
             return result;
         }
         return result;
@@ -188,8 +187,7 @@ public static class Utilities
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Utilities::GetProcessesSafe", "Unable to fetch processes!");
-            App.Logger.WriteException("Utilities::GetProcessesSafe", ex);
+            App.Logger.WriteException("Utilities::GetProcessesSafe", "Unable to fetch processes", ex);
             return Array.Empty<Process>();
         }
     }

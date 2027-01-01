@@ -368,7 +368,7 @@ public partial class ModGeneratorSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorSection", "The preview could not be rendered: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorSection", "The preview could not be rendered: " + ex.Message);
         }
         finally
         {
@@ -477,7 +477,7 @@ public partial class ModGeneratorSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorSection", "The icon font preview could not be drawn: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorSection", "The icon font preview could not be drawn: " + ex.Message);
         }
     }
 
@@ -525,7 +525,7 @@ public partial class ModGeneratorSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorSection", "Generation failed: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorSection", "Generation failed: " + ex.Message);
             StatusText.Text = string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_ModGen_Failed, ex.Message);
         }
         finally
@@ -626,7 +626,7 @@ public partial class ModGeneratorSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorSection", "The theme could not be exported: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorSection", "The theme could not be exported: " + ex.Message);
             StatusText.Text = string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_ModGen_ExportFailed, ex.Message);
         }
     }
@@ -668,7 +668,7 @@ public partial class ModGeneratorSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorSection", "The theme could not be imported: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorSection", "The theme could not be imported: " + ex.Message);
             StatusText.Text = string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_ModGen_ImportFailed, ex.Message);
         }
     }
@@ -751,7 +751,7 @@ public partial class ModGeneratorSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorSection", "The theme could not be saved: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorSection", "The theme could not be saved: " + ex.Message);
             StatusText.Text = string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_ModGen_ExportFailed, ex.Message);
         }
     }
@@ -768,7 +768,7 @@ public partial class ModGeneratorSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorSection", "The theme could not be deleted: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorSection", "The theme could not be deleted: " + ex.Message);
         }
         RefreshThemes(null);
     }

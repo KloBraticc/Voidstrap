@@ -114,7 +114,7 @@ internal sealed class AvatarStage : FrameworkElement
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The avatar picture could not be kept: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The avatar picture could not be kept: " + ex.Message);
         }
     }
 

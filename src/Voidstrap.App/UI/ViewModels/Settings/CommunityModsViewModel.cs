@@ -528,7 +528,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The categories could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The categories could not be loaded: " + ex.Message);
         }
     }
 
@@ -693,7 +693,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The saved mod list stays because a newer one could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The saved mod list stays because a newer one could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -805,7 +805,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The catalog could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The catalog could not be loaded: " + ex.Message);
             current = ReferenceEquals(Volatile.Read(ref _loadCancellation), cancellation);
             if (current)
             {
@@ -862,7 +862,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The next page could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The next page could not be prepared: " + ex.Message);
         }
     }
 
@@ -997,7 +997,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The mod page could not be opened: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The mod page could not be opened: " + ex.Message);
             StatusText = Strings.Ui_ModOpenFailed;
         }
         finally
@@ -1112,7 +1112,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Install failed for " + entry.Id + ": " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Install failed for " + entry.Id + ": " + ex.Message);
             Report(
                 ex is System.Net.Http.HttpRequestException or TimeoutException or IOException
                     ? "The download failed. Check your connection and try again."
@@ -1228,7 +1228,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         }
         if (!Voidstrap.Utility.PlatformShell.TryOpenUrl(url))
         {
-            App.Logger.WriteLine(LogIdent, "The link could not be opened: " + url);
+            App.Logger.WriteWarning(LogIdent, "The link could not be opened: " + url);
         }
     }
 

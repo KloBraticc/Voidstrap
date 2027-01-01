@@ -122,7 +122,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine("LinuxRiShadeShaders", "Could not write live RiShade settings: " + ex.Message);
+                App.Logger.WriteWarning("LinuxRiShadeShaders", "Could not write live RiShade settings: " + ex.Message);
             }
         }
 
@@ -279,11 +279,11 @@ namespace Voidstrap.Integrations.RiShade
                     if (File.Exists(pack))
                         return pack;
                 }
-                App.Logger.WriteLine("LinuxRiShadeShaders", "Mocktail's Vulkan shader pack was not found, RiShade cannot tell Roblox's shaders apart");
+                App.Logger.WriteWarning("LinuxRiShadeShaders", "Mocktail's Vulkan shader pack was not found, RiShade cannot tell Roblox's shaders apart");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
             {
-                App.Logger.WriteLine("LinuxRiShadeShaders", "Could not find Mocktail's Vulkan shader pack: " + ex.Message);
+                App.Logger.WriteWarning("LinuxRiShadeShaders", "Could not find Mocktail's Vulkan shader pack: " + ex.Message);
             }
             return null;
         }
@@ -295,7 +295,7 @@ namespace Voidstrap.Integrations.RiShade
                 string? packageFile = Voidstrap.Platform.Linux.SoberApkAssetIndexProvider.CreateDefault().FindPackageFile(default).Value;
                 if (packageFile is null)
                 {
-                    App.Logger.WriteLine("LinuxRiShadeShaders", "Sober has no Roblox package yet, RiShade cannot tell Roblox's shaders apart");
+                    App.Logger.WriteWarning("LinuxRiShadeShaders", "Sober has no Roblox package yet, RiShade cannot tell Roblox's shaders apart");
                     return null;
                 }
                 FileInfo package = new(packageFile);
@@ -309,7 +309,7 @@ namespace Voidstrap.Integrations.RiShade
                 System.IO.Compression.ZipArchiveEntry? entry = archive.GetEntry("assets/shaders/" + ShaderPackName);
                 if (entry is null)
                 {
-                    App.Logger.WriteLine("LinuxRiShadeShaders", "Roblox's package has no Vulkan shader pack, RiShade cannot tell Roblox's shaders apart");
+                    App.Logger.WriteWarning("LinuxRiShadeShaders", "Roblox's package has no Vulkan shader pack, RiShade cannot tell Roblox's shaders apart");
                     return null;
                 }
                 if (Directory.Exists(root))
@@ -324,7 +324,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
-                App.Logger.WriteLine("LinuxRiShadeShaders", "Could not read Roblox's Vulkan shader pack: " + ex.Message);
+                App.Logger.WriteWarning("LinuxRiShadeShaders", "Could not read Roblox's Vulkan shader pack: " + ex.Message);
                 return null;
             }
         }
@@ -365,7 +365,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxRiShadeShaders", "Failed to extract RiShade Vulkan layer: " + ex.Message);
+                App.Logger.WriteWarning("LinuxRiShadeShaders", "Failed to extract RiShade Vulkan layer: " + ex.Message);
                 return null;
             }
         }

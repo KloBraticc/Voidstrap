@@ -140,7 +140,7 @@ internal static partial class ModLibraryReview
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The mod folder could not be walked: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The mod folder could not be walked: " + ex.Message);
         }
     }
 
@@ -443,7 +443,7 @@ internal static partial class ModLibraryReview
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            App.Logger?.WriteLine(LogIdent, "The library index could not be read for the version check: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The library index could not be read for the version check: " + ex.Message);
         }
     }
 

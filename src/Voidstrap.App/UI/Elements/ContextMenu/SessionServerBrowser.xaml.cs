@@ -151,7 +151,7 @@ public partial class SessionServerBrowser : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionServerBrowser", "The current server could not be described: " + ex.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "The current server could not be described: " + ex.Message);
             if (!_closed && LocationText.Text == "Looking up")
                 LocationText.Text = "Unavailable";
             if (!_closed && UptimeText.Text == "Looking up")
@@ -175,7 +175,7 @@ public partial class SessionServerBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionServerBrowser", "The instance ID could not be copied: " + ex.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "The instance ID could not be copied: " + ex.Message);
         }
     }
 
@@ -271,7 +271,7 @@ public partial class SessionServerBrowser : Window
         {
             if (!_closed && generation == _placeGeneration && _tab == BrowserTab.Private)
                 StatusText.Text = Strings.Library_Servers_PrivateUnavailable;
-            App.Logger.WriteLine("SessionServerBrowser", "Private servers could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "Private servers could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -381,7 +381,7 @@ public partial class SessionServerBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionServerBrowser", "The matchmaker server scan could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "The matchmaker server scan could not be loaded: " + ex.Message);
             if (!_closed)
                 FinishPartialScan();
         }
@@ -444,7 +444,7 @@ public partial class SessionServerBrowser : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionServerBrowser", "The places of this game could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "The places of this game could not be loaded: " + ex.Message);
         }
     }
 
@@ -700,7 +700,7 @@ public partial class SessionServerBrowser : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionServerBrowser", "Player pictures could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "Player pictures could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -760,7 +760,7 @@ public partial class SessionServerBrowser : Window
                 _avatarImages[missing[index]] = image;
         }
         if (failures.FirstOrDefault(failure => failure != null) is { } failure)
-            App.Logger.WriteLine("SessionServerBrowser", "Some player pictures could not be loaded: " + failure.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "Some player pictures could not be loaded: " + failure.Message);
     }
 
     // ---- Joining ----
@@ -817,7 +817,7 @@ public partial class SessionServerBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionServerBrowser", "The selected server could not be opened: " + ex.Message);
+            App.Logger.WriteWarning("SessionServerBrowser", "The selected server could not be opened: " + ex.Message);
             if (!_closed)
                 StatusText.Text = Strings.ContextMenu_ServerBrowser_JoinFailed;
         }

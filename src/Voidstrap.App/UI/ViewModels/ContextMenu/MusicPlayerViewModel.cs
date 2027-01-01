@@ -1108,7 +1108,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("MusicPlayer", "Could not save " + Path.GetFileName(path) + ": " + ex.Message);
+                    App.Logger.WriteWarning("MusicPlayer", "Could not save " + Path.GetFileName(path) + ": " + ex.Message);
                 }
             },
             CancellationToken.None,

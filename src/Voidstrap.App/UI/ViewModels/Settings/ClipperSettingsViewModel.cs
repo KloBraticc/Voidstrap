@@ -381,7 +381,7 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex) when (ex is COMException or InvalidOperationException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Audio devices could not be listed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Audio devices could not be listed: " + ex.Message);
         }
         if (!string.IsNullOrEmpty(selected) && options.All(option => !string.Equals(option.Value, selected, StringComparison.Ordinal)))
             options.Add(new(selected, static () => Strings.OverlayDiagnostics_Unavailable));

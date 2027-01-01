@@ -154,7 +154,7 @@ public partial class ChannelViewModel
             int code = previous == null || target == null ? DisplaySystem.NotSupported : DisplaySystem.ApplyTemporaryMode(device, target);
             if (previous == null || target == null || code != DisplaySystem.Success)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Could not switch to {width}x{height}: {DisplaySystem.DescribeError(code)}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Could not switch to {width}x{height}: {DisplaySystem.DescribeError(code)}");
                 Frontend.ShowMessageBox(string.Format(Strings.Ui_Channel_Resolution_Failed, $"{width} x {height}"), MessageBoxImage.Hand);
                 return;
             }
@@ -167,7 +167,7 @@ public partial class ChannelViewModel
             {
                 code = keep ? DisplaySystem.ApplyMode(device, target) : DisplaySystem.RestoreMode(device, previous);
                 if (code != DisplaySystem.Success)
-                    App.Logger.WriteLine(LOG_IDENT, (keep ? "Could not save the resolution: " : "Could not restore the resolution: ") + DisplaySystem.DescribeError(code));
+                    App.Logger.WriteWarning(LOG_IDENT, (keep ? "Could not save the resolution: " : "Could not restore the resolution: ") + DisplaySystem.DescribeError(code));
             }
             App.Logger.WriteLine(LOG_IDENT, keep ? "Kept " + target.DisplayName : "Went back to " + previous.DisplayName);
         }

@@ -242,7 +242,7 @@ public sealed class GameVideoView : ContentControl
         }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game video could not be " + (playing ? "resumed: " : "paused: ") + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The game video could not be " + (playing ? "resumed: " : "paused: ") + ex.Message);
         }
     }
 
@@ -323,7 +323,7 @@ public sealed class GameVideoView : ContentControl
 
     private static async Task ObserveEnvironmentAsync()
     {
-        const string LOG_IDENT = "GameVideoView::Prewarm";
+        const string LOG_IDENT = "GameVideoView::ObserveEnvironmentAsync";
         try
         {
             long started = Environment.TickCount64;
@@ -335,7 +335,7 @@ public sealed class GameVideoView : ContentControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game video engine is not available: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The game video engine is not available: " + ex.Message);
         }
     }
 
@@ -371,13 +371,13 @@ public sealed class GameVideoView : ContentControl
             _media.TryReadFrame(_frameVersion, DrawFrame);
             if (_frameVersion == 0 && DateTime.UtcNow - _portableStarted > FirstFrameLimit)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The game video produced no frames, showing the screenshot instead");
+                App.Logger.WriteWarning(LOG_IDENT, "The game video produced no frames, showing the screenshot instead");
                 Teardown();
                 return;
             }
             if (_media.Failure != null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The game video could not be decoded: " + _media.Failure);
+                App.Logger.WriteWarning(LOG_IDENT, "The game video could not be decoded: " + _media.Failure);
                 Teardown();
             }
         }
@@ -468,7 +468,7 @@ public sealed class GameVideoView : ContentControl
         }
         catch (Exception ex) when (reused)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game video player is started again: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The game video player is started again: " + ex.Message);
             if (ReferenceEquals(_view, view))
                 Teardown();
             return false;
@@ -488,7 +488,7 @@ public sealed class GameVideoView : ContentControl
         catch (Exception ex)
         {
             App.Logger.WriteException(LOG_IDENT, ex);
-            App.Logger.WriteLine(LOG_IDENT, "WebView2 video playback failed, using the decoded frame player instead");
+            App.Logger.WriteWarning(LOG_IDENT, "WebView2 video playback failed, using the decoded frame player instead");
             _webViewUnavailable = true;
             DisposeFailed(view);
             if (IsLoaded && IsVisible && VideoPath == path && !IsMinimized)
@@ -520,7 +520,7 @@ public sealed class GameVideoView : ContentControl
     private void Core_ProcessFailed(object? sender, CoreWebView2ProcessFailedEventArgs e)
     {
         const string LOG_IDENT = "GameVideoView::Core_ProcessFailed";
-        App.Logger.WriteLine(LOG_IDENT, $"A game video process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
+        App.Logger.WriteWarning(LOG_IDENT, $"A game video process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
         if (e.ProcessFailedKind is CoreWebView2ProcessFailedKind.BrowserProcessExited or CoreWebView2ProcessFailedKind.RenderProcessExited)
             Dispatcher.BeginInvoke(new Action(StartAgain));
     }
@@ -578,7 +578,7 @@ public sealed class GameVideoView : ContentControl
             }
             catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The game video player could not be kept ready: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The game video player could not be kept ready: " + ex.Message);
                 Teardown();
                 return;
             }

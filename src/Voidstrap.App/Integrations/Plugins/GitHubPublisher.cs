@@ -106,7 +106,7 @@ public static class GitHubPublisher
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LogIdent, "Could not delete a sign in file: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LogIdent, "Could not delete a sign in file: " + ex.GetType().Name);
         }
     }
 
@@ -665,7 +665,7 @@ public static class GitHubPublisher
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            App.Logger.WriteLine(LogIdent, "Could not mark the local mod as published: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LogIdent, "Could not mark the local mod as published: " + ex.GetType().Name);
         }
     }
 

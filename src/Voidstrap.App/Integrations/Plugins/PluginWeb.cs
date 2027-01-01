@@ -65,7 +65,7 @@ internal static partial class PluginWeb
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, Mod + ": the web window could not start: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, Mod + ": the web window could not start: " + ex.Message);
                 Close();
             }
         }
@@ -158,7 +158,7 @@ internal static partial class PluginWeb
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, _mod + ": the docked page could not start: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, _mod + ": the docked page could not start: " + ex.Message);
                 _failed();
                 return false;
             }
@@ -232,7 +232,7 @@ internal static partial class PluginWeb
             _hostXid = _host == null ? 0 : (uint)Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(_host.Title ?? "");
             if (_host == null || _hostXid == 0)
             {
-                App.Logger.WriteLine(LOG_IDENT, _mod + ": the Voidstrap window could not be found for the docked page");
+                App.Logger.WriteWarning(LOG_IDENT, _mod + ": the Voidstrap window could not be found for the docked page");
                 _failed();
                 return;
             }
@@ -267,7 +267,7 @@ internal static partial class PluginWeb
             _childXid = surface == IntPtr.Zero ? 0 : Voidstrap.UI.LinuxWebKitInterop.gdk_x11_window_get_xid(surface);
             if (_childXid == 0 || Voidstrap.UI.LinuxWebPanel.Display == IntPtr.Zero)
             {
-                App.Logger.WriteLine(LOG_IDENT, _mod + ": the docked page could not be placed in the Voidstrap window");
+                App.Logger.WriteWarning(LOG_IDENT, _mod + ": the docked page could not be placed in the Voidstrap window");
                 Dispatcher.BeginInvoke(_failed);
                 return;
             }
@@ -429,7 +429,7 @@ internal static partial class PluginWeb
             return StartLinux(linuxRequest);
         if (!Voidstrap.Utility.Platform.IsLinux)
         {
-            App.Logger.WriteLine(LOG_IDENT, mod + ": WebKitGTK is not installed on this system");
+            App.Logger.WriteWarning(LOG_IDENT, mod + ": WebKitGTK is not installed on this system");
             return Refused("WebKitGTK is not installed on this system");
         }
         _ = StartWhenInstalledAsync(linuxRequest);
@@ -440,7 +440,7 @@ internal static partial class PluginWeb
     {
         if (!Voidstrap.UI.LinuxWebPanel.EnsureGtk())
         {
-            App.Logger.WriteLine(LOG_IDENT, request.Mod + ": the GTK web page could not start in this desktop session");
+            App.Logger.WriteWarning(LOG_IDENT, request.Mod + ": the GTK web page could not start in this desktop session");
             return Refused("the web page could not start in this desktop session");
         }
         if (request.Docked)
@@ -542,7 +542,7 @@ internal static partial class PluginWeb
         }
         if (allowed)
             return false;
-        App.Logger.WriteLine("VoidstrapMods", mod + ": blocked a web window navigation, popup or download");
+        App.Logger.WriteWarning("VoidstrapMods", mod + ": blocked a web window navigation, popup or download");
         Voidstrap.UI.LinuxWebKitInterop.webkit_policy_decision_ignore(decision);
         return true;
     }
@@ -672,7 +672,7 @@ internal static partial class PluginWeb
             {
                 e.Cancel = true;
                 if (_blockedLogs++ < 5)
-                    App.Logger.WriteLine("VoidstrapMods", _mod + ": blocked a web window navigation to a host outside its list");
+                    App.Logger.WriteWarning("VoidstrapMods", _mod + ": blocked a web window navigation to a host outside its list");
             }
         }
 
@@ -704,7 +704,7 @@ internal static partial class PluginWeb
         private void OnDownload(object? sender, CoreWebView2DownloadStartingEventArgs e)
         {
             e.Cancel = true;
-            App.Logger.WriteLine("VoidstrapMods", _mod + ": blocked a download in a web window");
+            App.Logger.WriteWarning("VoidstrapMods", _mod + ": blocked a download in a web window");
         }
 
         private void OnPermission(object? sender, CoreWebView2PermissionRequestedEventArgs e) => e.State = CoreWebView2PermissionState.Deny;

@@ -58,7 +58,7 @@ internal sealed class MacTasxOptimizer : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Optimizer loop failed: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Optimizer loop failed: " + ex.Message);
         }
         finally
         {

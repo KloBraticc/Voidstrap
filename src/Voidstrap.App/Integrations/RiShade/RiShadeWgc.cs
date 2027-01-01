@@ -62,7 +62,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Window capture unavailable, falling back to monitor capture: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Window capture unavailable, falling back to monitor capture: " + ex.Message);
             }
             wgc.Dispose();
             return null;
@@ -131,7 +131,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Window capture stays at the default frame rate: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Window capture stays at the default frame rate: " + ex.Message);
             }
         }
 

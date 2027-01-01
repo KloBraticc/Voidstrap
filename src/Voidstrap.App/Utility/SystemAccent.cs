@@ -132,7 +132,7 @@ internal static partial class SystemAccent
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The accent brushes could not be applied: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The accent brushes could not be applied: " + ex.Message);
         }
         if (_subscribed)
         {

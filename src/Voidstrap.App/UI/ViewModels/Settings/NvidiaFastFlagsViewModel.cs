@@ -214,7 +214,7 @@ public sealed class NvidiaFastFlagsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not save the NVIDIA choices: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not save the NVIDIA choices: " + ex.Message);
         }
     }
 }

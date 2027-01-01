@@ -339,7 +339,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The saved accounts could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The saved accounts could not be loaded: " + ex.Message);
                 Status = AccountException.Describe(ex);
             }
         }
@@ -365,7 +365,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The account details could not be saved: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The account details could not be saved: " + ex.Message);
                 Status = AccountException.Describe(ex);
             }
         }
@@ -495,7 +495,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Signing in through Roblox failed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Signing in through Roblox failed: " + ex.Message);
                 Status = AccountException.Describe(ex);
             }
             finally
@@ -539,7 +539,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The encrypted account could not be saved: " + ex.GetType().Name);
+                App.Logger.WriteWarning(LOG_IDENT, "The encrypted account could not be saved: " + ex.GetType().Name);
                 Status = string.Format(Strings.Library_PrivateServers_Settings_SaveFailed, ex.Message);
             }
             finally
@@ -565,7 +565,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The encrypted account could not be read: " + ex.GetType().Name);
+                App.Logger.WriteWarning(LOG_IDENT, "The encrypted account could not be read: " + ex.GetType().Name);
                 cookie = null;
             }
             IsBusy = false;
@@ -621,7 +621,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The account could not be saved: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The account could not be saved: " + ex.Message);
                 Status = AccountException.Describe(ex);
                 return false;
             }
@@ -664,7 +664,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The account switch failed: " + ex);
+                App.Logger?.WriteWarning(LOG_IDENT, "The account switch failed: " + ex);
                 row.Refresh();
                 Status = AccountException.Describe(ex);
             }
@@ -733,7 +733,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The account order could not be saved: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The account order could not be saved: " + ex.Message);
                 Status = AccountException.Describe(ex);
             }
         }
@@ -759,7 +759,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The account could not be removed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The account could not be removed: " + ex.Message);
                 Status = AccountException.Describe(ex);
                 return;
             }
@@ -785,7 +785,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Signing out failed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Signing out failed: " + ex.Message);
                 Status = AccountException.Describe(ex);
             }
             finally
@@ -811,7 +811,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) when (_cts.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
                 Status = AccountException.Describe(ex);
             }
             finally
@@ -922,7 +922,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The recent game could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The recent game could not be loaded: " + ex.Message);
                 if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
                     FinishRecentGameLoad();
             }
@@ -959,7 +959,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The game icon could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The game icon could not be loaded: " + ex.Message);
             }
             return null;
         }
@@ -984,7 +984,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The outfit list could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The outfit list could not be loaded: " + ex.Message);
             }
             if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
             {

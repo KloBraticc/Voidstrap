@@ -21,7 +21,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is InvalidOperationException or TaskCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The profile opens in the browser instead: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The profile opens in the browser instead: " + ex.Message);
             return false;
         }
     }
@@ -70,7 +70,7 @@ public partial class MainWindow
         if (!RootNavigation.NavigateExternal(page))
         {
             _profilePages.Remove(page);
-            App.Logger.WriteLine(LOG_IDENT, "The profile page could not be opened");
+            App.Logger.WriteWarning(LOG_IDENT, "The profile page could not be opened");
         }
     }
 

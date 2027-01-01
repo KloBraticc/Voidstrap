@@ -39,7 +39,7 @@ internal static class LinuxWindowErrors
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(LogIdent, "Errors in " + entrance + " still close the app: " + ex.GetBaseException().Message);
+                        App.Logger.WriteWarning(LogIdent, "Errors in " + entrance + " still close the app: " + ex.GetBaseException().Message);
                     }
                 }
             })

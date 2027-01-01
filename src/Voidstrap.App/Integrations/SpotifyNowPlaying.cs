@@ -85,7 +85,7 @@ public static class SpotifyNowPlaying
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The embedded Spotify queue could not be read: " + ex.GetType().Name);
+                App.Logger.WriteWarning(LOG_IDENT, "The embedded Spotify queue could not be read: " + ex.GetType().Name);
                 return null;
             }
             confirmed = Volatile.Read(ref _current);
@@ -164,7 +164,7 @@ public static class SpotifyNowPlaying
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The music command could not be completed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The music command could not be completed: " + ex.GetType().Name);
             return Finish(command, MusicCommandStatus.Failed, snapshot ?? Current, notify);
         }
         finally
@@ -500,7 +500,7 @@ public static class SpotifyNowPlaying
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A music status listener could not be updated: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "A music status listener could not be updated: " + ex.GetType().Name);
         }
     }
 
@@ -520,7 +520,7 @@ public static class SpotifyNowPlaying
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Voidstrap Spotify player could not take the command: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The Voidstrap Spotify player could not take the command: " + ex.GetType().Name);
             return false;
         }
     }
@@ -541,7 +541,7 @@ public static class SpotifyNowPlaying
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Voidstrap Spotify player could not change its mute state: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The Voidstrap Spotify player could not change its mute state: " + ex.GetType().Name);
             return false;
         }
     }
@@ -585,7 +585,7 @@ public static class SpotifyNowPlaying
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Voidstrap Spotify player could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The Voidstrap Spotify player could not be read: " + ex.GetType().Name);
         }
         try
         {
@@ -593,7 +593,7 @@ public static class SpotifyNowPlaying
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop media session could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop media session could not be read: " + ex.GetType().Name);
         }
         SpotifyDesktopTrack? chosen;
         if (app is { IsAdvertisement: true, Playing: true })

@@ -123,7 +123,7 @@ namespace Voidstrap.Integrations.AntiAliasing
                 ResolveRobloxHwnd();
                 if (!CreateDuplicationForRect(_rectLeft, _rectTop))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not create desktop duplication for the Roblox monitor, overlay aborted");
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not create desktop duplication for the Roblox monitor, overlay aborted");
                     return;
                 }
                 CreateComposition();
@@ -277,7 +277,7 @@ namespace Voidstrap.Integrations.AntiAliasing
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Adapter probe failed, using the default adapter: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Adapter probe failed, using the default adapter: " + ex.Message);
             }
 
             try
@@ -303,7 +303,7 @@ namespace Voidstrap.Integrations.AntiAliasing
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Device creation on the display adapter failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Device creation on the display adapter failed: " + ex.Message);
                 _context?.Dispose();
                 _device?.Dispose();
                 _context = null;
@@ -330,7 +330,7 @@ namespace Voidstrap.Integrations.AntiAliasing
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Hardware device unavailable, using the software rasterizer: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Hardware device unavailable, using the software rasterizer: " + ex.Message);
                 _context?.Dispose();
                 _device?.Dispose();
                 _context = null;
@@ -720,7 +720,7 @@ namespace Voidstrap.Integrations.AntiAliasing
                 App.Logger.WriteLine(LOG_IDENT, $"{reason}, reacquiring the monitor");
             if (now - _captureUnstableSinceMs > 6000)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Screen capture stayed unstable, ending this overlay session");
+                App.Logger.WriteWarning(LOG_IDENT, "Screen capture stayed unstable, ending this overlay session");
                 _deviceLost = true;
                 return false;
             }
@@ -847,7 +847,7 @@ namespace Voidstrap.Integrations.AntiAliasing
             var presentResult = _swapChain!.Present(0, PresentFlags.None);
             if (presentResult == Vortice.DXGI.ResultCode.DeviceRemoved || presentResult == Vortice.DXGI.ResultCode.DeviceReset)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Graphics device was lost, the session will restart");
+                App.Logger.WriteWarning(LOG_IDENT, "Graphics device was lost, the session will restart");
                 _deviceLost = true;
                 return;
             }

@@ -104,7 +104,7 @@ public partial class SessionHubPanel : Window
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The session hub could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The session hub could not be loaded: " + ex.Message);
             if (!_closed)
                 await InvokeOnUiAsync(ShowEmptyStates);
         }
@@ -183,7 +183,7 @@ public partial class SessionHubPanel : Window
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Badges could not be loaded for universe " + _universeId + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Badges could not be loaded for universe " + _universeId + ": " + ex.Message);
             if (!_closed)
                 await InvokeOnUiAsync(() =>
                 {

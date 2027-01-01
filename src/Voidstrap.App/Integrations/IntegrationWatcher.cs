@@ -126,7 +126,7 @@ public class IntegrationWatcher : IDisposable
         {
             if (string.IsNullOrWhiteSpace(integration.Location) || !File.Exists(integration.Location))
             {
-                App.Logger.WriteLine("IntegrationWatcher::LaunchIntegration", "Integration missing: " + integration.Name);
+                App.Logger.WriteWarning("IntegrationWatcher::LaunchIntegration", "Integration missing: " + integration.Name);
                 return;
             }
             if (RobloxPlayerGuard.RefuseIntegration(integration))
@@ -204,7 +204,7 @@ public class IntegrationWatcher : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "IntegrationWatcher::LaunchIntegration",
                 "Failed to launch integration '" + integration.Name + "': " + ex.Message
             );
@@ -296,7 +296,7 @@ public class IntegrationWatcher : IDisposable
         }
         catch (Exception)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "IntegrationWatcher::TerminateProcess",
                 $"Failed to terminate process (PID {pid}), likely already exited."
             );

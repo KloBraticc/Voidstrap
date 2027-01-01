@@ -115,7 +115,7 @@ public static class McpBridgeServer
                 if (token.IsCancellationRequested)
                     break;
 
-                App.Logger?.WriteLine(LOG_IDENT, "Pipe accept failed: " + ex.Message.Replace('-', ' '));
+                App.Logger?.WriteWarning(LOG_IDENT, "Pipe accept failed: " + ex.Message.Replace('-', ' '));
 
                 try
                 {
@@ -172,7 +172,7 @@ public static class McpBridgeServer
         catch (IOException) { }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Client handling failed: " + ex.Message.Replace('-', ' '));
+            App.Logger?.WriteWarning(LOG_IDENT, "Client handling failed: " + ex.Message.Replace('-', ' '));
         }
     }
 
@@ -226,7 +226,8 @@ public static class McpBridgeServer
             result = new McpToolResult($"The tool {name} failed: {ex.Message}", true);
         }
 
-        App.Logger?.WriteLine(
+        App.Logger?.Write(
+            result.IsError ? LogSeverity.Warning : LogSeverity.Info,
             LOG_IDENT,
             $"Tool {name} {(result.IsError ? "returned an error" : "finished")} in {timer.ElapsedMilliseconds} ms"
         );
@@ -300,6 +301,6 @@ public static class McpBridgeServer
 
     private static void ObserveFault(Task task)
     {
-        App.Logger?.WriteLine(LOG_IDENT, "A timed out tool failed later: " + task.Exception?.GetBaseException().Message);
+        App.Logger?.WriteWarning(LOG_IDENT, "A timed out tool failed later: " + task.Exception?.GetBaseException().Message);
     }
 }

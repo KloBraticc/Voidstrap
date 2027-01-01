@@ -59,7 +59,7 @@ internal static class MusicDucker
         lock (Gate)
             loop = _loop;
         if (!loop.Wait(ShutdownWaitMs))
-            App.Logger?.WriteLine(LOG_IDENT, "The music volume was not put back in time, it will be put back in the next game");
+            App.Logger?.WriteWarning(LOG_IDENT, "The music volume was not put back in time, it will be put back in the next game");
     }
 
     private static void Start()
@@ -162,7 +162,7 @@ internal static class MusicDucker
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LOG_IDENT, "The music volume could not be put back: " + ex.Message);
+                    App.Logger?.WriteWarning(LOG_IDENT, "The music volume could not be put back: " + ex.Message);
                 }
                 audio.Dispose();
             }
@@ -274,11 +274,11 @@ internal static class MusicDucker
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The saved music volume could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The saved music volume could not be read: " + ex.Message);
         }
         catch (Exception ex) when (ex is JsonException or InvalidDataException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The saved music volume was damaged and is ignored: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The saved music volume was damaged and is ignored: " + ex.Message);
             SaveRecords(records);
         }
         return records;
@@ -299,7 +299,7 @@ internal static class MusicDucker
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The music volume could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The music volume could not be saved: " + ex.Message);
         }
     }
 }

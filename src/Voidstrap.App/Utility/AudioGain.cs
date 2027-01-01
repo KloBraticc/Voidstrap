@@ -73,13 +73,13 @@ public static class AudioGain
         catch (OperationCanceledException)
         {
             error = "Audio conversion was cancelled";
-            App.Logger?.WriteLine(LogIdent, error);
+            App.Logger?.WriteWarning(LogIdent, error);
             return false;
         }
         catch (Exception ex)
         {
             error = ex.Message;
-            App.Logger?.WriteLine(LogIdent, "Could not convert the audio: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not convert the audio: " + ex.Message);
             return false;
         }
         finally
@@ -228,7 +228,7 @@ public static class AudioGain
                 reader?.Dispose();
                 firstError ??= ex;
                 noAudioTrack |= ex.HResult == MfInvalidStreamNumber;
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     LogIdent,
                     "The " + name + " reader could not open " + Path.GetFileName(path) + ": " + ex.Message.Split('\n')[0]
                 );
@@ -429,14 +429,14 @@ public static class AudioGain
                     process.Kill(entireProcessTree: true);
                 }
                 catch { }
-                App.Logger?.WriteLine(LogIdent, name + " took too long to decode the audio");
+                App.Logger?.WriteWarning(LogIdent, name + " took too long to decode the audio");
                 return false;
             }
             return process.ExitCode == 0;
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, name + " could not decode the audio: " + ex.Message.Split('\n')[0]);
+            App.Logger?.WriteWarning(LogIdent, name + " could not decode the audio: " + ex.Message.Split('\n')[0]);
             return false;
         }
     }

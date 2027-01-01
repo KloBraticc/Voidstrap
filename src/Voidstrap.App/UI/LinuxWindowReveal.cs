@@ -58,7 +58,7 @@ internal static class LinuxWindowReveal
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxWindowReveal", "Could not prepare the overlay window " + window.Title + ": " + ex.Message);
+			App.Logger.WriteWarning("LinuxWindowReveal", "Could not prepare the overlay window " + window.Title + ": " + ex.Message);
 		}
 		return true;
 	}
@@ -77,7 +77,7 @@ internal static class LinuxWindowReveal
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxWindowReveal", "Could not mark the launch window as a dialog: " + ex.Message);
+			App.Logger.WriteWarning("LinuxWindowReveal", "Could not mark the launch window as a dialog: " + ex.Message);
 		}
 	}
 
@@ -95,7 +95,7 @@ internal static class LinuxWindowReveal
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxWindowReveal", "Could not hide the taskbar entry for " + window.Title + ": " + ex.Message);
+			App.Logger.WriteWarning("LinuxWindowReveal", "Could not hide the taskbar entry for " + window.Title + ": " + ex.Message);
 		}
 	}
 
@@ -137,7 +137,7 @@ internal static class LinuxWindowReveal
 			}
 			catch (Exception ex)
 			{
-				App.Logger.WriteLine("LinuxWindowReveal", "Could not associate the window with Steam: " + ex.Message);
+				App.Logger.WriteWarning("LinuxWindowReveal", "Could not associate the window with Steam: " + ex.Message);
 			}
 			return;
 		}
@@ -176,7 +176,7 @@ internal static class LinuxWindowReveal
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxWindowReveal", "Could not prepare the window reveal: " + ex.Message);
+			App.Logger.WriteWarning("LinuxWindowReveal", "Could not prepare the window reveal: " + ex.Message);
 			DisableForSession("preparing a window failed");
 			if (handle != 0)
 				Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(handle, 1.0);
@@ -208,7 +208,7 @@ internal static class LinuxWindowReveal
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine(LOG_IDENT, "Could not prepare the window reveal: " + ex.GetBaseException().Message);
+			App.Logger.WriteWarning(LOG_IDENT, "Could not prepare the window reveal: " + ex.GetBaseException().Message);
 			DisableForSession("preparing a window failed");
 			TrySetOpacity(handle, 1.0);
 		}
@@ -308,7 +308,7 @@ internal static class LinuxWindowReveal
 			}
 			catch (Exception ex)
 			{
-				App.Logger.WriteLine("LinuxWindowReveal", "Could not stop watching the window: " + ex.Message);
+				App.Logger.WriteWarning("LinuxWindowReveal", "Could not stop watching the window: " + ex.Message);
 			}
 			if (!TrySetOpacity(_handle, 1.0))
 			{

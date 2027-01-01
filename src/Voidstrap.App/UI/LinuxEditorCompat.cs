@@ -33,7 +33,7 @@ namespace Voidstrap.UI
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxEditorCompat::Install", $"Could not redirect editor native calls: {ex.Message}");
+                App.Logger.WriteWarning("LinuxEditorCompat::Install", $"Could not redirect editor native calls: {ex.Message}");
             }
         }
 
@@ -52,7 +52,7 @@ namespace Voidstrap.UI
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxEditorCompat::OnAssemblyResolving", $"Could not load the editor compatibility assembly: {ex.Message}");
+                App.Logger.WriteWarning("LinuxEditorCompat::OnAssemblyResolving", $"Could not load the editor compatibility assembly: {ex.Message}");
                 return null;
             }
         }
@@ -80,7 +80,7 @@ namespace Voidstrap.UI
                 return _stub;
             }
 
-            App.Logger.WriteLine("LinuxEditorCompat::LoadStub", "The portable editor stub could not be loaded");
+            App.Logger.WriteWarning("LinuxEditorCompat::LoadStub", "The portable editor stub could not be loaded");
             return IntPtr.Zero;
         }
     }

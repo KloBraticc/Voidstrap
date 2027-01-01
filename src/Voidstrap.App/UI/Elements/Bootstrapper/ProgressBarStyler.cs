@@ -33,7 +33,7 @@ internal static class ProgressBarStyler
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ProgressBarStyler::Apply", "Could not apply the progress bar style: " + ex.Message);
+            App.Logger?.WriteWarning("ProgressBarStyler::Apply", "Could not apply the progress bar style: " + ex.Message);
         }
 
         try
@@ -42,7 +42,7 @@ internal static class ProgressBarStyler
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ProgressBarStyler::Apply", "Could not apply the accent brush: " + ex.Message);
+            App.Logger?.WriteWarning("ProgressBarStyler::Apply", "Could not apply the accent brush: " + ex.Message);
         }
     }
 }

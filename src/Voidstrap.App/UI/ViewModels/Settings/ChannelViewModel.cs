@@ -313,7 +313,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelViewModel::SelectedMirrorChoice", "Could not save the download server: " + ex.Message);
+                App.Logger.WriteWarning("ChannelViewModel::SelectedMirrorChoice", "Could not save the download server: " + ex.Message);
             }
         }
     }
@@ -574,7 +574,8 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         if (Voidstrap.Utility.Platform.IsMacOS)
         {
             Voidstrap.Platform.OperationResult result = Voidstrap.Platform.MacOS.MacOSProtocolRegistration.SetPlayerHandler(enabled);
-            App.Logger.WriteLine(
+            App.Logger.Write(
+                result.Succeeded ? LogSeverity.Info : LogSeverity.Warning,
                 "ChannelViewModel::LaunchWithoutVoidstrap",
                 result.Succeeded
                     ? (enabled ? "Game links now open Roblox directly" : "Game links open through Voidstrap again")
@@ -656,7 +657,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ChannelViewModel::ApplyChannel", "Could not save the channel: " + ex.Message);
+            App.Logger.WriteWarning("ChannelViewModel::ApplyChannel", "Could not save the channel: " + ex.Message);
         }
 
         if (changed)
@@ -669,7 +670,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelViewModel::ApplyChannel", "Could not clear the previous channel files: " + ex.Message);
+                App.Logger.WriteWarning("ChannelViewModel::ApplyChannel", "Could not clear the previous channel files: " + ex.Message);
             }
         }
 
@@ -780,7 +781,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelViewModel", "Live RPC toggle failed: " + ex.Message);
+                App.Logger.WriteWarning("ChannelViewModel", "Live RPC toggle failed: " + ex.Message);
             }
             OnPropertyChanged(nameof(VoidRPC));
         }

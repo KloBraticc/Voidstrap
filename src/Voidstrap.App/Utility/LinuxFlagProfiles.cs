@@ -28,8 +28,8 @@ internal sealed class LinuxFlagProfiles
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or JsonException)
             {
-                App.Logger?.WriteLine(
-                    "FlagProfiles::Load",
+                App.Logger?.WriteWarning(
+                    "LinuxFlagProfiles::Load",
                     "The profile " + Path.GetFileName(file) + " could not be loaded: " + ex.Message
                 );
             }

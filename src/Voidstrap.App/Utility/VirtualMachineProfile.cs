@@ -158,7 +158,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("VirtualMachineProfile", "Could not read " + name + ": " + ex.Message);
+                App.Logger?.WriteWarning("VirtualMachineProfile", "Could not read " + name + ": " + ex.Message);
                 return "";
             }
         }
@@ -182,7 +182,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("VirtualMachineProfile", "Could not read the processor flags: " + ex.Message);
+                App.Logger?.WriteWarning("VirtualMachineProfile", "Could not read the processor flags: " + ex.Message);
             }
 
             return false;
@@ -196,7 +196,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("VirtualMachineProfile", "Could not inspect the graphics adapters: " + ex.Message);
+                App.Logger?.WriteWarning("VirtualMachineProfile", "Could not inspect the graphics adapters: " + ex.Message);
                 return true;
             }
         }
@@ -215,7 +215,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("VirtualMachineProfile", "Could not inspect the graphics adapters: " + ex.Message);
+                App.Logger?.WriteWarning("VirtualMachineProfile", "Could not inspect the graphics adapters: " + ex.Message);
                 return false;
             }
         }

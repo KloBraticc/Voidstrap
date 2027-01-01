@@ -320,7 +320,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The music could not be resumed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The music could not be resumed: " + ex.GetType().Name);
         }
         finally
         {
@@ -354,14 +354,14 @@ public sealed partial class SpotifyEngine
             }
         }
         if (_controller != null && !IsPlayingAudio)
-            App.Logger.WriteLine(LOG_IDENT, "The music did not start again");
+            App.Logger.WriteWarning(LOG_IDENT, "The music did not start again");
     }
 
     private void Core_ProcessFailed(object? sender, CoreWebView2ProcessFailedEventArgs e)
     {
         const string LOG_IDENT = "SpotifyEngine::Core_ProcessFailed";
         bool wasPlaying = DateTime.UtcNow - _lastAudioAt < RecentAudio;
-        App.Logger.WriteLine(LOG_IDENT, $"A player process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
+        App.Logger.WriteWarning(LOG_IDENT, $"A player process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
         switch (e.ProcessFailedKind)
         {
             case CoreWebView2ProcessFailedKind.BrowserProcessExited:
@@ -371,7 +371,7 @@ public sealed partial class SpotifyEngine
                 _ = RestartIfHungAsync(wasPlaying);
                 return;
             case CoreWebView2ProcessFailedKind.RenderProcessExited when !_restarts.TryUse():
-                App.Logger.WriteLine(LOG_IDENT, "The player page keeps failing, it stays closed until it is opened again");
+                App.Logger.WriteWarning(LOG_IDENT, "The player page keeps failing, it stays closed until it is opened again");
                 Shutdown();
                 return;
             case CoreWebView2ProcessFailedKind.RenderProcessExited:
@@ -410,7 +410,7 @@ public sealed partial class SpotifyEngine
         {
             _checkingHung = false;
         }
-        App.Logger.WriteLine(LOG_IDENT, "The player page stopped answering, the player is started again");
+        App.Logger.WriteWarning(LOG_IDENT, "The player page stopped answering, the player is started again");
         Restart(resume);
     }
 
@@ -473,7 +473,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Ignored the saved library: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Ignored the saved library: " + ex.GetType().Name);
             return new List<SpotifyItem>();
         }
     }
@@ -489,7 +489,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The library could not be saved: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The library could not be saved: " + ex.GetType().Name);
         }
     }
 
@@ -750,7 +750,7 @@ public sealed partial class SpotifyEngine
             bool cancelled = session != _session || ex is System.Runtime.InteropServices.COMException { HResult: unchecked((int)0x80004004) };
             if (session == _session)
                 _lastStartFailed = !cancelled;
-            App.Logger.WriteLine(LOG_IDENT, cancelled ? "The hidden player start was cancelled" : $"The hidden player could not start: {ex.GetType().Name}, 0x{ex.HResult:X8}");
+            App.Logger.WriteWarning(LOG_IDENT, cancelled ? "The hidden player start was cancelled" : $"The hidden player could not start: {ex.GetType().Name}, 0x{ex.HResult:X8}");
             if (session == _session)
                 Shutdown();
             return false;
@@ -792,7 +792,7 @@ public sealed partial class SpotifyEngine
         catch (System.Runtime.InteropServices.COMException ex) when (ex.HResult == unchecked((int)0x80004004)) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A player that started too late could not be closed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "A player that started too late could not be closed: " + ex.GetType().Name);
         }
     }
 
@@ -813,7 +813,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The player cache could not be trimmed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The player cache could not be trimmed: " + ex.GetType().Name);
         }
     }
 
@@ -854,7 +854,7 @@ public sealed partial class SpotifyEngine
         }
         int wait = Math.Min(60, 5 << Math.Min(_failedLoads++, 4));
         _reloadAt = DateTime.UtcNow.AddSeconds(wait);
-        App.Logger.WriteLine(LOG_IDENT, $"The player page did not load: {e.WebErrorStatus}, trying again in {wait} seconds");
+        App.Logger.WriteWarning(LOG_IDENT, $"The player page did not load: {e.WebErrorStatus}, trying again in {wait} seconds");
     }
 
     public void Reload()
@@ -867,7 +867,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex) when (IsClosed(ex))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The player page could not be loaded again: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The player page could not be loaded again: " + ex.GetType().Name);
             Shutdown();
         }
     }
@@ -910,7 +910,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The sign out failed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The sign out failed: " + ex.GetType().Name);
             return false;
         }
         finally
@@ -1071,7 +1071,7 @@ public sealed partial class SpotifyEngine
             if (clicked?.RootElement.ValueKind == JsonValueKind.True)
                 return;
         }
-        App.Logger.WriteLine(LOG_IDENT, $"The page for {item.Href} did not offer a play button in time");
+        App.Logger.WriteWarning(LOG_IDENT, $"The page for {item.Href} did not offer a play button in time");
     }
 
     private async Task DoAsync(string name, string button, params object?[] arguments)
@@ -1143,7 +1143,7 @@ public sealed partial class SpotifyEngine
         using JsonDocument? spot = await RunAsync(target);
         if (_controller is not { } controller || spot == null || spot.RootElement.ValueKind != JsonValueKind.Object)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A player button was not found: " + target);
+            App.Logger.WriteWarning(LOG_IDENT, "A player button was not found: " + target);
             return;
         }
         if (!spot.RootElement.TryGetProperty("x", out JsonElement xValue) || !spot.RootElement.TryGetProperty("y", out JsonElement yValue))
@@ -1159,7 +1159,7 @@ public sealed partial class SpotifyEngine
             }
             catch (Exception ex) when (ex is ArgumentException or TimeoutException || IsClosed(ex))
             {
-                App.Logger.WriteLine(LOG_IDENT, "A player click failed: " + ex.GetType().Name);
+                App.Logger.WriteWarning(LOG_IDENT, "A player click failed: " + ex.GetType().Name);
                 return;
             }
         }

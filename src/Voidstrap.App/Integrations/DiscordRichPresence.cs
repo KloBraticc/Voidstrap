@@ -379,7 +379,7 @@ public partial class DiscordRichPresence : IDisposable
 
     private void OnClientError(object sender, ErrorMessage e)
     {
-        App.Logger.WriteLine("DiscordRichPresence", "RPC Error: " + e.Message);
+        App.Logger.WriteWarning("DiscordRichPresence", "RPC Error: " + e.Message);
     }
 
     private void OnClientConnectionEstablished(object sender, ConnectionEstablishedMessage e)
@@ -448,7 +448,7 @@ public partial class DiscordRichPresence : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("DiscordRichPresence", "Initial connection failed: " + ex.Message);
+                App.Logger.WriteWarning("DiscordRichPresence", "Initial connection failed: " + ex.Message);
                 _connectRetryAtUtc = DateTime.UtcNow + DiscordIpc.RetryDelay;
                 ReleaseClient(client);
             }
@@ -515,7 +515,7 @@ public partial class DiscordRichPresence : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -557,7 +557,7 @@ public partial class DiscordRichPresence : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
         finally
         {
@@ -856,7 +856,7 @@ public partial class DiscordRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("DiscordRichPresence::OnStudioWatch", ex);
+            App.Logger.WriteException("DiscordRichPresence::StudioWatchTick", ex);
         }
     }
 
@@ -931,7 +931,7 @@ public partial class DiscordRichPresence : IDisposable
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Roblox Studio check failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Roblox Studio check failed: " + ex.Message);
             }
             finally
             {
@@ -973,7 +973,7 @@ public partial class DiscordRichPresence : IDisposable
                 catch (OperationCanceledException) { }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("DiscordRichPresence", "SetCurrentGame failed: " + ex.Message);
+                    App.Logger.WriteWarning("DiscordRichPresence", "SetCurrentGame failed: " + ex.Message);
                 }
             }
         }
@@ -1080,7 +1080,7 @@ public partial class DiscordRichPresence : IDisposable
         if (unlistedExperience)
         {
             shownName = "Roblox";
-            App.Logger.WriteLine(LOG_IDENT, "Game name unavailable for universe " + activity.UniverseId);
+            App.Logger.WriteWarning(LOG_IDENT, "Game name unavailable for universe " + activity.UniverseId);
         }
         if (!string.IsNullOrWhiteSpace(App.Settings.Prop.CustomGameName))
         {
@@ -1201,7 +1201,7 @@ public partial class DiscordRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Game images unavailable: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Game images unavailable: " + ex.Message);
         }
         lock (_activityGate)
         {
@@ -1238,7 +1238,7 @@ public partial class DiscordRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Optional game details unavailable: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Optional game details unavailable: " + ex.Message);
         }
         lock (_activityGate)
         {
@@ -1321,7 +1321,7 @@ public partial class DiscordRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Universe details request failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Universe details request failed: " + ex.Message);
             return UniverseDetails.LoadFromCache(activity.UniverseId);
         }
     }
@@ -1589,7 +1589,7 @@ public partial class DiscordRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("DiscordRichPresence", "SetIdlePresenceAsync failed: " + ex.Message);
+            App.Logger.WriteWarning("DiscordRichPresence", "SetIdlePresenceAsync failed: " + ex.Message);
         }
     }
 
@@ -1693,7 +1693,7 @@ public partial class DiscordRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("DiscordRichPresence", "Place icon fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("DiscordRichPresence", "Place icon fetch failed: " + ex.Message);
         }
         if (resolved.Length == 0)
             return string.Empty;
@@ -1912,7 +1912,7 @@ public partial class DiscordRichPresence : IDisposable
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Clear presence failed: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Clear presence failed: " + ex.Message);
                 }
                 _pendingPresence = null;
                 _lastSentPresenceSignature = null;

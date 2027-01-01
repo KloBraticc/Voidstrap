@@ -75,7 +75,7 @@ public class JsonManager<T>
             App.Logger.WriteException(identifier, failure);
         if (failure != null && Voidstrap.Utility.CloudFiles.IsCloudFailure(failure, FileLocation))
         {
-            App.Logger.WriteLine(identifier, "The file could not be read from the cloud provider, keeping the stored copy untouched");
+            App.Logger.WriteWarning(identifier, "The file could not be read from the cloud provider, keeping the stored copy untouched");
             Voidstrap.Utility.AppNotifications.RecordInfo(
                 "cloud:" + ClassName,
                 ClassName + " is not available offline",
@@ -93,7 +93,7 @@ public class JsonManager<T>
             Prop = new T();
             return;
         }
-        App.Logger.WriteLine(identifier, "No valid JSON copy was available, defaults will be restored");
+        App.Logger.WriteWarning(identifier, "No valid JSON copy was available, defaults will be restored");
         Voidstrap.Utility.AppNotifications.RecordInfo(
             "reset:" + ClassName,
             ClassName + " was reset",
@@ -180,8 +180,7 @@ public class JsonManager<T>
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT_CLASS + "::Save", "Failed to save");
-            App.Logger.WriteException(LOG_IDENT_CLASS + "::Save", ex);
+            App.Logger.WriteException(LOG_IDENT_CLASS + "::Save", "Failed to save", ex);
             if (Environment.TickCount64 - _saveWarnedAt < 10000)
                 return;
             Frontend.ShowMessageBox(
@@ -220,7 +219,7 @@ public class JsonManager<T>
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT_CLASS + "::Save", "Saving without waiting for other Voidstrap processes: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT_CLASS + "::Save", "Saving without waiting for other Voidstrap processes: " + ex.Message);
             return null;
         }
     }
@@ -325,7 +324,7 @@ public class JsonManager<T>
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(identifier, "Changes saved by another Voidstrap process could not be merged: " + ex.Message);
+            App.Logger.WriteWarning(identifier, "Changes saved by another Voidstrap process could not be merged: " + ex.Message);
             return [];
         }
     }
@@ -423,7 +422,7 @@ public class JsonManager<T>
                     throw new InvalidDataException("Backup name is invalid");
                 string path = Path.Combine(savedBackups, safeName);
                 JsonFile.SerializeAtomic(path, Prop, JsonOptions.Indented, false);
-                App.Logger.WriteLine("SaveBackup::Backups", "Backup '" + name + "' saved successfully.");
+                App.Logger.WriteLine("JsonManager::SaveBackup", "Backup '" + name + "' saved successfully.");
             }
         }
         catch (Exception ex)
@@ -464,12 +463,12 @@ public class JsonManager<T>
                     }
                 }
             }
-            App.Logger.WriteLine("LoadBackup::Backups", "Backup '" + name + "' loaded successfully.");
+            App.Logger.WriteLine("JsonManager::LoadBackup", "Backup '" + name + "' loaded successfully.");
             App.FastFlags.Save();
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("LoadBackup::Backups", ex);
+            App.Logger.WriteException("JsonManager::LoadBackup", ex);
             Frontend.ShowMessageBox("Failed to load backup:\n" + ex.Message, MessageBoxImage.Hand);
         }
     }

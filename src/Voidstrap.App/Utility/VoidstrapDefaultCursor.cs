@@ -37,7 +37,7 @@ internal static class VoidstrapDefaultCursor
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("VoidstrapDefaultCursor", "Could not remove the previous shift lock cursor: " + ex.Message);
+            App.Logger.WriteWarning("VoidstrapDefaultCursor", "Could not remove the previous shift lock cursor: " + ex.Message);
         }
     }
 

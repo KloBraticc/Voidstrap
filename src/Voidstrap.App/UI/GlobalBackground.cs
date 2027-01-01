@@ -385,7 +385,7 @@ public static class GlobalBackground
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("GlobalBackground", "Background apply failed: " + ex.Message);
+            App.Logger?.WriteWarning("GlobalBackground", "Background apply failed: " + ex.Message);
         }
     }
 

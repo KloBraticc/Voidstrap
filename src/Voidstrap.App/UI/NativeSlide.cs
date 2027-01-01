@@ -192,7 +192,7 @@ internal sealed partial class NativeSlide
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("NativeSlide", "Finishing a slide failed: " + ex.Message);
+            App.Logger.WriteWarning("NativeSlide", "Finishing a slide failed: " + ex.Message);
         }
     }
 

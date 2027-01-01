@@ -42,7 +42,7 @@ internal sealed class LinuxColorPickPortal : IRinScreenColorPicker
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxColorPickPortal::PickAsync", $"The colour picker portal failed: {ex.GetBaseException().Message}");
+			App.Logger.WriteWarning("LinuxColorPickPortal::PickAsync", $"The colour picker portal failed: {ex.GetBaseException().Message}");
 			return null;
 		}
 	}
@@ -62,7 +62,7 @@ internal sealed class LinuxColorPickPortal : IRinScreenColorPicker
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxColorPickPortal::Probe", $"The colour picker portal is unavailable: {ex.GetBaseException().Message}");
+			App.Logger.WriteWarning("LinuxColorPickPortal::Probe", $"The colour picker portal is unavailable: {ex.GetBaseException().Message}");
 			return false;
 		}
 	}

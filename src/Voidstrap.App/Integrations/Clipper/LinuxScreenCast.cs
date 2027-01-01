@@ -48,7 +48,7 @@ internal static partial class LinuxScreenCast
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The screen could not be shared: " + ex.GetBaseException().Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The screen could not be shared: " + ex.GetBaseException().Message);
         }
         Close();
         return null;
@@ -95,7 +95,7 @@ internal static partial class LinuxScreenCast
         IDictionary<string, object>? created = await RequestAsync(sender, create, portal.CreateSessionAsync, token).ConfigureAwait(false);
         if (created == null || !created.TryGetValue("session_handle", out object? handle) || handle is not string session)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop did not open a screen sharing session");
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop did not open a screen sharing session");
             return null;
         }
         _session = new ObjectPath(session);
@@ -125,7 +125,7 @@ internal static partial class LinuxScreenCast
         }
         if (started == null || ReadStream(started) is not { } stream)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Sharing the screen was not allowed");
+            App.Logger.WriteWarning(LOG_IDENT, "Sharing the screen was not allowed");
             WriteToken(string.Empty);
             return null;
         }
@@ -219,7 +219,7 @@ internal static partial class LinuxScreenCast
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The screen sharing choice could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The screen sharing choice could not be saved: " + ex.Message);
         }
     }
 

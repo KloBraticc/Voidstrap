@@ -49,7 +49,7 @@ public static class OrcHostsCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not remove the legacy classic client redirect: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not remove the legacy classic client redirect: " + ex.Message);
             return false;
         }
     }
@@ -69,7 +69,8 @@ public static class OrcHostsCleanup
             "A classic client redirect from an older version is present, restoring the hosts file"
         );
         bool removed = RemoveAsync(CancellationToken.None).ConfigureAwait(false).GetAwaiter().GetResult();
-        App.Logger?.WriteLine(
+        App.Logger?.Write(
+            removed ? LogSeverity.Info : LogSeverity.Warning,
             LOG_IDENT,
             removed
                 ? "Restored normal Roblox name resolution"
@@ -102,7 +103,7 @@ public static class OrcHostsCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The legacy classic client redirect could not be cleared: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The legacy classic client redirect could not be cleared: " + ex.Message);
             return false;
         }
         finally
@@ -138,7 +139,7 @@ public static class OrcHostsCleanup
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Elevation was declined, the classic client redirect stays until a later start");
+            App.Logger?.WriteWarning(LOG_IDENT, "Elevation was declined, the classic client redirect stays until a later start");
             return false;
         }
         catch (OperationCanceledException)
@@ -147,7 +148,7 @@ public static class OrcHostsCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The elevated cleanup failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The elevated cleanup failed: " + ex.Message);
             return false;
         }
         return !IsApplied();

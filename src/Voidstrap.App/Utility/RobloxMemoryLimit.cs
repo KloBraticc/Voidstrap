@@ -131,12 +131,12 @@ internal static partial class RobloxMemoryLimit
         {
             int error = Marshal.GetLastPInvokeError();
             if (error == AccessDenied && Hardened.TryAdd(process.Id, 0))
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "RobloxMemoryLimit",
                     "Roblox process " + process.Id + " does not allow a quota handle, the memory limit stays off for this session"
                 );
             else if (error != AccessDenied)
-                App.Logger.WriteLine("RobloxMemoryLimit", "The Roblox memory limit could not be changed, error " + error);
+                App.Logger.WriteWarning("RobloxMemoryLimit", "The Roblox memory limit could not be changed, error " + error);
             return false;
         }
         try
@@ -156,7 +156,7 @@ internal static partial class RobloxMemoryLimit
                 if (removed)
                     App.Logger.WriteLine("RobloxMemoryLimit", "Removed the Roblox memory limit");
                 else
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         "RobloxMemoryLimit",
                         "The Roblox memory limit could not be removed, error " + Marshal.GetLastPInvokeError()
                     );
@@ -175,7 +175,7 @@ internal static partial class RobloxMemoryLimit
                 )
             )
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "RobloxMemoryLimit",
                     "The Roblox memory limit could not be applied, error " + Marshal.GetLastPInvokeError()
                 );
@@ -189,7 +189,7 @@ internal static partial class RobloxMemoryLimit
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxMemoryLimit", "The Roblox memory limit could not be changed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxMemoryLimit", "The Roblox memory limit could not be changed: " + ex.Message);
             return false;
         }
         finally

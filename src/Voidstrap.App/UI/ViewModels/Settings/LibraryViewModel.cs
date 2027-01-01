@@ -617,7 +617,7 @@ public class LibraryViewModel : INotifyPropertyChanged
             if (ReferenceEquals(_subplaceLoadCts, current))
             {
                 SubplaceStatus = Strings.Shortcuts_SubplaceFailed;
-                App.Logger.WriteLine("LibraryViewModel::LoadSubplaces", "Roblox is rate limiting subplace requests, they load again when the game is reopened");
+                App.Logger.WriteWarning("LibraryViewModel::LoadSubplaces", "Roblox is rate limiting subplace requests, they load again when the game is reopened");
             }
         }
         catch (Exception ex)
@@ -1050,7 +1050,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex) when (ex is Http.RateLimitedException or HttpRequestException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game screenshots could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The game screenshots could not be loaded: " + ex.Message);
             return false;
         }
         if (token.IsCancellationRequested)
@@ -1184,7 +1184,7 @@ public class LibraryViewModel : INotifyPropertyChanged
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
 
@@ -1208,7 +1208,7 @@ public class LibraryViewModel : INotifyPropertyChanged
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
 
@@ -1244,7 +1244,7 @@ public class LibraryViewModel : INotifyPropertyChanged
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
     }
@@ -1369,7 +1369,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Preview lookup failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Preview lookup failed: " + ex.Message);
             if (!cts.IsCancellationRequested)
                 AddPreviewIconUrl = null;
         }
@@ -1645,7 +1645,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         catch (Exception ex)
         {
             fresh = false;
-            App.Logger.WriteLine("LibraryViewModel", "Library snapshot could not be read: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Library snapshot could not be read: " + ex.Message);
         }
         ApplyCachedDetails(games);
         return (games, fresh);
@@ -1722,7 +1722,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Icon fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Icon fetch failed: " + ex.Message);
         }
     }
 
@@ -1803,7 +1803,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Library snapshot could not be saved: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Library snapshot could not be saved: " + ex.Message);
         }
     }
 
@@ -1824,7 +1824,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("LibraryViewModel", "Details fetch failed: " + ex.Message);
+                            App.Logger.WriteWarning("LibraryViewModel", "Details fetch failed: " + ex.Message);
                         }
                     })
             )
@@ -1845,7 +1845,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Event loading stopped: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Event loading stopped: " + ex.Message);
         }
     }
 
@@ -2161,7 +2161,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "History read failed: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "History read failed: " + ex.Message);
             return new List<Models.Entities.ActivityData>();
         }
     }
@@ -2217,7 +2217,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("LibraryViewModel", "Thumbnail fetch failed: " + ex.Message);
+                        App.Logger.WriteWarning("LibraryViewModel", "Thumbnail fetch failed: " + ex.Message);
                     }
                 })
         );
@@ -2233,7 +2233,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Could not open event: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Could not open event: " + ex.Message);
         }
     }
 
@@ -2318,7 +2318,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Events fetch failed for " + universeId + ": " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Events fetch failed for " + universeId + ": " + ex.Message);
         }
         return events;
     }
@@ -2404,7 +2404,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("LibraryViewModel", "Event thumbnail fetch failed: " + ex.Message);
+                        App.Logger.WriteWarning("LibraryViewModel", "Event thumbnail fetch failed: " + ex.Message);
                     }
                 })
         );
@@ -2474,7 +2474,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("LibraryViewModel", "Votes fetch failed: " + ex.Message);
+                        App.Logger.WriteWarning("LibraryViewModel", "Votes fetch failed: " + ex.Message);
                     }
                 })
         );
@@ -2616,7 +2616,7 @@ public class LibraryViewModel : INotifyPropertyChanged
             return game.PlaceId;
         if (rootPlaceId != game.PlaceId)
             App.Logger.WriteLine(
-                "LibraryViewModel::LaunchGame",
+                "LibraryViewModel::ResolveStartPlaceAsync",
                 $"Joining the start place {rootPlaceId} of universe {game.UniverseId} instead of the last visited place {game.PlaceId}"
             );
         return rootPlaceId;
@@ -2811,7 +2811,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "History remove failed: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "History remove failed: " + ex.Message);
         }
         return removedKeys;
     }
@@ -2864,7 +2864,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Add game failed: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Add game failed: " + ex.Message);
             StatusText = Strings.Library_PlaceNotFound;
         }
     }
@@ -2944,7 +2944,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("LibraryViewModel", "Gamepass price failed: " + ex.Message);
+                            App.Logger.WriteWarning("LibraryViewModel", "Gamepass price failed: " + ex.Message);
                         }
                     })
                 );
@@ -2979,7 +2979,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("LibraryViewModel", "Gamepass icons failed: " + ex.Message);
+                    App.Logger.WriteWarning("LibraryViewModel", "Gamepass icons failed: " + ex.Message);
                 }
             }
             ct.ThrowIfCancellationRequested();
@@ -2989,7 +2989,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Gamepass fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("LibraryViewModel", "Gamepass fetch failed: " + ex.Message);
             if (IsCurrentGamePassLoad(universeId, version))
                 GamePassStatus = "Could not load this game's store right now.";
         }
@@ -3269,13 +3269,13 @@ public class LibraryViewModel : INotifyPropertyChanged
                     }
                     catch (RobloxBadges.RateLimitedException ex)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "Earned badge progress rate limited for universe " + universeId + ": " + ex.Message);
+                        App.Logger.WriteWarning(LOG_IDENT, "Earned badge progress rate limited for universe " + universeId + ": " + ex.Message);
                         if (IsCurrentBadgeLoad(universeId, version))
                             BadgeStatus = Strings.Library_Badges_Failed;
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "Earned badge progress could not be loaded for universe " + universeId + ": " + ex.Message);
+                        App.Logger.WriteWarning(LOG_IDENT, "Earned badge progress could not be loaded for universe " + universeId + ": " + ex.Message);
                         if (IsCurrentBadgeLoad(universeId, version))
                             BadgeStatus = Strings.Library_Badges_Failed;
                     }
@@ -3304,13 +3304,13 @@ public class LibraryViewModel : INotifyPropertyChanged
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (RobloxBadges.RateLimitedException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Badges rate limited for universe " + universeId + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Badges rate limited for universe " + universeId + ": " + ex.Message);
             if (IsCurrentBadgeLoad(universeId, version) && Badges.Count == 0)
                 BadgeStatus = Strings.Library_Badges_Failed;
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Badges could not be loaded for universe " + universeId + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Badges could not be loaded for universe " + universeId + ": " + ex.Message);
             if (IsCurrentBadgeLoad(universeId, version) && Badges.Count == 0)
                 BadgeStatus = Strings.Library_Badges_Failed;
         }
@@ -3358,7 +3358,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Badge icons could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Badge icons could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -3433,12 +3433,12 @@ public class LibraryViewModel : INotifyPropertyChanged
                 }
                 catch (RobloxBadges.RateLimitedException)
                 {
-                    App.Logger.WriteLine("LibraryViewModel", "Badge progress paused because Roblox asked to slow down");
+                    App.Logger.WriteWarning("LibraryViewModel", "Badge progress paused because Roblox asked to slow down");
                     break;
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("LibraryViewModel", "Badge progress skipped for universe " + universeId + ": " + ex.Message);
+                    App.Logger.WriteWarning("LibraryViewModel", "Badge progress skipped for universe " + universeId + ": " + ex.Message);
                 }
                 await Task.Delay(1500, token).ConfigureAwait(false);
             }

@@ -653,7 +653,7 @@ internal static partial class PluginRestyle
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not apply mod UI changes: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not apply mod UI changes: " + ex.Message);
         }
         finally
         {
@@ -672,7 +672,7 @@ internal static partial class PluginRestyle
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not restore the original UI: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not restore the original UI: " + ex.Message);
         }
         finally
         {

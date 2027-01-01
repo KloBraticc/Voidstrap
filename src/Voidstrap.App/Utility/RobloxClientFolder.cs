@@ -28,7 +28,7 @@ internal static class RobloxClientFolder
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("RobloxClientFolder::NewestFolder", "The Roblox folders could not be listed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxClientFolder::NewestFolder", "The Roblox folders could not be listed: " + ex.Message);
             return null;
         }
     }

@@ -132,7 +132,7 @@ public static class RobloxPlaces
                 .ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
+                App.Logger.WriteWarning(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
                 return null;
             }
             return JsonDocument.Parse(
@@ -145,7 +145,7 @@ public static class RobloxPlaces
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Request failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Request failed: " + ex.Message);
             return null;
         }
     }

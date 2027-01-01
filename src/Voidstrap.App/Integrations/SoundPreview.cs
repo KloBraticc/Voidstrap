@@ -104,7 +104,7 @@ internal sealed class SoundPreview : IDisposable
         if (e.Exception == null)
             ReportEnd();
         else
-            App.Logger.WriteLine(LOG_IDENT, "The sound stopped early: " + e.Exception.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The sound stopped early: " + e.Exception.Message);
     }
 
     private void Playback_Ended(object? sender, EventArgs e) => ReportEnd();
@@ -143,7 +143,7 @@ internal sealed class SoundPreview : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The sound could not be closed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The sound could not be closed: " + ex.Message);
         }
         GC.SuppressFinalize(this);
     }

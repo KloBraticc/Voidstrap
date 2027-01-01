@@ -75,7 +75,7 @@ public partial class Bootstrapper
                 }
                 catch (Exception ex) when (IsInstallationAccessError(ex))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "The previous unfinished installation is still in use, installing next to it: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "The previous unfinished installation is still in use, installing next to it: " + ex.Message);
                     stagingDirectory = _latestVersionDirectory + "." + Guid.NewGuid().ToString("N")[..8] + ".installing";
                 }
             }
@@ -178,7 +178,7 @@ public partial class Bootstrapper
                                         {
                                             Interlocked.Increment(ref failedPackages);
                                             Interlocked.CompareExchange(ref firstPackageFailure, value, null);
-                                            App.Logger.WriteLine(LOG_IDENT, $"Package {package.Name} failed: {value}");
+                                            App.Logger.WriteWarning(LOG_IDENT, $"Package {package.Name} failed: {value}");
                                         }
                                     }
                             )
@@ -243,7 +243,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "MigrateCompatibilityFlags: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The compatibility flags could not be moved to the new version: " + ex.Message);
             }
             AppData.State.VersionGuid = _latestVersionGuid;
             AppData.State.CriticalFiles = [.. _stagedCriticalFiles];
@@ -263,7 +263,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex2)
             {
-                App.Logger.WriteLine(LOG_IDENT, "CleanupVersionsFolder: " + ex2.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Old versions could not be cleaned up: " + ex2.Message);
             }
             IEnumerable<string>? enumerable = App.State.Prop.Player?.PackageHashes.Values;
             IEnumerable<string> first = enumerable ?? [];
@@ -287,7 +287,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex3)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Register size failed: " + ex3.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Register size failed: " + ex3.Message);
             }
             App.State.Save();
         }
@@ -297,7 +297,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex5)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Upgrade error: {ex5}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Upgrade error: {ex5}");
             string message = IsInstallationAccessError(ex5)
                 ? "Roblox could not be installed because Windows is still using part of the installation. No incomplete replacement was activated. Close Roblox and programs that scan or modify Roblox files, then try again."
                 : "Roblox could not be installed:\n" + ex5.Message;
@@ -317,7 +317,7 @@ public partial class Bootstrapper
                 }
                 catch (Exception cleanupException)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         "The unfinished installation could not be removed: " + cleanupException.Message
                     );
@@ -330,7 +330,7 @@ public partial class Bootstrapper
 
     private static void DeleteAbandonedStagingDirectories(string versionsRoot, string currentStagingDirectory)
     {
-        const string LOG_IDENT = "Bootstrapper::UpgradeRoblox";
+        const string LOG_IDENT = "Bootstrapper::DeleteAbandonedStagingDirectories";
 
         try
         {
@@ -355,7 +355,7 @@ public partial class Bootstrapper
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         "Could not delete the abandoned installation " + Path.GetFileName(directory) + ": " + ex.Message
                     );
@@ -412,7 +412,7 @@ public partial class Bootstrapper
             catch (Exception moveException)
                 when (IsInstallationAccessError(moveException) && Directory.Exists(stagingPath) && !Directory.Exists(targetPath))
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "Bootstrapper::CommitInstallation",
                     "Another program is holding files in the prepared installation, copying it into place instead: " + moveException.Message
                 );
@@ -453,14 +453,14 @@ public partial class Bootstrapper
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                App.Logger.WriteLine("Bootstrapper::CommitInstallation", "The previous installation will be cleaned later: " + ex.Message);
+                App.Logger.WriteWarning("Bootstrapper::CommitInstallation", "The previous installation will be cleaned later: " + ex.Message);
             }
         }
     }
 
     private static async Task ActivateByCopyAsync(string source, string destination, CancellationToken ct)
     {
-        const string LOG_IDENT = "Bootstrapper::CommitInstallation::Copy";
+        const string LOG_IDENT = "Bootstrapper::ActivateByCopyAsync";
 
         string[] markers = [InstallManifest.FileName, VersionOwnershipFileName];
         try
@@ -497,7 +497,7 @@ public partial class Bootstrapper
             }
             catch (Exception cleanupException) when (cleanupException is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The partly copied installation will be cleaned later: " + cleanupException.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The partly copied installation will be cleaned later: " + cleanupException.Message);
             }
             throw;
         }
@@ -508,7 +508,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The prepared installation will be cleaned later: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The prepared installation will be cleaned later: " + ex.Message);
         }
 
         bool IsMarker(string path) => markers.Contains(Path.GetFileName(path), StringComparer.OrdinalIgnoreCase);
@@ -645,7 +645,7 @@ public partial class Bootstrapper
         {
             if (FindMissingPackageFiles(package, stagingDirectory, installedFiles, out int missing) && missing > 0)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     $"{package.Name} is missing {missing} files after extraction, extracting it again"
                 );
@@ -709,7 +709,7 @@ public partial class Bootstrapper
 
     private int CountMissingInstalledFiles()
     {
-        const string LOG_IDENT = "Bootstrapper::MustUpgrade";
+        const string LOG_IDENT = "Bootstrapper::CountMissingInstalledFiles";
 
         if (_missingInstalledFiles >= 0)
             return _missingInstalledFiles;
@@ -736,16 +736,16 @@ public partial class Bootstrapper
         }
         catch (InvalidDataException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message + ", the last install was cut off, repairing Roblox");
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message + ", the last install was cut off, repairing Roblox");
             missing = 1;
             first = InstalledFilesListName;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The installed file list could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The installed file list could not be read: " + ex.Message);
         }
         if (missing > 0)
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 $"{missing} installed Roblox files are missing, a repair is required, first: {first}"
             );
@@ -763,7 +763,7 @@ public partial class Bootstrapper
             {
                 continue;
             }
-            App.Logger.WriteLine(LOG_IDENT, "Missing after commit: " + name);
+            App.Logger.WriteWarning(LOG_IDENT, "Missing after commit: " + name);
             throw new InvalidDataException(
                 "Roblox was installed but "
                     + name

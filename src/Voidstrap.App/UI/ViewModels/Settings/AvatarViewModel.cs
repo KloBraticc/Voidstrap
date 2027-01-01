@@ -287,7 +287,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 RobloxApiResponse response = await action(cookie);
                 if (response.StatusCode != 200)
                 {
-                    App.Logger?.WriteLine(logIdent, "Roblox returned " + response.StatusCode);
+                    App.Logger?.WriteWarning(logIdent, "Roblox returned " + response.StatusCode);
                     Status = Strings.Accounts_Outfits_Failed;
                     return;
                 }
@@ -300,7 +300,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (ObjectDisposedException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(logIdent, "The outfit request failed: " + ex.Message);
+                App.Logger?.WriteWarning(logIdent, "The outfit request failed: " + ex.Message);
                 Status = Strings.Accounts_Outfits_Failed;
             }
             finally
@@ -435,7 +435,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The avatar page could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The avatar page could not be loaded: " + ex.Message);
                 Status = Strings.Accounts_Avatar_Failed;
                 Loading = false;
             }
@@ -488,7 +488,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (ObjectDisposedException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The avatar items could not be preloaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The avatar items could not be preloaded: " + ex.Message);
             }
         }
 
@@ -644,7 +644,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The avatar could not be drawn: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The avatar could not be drawn: " + ex.Message);
                 if (version == _sceneVersion)
                     _renderedSignature = "";
             }
@@ -683,7 +683,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The avatar preview could not be refreshed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The avatar preview could not be refreshed: " + ex.Message);
             }
         }
 
@@ -740,7 +740,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The avatar items could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The avatar items could not be loaded: " + ex.Message);
             }
             finally
             {
@@ -759,7 +759,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The item pictures could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The item pictures could not be loaded: " + ex.Message);
             }
         }
 
@@ -837,7 +837,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
                 else
                 {
-                    App.Logger?.WriteLine(LOG_IDENT, "Roblox did not accept the change for item " + row.Id);
+                    App.Logger?.WriteWarning(LOG_IDENT, "Roblox did not accept the change for item " + row.Id);
                     Status = Strings.Accounts_Avatar_Failed;
                     row.Worn = wasWorn;
                     if (!ReferenceEquals(_state, previous))
@@ -985,7 +985,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (JsonException ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The accessory adjustment could not be read: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The accessory adjustment could not be read: " + ex.Message);
             }
             OnPropertyChanged(nameof(AdjustScaleMin));
             OnPropertyChanged(nameof(AdjustScaleMax));
@@ -1016,7 +1016,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (JsonException ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The old accessory adjustment was replaced: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The old accessory adjustment was replaced: " + ex.Message);
             }
             if (!meta.ContainsKey("version"))
                 meta["version"] = 1;

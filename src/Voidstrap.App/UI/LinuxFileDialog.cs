@@ -95,7 +95,7 @@ namespace Voidstrap.UI
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxFileDialog::Attach", $"Could not register the picker: {ex.Message}");
+                App.Logger.WriteWarning("LinuxFileDialog::Attach", $"Could not register the picker: {ex.Message}");
             }
         }
 
@@ -179,7 +179,7 @@ namespace Voidstrap.UI
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxFileDialog::Show", $"The picker failed: {ex.Message}");
+                App.Logger.WriteWarning("LinuxFileDialog::Show", $"The picker failed: {ex.Message}");
                 return null;
             }
         }
@@ -192,7 +192,7 @@ namespace Voidstrap.UI
             // The dialog fails on its own warning about a file that is not there
             if (string.Equals(request.Kind, "OpenFile", StringComparison.Ordinal) && !Array.TrueForAll(paths, File.Exists))
             {
-                App.Logger.WriteLine("LinuxFileDialog::ToResult", "The picker returned a file that does not exist");
+                App.Logger.WriteWarning("LinuxFileDialog::ToResult", "The picker returned a file that does not exist");
                 return null;
             }
 
@@ -216,7 +216,7 @@ namespace Voidstrap.UI
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxFileDialog::ShowPortal", $"The file chooser portal failed: {ex.GetBaseException().Message}");
+                App.Logger.WriteWarning("LinuxFileDialog::ShowPortal", $"The file chooser portal failed: {ex.GetBaseException().Message}");
                 return (true, null);
             }
         }
@@ -252,7 +252,7 @@ namespace Voidstrap.UI
                 }
                 catch (DBusException ex) when (ex.ErrorName.StartsWith("org.freedesktop.DBus.Error.", StringComparison.Ordinal))
                 {
-                    App.Logger.WriteLine("LinuxFileDialog::PickWithPortal", $"The file chooser portal is unavailable: {ex.ErrorName}");
+                    App.Logger.WriteWarning("LinuxFileDialog::PickWithPortal", $"The file chooser portal is unavailable: {ex.ErrorName}");
                     return (false, null);
                 }
 

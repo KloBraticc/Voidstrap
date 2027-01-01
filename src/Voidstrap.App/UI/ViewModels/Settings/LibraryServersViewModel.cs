@@ -407,7 +407,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The server list could not be prepared early: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The server list could not be prepared early: " + ex.Message);
         }
     }
 
@@ -527,7 +527,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The public server list could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The public server list could not be loaded: " + ex.Message);
             if (generation == Volatile.Read(ref _publicGeneration))
                 FinishPartialScan(generation);
         }
@@ -598,7 +598,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Private servers could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Private servers could not be loaded: " + ex.Message);
             if (generation == Volatile.Read(ref _privateGeneration) && !_joining)
                 PrivateStatus = Strings.Library_Servers_PrivateUnavailable;
         }
@@ -648,7 +648,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The selected server could not be opened: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The selected server could not be opened: " + ex.Message);
             SetJoinFailed(privateServer);
         }
         finally
@@ -672,7 +672,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The start place could not be resolved: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The start place could not be resolved: " + ex.Message);
         }
         bool attempted = await PrivateServerCreator.RunAsync(placeId, game.UniverseId, () => _game != null && IsSameGame(_game, game));
         if (attempted && _game != null && IsSameGame(_game, game))
@@ -1171,7 +1171,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LogIdent, "Player pictures could not be loaded: " + ex.Message);
+                    App.Logger.WriteWarning(LogIdent, "Player pictures could not be loaded: " + ex.Message);
                     foreach (ServerCard card in batch)
                     {
                         if (HasMissingAvatars(card))

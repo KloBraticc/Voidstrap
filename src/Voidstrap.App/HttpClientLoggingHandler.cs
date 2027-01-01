@@ -25,7 +25,7 @@ internal sealed class HttpClientLoggingHandler : MessageProcessingHandler
                 && expected
             )
         )
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "HttpClientLoggingHandler::ProcessResponse",
                 $"{(int)response.StatusCode} {response.ReasonPhrase} {SafeUri(response.RequestMessage?.RequestUri)}"
             );

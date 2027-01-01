@@ -111,7 +111,7 @@ internal static class ModVotes
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not load mod votes: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not load mod votes: " + ex.Message);
             MarkUnavailable();
         }
         finally

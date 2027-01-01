@@ -113,7 +113,7 @@ internal static class PluginMedia
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("PluginMedia", "Media was hidden: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("PluginMedia", "Media was hidden: " + ex.GetType().Name);
         }
     }
 
@@ -157,7 +157,7 @@ internal static class PluginMedia
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("PluginMedia", "Media display failed: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("PluginMedia", "Media display failed: " + ex.GetType().Name);
         }
     }
 
@@ -274,7 +274,7 @@ internal static class PluginMedia
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("PluginMedia", "Media was hidden because loading failed: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("PluginMedia", "Media was hidden because loading failed: " + ex.GetType().Name);
             return null;
         }
         finally

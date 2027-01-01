@@ -117,7 +117,7 @@ public partial class AddCustomThemeDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AddCustomThemeDialog::WriteThemeIcon", "Could not add the icon: " + ex.Message);
+            App.Logger?.WriteWarning("AddCustomThemeDialog::WriteThemeIcon", "Could not add the icon: " + ex.Message);
         }
     }
 
@@ -183,8 +183,7 @@ public partial class AddCustomThemeDialog : WpfUiWindow
         }
         catch (InvalidDataException ex)
         {
-            App.Logger.WriteLine("AddCustomThemeDialog::ValidateImport", "Got invalid data");
-            App.Logger.WriteException("AddCustomThemeDialog::ValidateImport", ex);
+            App.Logger.WriteException("AddCustomThemeDialog::ValidateImport", "Got invalid data", ex);
             _viewModel.FileError = Strings.CustomTheme_Add_Errors_ZipInvalidData;
             return false;
         }

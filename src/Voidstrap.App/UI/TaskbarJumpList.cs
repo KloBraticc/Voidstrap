@@ -100,11 +100,11 @@ internal static partial class TaskbarJumpList
         }
         catch (OperationCanceledException)
         {
-            App.Logger.WriteLine(LogIdent, "The latest game icon took too long, keeping the Voidstrap icon on the Library task");
+            App.Logger.WriteWarning(LogIdent, "The latest game icon took too long, keeping the Voidstrap icon on the Library task");
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The latest game icon could not be prepared, keeping the Voidstrap icon on the Library task: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The latest game icon could not be prepared, keeping the Voidstrap icon on the Library task: " + ex.Message);
         }
         finally
         {
@@ -123,7 +123,7 @@ internal static partial class TaskbarJumpList
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The Voidstrap executable could not be found for the taskbar tasks: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The Voidstrap executable could not be found for the taskbar tasks: " + ex.Message);
             return null;
         }
     }
@@ -158,7 +158,7 @@ internal static partial class TaskbarJumpList
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The taskbar tasks could not be set: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The taskbar tasks could not be set: " + ex.Message);
         }
     }
 
@@ -272,7 +272,7 @@ internal static partial class TaskbarJumpList
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LogIdent, "The game icon file could not be written: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The game icon file could not be written: " + ex.Message);
             return IsUsableIcon(iconPath);
         }
     }
@@ -345,7 +345,7 @@ internal static partial class TaskbarJumpList
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LogIdent, "The settings window could not be shared with taskbar tasks: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The settings window could not be shared with taskbar tasks: " + ex.Message);
             }
         }
     }

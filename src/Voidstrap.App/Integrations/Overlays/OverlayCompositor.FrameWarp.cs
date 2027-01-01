@@ -130,7 +130,7 @@ namespace Voidstrap.Integrations.Overlays
             _deviceLost |= _device!.DeviceRemovedReason.Failure;
             _warpFailed = true;
             ReleaseWarp();
-            App.Logger.WriteLine(LOG_IDENT, "Frame Warp stays off for this session, the overlay keeps running without it");
+            App.Logger.WriteWarning(LOG_IDENT, "Frame Warp stays off for this session, the overlay keeps running without it");
         }
 
         private void ReleaseWarp()

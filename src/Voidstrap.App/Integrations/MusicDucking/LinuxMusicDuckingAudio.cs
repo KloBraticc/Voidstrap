@@ -71,7 +71,7 @@ internal sealed class LinuxMusicDuckingAudio : IMusicDuckingAudio
             else if (!_failureLogged)
             {
                 _failureLogged = true;
-                App.Logger?.WriteLine(LOG_IDENT, "The loudness of Roblox could not be measured");
+                App.Logger?.WriteWarning(LOG_IDENT, "The loudness of Roblox could not be measured");
             }
         }
     }

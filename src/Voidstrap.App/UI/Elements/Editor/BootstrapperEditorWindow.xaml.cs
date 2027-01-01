@@ -90,7 +90,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
                 Types.Clear();
                 ElementInfo.Clear();
                 PropertyElements.Clear();
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "BootstrapperEditorWindow::ParseSchema",
                     "Could not load the editor schema, autocomplete is off: " + ex.Message
                 );
@@ -184,7 +184,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow", "Could not read the theme, starting from the template: " + ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow", "Could not read the theme, starting from the template: " + ex.Message);
             text2 = Resource.GetString("CustomBootstrapperTemplate_Simple.xml");
         }
 
@@ -435,7 +435,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::OnTextAreaTextEntered", "Autocomplete failed: " + ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::OnTextAreaTextEntered", "Autocomplete failed: " + ex.Message);
             CloseCompletionWindow();
         }
     }
@@ -1008,7 +1008,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::StyleCompletionWindow", ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::StyleCompletionWindow", ex.Message);
         }
     }
 
@@ -1071,7 +1071,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::RestoreMainWindow", ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::RestoreMainWindow", ex.Message);
         }
     }
 
@@ -1266,7 +1266,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::DesktopWallpaper", ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::DesktopWallpaper", ex.Message);
         }
 
         return _wallpaper;
@@ -1474,7 +1474,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::PreviewGoTo", ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::PreviewGoTo", ex.Message);
         }
     }
 
@@ -1577,7 +1577,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::StartThemeWatch", ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::StartThemeWatch", ex.Message);
             StopThemeWatch();
         }
     }
@@ -1601,8 +1601,8 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
 
     private void OnThemeWatchError(object sender, ErrorEventArgs e)
     {
-        App.Logger?.WriteLine(
-            "BootstrapperEditorWindow::StartThemeWatch",
+        App.Logger?.WriteWarning(
+            "BootstrapperEditorWindow::OnThemeWatchError",
             "The theme folder watch hit an error: " + e.GetException().Message
         );
     }
@@ -1692,7 +1692,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::RefreshFiles", ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::RefreshFiles", ex.Message);
         }
         finally
         {
@@ -2073,7 +2073,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("BootstrapperEditorWindow::ImportFile", ex.Message);
+                App.Logger?.WriteWarning("BootstrapperEditorWindow::ImportFile", ex.Message);
             }
         }
 
@@ -2261,7 +2261,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow::ShowInFolder", ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow::ShowInFolder", ex.Message);
         }
     }
 
@@ -2354,7 +2354,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (IOException ex) when (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "BootstrapperEditorWindow::StartExternalWatch",
                 "The theme file could not be watched: " + ex.Message
             );
@@ -2368,8 +2368,8 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
 
     private void OnExternalWatchError(object sender, ErrorEventArgs e)
     {
-        App.Logger?.WriteLine(
-            "BootstrapperEditorWindow::StartExternalWatch",
+        App.Logger?.WriteWarning(
+            "BootstrapperEditorWindow::OnExternalWatchError",
             "The external file watch hit an error: " + e.GetException().Message
         );
     }
@@ -2457,7 +2457,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow", "Could not reload the theme: " + ex.Message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow", "Could not reload the theme: " + ex.Message);
         }
     }
 
@@ -2469,7 +2469,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
         }
         catch
         {
-            App.Logger?.WriteLine("BootstrapperEditorWindow", message);
+            App.Logger?.WriteWarning("BootstrapperEditorWindow", message);
         }
     }
 

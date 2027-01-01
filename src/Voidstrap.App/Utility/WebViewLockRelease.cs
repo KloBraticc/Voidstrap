@@ -35,7 +35,7 @@ internal static class WebViewLockRelease
             }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not close the web view process " + processId + ": " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not close the web view process " + processId + ": " + ex.Message);
             }
         }
     }

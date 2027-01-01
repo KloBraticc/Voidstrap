@@ -63,7 +63,7 @@ public partial class ModsViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The skybox list could not be refreshed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The skybox list could not be refreshed: " + ex.Message);
         }
     }
 

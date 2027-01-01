@@ -47,7 +47,7 @@ public partial class SessionDock
             }
             catch (InvalidOperationException ex)
             {
-                App.Logger.WriteLine("SessionDock", "The dock window could not be built ahead of time: " + ex.Message);
+                App.Logger.WriteWarning("SessionDock", "The dock window could not be built ahead of time: " + ex.Message);
             }
         }
         StartPrewarm(PrewarmDelay);
@@ -120,7 +120,7 @@ public partial class SessionDock
         catch (Exception ex)
         {
             _failedPrewarms.Add(action);
-            App.Logger.WriteLine(LOG_IDENT, $"The {action} panel could not be built ahead of time: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, $"The {action} panel could not be built ahead of time: " + ex.Message);
         }
         finally
         {
@@ -141,7 +141,7 @@ public partial class SessionDock
         int noBorder = unchecked((int)0xFFFFFFFE);
         _ = DwmSetWindowAttribute(handle, 34, ref noBorder, sizeof(int));
         if (result != 0)
-            App.Logger.WriteLine(LOG_IDENT, $"Windows refused the transparent dock surface, error 0x{result:x}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Windows refused the transparent dock surface, error 0x{result:x}");
     }
 
     private void CloakGlassSurface(bool hidden)

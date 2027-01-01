@@ -50,7 +50,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 

@@ -143,7 +143,7 @@ public partial class BootstrapperImportControl : UserControl
         {
             if (ownerDisabled)
                 owner!.IsEnabled = true;
-            App.Logger.WriteException("BootstrapperImport::ApplyFrom", ex);
+            App.Logger.WriteException("BootstrapperImportControl::OnSourceChosen", ex);
             if (!cts.IsCancellationRequested)
                 Frontend.ShowMessageBox(string.Format(Strings.Menu_Import_Failed, ex.Message), MessageBoxImage.Warning);
         }
@@ -171,7 +171,7 @@ public partial class BootstrapperImportControl : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Live refresh failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Live refresh failed: " + ex.Message);
         }
     }
 }

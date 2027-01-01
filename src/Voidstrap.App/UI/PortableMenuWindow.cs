@@ -118,7 +118,7 @@ internal sealed class PortableMenuWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("PortableMenuWindow", "Could not prepare the native popup: " + ex.GetBaseException().Message);
+            App.Logger.WriteWarning("PortableMenuWindow", "Could not prepare the native popup: " + ex.GetBaseException().Message);
         }
     }
 #endif

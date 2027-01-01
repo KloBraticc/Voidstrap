@@ -126,7 +126,7 @@ internal sealed partial class TasxOptimizer : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Optimizer loop failed: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Optimizer loop failed: " + ex.Message);
         }
         finally
         {
@@ -150,7 +150,7 @@ internal sealed partial class TasxOptimizer : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Process scan failed: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Process scan failed: " + ex.Message);
         }
 
         List<int>? exited = null;
@@ -192,7 +192,7 @@ internal sealed partial class TasxOptimizer : IDisposable
             instance.Hardened = IsAccessDenied(ex);
             if (!instance.Hardened)
             {
-                App.Logger.WriteLine(LogIdent, "Could not read the original state of process " + process.Id + ": " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "Could not read the original state of process " + process.Id + ": " + ex.Message);
             }
         }
         _instances[process.Id] = instance;
@@ -249,7 +249,7 @@ internal sealed partial class TasxOptimizer : IDisposable
                 ProcessPriorityClass priority = RobloxProcessOptimizer.ResolveRuntimePriority(App.Settings.Prop, focused);
                 string? error = SetPriority(instance.Process, priority, ref denied);
                 if (error != null && error != instance.PriorityError)
-                    App.Logger.WriteLine(LogIdent, error);
+                    App.Logger.WriteWarning(LogIdent, error);
                 instance.PriorityError = error;
                 if (error == null)
                     instance.AppliedPriority = priority;
@@ -294,7 +294,7 @@ internal sealed partial class TasxOptimizer : IDisposable
         if (denied)
         {
             instance.Hardened = true;
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LogIdent,
                 "Roblox process " + process.Id + " is protected and does not accept tuning, leaving it alone for this session"
             );
@@ -302,7 +302,7 @@ internal sealed partial class TasxOptimizer : IDisposable
         }
         foreach (string error in errors)
         {
-            App.Logger.WriteLine(LogIdent, error);
+            App.Logger.WriteWarning(LogIdent, error);
         }
         if (errors.Count == 0)
         {
@@ -352,7 +352,7 @@ internal sealed partial class TasxOptimizer : IDisposable
             {
                 return false;
             }
-            App.Logger.WriteLine(LogIdent, "Memory trim failed for process " + instance.Process.Id + " with code " + code);
+            App.Logger.WriteWarning(LogIdent, "Memory trim failed for process " + instance.Process.Id + " with code " + code);
         }
         catch (Exception ex)
         {
@@ -360,7 +360,7 @@ internal sealed partial class TasxOptimizer : IDisposable
             {
                 return false;
             }
-            App.Logger.WriteLine(LogIdent, "Memory trim failed for process " + instance.Process.Id + ": " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Memory trim failed for process " + instance.Process.Id + ": " + ex.Message);
         }
         return true;
     }
@@ -467,7 +467,7 @@ internal sealed partial class TasxOptimizer : IDisposable
             {
                 foreach (string error in errors)
                 {
-                    App.Logger.WriteLine(LogIdent, error);
+                    App.Logger.WriteWarning(LogIdent, error);
                 }
             }
         }
@@ -498,7 +498,7 @@ internal sealed partial class TasxOptimizer : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Shutdown failed: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Shutdown failed: " + ex.Message);
         }
         _loopTask = null;
         _cancellationTokenSource.Dispose();

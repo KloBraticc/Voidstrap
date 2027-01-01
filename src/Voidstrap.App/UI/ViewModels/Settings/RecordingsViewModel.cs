@@ -159,7 +159,7 @@ public sealed class RecordingsViewModel : NotifyPropertyChangedViewModel, IDispo
             }
             catch (Exception ex) when (ex is IOException or ArgumentException or PlatformNotSupportedException)
             {
-                App.Logger.WriteLine("RecordingsViewModel::Watch", "A video folder is not watched for changes: " + ex.Message);
+                App.Logger.WriteWarning("RecordingsViewModel::Watch", "A video folder is not watched for changes: " + ex.Message);
             }
         }
     }
@@ -328,7 +328,7 @@ public sealed class RecordingsViewModel : NotifyPropertyChangedViewModel, IDispo
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The recording could not be renamed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The recording could not be renamed: " + ex.Message);
             ShowMessage(ex.Message, InfoBarSeverity.Error);
             return null;
         }
@@ -348,7 +348,7 @@ public sealed class RecordingsViewModel : NotifyPropertyChangedViewModel, IDispo
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or OperationCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A recording could not be deleted: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "A recording could not be deleted: " + ex.Message);
             ShowMessage(ex.Message, InfoBarSeverity.Error);
         }
         if (deleted.Count > 0)

@@ -40,7 +40,7 @@ internal static class VinegarConfigurationMapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "VinegarConfigurationMapper::CollectManagedModSources",
                 "Managed mods could not be indexed: " + ex.Message
             );

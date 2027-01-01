@@ -389,7 +389,7 @@ namespace Voidstrap.UI.Elements.Overlay
             catch (OperationCanceledException) when (_disposed) { }
             catch (Exception ex)
             {
-                App.Logger.WriteException("OverlayWindow::NetworkUpdate", ex);
+                App.Logger.WriteException("OverlayWindow::UpdateNetworkStatsGuardedAsync", ex);
             }
             finally
             {

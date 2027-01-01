@@ -22,7 +22,7 @@ internal static class LinuxWaylandGate
         const string LOG_IDENT = "LinuxWaylandGate::Install";
         if (GateField is null)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The renderer has no present gate, windows can draw before Wayland is ready");
+            App.Logger.WriteWarning(LOG_IDENT, "The renderer has no present gate, windows can draw before Wayland is ready");
             return;
         }
         GateField.SetValue(null, (Func<ProGpuWpfWindowHost, bool>)CanDraw);

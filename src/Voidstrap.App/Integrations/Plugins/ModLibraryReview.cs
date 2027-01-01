@@ -83,7 +83,7 @@ internal static partial class ModLibraryReview
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The allowed host list could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The allowed host list could not be read: " + ex.Message);
             return new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         }
     }
@@ -97,7 +97,7 @@ internal static partial class ModLibraryReview
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The tag list could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The tag list could not be read: " + ex.Message);
             return new HashSet<string>(StringComparer.Ordinal);
         }
     }
@@ -127,13 +127,13 @@ internal static partial class ModLibraryReview
                 }
                 catch (ArgumentException ex)
                 {
-                    App.Logger?.WriteLine(LogIdent, "A library rule could not be compiled: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "A library rule could not be compiled: " + ex.Message);
                 }
             }
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The library rules could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The library rules could not be read: " + ex.Message);
         }
         return rules;
     }

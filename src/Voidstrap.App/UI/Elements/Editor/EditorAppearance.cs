@@ -149,7 +149,7 @@ internal static class EditorAppearance
         }
         catch (Exception ex) when (ex is IOException or UriFormatException or NotSupportedException or ArgumentException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The editor background image could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The editor background image could not be loaded: " + ex.Message);
             return new SolidColorBrush(color);
         }
     }

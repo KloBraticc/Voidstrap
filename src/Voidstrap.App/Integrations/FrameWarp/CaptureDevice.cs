@@ -62,7 +62,7 @@ namespace Voidstrap.Integrations.FrameWarp
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Frame Warp captures Roblox on the device it draws with: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Frame Warp captures Roblox on the device it draws with: " + ex.Message);
                 return null;
             }
         }

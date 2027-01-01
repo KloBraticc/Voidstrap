@@ -414,7 +414,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Roblox did not answer: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Roblox did not answer: " + ex.Message);
             _failedAction = RobloxChatStatus.Unavailable;
         }
         finally
@@ -719,7 +719,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Part of the profile could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Part of the profile could not be loaded: " + ex.Message);
             return fallback;
         }
     }

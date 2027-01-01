@@ -52,7 +52,7 @@ internal static class DiscordPresenceGuard
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            App.Logger?.WriteLine("DiscordPresenceGuard", "Discord did not accept the presence: " + ex.Message);
+            App.Logger?.WriteWarning("DiscordPresenceGuard", "Discord did not accept the presence: " + ex.Message);
             return false;
         }
     }

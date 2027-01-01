@@ -97,7 +97,7 @@ public sealed partial class StudioRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Discord connection failed: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Discord connection failed: " + ex.Message);
             _retryAtUtc = DateTime.UtcNow + DiscordIpc.RetryDelay;
             ReleaseClientLocked();
             return;
@@ -283,7 +283,7 @@ public sealed partial class StudioRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "The Studio log could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "The Studio log could not be read: " + ex.Message);
         }
 
         string title = ReadWindowTitle(studio);
@@ -377,7 +377,7 @@ public sealed partial class StudioRichPresence : IDisposable
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "The place name could not be fetched: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "The place name could not be fetched: " + ex.Message);
         }
         finally
         {
@@ -551,7 +551,7 @@ public sealed partial class StudioRichPresence : IDisposable
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Icon fetch failed: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Icon fetch failed: " + ex.Message);
         }
         finally
         {
@@ -672,7 +672,7 @@ public sealed partial class StudioRichPresence : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Presence update failed: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Presence update failed: " + ex.Message);
         }
     }
 

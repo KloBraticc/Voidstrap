@@ -42,7 +42,7 @@ internal static class LinuxGraphicsWarmup
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxGraphicsWarmup", "Could not prepare clipped graphics: " + ex.GetBaseException().Message);
+			App.Logger.WriteWarning("LinuxGraphicsWarmup", "Could not prepare clipped graphics: " + ex.GetBaseException().Message);
 		}
 	}
 

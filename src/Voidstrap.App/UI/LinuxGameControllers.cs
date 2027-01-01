@@ -23,11 +23,11 @@ internal static unsafe class LinuxGameControllers
             if (source?.GetValue(functions) is INativeContext library)
                 source.SetValue(functions, new WithoutControllers(library));
             else
-                App.Logger.WriteLine(LogIdent, "The window library still looks for game controllers");
+                App.Logger.WriteWarning(LogIdent, "The window library still looks for game controllers");
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The window library still looks for game controllers: " + ex.GetBaseException().Message);
+            App.Logger.WriteWarning(LogIdent, "The window library still looks for game controllers: " + ex.GetBaseException().Message);
         }
     }
 

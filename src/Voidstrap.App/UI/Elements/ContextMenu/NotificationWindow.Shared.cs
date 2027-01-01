@@ -46,7 +46,7 @@ public partial class NotificationWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The picture could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The picture could not be loaded: " + ex.Message);
             return null;
         }
     }

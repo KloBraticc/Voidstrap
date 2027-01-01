@@ -22,7 +22,7 @@ public static class NvidiaNip
             return [];
         if (!TryLoad(DefaultPath, out List<NvidiaEditorEntry> entries))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The saved NVIDIA profile is damaged, keeping a copy next to it");
+            App.Logger.WriteWarning(LOG_IDENT, "The saved NVIDIA profile is damaged, keeping a copy next to it");
             File.Copy(DefaultPath, DefaultPath + ".bak", true);
         }
         else if (NvidiaLegacyProfile.TryUpgrade(entries))

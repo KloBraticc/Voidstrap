@@ -50,7 +50,7 @@ public static class NavigationSoundSuppressor
         }
         catch (Exception ex) when (ex is FieldAccessException or ArgumentException)
         {
-            App.Logger.WriteLine("NavigationSoundSuppressor::Clear", "The navigation sound could not be muted: " + ex.Message);
+            App.Logger.WriteWarning("NavigationSoundSuppressor::Clear", "The navigation sound could not be muted: " + ex.Message);
         }
     }
 }

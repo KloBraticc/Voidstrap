@@ -115,7 +115,7 @@ internal static class LinuxSteamIntegration
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The Steam artwork could not be drawn: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The Steam artwork could not be drawn: " + ex.Message);
         }
         return art;
     }
@@ -230,7 +230,7 @@ internal static class LinuxSteamIntegration
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not run " + command + ": " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not run " + command + ": " + ex.Message);
         }
     }
 

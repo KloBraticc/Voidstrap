@@ -130,7 +130,7 @@ internal static partial class RobloxDirectX12
                 return false;
             }
             int crashes = (memory.GetValue(CrashesValue) as int? ?? 0) + 1;
-            App.Logger.WriteLine(LOG_IDENT, $"Roblox crashed late in a DirectX 12 session, {crashes} of {LateCrashLimit} in a row before it gets turned off");
+            App.Logger.WriteWarning(LOG_IDENT, $"Roblox crashed late in a DirectX 12 session, {crashes} of {LateCrashLimit} in a row before it gets turned off");
             if (crashes < LateCrashLimit)
             {
                 memory.SetValue(CrashesValue, crashes);
@@ -148,7 +148,7 @@ internal static partial class RobloxDirectX12
         {
             if (!Active)
                 return false;
-            App.Logger.WriteLine(LOG_IDENT, "Roblox crashed while starting on DirectX 12, trying again without it");
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox crashed while starting on DirectX 12, trying again without it");
             Restore(executable);
             return true;
         });
@@ -184,7 +184,7 @@ internal static partial class RobloxDirectX12
             }
             if (RobloxPlayerGuard.ReadExecutablePath(processId) is not { } executable || !FileLockOwners.Find([executable]).Contains(processId))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Windows does not tell which graphics mode Roblox uses, so DirectX 12 could not be confirmed");
+                App.Logger.WriteWarning(LOG_IDENT, "Windows does not tell which graphics mode Roblox uses, so DirectX 12 could not be confirmed");
                 return;
             }
             App.Logger.WriteLine(LOG_IDENT, "Roblox is running without DirectX 12, although it is turned on");
@@ -245,7 +245,7 @@ internal static partial class RobloxDirectX12
         using RegistryKey? layers = Registry.LocalMachine.OpenSubKey(LayersKey);
         if (layers?.GetValue(executable) is string options && HasFullscreenOption(options))
         {
-            App.Logger.WriteLine(LOG_IDENT, "Fullscreen optimizations are turned off for all users, which breaks DirectX 12, so it is skipped");
+            App.Logger.WriteWarning(LOG_IDENT, "Fullscreen optimizations are turned off for all users, which breaks DirectX 12, so it is skipped");
             return Strings.Ui_Bootstrapper_DirectX12_Unavailable;
         }
         return null;
@@ -263,7 +263,7 @@ internal static partial class RobloxDirectX12
         {
             Marshal.FreeHGlobal(converted);
         }
-        App.Logger.WriteLine(
+        App.Logger.WriteWarning(
             "RobloxDirectX12::FitsSystemCodePage",
             "Windows cannot use DirectX 12 for Roblox here, its folder name has letters outside the language setting of this PC"
         );
@@ -279,7 +279,7 @@ internal static partial class RobloxDirectX12
             string runtimePath = Path.Combine(Environment.SystemDirectory, "d3d11.dll");
             if (!File.Exists(TranslatorPath))
             {
-                App.Logger.WriteLine(LOG_IDENT, "This Windows version cannot run Roblox on DirectX 12");
+                App.Logger.WriteWarning(LOG_IDENT, "This Windows version cannot run Roblox on DirectX 12");
                 return false;
             }
             using IDXGIFactory6 factory = DXGI.CreateDXGIFactory1<IDXGIFactory6>();
@@ -297,7 +297,7 @@ internal static partial class RobloxDirectX12
                         return true;
                     if (File.ReadAllBytes(runtimePath).AsSpan().IndexOf("UseD3D12\0"u8) < 0)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "This Windows version cannot run Roblox on DirectX 12");
+                        App.Logger.WriteWarning(LOG_IDENT, "This Windows version cannot run Roblox on DirectX 12");
                         return false;
                     }
                     bool supported = D3D12CreateDevice(adapter.NativePointer, FeatureLevel110, DeviceInterface, IntPtr.Zero) >= 0;
@@ -307,7 +307,7 @@ internal static partial class RobloxDirectX12
                     return supported;
                 }
             }
-            App.Logger.WriteLine(LOG_IDENT, "No graphics card was found for DirectX 12");
+            App.Logger.WriteWarning(LOG_IDENT, "No graphics card was found for DirectX 12");
         }
         catch (Exception ex)
         {
@@ -331,7 +331,7 @@ internal static partial class RobloxDirectX12
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("RobloxDirectX12::RememberSupport", "The graphics check could not be saved: " + ex.Message);
+            App.Logger.WriteWarning("RobloxDirectX12::RememberSupport", "The graphics check could not be saved: " + ex.Message);
         }
     }
 
@@ -389,7 +389,7 @@ internal static partial class RobloxDirectX12
 
     private static void TurnOff(string executable, string reason)
     {
-        App.Logger.WriteLine("RobloxDirectX12::TurnOff", "DirectX 12 was turned off: " + reason);
+        App.Logger.WriteWarning("RobloxDirectX12::TurnOff", "DirectX 12 was turned off: " + reason);
         App.Settings.Prop.RobloxDirectX12 = false;
         App.Settings.Save();
         Restore(executable);

@@ -119,7 +119,7 @@ public static partial class RobloxCompressor
 
         if (!Directory.Exists(cacheDir))
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Cache directory not found: {cacheDir}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Cache directory not found: {cacheDir}");
             return;
         }
 
@@ -187,7 +187,7 @@ public static partial class RobloxCompressor
             string manifestPath = System.IO.Path.Combine(dir, ManifestFileName);
             if (!File.Exists(manifestPath))
             {
-                App.Logger.WriteLine(LOG_IDENT, $"  Dir {versionGuid}: no manifest found");
+                App.Logger.WriteLine(LOG_IDENT, $"Dir {versionGuid}: no manifest found");
                 continue;
             }
 
@@ -195,7 +195,7 @@ public static partial class RobloxCompressor
             var allCorrupted = CollectCorruptedFiles(dir, manifest, mergedMap);
             App.Logger.WriteLine(
                 LOG_IDENT,
-                $"  Dir {versionGuid}: manifest entries={manifest.Entries.Count}, corrupt={allCorrupted.Count}"
+                $"Dir {versionGuid}: manifest entries={manifest.Entries.Count}, corrupt={allCorrupted.Count}"
             );
             if (allCorrupted.Count == 0)
                 continue;
@@ -207,13 +207,13 @@ public static partial class RobloxCompressor
                 string? manifestText = null;
                 foreach (string pkgManifestUrl in Voidstrap.RobloxInterfaces.Deployment.GetLocations($"/{versionGuid}-rbxPkgManifest.txt"))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"  Fetching {pkgManifestUrl}");
+                    App.Logger.WriteLine(LOG_IDENT, $"Fetching {pkgManifestUrl}");
                     try
                     {
                         using var resp = await App.HttpClient.GetAsync(pkgManifestUrl).ConfigureAwait(false);
                         if (!resp.IsSuccessStatusCode)
                         {
-                            App.Logger.WriteLine(LOG_IDENT, $"  CDN returned {(int)resp.StatusCode} {resp.StatusCode}, trying next mirror");
+                            App.Logger.WriteWarning(LOG_IDENT, $"CDN returned {(int)resp.StatusCode} {resp.StatusCode}, trying next mirror");
                             continue;
                         }
                         manifestText = await Voidstrap
@@ -223,7 +223,7 @@ public static partial class RobloxCompressor
                     }
                     catch (System.Net.Http.HttpRequestException ex)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, $"  CDN fetch failed: {ex.Message}");
+                        App.Logger.WriteWarning(LOG_IDENT, $"CDN fetch failed: {ex.Message}");
                     }
                 }
                 if (manifestText == null)
@@ -234,10 +234,10 @@ public static partial class RobloxCompressor
                     continue;
                 }
                 var packages = new PackageManifest(manifestText);
-                App.Logger.WriteLine(LOG_IDENT, $"  CDN manifest: {packages.Count} packages");
+                App.Logger.WriteLine(LOG_IDENT, $"CDN manifest: {packages.Count} packages");
 
                 RestoreFilesFromPackages(dir, allCorrupted, packages, mergedMap);
-                App.Logger.WriteLine(LOG_IDENT, $"  Restored {allCorrupted.Count} files from packages");
+                App.Logger.WriteLine(LOG_IDENT, $"Restored {allCorrupted.Count} files from packages");
 
                 foreach (var entry in manifestCorrupted)
                     manifest.Entries.Remove(entry);
@@ -246,7 +246,7 @@ public static partial class RobloxCompressor
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"  Repair failed: {ex.Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Repair failed: {ex.Message}");
                 foreach (var entry in manifestCorrupted)
                     manifest.Entries.Remove(entry);
                 SaveManifest(dir, manifest);
@@ -284,9 +284,9 @@ public static partial class RobloxCompressor
             bool corrupt = IsCorrupted(fullPath, actualSize);
             if (sizeMismatch || corrupt)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
-                    $"  Manifest entry corrupt: {entry.Path} (expected={entry.CompressedSize}, actual={actualSize}, sizeMismatch={sizeMismatch}, heuristic={corrupt})"
+                    $"Manifest entry corrupt: {entry.Path} (expected={entry.CompressedSize}, actual={actualSize}, sizeMismatch={sizeMismatch}, heuristic={corrupt})"
                 );
                 result.Add(entry);
                 manifestCorrupt++;
@@ -308,14 +308,14 @@ public static partial class RobloxCompressor
             if (!IsCorrupted(filePath, fileSize))
                 continue;
 
-            App.Logger.WriteLine(LOG_IDENT, $"  Unmanaged file corrupt: {relativePath} (size={fileSize})");
+            App.Logger.WriteWarning(LOG_IDENT, $"Unmanaged file corrupt: {relativePath} (size={fileSize})");
             result.Add(
                 new CompressedEntry { Path = relativePath, SourcePackage = ResolveSourcePackage(relativePath, packageDirectoryMap) }
             );
             unmanagedCorrupt++;
         }
 
-        App.Logger.WriteLine(LOG_IDENT, $"Total: {result.Count} corrupt (manifest={manifestCorrupt}, unmanaged={unmanagedCorrupt})");
+        App.Logger.WriteWarning(LOG_IDENT, $"Total: {result.Count} corrupt (manifest={manifestCorrupt}, unmanaged={unmanagedCorrupt})");
         return result;
     }
 
@@ -333,7 +333,7 @@ public static partial class RobloxCompressor
         if (allCorrupted.Count == 0)
             return;
 
-        App.Logger.WriteLine(LOG_IDENT, $"Restoring {allCorrupted.Count} files from packages ({manifestCorrupted.Count} from manifest)");
+        App.Logger.WriteWarning(LOG_IDENT, $"Restoring {allCorrupted.Count} files from packages ({manifestCorrupted.Count} from manifest)");
         RestoreFilesFromPackages(versionDir, allCorrupted, packages, packageDirectoryMap);
         App.Logger.WriteLine(LOG_IDENT, $"Restoration complete");
 

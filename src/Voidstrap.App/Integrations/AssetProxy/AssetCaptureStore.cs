@@ -167,7 +167,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The asset cache index could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The asset cache index could not be saved: " + ex.Message);
         }
     }
 
@@ -192,7 +192,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The asset cache index could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The asset cache index could not be loaded: " + ex.Message);
         }
     }
 
@@ -268,7 +268,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AssetCaptureStore", "Add failed: " + ex.Message);
+            App.Logger?.WriteWarning("AssetCaptureStore", "Add failed: " + ex.Message);
             return null;
         }
     }
@@ -458,7 +458,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AssetCaptureStore", "Disk load failed: " + ex.Message);
+            App.Logger?.WriteWarning("AssetCaptureStore", "Disk load failed: " + ex.Message);
         }
     }
 
@@ -616,7 +616,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AssetCaptureStore", "Roblox cache scan failed: " + ex.Message);
+            App.Logger?.WriteWarning("AssetCaptureStore", "Roblox cache scan failed: " + ex.Message);
         }
         EvictIfNeeded();
         return num;
@@ -714,7 +714,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AssetCaptureStore", "Roblox log scan failed: " + ex.Message);
+            App.Logger?.WriteWarning("AssetCaptureStore", "Roblox log scan failed: " + ex.Message);
         }
         return num;
     }
@@ -1042,7 +1042,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AssetCaptureStore", "Avatar scan failed: " + ex.Message);
+            App.Logger?.WriteWarning("AssetCaptureStore", "Avatar scan failed: " + ex.Message);
         }
     }
 
@@ -1152,7 +1152,7 @@ public static partial class AssetCaptureStore
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("AssetCaptureStore", "Batch hash resolve failed: " + ex.Message);
+                App.Logger?.WriteWarning("AssetCaptureStore", "Batch hash resolve failed: " + ex.Message);
             }
         }
     }
@@ -1486,7 +1486,7 @@ public static partial class AssetCaptureStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The asset cache folder could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The asset cache folder could not be removed: " + ex.Message);
         }
         _suppressScan = false;
     }
@@ -1551,7 +1551,7 @@ public static partial class AssetCaptureStore
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LOG_IDENT, "The asset cache folder could not be removed: " + ex.Message);
+                    App.Logger?.WriteWarning(LOG_IDENT, "The asset cache folder could not be removed: " + ex.Message);
                 }
                 try
                 {

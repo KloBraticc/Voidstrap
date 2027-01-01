@@ -66,7 +66,7 @@ public static class BackgroundManager
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("BackgroundManager", "Background load failed: " + ex.Message);
+            App.Logger?.WriteWarning("BackgroundManager", "Background load failed: " + ex.Message);
             await ClearBackgroundAsync(imageControl, state, generation, CancellationToken.None);
         }
         finally

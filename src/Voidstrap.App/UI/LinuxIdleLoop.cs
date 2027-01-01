@@ -28,7 +28,7 @@ internal static class LinuxIdleLoop
             || host is null
         )
         {
-            App.Logger.WriteLine(LOG_IDENT, "The window loop cannot sleep between events with this renderer");
+            App.Logger.WriteWarning(LOG_IDENT, "The window loop cannot sleep between events with this renderer");
             return;
         }
 

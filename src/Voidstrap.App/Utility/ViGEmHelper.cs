@@ -134,7 +134,7 @@ namespace Voidstrap.Utility
                         return true;
                     }
 
-                    App.Logger.WriteLine(LogTag, "Installer did not result in ViGEmBus being installed");
+                    App.Logger.WriteWarning(LogTag, "Installer did not result in ViGEmBus being installed");
                 }
                 catch (Exception ex)
                 {

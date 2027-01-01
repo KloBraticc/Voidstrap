@@ -122,14 +122,14 @@ namespace Voidstrap.Utility
 
             if (SoftwareOnly)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "RenderAcceleration::Recover",
                     "The renderer failed while already in software mode, nothing left to fall back to"
                 );
                 return false;
             }
 
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "RenderAcceleration::Recover",
                 "The GPU renderer stopped, most likely after a display driver reset, restarting with software rendering"
             );
@@ -143,7 +143,7 @@ namespace Voidstrap.Utility
             if (App.RestartApplication(arguments, closeRuntime: false))
                 return true;
 
-            App.Logger?.WriteLine("RenderAcceleration::Recover", "The restart failed, Voidstrap closes so it can be opened again");
+            App.Logger?.WriteWarning("RenderAcceleration::Recover", "The restart failed, Voidstrap closes so it can be opened again");
             try
             {
                 _ = MessageBoxW(
@@ -231,7 +231,7 @@ namespace Voidstrap.Utility
                     return;
 
                 _sessionFallback = true;
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "RenderAcceleration::TripSentinel",
                     "The last hardware rendered session stopped before it rendered stably, using software rendering for this session only"
                 );

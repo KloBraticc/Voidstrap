@@ -45,7 +45,7 @@ internal static class LinuxModalWindows
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Could not tie " + dialog.GetType().Name + " to its window: " + ex.GetBaseException().Message);
+            App.Logger.WriteWarning(LogIdent, "Could not tie " + dialog.GetType().Name + " to its window: " + ex.GetBaseException().Message);
         }
     }
 
@@ -71,7 +71,7 @@ internal static class LinuxModalWindows
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger.WriteLine(LogIdent, "The windows stand still until the other program is done: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The windows stand still until the other program is done: " + ex.Message);
         }
         finally
         {

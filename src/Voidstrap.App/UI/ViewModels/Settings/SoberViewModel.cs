@@ -95,7 +95,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
                 .InstallAsync(report: ReportSoberInstall)
                 .ConfigureAwait(true);
             installed = result.Succeeded;
-            App.Logger.WriteLine("SoberViewModel::Install", installed ? "Sober was installed" : "Sober could not be installed: " + result.Failure?.Message);
+            App.Logger.Write(installed ? LogSeverity.Info : LogSeverity.Warning, "SoberViewModel::Install", installed ? "Sober was installed" : "Sober could not be installed: " + result.Failure?.Message);
             if (!installed)
             {
                 Frontend.ShowMessageBox(
@@ -185,11 +185,11 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
         try
         {
             downloaded = await LinuxSoberRuntimeProvider.TryDownloadRobloxPackageAsync(CancellationToken.None, ReportRobloxDownload).ConfigureAwait(true);
-            App.Logger.WriteLine("SoberViewModel::DownloadRoblox", downloaded ? "Roblox finished downloading in Sober" : "Roblox did not finish downloading in Sober");
+            App.Logger.Write(downloaded ? LogSeverity.Info : LogSeverity.Warning, "SoberViewModel::RunRobloxDownloadAsync", downloaded ? "Roblox finished downloading in Sober" : "Roblox did not finish downloading in Sober");
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("SoberViewModel::DownloadRoblox", ex);
+            App.Logger.WriteException("SoberViewModel::RunRobloxDownloadAsync", ex);
         }
         finally
         {

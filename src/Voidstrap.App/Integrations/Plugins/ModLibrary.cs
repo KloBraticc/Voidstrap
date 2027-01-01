@@ -165,7 +165,7 @@ public static partial class ModLibrary
         }
         catch (HttpRequestException ex)
         {
-            App.Logger.WriteLine(LogIdent, "Could not check the latest library index: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Could not check the latest library index: " + ex.Message);
             return null;
         }
     }
@@ -185,7 +185,7 @@ public static partial class ModLibrary
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or InvalidOperationException or FormatException)
         {
-            App.Logger.WriteLine(LogIdent, "Ignored the saved library index: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Ignored the saved library index: " + ex.Message);
             return null;
         }
     }
@@ -201,7 +201,7 @@ public static partial class ModLibrary
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LogIdent, "Could not save the library index: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Could not save the library index: " + ex.Message);
         }
     }
 
@@ -227,7 +227,7 @@ public static partial class ModLibrary
             }
             catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException or FormatException or JsonException)
             {
-                App.Logger.WriteLine(LogIdent, "Skipped an invalid library entry: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "Skipped an invalid library entry: " + ex.Message);
             }
         }
         Dictionary<string, string> blocked = new(StringComparer.Ordinal);
@@ -484,7 +484,7 @@ public static partial class ModLibrary
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Takedown check skipped: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Takedown check skipped: " + ex.Message);
         }
     }
 

@@ -211,7 +211,7 @@ internal static class LinuxTaskbarPresence
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxTaskbarPresence::Sweep", "The taskbar state could not be updated: " + ex.Message);
+            App.Logger.WriteWarning("LinuxTaskbarPresence::Sweep", "The taskbar state could not be updated: " + ex.Message);
             return Array.Empty<string>();
         }
     }

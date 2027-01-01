@@ -117,7 +117,7 @@ public static partial class VoidstrapMatchmaker
             UserGeo? geo = await locating.ConfigureAwait(false);
             if (geo == null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Cannot match without user location");
+                App.Logger.WriteWarning(LOG_IDENT, "Cannot match without user location");
                 return null;
             }
             await DatacenterLatency.WaitForEnoughResultsAsync(measuring, LatencyWait, limit.Token).ConfigureAwait(false);
@@ -434,7 +434,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Roblox did not say which server it would pick: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox did not say which server it would pick: " + ex.Message);
             return null;
         }
         catch (OperationCanceledException)

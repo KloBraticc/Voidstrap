@@ -46,13 +46,13 @@ internal static class LinuxSleepWatch
         catch (Exception ex)
         {
             connection?.Dispose();
-            App.Logger?.WriteLine(LogIdent, "The PC going to sleep cannot be followed: " + ex.GetBaseException().Message);
+            App.Logger?.WriteWarning(LogIdent, "The PC going to sleep cannot be followed: " + ex.GetBaseException().Message);
         }
     }
 
     private static void OnStopped(Exception ex)
     {
-        App.Logger?.WriteLine(LogIdent, "Sleep notifications stopped: " + ex.GetBaseException().Message);
+        App.Logger?.WriteWarning(LogIdent, "Sleep notifications stopped: " + ex.GetBaseException().Message);
         _watch = null;
         _connection = null;
     }

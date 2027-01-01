@@ -136,7 +136,7 @@ public partial class GameSearchBox : UserControl
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game search failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The game search failed: " + ex.Message);
             if (!token.IsCancellationRequested)
                 ShowSuggestions(Strings.ContextMenu_GameBrowser_Failed, []);
         }

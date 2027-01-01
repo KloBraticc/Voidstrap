@@ -28,7 +28,7 @@ public static class ClipboardService
                 return true;
             }
 
-            App.Logger?.WriteLine("ClipboardService::SetText", "The system clipboard could not be updated by the Linux clipboard service");
+            App.Logger?.WriteWarning("ClipboardService::SetText", "The system clipboard could not be updated by the Linux clipboard service");
             return false;
         }
 
@@ -39,7 +39,7 @@ public static class ClipboardService
                 Voidstrap.UI.LinuxClipboardBridge.Invalidate();
                 return true;
             }
-            App.Logger?.WriteLine("ClipboardService::SetText", "The macOS pasteboard could not be updated");
+            App.Logger?.WriteWarning("ClipboardService::SetText", "The macOS pasteboard could not be updated");
             return false;
         }
 
@@ -50,7 +50,7 @@ public static class ClipboardService
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ClipboardService::SetText", "The clipboard could not be updated: " + ex.Message);
+            App.Logger?.WriteWarning("ClipboardService::SetText", "The clipboard could not be updated: " + ex.Message);
             return false;
         }
     }
@@ -70,7 +70,7 @@ public static class ClipboardService
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ClipboardService::SetDataObject", "The clipboard could not be updated: " + ex.Message);
+            App.Logger?.WriteWarning("ClipboardService::SetDataObject", "The clipboard could not be updated: " + ex.Message);
             return false;
         }
     }
@@ -92,7 +92,7 @@ public static class ClipboardService
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ClipboardService::GetText", "The clipboard could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("ClipboardService::GetText", "The clipboard could not be read: " + ex.Message);
             return string.Empty;
         }
     }

@@ -63,7 +63,7 @@ internal static class InstallLocationResolver
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("InstallLocationResolver::Repair", "Registry repair failed: " + ex.Message);
+            App.Logger?.WriteWarning("InstallLocationResolver::Repair", "Registry repair failed: " + ex.Message);
         }
 
         WindowsRegistry.RegisterPlayerFor(executable);
@@ -208,7 +208,7 @@ internal static class InstallLocationResolver
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("InstallLocationResolver::RepairShortcut", "Shortcut repair failed: " + ex.Message);
+            App.Logger?.WriteWarning("InstallLocationResolver::RepairShortcut", "Shortcut repair failed: " + ex.Message);
         }
     }
 }

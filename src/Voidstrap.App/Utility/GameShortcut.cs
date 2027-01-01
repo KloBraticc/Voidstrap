@@ -28,7 +28,7 @@ internal static class GameShortcut
         string? created = Platform.IsWindows
             ? await PinAsync(safeName, launchUri, icon, placeId, universeId, place).ConfigureAwait(false)
             : CreateLauncher(safeName, launchUri, icon);
-        App.Logger.WriteLine(LOG_IDENT, (created == null ? "Could not create" : "Created") + $" a {place} shortcut for place {placeId}");
+        App.Logger.Write(created != null ? LogSeverity.Info : LogSeverity.Warning, LOG_IDENT, (created == null ? "Could not create" : "Created") + $" a {place} shortcut for place {placeId}");
         return created;
     }
 

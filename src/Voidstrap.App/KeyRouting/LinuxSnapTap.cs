@@ -36,7 +36,7 @@ internal static class LinuxSnapTap
             LinuxInputAccessState access = LinuxKeyboardInterceptor.CheckAccess();
             if (access != LinuxInputAccessState.Ready)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Snap Tap cannot start, keyboard access is " + access);
+                App.Logger?.WriteWarning(LOG_IDENT, "Snap Tap cannot start, keyboard access is " + access);
                 return false;
             }
 
@@ -85,7 +85,7 @@ internal static class LinuxSnapTap
                 if ((uint)key < VirtualToEvdev.Length && VirtualToEvdev[key] != 0)
                     keys.Add(key);
                 else
-                    App.Logger?.WriteLine(LOG_IDENT, OpposingKeyResolver.KeyName(key) + " has no Linux key mapping and is skipped");
+                    App.Logger?.WriteWarning(LOG_IDENT, OpposingKeyResolver.KeyName(key) + " has no Linux key mapping and is skipped");
             }
             if (keys.Count >= 2)
                 supported.Add([.. keys]);

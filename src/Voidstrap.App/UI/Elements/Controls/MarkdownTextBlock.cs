@@ -247,7 +247,7 @@ internal sealed class MarkdownTextBlock : TextBlock
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("MarkdownTextBlock::WrapPortableText", "Could not wrap the text: " + ex.Message);
+            App.Logger?.WriteWarning("MarkdownTextBlock::WrapPortableText", "Could not wrap the text: " + ex.Message);
         }
     }
 

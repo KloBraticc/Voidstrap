@@ -107,8 +107,7 @@ internal sealed class Installer
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("Installer::DoInstall", "Could not overwrite executable");
-                App.Logger.WriteException("Installer::DoInstall", ex);
+                App.Logger.WriteException("Installer::DoInstall", "Could not overwrite executable", ex);
                 throw new IOException(Strings.Installer_Install_CannotOverwrite, ex);
             }
         }
@@ -215,7 +214,7 @@ internal sealed class Installer
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Installer::ValidateLocation", "Rejected malformed path: " + ex.Message);
+            App.Logger.WriteWarning("Installer::ValidateLocation", "Rejected malformed path: " + ex.Message);
             return false;
         }
     }
@@ -293,7 +292,7 @@ internal sealed class Installer
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Installer::CreateFunctionShortcuts", "Could not extract Roblox icons: " + ex.Message);
+            App.Logger.WriteWarning("Installer::CreateFunctionShortcuts", "Could not extract Roblox icons: " + ex.Message);
         }
     }
 
@@ -313,7 +312,7 @@ internal sealed class Installer
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Installer::TryCreateShortcut", "Could not create the " + name + " shortcut: " + ex.Message);
+            App.Logger.WriteWarning("Installer::TryCreateShortcut", "Could not create the " + name + " shortcut: " + ex.Message);
         }
     }
 
@@ -497,7 +496,7 @@ internal sealed class Installer
         }
         catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) && File.Exists(Paths.Application))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The old executable is in use, moving it aside: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The old executable is in use, moving it aside: " + ex.Message);
         }
         string? retired = RetireInstalledExecutable();
         try
@@ -521,7 +520,7 @@ internal sealed class Installer
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Installer::TrySafe", "Step failed (" + label + "): " + ex.Message);
+            App.Logger.WriteWarning("Installer::TrySafe", "Step failed (" + label + "): " + ex.Message);
         }
     }
 
@@ -548,7 +547,7 @@ internal sealed class Installer
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Installer::DoUninstall", "Could not delete " + path + ": " + ex.Message);
+            App.Logger.WriteWarning("Installer::ForceDeleteDirectory", "Could not delete " + path + ": " + ex.Message);
         }
     }
 
@@ -682,7 +681,7 @@ internal sealed class Installer
                 }
                 catch (Exception value)
                 {
-                    App.Logger.WriteLine("Installer::DoUninstall", $"Failed to close process! {value}");
+                    App.Logger.WriteWarning("Installer::DoUninstall", "Failed to close a running process: " + value);
                 }
             }
         }
@@ -826,7 +825,7 @@ internal sealed class Installer
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("Installer::DoUninstall", "Skipped shortcut " + Path.GetFileName(item2) + ": " + ex.Message);
+                        App.Logger.WriteWarning("Installer::RunCleanupAsync", "Skipped shortcut " + Path.GetFileName(item2) + ": " + ex.Message);
                     }
                 }
             },
@@ -941,11 +940,7 @@ internal sealed class Installer
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(
-                            "Installer::DoUninstall",
-                            $"Encountered exception when running cleanup sequence (#{list2.IndexOf(item3)})"
-                        );
-                        App.Logger.WriteException("Installer::DoUninstall", ex);
+                        App.Logger.WriteException("Installer::RunCleanupAsync", $"Encountered exception when running cleanup sequence (#{list2.IndexOf(item3)})", ex);
                     }
                 }
             })
@@ -1034,7 +1029,7 @@ internal sealed class Installer
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logSource, "Could not schedule deferred cleanup: " + ex.Message);
+            App.Logger.WriteWarning(logSource, "Could not schedule deferred cleanup: " + ex.Message);
         }
     }
 
@@ -1274,7 +1269,7 @@ internal sealed class Installer
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "Installer::CleanupUpdateBackups",
                     "Could not remove the old update backup " + Path.GetFileName(backup) + ": " + ex.Message
                 );
@@ -1399,7 +1394,7 @@ internal sealed class Installer
         using InterProcessLock interProcessLock = new("AutoUpdater", TimeSpan.FromSeconds(5L));
         if (!interProcessLock.IsAcquired)
         {
-            App.Logger.WriteLine("Installer::HandleUpgrade", "Failed to update! (Could not obtain singleton mutex)");
+            App.Logger.WriteWarning("Installer::HandleUpgrade", "Failed to update! (Could not obtain singleton mutex)");
             return;
         }
         for (int i = 1; i <= 10; i++)
@@ -1416,11 +1411,7 @@ internal sealed class Installer
                         App.Logger.WriteLine("Installer::HandleUpgrade", "Waiting for write permissions to update version");
                         break;
                     case 10:
-                        App.Logger.WriteLine(
-                            "Installer::HandleUpgrade",
-                            "Failed to update! (Could not get write permissions after 10 tries/5 seconds)"
-                        );
-                        App.Logger.WriteException("Installer::HandleUpgrade", ex);
+                        App.Logger.WriteException("Installer::HandleUpgrade", "Failed to update! (Could not get write permissions after 10 tries/5 seconds)", ex);
                         return;
                 }
                 await Task.Delay(500);
@@ -1548,11 +1539,7 @@ internal sealed class Installer
                         App.Logger.WriteLine("Installer::HandleLinuxUpgrade", "Waiting for write permissions to update version");
                         break;
                     case 10:
-                        App.Logger.WriteLine(
-                            "Installer::HandleLinuxUpgrade",
-                            "Failed to update! (Could not get write permissions after 10 tries/5 seconds)"
-                        );
-                        App.Logger.WriteException("Installer::HandleLinuxUpgrade", ex);
+                        App.Logger.WriteException("Installer::HandleLinuxUpgrade", "Failed to update! (Could not get write permissions after 10 tries/5 seconds)", ex);
                         return;
                 }
                 await Task.Delay(500);
@@ -1620,7 +1607,7 @@ internal sealed class Installer
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("Installer::RecordLinuxInstalledCopy", "The installed copy could not be recorded: " + ex.Message);
+            App.Logger.WriteWarning("Installer::RecordLinuxInstalledCopy", "The installed copy could not be recorded: " + ex.Message);
         }
     }
 
@@ -1815,7 +1802,7 @@ internal sealed class Installer
                     return;
                 int error = Marshal.GetLastWin32Error();
                 if (error != 2)
-                    App.Logger.WriteLine(LOG_IDENT, "The retired executables folder could not be removed, error " + error);
+                    App.Logger.WriteWarning(LOG_IDENT, "The retired executables folder could not be removed, error " + error);
             }
         }
         foreach (string file in Directory.EnumerateFiles(directory, Path.GetFileName(Paths.Application) + "~RF*.TMP"))
@@ -1827,7 +1814,7 @@ internal sealed class Installer
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not remove a leftover from an earlier update: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Could not remove a leftover from an earlier update: " + ex.Message);
                 continue;
             }
             if (deleted)
@@ -1860,7 +1847,7 @@ internal sealed class Installer
             if (Windows.Win32.PInvoke.MoveFileEx(file, null, Windows.Win32.Storage.FileSystem.MOVE_FILE_FLAGS.MOVEFILE_DELAY_UNTIL_REBOOT))
                 App.Logger.WriteLine(LOG_IDENT, "A leftover is locked and is scheduled for removal on the next restart");
             else
-                App.Logger.WriteLine(LOG_IDENT, "A leftover could not be removed this session, error " + error);
+                App.Logger.WriteWarning(LOG_IDENT, "A leftover could not be removed this session, error " + error);
         }
     }
 
@@ -2082,7 +2069,7 @@ internal sealed class Installer
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("Installer::RelocateInstall", ex);
+            App.Logger.WriteException("Installer::TryDeleteRelocationDirectory", ex);
         }
     }
 

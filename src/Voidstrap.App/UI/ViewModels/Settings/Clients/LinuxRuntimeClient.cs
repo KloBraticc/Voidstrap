@@ -115,7 +115,7 @@ public sealed class LinuxRuntimeClient : ManagedClient
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Runtime detection failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Runtime detection failed: " + ex.Message);
         }
         finally
         {

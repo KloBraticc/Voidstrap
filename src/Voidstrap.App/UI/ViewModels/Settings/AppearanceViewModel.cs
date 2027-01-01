@@ -1196,7 +1196,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AppearanceViewModel::ApplyToMainWindow", "Could not apply appearance changes: " + ex.Message);
+            App.Logger?.WriteWarning("AppearanceViewModel::ApplyToMainWindow", "Could not apply appearance changes: " + ex.Message);
         }
     }
 
@@ -1491,7 +1491,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("AppearanceViewModel::ReadBgraPixels", "Could not convert " + format + ": " + ex.Message.Split('\n')[0]);
+            App.Logger.WriteWarning("AppearanceViewModel::ReadBgraPixels", "Could not convert " + format + ": " + ex.Message.Split('\n')[0]);
             return null;
         }
     }
@@ -1524,7 +1524,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("AppearanceViewModel::RecommendGradientOpacity", "Could not measure background lighting: " + ex.Message);
+            App.Logger.WriteWarning("AppearanceViewModel::RecommendGradientOpacity", "Could not measure background lighting: " + ex.Message);
             return null;
         }
     }
@@ -1979,8 +1979,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("AppearanceViewModel::ExportCustomTheme", "Export failed");
-            App.Logger.WriteException("AppearanceViewModel::ExportCustomTheme", ex);
+            App.Logger.WriteException("AppearanceViewModel::ExportCustomTheme", "Export failed", ex);
             Frontend.ShowMessageBox("Could not export the theme: " + ex.Message, MessageBoxImage.Hand);
             return;
         }
@@ -2005,7 +2004,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("AppearanceViewModel::ExportCustomTheme", "Could not reveal the archive: " + ex.Message);
+            App.Logger.WriteWarning("AppearanceViewModel::ExportCustomTheme", "Could not reveal the archive: " + ex.Message);
         }
     }
 

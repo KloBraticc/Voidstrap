@@ -244,7 +244,7 @@ internal static class LibraryCollectionStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The library collections could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The library collections could not be read: " + ex.Message);
         }
         return _collections = new List<LibraryGameCollection>();
     }
@@ -258,7 +258,7 @@ internal static class LibraryCollectionStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The library collections could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The library collections could not be saved: " + ex.Message);
         }
     }
 }

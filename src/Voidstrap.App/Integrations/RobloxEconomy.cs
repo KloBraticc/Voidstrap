@@ -33,7 +33,7 @@ public static class RobloxEconomy
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Robux balance request failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Robux balance request failed: " + ex.Message);
             return null;
         }
     }
@@ -123,7 +123,7 @@ public static class RobloxEconomy
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Purchases request failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Purchases request failed: " + ex.Message);
             return purchases.Count > 0 ? purchases : null;
         }
     }
@@ -150,7 +150,7 @@ public static class RobloxEconomy
         }
         catch (OperationCanceledException) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Purchase images took too long, showing the list without them");
+            App.Logger.WriteWarning(LOG_IDENT, "Purchase images took too long, showing the list without them");
             return purchases;
         }
     }
@@ -245,7 +245,7 @@ public static class RobloxEconomy
                 .ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
+                App.Logger.WriteWarning(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
                 return null;
             }
             return JsonDocument.Parse(
@@ -258,7 +258,7 @@ public static class RobloxEconomy
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Economy request failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Economy request failed: " + ex.Message);
             return null;
         }
     }

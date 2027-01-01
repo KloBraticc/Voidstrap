@@ -49,7 +49,7 @@ internal sealed class WebViewHost(
         {
             if (!ReferenceEquals(_view, view))
                 return;
-            App.Logger.WriteLine(LOG_IDENT, $"A web page could not start: {ex.GetType().Name}, 0x{ex.HResult:X8}, {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"A web page could not start: {ex.GetType().Name}, 0x{ex.HResult:X8}, {ex.Message}");
             Fail();
         }
     }
@@ -57,7 +57,7 @@ internal sealed class WebViewHost(
     private void Core_ProcessFailed(object? sender, CoreWebView2ProcessFailedEventArgs e)
     {
         const string LOG_IDENT = "WebViewHost::Core_ProcessFailed";
-        App.Logger.WriteLine(LOG_IDENT, $"A web page process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
+        App.Logger.WriteWarning(LOG_IDENT, $"A web page process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
         switch (e.ProcessFailedKind)
         {
             case CoreWebView2ProcessFailedKind.BrowserProcessExited:
@@ -101,7 +101,7 @@ internal sealed class WebViewHost(
         CoreWebView2? core = Core;
         if (core == null || !await WebViewStart.IsHungAsync(core) || !ReferenceEquals(Core, core))
             return;
-        App.Logger.WriteLine(LOG_IDENT, "The web page stopped answering, it is opened again");
+        App.Logger.WriteWarning(LOG_IDENT, "The web page stopped answering, it is opened again");
         Restart();
     }
 

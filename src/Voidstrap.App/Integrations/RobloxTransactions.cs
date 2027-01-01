@@ -61,7 +61,7 @@ public static class RobloxTransactions
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(logIdent, "The request failed: " + ex.Message);
+                App.Logger?.WriteWarning(logIdent, "The request failed: " + ex.Message);
                 return new(RobloxTransactionStatus.Failed, null);
             }
             if (response.StatusCode != 429 || attempt >= MaxRateLimitRetries)
@@ -70,12 +70,12 @@ public static class RobloxTransactions
             TimeSpan wait = response.RetryAfter is TimeSpan retryAfter && retryAfter > TimeSpan.Zero
                 ? TimeSpan.FromSeconds(Math.Min(retryAfter.TotalSeconds, 10))
                 : TimeSpan.FromSeconds(2 * attempt);
-            App.Logger?.WriteLine(logIdent, "Roblox is limiting requests, retrying in " + wait.TotalSeconds.ToString("0.#", CultureInfo.InvariantCulture) + " seconds");
+            App.Logger?.WriteWarning(logIdent, "Roblox is limiting requests, retrying in " + wait.TotalSeconds.ToString("0.#", CultureInfo.InvariantCulture) + " seconds");
             await Task.Delay(wait, token).ConfigureAwait(false);
         }
         if (response.StatusCode != 200 || string.IsNullOrEmpty(response.Body))
         {
-            App.Logger?.WriteLine(logIdent, "The economy service answered " + response.StatusCode);
+            App.Logger?.WriteWarning(logIdent, "The economy service answered " + response.StatusCode);
             return new(response.StatusCode switch
             {
                 401 or 403 => RobloxTransactionStatus.Unauthorized,
@@ -93,7 +93,7 @@ public static class RobloxTransactions
         }
         catch (JsonException ex)
         {
-            App.Logger?.WriteLine(logIdent, "The response could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(logIdent, "The response could not be read: " + ex.Message);
             return new(RobloxTransactionStatus.Failed, null);
         }
     }

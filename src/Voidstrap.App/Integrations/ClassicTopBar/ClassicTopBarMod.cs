@@ -129,7 +129,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The saved name could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The saved name could not be read: " + ex.Message);
         }
         return "Player";
     }
@@ -147,7 +147,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The Roblox name could not be fetched: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The Roblox name could not be fetched: " + ex.Message);
         }
         return ReadUserName();
     }
@@ -161,7 +161,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The name could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The name could not be saved: " + ex.Message);
         }
     }
 
@@ -252,7 +252,7 @@ internal static partial class ClassicTopBarMod
                     }
                     catch (Exception ex)
                     {
-                        App.Logger?.WriteLine(LogIdent, "The PS4 button mod could not be removed: " + ex.Message);
+                        App.Logger?.WriteWarning(LogIdent, "The PS4 button mod could not be removed: " + ex.Message);
                     }
                     state.Ps4ButtonsModId = "";
                 }
@@ -447,7 +447,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The Sober Roblox files could not be unpacked: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The Sober Roblox files could not be unpacked: " + ex.Message);
             return null;
         }
     }
@@ -474,7 +474,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The Roblox install could not be found: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The Roblox install could not be found: " + ex.Message);
             return null;
         }
     }
@@ -643,7 +643,7 @@ internal static partial class ClassicTopBarMod
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    App.Logger?.WriteLine(LogIdent, "The image " + Path.GetFileName(item.Target) + " could not be written: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The image " + Path.GetFileName(item.Target) + " could not be written: " + ex.Message);
                 }
             }
         );
@@ -665,7 +665,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A blank " + width + "x" + height + " image could not be made: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "A blank " + width + "x" + height + " image could not be made: " + ex.Message);
             return null;
         }
     }
@@ -692,7 +692,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The image " + Path.GetFileName(path) + " could not be measured: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The image " + Path.GetFileName(path) + " could not be measured: " + ex.Message);
             return false;
         }
     }
@@ -707,7 +707,7 @@ internal static partial class ClassicTopBarMod
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The hidden topbar mod could not be removed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The hidden topbar mod could not be removed: " + ex.Message);
             }
         }
         state.NoGuiModId = "";
@@ -837,7 +837,7 @@ internal static partial class ClassicTopBarMod
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LogIdent, "The Roblox settings file could not be locked again: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The Roblox settings file could not be locked again: " + ex.Message);
                 }
             }
             try
@@ -849,7 +849,7 @@ internal static partial class ClassicTopBarMod
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The temporary settings file could not be removed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The temporary settings file could not be removed: " + ex.Message);
             }
         }
     }
@@ -862,7 +862,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 LogIdent,
                 "The Roblox interface settings could not be patched, the topbar mod is still applied: " + ex.Message
             );
@@ -877,7 +877,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LogIdent, "The Roblox interface settings could not be restored: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The Roblox interface settings could not be restored: " + ex.Message);
         }
     }
 
@@ -941,7 +941,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The saved state could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The saved state could not be read: " + ex.Message);
         }
         return new ClassicTopBarState();
     }
@@ -968,7 +968,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The state could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The state could not be saved: " + ex.Message);
         }
     }
 
@@ -980,7 +980,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The folder " + path + " could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The folder " + path + " could not be removed: " + ex.Message);
         }
     }
 
@@ -1005,7 +1005,7 @@ internal static partial class ClassicTopBarMod
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The folder " + path + " could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The folder " + path + " could not be removed: " + ex.Message);
         }
     }
 }

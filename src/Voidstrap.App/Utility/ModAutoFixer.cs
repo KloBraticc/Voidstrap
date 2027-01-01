@@ -118,7 +118,7 @@ internal static partial class ModAutoFixer
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The managed mod folders could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The managed mod folders could not be listed: " + ex.Message);
         }
         FolderListing? modFiles = Voidstrap.Utility.Platform.UsesLinuxHost ? null : RepairModLayout(robloxFolder, client, folders);
         int faces = ConvertSkyFaces(folders);
@@ -156,7 +156,7 @@ internal static partial class ModAutoFixer
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or NotSupportedException)
                 {
-                    App.Logger?.WriteLine(LogIdent, "Could not convert the sky face " + Path.GetFileName(file) + ": " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "Could not convert the sky face " + Path.GetFileName(file) + ": " + ex.Message);
                 }
             }
         }
@@ -249,7 +249,7 @@ internal static partial class ModAutoFixer
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The mod layout could not be checked against this Roblox version: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The mod layout could not be checked against this Roblox version: " + ex.Message);
             return null;
         }
     }
@@ -271,7 +271,7 @@ internal static partial class ModAutoFixer
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not scan " + relativeRoot + ": " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not scan " + relativeRoot + ": " + ex.Message);
                 continue;
             }
             foreach (string file in files)
@@ -340,7 +340,7 @@ internal static partial class ModAutoFixer
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not repair " + Path.GetFileName(path) + ": " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not repair " + Path.GetFileName(path) + ": " + ex.Message);
             return false;
         }
     }
@@ -367,7 +367,7 @@ internal static partial class ModAutoFixer
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LogIdent, "Could not remove a patch backup: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "Could not remove a patch backup: " + ex.Message);
                 }
             }
             foreach (string directory in Directory.EnumerateDirectories(folder))
@@ -378,13 +378,13 @@ internal static partial class ModAutoFixer
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LogIdent, "Could not remove a patch backup folder: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "Could not remove a patch backup folder: " + ex.Message);
                 }
             }
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The patch backup folder could not be cleared: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The patch backup folder could not be cleared: " + ex.Message);
         }
         return removed;
     }
@@ -461,7 +461,7 @@ internal static partial class ModAutoFixer
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The patch backup folder permissions could not be changed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The patch backup folder permissions could not be changed: " + ex.Message);
             return false;
         }
     }
@@ -489,7 +489,7 @@ internal static partial class ModAutoFixer
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not scan " + relativeRoot + " for duplicates: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not scan " + relativeRoot + " for duplicates: " + ex.Message);
             }
         }
         return count;

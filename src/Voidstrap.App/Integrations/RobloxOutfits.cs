@@ -89,7 +89,7 @@ internal static class RobloxOutfits
     private static void LogRefusal(string logIdent, RobloxApiResponse response)
     {
         if (response.StatusCode != 200 || RobloxAvatar.ReportsFailure(response.Body))
-            App.Logger?.WriteLine(logIdent, "Roblox did not apply everything, status " + response.StatusCode + ": " + response.Body);
+            App.Logger?.WriteWarning(logIdent, "Roblox did not apply everything, status " + response.StatusCode + ": " + response.Body);
     }
 
     public static async Task ApplySavedForLaunchAsync(string launchCommandLine, CancellationToken token)
@@ -120,11 +120,11 @@ internal static class RobloxOutfits
         catch (OperationCanceledException)
         {
             token.ThrowIfCancellationRequested();
-            App.Logger.WriteLine(LOG_IDENT, "The game outfit was not applied in time");
+            App.Logger.WriteWarning(LOG_IDENT, "The game outfit was not applied in time");
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game outfit could not be applied: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The game outfit could not be applied: " + ex.Message);
         }
     }
 
@@ -211,7 +211,7 @@ internal static class RobloxOutfits
         }
         catch (JsonException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The outfit thumbnail response could not be parsed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The outfit thumbnail response could not be parsed: " + ex.Message);
         }
         return pending;
     }
@@ -307,7 +307,7 @@ internal static class RobloxOutfits
         }
         catch (JsonException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The avatar could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The avatar could not be read: " + ex.Message);
             return null;
         }
     }

@@ -74,7 +74,7 @@ public static class PlaySessionLog
             {
                 if (!TryReadCore(out StoreData data))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "The play session was not saved because the session log could not be read");
+                    App.Logger.WriteWarning(LOG_IDENT, "The play session was not saved because the session log could not be read");
                     return;
                 }
                 string key = session.UserId.ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -89,7 +89,7 @@ public static class PlaySessionLog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The play session could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The play session could not be saved: " + ex.Message);
         }
     }
 
@@ -124,13 +124,13 @@ public static class PlaySessionLog
                 return true;
             if (new FileInfo(FilePath).Length > MaxStoreBytes)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The session log is larger than the supported size, so it was left untouched");
+                App.Logger.WriteWarning(LOG_IDENT, "The session log is larger than the supported size, so it was left untouched");
                 return false;
             }
             StoreData? loaded = JsonFile.Deserialize<StoreData>(FilePath, JsonOptions.Tolerant, MaxStoreBytes);
             if (loaded == null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The session log could not be read, so it was left untouched");
+                App.Logger.WriteWarning(LOG_IDENT, "The session log could not be read, so it was left untouched");
                 return false;
             }
             loaded.Accounts ??= new Dictionary<string, List<Entry>>();
@@ -139,7 +139,7 @@ public static class PlaySessionLog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The session log could not be read, so it was left untouched: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The session log could not be read, so it was left untouched: " + ex.Message);
             return false;
         }
     }

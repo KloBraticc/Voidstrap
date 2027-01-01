@@ -133,7 +133,7 @@ public static partial class RobloxAudioRouting
         }
         catch (COMException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Output devices could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Output devices could not be listed: " + ex.Message);
         }
         return outputs;
     }
@@ -188,7 +188,7 @@ public static partial class RobloxAudioRouting
                 }
                 if (hr != NoAudioSession || !IsRunning(processId))
                 {
-                    App.Logger?.WriteLine(LOG_IDENT, $"Roblox output device could not be set, code 0x{hr:X8}");
+                    App.Logger?.WriteWarning(LOG_IDENT, $"Roblox output device could not be set, code 0x{hr:X8}");
                     return;
                 }
                 await Task.Delay(WindowsRetryMs, token).ConfigureAwait(false);
@@ -279,7 +279,7 @@ public static partial class RobloxAudioRouting
                     if (LinuxAudioEqualizer.Ensure(EqualizerBands[preset], output.Length > 0 ? output : null))
                         target = LinuxAudioEqualizer.SinkName;
                     else
-                        App.Logger?.WriteLine(LOG_IDENT, "The PipeWire equalizer could not start");
+                        App.Logger?.WriteWarning(LOG_IDENT, "The PipeWire equalizer could not start");
                 }
                 else
                 {

@@ -142,7 +142,7 @@ public static class DatacenterLatency
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or NotSupportedException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Saved datacenter latency results could not be read: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Saved datacenter latency results could not be read: " + ex.Message);
             }
             finally
             {
@@ -191,7 +191,7 @@ public static class DatacenterLatency
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Datacenter latency results could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Datacenter latency results could not be saved: " + ex.Message);
         }
         finally
         {
@@ -296,7 +296,7 @@ public static class DatacenterLatency
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Datacenter latency measurement failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Datacenter latency measurement failed: " + ex.Message);
         }
     }
 

@@ -101,7 +101,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 }
                 catch (Exception ex) when (ex is not OutOfMemoryException)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "The preview renderer could not warm up: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "The preview renderer could not warm up: " + ex.Message);
                 }
             });
         }
@@ -154,7 +154,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
                 if (Interlocked.Exchange(ref _failures, MaxFailures) < MaxFailures)
-                    App.Logger.WriteLine(LOG_IDENT, "The preview renderer library cannot load on this system, previews are off: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "The preview renderer library cannot load on this system, previews are off: " + ex.Message);
                 throw;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -326,7 +326,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The old preview renderer folder could not be removed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The old preview renderer folder could not be removed: " + ex.Message);
             }
         }
     }

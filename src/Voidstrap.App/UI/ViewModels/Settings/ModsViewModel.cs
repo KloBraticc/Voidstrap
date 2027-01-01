@@ -429,7 +429,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             rollback(enabled);
             App.Settings.Save();
             ReportClassicTopBar("It could not be changed: " + ex.Message, 1.0, true);
-            App.Logger.WriteLine("ModsViewModel", "The classic topbar change failed: " + ex.Message);
+            App.Logger.WriteWarning("ModsViewModel", "The classic topbar change failed: " + ex.Message);
         }
         finally
         {
@@ -769,7 +769,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("ModsViewModel::FontPreview", ex);
+            App.Logger.WriteException("ModsViewModel::TryCreatePreviewFontFamily", ex);
         }
         return false;
     }
@@ -1617,7 +1617,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("ModsViewModel::ChooseCustomFontDialog", ex);
+            App.Logger.WriteException("ModsViewModel::ChooseLocalFontAsync", ex);
             Frontend.ShowMessageBox("The font picker could not be opened.", MessageBoxImage.Hand);
             return;
         }
@@ -1645,7 +1645,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteException("ModsViewModel::ChooseCustomFont", ex);
+            App.Logger.WriteException("ModsViewModel::ChooseLocalFontAsync", ex);
             Frontend.ShowMessageBox("That font could not be imported safely.", MessageBoxImage.Hand);
         }
         finally
@@ -1954,7 +1954,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("ModsViewModel::RemoveCustomDeathSound", "Could not remove the stored sound: " + ex.Message);
+                    App.Logger.WriteWarning("ModsViewModel::RemoveCustomDeathSound", "Could not remove the stored sound: " + ex.Message);
                 }
 
                 OnPropertyChanged(nameof(ChooseCustomDeathSoundVisibility));
@@ -2011,7 +2011,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         try
         {
             Filesystem.CopyWritableFile(Paths.CustomDeathSoundSource, Paths.CustomDeathSound);
-            App.Logger.WriteLine("ModsViewModel::ApplyDeathSoundVolume", "Death sound set at 100 percent volume, no conversion needed");
+            App.Logger.WriteLine("ModsViewModel::CopyDeathSoundAtFullVolume", "Death sound set at 100 percent volume, no conversion needed");
             return string.Empty;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -2054,7 +2054,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ModsViewModel", "Could not load the crosshair settings: " + ex.Message);
+            App.Logger?.WriteWarning("ModsViewModel", "Could not load the crosshair settings: " + ex.Message);
         }
         PickCursorColorCommand = new RelayCommand(
             delegate
@@ -2150,7 +2150,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("ModsViewModel::LoadManagedMods", "Could not compare the standard mod folder: " + ex.Message);
+                    App.Logger.WriteWarning("ModsViewModel::LoadManagedMods", "Could not compare the standard mod folder: " + ex.Message);
                 }
                 Dictionary<string, ManagedModLibraryEntry> owners = new(StringComparer.OrdinalIgnoreCase);
                 foreach (
@@ -2504,7 +2504,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModsViewModel::RestoreAssetCache", "The cached assets could not be restored: " + ex.Message);
+            App.Logger.WriteWarning("ModsViewModel::RestoreAssetCache", "The cached assets could not be restored: " + ex.Message);
         }
     }
 
@@ -2522,7 +2522,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModsViewModel::ApplyAssetCacheState", "The cached assets could not be updated: " + ex.Message);
+            App.Logger.WriteWarning("ModsViewModel::ApplyAssetCacheState", "The cached assets could not be updated: " + ex.Message);
         }
     }
 

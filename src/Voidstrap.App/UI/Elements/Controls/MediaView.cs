@@ -163,7 +163,7 @@ public sealed class MediaView : ContentControl
 
     private void Fail(string reason)
     {
-        App.Logger.WriteLine("MediaView::Fail", "The media could not be shown: " + reason);
+        App.Logger.WriteWarning("MediaView::Fail", "The media could not be shown: " + reason);
         Stop();
         ShowMessage(Strings.HomepageMedia_Preview_DecodeError);
     }

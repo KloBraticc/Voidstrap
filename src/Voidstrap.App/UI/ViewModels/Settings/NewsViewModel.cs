@@ -139,7 +139,7 @@ public sealed partial class NewsViewModel : ObservableObject, IDisposable
         {
             if (!token.IsCancellationRequested && !_disposed)
                 LoadFailed = true;
-            App.Logger.WriteLine(LOG_IDENT, "Feed load failed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Feed load failed: " + ex.GetType().Name);
         }
         finally
         {

@@ -146,11 +146,11 @@ internal static class ModCrashGuard
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LogIdent, "The mod " + record.Name + " could not be turned off: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The mod " + record.Name + " could not be turned off: " + ex.Message);
                 }
             }
             Save(state);
-            App.Logger?.WriteLine(LogIdent, names.Count > 0
+            App.Logger?.WriteWarning(LogIdent, names.Count > 0
                 ? "Roblox crashed while loading mods, turned off: " + string.Join(", ", names)
                 : "Roblox crashed, but no recently added mod looks responsible");
             return names;
@@ -201,7 +201,7 @@ internal static class ModCrashGuard
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            App.Logger?.WriteLine(LogIdent, "The crash guard state could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The crash guard state could not be read: " + ex.Message);
         }
         return new ModCrashGuardState();
     }
@@ -217,7 +217,7 @@ internal static class ModCrashGuard
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LogIdent, "The crash guard state could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The crash guard state could not be saved: " + ex.Message);
         }
     }
 }
@@ -279,7 +279,7 @@ internal static class ExternalModConfigs
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    App.Logger?.WriteLine(LogIdent, "The config " + file.Label + " could not be removed: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The config " + file.Label + " could not be removed: " + ex.Message);
                 }
             }
         }
@@ -333,7 +333,7 @@ internal static class ExternalModConfigs
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    App.Logger?.WriteLine(LogIdent, "The config " + configName + " could not be moved: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The config " + configName + " could not be moved: " + ex.Message);
                 }
             }
         }
@@ -349,7 +349,7 @@ internal static class ExternalModConfigs
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            App.Logger?.WriteLine(LogIdent, "The replacement configs could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The replacement configs could not be read: " + ex.Message);
         }
         return result;
     }

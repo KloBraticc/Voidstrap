@@ -95,7 +95,7 @@ internal static class GameVideoStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game trailer for " + universeId + " could not be prepared: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The game trailer for " + universeId + " could not be prepared: " + ex.GetType().Name);
             return null;
         }
     }
@@ -159,7 +159,7 @@ internal static class GameVideoStore
         }
         if (process.ExitCode != 0 || !IsPlayableVideo(temporary))
         {
-            App.Logger.WriteLine(LOG_IDENT, "ffmpeg could not convert the game video, exit code " + process.ExitCode);
+            App.Logger.WriteWarning(LOG_IDENT, "ffmpeg could not convert the game video, exit code " + process.ExitCode);
             return false;
         }
         File.Move(temporary, target, true);

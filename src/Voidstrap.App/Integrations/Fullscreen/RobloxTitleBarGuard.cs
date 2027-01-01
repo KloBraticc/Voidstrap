@@ -188,7 +188,7 @@ namespace Voidstrap.Integrations.Fullscreen
             _hook = SetWindowsHookExW(WH_MOUSE_LL, (nint)(delegate* unmanaged<int, nint, nint, nint>)&HookProc, GetModuleHandleW(null), 0);
             if (_hook == 0)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The mouse hook could not be installed, error " + Marshal.GetLastPInvokeError());
+                App.Logger.WriteWarning(LOG_IDENT, "The mouse hook could not be installed, error " + Marshal.GetLastPInvokeError());
                 return;
             }
             try

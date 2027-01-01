@@ -573,7 +573,7 @@ public static class CommunityModGuard
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The package could not be inspected: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The package could not be inspected: " + ex.Message);
             return CommunityModVerdict.Block("The package could not be inspected.");
         }
     }

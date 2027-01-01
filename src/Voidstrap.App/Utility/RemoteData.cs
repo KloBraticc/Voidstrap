@@ -76,7 +76,7 @@ internal static class RemoteData
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Could not read the server locations, attempt {attempt} of {ServerLocationsAttempts}: {ex.Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Could not read the server locations, attempt {attempt} of {ServerLocationsAttempts}: {ex.Message}");
                 if (attempt < ServerLocationsAttempts)
                     await Task.Delay(TimeSpan.FromSeconds(2 * attempt), token).ConfigureAwait(false);
             }
@@ -132,7 +132,7 @@ internal static class RemoteData
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not refresh " + name + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not refresh " + name + ": " + ex.Message);
             return false;
         }
         finally

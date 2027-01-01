@@ -195,7 +195,7 @@ internal static class MacWindowMode
         nint native = ResolveNativeWindow(window);
         if (native == 0)
         {
-            App.Logger?.WriteLine("MacWindowMode::Minimize", "The native window could not be found");
+            App.Logger?.WriteWarning("MacWindowMode::Minimize", "The native window could not be found");
             return;
         }
         MacOSWindow.Minimize(native);
@@ -208,7 +208,7 @@ internal static class MacWindowMode
         nint native = ResolveNativeWindow(window);
         if (native == 0)
         {
-            App.Logger?.WriteLine("MacWindowMode::ToggleMaximize", "The native window could not be found");
+            App.Logger?.WriteWarning("MacWindowMode::ToggleMaximize", "The native window could not be found");
             return;
         }
         State state = States.GetValue(window, CreateState);

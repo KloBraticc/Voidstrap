@@ -63,12 +63,12 @@ public static class FontScaler
             }
 
             File.WriteAllBytes(targetPath, File.ReadAllBytes(sourcePath));
-            App.Logger?.WriteLine(LogIdent, "Could not resize " + Path.GetFileName(sourcePath) + ", it was applied at its normal size.");
+            App.Logger?.WriteWarning(LogIdent, "Could not resize " + Path.GetFileName(sourcePath) + ", it was applied at its normal size.");
             return false;
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not scale the font: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not scale the font: " + ex.Message);
 
             try
             {

@@ -53,7 +53,7 @@ internal static class RobloxLocalReset
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LogIdent, "The Roblox asset cache could not be scanned: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The Roblox asset cache could not be scanned: " + ex.Message);
         }
         App.Logger.WriteLine(LogIdent, "Made " + cleared + " read only Roblox cache files writable again");
     }
@@ -85,7 +85,7 @@ internal static class RobloxLocalReset
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LogIdent, "Could not move " + name + " aside: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "Could not move " + name + " aside: " + ex.Message);
             }
         }
         App.Logger.WriteLine(LogIdent, "Moved " + moved + " Roblox cache entries aside to " + backup + ", the login and graphics settings were kept");

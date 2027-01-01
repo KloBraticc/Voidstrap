@@ -205,7 +205,7 @@ internal static partial class RobloxCursorOverlay
                 CursorFrames?[] sources = Kinds.Select(PrepareFrames).ToArray();
                 if (sources[0] is not CursorFrames normal)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "No cursor image could be loaded, the overlay stays off");
+                    App.Logger.WriteWarning(LOG_IDENT, "No cursor image could be loaded, the overlay stays off");
                     return;
                 }
                 if (token.IsCancellationRequested)
@@ -229,7 +229,7 @@ internal static partial class RobloxCursorOverlay
                 );
                 if (window == IntPtr.Zero)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not create the cursor window, error " + Marshal.GetLastPInvokeError());
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not create the cursor window, error " + Marshal.GetLastPInvokeError());
                     return;
                 }
                 _screenDc = GetDC(IntPtr.Zero);
@@ -420,7 +420,7 @@ internal static partial class RobloxCursorOverlay
             if (!_presentFailureLogged)
             {
                 _presentFailureLogged = true;
-                App.Logger.WriteLine("RobloxCursorOverlay::Present", "Could not draw the cursor frame, error " + Marshal.GetLastPInvokeError());
+                App.Logger.WriteWarning("RobloxCursorOverlay::Present", "Could not draw the cursor frame, error " + Marshal.GetLastPInvokeError());
             }
             return false;
         }

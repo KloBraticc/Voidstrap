@@ -116,7 +116,7 @@ internal static class SkyboxMod
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The list of applied skybox files is unreadable and was rebuilt: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The list of applied skybox files is unreadable and was rebuilt: " + ex.Message);
             }
         }
         HashSet<string> hashes = new(StringComparer.OrdinalIgnoreCase);
@@ -132,7 +132,7 @@ internal static class SkyboxMod
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "A saved skybox face could not be read: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "A saved skybox face could not be read: " + ex.Message);
             }
         }
         return hashes;

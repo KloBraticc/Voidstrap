@@ -40,7 +40,7 @@ internal static class AnimatedIcon
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or OverflowException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not read the icon: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not read the icon: " + ex.Message);
             return [];
         }
     }

@@ -102,7 +102,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("LinuxOverlaySurface", "The overlay could not be kept on top: " + ex.Message);
+                App.Logger?.WriteWarning("LinuxOverlaySurface", "The overlay could not be kept on top: " + ex.Message);
             }
         }
 
@@ -128,7 +128,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("LinuxOverlaySurface", "The interactive overlay could not be prepared: " + ex.Message);
+                App.Logger?.WriteWarning("LinuxOverlaySurface", "The interactive overlay could not be prepared: " + ex.Message);
                 return false;
             }
         }
@@ -145,7 +145,7 @@ namespace Voidstrap.Integrations.Overlays
 			}
 			catch (Exception ex)
 			{
-				App.Logger?.WriteLine("LinuxOverlaySurface", "The overlay presentation loop could not be awakened: " + ex.Message);
+				App.Logger?.WriteWarning("LinuxOverlaySurface", "The overlay presentation loop could not be awakened: " + ex.Message);
 				return false;
 			}
 #else
@@ -213,7 +213,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (_attempts < MaxAttempts)
                     return;
                 StopTimer();
-                App.Logger?.WriteLine("LinuxOverlaySurface", "Could not enable input passthrough for " + _window.Title);
+                App.Logger?.WriteWarning("LinuxOverlaySurface", "Could not enable input passthrough for " + _window.Title);
             }
 
             private bool TryApply()
@@ -305,7 +305,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("LinuxOverlaySurface", "Input passthrough could not be applied: " + ex.Message);
+                App.Logger?.WriteWarning("LinuxOverlaySurface", "Input passthrough could not be applied: " + ex.Message);
                 handle = 0;
                 return false;
             }

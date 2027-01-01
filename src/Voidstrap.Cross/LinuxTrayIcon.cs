@@ -142,7 +142,7 @@ public sealed class StatusNotifierItemObject : IStatusNotifierItem
             }
             catch (Exception ex)
             {
-                Voidstrap.App.Logger?.WriteLine("LinuxTray::Signal", "A tray change could not be announced: " + ex.Message);
+                Voidstrap.App.Logger?.WriteWarning("StatusNotifierItemObject::Raise", "A tray change could not be announced: " + ex.Message);
             }
         }
     }
@@ -184,7 +184,7 @@ public sealed class StatusNotifierItemObject : IStatusNotifierItem
             }
             catch (Exception ex)
             {
-                Voidstrap.App.Logger?.WriteLine("LinuxTray::Click", "The tray click could not be handled: " + ex.Message);
+                Voidstrap.App.Logger?.WriteWarning("StatusNotifierItemObject::RaiseOffBus", "The tray click could not be handled: " + ex.Message);
             }
         });
     }
@@ -447,7 +447,7 @@ public static class LinuxTray
             Task<bool> start = StartAsync(title, icon, generation);
             if (await Task.WhenAny(start, Task.Delay(TrayOperationTimeout)).ConfigureAwait(false) != start)
                 Voidstrap.App.Logger?.WriteLine(
-                    "LinuxTray::TryStart",
+                    "LinuxTray::StartGuardedAsync",
                     "The desktop has not answered yet, the tray icon appears as soon as it does"
                 );
             if (await start.ConfigureAwait(false))
@@ -455,7 +455,7 @@ public static class LinuxTray
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::TryStart", "The tray icon could not be created: " + ex.GetBaseException().Message);
+            Voidstrap.App.Logger?.WriteWarning("LinuxTray::StartGuardedAsync", "The tray icon could not be created: " + ex.GetBaseException().Message);
         }
     }
 
@@ -473,7 +473,7 @@ public static class LinuxTray
             }
             catch (Exception ex)
             {
-                Voidstrap.App.Logger?.WriteLine("LinuxTray::Started", "A tray listener failed: " + ex.Message);
+                Voidstrap.App.Logger?.WriteWarning("LinuxTray::Started", "A tray listener failed: " + ex.Message);
             }
         }
     }
@@ -486,7 +486,7 @@ public static class LinuxTray
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::ReadIcon", "The tray icon image could not be read: " + ex.Message);
+            Voidstrap.App.Logger?.WriteWarning("LinuxTray::ReadIcon", "The tray icon image could not be read: " + ex.Message);
             return null;
         }
     }
@@ -562,7 +562,7 @@ public static class LinuxTray
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::BuildPixmaps", "The tray icon image could not be prepared: " + ex.Message);
+            Voidstrap.App.Logger?.WriteWarning("LinuxTray::BuildPixmaps", "The tray icon image could not be prepared: " + ex.Message);
             return [];
         }
     }
@@ -593,7 +593,7 @@ public static class LinuxTray
             }
             catch (Exception ex) when (ex is DBusException or InvalidOperationException && !string.IsNullOrEmpty(info.LocalName))
             {
-                Voidstrap.App.Logger?.WriteLine(
+                Voidstrap.App.Logger?.WriteWarning(
                     "LinuxTray::Start",
                     "The tray name " + busName + " is not available here, the icon registers under " + info.LocalName + " instead"
                 );
@@ -643,7 +643,7 @@ public static class LinuxTray
             }
             catch (Exception ex)
             {
-                Voidstrap.App.Logger?.WriteLine("LinuxTray::Start", "Tray host changes cannot be followed: " + ex.Message);
+                Voidstrap.App.Logger?.WriteWarning("LinuxTray::Start", "Tray host changes cannot be followed: " + ex.Message);
             }
 
             Voidstrap.App.Logger?.WriteLine(
@@ -674,7 +674,7 @@ public static class LinuxTray
         }
         catch (DBusException ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::Register", "The tray host did not accept the icon yet: " + ex.ErrorName);
+            Voidstrap.App.Logger?.WriteWarning("LinuxTray::Register", "The tray host did not accept the icon yet: " + ex.ErrorName);
             return false;
         }
     }
@@ -689,7 +689,7 @@ public static class LinuxTray
             {
                 if (_registered)
                     Voidstrap.App.Logger?.WriteLine(
-                        "LinuxTray::HostChanged",
+                        "LinuxTray::OnWatcherOwnerChanged",
                         "The tray host stopped, the icon returns when it starts again"
                     );
                 _registered = false;
@@ -715,7 +715,7 @@ public static class LinuxTray
                     return;
                 _registered = true;
             }
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::HostChanged", "The tray host started, the tray icon is registered with it");
+            Voidstrap.App.Logger?.WriteLine("LinuxTray::OnWatcherOwnerChanged", "The tray host started, the tray icon is registered with it");
         });
     }
 
@@ -737,11 +737,11 @@ public static class LinuxTray
         }
         catch (TimeoutException)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::Notify", "The notification timed out");
+            Voidstrap.App.Logger?.WriteWarning("LinuxTray::Notify", "The notification timed out");
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::Notify", "The notification could not be sent: " + ex.GetBaseException().Message);
+            Voidstrap.App.Logger?.WriteWarning("LinuxTray::Notify", "The notification could not be sent: " + ex.GetBaseException().Message);
         }
     }
 
@@ -857,7 +857,7 @@ public static class LinuxTray
             }
             catch (Exception ex)
             {
-                Voidstrap.App.Logger?.WriteLine("LinuxTray::Notify", "The notification click could not be handled: " + ex.Message);
+                Voidstrap.App.Logger?.WriteWarning("LinuxTray::OnNotificationAction", "The notification click could not be handled: " + ex.Message);
             }
         });
     }
@@ -905,7 +905,7 @@ public static class LinuxTray
         }
         catch (Exception ex)
         {
-            Voidstrap.App.Logger?.WriteLine("LinuxTray::Stop", "The tray connection could not be closed: " + ex.Message);
+            Voidstrap.App.Logger?.WriteWarning("LinuxTray::Stop", "The tray connection could not be closed: " + ex.Message);
         }
     }
 }

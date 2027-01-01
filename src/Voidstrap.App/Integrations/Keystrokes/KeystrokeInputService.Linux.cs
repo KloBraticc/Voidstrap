@@ -118,7 +118,7 @@ internal static partial class KeystrokeInputService
                 App.Logger.WriteLine(LOG_IDENT, "No keyboard can be read directly, trying X11 input");
                 if (RunX11Input(session))
                     return;
-                App.Logger.WriteLine(LOG_IDENT, "X11 input is not available, waiting for access to the input devices");
+                App.Logger.WriteWarning(LOG_IDENT, "X11 input is not available, waiting for access to the input devices");
             }
             ReadLinuxDevices(devices, session);
         }
@@ -205,7 +205,7 @@ internal static partial class KeystrokeInputService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The input devices could not be listed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The input devices could not be listed: " + ex.Message);
             return [];
         }
     }

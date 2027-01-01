@@ -53,7 +53,7 @@ internal sealed partial class NativeLogTail : IDisposable
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
-                App.Logger?.WriteLine("NativeLogTail", $"Native voidlog library is unavailable ({ex.GetType().Name}), reading the Roblox log in managed code");
+                App.Logger?.WriteWarning("NativeLogTail", $"Native voidlog library is unavailable ({ex.GetType().Name}), reading the Roblox log in managed code");
                 Volatile.Write(ref _state, StateMissing);
                 return false;
             }

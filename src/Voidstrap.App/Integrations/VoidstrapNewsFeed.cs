@@ -68,7 +68,7 @@ internal static class VoidstrapNewsFeed
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "News check failed: " + ex.GetType().Name);
+                    App.Logger.WriteWarning(LOG_IDENT, "News check failed: " + ex.GetType().Name);
                 }
                 await Task.Delay(CheckInterval, token).ConfigureAwait(false);
             }
@@ -103,7 +103,7 @@ internal static class VoidstrapNewsFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Raw file failed: " + ex.GetType().Name + ", using the GitHub API");
+            App.Logger.WriteWarning(LOG_IDENT, "Raw file failed: " + ex.GetType().Name + ", using the GitHub API");
         }
         using HttpRequestMessage apiRequest = new(HttpMethod.Get, ApiUrl);
         apiRequest.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github.raw+json"));
@@ -121,7 +121,7 @@ internal static class VoidstrapNewsFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Feed is not valid: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Feed is not valid: " + ex.GetType().Name);
             return null;
         }
     }
@@ -203,7 +203,7 @@ internal static class VoidstrapNewsFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Seen news list could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Seen news list could not be read: " + ex.GetType().Name);
         }
         return [];
     }
@@ -218,7 +218,7 @@ internal static class VoidstrapNewsFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Seen news list could not be saved: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Seen news list could not be saved: " + ex.GetType().Name);
         }
     }
 
@@ -257,7 +257,7 @@ internal static class VoidstrapNewsFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Cache read failed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Cache read failed: " + ex.GetType().Name);
             return null;
         }
         finally
@@ -279,7 +279,7 @@ internal static class VoidstrapNewsFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Cache write failed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Cache write failed: " + ex.GetType().Name);
         }
         finally
         {

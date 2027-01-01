@@ -51,7 +51,7 @@ internal sealed class AppSearch
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, read.Method.DeclaringType?.Name + " could not be read: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, read.Method.DeclaringType?.Name + " could not be read: " + ex.Message);
             }
         }
         return new AppSearch(entries);

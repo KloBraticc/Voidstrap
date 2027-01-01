@@ -26,7 +26,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Could not read the stored shader {entry}: {ex.Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Could not read the stored shader {entry}: {ex.Message}");
             }
             byte[] code = Build(source, entry, profile);
             string temporary = $"{path}.{Guid.NewGuid():N}";
@@ -39,7 +39,7 @@ namespace Voidstrap.Integrations.Overlays
             catch (Exception ex)
             {
                 if (!File.Exists(path))
-                    App.Logger.WriteLine(LOG_IDENT, $"Could not store the shader {entry}: {ex.Message}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Could not store the shader {entry}: {ex.Message}");
                 RemoveTemporary(temporary);
             }
             return code;
@@ -54,7 +54,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Could not remove {Path.GetFileName(path)}: {ex.Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Could not remove {Path.GetFileName(path)}: {ex.Message}");
             }
         }
 

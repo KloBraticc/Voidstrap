@@ -67,7 +67,7 @@ internal sealed class SessionSearchPanel : Window
         catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Recent games could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Recent games could not be loaded: " + ex.Message);
         }
         finally
         {

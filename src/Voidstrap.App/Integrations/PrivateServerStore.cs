@@ -209,7 +209,7 @@ internal static class PrivateServerStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Game pictures could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Game pictures could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -227,7 +227,7 @@ internal static class PrivateServerStore
         }
         catch (InvalidHTTPResponseException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Some game icons could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Some game icons could not be loaded: " + ex.Message);
         }
         Dictionary<long, string> icons = [];
         foreach (long id in games)
@@ -264,7 +264,7 @@ internal static class PrivateServerStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The saved private server list could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The saved private server list could not be read: " + ex.Message);
             return null;
         }
     }
@@ -281,7 +281,7 @@ internal static class PrivateServerStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The private server list could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The private server list could not be saved: " + ex.Message);
         }
     }
 }

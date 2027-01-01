@@ -126,7 +126,7 @@ namespace Voidstrap.Integrations
                 window = CreateWindow(0, "Message", null, 0, 0, 0, 0, 0, MessageOnly, 0, 0, 0);
                 if (window == 0 || !Register(InBackground, window))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Windows refused the mouse input registration, error " + Marshal.GetLastPInvokeError());
+                    App.Logger.WriteWarning(LOG_IDENT, "Windows refused the mouse input registration, error " + Marshal.GetLastPInvokeError());
                     return;
                 }
                 nint handle = stop.SafeWaitHandle.DangerousGetHandle();

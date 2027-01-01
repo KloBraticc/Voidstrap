@@ -104,7 +104,7 @@ public sealed class RobloxInstall : ManagedClient
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The latest version of " + Title + " could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The latest version of " + Title + " could not be checked: " + ex.Message);
             return false;
         }
     }
@@ -228,7 +228,7 @@ public sealed class RobloxInstall : ManagedClient
         if (result.ProblemCount > 0)
         {
             List<string> problems = [.. result.Missing.Select(path => "Missing: " + path), .. result.Damaged.Select(path => "Damaged: " + path)];
-            App.Logger.WriteLine(LOG_IDENT, $"{Title} has {problems.Count} problems: " + string.Join("; ", problems.Take(LoggedProblems)));
+            App.Logger.WriteWarning(LOG_IDENT, $"{Title} has {problems.Count} problems: " + string.Join("; ", problems.Take(LoggedProblems)));
             string listed = string.Join("\n", problems.Take(ListedProblems).Select(problem => "  " + problem));
             if (problems.Count > ListedProblems)
                 listed += $"\n  and {problems.Count - ListedProblems:N0} more";
@@ -363,7 +363,7 @@ public sealed class RobloxInstall : ManagedClient
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not move " + to + " back: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not move " + to + " back: " + ex.Message);
                 }
             }
             throw;
@@ -406,7 +406,7 @@ public sealed class RobloxInstall : ManagedClient
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Could not look for an existing {Title} install: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Could not look for an existing {Title} install: {ex.Message}");
             return false;
         }
     }
@@ -432,7 +432,7 @@ public sealed class RobloxInstall : ManagedClient
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The size of " + folder + " could not be measured fully: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The size of " + folder + " could not be measured fully: " + ex.Message);
         }
         return total;
     }

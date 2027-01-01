@@ -114,7 +114,7 @@ namespace Voidstrap.Integrations.Rojo
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogTag, "Update check failed: " + ex.Message);
+                App.Logger.WriteWarning(LogTag, "Update check failed: " + ex.Message);
             }
         }
 
@@ -376,7 +376,7 @@ namespace Voidstrap.Integrations.Rojo
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LogTag, "rojo serve could not start: " + ex.Message);
+                    App.Logger.WriteWarning(LogTag, "rojo serve could not start: " + ex.Message);
                     return false;
                 }
                 App.Logger.WriteLine(LogTag, "rojo serve started in " + workingDir);

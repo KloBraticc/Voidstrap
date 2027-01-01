@@ -64,7 +64,7 @@ namespace Voidstrap.Integrations.RiShade
                     }
                     catch (Exception) when (File.Exists(RuntimePath))
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "The ReShade runtime update could not be applied yet, the installed runtime stays in use");
+                        App.Logger.WriteWarning(LOG_IDENT, "The ReShade runtime update could not be applied yet, the installed runtime stays in use");
                     }
                 }
                 if (!ShadersInstalled)

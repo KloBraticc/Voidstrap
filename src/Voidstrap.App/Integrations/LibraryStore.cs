@@ -56,7 +56,7 @@ internal static class LibraryStore
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The removed favorites could not be saved: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The removed favorites could not be saved: " + ex.Message);
             }
         }
     }
@@ -72,7 +72,7 @@ internal static class LibraryStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The removed favorites could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The removed favorites could not be read: " + ex.Message);
         }
         return _hiddenFavorites = new HashSet<long>();
     }
@@ -93,7 +93,7 @@ internal static class LibraryStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The library pins could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The library pins could not be saved: " + ex.Message);
         }
     }
 
@@ -119,7 +119,7 @@ internal static class LibraryStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The library pins could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The library pins could not be read: " + ex.Message);
             return [];
         }
     }

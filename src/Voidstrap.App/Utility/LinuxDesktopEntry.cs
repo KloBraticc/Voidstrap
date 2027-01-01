@@ -68,7 +68,7 @@ internal static class LinuxDesktopEntry
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("LinuxDesktopEntry::EnsureInstalled", "Could not repair desktop shortcuts: " + ex.Message);
+                App.Logger?.WriteWarning("LinuxDesktopEntry::EnsureInstalled", "Could not repair desktop shortcuts: " + ex.Message);
             }
             return;
         }
@@ -224,7 +224,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::Install", "Could not create desktop entry: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::Install", "Could not create desktop entry: " + ex.Message);
         }
     }
 
@@ -259,7 +259,7 @@ internal static class LinuxDesktopEntry
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("LinuxDesktopEntry::RemoveSupersededEntries", "Could not remove " + name + ": " + ex.Message);
+                App.Logger?.WriteWarning("LinuxDesktopEntry::RemoveSupersededEntries", "Could not remove " + name + ": " + ex.Message);
             }
         }
 
@@ -282,7 +282,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "LinuxDesktopEntry::RemoveSupersededEntries",
                 "Could not remove the legacy desktop shortcut: " + ex.Message
             );
@@ -379,7 +379,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::ReadIconPng", "Could not read the application icon: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::ReadIconPng", "Could not read the application icon: " + ex.Message);
             return null;
         }
     }
@@ -418,7 +418,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::ReadSelectedIconPng", "Could not encode the selected icon: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::ReadSelectedIconPng", "Could not encode the selected icon: " + ex.Message);
             return null;
         }
     }
@@ -441,7 +441,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::ReadTrayIconPng", "Could not read the bundled icon: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::ReadTrayIconPng", "Could not read the bundled icon: " + ex.Message);
             return null;
         }
     }
@@ -516,7 +516,7 @@ internal static class LinuxDesktopEntry
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine("LinuxDesktopEntry::RefreshIcon", "Could not refresh the desktop icon: " + ex.Message);
+                    App.Logger?.WriteWarning("LinuxDesktopEntry::RefreshIcon", "Could not refresh the desktop icon: " + ex.Message);
                 }
             }
         );
@@ -559,7 +559,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::CreateShortcut", "Could not write " + filePath + ": " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::CreateShortcut", "Could not write " + filePath + ": " + ex.Message);
             return false;
         }
     }
@@ -593,7 +593,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::RemoveIfStorePath", "The stale desktop entry could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::RemoveIfStorePath", "The stale desktop entry could not be removed: " + ex.Message);
         }
         return true;
     }
@@ -642,7 +642,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::EnsureLauncher", "Could not refresh the stable launcher: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::EnsureLauncher", "Could not refresh the stable launcher: " + ex.Message);
             return executablePath;
         }
     }
@@ -845,7 +845,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::ResolveEntryCommand", "The launcher fallback could not be written: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::ResolveEntryCommand", "The launcher fallback could not be written: " + ex.Message);
             return executablePath;
         }
     }
@@ -946,7 +946,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::Remove", "Could not remove desktop entry: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::Remove", "Could not remove desktop entry: " + ex.Message);
         }
     }
 
@@ -991,7 +991,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::WriteDesktopShortcut", "Could not create desktop shortcut: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::WriteDesktopShortcut", "Could not create desktop shortcut: " + ex.Message);
         }
     }
 
@@ -1018,7 +1018,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::RemoveDesktopShortcuts", "Could not remove the desktop shortcut: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::RemoveDesktopShortcuts", "Could not remove the desktop shortcut: " + ex.Message);
         }
     }
 
@@ -1057,7 +1057,7 @@ internal static class LinuxDesktopEntry
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::WriteIcon", "Could not write icon: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxDesktopEntry::WriteIcon", "Could not write icon: " + ex.Message);
         }
         finally
         {
@@ -1100,7 +1100,7 @@ internal static class LinuxDesktopEntry
         catch { }
         if (Environment.GetEnvironmentVariable("VOIDSTRAP_KEEP_LINK_HANDLERS") == "1")
         {
-            App.Logger?.WriteLine("LinuxDesktopEntry::Refresh", "The current Roblox link handler is kept because VOIDSTRAP_KEEP_LINK_HANDLERS is set");
+            App.Logger?.WriteLine("LinuxDesktopEntry::RegisterSchemeHandlers", "The current Roblox link handler is kept because VOIDSTRAP_KEEP_LINK_HANDLERS is set");
             return;
         }
         Dictionary<string, string> defaults = ReadDefaultApplications(Path.Combine(configDirectory, "mimeapps.list"));

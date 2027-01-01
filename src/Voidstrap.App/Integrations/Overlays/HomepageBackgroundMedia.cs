@@ -94,7 +94,7 @@ internal sealed class HomepageBackgroundMedia : IDisposable
         catch (Exception ex) when (!Volatile.Read(ref _disposed))
         {
             _failure = ex.Message;
-            App.Logger.WriteLine(LOG_IDENT, "The background media could not be shown: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The background media could not be shown: " + ex.Message);
         }
         catch { }
         finally

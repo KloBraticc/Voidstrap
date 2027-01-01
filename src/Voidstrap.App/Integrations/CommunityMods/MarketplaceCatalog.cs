@@ -123,7 +123,7 @@ public static class MarketplaceCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The marketplace entry could not be found: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The marketplace entry could not be found: " + ex.Message);
             return null;
         }
     }
@@ -214,7 +214,7 @@ public static class MarketplaceCatalog
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The staging folder could not be removed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The staging folder could not be removed: " + ex.Message);
             }
         }
     }
@@ -278,7 +278,7 @@ public static class MarketplaceCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The published hashes could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The published hashes could not be read: " + ex.Message);
             return null;
         }
         finally

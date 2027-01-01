@@ -147,7 +147,7 @@ public partial class AppearancePage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AppearancePage::ChooseSidebarImage", "Could not save the sidebar image: " + ex.Message);
+            App.Logger?.WriteWarning("AppearancePage::ChooseSidebarImage", "Could not save the sidebar image: " + ex.Message);
             ShowSidebarImageError("The selected image could not be saved. Choose another image and try again.");
         }
     }

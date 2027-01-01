@@ -53,7 +53,7 @@ internal static class RobloxWindowIcons
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("RobloxWindowIcons", "The custom game icon could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxWindowIcons", "The custom game icon could not be read: " + ex.Message);
             return null;
         }
     }

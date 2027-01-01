@@ -48,11 +48,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 Moves* moves = StartListening();
                 if (moves != null)
                     return new MouseHook(moves);
-                App.Logger.WriteLine(LOG_IDENT, "Windows refused to pass on every mouse movement");
+                App.Logger.WriteWarning(LOG_IDENT, "Windows refused to pass on every mouse movement");
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The native mouse listener is missing: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The native mouse listener is missing: " + ex.Message);
             }
             return null;
         }

@@ -14,7 +14,7 @@ public static partial class RobloxServers
         RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync(VipServersEndpoint + serverId, cookie, token).ConfigureAwait(false);
         if (!response.Succeeded || string.IsNullOrEmpty(response.Body))
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Loading private server {serverId} answered {response.StatusCode}: {ReadApiError(response.Body)}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Loading private server {serverId} answered {response.StatusCode}: {ReadApiError(response.Body)}");
             return null;
         }
         return ReadSettings(response.Body);
@@ -57,7 +57,7 @@ public static partial class RobloxServers
         if (response.Succeeded)
             return string.Empty;
         string error = ReadApiError(response.Body);
-        App.Logger.WriteLine(LOG_IDENT, $"Shutting down private server {serverId} answered {response.StatusCode}: {error}");
+        App.Logger.WriteWarning(LOG_IDENT, $"Shutting down private server {serverId} answered {response.StatusCode}: {error}");
         return error.Length > 0 ? error : Strings.PrivateServers_ChangeFailed;
     }
 
@@ -104,7 +104,7 @@ public static partial class RobloxServers
         if (response.Succeeded)
             return (true, response.Body, string.Empty);
         string error = ReadApiError(response.Body);
-        App.Logger.WriteLine(LOG_IDENT, $"Changing private server {serverId}{path} answered {response.StatusCode}: {error}");
+        App.Logger.WriteWarning(LOG_IDENT, $"Changing private server {serverId}{path} answered {response.StatusCode}: {error}");
         return (false, null, error);
     }
 
@@ -155,7 +155,7 @@ public static partial class RobloxServers
         }
         catch (JsonException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The private server settings could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The private server settings could not be read: " + ex.Message);
             return null;
         }
     }

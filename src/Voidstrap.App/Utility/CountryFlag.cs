@@ -185,7 +185,7 @@ internal static class CountryFlag
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("CountryFlag::GetImage", "Could not load the flag for " + iso + ": " + ex.Message);
+                App.Logger.WriteWarning("CountryFlag::GetImage", "Could not load the flag for " + iso + ": " + ex.Message);
                 return null;
             }
             finally
@@ -217,7 +217,7 @@ internal static class CountryFlag
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("CountryFlag::Decode", "Could not decode " + path + ": " + ex.Message);
+            App.Logger.WriteWarning("CountryFlag::Decode", "Could not decode " + path + ": " + ex.Message);
             try
             {
                 File.Delete(path);

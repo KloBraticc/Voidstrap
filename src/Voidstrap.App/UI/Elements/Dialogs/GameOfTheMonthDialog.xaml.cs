@@ -248,7 +248,7 @@ public partial class GameOfTheMonthDialog : UserControl
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Game search failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Game search failed: " + ex.Message);
             if (!token.IsCancellationRequested && matches.Count == 0)
                 ShowEmpty(Strings.Ui_Main_PaletteGamesFailed);
         }

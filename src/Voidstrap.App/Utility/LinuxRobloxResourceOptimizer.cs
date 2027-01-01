@@ -86,7 +86,7 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The Linux resource optimizer stopped: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The Linux resource optimizer stopped: " + ex.Message);
         }
         finally
         {
@@ -111,7 +111,7 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
                     if (LinuxSoberResources.TrySetBestEffortIoPriority(directPids, 0))
                     {
                         _ioPriorityApplied = true;
-                        App.Logger.WriteLine(LogIdent, "Raised Mocktail I/O priority to best effort class 0");
+                        App.Logger.WriteLine(LogIdent, "Raised Mocktail I/O priority to best effort level 0");
                     }
                 }
                 return;
@@ -181,7 +181,7 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
             else if (_lastFailure != error)
             {
                 _lastFailure = error;
-                App.Logger.WriteLine(LogIdent, "Roblox resource controls could not be applied: " + error);
+                App.Logger.WriteWarning(LogIdent, "Roblox resource controls could not be applied: " + error);
             }
         }
         IReadOnlyList<int> scopePids = LinuxSoberResources.GetProcessIds(scope);
@@ -190,7 +190,7 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
             if (LinuxSoberResources.TrySetBestEffortIoPriority(scopePids, 0))
             {
                 _ioPriorityApplied = true;
-                App.Logger.WriteLine(LogIdent, "Raised Mocktail I/O priority to best effort class 0");
+                App.Logger.WriteLine(LogIdent, "Raised Mocktail I/O priority to best effort level 0");
             }
         }
         ApplyCpuLimitForProcesses(settings, scopePids);
@@ -292,7 +292,7 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
         }
         if (assignments.Count > 0 && !LinuxSoberResources.TrySetProperties(scope, assignments, out string error))
         {
-            App.Logger.WriteLine(LogIdent, "Roblox resource controls could not be restored: " + error);
+            App.Logger.WriteWarning(LogIdent, "Roblox resource controls could not be restored: " + error);
         }
         if (_appliedCpus != null)
         {

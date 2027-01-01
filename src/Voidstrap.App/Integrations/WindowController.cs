@@ -269,7 +269,7 @@ public sealed partial class WindowController : IDisposable
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The window control permission files could not be updated: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The window control permission files could not be updated: " + ex.Message);
             }
             try
             {
@@ -311,7 +311,7 @@ public sealed partial class WindowController : IDisposable
         if (_worker.Join(CloseWait))
             _signal.Dispose();
         else
-            App.Logger.WriteLine(LOG_IDENT, "Roblox is not responding, the window is restored once it answers");
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox is not responding, the window is restored once it answers");
         GC.SuppressFinalize(this);
     }
 }

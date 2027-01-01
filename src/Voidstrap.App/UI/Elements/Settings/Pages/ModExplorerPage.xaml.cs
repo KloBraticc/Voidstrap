@@ -111,7 +111,7 @@ public partial class ModExplorerPage : UiPage
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModExplorerPage::ShowPreviewAsync", "The preview could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("ModExplorerPage::ShowPreviewAsync", "The preview could not be loaded: " + ex.Message);
             Preview.ShowInfo(Strings.Ui_CouldNotLoadPreview);
         }
     }

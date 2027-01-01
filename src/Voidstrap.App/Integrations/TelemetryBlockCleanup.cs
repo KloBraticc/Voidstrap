@@ -55,7 +55,7 @@ public static class TelemetryBlockCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not remove the legacy telemetry block entries: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not remove the legacy telemetry block entries: " + ex.Message);
             return false;
         }
     }
@@ -93,7 +93,7 @@ public static class TelemetryBlockCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The legacy telemetry block could not be cleared: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The legacy telemetry block could not be cleared: " + ex.Message);
             return false;
         }
         finally
@@ -111,7 +111,8 @@ public static class TelemetryBlockCleanup
         }
         App.Logger?.WriteLine(LOG_IDENT, "A telemetry block from an older version is present, restoring the hosts file");
         bool removed = RemoveAsync(CancellationToken.None).ConfigureAwait(false).GetAwaiter().GetResult();
-        App.Logger?.WriteLine(
+        App.Logger?.Write(
+            removed ? LogSeverity.Info : LogSeverity.Warning,
             LOG_IDENT,
             removed
                 ? "Restored Roblox telemetry in the hosts file"
@@ -128,11 +129,12 @@ public static class TelemetryBlockCleanup
             : await Voidstrap.Platform.Linux.LinuxHostsBlock.WriteAsync(Marker, [], cancellationToken).ConfigureAwait(false);
         if (!result.Succeeded)
         {
-            App.Logger?.WriteLine(LOG_IDENT, result.Failure?.Message ?? "The hosts file could not be changed");
+            App.Logger?.WriteWarning(LOG_IDENT, result.Failure?.Message ?? "The hosts file could not be changed");
             return false;
         }
         bool removed = !IsApplied();
-        App.Logger?.WriteLine(
+        App.Logger?.Write(
+            removed ? LogSeverity.Info : LogSeverity.Warning,
             LOG_IDENT,
             removed ? "Removed the legacy telemetry block entries" : "The legacy telemetry block entries are still present"
         );
@@ -172,7 +174,7 @@ public static class TelemetryBlockCleanup
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Elevation was declined, the telemetry block stays until a later start");
+            App.Logger?.WriteWarning(LOG_IDENT, "Elevation was declined, the telemetry block stays until a later start");
             return false;
         }
         catch (OperationCanceledException)
@@ -181,7 +183,7 @@ public static class TelemetryBlockCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The elevated cleanup failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The elevated cleanup failed: " + ex.Message);
             return false;
         }
         return !IsApplied();

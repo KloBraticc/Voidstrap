@@ -432,7 +432,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The saved generator settings could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The saved generator settings could not be read: " + ex.Message);
             return null;
         }
     }
@@ -488,7 +488,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The generated mod could not be refreshed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The generated mod could not be refreshed: " + ex.Message);
         }
         finally
         {
@@ -529,7 +529,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The preview could not be rendered: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The preview could not be rendered: " + ex.Message);
             return null;
         }
     }
@@ -573,7 +573,7 @@ public static partial class ModGenerator
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The icon font preview is unavailable: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The icon font preview is unavailable: " + ex.Message);
             }
             try
             {
@@ -582,7 +582,7 @@ public static partial class ModGenerator
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The named icon preview is unavailable: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The named icon preview is unavailable: " + ex.Message);
             }
             if (source.Canvas == null)
             {
@@ -735,7 +735,7 @@ public static partial class ModGenerator
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Icons in " + group.Key + " could not be read: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Icons in " + group.Key + " could not be read: " + ex.Message);
                 continue;
             }
             foreach (KeyValuePair<string, (string Sheet, IconRect Icon, int Rank)> pair in group)
@@ -783,7 +783,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The saved themes could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The saved themes could not be listed: " + ex.Message);
             return [];
         }
     }
@@ -827,7 +827,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The saved theme could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The saved theme could not be read: " + ex.Message);
             return null;
         }
     }
@@ -982,7 +982,7 @@ public static partial class ModGenerator
                 catch (Exception ex)
                 {
                     Interlocked.Increment(ref tally.Skipped);
-                    App.Logger?.WriteLine(LogIdent, "Skipped " + target.Relative + ": " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "Skipped " + target.Relative + ": " + ex.Message);
                 }
                 int count = Interlocked.Increment(ref done);
                 progress?.Report(
@@ -1011,7 +1011,7 @@ public static partial class ModGenerator
                 catch (Exception ex)
                 {
                     tally.Skipped++;
-                    App.Logger?.WriteLine(LogIdent, "The icon font " + font + " could not be recoloured: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The icon font " + font + " could not be recoloured: " + ex.Message);
                 }
             }
         }
@@ -1201,7 +1201,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The installed Roblox versions could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The installed Roblox versions could not be listed: " + ex.Message);
         }
         return (folder, guid);
     }
@@ -1270,7 +1270,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LogIdent, "The original of " + relative + " could not be read from the Roblox package: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The original of " + relative + " could not be read from the Roblox package: " + ex.Message);
             return null;
         }
         finally
@@ -1300,7 +1300,7 @@ public static partial class ModGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Old original sprite sheets could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Old original sprite sheets could not be removed: " + ex.Message);
         }
     }
 
@@ -1348,7 +1348,7 @@ public static partial class ModGenerator
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The swapped icon for " + name + " could not be stored: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The swapped icon for " + name + " could not be stored: " + ex.Message);
             }
         }
         if (Directory.Exists(folder))
@@ -1385,7 +1385,7 @@ public static partial class ModGenerator
             catch (FileNotFoundException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The logo could not be written to " + relative + ": " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The logo could not be written to " + relative + ": " + ex.Message);
             }
         }
     }
@@ -1485,7 +1485,7 @@ public static partial class ModGenerator
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The swapped icon for " + name + " could not be read: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The swapped icon for " + name + " could not be read: " + ex.Message);
             }
         }
         return painter;

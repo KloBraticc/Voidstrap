@@ -429,7 +429,7 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ServerInformationViewModel", "Server uptime could not be refreshed: " + ex.Message);
+            App.Logger.WriteWarning("ServerInformationViewModel", "Server uptime could not be refreshed: " + ex.Message);
         }
         finally
         {
@@ -632,7 +632,7 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ServerInformationViewModel::RefreshPlayerCount", "The player count could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("ServerInformationViewModel::RefreshPlayerCount", "The player count could not be shown: " + ex.Message);
             PlayerCount = Strings.ServerInfo_PlayerCount_Unknown;
             PlayerCountHint = string.Empty;
         }
@@ -746,7 +746,7 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ServerInformationViewModel", "Friends in this server could not be refreshed: " + ex.Message);
+            App.Logger.WriteWarning("ServerInformationViewModel", "Friends in this server could not be refreshed: " + ex.Message);
             if (_friends.Count == 0)
             {
                 FriendsStatus = "Roblox did not answer, checking again shortly.";

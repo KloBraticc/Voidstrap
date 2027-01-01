@@ -320,7 +320,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("RobloxWindowTracker::Discover", "Error: " + ex.Message);
+                App.Logger?.WriteWarning("RobloxWindowTracker::Discover", "The Roblox window could not be searched for: " + ex.Message);
             }
             try
             {
@@ -408,7 +408,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("RobloxWindowTracker::OnLocationEvent", "Error: " + ex.Message);
+                App.Logger?.WriteWarning("RobloxWindowTracker::OnLocationEvent", "A window move could not be handled: " + ex.Message);
             }
         }
 
@@ -421,7 +421,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("RobloxWindowTracker::OnForegroundEvent", "Error: " + ex.Message);
+                App.Logger?.WriteWarning("RobloxWindowTracker::OnForegroundEvent", "A foreground change could not be handled: " + ex.Message);
             }
         }
 
@@ -496,7 +496,7 @@ namespace Voidstrap.Integrations.Overlays
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine("RobloxWindowTracker::Publish", "Error: " + ex.Message);
+                    App.Logger?.WriteWarning("RobloxWindowTracker::Publish", "An overlay could not follow the Roblox window: " + ex.Message);
                 }
             }
         }
@@ -1477,7 +1477,7 @@ namespace Voidstrap.Integrations.Overlays
             if (_linuxRetryAttempts > MaxLinuxRetries)
             {
                 StopLinuxRetry();
-                App.Logger?.WriteLine("RobloxOverlayAnchor", "The overlay surface never became addressable for " + _window.Title);
+                App.Logger?.WriteWarning("RobloxOverlayAnchor", "The overlay surface never became addressable for " + _window.Title);
                 return;
             }
 

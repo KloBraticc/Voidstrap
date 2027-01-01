@@ -58,7 +58,7 @@ internal static class DiskImageCache
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("DiskImageCache", "An image could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning("DiskImageCache", "An image could not be saved: " + ex.Message);
         }
         finally
         {

@@ -216,7 +216,7 @@ public static class PluginCursor
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("PluginCursor::InvokeSafely", ex.Message);
+            App.Logger.WriteWarning("PluginCursor::InvokeSafely", ex.Message);
         }
     }
 
@@ -260,7 +260,7 @@ public static class PluginCursor
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("PluginCursor::PumpMovesAsync", ex.Message);
+                    App.Logger.WriteWarning("PluginCursor::PumpMovesAsync", ex.Message);
                 }
             }
             Interlocked.Exchange(ref _moveInFlight, 0);

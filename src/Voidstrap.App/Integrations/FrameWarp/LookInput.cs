@@ -248,7 +248,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _restarts++;
             _restartedMs = nowMs;
             StartHook();
-            App.Logger.WriteLine(LOG_IDENT, "Windows stopped passing on the mouse movements, " + (_hook != null ? "listening again" : "using the usual mouse reports"));
+            App.Logger.WriteWarning(LOG_IDENT, "Windows stopped passing on the mouse movements, " + (_hook != null ? "listening again" : "using the usual mouse reports"));
         }
 
         private void StartHook()

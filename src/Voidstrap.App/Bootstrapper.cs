@@ -222,7 +222,7 @@ public partial class Bootstrapper
 
     private string? GetMissingCriticalFile()
     {
-        const string LOG_IDENT = "Bootstrapper::MustUpgrade";
+        const string LOG_IDENT = "Bootstrapper::GetMissingCriticalFile";
 
         IReadOnlyList<string> required = AppData.State.CriticalFiles ?? AppData.CandidateCriticalFiles;
         if (required.Count == 0)
@@ -238,7 +238,7 @@ public partial class Bootstrapper
             }
             if (!File.Exists(Path.Combine(directory, name)))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Critical file is missing, a repair is required: " + name);
+                App.Logger.WriteWarning(LOG_IDENT, "Critical file is missing, a repair is required: " + name);
                 return name;
             }
         }
@@ -676,7 +676,7 @@ public partial class Bootstrapper
         }
         if (mutexExists)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Voidstrap-Bootstrapper mutex exists, waiting...");
+            App.Logger.WriteLine(LOG_IDENT, "Another Voidstrap bootstrapper is running, waiting for it to finish");
             SetStatus(Strings.Bootstrapper_Status_WaitingOtherInstances);
         }
         await using AsyncMutex mutex = new(initiallyOwned: false, "Voidstrap-Bootstrapper");
@@ -689,7 +689,7 @@ public partial class Bootstrapper
         }
         if (!string.IsNullOrEmpty(AppData.State.VersionGuid) && !IsValidVersionGuid(AppData.State.VersionGuid))
         {
-            App.Logger.WriteLine(LOG_IDENT, "Ignoring an invalid installed version identifier");
+            App.Logger.WriteWarning(LOG_IDENT, "Ignoring an invalid installed version identifier");
             AppData.State.VersionGuid = string.Empty;
             App.State.Save();
         }
@@ -698,7 +698,7 @@ public partial class Bootstrapper
         {
             if (MustUpgrade)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     "The Roblox connectivity probe failed but Roblox is not installed, trying the install anyway"
                 );
@@ -836,7 +836,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The launch lock could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The launch lock could not be checked: " + ex.Message);
             return false;
         }
     }
@@ -922,16 +922,16 @@ public partial class Bootstrapper
         {
             if (await GithubUpdater.DownloadAndInstallUpdate(tag))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Update installed restarting Voidstrap...");
+                App.Logger.WriteLine(LOG_IDENT, "Update installed, restarting Voidstrap");
                 _cancelTokenSource.Cancel();
                 App.RestartApplication(App.LaunchSettings.Args);
                 return true;
             }
-            App.Logger.WriteLine(LOG_IDENT, "Update failed continuing without updating.");
+            App.Logger.WriteWarning(LOG_IDENT, "The update failed, continuing with the installed version");
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The launcher update could not be installed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The launcher update could not be installed: " + ex.Message);
         }
         _launcherUpdateSearch = Task.FromResult<string?>(null);
         App.State.Prop.FoundLauncherUpdateTag = null;
@@ -955,7 +955,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The next launch looks for updates again: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The next launch looks for updates again: " + ex.Message);
         }
     }
 
@@ -1042,7 +1042,7 @@ public partial class Bootstrapper
                 catch (Exception error)
                 {
                     lastError = UnwrapException(error);
-                    App.Logger.WriteLine(LOG_IDENT, $"Deploy info attempt {attempt} failed: {lastError?.Message}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Deploy info attempt {attempt} failed: {lastError?.Message}");
                     if (deadline.IsCancellationRequested || !IsRetryableConnectionError(lastError) || attempt == ConnectAttempts)
                     {
                         break;
@@ -1211,8 +1211,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not fully clean up installation!");
-            App.Logger.WriteException(LOG_IDENT, ex);
+            App.Logger.WriteException(LOG_IDENT, "Could not fully clean up installation", ex);
         }
         CompleteCancellation();
     }
@@ -1290,7 +1289,7 @@ public partial class Bootstrapper
                 if (!manifestResp.IsSuccessStatusCode)
                 {
                     Deployment.ReportMirrorFailure(manifestUrl, $"manifest HTTP {(int)manifestResp.StatusCode}");
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         $"Manifest HTTP {(int)manifestResp.StatusCode} ({manifestResp.StatusCode}) from this mirror, trying next."
                     );
@@ -1301,7 +1300,7 @@ public partial class Bootstrapper
                 if (string.IsNullOrWhiteSpace(body) || body.TrimStart().StartsWith('<'))
                 {
                     Deployment.ReportMirrorFailure(manifestUrl, "manifest returned HTML or empty content");
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         "Manifest returned HTML or empty content, trying next mirror."
                     );
@@ -1316,7 +1315,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex2) when (ex2 is HttpRequestException or IOException or TaskCanceledException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Manifest fetch failed: " + ex2.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Manifest fetch failed: " + ex2.Message);
             }
         }
         if (manifestBody == null)
@@ -1370,7 +1369,7 @@ public partial class Bootstrapper
             OperationResult installed = await install;
             if (!installed.Succeeded)
             {
-                App.Logger.WriteLine(logIdent, installed.Failure?.Message ?? "Sober could not be installed");
+                App.Logger.WriteWarning(logIdent, installed.Failure?.Message ?? "Sober could not be installed");
                 return installation with
                 {
                     Capability = installation.Capability with { Reason = installed.Failure?.Message ?? "Sober could not be installed" },
@@ -1387,7 +1386,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Sober could not be installed: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Sober could not be installed: " + ex.Message);
             return installation with
             {
                 Capability = installation.Capability with { Reason = "Sober could not be installed: " + ex.Message },
@@ -1416,7 +1415,7 @@ public partial class Bootstrapper
             OperationResult installed = await new LinuxVinegarInstaller(host.Processes).InstallAsync(cancellationToken);
             if (!installed.Succeeded)
             {
-                App.Logger.WriteLine(logIdent, installed.Failure?.Message ?? "Vinegar could not be installed");
+                App.Logger.WriteWarning(logIdent, installed.Failure?.Message ?? "Vinegar could not be installed");
                 return installation;
             }
 
@@ -1430,7 +1429,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Vinegar could not be installed: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Vinegar could not be installed: " + ex.Message);
             return installation;
         }
     }
@@ -1456,7 +1455,7 @@ public partial class Bootstrapper
             if (!result.Succeeded)
             {
                 string failure = result.Failure?.Message ?? "Mocktail could not be prepared";
-                App.Logger.WriteLine(logIdent, failure);
+                App.Logger.WriteWarning(logIdent, failure);
                 RuntimeInstallation remaining = await provider.FindInstallationAsync(cancellationToken);
                 return remaining.Capability.IsAvailable
                     ? remaining
@@ -1489,7 +1488,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Mocktail could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Mocktail could not be prepared: " + ex.Message);
             if (installation.Capability.IsAvailable)
             {
                 return installation;
@@ -1598,14 +1597,14 @@ public partial class Bootstrapper
                 if (!prepared.Succeeded)
                 {
                     string message = prepared.Failure?.Message ?? "Linux runtime preparation failed.";
-                    App.Logger.WriteLine(LOG_IDENT, message);
+                    App.Logger.WriteWarning(LOG_IDENT, message);
                     Frontend.ShowMessageBox(message, MessageBoxImage.Hand);
                     return false;
                 }
 
                 if (configuration.SkippedAssets.Count > 0)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         configuration.SkippedAssets.Count
                             + " mod files were not applied: "
@@ -1614,7 +1613,7 @@ public partial class Bootstrapper
                 }
                 if (configuration.ConflictingAssets.Count > 0)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         configuration.ConflictingAssets.Count
                             + " mod files were skipped because an overlay path already exists: "
@@ -1649,14 +1648,14 @@ public partial class Bootstrapper
                 return true;
             }
 
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 result.Failure?.Message ?? "No Roblox runtime is available on this platform"
             );
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Launch failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Launch failed: " + ex.Message);
         }
         return false;
     }
@@ -1690,7 +1689,7 @@ public partial class Bootstrapper
 
     private static void TrySuppressKnownBlockedFastFlags(string clientSettingsPath, string blockedFlagsPath)
     {
-        const string LOG_IDENT = "Bootstrapper::WaitForLogFile";
+        const string LOG_IDENT = "Bootstrapper::TrySuppressKnownBlockedFastFlags";
 
         try
         {
@@ -1704,7 +1703,7 @@ public partial class Bootstrapper
                 {
                     Filesystem.AssertReadOnly(clientSettingsPath);
                     File.Delete(clientSettingsPath);
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         "Skipped an unchanged FastFlag file that previously prevented Roblox from starting"
                     );
@@ -1718,11 +1717,11 @@ public partial class Bootstrapper
             File.WriteAllText(blockedFlagsPath, currentHash);
             Filesystem.AssertReadOnly(clientSettingsPath);
             File.Delete(clientSettingsPath);
-            App.Logger.WriteLine(LOG_IDENT, "Skipped an invalid FastFlag file: " + reason);
+            App.Logger.WriteWarning(LOG_IDENT, "Skipped an invalid FastFlag file: " + reason);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not check the blocked FastFlag record: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not check the blocked FastFlag record: " + ex.Message);
         }
     }
 
@@ -1819,7 +1818,7 @@ public partial class Bootstrapper
 
     private static string? FindNewLogFile(string logDirectory, HashSet<string> existingLogs, DateTime launchStartedUtc)
     {
-        const string LOG_IDENT = "Bootstrapper::WaitForLogFile";
+        const string LOG_IDENT = "Bootstrapper::FindNewLogFile";
 
         try
         {
@@ -1833,7 +1832,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Log enumeration failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Log enumeration failed: " + ex.Message);
             return null;
         }
     }
@@ -1885,7 +1884,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Failed to launch Fleasion: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Failed to launch Fleasion: " + ex.Message);
         }
     }
 
@@ -1905,7 +1904,7 @@ public partial class Bootstrapper
         {
             if (string.IsNullOrWhiteSpace(integration.Location) || !File.Exists(integration.Location))
             {
-                App.Logger.WriteLine(logIdent, "Integration missing: " + integration.Name);
+                App.Logger.WriteWarning(logIdent, "Integration missing: " + integration.Name);
                 continue;
             }
             if (RobloxPlayerGuard.RefuseIntegration(integration))
@@ -1951,7 +1950,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(logIdent, "Failed to launch '" + integration.Name + "': " + ex.Message);
+                App.Logger.WriteWarning(logIdent, "Failed to launch '" + integration.Name + "': " + ex.Message);
             }
         }
     }
@@ -2023,7 +2022,7 @@ public partial class Bootstrapper
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Session watch failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Session watch failed: " + ex.Message);
         }
         finally
         {
@@ -2127,13 +2126,13 @@ public partial class Bootstrapper
             using Process? watcherProcess = Process.Start(watcherStartInfo);
             if (watcherProcess == null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Watcher process did not start");
+                App.Logger.WriteWarning(LOG_IDENT, "Watcher process did not start");
             }
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Watcher process start failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Watcher process start failed: " + ex.Message);
         }
         return Task.CompletedTask;
     }
@@ -2170,7 +2169,7 @@ public partial class Bootstrapper
         );
         if (registryKey.GetValue(text) is string value)
         {
-            App.Logger.WriteLine("MigrateCompat", text + " -> " + text2);
+            App.Logger.WriteLine("Bootstrapper::MigrateCompatibilityFlags", "Moved the compatibility flags from " + text + " to " + text2);
             registryKey.SetValueSafe(text2, value);
             registryKey.DeleteValueSafe(text);
         }
@@ -2204,7 +2203,7 @@ public partial class Bootstrapper
                         process.Kill(entireProcessTree: true);
                     }
                     if (!await RobloxProcesses.WaitForExitAsync(process, TimeSpan.FromSeconds(8), ct).ConfigureAwait(false))
-                        App.Logger.WriteLine(LOG_IDENT, $"Process {process.Id} did not close in time");
+                        App.Logger.WriteWarning(LOG_IDENT, $"Process {process.Id} did not close in time");
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
@@ -2212,7 +2211,7 @@ public partial class Bootstrapper
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"Could not stop process {process.Id}: {ex.Message}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Could not stop process {process.Id}: {ex.Message}");
                 }
                 finally
                 {
@@ -2266,17 +2265,17 @@ public partial class Bootstrapper
             {
                 if (customRoot && !IsOwnedVersionDirectory(text))
                 {
-                    App.Logger.WriteLine("CleanupVersionsFolder", "Skipped unmanaged version directory: " + text);
+                    App.Logger.WriteLine("Bootstrapper::CleanupVersionsFolder", "Skipped unmanaged version directory: " + text);
                     continue;
                 }
                 try
                 {
                     Directory.Delete(text, recursive: true);
-                    App.Logger.WriteLine("CleanupVersionsFolder", "Deleted: " + text);
+                    App.Logger.WriteLine("Bootstrapper::CleanupVersionsFolder", "Deleted an old version: " + text);
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("CleanupVersionsFolder", "Failed to delete " + text + ": " + ex.Message);
+                    App.Logger.WriteWarning("Bootstrapper::CleanupVersionsFolder", "Failed to delete " + text + ": " + ex.Message);
                 }
             }
         }
@@ -2328,7 +2327,7 @@ public partial class Bootstrapper
                 int num = baseDelayMs * (1 << attempt - 1);
                 int num2 = (int)((double)num * (0.15 * (Random.Shared.NextDouble() * 2.0 - 1.0)));
                 num = Math.Clamp(num + num2, 250, 10000);
-                App.Logger.WriteLine(context, $"Transient error ({attempt}/{maxAttempts}): {ex.Message}. Retrying in {num}ms...");
+                App.Logger.WriteWarning(context, $"Transient error ({attempt}/{maxAttempts}): {ex.Message}. Retrying in {num}ms...");
                 await Task.Delay(num, ct).ConfigureAwait(continueOnCapturedContext: false);
             }
         }

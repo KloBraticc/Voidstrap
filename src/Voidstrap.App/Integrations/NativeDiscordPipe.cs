@@ -60,7 +60,7 @@ internal sealed partial class NativeDiscordPipe : INamedPipeClient
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
-                App.Logger?.WriteLine("NativeDiscordPipe", $"Native voidrpc library is unavailable ({ex.GetType().Name}), using the managed Discord connection");
+                App.Logger?.WriteWarning("NativeDiscordPipe", $"Native voidrpc library is unavailable ({ex.GetType().Name}), using the managed Discord connection");
                 Volatile.Write(ref _state, StateMissing);
                 return false;
             }

@@ -115,7 +115,7 @@ public static partial class RobloxServers
                     .ConfigureAwait(false);
                 if (!response.IsSuccessStatusCode)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"Headshots answered {(int)response.StatusCode} {response.StatusCode}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Headshots answered {(int)response.StatusCode} {response.StatusCode}");
                     continue;
                 }
                 using JsonDocument document = JsonDocument.Parse(
@@ -150,7 +150,7 @@ public static partial class RobloxServers
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Headshots could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Headshots could not be loaded: " + ex.Message);
             }
         }
         return found;
@@ -186,7 +186,7 @@ public static partial class RobloxServers
                     return (PrivateServersStatus.NotSignedIn, servers);
                 if (!response.IsSuccessStatusCode)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"Private servers answered {(int)response.StatusCode} {response.StatusCode}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Private servers answered {(int)response.StatusCode} {response.StatusCode}");
                     return (servers.Count > 0 ? PrivateServersStatus.Ready : PrivateServersStatus.Unavailable, servers);
                 }
                 using JsonDocument document = JsonDocument.Parse(
@@ -213,7 +213,7 @@ public static partial class RobloxServers
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Private servers could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Private servers could not be loaded: " + ex.Message);
             return (servers.Count > 0 ? PrivateServersStatus.Ready : PrivateServersStatus.Unavailable, servers);
         }
     }
@@ -262,7 +262,7 @@ public static partial class RobloxServers
                     return (PrivateServersStatus.NotSignedIn, servers);
                 if (!response.IsSuccessStatusCode)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         $"Account private servers ({tab}) answered {(int)response.StatusCode} {response.StatusCode}"
                     );
@@ -327,7 +327,7 @@ public static partial class RobloxServers
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Account private servers ({tab}) could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, $"Account private servers ({tab}) could not be loaded: " + ex.Message);
             return (PrivateServersStatus.Unavailable, servers);
         }
     }
@@ -364,7 +364,7 @@ public static partial class RobloxServers
                 }
                 if (!response.IsSuccessStatusCode)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"The game page answered {(int)response.StatusCode} {response.StatusCode}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"The game page answered {(int)response.StatusCode} {response.StatusCode}");
                     return null;
                 }
                 string html = await Utility.Http.ReadStringBoundedAsync(response.Content, MaxApiResponseBytes, token).ConfigureAwait(false);
@@ -390,7 +390,7 @@ public static partial class RobloxServers
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The private server price could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The private server price could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -428,12 +428,12 @@ public static partial class RobloxServers
             }
             catch (JsonException ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The new private server answer could not be read: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The new private server answer could not be read: " + ex.Message);
                 return (new RobloxPrivateServer { Name = name }, string.Empty);
             }
         }
         string error = ReadApiError(response.Body);
-        App.Logger.WriteLine(LOG_IDENT, $"Creating a private server answered {response.StatusCode}: {error}");
+        App.Logger.WriteWarning(LOG_IDENT, $"Creating a private server answered {response.StatusCode}: {error}");
         return (null, error);
     }
 

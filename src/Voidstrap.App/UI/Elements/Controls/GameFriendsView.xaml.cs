@@ -211,7 +211,7 @@ public partial class GameFriendsView : UserControl
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not display friends currently playing: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not display friends currently playing: " + ex.Message);
             if (!token.IsCancellationRequested)
                 RenderPlaying(GameFriendsStatus.Unavailable, []);
         }

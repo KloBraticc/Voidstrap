@@ -79,7 +79,7 @@ internal static class SoberLauncherCommand
             }
             else if (!await ExistsOnHostAsync("mangohud", token).ConfigureAwait(false))
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LogIdent,
                     "MangoHud was not found on the host, starting " + runtimeName + " without MangoHud"
                 );
@@ -88,7 +88,7 @@ internal static class SoberLauncherCommand
         }
         if (launcher.HostPrefix.Count > 0 && !await ExistsOnHostAsync(launcher.HostPrefix[0], token).ConfigureAwait(false))
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LogIdent,
                 "The launcher '" + launcher.HostPrefix[0] + "' was not found, starting " + runtimeName + " without that command"
             );

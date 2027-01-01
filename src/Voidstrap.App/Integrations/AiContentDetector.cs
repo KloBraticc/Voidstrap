@@ -75,7 +75,7 @@ public static class AiContentDetector
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Universe {universeId} could not be checked: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Universe {universeId} could not be checked: {ex.Message}");
             return GetCached(universeId);
         }
         finally
@@ -121,7 +121,7 @@ public static class AiContentDetector
         if (kind != AiContentKind.None && previous?.Kind != kind)
             App.Logger.WriteLine(LOG_IDENT, $"Universe {universeId} was flagged as {kind}");
         if (!complete && kind == AiContentKind.None)
-            App.Logger.WriteLine(LOG_IDENT, $"Roblox did not answer every lookup for universe {universeId}, it will be checked again");
+            App.Logger.WriteWarning(LOG_IDENT, $"Roblox did not answer every lookup for universe {universeId}, it will be checked again");
         return result;
     }
 
@@ -175,7 +175,7 @@ public static class AiContentDetector
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"The creator of universe {universeId} could not be loaded: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"The creator of universe {universeId} could not be loaded: {ex.Message}");
             return (0, 0, false);
         }
     }
@@ -387,7 +387,7 @@ public static class AiContentDetector
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The cache could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The cache could not be read: " + ex.Message);
         }
         _cache ??= new AiContentCache();
         return _cache;
@@ -409,7 +409,7 @@ public static class AiContentDetector
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The cache could not be saved: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The cache could not be saved: " + ex.Message);
             }
         }
     }

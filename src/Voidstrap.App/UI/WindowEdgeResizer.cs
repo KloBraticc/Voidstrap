@@ -389,7 +389,7 @@ internal sealed class WindowEdgeResizer
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("WindowEdgeResizer::ResolveNativeWindow", "The native window could not be resolved: " + ex.Message);
+            App.Logger?.WriteWarning("WindowEdgeResizer::ResolveNativeWindow", "The native window could not be resolved: " + ex.Message);
             return 0;
         }
     }
@@ -423,7 +423,7 @@ internal sealed class WindowEdgeResizer
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("WindowEdgeResizer::CommitNativeGeometry", "The window geometry could not be applied: " + ex.Message);
+            App.Logger?.WriteWarning("WindowEdgeResizer::CommitNativeGeometry", "The window geometry could not be applied: " + ex.Message);
         }
     }
 

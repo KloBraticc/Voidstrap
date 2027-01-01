@@ -80,7 +80,7 @@ public static class McpActivity
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("McpActivity", "The activity banner could not be shown: " + ex.Message);
+            App.Logger?.WriteWarning("McpActivity", "The activity banner could not be shown: " + ex.Message);
         }
     }
 

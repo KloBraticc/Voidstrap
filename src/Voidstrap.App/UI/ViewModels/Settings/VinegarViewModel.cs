@@ -213,7 +213,7 @@ public sealed class VinegarViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("VinegarViewModel", "GPU choices could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("VinegarViewModel", "GPU choices could not be loaded: " + ex.Message);
         }
     }
 

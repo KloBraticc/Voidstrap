@@ -361,7 +361,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Adapter probe failed, using the default adapter: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Adapter probe failed, using the default adapter: " + ex.Message);
             }
 
             try
@@ -378,7 +378,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Device creation on the display adapter failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Device creation on the display adapter failed: " + ex.Message);
                 _context?.Dispose();
                 _device?.Dispose();
                 _context = null;
@@ -396,7 +396,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Hardware device unavailable, using the software rasterizer: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Hardware device unavailable, using the software rasterizer: " + ex.Message);
                 _context?.Dispose();
                 _device?.Dispose();
                 _context = null;
@@ -461,7 +461,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not find the GPU Roblox renders on, using the display's GPU: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Could not find the GPU Roblox renders on, using the display's GPU: " + ex.Message);
                 return null;
             }
         }
@@ -475,7 +475,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Graphics device thread protection is unavailable: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Graphics device thread protection is unavailable: " + ex.Message);
             }
             try
             {
@@ -489,7 +489,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Compositor GPU priority is unavailable: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Compositor GPU priority is unavailable: " + ex.Message);
             }
         }
 
@@ -516,7 +516,7 @@ namespace Voidstrap.Integrations.Overlays
                 ResolveRobloxHwnd();
 
             if (!OpenCapture() && _robloxHwnd != IntPtr.Zero)
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     "Window capture unavailable for the Roblox window, falling back to desktop duplication which is limited to the monitor refresh rate"
                 );
@@ -527,7 +527,7 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             }
             if (!CreateDuplicationForRect(_rectLeft, _rectTop))
-                App.Logger.WriteLine(LOG_IDENT, "Could not create desktop duplication, will retry while running");
+                App.Logger.WriteWarning(LOG_IDENT, "Could not create desktop duplication, will retry while running");
         }
 
         private bool OpenCapture()
@@ -555,7 +555,7 @@ namespace Voidstrap.Integrations.Overlays
             uint affinity = visible ? Interop.WDA_NONE : Interop.WDA_EXCLUDEFROMCAPTURE;
             if (!Interop.SetWindowDisplayAffinity(_hwnd, affinity))
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     visible
                         ? "Could not make the game output visible to recording software"
@@ -784,7 +784,7 @@ namespace Voidstrap.Integrations.Overlays
             App.Logger.WriteLine(LOG_IDENT, $"Roblox window handle changed, rebinding window capture to 0x{_robloxHwnd.ToInt64():X}");
             if (!OpenCapture())
             {
-                App.Logger.WriteLine(LOG_IDENT, "Window capture failed on the new window, falling back to desktop duplication");
+                App.Logger.WriteWarning(LOG_IDENT, "Window capture failed on the new window, falling back to desktop duplication");
                 CreateDuplicationForRect(_rectLeft, _rectTop);
             }
             else
@@ -1090,7 +1090,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not read the display refresh rate, assuming 60Hz: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Could not read the display refresh rate, assuming 60Hz: " + ex.Message);
             }
             return 60.0;
         }
@@ -1141,7 +1141,7 @@ namespace Voidstrap.Integrations.Overlays
                 App.Logger.WriteLine(LOG_IDENT, $"{reason}, reacquiring the monitor");
             if (now - _captureUnstableSinceMs > 20000)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Screen capture stayed unstable, ending this compositor session");
+                App.Logger.WriteWarning(LOG_IDENT, "Screen capture stayed unstable, ending this compositor session");
                 _deviceLost = true;
                 return false;
             }
@@ -1520,7 +1520,7 @@ namespace Voidstrap.Integrations.Overlays
             if (!_stallHidden)
             {
                 _stallHidden = true;
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     $"Window capture delivered no frame for {now - _lastFreshTick} ms, hiding the overlay so Roblox stays visible and rebuilding capture"
                 );
@@ -1649,7 +1649,7 @@ namespace Voidstrap.Integrations.Overlays
             SharpGen.Runtime.Result result = image.Chain.Present(0, PresentFlags.None);
             if (result == Vortice.DXGI.ResultCode.DeviceRemoved || result == Vortice.DXGI.ResultCode.DeviceReset)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Graphics device was lost, the session will restart");
+                App.Logger.WriteWarning(LOG_IDENT, "Graphics device was lost, the session will restart");
                 _deviceLost = true;
                 return false;
             }
@@ -1684,7 +1684,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not check the settings file: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Could not check the settings file: " + ex.Message);
             }
         }
 

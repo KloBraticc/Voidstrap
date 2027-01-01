@@ -165,7 +165,7 @@ public partial class RecordingPlayer : UserControl
 
     private void OnVideoFailed(object? sender, ExceptionRoutedEventArgs e)
     {
-        App.Logger.WriteLine("RecordingPlayer::OnVideoFailed", "The video could not be played here: " + e.ErrorException?.Message);
+        App.Logger.WriteWarning("RecordingPlayer::OnVideoFailed", "The video could not be played here: " + e.ErrorException?.Message);
         Pause();
         CloseVideo();
         ProblemText.Text = Strings.Ui_CouldNotLoadPreview;

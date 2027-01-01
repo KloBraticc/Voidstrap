@@ -199,7 +199,7 @@ internal static class ClassicTopBarOverlay
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The image " + name + " could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The image " + name + " could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -357,7 +357,7 @@ internal static class ClassicTopBarOverlay
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The keyboard hook could not be released: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The keyboard hook could not be released: " + ex.Message);
         }
     }
 
@@ -390,7 +390,7 @@ internal static class ClassicTopBarOverlay
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "A key could not be handled: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "A key could not be handled: " + ex.Message);
             }
         }
         return PInvoke.CallNextHookEx(_hook, code, wParam, lParam);

@@ -94,7 +94,7 @@ fn sample_minified(uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>, taps: vec2<u32>)
         FieldInfo? field = shaders?.GetField("TextureShader", BindingFlags.Public | BindingFlags.Static);
         if (shaders is null || field is null || field.FieldType != typeof(string))
         {
-            App.Logger.WriteLine(LogIdent, "The renderer image shader was not found, keeping single sample image scaling");
+            App.Logger.WriteWarning(LogIdent, "The renderer image shader was not found, keeping single sample image scaling");
             return;
         }
 
@@ -129,7 +129,7 @@ fn sample_minified(uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>, taps: vec2<u32>)
         setter.CreateDelegate<Action<string>>()(patched);
 
         bool applied = ReferenceEquals(field.GetValue(null), patched);
-        App.Logger.WriteLine(LogIdent, applied
+        App.Logger.Write(applied ? LogSeverity.Info : LogSeverity.Warning, LogIdent, applied
             ? "Scaled down images now average every source pixel they cover"
             : "The renderer image shader could not be replaced, keeping single sample image scaling");
     }

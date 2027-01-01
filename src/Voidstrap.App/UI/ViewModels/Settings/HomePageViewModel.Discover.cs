@@ -207,11 +207,11 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The saved discover list could not be read: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The saved discover list could not be read: " + ex.Message);
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The saved discover list was ignored: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The saved discover list was ignored: " + ex.Message);
             }
             return null;
         }
@@ -242,7 +242,7 @@ namespace Voidstrap.UI.ViewModels.Pages
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "The discover list could not be saved: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "The discover list could not be saved: " + ex.Message);
                 }
             }
         }
@@ -314,7 +314,7 @@ namespace Voidstrap.UI.ViewModels.Pages
                 }
                 if (picks.Count > 0 && picks.All(game => string.IsNullOrEmpty(game.ThumbnailUrl)) && knownThumbnails.Count > 0)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Roblox returned no thumbnails, keeping the saved discover list");
+                    App.Logger.WriteWarning(LOG_IDENT, "Roblox returned no thumbnails, keeping the saved discover list");
                     return;
                 }
 

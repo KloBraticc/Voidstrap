@@ -270,7 +270,7 @@ namespace Voidstrap.Utility
             if (!MagSetFullscreenColorEffect(ref effect))
             {
                 _failed = true;
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "ScreenColorEffect",
                     "MagSetFullscreenColorEffect failed, color effects unavailable. Error: " + Marshal.GetLastWin32Error()
                 );
@@ -287,7 +287,7 @@ namespace Voidstrap.Utility
             {
                 _initialized = MagInitialize();
                 if (!_initialized)
-                    App.Logger?.WriteLine("ScreenColorEffect", "MagInitialize failed. Error: " + Marshal.GetLastWin32Error());
+                    App.Logger?.WriteWarning("ScreenColorEffect", "MagInitialize failed. Error: " + Marshal.GetLastWin32Error());
             }
             catch
             {

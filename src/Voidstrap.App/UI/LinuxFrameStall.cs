@@ -84,7 +84,7 @@ internal static class LinuxFrameStall
         if (waited < StallMilliseconds)
             return;
         if (state.Pause == 0)
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "LinuxFrameStall",
                 "The desktop had no frame for '" + host.SilkWindow?.Title + "' after " + waited + " ms, pausing its drawing for a moment"
             );

@@ -87,7 +87,7 @@ internal static class GameOfTheMonth
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not load the vote: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not load the vote: " + ex.Message);
             return false;
         }
         finally
@@ -113,7 +113,7 @@ internal static class GameOfTheMonth
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The saved vote could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The saved vote could not be read: " + ex.Message);
             return;
         }
         finally
@@ -132,7 +132,7 @@ internal static class GameOfTheMonth
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The vote could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The vote could not be saved: " + ex.Message);
         }
     }
 

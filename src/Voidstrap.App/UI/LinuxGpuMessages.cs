@@ -57,7 +57,7 @@ internal static unsafe class LinuxGpuMessages
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The graphics library keeps its messages to itself: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The graphics library keeps its messages to itself: " + ex.Message);
         }
     }
 
@@ -129,7 +129,7 @@ internal static unsafe class LinuxGpuMessages
                 if (count >= MostRepeats)
                     return;
             }
-            App.Logger?.WriteLine(LogIdent, text.ReplaceLineEndings(" "));
+            App.Logger?.WriteWarning(LogIdent, text.ReplaceLineEndings(" "));
         }
         catch (Exception) { }
     }

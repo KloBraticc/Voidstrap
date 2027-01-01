@@ -378,7 +378,7 @@ public partial class MenuContainer : WpfUiWindow
             _portableRiShadeHome = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x24, toggle);
             _portableRiShadeInsert = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x2D, toggle);
             _riShadeHotkeyRegistered = _portableRiShadeHome != null || _portableRiShadeInsert != null;
-            App.Logger.WriteLine("MenuContainer", _riShadeHotkeyRegistered
+            App.Logger.Write(_riShadeHotkeyRegistered ? LogSeverity.Info : LogSeverity.Warning, "MenuContainer", _riShadeHotkeyRegistered
                 ? "RiShade overlay listens for Home and Insert (Fn may be handled by the keyboard itself)"
                 : "RiShade overlay Home/Insert shortcuts could not be registered");
         }
@@ -464,7 +464,7 @@ public partial class MenuContainer : WpfUiWindow
             App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " opens the dock");
         }
         else
-            App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered because the shortcut is unavailable");
+            App.Logger.WriteWarning("MenuContainer", shortcut.Describe() + " could not be registered because the shortcut is unavailable");
     }
 
     private static void IgnoreShortcut() { }
@@ -494,7 +494,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::SessionDock", ex);
+            App.Logger.WriteException("MenuContainer::HandlePortableShortcut", ex);
             CloseSessionDock();
         }
     }
@@ -574,7 +574,7 @@ public partial class MenuContainer : WpfUiWindow
         if (_crosshairHotkeyRegistered)
             _registeredCrosshairShortcut = shortcut.Copy();
         else
-            App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered for the crosshair");
+            App.Logger.WriteWarning("MenuContainer", shortcut.Describe() + " could not be registered for the crosshair");
     }
 
     private void OnPortableCrosshairShortcut()
@@ -601,7 +601,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::CrosshairHotkey", ex);
+            App.Logger.WriteException("MenuContainer::ToggleCrosshairFromHotkey", ex);
         }
     }
 
@@ -671,7 +671,7 @@ public partial class MenuContainer : WpfUiWindow
             taken = null;
             return;
         }
-        App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered for the clipper, another app already uses it");
+        App.Logger.WriteWarning("MenuContainer", shortcut.Describe() + " could not be registered for the clipper, another app already uses it");
         if (shortcut.SameAs(taken))
             return;
         taken = shortcut.Copy();
@@ -760,7 +760,7 @@ public partial class MenuContainer : WpfUiWindow
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "The clipper notification could not be shown: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "The clipper notification could not be shown: " + ex.Message);
                 }
             })
         );
@@ -807,7 +807,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::SessionDock", ex);
+            App.Logger.WriteException("MenuContainer::WindowMessage", ex);
             CloseSessionDock();
         }
         return IntPtr.Zero;
@@ -975,7 +975,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::PrewarmJoinNotification", "The join notification could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::PrewarmJoinNotification", "The join notification could not be prepared: " + ex.Message);
         }
     }
 
@@ -1167,7 +1167,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::LoadGameIcon", ex);
+            App.Logger.WriteException("MenuContainer::LoadGamePresentationAsync", ex);
         }
         return (universeName, gameIcon);
     }
@@ -1317,7 +1317,7 @@ public partial class MenuContainer : WpfUiWindow
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::RefreshTrayInfo", "Roblox memory could not be read: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::UpdateRobloxMemoryAsync", "Roblox memory could not be read: " + ex.Message);
         }
         finally
         {
@@ -1475,7 +1475,7 @@ public partial class MenuContainer : WpfUiWindow
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::ShowJoinNotification", ex);
+            App.Logger.WriteException("MenuContainer::RunJoinNotificationAsync", ex);
         }
     }
 
@@ -1510,7 +1510,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::LoadGamePresentation", ex);
+            App.Logger.WriteException("MenuContainer::ShowJoinNotification", ex);
             universeName = data.GameName ?? "Roblox";
             notificationIcon = null;
         }
@@ -1549,7 +1549,7 @@ public partial class MenuContainer : WpfUiWindow
             if (statsReady)
                 tuple = stats;
             else
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "MenuContainer::ShowJoinNotification",
                     "The player count was not ready in time, showing the join notification without it"
                 );
@@ -1560,7 +1560,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::GetServerPlayerStats", ex);
+            App.Logger.WriteException("MenuContainer::ShowJoinNotification", ex);
         }
         if (
             !App.Settings.Prop.VoidNotify
@@ -1589,7 +1589,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::ShowJoinNotification", "Flag lookup failed: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::ShowJoinNotification", "Flag lookup failed: " + ex.Message);
         }
         if (Voidstrap.Utility.Platform.UsesLinuxHost && text2.Length > 0)
             serverLocation = CompactServerLocation(serverLocation);
@@ -1604,7 +1604,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MenuContainer::LoadJoinUptime", ex);
+            App.Logger.WriteException("MenuContainer::ShowJoinNotification", ex);
         }
         // Uptime is left out when Roblox does not reveal it, the player count then gets the line to itself
         string lastLine =
@@ -1716,7 +1716,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::SessionDockTip", "The session dock tip could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::SessionDockTip", "The session dock tip could not be shown: " + ex.Message);
         }
     }
 
@@ -1739,7 +1739,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::TestNotification", "The test notification could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::TestNotification", "The test notification could not be shown: " + ex.Message);
         }
     }
 
@@ -1814,7 +1814,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The screenshot notification could not be shown: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The screenshot notification could not be shown: " + ex.Message);
         }
     }
 
@@ -1866,7 +1866,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::JoinUptime", "Server uptime could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::JoinUptime", "Server uptime could not be loaded: " + ex.Message);
             return string.Empty;
         }
     }
@@ -2018,7 +2018,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::AttachTrayMenuProvider", "The tray menu could not be published: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::AttachTrayMenuProvider", "The tray menu could not be published: " + ex.Message);
         }
     }
 
@@ -2033,7 +2033,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MenuContainer::DetachTrayMenuProvider", "The tray menu could not be released: " + ex.Message);
+            App.Logger.WriteWarning("MenuContainer::DetachTrayMenuProvider", "The tray menu could not be released: " + ex.Message);
         }
     }
 
@@ -2183,7 +2183,7 @@ public partial class MenuContainer : WpfUiWindow
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("MenuContainer::RaiseTrayClick", "The tray menu action failed: " + ex.Message);
+                        App.Logger.WriteWarning("MenuContainer::RaiseTrayClick", "The tray menu action failed: " + ex.Message);
                     }
                 }
             )
@@ -2457,7 +2457,7 @@ public partial class MenuContainer : WpfUiWindow
         try
         {
             if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(deeplink))
-                App.Logger.WriteLine("MenuContainer::InviteDeeplink", "The invite link could not be copied to the system clipboard");
+                App.Logger.WriteWarning("MenuContainer::InviteDeeplink", "The invite link could not be copied to the system clipboard");
         }
         catch (Exception ex)
         {

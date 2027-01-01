@@ -77,7 +77,7 @@ namespace Voidstrap.UI.Elements.ContextMenu
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("DoubleMovementWindow", $"Save failed: {ex.Message}");
+                App.Logger.WriteWarning("DoubleMovementWindow", $"Save failed: {ex.Message}");
                 StatusTextBlock.Text = "Save failed!";
             }
         }
@@ -102,7 +102,7 @@ namespace Voidstrap.UI.Elements.ContextMenu
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("DoubleMovementWindow", $"Save failed: {ex.Message}");
+                App.Logger.WriteWarning("DoubleMovementWindow", $"Save failed: {ex.Message}");
                 StatusTextBlock.Text = "Save failed!";
             }
         }
@@ -196,7 +196,7 @@ namespace Voidstrap.UI.Elements.ContextMenu
                 try { App.Settings.Save(); }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("DoubleMovementWindow", $"Final save failed: {ex.Message}");
+                    App.Logger.WriteWarning("DoubleMovementWindow", $"Final save failed: {ex.Message}");
                 }
                 _pendingSave = false;
             }

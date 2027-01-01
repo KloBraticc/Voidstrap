@@ -262,7 +262,7 @@ public static class LinuxTextGuard
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxTextGuard::PrepareWindow", "Text could not be prepared before the first layout: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxTextGuard::PrepareWindow", "Text could not be prepared before the first layout: " + ex.Message);
         }
     }
 
@@ -332,7 +332,7 @@ public static class LinuxTextGuard
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxTextGuard::OnPageLoaded", "The page could not be constrained: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxTextGuard::OnPageLoaded", "The page could not be constrained: " + ex.Message);
         }
     }
 
@@ -999,7 +999,7 @@ public static class LinuxTextGuard
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxTextGuard::Correct", "A text element could not be constrained: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxTextGuard::Correct", "A text element could not be constrained: " + ex.Message);
         }
     }
 

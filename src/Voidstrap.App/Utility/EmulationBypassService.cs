@@ -52,7 +52,7 @@ public static class EmulationBypassService
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("EmulationBypassService::Restore", "Could not restore the original registry values: " + ex.Message);
+            App.Logger.WriteWarning("EmulationBypassService::Restore", "Could not restore the original registry values: " + ex.Message);
         }
     }
 }

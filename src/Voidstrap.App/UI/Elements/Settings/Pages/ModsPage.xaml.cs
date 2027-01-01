@@ -230,7 +230,7 @@ public partial class ModsPage : UiPage, ISubPageHost
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModsPage::ManagedModDrag", "The mod could not be dragged: " + ex.Message);
+            App.Logger.WriteWarning("ModsPage::ManagedModDrag", "The mod could not be dragged: " + ex.Message);
         }
         finally
         {

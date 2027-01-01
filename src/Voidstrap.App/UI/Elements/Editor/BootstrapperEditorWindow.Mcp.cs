@@ -111,7 +111,7 @@ public partial class BootstrapperEditorWindow : IMcpEditor
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("BootstrapperEditorWindow::McpFiles", ex.Message);
+                App.Logger?.WriteWarning("BootstrapperEditorWindow::McpFiles", ex.Message);
                 return Array.Empty<string>();
             }
         }

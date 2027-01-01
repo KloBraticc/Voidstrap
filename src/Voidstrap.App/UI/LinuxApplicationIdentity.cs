@@ -68,7 +68,7 @@ internal static class LinuxApplicationIdentity
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxApplicationIdentity::Refresh", "Could not refresh the application icon: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxApplicationIdentity::Refresh", "Could not refresh the application icon: " + ex.Message);
         }
     }
 
@@ -108,7 +108,7 @@ internal static class LinuxApplicationIdentity
 
             if (applied == 0)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "LinuxApplicationIdentity::Apply",
                     "Could not set the native application identity for " + window.Title
                 );
@@ -125,7 +125,7 @@ internal static class LinuxApplicationIdentity
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "LinuxApplicationIdentity::Apply",
                 "Could not set the application icon for " + window.Title + ": " + ex.Message
             );

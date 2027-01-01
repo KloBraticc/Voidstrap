@@ -115,8 +115,7 @@ public class SupportersViewModel : NotifyPropertyChangedViewModel, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SupportersViewModel::LoadSupporterData", "Could not load supporter data");
-            App.Logger.WriteException("SupportersViewModel::LoadSupporterData", ex);
+            App.Logger.WriteException("SupportersViewModel::LoadSupporterData", "Could not load supporter data", ex);
             error = ex.Message;
         }
         if (_disposed)

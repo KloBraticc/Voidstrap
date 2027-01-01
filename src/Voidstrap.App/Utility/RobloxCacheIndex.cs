@@ -48,7 +48,7 @@ internal static unsafe class RobloxCacheIndex
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DllNotFoundException or EntryPointNotFoundException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The Roblox cache index could not be updated: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The Roblox cache index could not be updated: " + ex.Message);
         }
     }
 

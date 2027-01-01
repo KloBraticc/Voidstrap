@@ -85,7 +85,7 @@ internal static class ManagedModStore
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or WaitHandleCannotBeOpenedException or PlatformNotSupportedException)
         {
-            App.Logger?.WriteLine("ManagedModStore::CreateSharedSync", "The mod library is only protected inside this process: " + ex.Message);
+            App.Logger?.WriteWarning("ManagedModStore::CreateSharedSync", "The mod library is only protected inside this process: " + ex.Message);
             return null;
         }
     }
@@ -506,7 +506,7 @@ internal static class ManagedModStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ManagedModStore::DescribeConflicts", "The conflict check could not run: " + ex.Message);
+            App.Logger?.WriteWarning("ManagedModStore::DescribeConflicts", "The conflict check could not run: " + ex.Message);
         }
         return lines;
     }
@@ -604,7 +604,7 @@ internal static class ManagedModStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ManagedModStore::ReadIndex", "Could not read the managed mod index: " + ex.Message);
+            App.Logger.WriteWarning("ManagedModStore::ReadIndex", "Could not read the managed mod index: " + ex.Message);
             return [];
         }
     }

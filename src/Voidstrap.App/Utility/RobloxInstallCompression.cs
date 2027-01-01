@@ -77,7 +77,7 @@ internal static partial class RobloxInstallCompression
             );
             if (!supported)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"The drive that holds {data.ProductName} does not support compression");
+                App.Logger.WriteWarning(LOG_IDENT, $"The drive that holds {data.ProductName} does not support compression");
                 return false;
             }
             if (SetFile(executable, compress) != 0)
@@ -90,7 +90,7 @@ internal static partial class RobloxInstallCompression
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Could not finish {data.ProductName}: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Could not finish {data.ProductName}: {ex.Message}");
             return true;
         }
     }
@@ -116,7 +116,7 @@ internal static partial class RobloxInstallCompression
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not measure the installs: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not measure the installs: " + ex.Message);
             return 0;
         }
     }
@@ -164,12 +164,12 @@ internal static partial class RobloxInstallCompression
                 : DeviceIoControl(file, FSCTL_DELETE_EXTERNAL_BACKING, default, 0, default, 0, out _, IntPtr.Zero);
             int code = done ? 0 : Marshal.GetLastPInvokeError();
             if (code is not (0 or ERROR_COMPRESSION_NOT_BENEFICIAL or ERROR_OBJECT_NOT_EXTERNALLY_BACKED))
-                App.Logger.WriteLine(LOG_IDENT, $"Skipped {Path.GetFileName(path)}: {new Win32Exception(code).Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Skipped {Path.GetFileName(path)}: {new Win32Exception(code).Message}");
             return code;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Skipped {Path.GetFileName(path)}: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Skipped {Path.GetFileName(path)}: {ex.Message}");
             return ex.HResult;
         }
     }

@@ -480,7 +480,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         catch (Exception ex)
         {
             ChannelPage.PendingNotificationsTab = false;
-            App.Logger.WriteLine("MainWindow::OpenView", "The " + view + " view could not be opened from the taskbar: " + ex.Message);
+            App.Logger.WriteWarning("MainWindow::OpenView", "The " + view + " view could not be opened from the taskbar: " + ex.Message);
         }
     }
 
@@ -551,7 +551,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("MainWindow::CreateBackgroundMedia", "Video background unavailable: " + ex.Message);
+            App.Logger?.WriteWarning("MainWindow::CreateBackgroundMedia", "Video background unavailable: " + ex.Message);
         }
     }
 
@@ -856,7 +856,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         "MainWindow::DetachDiscardedPage",
                         page.GetType().Name + " " + itemsControl.GetType().Name + " " + itemsControl.Name + ": " + ex.Message
                     );
@@ -874,7 +874,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MainWindow::DetachDiscardedPage", ex.Message);
+            App.Logger.WriteWarning("MainWindow::DetachDiscardedPage", ex.Message);
         }
     }
 
@@ -904,7 +904,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         double total = _navigationCreateMs + System.Diagnostics.Stopwatch.GetElapsedTime(_navigationStartedTicks).TotalMilliseconds;
         _navigationStartedTicks = 0;
         App.Logger.WriteLine(
-            "MainWindow::Navigation",
+            "MainWindow::LogPageReady",
             content.GetType().Name + " ready in " + (int)total + " ms, construct " + (int)_navigationCreateMs + " ms"
         );
     }
@@ -2635,7 +2635,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("MainWindow::AppMenuRestart", ex);
+            App.Logger.WriteException("MainWindow::RestartVoidstrap", ex);
             Frontend.ShowMessageBox("Voidstrap could not restart: " + ex.Message, MessageBoxImage.Error);
         }
     }
@@ -4768,7 +4768,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         StopIntroWatchdog();
         if (!_introFinished)
         {
-            App.Logger?.WriteLine("MainWindow::PlayIntro", "Intro watchdog closed the overlay");
+            App.Logger?.WriteLine("MainWindow::IntroWatchdog_Tick", "Intro watchdog closed the overlay");
         }
         FinishIntro(storyboard);
     }
@@ -4780,7 +4780,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         _introFinished = true;
-        App.Logger?.WriteLine("MainWindow::PlayIntro", "Intro finished");
+        App.Logger?.WriteLine("MainWindow::FinishIntro", "Intro finished");
         if (_startupView is string startupView)
         {
             _startupView = null;
@@ -5710,7 +5710,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private static void RestartVoidstrapFromSettings()
     {
-        App.Logger.WriteLine("MainWindow::RestartNotification", "Restarting Voidstrap from settings");
+        App.Logger.WriteLine("MainWindow::RestartVoidstrapFromSettings", "Restarting Voidstrap from settings");
         RestartNotificationService.ClearAll();
         if (!App.RestartApplication(["-settings", "-elevatedwait", Environment.ProcessId.ToString()], closeRuntime: false))
         {
@@ -5888,7 +5888,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         else if (App.Settings.Prop.CloseSettingsToLauncherMenu && App.Bootstrapper == null)
         {
-            App.Logger.WriteLine("MainWindow::OnClosed", "Returning to the launcher menu");
+            App.Logger.WriteLine("MainWindow::WpfUiWindow_Closed", "Returning to the launcher menu");
             Dispatcher.BeginInvoke(LaunchHandler.LaunchMenu);
         }
         else
@@ -6510,7 +6510,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MainWindow::WarmLaunchTargets", "The version picker could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning("MainWindow::WarmLaunchTargets", "The version picker could not be prepared: " + ex.Message);
             FinishLaunchTargetWarmup();
             return;
         }
@@ -6656,7 +6656,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MainWindow::ShowModalSnapshot", "The dialog snapshot could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning("MainWindow::ShowModalSnapshot", "The dialog snapshot could not be prepared: " + ex.Message);
             HideModalSnapshot();
         }
     }

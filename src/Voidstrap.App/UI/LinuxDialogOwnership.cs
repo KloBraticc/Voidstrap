@@ -31,7 +31,7 @@ internal static class LinuxDialogOwnership
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger.WriteLine("LinuxDialogOwnership", $"Could not adopt an owner for {window.GetType().Name}: {ex.Message}");
+            App.Logger.WriteWarning("LinuxDialogOwnership", $"Could not adopt an owner for {window.GetType().Name}: {ex.Message}");
         }
     }
 

@@ -178,7 +178,7 @@ public class ShortcutsViewModel : NotifyPropertyChangedViewModel
             if (ReferenceEquals(_subplaceRequest, request))
             {
                 SubplaceStatus = Strings.Shortcuts_SubplaceFailed;
-                App.Logger.WriteException("Shortcuts::LoadSubplaces", ex);
+                App.Logger.WriteException("ShortcutsViewModel::LoadSubplacesAsync", ex);
             }
         }
         finally

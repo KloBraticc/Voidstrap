@@ -751,7 +751,7 @@ internal sealed class ClassicMenuWindow : Window
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("ClassicTopBar", "Roblox could not be closed: " + ex.Message);
+                App.Logger?.WriteWarning("ClassicTopBar", "Roblox could not be closed: " + ex.Message);
             }
             finally
             {

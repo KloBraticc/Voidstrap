@@ -50,7 +50,7 @@ internal static class SpotifyCovers
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The cover could not be downloaded: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The cover could not be downloaded: " + ex.GetType().Name);
             return null;
         }
     }
@@ -64,7 +64,7 @@ internal static class SpotifyCovers
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The cover file could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The cover file could not be read: " + ex.GetType().Name);
             return null;
         }
     }

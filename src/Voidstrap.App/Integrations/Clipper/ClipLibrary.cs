@@ -28,7 +28,7 @@ internal static class ClipLibrary
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "A clips folder is not available: " + ex.GetType().Name);
+                    App.Logger.WriteWarning(LOG_IDENT, "A clips folder is not available: " + ex.GetType().Name);
                 }
             }
             return fallback;
@@ -77,7 +77,7 @@ internal static class ClipLibrary
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The saved clips could not be listed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The saved clips could not be listed: " + ex.Message);
             }
             return clips;
         });
@@ -114,7 +114,7 @@ internal static class ClipLibrary
             ClipperError error = NativeClipper.Trim(path, target, startMs, endMs);
             if (error == ClipperError.None && File.Exists(target))
                 return new ClipperResult(Describe(target), null);
-            App.Logger.WriteLine(LOG_IDENT, "The clip could not be trimmed: " + NativeClipper.Detail);
+            App.Logger.WriteWarning(LOG_IDENT, "The clip could not be trimmed: " + NativeClipper.Detail);
             return new ClipperResult(null, error.Describe(Strings.Ui_Clipper_TrimFailed));
         });
 
@@ -130,7 +130,7 @@ internal static class ClipLibrary
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or OperationCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The clip could not be deleted: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The clip could not be deleted: " + ex.Message);
             return false;
         }
     }
@@ -151,7 +151,7 @@ internal static class ClipLibrary
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The rewind files are still in use: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The rewind files are still in use: " + ex.Message);
         }
     }
 
@@ -192,12 +192,12 @@ internal static class ClipLibrary
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The pictures folder is not available: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The pictures folder is not available: " + ex.Message);
             return false;
         }
         if (await Task.Run(() => NativeClipper.Still(clip.FullPath, picture, timeMs, width), token).ConfigureAwait(false) == ClipperError.None)
             return true;
-        App.Logger.WriteLine(LOG_IDENT, "A clip picture could not be made: " + NativeClipper.Detail);
+        App.Logger.WriteWarning(LOG_IDENT, "A clip picture could not be made: " + NativeClipper.Detail);
         return false;
     }
 

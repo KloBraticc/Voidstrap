@@ -79,7 +79,7 @@ internal static class RobloxCacheCleaner
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "An interrupted cache clean could not be finished: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "An interrupted cache clean could not be finished: " + ex.Message);
         }
     }
 
@@ -115,7 +115,7 @@ internal static class RobloxCacheCleaner
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("RobloxCacheCleaner::Entries", "A cache folder could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCacheCleaner::Entries", "A cache folder could not be read: " + ex.Message);
             return [];
         }
     }
@@ -284,7 +284,7 @@ internal static class RobloxCacheCleaner
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("RobloxCacheCleaner::Collect", "A cache folder could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCacheCleaner::Collect", "A cache folder could not be listed: " + ex.Message);
         }
     }
 

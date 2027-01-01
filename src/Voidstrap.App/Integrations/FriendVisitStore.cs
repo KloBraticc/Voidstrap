@@ -70,7 +70,7 @@ internal static class FriendVisitStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Games friends were seen in could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Games friends were seen in could not be saved: " + ex.Message);
         }
     }
 
@@ -87,7 +87,7 @@ internal static class FriendVisitStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Games friends were seen in could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Games friends were seen in could not be read: " + ex.Message);
         }
         return _visits ??= [];
     }

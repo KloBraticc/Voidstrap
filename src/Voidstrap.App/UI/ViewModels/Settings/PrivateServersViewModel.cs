@@ -429,7 +429,7 @@ internal sealed class PrivateServersViewModel : NotifyPropertyChangedViewModel
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The players in your private servers could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The players in your private servers could not be loaded: " + ex.Message);
         }
     }
 
@@ -476,7 +476,7 @@ internal sealed class PrivateServersViewModel : NotifyPropertyChangedViewModel
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The settings of your private servers could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The settings of your private servers could not be loaded: " + ex.Message);
         }
     }
 

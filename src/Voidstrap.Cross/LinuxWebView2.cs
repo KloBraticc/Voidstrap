@@ -661,7 +661,7 @@ namespace Microsoft.Web.WebView2.Core
                 }
                 catch (Exception ex)
                 {
-                    Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "A startup script could not be added: " + ex.Message);
+                    Voidstrap.App.Logger?.WriteWarning(LOG_IDENT, "A startup script could not be added: " + ex.Message);
                     done.TrySetResult(string.Empty);
                 }
             });
@@ -693,7 +693,7 @@ namespace Microsoft.Web.WebView2.Core
                 }
                 catch (Exception ex)
                 {
-                    Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "A script evaluation failed: " + ex.Message);
+                    Voidstrap.App.Logger?.WriteWarning(LOG_IDENT, "A script evaluation failed: " + ex.Message);
                     if (PendingEvaluations.TryRemove(token, out TaskCompletionSource<string>? failed))
                         failed.TrySetResult("null");
                 }
@@ -789,7 +789,7 @@ namespace Microsoft.Web.WebView2.Core
                 IntPtr value = webkit_web_view_evaluate_javascript_finish(sourceObject, result, out IntPtr error);
                 if (error != IntPtr.Zero)
                 {
-                    Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "Script evaluation returned an error");
+                    Voidstrap.App.Logger?.WriteWarning(LOG_IDENT, "Script evaluation returned an error");
                     g_error_free(error);
                     tcs.TrySetResult("null");
                     return;
@@ -825,7 +825,7 @@ namespace Microsoft.Web.WebView2.Core
             }
             catch (Exception ex)
             {
-                Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "Script evaluation threw " + ex.GetType().Name);
+                Voidstrap.App.Logger?.WriteWarning(LOG_IDENT, "Script evaluation threw " + ex.GetType().Name);
                 tcs.TrySetResult("null");
             }
         }
@@ -869,7 +869,7 @@ namespace Microsoft.Web.WebView2.Core
                 return true;
 
             string message = Marshal.PtrToStringUTF8(details.Message) ?? string.Empty;
-            Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "A page could not be loaded: " + message);
+            Voidstrap.App.Logger?.WriteWarning(LOG_IDENT, "A page could not be loaded: " + message);
             _loadingErrorPage = true;
             webkit_web_view_load_alternate_html(view, ErrorPageStart + WebUtility.HtmlEncode(message), Marshal.PtrToStringUTF8(failingUri), null);
             return true;
@@ -940,7 +940,7 @@ namespace Microsoft.Web.WebView2.Core
             }
             catch (Exception ex)
             {
-                Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "A script message failed: " + ex.Message);
+                Voidstrap.App.Logger?.WriteWarning(LOG_IDENT, "A script message failed: " + ex.Message);
             }
         }
 

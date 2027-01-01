@@ -583,7 +583,7 @@ public partial class SessionWebBrowser
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The link could not be copied: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The link could not be copied: " + ex.Message);
         }
     }
 
@@ -1012,7 +1012,7 @@ public partial class SessionWebBrowser
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Browsing data could not be cleared: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Browsing data could not be cleared: " + ex.Message);
         }
     }
 

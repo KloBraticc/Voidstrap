@@ -55,7 +55,7 @@ internal static class PlatformShell
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("PlatformShell::TryRevealFile", "The file could not be revealed: " + ex.Message);
+            App.Logger?.WriteWarning("PlatformShell::TryRevealFile", "The file could not be revealed: " + ex.Message);
         }
 
         return TryOpenFolder(Path.GetDirectoryName(file));
@@ -72,7 +72,7 @@ internal static class PlatformShell
 
         if (!File.Exists(file))
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The file no longer exists: " + file);
+            App.Logger?.WriteWarning(LOG_IDENT, "The file no longer exists: " + file);
             return false;
         }
 
@@ -94,7 +94,7 @@ internal static class PlatformShell
             return true;
         }
 
-        App.Logger?.WriteLine(LOG_IDENT, "No installed app could open " + file);
+        App.Logger?.WriteWarning(LOG_IDENT, "No installed app could open " + file);
         return false;
     }
 
@@ -117,7 +117,7 @@ internal static class PlatformShell
                 return true;
             }
 
-            App.Logger?.WriteLine("PlatformShell::TryStart", "The location could not be opened: " + ex.Message);
+            App.Logger?.WriteWarning("PlatformShell::TryStart", "The location could not be opened: " + ex.Message);
             return false;
         }
     }
@@ -172,7 +172,7 @@ internal static class PlatformShell
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("PlatformShell::TryStart", file + " could not open the location: " + ex.Message);
+                App.Logger?.WriteWarning("PlatformShell::TryStart", file + " could not open the location: " + ex.Message);
             }
         }
         return false;
@@ -268,7 +268,7 @@ internal static class PlatformShell
             return false;
         if (!opener.WaitForExit(LinuxOpenerResultTimeoutMs) || opener.ExitCode == 0)
             return true;
-        App.Logger?.WriteLine("PlatformShell::TryLinuxOpener", command + " could not open " + target + ", exit code " + opener.ExitCode);
+        App.Logger?.WriteWarning("PlatformShell::TryLinuxOpener", command + " could not open " + target + ", exit code " + opener.ExitCode);
         return false;
     }
 
@@ -288,7 +288,7 @@ internal static class PlatformShell
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("PlatformShell::StartLinuxOpener", command + " could not start: " + ex.Message);
+            App.Logger?.WriteWarning("PlatformShell::StartLinuxOpener", command + " could not start: " + ex.Message);
             return null;
         }
     }

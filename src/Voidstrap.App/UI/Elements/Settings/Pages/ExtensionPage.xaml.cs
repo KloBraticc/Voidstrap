@@ -231,7 +231,7 @@ public partial class ExtensionPage : UiPage
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ExtensionPage::PrefetchVersions", ex.Message);
+                App.Logger.WriteWarning("ExtensionPage::PrefetchVersions", ex.Message);
             }
         }
     }
@@ -279,7 +279,7 @@ public partial class ExtensionPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ExtensionPage::LoadReleases", ex.Message);
+            App.Logger.WriteWarning("ExtensionPage::LoadReleases", ex.Message);
         }
         if (generation != Volatile.Read(ref _releaseGeneration) || !ReferenceEquals(_detailItem, asset))
             return;

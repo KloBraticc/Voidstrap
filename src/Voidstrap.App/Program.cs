@@ -88,8 +88,7 @@ public static class Program
         {
             try
             {
-                App.Logger.WriteLine("Program::Main", "App construction threw: " + ex.GetType().Name + " - " + ex.Message);
-                App.Logger.WriteException("Program::Main", ex);
+                App.Logger.WriteException("Program::Main", "The app could not be created", ex);
                 App.Logger.Flush();
             }
             catch
@@ -115,12 +114,12 @@ public static class Program
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1400 && app.Dispatcher.HasShutdownStarted)
         {
-            App.Logger.WriteLine("Program::Main", "Ignored a stale window handle during shutdown");
+            App.Logger.WriteWarning("Program::Main", "Ignored a stale window handle during shutdown");
             App.Logger.Flush();
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Program::Main", "App.Run threw: " + ex.GetType().Name + " - " + ex.Message);
+            App.Logger.WriteException("Program::Main", "The app stopped because of an unhandled error", ex);
             App.Logger.Flush();
             throw;
         }

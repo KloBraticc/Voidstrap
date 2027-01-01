@@ -174,8 +174,8 @@ namespace Voidstrap.Integrations.Overlays
             App.Logger.WriteLine(
                 "Overlays",
                 active
-                    ? "The Sober-native homepage shader is active, disabling delayed window capture"
-                    : "The Sober-native homepage shader is inactive, enabling the compatible window renderer"
+                    ? "The native Sober homepage shader is active, disabling delayed window capture"
+                    : "The native Sober homepage shader is inactive, enabling the compatible window renderer"
             );
             Refresh();
         }
@@ -314,7 +314,7 @@ namespace Voidstrap.Integrations.Overlays
                 catch (Exception ex)
                 {
                     if (Interlocked.Exchange(ref _linuxGameplayProbeFailureLogged, 1) == 0)
-                        App.Logger.WriteLine("OverlayHub", "The Linux gameplay state could not be checked: " + ex.Message);
+                        App.Logger.WriteWarning("OverlayHub", "The Linux gameplay state could not be checked: " + ex.Message);
                     return false;
                 }
             }
@@ -345,7 +345,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (!WaitForLinuxGameplayLeaseAcknowledgement(acknowledged, generation, 5000))
                 {
                     if (Interlocked.Exchange(ref _linuxGameplayLeaseFailureLogged, 1) == 0)
-                        App.Logger.WriteLine("OverlayHub", "The Linux gameplay state lease did not acknowledge its new state");
+                        App.Logger.WriteWarning("OverlayHub", "The Linux gameplay state lease did not acknowledge its new state");
                     return false;
                 }
                 if (!_linuxGameplayLeaseOperational)
@@ -392,7 +392,7 @@ namespace Voidstrap.Integrations.Overlays
                 signal.Dispose();
                 acknowledged.Dispose();
                 if (Interlocked.Exchange(ref _linuxGameplayLeaseFailureLogged, 1) == 0)
-                    App.Logger.WriteLine("OverlayHub", "The Linux gameplay state lease could not start: " + ex.Message);
+                    App.Logger.WriteWarning("OverlayHub", "The Linux gameplay state lease could not start: " + ex.Message);
                 return false;
             }
         }
@@ -440,7 +440,7 @@ namespace Voidstrap.Integrations.Overlays
             {
                 _linuxGameplayLeaseOperational = false;
                 if (Interlocked.Exchange(ref _linuxGameplayLeaseFailureLogged, 1) == 0)
-                    App.Logger.WriteLine("OverlayHub", "The Linux gameplay state lease stopped: " + ex.Message);
+                    App.Logger.WriteWarning("OverlayHub", "The Linux gameplay state lease stopped: " + ex.Message);
             }
             finally
             {
@@ -579,7 +579,7 @@ namespace Voidstrap.Integrations.Overlays
                         if (!_macHomepagePermissionLogged)
                         {
                             _macHomepagePermissionLogged = true;
-                            App.Logger.WriteLine(
+                            App.Logger.WriteWarning(
                                 "OverlayHub::StartMacHomepage",
                                 "Screen Recording access is not granted, the homepage background stays off"
                             );
@@ -638,7 +638,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (!_loggedLinuxHomepageUnavailable)
                 {
                     _loggedLinuxHomepageUnavailable = true;
-                    App.Logger.WriteLine("Overlays", "The Roblox homepage renderer needs an available composited X11 or XWayland display");
+                    App.Logger.WriteWarning("Overlays", "The Roblox homepage renderer needs an available composited X11 or XWayland display");
                 }
                 ScheduleLinuxHomepageRetry();
                 return false;
@@ -737,7 +737,7 @@ namespace Voidstrap.Integrations.Overlays
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("OverlayHub", "The Linux homepage ownership lock could not be opened: " + ex.Message);
+                    App.Logger.WriteWarning("OverlayHub", "The Linux homepage ownership lock could not be opened: " + ex.Message);
                     return false;
                 }
             }
@@ -794,7 +794,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("Overlays", "The Sober homepage retry failed: " + ex.Message);
+                App.Logger.WriteWarning("Overlays", "The Sober homepage retry failed: " + ex.Message);
             }
         }
 
@@ -1009,7 +1009,7 @@ namespace Voidstrap.Integrations.Overlays
                     else
                         fastFailures = 0;
                     if (fastFailures == 3)
-                        App.Logger.WriteLine("Overlays", "Compositor keeps ending quickly, retrying every 10 seconds");
+                        App.Logger.WriteWarning("Overlays", "Compositor keeps ending quickly, retrying every 10 seconds");
                     if (!token.IsCancellationRequested)
                         App.Logger.WriteLine("Overlays", "Compositor session ended, waiting for Roblox again");
                     if (token.WaitHandle.WaitOne(fastFailures >= 3 ? 10000 : 1000))
@@ -1076,7 +1076,7 @@ namespace Voidstrap.Integrations.Overlays
                     | AntiAliasing.AntiAliasingInterop.SWP_NOZORDER
                     | AntiAliasing.AntiAliasingInterop.SWP_NOACTIVATE
             );
-            App.Logger.WriteLine("Overlays", "Compositor stopped responding, hiding its window so Roblox stays visible");
+            App.Logger.WriteWarning("Overlays", "Compositor stopped responding, hiding its window so Roblox stays visible");
         }
 
         private static void WatchRoblox(CancellationTokenSource runCts)

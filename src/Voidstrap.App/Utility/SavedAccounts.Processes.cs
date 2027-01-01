@@ -85,7 +85,7 @@ public static partial class SavedAccounts
                     catch (Exception ex)
                         when (ex is InvalidOperationException or Win32Exception or NotSupportedException)
                     {
-                        App.Logger?.WriteLine(LOG_IDENT, "A Roblox process could not be closed: " + ex.Message);
+                        App.Logger?.WriteWarning(LOG_IDENT, "A Roblox process could not be closed: " + ex.Message);
                     }
                 }
             }

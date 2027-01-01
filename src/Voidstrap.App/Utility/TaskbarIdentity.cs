@@ -41,7 +41,7 @@ internal static partial class TaskbarIdentity
         int result = SHGetPropertyStoreForWindow(handle, PropertyStoreInterface, out IntPtr pointer);
         if (result < 0 || pointer == IntPtr.Zero)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The window property store could not be opened, error 0x" + result.ToString("X8"));
+            App.Logger.WriteWarning(LOG_IDENT, "The window property store could not be opened, error 0x" + result.ToString("X8"));
             return;
         }
         IPropertyStore? store = null;
@@ -54,7 +54,7 @@ internal static partial class TaskbarIdentity
             failure = Math.Min(failure, Set(store, AppIdKey, appId));
             failure = Math.Min(failure, store.Commit());
             if (failure < 0)
-                App.Logger.WriteLine(LOG_IDENT, "The taskbar identity could not be written, error 0x" + failure.ToString("X8"));
+                App.Logger.WriteWarning(LOG_IDENT, "The taskbar identity could not be written, error 0x" + failure.ToString("X8"));
         }
         catch (InvalidCastException ex)
         {

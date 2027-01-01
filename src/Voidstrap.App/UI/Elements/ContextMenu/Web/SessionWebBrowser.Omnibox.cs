@@ -585,7 +585,7 @@ public partial class SessionWebBrowser
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Find on page is not available: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Find on page is not available: " + ex.Message);
         }
     }
 
@@ -639,7 +639,7 @@ public partial class SessionWebBrowser
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Find on page failed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Find on page failed: " + ex.Message);
         }
     }
 

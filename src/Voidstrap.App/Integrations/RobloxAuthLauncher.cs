@@ -46,7 +46,7 @@ public static class RobloxAuthLauncher
         string? text = TryGetRobloxSecurityCookie();
         if (string.IsNullOrEmpty(text))
         {
-            App.Logger.WriteLine("RobloxAuthLauncher", "No .ROBLOSECURITY cookie available; cannot build auth-ticket URI.");
+            App.Logger.WriteWarning("RobloxAuthLauncher", "No Roblox sign in is available, the signed in launch link cannot be built");
             return null;
         }
         string? ticket = null;
@@ -56,7 +56,7 @@ public static class RobloxAuthLauncher
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxAuthLauncher", "Ticket fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxAuthLauncher", "Ticket fetch failed: " + ex.Message);
         }
         if (string.IsNullOrEmpty(ticket))
         {
@@ -104,7 +104,7 @@ public static class RobloxAuthLauncher
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxAuthLauncher", "ListPublicServerJobIdsAsync failed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxAuthLauncher", "ListPublicServerJobIdsAsync failed: " + ex.Message);
         }
         return ids;
     }
@@ -139,7 +139,7 @@ public static class RobloxAuthLauncher
             }
             if (!httpResponseMessage.IsSuccessStatusCode)
             {
-                App.Logger.WriteLine("RobloxAuthLauncher", $"Ticket endpoint returned {(int)httpResponseMessage.StatusCode}.");
+                App.Logger.WriteWarning("RobloxAuthLauncher", $"Ticket endpoint returned {(int)httpResponseMessage.StatusCode}.");
                 return null;
             }
             if (httpResponseMessage.Headers.TryGetValues("rbx-authentication-ticket", out IEnumerable<string>? values2))

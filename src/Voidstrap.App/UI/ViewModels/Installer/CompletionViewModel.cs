@@ -41,7 +41,7 @@ public class CompletionViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not flush settings before restarting: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not flush settings before restarting: " + ex.Message);
         }
 
         string executable = "";
@@ -95,7 +95,7 @@ public class CompletionViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not restart Voidstrap: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not restart Voidstrap: " + ex.Message);
             return false;
         }
     }

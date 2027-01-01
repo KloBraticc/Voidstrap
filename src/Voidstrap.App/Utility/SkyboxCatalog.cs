@@ -51,7 +51,7 @@ internal static class SkyboxCatalog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The saved skyboxes could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The saved skyboxes could not be read: " + ex.Message);
         }
         return Sort(names);
     }
@@ -73,7 +73,7 @@ internal static class SkyboxCatalog
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The skybox list could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The skybox list could not be saved: " + ex.Message);
         }
         return Sort(packs.Keys);
     }
@@ -98,7 +98,7 @@ internal static class SkyboxCatalog
             }
             catch (Exception ex) when (present && !token.IsCancellationRequested)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The " + name + " skybox could not be updated, keeping the saved copy: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The " + name + " skybox could not be updated, keeping the saved copy: " + ex.Message);
             }
             return folder;
         }

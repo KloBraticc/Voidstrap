@@ -134,7 +134,7 @@ internal static class RobloxGamesApi
         }
         catch (JsonException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Skipped a game Roblox described in an unexpected way: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Skipped a game Roblox described in an unexpected way: " + ex.Message);
             return null;
         }
     }

@@ -17,7 +17,7 @@ namespace Voidstrap.Models
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("IniFile::Read", $"Could not read {path}: {ex.Message}");
+                App.Logger?.WriteWarning("IniFile::Read", $"Could not read {path}: {ex.Message}");
                 return dict;
             }
 
@@ -51,7 +51,7 @@ namespace Voidstrap.Models
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("IniFile::Write", $"Could not save {path}: {ex.Message}");
+                App.Logger?.WriteWarning("IniFile::Write", $"Could not save {path}: {ex.Message}");
                 return false;
             }
         }

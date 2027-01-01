@@ -110,7 +110,7 @@ public partial class ChannelViewModel
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The saved game could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The saved game could not be loaded: " + ex.Message);
         }
     }
 }

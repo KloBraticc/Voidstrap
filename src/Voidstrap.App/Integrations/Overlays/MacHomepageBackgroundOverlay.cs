@@ -112,7 +112,8 @@ internal sealed class MacHomepageBackgroundOverlay : IDisposable
                 if (captured == _captureFailed)
                 {
                     _captureFailed = !captured;
-                    App.Logger.WriteLine(
+                    App.Logger.Write(
+                        captured ? LogSeverity.Info : LogSeverity.Warning,
                         LOG_IDENT,
                         captured
                             ? $"Capturing the Roblox window at {_width}x{_height}"
@@ -150,7 +151,7 @@ internal sealed class MacHomepageBackgroundOverlay : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A homepage frame failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "A homepage frame failed: " + ex.Message);
         }
         finally
         {

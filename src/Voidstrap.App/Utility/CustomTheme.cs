@@ -516,7 +516,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not load the base theme: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not load the base theme: " + ex.Message);
                 return new ResourceDictionary();
             }
         }
@@ -535,7 +535,7 @@ namespace Voidstrap.Utility
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LOG_IDENT, "Skipped theme key " + key + ": " + ex.Message);
+                    App.Logger?.WriteWarning(LOG_IDENT, "Skipped theme key " + key + ": " + ex.Message);
                 }
             }
 
@@ -564,7 +564,7 @@ namespace Voidstrap.Utility
                     ThemeValidationResult result = Validate(ReadFile(path));
                     if (result.Ok)
                         return Merge(result.Dictionary);
-                    App.Logger?.WriteLine(
+                    App.Logger?.WriteWarning(
                         LOG_IDENT,
                         "Custom theme rejected, using the built in theme instead: " + string.Join(" ", result.Errors.Take(2))
                     );
@@ -572,7 +572,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not read the custom theme: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not read the custom theme: " + ex.Message);
             }
             return Merge(null);
         }
@@ -746,7 +746,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not read the " + themeName + " theme: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not read the " + themeName + " theme: " + ex.Message);
                 return null;
             }
         }
@@ -797,7 +797,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not list theme profiles: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not list theme profiles: " + ex.Message);
                 return Array.Empty<string>();
             }
         }

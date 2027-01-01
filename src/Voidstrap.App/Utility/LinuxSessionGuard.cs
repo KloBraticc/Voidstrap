@@ -72,7 +72,7 @@ internal static class LinuxSessionGuard
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogIdent, "The session cannot come back after a crash: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The session cannot come back after a crash: " + ex.Message);
             }
         }
     }

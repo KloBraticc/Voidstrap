@@ -73,7 +73,7 @@ public partial class QuickSignInDialog : WpfUiWindow
         catch (OperationCanceledException) when (_token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Quick sign in stopped: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Quick sign in stopped: " + ex.Message);
             ShowProblem(Strings.Ui_Friends_Failed);
         }
     }
@@ -100,7 +100,7 @@ public partial class QuickSignInDialog : WpfUiWindow
             }
             catch (Exception ex) when (!_token.IsCancellationRequested && ++failures < MaxFailedChecks)
             {
-                App.Logger.WriteLine("QuickSignInDialog::WaitAsync", "A check failed, trying again: " + ex.Message);
+                App.Logger.WriteWarning("QuickSignInDialog::WaitAsync", "A check failed, trying again: " + ex.Message);
                 continue;
             }
             if (progress.State is not (QuickSignInState.Waiting or QuickSignInState.Found))
@@ -139,7 +139,7 @@ public partial class QuickSignInDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("QuickSignInDialog::Copy_Click", "The code could not be copied: " + ex.Message);
+            App.Logger.WriteWarning("QuickSignInDialog::Copy_Click", "The code could not be copied: " + ex.Message);
         }
     }
 

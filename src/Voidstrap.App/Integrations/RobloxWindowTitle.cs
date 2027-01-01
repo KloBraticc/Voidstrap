@@ -141,7 +141,7 @@ internal sealed class RobloxWindowTitle : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The game name could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The game name could not be loaded: " + ex.Message);
             }
         }
         string? name = details?.Data?.Name;
@@ -190,7 +190,7 @@ internal sealed class RobloxWindowTitle : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The server location could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The server location could not be loaded: " + ex.Message);
             return null;
         }
     }

@@ -181,7 +181,7 @@ namespace Voidstrap.UI.Elements.Controls
         private void OnStageFailed(object? sender, string message)
         {
             const string LOG_IDENT = "AvatarPreviewControl::OnStageFailed";
-            App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be drawn: " + message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The 3D avatar could not be drawn: " + message);
             _live = false;
             _failed = true;
             Stage.Stop();
@@ -207,7 +207,7 @@ namespace Voidstrap.UI.Elements.Controls
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The 3D background could not be shown: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The 3D background could not be shown: " + ex.Message);
             }
             Stage.SetBackdrop(backdrop);
             if (_live)

@@ -274,7 +274,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            Logger.WriteLine("App::CloseRuntimeOnExit", "The Roblox runtime could not be closed: " + ex.Message);
+            Logger.WriteWarning("App::CloseRuntimeOnExit", "The Roblox runtime could not be closed: " + ex.Message);
         }
     }
 
@@ -328,7 +328,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            Logger.WriteLine("App::StartApplication", "Voidstrap could not start: " + ex.Message);
+            Logger.WriteWarning("App::StartApplication", "Voidstrap could not start: " + ex.Message);
             return false;
         }
     }
@@ -341,7 +341,7 @@ public partial class App : Application
             SoftTerminate();
             return;
         }
-        Logger.WriteLine("App::RestartApplication", "Closing the current instance for the restart");
+        Logger.WriteLine("App::ExitForRestart", "Closing the current instance for the restart");
         ShutdownApplication((int)ErrorCode.ERROR_SUCCESS);
     }
 
@@ -388,7 +388,7 @@ public partial class App : Application
         )
         {
             _linuxRendererBlank = true;
-            Logger.WriteLine(LOG_IDENT, "No window could show a picture with the " + Voidstrap.Utility.LinuxStartup.ActiveStage + " renderer");
+            Logger.WriteWarning(LOG_IDENT, "No window could show a picture with the " + Voidstrap.Utility.LinuxStartup.ActiveStage + " renderer");
             Logger.Flush();
             _ = Voidstrap.Utility.LinuxStartup.TryReplaceRenderer();
         }
@@ -496,8 +496,7 @@ public partial class App : Application
             return;
         if (Voidstrap.Integrations.Plugins.ModCrashGuard.TryContain(ex))
             return;
-        Logger.WriteLine("App::GlobalExceptionHandler", "An exception occurred");
-        if (IsFatalException(ex))
+                if (IsFatalException(ex))
         {
             FinalizeExceptionHandling(e.Exception);
         }
@@ -513,7 +512,7 @@ public partial class App : Application
         const string LOG_IDENT = "App::TryReplaceLinuxRenderer";
         if (!Voidstrap.Utility.Platform.UsesLinuxHost || !Voidstrap.Utility.LinuxStartup.IsRendererFailure(ex))
             return false;
-        Logger.WriteLine(LOG_IDENT, "The " + Voidstrap.Utility.LinuxStartup.ActiveStage + " renderer failed: " + ex.Message.ReplaceLineEndings(" "));
+        Logger.WriteWarning(LOG_IDENT, "The " + Voidstrap.Utility.LinuxStartup.ActiveStage + " renderer failed: " + ex.Message.ReplaceLineEndings(" "));
         Logger.Flush();
         return Voidstrap.Utility.LinuxStartup.TryReplaceRenderer();
     }
@@ -639,7 +638,7 @@ public partial class App : Application
             }
             else
             {
-                Logger.WriteLine(
+                Logger.WriteWarning(
                     "App::DomainUnhandledException",
                     "The runtime reported a non exception failure, terminating: " + (e.IsTerminating ? "yes" : "no")
                 );
@@ -737,7 +736,7 @@ public partial class App : Application
             );
             if (githubRelease == null || githubRelease.Assets == null)
             {
-                Logger.WriteLine("App::GetLatestRelease", "Encountered invalid data");
+                Logger.WriteWarning("App::GetLatestRelease", "Encountered invalid data");
                 return null;
             }
             return githubRelease;
@@ -838,7 +837,7 @@ public partial class App : Application
         }
         if (Environment.OSVersion.Version.Major < 7)
         {
-            Logger.WriteLine("App::AssertWindowsOSVersion", $"Detected unsupported Windows version ({Environment.OSVersion.Version}).");
+            Logger.WriteWarning("App::AssertWindowsOSVersion", $"Detected unsupported Windows version ({Environment.OSVersion.Version}).");
             if (!LaunchSettings.QuietFlag.Active)
             {
                 Frontend.ShowMessageBox("Your Windows Version is not supported with Voidstrap!", MessageBoxImage.Hand);
@@ -1102,7 +1101,7 @@ public partial class App : Application
             {
                 Voidstrap.Platform.OperationResult registered = await registration.RegisterAllAsync(_lifetimeCancellation.SafeToken());
                 if (!registered.Succeeded)
-                    Logger.WriteLine("App::StartAsync", "Roblox URL registration failed: " + registered.Failure?.Message);
+                    Logger.WriteWarning("App::StartAsync", "Roblox URL registration failed: " + registered.Failure?.Message);
                 else
                     Logger.WriteLine("App::StartAsync", "Registered Roblox player and Studio URL handlers");
             }
@@ -1186,7 +1185,7 @@ public partial class App : Application
         {
             Voidstrap.Platform.OperationResult direct = Voidstrap.Platform.MacOS.MacOSProtocolRegistration.SetPlayerHandler(true);
             if (!direct.Succeeded)
-                Logger.WriteLine("App::StartAsync", "Roblox could not be set as the game link handler: " + direct.Failure?.Message);
+                Logger.WriteWarning("App::StartAsync", "Roblox could not be set as the game link handler: " + direct.Failure?.Message);
         }
         LinuxUiPerformance.Duration("Persistent state", persistentStateStarted);
         if (!portableLayout)
@@ -1324,7 +1323,7 @@ public partial class App : Application
                         }
                         else if (!RestartApplication([value], closeRuntime: false))
                         {
-                            Logger.WriteLine("App::OnMacOSUrlReceived", "The mod install link could not be passed to a new launch");
+                            Logger.WriteWarning("App::OnMacOSUrlReceived", "The mod install link could not be passed to a new launch");
                         }
                         return;
                     }
@@ -1335,7 +1334,7 @@ public partial class App : Application
                             : "Received Roblox player link"
                     );
                     if (!RestartApplication([deeplink.AbsoluteUri], closeRuntime: false))
-                        Logger.WriteLine("App::OnMacOSUrlReceived", "The Roblox link could not be passed to a new launch");
+                        Logger.WriteWarning("App::OnMacOSUrlReceived", "The Roblox link could not be passed to a new launch");
                 }),
                 DispatcherPriority.Background
             );
@@ -1362,7 +1361,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                Logger.WriteLine("App::RegisterExceptionHandlers", "Could not hook the forms thread exception: " + ex.Message);
+                Logger.WriteWarning("App::RegisterExceptionHandlers", "Could not hook the forms thread exception: " + ex.Message);
             }
         }
 #endif
@@ -1447,19 +1446,19 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            Logger?.WriteLine("App::ResolveBuildMetadata", "Could not resolve the build timestamp: " + ex.Message);
+            Logger?.WriteWarning("App::ResolveBuildMetadata", "Could not resolve the build timestamp: " + ex.Message);
         }
         return metadata;
     }
 
     private static void ConfigureBuildIdentity()
     {
-        Logger.WriteLine("App::OnStartup", "Starting Voidstrap v" + Version);
+        Logger.WriteLine("App::ConfigureBuildIdentity", "Starting Voidstrap v" + Version);
         string userAgent = "Voidstrap/" + Version;
         if (IsActionBuild)
         {
             Logger.WriteLine(
-                "App::OnStartup",
+                "App::ConfigureBuildIdentity",
                 $"Compiled {BuildMetadata.Timestamp.ToFriendlyString()} from commit {BuildMetadata.CommitHash} ({BuildMetadata.CommitRef})"
             );
             userAgent += IsProductionBuild ? " (Production)" : $" (Artifact {BuildMetadata.CommitHash}, {BuildMetadata.CommitRef})";
@@ -1468,7 +1467,7 @@ public partial class App : Application
         {
             string machine = BuildMetadata.Machine ?? "";
             Logger.WriteLine(
-                "App::OnStartup",
+                "App::ConfigureBuildIdentity",
                 string.IsNullOrWhiteSpace(machine)
                     ? "Compiled " + BuildMetadata.Timestamp.ToFriendlyString()
                     : "Compiled " + BuildMetadata.Timestamp.ToFriendlyString() + " from " + machine
@@ -1541,7 +1540,7 @@ public partial class App : Application
             AssetWarpLegacyCleanup.Run();
             if (!Voidstrap.Integrations.TelemetryBlockCleanup.Remove())
             {
-                Logger.WriteLine(
+                Logger.WriteWarning(
                     "App::RunFactoryReset",
                     "The legacy telemetry block in the hosts file could not be removed, continuing the reset. Voidstrap tries again on a later start"
                 );
@@ -1617,7 +1616,7 @@ public partial class App : Application
             return;
         }
         Logger.WriteLine(
-            "App::OnStartup",
+            "App::PrepareCloudSyncedInstall",
             "The install folder is synced by a cloud provider, Roblox data is stored under " + Paths.RobloxBase
         );
         Voidstrap.Utility.CloudFiles.Hydrate(Paths.Application);
@@ -1626,8 +1625,8 @@ public partial class App : Application
 
     private static void LogResolvedPaths()
     {
-        Logger.WriteLine("App::OnStartup", "Loaded from " + Paths.Process);
-        Logger.WriteLine("App::OnStartup", "Temp path is " + Paths.Temp);
+        Logger.WriteLine("App::LogResolvedPaths", "Loaded from " + Paths.Process);
+        Logger.WriteLine("App::LogResolvedPaths", "Temp path is " + Paths.Temp);
         _ = Task.Run(Installer.RemoveReplacedExecutables);
         Voidstrap.Utility.LogDiagnostics.WriteEnvironment();
         if (Logger.Initialized && !Logger.NoWriteMode)
@@ -1638,9 +1637,9 @@ public partial class App : Application
         if (!Voidstrap.Utility.Platform.IsWindows)
             return;
 
-        Logger.WriteLine("App::OnStartup", "WindowsStartMenu path is " + Paths.WindowsStartMenu);
+        Logger.WriteLine("App::LogResolvedPaths", "Start menu path is " + Paths.WindowsStartMenu);
         Logger.WriteLine(
-            "App::OnStartup",
+            "App::LogResolvedPaths",
             "DLL hijack protection pinned " + Voidstrap.Utility.LoaderHardening.PinnedModuleCount + " system modules"
         );
     }
@@ -1889,7 +1888,7 @@ public partial class App : Application
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            Logger.WriteLine("App::LinuxDeferredServices", "Background startup work failed: " + ex.Message);
+            Logger.WriteWarning("App::LinuxDeferredServices", "Background startup work failed: " + ex.Message);
         }
     }
 
@@ -2109,8 +2108,9 @@ public partial class App : Application
             _macActivationTimer.Tick -= OnMacActivationTick;
             _macActivationTimer = null;
         }
-        Logger.WriteLine(
-            "App::ActivateMacApplication",
+        Logger.Write(
+            keyWindow ? LogSeverity.Info : LogSeverity.Warning,
+            "App::OnMacActivationTick",
             (keyWindow ? "Brought Voidstrap to the front, " : "Voidstrap could not be brought to the front, ")
                 + Voidstrap.Platform.MacOS.MacOSApplication.Describe()
         );
@@ -2165,7 +2165,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            Logger.WriteLine("App::ApplySmoothFontEdges", "Smooth font edges could not be applied: " + ex.Message);
+            Logger.WriteWarning("App::ApplySmoothFontEdges", "Smooth font edges could not be applied: " + ex.Message);
         }
     }
 
@@ -2210,7 +2210,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            Logger.WriteLine(LOG_IDENT, "Clear font could not be applied, keeping the default text rendering: " + ex.Message);
+            Logger.WriteWarning(LOG_IDENT, "Clear font could not be applied, keeping the default text rendering: " + ex.Message);
             try
             {
                 element.ClearValue(TextOptions.TextFormattingModeProperty);
@@ -2224,11 +2224,11 @@ public partial class App : Application
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             Logger.WriteLine(
-                "App::OnStartup",
+                "App::LogRenderMode",
                 "Rendering through ProGPU on WebGPU, the adapter is logged once the first window has a GPU device"
             );
             Logger.WriteLine(
-                "App::OnStartup",
+                "App::LogRenderMode",
                 "Linux session: "
                     + (Environment.GetEnvironmentVariable("XDG_SESSION_TYPE") ?? "unknown")
                     + ", windowing: "
@@ -2240,12 +2240,12 @@ public partial class App : Application
             );
             Voidstrap.Platform.Linux.LinuxSteamOSInfo steamOS = Voidstrap.Platform.Linux.LinuxSteamOS.Current;
             if (steamOS.IsSteamOSLike || steamOS.IsGamescopeSession)
-                Logger.WriteLine("App::OnStartup", "Running " + steamOS.Describe());
+                Logger.WriteLine("App::LogRenderMode", "Running " + steamOS.Describe());
             if (Voidstrap.Platform.Linux.LinuxFlatpakHost.IsSandboxed)
             {
                 bool hasX11 = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY"));
                 Logger.WriteLine(
-                    "App::OnStartup",
+                    "App::LogRenderMode",
                     hasX11
                         ? "Running inside the Flatpak sandbox with X11 access"
                         : "Running inside the Flatpak sandbox without X11 access, so windows cannot be dragged, snapped or shaped. Allow the X11 socket for "
@@ -2451,7 +2451,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            Logger.WriteLine("App::RemoveWebsiteLeftovers", "Could not remove old website data: " + ex.Message);
+            Logger.WriteWarning("App::RemoveWebsiteLeftovers", "Could not remove old website data: " + ex.Message);
         }
     }
 
@@ -2462,12 +2462,12 @@ public partial class App : Application
             if (File.Exists(path))
             {
                 File.Delete(path);
-                Logger.WriteLine("App::RemoveWebsiteLeftovers", "Removed " + Path.GetFileName(path));
+                Logger.WriteLine("App::TryDeleteLeftover", "Removed " + Path.GetFileName(path));
             }
         }
         catch (Exception ex)
         {
-            Logger.WriteLine("App::RemoveWebsiteLeftovers", "Could not remove " + Path.GetFileName(path) + ": " + ex.Message);
+            Logger.WriteWarning("App::TryDeleteLeftover", "Could not remove " + Path.GetFileName(path) + ": " + ex.Message);
         }
     }
 
@@ -2505,7 +2505,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                Logger.WriteException("App::OnStartup::Snap Tap", ex);
+                Logger.WriteException("App::ApplySnapTapFromSettings", ex);
             }
             finally
             {
@@ -2612,8 +2612,8 @@ public partial class App : Application
         {
             try
             {
-                Logger.WriteLine(
-                    "App::OnExit",
+                Logger.WriteWarning(
+                    "App::TryShutdown",
                     "Skipped a shutdown step because a library could not be loaded, usually because Voidstrap was just updated while running: "
                         + ex.Message
                 );
@@ -2624,7 +2624,7 @@ public partial class App : Application
         {
             try
             {
-                Logger.WriteException("App::OnExit", ex);
+                Logger.WriteException("App::TryShutdown", ex);
             }
             catch { }
         }

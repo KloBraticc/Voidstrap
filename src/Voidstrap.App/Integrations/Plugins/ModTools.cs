@@ -66,7 +66,7 @@ internal static class ModTypes
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("VoidstrapMods", "The type files could not be written: " + ex.Message);
+            App.Logger.WriteWarning("VoidstrapMods", "The type files could not be written: " + ex.Message);
         }
     }
 

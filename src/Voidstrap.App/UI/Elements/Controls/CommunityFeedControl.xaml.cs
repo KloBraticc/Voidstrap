@@ -93,7 +93,7 @@ public partial class CommunityFeedControl : UserControl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
         if (token.IsCancellationRequested)
             return;

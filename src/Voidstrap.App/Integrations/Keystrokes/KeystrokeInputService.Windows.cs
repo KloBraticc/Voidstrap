@@ -81,7 +81,7 @@ internal static partial class KeystrokeInputService
         {
             if (!RegisterRawInput(RawInputInBackground, source.Handle))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Windows refused the key input registration, error " + Marshal.GetLastPInvokeError());
+                App.Logger.WriteWarning(LOG_IDENT, "Windows refused the key input registration, error " + Marshal.GetLastPInvokeError());
                 return;
             }
             RawMouse.Reported += OnMouseReport;

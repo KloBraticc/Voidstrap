@@ -133,12 +133,12 @@ public class UniverseDetails
             }
             catch (Exception ex) when (attempt < 3 && ex is not Http.RateLimitedException)
             {
-                App.Logger.WriteLine("UniverseDetails::FetchBulk(Games)", "Attempt " + attempt + " failed, retrying: " + ex.Message);
+                App.Logger.WriteWarning("UniverseDetails::FetchBatch", "Attempt " + attempt + " failed, retrying: " + ex.Message);
                 await Task.Delay(1000 * attempt, token).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("UniverseDetails::FetchBulk(Games)", ex);
+                App.Logger.WriteException("UniverseDetails::FetchBatch", ex);
                 throw new InvalidHTTPResponseException(
                     "Roblox API for Game Details did not respond. This is normally a transient issue; try again in a moment."
                 );
@@ -223,7 +223,7 @@ public class UniverseDetails
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("UniverseDetails::FetchThumbnails", "Attempt " + attempt + " failed: " + ex.Message);
+                App.Logger.WriteWarning("UniverseDetails::FetchThumbnails", "Attempt " + attempt + " failed: " + ex.Message);
             }
             pending = pending
                 .Where(id => !result.TryGetValue(id, out ThumbnailResponse? thumbnail) || IsStillGenerating(thumbnail))
@@ -426,16 +426,16 @@ public class UniverseDetails
                 }
                 else
                 {
-                    App.Logger.WriteLine(
-                        "UniverseDetails::ResolvePlaces",
+                    App.Logger.WriteWarning(
+                        "UniverseDetails::ResolvePlaceBatch",
                         "The bulk place lookup returned an unexpected response for " + placeIds.Count + " places"
                     );
                 }
             }
             catch (JsonException)
             {
-                App.Logger.WriteLine(
-                    "UniverseDetails::ResolvePlaces",
+                App.Logger.WriteWarning(
+                    "UniverseDetails::ResolvePlaceBatch",
                     "The bulk place lookup returned unreadable data for " + placeIds.Count + " places"
                 );
             }
@@ -464,8 +464,8 @@ public class UniverseDetails
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(
-                        "UniverseDetails::ResolvePlaces",
+                    App.Logger.WriteWarning(
+                        "UniverseDetails::ResolvePlaceBatch",
                         "Universe lookup failed for place " + placeId + ": " + ex.Message
                     );
                 }

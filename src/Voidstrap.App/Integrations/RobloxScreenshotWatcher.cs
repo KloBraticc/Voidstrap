@@ -43,7 +43,7 @@ internal sealed partial class RobloxScreenshotWatcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Clipboard sequence unavailable: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Clipboard sequence unavailable: " + ex.Message);
         }
         _ = PollAsync(_cts.Token);
     }
@@ -61,7 +61,7 @@ internal sealed partial class RobloxScreenshotWatcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not watch " + folder + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not watch " + folder + ": " + ex.Message);
         }
     }
 
@@ -106,7 +106,7 @@ internal sealed partial class RobloxScreenshotWatcher : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Error: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The clipboard could not be checked for a screenshot: " + ex.Message);
             }
         }
     }
