@@ -60,7 +60,10 @@ final class Month {
         Store store = Store.get(c);
         String[] vote = store.setting(VOTE, "").split(":");
         if (m.mine > 0) m.remember(store);
-        else if (vote.length == 2 && vote[0].equals(m.month)) m.mine = Long.parseLong(vote[1]);
+        else if (vote.length == 2 && vote[0].equals(m.month)) {
+            long voted = Long.parseLong(vote[1]);
+            if (m.locked || m.winner == null || voted != m.winner.universeId) m.mine = voted;
+        }
         return m;
     }
 
