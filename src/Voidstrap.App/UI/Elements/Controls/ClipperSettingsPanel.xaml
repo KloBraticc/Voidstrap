@@ -67,7 +67,7 @@
         <controls:OptionControl Header="{resources:Loc Ui_Clipper_OutputVolume}" IsEnabled="{Binding UsesSystemAudio}">
           <StackPanel Orientation="Horizontal">
             <Slider x:Name="OutputVolumeSlider" Width="150" Minimum="5" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding OutputVolume, Mode=TwoWay, Delay=500}" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding Value, ElementName=OutputVolumeSlider, StringFormat={}{0:0}%}" Width="46" VerticalAlignment="Center" TextAlignment="Right" />
+            <TextBlock Text="{Binding Value, Source={x:Reference OutputVolumeSlider}, StringFormat={}{0:0}%}" Width="46" VerticalAlignment="Center" TextAlignment="Right" />
             <CheckBox Content="{resources:Loc Ui_Clipper_Mute}" Margin="14,0,0,0" VerticalAlignment="Center" IsChecked="{Binding OutputMuted, Mode=TwoWay}" />
           </StackPanel>
         </controls:OptionControl>
@@ -81,7 +81,7 @@
         <controls:OptionControl Header="{resources:Loc Ui_Clipper_MicrophoneVolume}" IsEnabled="{Binding Microphone}">
           <StackPanel Orientation="Horizontal">
             <Slider x:Name="MicrophoneVolumeSlider" Width="150" Minimum="5" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding MicrophoneVolume, Mode=TwoWay, Delay=500}" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding Value, ElementName=MicrophoneVolumeSlider, StringFormat={}{0:0}%}" Width="46" VerticalAlignment="Center" TextAlignment="Right" />
+            <TextBlock Text="{Binding Value, Source={x:Reference MicrophoneVolumeSlider}, StringFormat={}{0:0}%}" Width="46" VerticalAlignment="Center" TextAlignment="Right" />
             <CheckBox Content="{resources:Loc Ui_Clipper_Mute}" Margin="14,0,0,0" VerticalAlignment="Center" IsChecked="{Binding MicrophoneMuted, Mode=TwoWay}" />
           </StackPanel>
         </controls:OptionControl>

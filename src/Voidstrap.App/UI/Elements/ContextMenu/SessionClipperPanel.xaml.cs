@@ -137,19 +137,20 @@ public partial class SessionClipperPanel : Window
     private async void RecordButton_Click(object sender, RoutedEventArgs e)
     {
         _settings.ClipperEnabled = true;
-        await RunAsync(static () => ClipperService.ToggleRecordingAsync());
+        await RunAsync(static () => ClipperService.ToggleRecordingAsync(), Strings.Ui_Clipper_ErrorCapture);
     }
 
     private async void SaveButton_Click(object sender, RoutedEventArgs e)
     {
         _saving = true;
-        await RunAsync(static () => ClipperService.SaveClipAsync());
+        await RunAsync(static () => ClipperService.SaveClipAsync(), Strings.Ui_Clipper_SaveFailed);
         _saving = false;
         UpdateStatus();
     }
 
-    private async Task<SavedClipInfo?> RunAsync(Func<Task<ClipperResult>> work)
+    private async Task<SavedClipInfo?> RunAsync(Func<Task<ClipperResult>> work, string failure)
     {
+        const string LOG_IDENT = "SessionClipperPanel::RunAsync";
         _busy = true;
         ShowFeedback(null);
         UpdateStatus();
@@ -157,6 +158,11 @@ public partial class SessionClipperPanel : Window
         try
         {
             result = await work();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+            ShowFeedback(failure);
         }
         finally
         {

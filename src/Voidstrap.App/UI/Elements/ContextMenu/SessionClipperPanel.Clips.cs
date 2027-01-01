@@ -25,6 +25,20 @@ public partial class SessionClipperPanel
 
     private async Task RefreshClipsAsync()
     {
+        const string LOG_IDENT = "SessionClipperPanel::RefreshClipsAsync";
+        try
+        {
+            await LoadClipsAsync();
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+        }
+    }
+
+    private async Task LoadClipsAsync()
+    {
         int version = ++_listVersion;
         List<SavedClipInfo> clips = await ClipLibrary.ListAsync();
         if (version != _listVersion || _closing.IsCancellationRequested)
@@ -37,16 +51,12 @@ public partial class SessionClipperPanel
         );
         Clips.ItemsSource = _items;
         NoClips.Visibility = _items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        try
+        foreach (ClipItemViewModel item in _items.Where(static item => item.Thumbnail == null).ToList())
         {
-            foreach (ClipItemViewModel item in _items.Where(static item => item.Thumbnail == null).ToList())
-            {
-                if (version != _listVersion || !TitleScrollHost.IsVisible)
-                    return;
-                item.Thumbnail = await ClipLibrary.ThumbnailAsync(item.Clip, _closing.SafeToken());
-            }
+            if (version != _listVersion || !TitleScrollHost.IsVisible)
+                return;
+            item.Thumbnail = await ClipLibrary.ThumbnailAsync(item.Clip, _closing.SafeToken());
         }
-        catch (OperationCanceledException) { }
     }
 
     private void RefreshClips_Click(object sender, RoutedEventArgs e) => _ = RefreshClipsAsync();
@@ -76,7 +86,7 @@ public partial class SessionClipperPanel
     private async void RewindButton_Click(object sender, RoutedEventArgs e)
     {
         CloseCutter();
-        if (await RunAsync(ClipperService.CaptureRewindAsync) is { } replay && !_closing.IsCancellationRequested)
+        if (await RunAsync(ClipperService.CaptureRewindAsync, Strings.Ui_Clipper_RewindFailed) is { } replay && !_closing.IsCancellationRequested)
             OpenCutter(replay, true);
     }
 
@@ -180,7 +190,7 @@ public partial class SessionClipperPanel
     private async void SaveReplay_Click(object sender, RoutedEventArgs e)
     {
         if (_cut is { } replay)
-            await RunAsync(() => ClipperService.SaveRewindAsync(replay.FullPath, _cutStartMs, _cutEndMs));
+            await RunAsync(() => ClipperService.SaveRewindAsync(replay.FullPath, _cutStartMs, _cutEndMs), Strings.Ui_Clipper_SaveFailed);
     }
 
     private void SaveCopy_Click(object sender, RoutedEventArgs e) => TrimAsync(false);
@@ -189,7 +199,7 @@ public partial class SessionClipperPanel
 
     private async void TrimAsync(bool replace)
     {
-        if (_cut is not { } clip || await RunAsync(() => ClipLibrary.TrimAsync(clip.FullPath, _cutStartMs, _cutEndMs, replace)) is not { } trimmed)
+        if (_cut is not { } clip || await RunAsync(() => ClipLibrary.TrimAsync(clip.FullPath, _cutStartMs, _cutEndMs, replace), Strings.Ui_Clipper_TrimFailed) is not { } trimmed)
             return;
         if (clip == _cut)
             CloseCutter();
