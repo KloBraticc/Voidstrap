@@ -84,7 +84,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 
     public string SnapTapAccessDescription =>
         Voidstrap.Utility.Platform.IsMacOS
-            ? Voidstrap.Platform.MacOS.MacOSInputAccess.IsGranted
+            ? Voidstrap.Platform.MacOS.MacOSInputAccess.IsGrantedWithoutPrompt
                 ? Strings.Ui_Integrations_SnapTapAccess_MacGranted
                 : Strings.Ui_Integrations_SnapTapAccess_MacDenied
             : string.Format(

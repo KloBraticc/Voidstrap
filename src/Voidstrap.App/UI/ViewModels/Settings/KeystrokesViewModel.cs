@@ -94,7 +94,11 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     public bool OverlayEnabled
     {
         get => Settings.KeystrokesOverlayEnabled;
-        set => Set(OverlayEnabled, value, static enabled => Settings.KeystrokesOverlayEnabled = enabled);
+        set
+        {
+            if (Set(OverlayEnabled, value, static enabled => Settings.KeystrokesOverlayEnabled = enabled) && value)
+                _ = KeystrokeInputService.ShowInMacListAsync();
+        }
     }
 
     public ObservableCollection<string> Themes { get; } = [];

@@ -84,13 +84,17 @@ internal static partial class KeystrokeInputService
 
     public static bool MacNeedsInputAccess => Voidstrap.Utility.Platform.IsMacOS && !MacOSInputAccess.CanListen;
 
-    public static async Task GrantMacInputAccessAsync()
+    public static Task GrantMacInputAccessAsync() => AskMacAsync(MacOSInputAccess.RequestListening);
+
+    public static Task ShowInMacListAsync() => MacNeedsInputAccess ? AskMacAsync(MacOSInputAccess.ShowInList) : Task.CompletedTask;
+
+    private static async Task AskMacAsync(Action ask)
     {
-        const string LOG_IDENT = "KeystrokeInputService::GrantMacInputAccessAsync";
+        const string LOG_IDENT = "KeystrokeInputService::AskMacAsync";
 
         try
         {
-            await Task.Run(MacOSInputAccess.RequestListening);
+            await Task.Run(ask);
         }
         catch (Exception ex)
         {

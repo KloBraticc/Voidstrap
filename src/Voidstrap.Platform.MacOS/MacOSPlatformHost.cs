@@ -114,7 +114,7 @@ public sealed class MacOSPlatformHost : IPlatformHost
 
 	private static CapabilityDescriptor CreateInputCapability()
 	{
-		return MacOSInputAccess.IsGranted
+		return MacOSInputAccess.IsGrantedWithoutPrompt
 			? new CapabilityDescriptor(FeatureId.GlobalInput, CapabilityState.Available, "Snap Tap filters paired keys while Roblox is focused")
 			: new CapabilityDescriptor(FeatureId.GlobalInput, CapabilityState.RequiresPermission, "Snap Tap needs Accessibility access", "Enable Voidstrap in System Settings, Privacy & Security, Accessibility");
 	}

@@ -50,6 +50,13 @@ public static class Program
     public static void Main()
     {
         string[] cmdLineArgs = Environment.GetCommandLineArgs();
+#if CROSSPLAT
+        if (Utility.Platform.IsMacOS && Voidstrap.Platform.MacOS.MacOSInputAccess.TryList(cmdLineArgs, out int inputAccess))
+        {
+            Environment.Exit(inputAccess);
+            return;
+        }
+#endif
         Utility.DotNetRuntimeSelection.LaunchPreferred(cmdLineArgs);
         Voidstrap.Core.UnixSystem.UseSystemOpenSsl();
         AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
