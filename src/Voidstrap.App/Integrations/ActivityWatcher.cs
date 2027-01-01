@@ -127,6 +127,8 @@ public partial class ActivityWatcher : IDisposable
     private static readonly TimeSpan GameMessageReadDelay = TimeSpan.FromMilliseconds(250);
     private static readonly TimeSpan FastReadDelay = TimeSpan.FromMilliseconds(10);
     private static readonly TimeSpan HomeScreenReadDelay = TimeSpan.FromMilliseconds(100);
+    private static readonly TimeSpan NativeReadInterval = TimeSpan.FromMilliseconds(OperatingSystem.IsWindows() ? 30 : 15);
+    private const int MaxFailedReads = 30;
     private const long ExpectedJoinMilliseconds = 15000;
 
     private static readonly string? LaunchStatusFile = Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE");
@@ -219,9 +221,13 @@ public partial class ActivityWatcher : IDisposable
 
     internal bool ExpectsGameMessages { get; set; }
 
+    private bool ReadsFast => Environment.TickCount64 < Volatile.Read(ref _fastReadsUntil);
+
+    private bool FollowsHomeScreen => _homeScreenSince != 0 && Overlays.OverlaySettings.HomepageBackgroundEnabled;
+
     private TimeSpan ReadDelay =>
-        Environment.TickCount64 < Volatile.Read(ref _fastReadsUntil) ? FastReadDelay
-        : _homeScreenSince != 0 && Overlays.OverlaySettings.HomepageBackgroundEnabled ? HomeScreenReadDelay
+        ReadsFast ? FastReadDelay
+        : FollowsHomeScreen ? HomeScreenReadDelay
         : ExpectsGameMessages && InGame || Overlays.OverlaySettings.HomepageBackgroundEnabled ? GameMessageReadDelay
         : IdleReadDelay;
 
@@ -930,7 +936,12 @@ public partial class ActivityWatcher : IDisposable
         }
         if (NativeLogTail.Open(logFileInfo.FullName, LogMarkers) is NativeLogTail nativeTail)
         {
-            await RunNativeAsync(nativeTail, logFileInfo, token);
+            await Task.Factory.StartNew(
+                () => RunNative(nativeTail, token),
+                CancellationToken.None,
+                TaskCreationOptions.LongRunning,
+                TaskScheduler.Default
+            );
             return;
         }
         FileStream fileStream;
@@ -1027,16 +1038,42 @@ public partial class ActivityWatcher : IDisposable
         }
     }
 
-    private async Task RunNativeAsync(NativeLogTail tail, FileInfo logFileInfo, CancellationToken token)
+    private void RunNative(NativeLogTail tail, CancellationToken token)
     {
-        App.Logger.WriteLine("ActivityWatcher::RunNativeAsync", "Opened " + LogLocation + " with the native reader");
-        StartLogWatcher(logFileInfo);
-        RaiseEvent(OnLogOpen, "OnLogOpen");
+        const string LOG_IDENT = "ActivityWatcher::RunNative";
+        int failedReads = 0;
+        bool caughtUp = false;
         try
         {
+            using CancellationTokenRegistration stop = token.Register(() => Volatile.Read(ref tail).Stop());
+            App.Logger.WriteLine(LOG_IDENT, "Opened " + LogLocation + " with the native reader");
+            RaiseEvent(OnLogOpen, "OnLogOpen");
             while (!IsDisposed && !token.IsCancellationRequested)
             {
-                NativeLogTail.Result result = tail.Next(out string? text);
+                NativeLogTail.Result result = tail.Wait(
+                    ReadsFast ? FastReadDelay : NativeReadInterval,
+                    !caughtUp ? TimeSpan.Zero
+                        : FollowsHomeScreen ? HomeScreenReadDelay
+                        : IdleReadDelay,
+                    out string? text
+                );
+                if (IsDisposed || token.IsCancellationRequested)
+                    return;
+                if (result == NativeLogTail.Result.Failed)
+                {
+                    failedReads++;
+                    if (failedReads == 1)
+                        App.Logger.WriteWarning(LOG_IDENT, "The Roblox log could not be read, trying again");
+                    if (failedReads == MaxFailedReads)
+                    {
+                        App.Logger.WriteWarning(LOG_IDENT, "The Roblox log still cannot be read, giving up on it");
+                        return;
+                    }
+                    token.WaitHandle.WaitOne(IdleReadDelay);
+                    continue;
+                }
+                failedReads = 0;
+                caughtUp = result == NativeLogTail.Result.Idle;
                 if (result == NativeLogTail.Result.Line && text != null)
                 {
                     try
@@ -1045,47 +1082,33 @@ public partial class ActivityWatcher : IDisposable
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteException("ActivityWatcher::RunNativeAsync", ex);
+                        App.Logger.WriteException(LOG_IDENT, ex);
                     }
                     continue;
-                }
-                if (result == NativeLogTail.Result.Failed)
-                {
-                    App.Logger.WriteWarning("ActivityWatcher::RunNativeAsync", "Read failed in the native reader");
-                    return;
                 }
                 if (result == NativeLogTail.Result.Restarted)
                 {
                     LeaveHomeScreen();
-                    App.Logger.WriteLine("ActivityWatcher::RunNativeAsync", "The Roblox log started over, reading it again from the top");
+                    App.Logger.WriteLine(LOG_IDENT, "The Roblox log started over, reading it again from the top");
                     continue;
                 }
                 if (
-                    Voidstrap.Utility.Platform.UsesLinuxHost
-                    && NewerLinuxLog(File.GetLastWriteTimeUtc(LogLocation)) is FileInfo replacement
+                    IsLinuxLogScanDue
+                    && NewerLinuxLog(tail.LastWriteTimeUtc) is FileInfo replacement
                     && NativeLogTail.Open(replacement.FullName, LogMarkers) is NativeLogTail reopened
                 )
                 {
-                    tail.Dispose();
-                    tail = reopened;
+                    Interlocked.Exchange(ref tail, reopened).Dispose();
                     LogLocation = replacement.FullName;
-                    StopLogWatcher();
-                    StartLogWatcher(replacement);
-                    App.Logger.WriteLine("ActivityWatcher::RunNativeAsync", "The selected player runtime started a new log, now reading " + LogLocation);
+                    App.Logger.WriteLine(LOG_IDENT, "The selected player runtime started a new log, now reading " + LogLocation);
                     CloseSessionForNewLinuxLog();
+                    caughtUp = false;
                     continue;
                 }
                 ReportHomeScreen();
-                try
-                {
-                    await _logSignal.WaitAsync(ReadDelay, token);
-                }
-                catch (OperationCanceledException) when (token.IsCancellationRequested)
-                {
-                    return;
-                }
             }
         }
+        catch (ObjectDisposedException) when (IsDisposed) { }
         finally
         {
             tail.Dispose();
@@ -1178,9 +1201,11 @@ public partial class ActivityWatcher : IDisposable
         return string.Equals(Path.GetFileName(directory), "sober_logs", StringComparison.Ordinal);
     }
 
+    private bool IsLinuxLogScanDue => Voidstrap.Utility.Platform.UsesLinuxHost && Environment.TickCount64 >= _nextLogScan;
+
     private FileInfo? NewerLinuxLog(DateTime currentWriteUtc)
     {
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost || Environment.TickCount64 < _nextLogScan)
+        if (!IsLinuxLogScanDue)
         {
             return null;
         }

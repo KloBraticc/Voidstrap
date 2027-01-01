@@ -1,130 +1,270 @@
 #![allow(clippy::missing_safety_doc)]
 
-use aho_corasick::AhoCorasick;
-use std::collections::VecDeque;
+mod search;
+
+use search::{first_break, last_break, Search};
 use std::fs::File;
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{self, ErrorKind};
+use std::ops::Range;
 use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::sync::{Condvar, Mutex, PoisonError};
+use std::time::{Duration, Instant, UNIX_EPOCH};
 
-const CHUNK: usize = 64 * 1024;
+const CHUNK: usize = 256 * 1024;
+const SMALL_BUFFER: usize = 16 * 1024;
 const MAX_LINE: usize = 4 * 1024 * 1024;
+const HEAD: usize = 1024;
 
-pub enum Next {
-    Line(Vec<u8>),
+#[derive(Debug)]
+pub enum Next<'a> {
+    Line(&'a [u8]),
+    Idle,
+    Restarted,
+}
+
+enum Step {
+    Line(Range<usize>),
     Idle,
     Restarted,
 }
 
 pub struct Tail {
     file: File,
-    markers: AhoCorasick,
+    search: Search,
     position: u64,
     buffer: Vec<u8>,
+    next: usize,
+    complete: usize,
+    filled: usize,
     skipping: bool,
-    ready: VecDeque<Vec<u8>>,
-}
-
-fn first_break(bytes: &[u8]) -> Option<usize> {
-    memchr::memchr2(b'\n', b'\r', bytes)
-}
-
-fn last_break(bytes: &[u8]) -> Option<usize> {
-    memchr::memrchr2(b'\n', b'\r', bytes)
+    at_end: bool,
+    head: Vec<u8>,
 }
 
 impl Tail {
-    pub fn open(path: &str, markers: &[&str]) -> std::io::Result<Tail> {
-        let file = File::open(path)?;
-        let markers = AhoCorasick::builder()
-            .match_kind(aho_corasick::MatchKind::LeftmostFirst)
-            .build(markers.iter().filter(|marker| !marker.is_empty()))
-            .map_err(std::io::Error::other)?;
+    pub fn open(path: &str, markers: &[&str]) -> io::Result<Tail> {
         Ok(Tail {
-            file,
-            markers,
+            file: File::open(path)?,
+            search: Search::new(markers).map_err(io::Error::other)?,
             position: 0,
-            buffer: Vec::with_capacity(CHUNK * 2),
+            buffer: vec![0; SMALL_BUFFER],
+            next: 0,
+            complete: 0,
+            filled: 0,
             skipping: false,
-            ready: VecDeque::new(),
+            at_end: true,
+            head: Vec::new(),
         })
     }
 
-    pub fn poll(&mut self) -> std::io::Result<Next> {
+    pub fn poll(&mut self) -> io::Result<Next<'_>> {
+        Ok(match self.step()? {
+            Step::Line(line) => Next::Line(&self.buffer[line]),
+            Step::Idle => Next::Idle,
+            Step::Restarted => Next::Restarted,
+        })
+    }
+
+    pub fn modified(&self) -> io::Result<i64> {
+        let time = self.file.metadata()?.modified()?;
+        Ok(match time.duration_since(UNIX_EPOCH) {
+            Ok(after) => after.as_millis() as i64,
+            Err(before) => -(before.duration().as_millis() as i64),
+        })
+    }
+
+    fn step(&mut self) -> io::Result<Step> {
+        let mut looked = false;
         loop {
-            if let Some(line) = self.ready.pop_front() {
-                return Ok(Next::Line(line));
+            if let Some(line) = self.search.find_line(&self.buffer, self.next, self.complete) {
+                self.next = (line.end + 1).min(self.complete);
+                return Ok(Step::Line(line));
             }
-            let carried = self.buffer.len();
-            self.buffer.resize(carried + CHUNK, 0);
-            let read = match self.file.read(&mut self.buffer[carried..]) {
-                Ok(read) => read,
-                Err(error) => {
-                    self.buffer.truncate(carried);
-                    return Err(error);
+            self.next = self.complete;
+            if self.at_end {
+                if looked {
+                    return Ok(Step::Idle);
                 }
-            };
-            self.buffer.truncate(carried + read);
-            if read == 0 {
-                let length = self.file.metadata()?.len();
-                if length < self.position {
-                    self.file.seek(SeekFrom::Start(0))?;
-                    self.position = 0;
-                    self.buffer.clear();
-                    self.skipping = false;
-                    return Ok(Next::Restarted);
+                let length = file_length(&self.file)?;
+                if length == self.position {
+                    self.release_memory();
+                    return Ok(Step::Idle);
                 }
-                return Ok(Next::Idle);
+                if length < self.position || !self.has_same_head()? {
+                    self.restart();
+                    return Ok(Step::Restarted);
+                }
+                self.make_room(length - self.position);
+            } else {
+                self.make_room(CHUNK as u64);
             }
-            self.position += read as u64;
-            self.scan(carried);
+            let read = read_at(&self.file, &mut self.buffer[self.filled..], self.position)?;
+            looked = true;
+            self.at_end = read < self.buffer.len() - self.filled;
+            self.take(read);
         }
     }
 
-    fn scan(&mut self, carried: usize) {
-        let mut start = 0;
+    fn take(&mut self, read: usize) {
+        let fresh = self.filled..self.filled + read;
+        if self.head.len() < HEAD && self.position == self.head.len() as u64 {
+            let missing = (HEAD - self.head.len()).min(read);
+            self.head.extend_from_slice(&self.buffer[fresh.start..fresh.start + missing]);
+        }
+        self.position += read as u64;
         if self.skipping {
-            match first_break(&self.buffer[carried..]) {
-                Some(offset) => {
-                    self.skipping = false;
-                    start = carried + offset + 1;
-                }
-                None => {
-                    self.buffer.clear();
-                    return;
-                }
+            let Some(offset) = first_break(&self.buffer[fresh.clone()]) else {
+                return;
+            };
+            self.skipping = false;
+            self.next = fresh.start + offset + 1;
+            self.complete = self.next;
+        }
+        self.filled = fresh.end;
+        if let Some(offset) = last_break(&self.buffer[fresh.start.max(self.next)..fresh.end]) {
+            self.complete = fresh.start.max(self.next) + offset + 1;
+        } else if self.filled - self.complete > MAX_LINE {
+            self.forget();
+            self.skipping = true;
+        }
+    }
+
+    fn make_room(&mut self, wanted: u64) {
+        if self.complete > 0 {
+            self.buffer.copy_within(self.complete..self.filled, 0);
+            self.filled -= self.complete;
+            self.next = 0;
+            self.complete = 0;
+        }
+        let wanted = wanted.min(CHUNK as u64) as usize + 1;
+        if self.buffer.len() - self.filled < wanted {
+            self.buffer.resize((self.filled + wanted).next_power_of_two(), 0);
+        }
+    }
+
+    fn release_memory(&mut self) {
+        if self.buffer.len() > SMALL_BUFFER && self.filled - self.complete < SMALL_BUFFER {
+            self.buffer.copy_within(self.complete..self.filled, 0);
+            self.filled -= self.complete;
+            self.next = 0;
+            self.complete = 0;
+            self.buffer.truncate(SMALL_BUFFER);
+            self.buffer.shrink_to_fit();
+        }
+    }
+
+    fn has_same_head(&self) -> io::Result<bool> {
+        let mut now = [0; HEAD];
+        let now = &mut now[..self.head.len()];
+        let mut known = 0;
+        while known < now.len() {
+            match read_at(&self.file, &mut now[known..], known as u64)? {
+                0 => return Ok(false),
+                read => known += read,
             }
         }
-        let complete = match last_break(&self.buffer[start..]) {
-            Some(offset) => start + offset + 1,
-            None => start,
-        };
-        let mut from = start;
-        while from < complete {
-            let Some(hit) = self.markers.find(&self.buffer[from..complete]) else {
-                break;
-            };
-            let at = from + hit.start();
-            let line_start = last_break(&self.buffer[from..at]).map_or(from, |offset| from + offset + 1);
-            let line_end = first_break(&self.buffer[at..complete]).map_or(complete, |offset| at + offset);
-            self.ready.push_back(self.buffer[line_start..line_end].to_vec());
-            from = line_end + 1;
-        }
-        self.buffer.drain(..complete);
-        if self.buffer.len() > MAX_LINE {
-            self.buffer.clear();
-            self.skipping = true;
+        Ok(now == self.head)
+    }
+
+    fn restart(&mut self) {
+        self.forget();
+        self.position = 0;
+        self.skipping = false;
+        self.head.clear();
+    }
+
+    fn forget(&mut self) {
+        self.next = 0;
+        self.complete = 0;
+        self.filled = 0;
+    }
+}
+
+fn read_at(file: &File, buffer: &mut [u8], position: u64) -> io::Result<usize> {
+    loop {
+        #[cfg(windows)]
+        let result = std::os::windows::fs::FileExt::seek_read(file, buffer, position);
+        #[cfg(unix)]
+        let result = std::os::unix::fs::FileExt::read_at(file, buffer, position);
+        match result {
+            Err(error) if error.kind() == ErrorKind::Interrupted => continue,
+            result => return result,
         }
     }
 }
 
-pub struct Handle {
+#[cfg(windows)]
+fn file_length(file: &File) -> io::Result<u64> {
+    use std::os::windows::io::AsRawHandle;
+
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetFileSizeEx(file: *mut std::ffi::c_void, length: *mut u64) -> i32;
+    }
+
+    let mut length = 0;
+    if unsafe { GetFileSizeEx(file.as_raw_handle(), &mut length) } == 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(length)
+}
+
+#[cfg(unix)]
+fn file_length(file: &File) -> io::Result<u64> {
+    Ok(file.metadata()?.len())
+}
+
+#[derive(Default)]
+struct Stop {
+    stopped: Mutex<bool>,
+    changed: Condvar,
+}
+
+impl Stop {
+    fn request(&self) {
+        *self.stopped.lock().unwrap_or_else(PoisonError::into_inner) = true;
+        self.changed.notify_all();
+    }
+
+    fn requested_within(&self, time: Duration) -> bool {
+        let stopped = self.stopped.lock().unwrap_or_else(PoisonError::into_inner);
+        let waited = self.changed.wait_timeout_while(stopped, time, |stopped| !*stopped);
+        *waited.unwrap_or_else(PoisonError::into_inner).0
+    }
+}
+
+struct Reader {
     tail: Tail,
-    pending: Option<Vec<u8>>,
+    pending: Option<Range<usize>>,
+}
+
+pub struct Handle {
+    reader: Reader,
+    stop: Stop,
+}
+
+impl Reader {
+    fn wait(&mut self, stop: &Stop, interval: Duration, timeout: Duration) -> io::Result<Step> {
+        if let Some(line) = self.pending.take() {
+            return Ok(Step::Line(line));
+        }
+        let started = Instant::now();
+        loop {
+            let step = self.tail.step()?;
+            if !matches!(step, Step::Idle) {
+                return Ok(step);
+            }
+            let left = timeout.saturating_sub(started.elapsed());
+            if left.is_zero() || stop.requested_within(interval.min(left)) {
+                return Ok(Step::Idle);
+            }
+        }
+    }
 }
 
 #[no_mangle]
 pub extern "C" fn voidlog_version() -> u32 {
-    1
+    2
 }
 
 #[no_mangle]
@@ -137,7 +277,7 @@ pub unsafe extern "C" fn voidlog_open(path: *const u8, path_length: usize, marke
         let markers = std::str::from_utf8(std::slice::from_raw_parts(markers, markers_length)).ok()?;
         let list: Vec<&str> = markers.split('\n').collect();
         let tail = Tail::open(path, &list).ok()?;
-        Some(Box::into_raw(Box::new(Handle { tail, pending: None })))
+        Some(Box::into_raw(Box::new(Handle { reader: Reader { tail, pending: None }, stop: Stop::default() })))
     }))
     .ok()
     .flatten()
@@ -145,30 +285,50 @@ pub unsafe extern "C" fn voidlog_open(path: *const u8, path_length: usize, marke
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn voidlog_next(handle: *mut Handle, buffer: *mut u8, capacity: usize, length: *mut usize) -> i32 {
+pub unsafe extern "C" fn voidlog_wait(
+    handle: *mut Handle,
+    interval_ms: u32,
+    timeout_ms: u32,
+    buffer: *mut u8,
+    capacity: usize,
+    length: *mut usize,
+) -> i32 {
     if handle.is_null() || length.is_null() || (buffer.is_null() && capacity > 0) {
         return -1;
     }
     catch_unwind(AssertUnwindSafe(|| {
-        let handle = &mut *handle;
-        let line = match handle.pending.take() {
-            Some(line) => line,
-            None => match handle.tail.poll() {
-                Ok(Next::Line(line)) => line,
-                Ok(Next::Idle) => return 0,
-                Ok(Next::Restarted) => return 2,
-                Err(_) => return -1,
-            },
+        let reader = &mut (*handle).reader;
+        let stop = &(*handle).stop;
+        let line = match reader.wait(stop, Duration::from_millis(interval_ms.max(1).into()), Duration::from_millis(timeout_ms.into())) {
+            Ok(Step::Line(line)) => line,
+            Ok(Step::Idle) => return 0,
+            Ok(Step::Restarted) => return 2,
+            Err(_) => return -1,
         };
         *length = line.len();
         if line.len() > capacity {
-            handle.pending = Some(line);
+            reader.pending = Some(line);
             return 3;
         }
-        std::ptr::copy_nonoverlapping(line.as_ptr(), buffer, line.len());
+        std::ptr::copy_nonoverlapping(reader.tail.buffer[line].as_ptr(), buffer, *length);
         1
     }))
     .unwrap_or(-1)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn voidlog_stop(handle: *const Handle) {
+    if !handle.is_null() {
+        let _ = catch_unwind(AssertUnwindSafe(|| (*handle).stop.request()));
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn voidlog_modified(handle: *const Handle) -> i64 {
+    if handle.is_null() {
+        return i64::MIN;
+    }
+    catch_unwind(AssertUnwindSafe(|| (*handle).reader.tail.modified().unwrap_or(i64::MIN))).unwrap_or(i64::MIN)
 }
 
 #[no_mangle]

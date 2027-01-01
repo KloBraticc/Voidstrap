@@ -13,6 +13,10 @@ internal sealed partial class NativeLogTail : IDisposable
     private const int StateReady = 1;
     private const int StateMissing = 2;
 
+    private const uint LibraryVersion = 2;
+
+    private const int UsualBufferBytes = 16 * 1024;
+
     private static int _state;
 
     internal enum Result
@@ -24,7 +28,8 @@ internal sealed partial class NativeLogTail : IDisposable
     }
 
     private IntPtr _handle;
-    private byte[] _buffer = new byte[16 * 1024];
+    private byte[] _buffer = new byte[UsualBufferBytes];
+    private readonly Lock _handleLock = new();
 
     [LibraryImport(Library, EntryPoint = "voidlog_version")]
     private static partial uint Version();
@@ -32,8 +37,14 @@ internal sealed partial class NativeLogTail : IDisposable
     [LibraryImport(Library, EntryPoint = "voidlog_open")]
     private static unsafe partial IntPtr OpenNative(byte* path, nuint pathLength, byte* markers, nuint markersLength);
 
-    [LibraryImport(Library, EntryPoint = "voidlog_next")]
-    private static unsafe partial int NextNative(IntPtr handle, byte* buffer, nuint capacity, out nuint length);
+    [LibraryImport(Library, EntryPoint = "voidlog_wait")]
+    private static unsafe partial int WaitNative(IntPtr handle, uint interval, uint timeout, byte* buffer, nuint capacity, out nuint length);
+
+    [LibraryImport(Library, EntryPoint = "voidlog_stop")]
+    private static partial void StopNative(IntPtr handle);
+
+    [LibraryImport(Library, EntryPoint = "voidlog_modified")]
+    private static partial long ModifiedNative(IntPtr handle);
 
     [LibraryImport(Library, EntryPoint = "voidlog_close")]
     private static partial void CloseNative(IntPtr handle);
@@ -47,7 +58,7 @@ internal sealed partial class NativeLogTail : IDisposable
                 return state == StateReady;
             try
             {
-                bool ok = Version() == 1;
+                bool ok = Version() == LibraryVersion;
                 Volatile.Write(ref _state, ok ? StateReady : StateMissing);
                 return ok;
             }
@@ -78,7 +89,16 @@ internal sealed partial class NativeLogTail : IDisposable
         return handle == IntPtr.Zero ? null : new NativeLogTail(handle);
     }
 
-    public unsafe Result Next(out string? line)
+    public DateTime LastWriteTimeUtc
+    {
+        get
+        {
+            long milliseconds = ModifiedNative(_handle);
+            return milliseconds == long.MinValue ? DateTime.MaxValue : DateTimeOffset.FromUnixTimeMilliseconds(milliseconds).UtcDateTime;
+        }
+    }
+
+    public unsafe Result Wait(TimeSpan interval, TimeSpan timeout, out string? line)
     {
         line = null;
         if (_handle == IntPtr.Zero)
@@ -88,11 +108,13 @@ internal sealed partial class NativeLogTail : IDisposable
             int status;
             nuint length;
             fixed (byte* buffer = _buffer)
-                status = NextNative(_handle, buffer, (nuint)_buffer.Length, out length);
+                status = WaitNative(_handle, (uint)interval.TotalMilliseconds, (uint)timeout.TotalMilliseconds, buffer, (nuint)_buffer.Length, out length);
             switch (status)
             {
                 case 1:
                     line = Encoding.UTF8.GetString(_buffer, 0, (int)length);
+                    if (_buffer.Length > UsualBufferBytes)
+                        _buffer = new byte[UsualBufferBytes];
                     return Result.Line;
                 case 0:
                     return Result.Idle;
@@ -107,11 +129,23 @@ internal sealed partial class NativeLogTail : IDisposable
         }
     }
 
+    public void Stop()
+    {
+        lock (_handleLock)
+        {
+            if (_handle != IntPtr.Zero)
+                StopNative(_handle);
+        }
+    }
+
     public void Dispose()
     {
-        if (_handle == IntPtr.Zero)
-            return;
-        CloseNative(_handle);
-        _handle = IntPtr.Zero;
+        lock (_handleLock)
+        {
+            if (_handle == IntPtr.Zero)
+                return;
+            CloseNative(_handle);
+            _handle = IntPtr.Zero;
+        }
     }
 }
