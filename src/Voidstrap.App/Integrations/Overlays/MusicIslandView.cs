@@ -41,6 +41,8 @@ internal sealed partial class MusicIslandView : UserControl
 
     private static readonly TimeSpan CommandHold = TimeSpan.FromMilliseconds(1500);
 
+    private static readonly int MeterFrameRate = LowEndPc.Processor ? 10 : 20;
+
     private static readonly double[] MeterEnvelope = [0.5, 1, 0.7, 0.4, 0.6, 0.35];
 
     private readonly Grid _fit = new();
@@ -65,6 +67,7 @@ internal sealed partial class MusicIslandView : UserControl
     private readonly TextBlock _artist = new();
     private readonly StackPanel _meter = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
     private readonly Rectangle[] _meterBars = new Rectangle[MeterEnvelope.Length];
+    private readonly AnimationClock?[] _meterClocks = new AnimationClock?[MeterEnvelope.Length];
     private readonly Grid _progressPanel = new();
     private readonly TextBlock _elapsed = new();
     private readonly TextBlock _remaining = new();
@@ -254,6 +257,7 @@ internal sealed partial class MusicIslandView : UserControl
 
         _volumeDebounce.Tick += OnVolumeDebounceTick;
         IsVisibleChanged += OnVisibleChanged;
+        _meter.IsVisibleChanged += OnMeterVisibleChanged;
         MouseEnter += OnPointerMoved;
         MouseLeave += OnPointerMoved;
         AttachMotion();
@@ -263,23 +267,25 @@ internal sealed partial class MusicIslandView : UserControl
     public void Release()
     {
         IsVisibleChanged -= OnVisibleChanged;
+        _meter.IsVisibleChanged -= OnMeterVisibleChanged;
         MouseEnter -= OnPointerMoved;
         MouseLeave -= OnPointerMoved;
         DetachMotion();
         _volumeDebounce.Stop();
         _volumeDebounce.Tick -= OnVolumeDebounceTick;
         CancelQueueArtwork();
-        SetMeterPlaying(false);
+        AnimateMeter(false);
     }
 
     private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
-        SetMeterPlaying(_track?.Playing == true);
         if (IsVisible)
             return;
         EndPress();
         IsPointerOver = false;
     }
+
+    private void OnMeterVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => UpdateMeter();
 
     private void OnPointerMoved(object sender, MouseEventArgs e) => TrackPointer();
 
@@ -335,7 +341,7 @@ internal sealed partial class MusicIslandView : UserControl
             _cover.Source = null;
             _seekHoldUntil = default;
             _volumeHoldUntil = default;
-            SetMeterPlaying(false);
+            UpdateMeter();
             return false;
         }
         _title.Text = track.Title;
@@ -359,7 +365,7 @@ internal sealed partial class MusicIslandView : UserControl
             }
         }
         _coverPlaceholder.Visibility = _cover.Source == null ? Visibility.Visible : Visibility.Collapsed;
-        SetMeterPlaying(track.Playing);
+        UpdateMeter();
         UpdateVolumeControl(track);
         bool semanticChanged = previous == null
             || previous.Title != track.Title
@@ -397,6 +403,7 @@ internal sealed partial class MusicIslandView : UserControl
         {
             _queueOpen = false;
             _volumeOpen = false;
+            _seeking = false;
             CancelQueueArtwork();
         }
         Render();
@@ -450,7 +457,7 @@ internal sealed partial class MusicIslandView : UserControl
 
     public void RefreshClock()
     {
-        if (_track == null)
+        if (_track == null || !_expanded)
             return;
         TimeSpan duration = _track.Duration;
         if (_seeking && Mouse.LeftButton == MouseButtonState.Released)
@@ -1502,15 +1509,18 @@ internal sealed partial class MusicIslandView : UserControl
         _volumePercent.Text = FormatPercent(track.Volume);
     }
 
-    private void SetMeterPlaying(bool playing)
+    private void UpdateMeter() => AnimateMeter(_track?.Playing == true && _meter.IsVisible);
+
+    private void AnimateMeter(bool playing)
     {
-        playing &= IsVisible;
         if (_meterPlaying == playing)
             return;
         _meterPlaying = playing;
         for (int i = 0; i < _meterBars.Length; i++)
         {
             ScaleTransform scale = (ScaleTransform)_meterBars[i].RenderTransform;
+            _meterClocks[i]?.Controller.Remove();
+            _meterClocks[i] = null;
             if (playing)
             {
                 DoubleAnimation bounce = new(MeterEnvelope[i] * 0.32, MeterEnvelope[i], TimeSpan.FromMilliseconds(310 + i * 37))
@@ -1518,13 +1528,11 @@ internal sealed partial class MusicIslandView : UserControl
                     AutoReverse = true,
                     RepeatBehavior = RepeatBehavior.Forever,
                 };
-                scale.BeginAnimation(ScaleTransform.ScaleYProperty, bounce, HandoffBehavior.SnapshotAndReplace);
+                Timeline.SetDesiredFrameRate(bounce, MeterFrameRate);
+                _meterClocks[i] = bounce.CreateClock();
             }
-            else
-            {
-                scale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
-                scale.ScaleY = MeterEnvelope[i] * 0.55;
-            }
+            scale.ApplyAnimationClock(ScaleTransform.ScaleYProperty, _meterClocks[i]);
+            scale.ScaleY = MeterEnvelope[i] * 0.55;
         }
     }
 

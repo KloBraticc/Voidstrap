@@ -537,6 +537,7 @@ public partial class SessionDock : Window
             }
         }
         _dimmer?.SetCatchesPointer(_tookPointer || _panels.Values.Any(static panel => panel.IsRequested && !panel.IsPinned));
+        MusicIslandOverlayWindow.SyncWithDock();
     }
 
     // A first person game locks the mouse, so clicks go to the game even while the dock is above it. The game only
