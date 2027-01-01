@@ -1,403 +1,382 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
-using System.Threading;
-using System.Threading.Channels;
-using System.Threading.Tasks;
+using System.Runtime.CompilerServices;
 using System.Windows;
-using Voidstrap.Extensions;
-using Voidstrap.Resources;
-using Voidstrap.UI;
 
 namespace Voidstrap;
 
-public class Logger : IDisposable
+public sealed class Logger : IDisposable
 {
-    private const int MaxHistoryEntries = 150;
+    private const int MaxHistoryEntries = 500;
+
+    private const int MaxPendingEntries = 10000;
 
     private const int MaxEntryCharacters = 32768;
 
     private const int MaxLogFiles = 10;
 
-    private readonly Channel<string> _writeQueue = Channel.CreateBounded<string>(
-        new BoundedChannelOptions(2048)
-        {
-            SingleReader = true,
-            SingleWriter = false,
-            FullMode = BoundedChannelFullMode.DropOldest,
-        }
+    private const int WriterBufferSize = 4096;
+
+    private const int MaxIdleBufferCharacters = 65536;
+
+    private const string ContinuationIndent = "    ";
+
+    private static readonly TimeSpan FlushTimeout = TimeSpan.FromSeconds(2);
+
+    private static readonly bool EchoToStandardError = Environment.GetEnvironmentVariable("VOIDSTRAP_STDERR_LOG") == "1";
+
+    private readonly record struct Entry(
+        DateTime Time,
+        LogSeverity Severity,
+        int ThreadId,
+        string Identifier,
+        string Message,
+        string SourceFile,
+        int SourceLine
     );
 
-    private readonly CancellationTokenSource _writerCts = new CancellationTokenSource();
+    private readonly Lock _entriesLock = new();
 
-    private readonly SemaphoreSlim _writerGate = new SemaphoreSlim(1, 1);
+    private readonly Lock _fileLock = new();
+
+    private readonly Queue<Entry> _history = new(MaxHistoryEntries);
+
+    private readonly StringBuilder _buffer = new();
+
+    private List<Entry> _pending = new();
+
+    private List<Entry> _writing = new();
+
+    private int _skippedEntries;
+
+    private bool _writeScheduled;
 
     private StreamWriter? _writer;
 
-    private Task? _writerTask;
-
-    private readonly object _historyLock = new object();
-
-    private string _lastCategory = "";
-
     private bool _disposed;
 
-    public List<string> History { get; } = new List<string>();
-
-    public bool Initialized { get; private set; }
+    public bool Initialized => _writer != null;
 
     public bool NoWriteMode { get; private set; }
 
     public string? FileLocation { get; private set; }
 
-    public string AsDocument
-    {
-        get
-        {
-            lock (_historyLock)
-            {
-                return string.Join('\n', History);
-            }
-        }
-    }
+    public string AsDocument => string.Join('\n', GetHistory());
 
     public void Initialize(bool useTempDir = false)
     {
+        const string LOG_IDENT = "Logger::Initialize";
+
         if (Initialized || _disposed)
         {
-            WriteLine("Logger::Initialize", "Logger is already initialized");
+            WriteLine(LOG_IDENT, "Logger is already initialized");
             return;
         }
-        string text = (useTempDir ? Path.Combine(Paths.TempLogs) : Paths.Logs);
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            text = Paths.TempLogs;
-        }
-        string text2 = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'");
-        string path = "Voidstrap_" + text2 + "_" + Environment.ProcessId + ".log";
-        string text3 = Path.Combine(text, path);
+
+        string directory = useTempDir || string.IsNullOrWhiteSpace(Paths.Logs) ? Paths.TempLogs : Paths.Logs;
+        string started = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'", CultureInfo.InvariantCulture);
+        string path = Path.Combine(directory, $"Voidstrap_{started}_{Environment.ProcessId}.log");
         try
         {
-            Directory.CreateDirectory(text);
-            FileStream stream = new FileStream(text3, FileMode.Create, FileAccess.Write, FileShare.Read, 4096, useAsync: true);
-            StreamWriter writer = new StreamWriter(stream, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), 4096)
+            Directory.CreateDirectory(directory);
+            FileStream stream = new(path, FileMode.Create, FileAccess.Write, FileShare.Read, bufferSize: 0);
+            lock (_entriesLock)
             {
-                AutoFlush = !Voidstrap.Utility.Platform.IsWindows,
-            };
-            lock (_historyLock)
-            {
-                _writer = writer;
-                FileLocation = text3;
-                string history = string.Join("\r\n", History);
-                if (history.Length > 0)
-                {
-                    _writeQueue.Writer.TryWrite(history);
-                }
-                Initialized = true;
-                _writerTask = Task.Run(() => ProcessWritesAsync(writer));
+                _writer = new StreamWriter(stream, bufferSize: WriterBufferSize);
+                _pending.AddRange(_history);
+                FileLocation = path;
+                NoWriteMode = false;
             }
-            WriteLine("Logger::Initialize", "Logger initialized at " + text3);
-            CleanupOldLogs(text, text3);
+            WriteLine(LOG_IDENT, "Logger initialized at " + path);
+            Task.Run(() => CleanupOldLogs(directory, path));
         }
         catch (UnauthorizedAccessException)
         {
-            if (!NoWriteMode)
-            {
-                WriteLine("Logger::Initialize", "No write access to " + text);
-                Frontend.ShowMessageBox(string.Format(Strings.Logger_NoWriteMode, text), MessageBoxImage.Exclamation);
-                NoWriteMode = true;
-            }
-        }
-        catch (IOException ex2)
-        {
-            WriteLine("Logger::Initialize", "Failed to initialize due to IO exception: " + ex2.Message);
-        }
-        catch (Exception ex3)
-        {
-            WriteLine("Logger::Initialize", "Failed to initialize at " + text + ": " + ex3.Message);
-        }
-    }
-
-    private void CleanupOldLogs(string directory, string? currentLog)
-    {
-        FileInfo[] files;
-        try
-        {
-            if (!Directory.Exists(directory))
-            {
+            if (NoWriteMode)
                 return;
-            }
-            files = new DirectoryInfo(directory).GetFiles("Voidstrap_*.log");
+            WriteWarning(LOG_IDENT, "No write access to " + directory);
+            Frontend.ShowMessageBox(string.Format(Strings.Logger_NoWriteMode, directory), MessageBoxImage.Exclamation);
+            NoWriteMode = true;
         }
         catch (Exception ex)
         {
-            WriteLine("Logger::Cleanup", "Could not read the log folder: " + ex.Message);
-            return;
+            WriteWarning(LOG_IDENT, "Failed to initialize at " + directory + ": " + ex.Message);
         }
+    }
 
-        if (files.Length <= MaxLogFiles)
+    public void Write(
+        LogSeverity severity,
+        string identifier,
+        string message,
+        [CallerFilePath] string sourceFile = "",
+        [CallerLineNumber] int sourceLine = 0
+    ) => AddEntry(severity, identifier, message, sourceFile, sourceLine);
+
+    public void WriteLine(
+        string identifier,
+        string message,
+        [CallerFilePath] string sourceFile = "",
+        [CallerLineNumber] int sourceLine = 0
+    ) => AddEntry(LogSeverity.Info, identifier, message, sourceFile, sourceLine);
+
+    public void WriteWarning(
+        string identifier,
+        string message,
+        [CallerFilePath] string sourceFile = "",
+        [CallerLineNumber] int sourceLine = 0
+    ) => AddEntry(LogSeverity.Warning, identifier, message, sourceFile, sourceLine);
+
+    public void WriteException(
+        string identifier,
+        Exception ex,
+        [CallerFilePath] string sourceFile = "",
+        [CallerLineNumber] int sourceLine = 0
+    )
+    {
+        AddEntry(LogSeverity.Error, identifier, Describe(ex), sourceFile, sourceLine);
+        AppNotifications.RecordError(identifier, ex);
+    }
+
+    public void WriteException(
+        string identifier,
+        string message,
+        Exception ex,
+        [CallerFilePath] string sourceFile = "",
+        [CallerLineNumber] int sourceLine = 0
+    )
+    {
+        AddEntry(LogSeverity.Error, identifier, message + ": " + Describe(ex), sourceFile, sourceLine);
+        AppNotifications.RecordError(identifier, ex);
+    }
+
+    public IReadOnlyList<string> GetHistory(LogSeverity minimum = LogSeverity.Info)
+    {
+        Entry[] entries;
+        lock (_entriesLock)
+            entries = _history.ToArray();
+
+        List<string> lines = new(entries.Length);
+        StringBuilder builder = new();
+        foreach (Entry entry in entries)
         {
-            return;
-        }
-
-        Array.Sort(files, (a, b) => b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc));
-
-        int kept = 0;
-        int removed = 0;
-        int locked = 0;
-        foreach (FileInfo file in files)
-        {
-            bool isCurrent = currentLog != null && string.Equals(file.FullName, currentLog, StringComparison.OrdinalIgnoreCase);
-            if (isCurrent || kept < MaxLogFiles)
-            {
-                kept++;
+            if (entry.Severity < minimum)
                 continue;
-            }
-            try
-            {
-                file.Delete();
-                removed++;
-            }
-            catch (IOException)
-            {
-                locked++;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                locked++;
-            }
+            AppendEntry(builder.Clear(), entry);
+            lines.Add(builder.ToString());
         }
-
-        if (removed > 0 || locked > 0)
-        {
-            WriteLine("Logger::Cleanup", "Kept the newest " + MaxLogFiles + " logs, removed " + removed + ", still in use " + locked);
-        }
-    }
-
-    private static string GetCategory(string identifier)
-    {
-        int num = identifier.IndexOf("::", StringComparison.Ordinal);
-        if (num <= 0)
-        {
-            return identifier;
-        }
-        return identifier.Substring(0, num);
-    }
-
-    private void WriteEntry(string category, string body)
-    {
-        string text = DateTime.UtcNow.ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff'Z'", System.Globalization.CultureInfo.InvariantCulture);
-        string boundedBody = body.Length > MaxEntryCharacters ? body.Substring(0, MaxEntryCharacters) : body;
-        string text2 =
-            string.IsNullOrEmpty(Paths.UserProfile) ? boundedBody
-            : OperatingSystem.IsWindows()
-                ? boundedBody.Replace(Paths.UserProfile, "%UserProfile%", StringComparison.InvariantCultureIgnoreCase)
-            : boundedBody.Replace(Paths.UserProfile, "~", StringComparison.Ordinal);
-        string text3 = text + " " + text2;
-        bool flag;
-        lock (_historyLock)
-        {
-            if (_disposed)
-            {
-                return;
-            }
-            flag = _lastCategory.Length > 0 && !string.Equals(category, _lastCategory, StringComparison.Ordinal);
-            _lastCategory = category;
-            if (flag)
-            {
-                History.Add(string.Empty);
-            }
-            History.Add(text3);
-            while (History.Count > MaxHistoryEntries)
-            {
-                History.RemoveAt(0);
-            }
-            if (flag)
-            {
-                QueueWrite(string.Empty);
-            }
-            QueueWrite(text3);
-        }
-    }
-
-    private static readonly bool EchoToStandardError = Environment.GetEnvironmentVariable("VOIDSTRAP_STDERR_LOG") == "1";
-
-    private static void Echo(string line)
-    {
-        if (!EchoToStandardError)
-            return;
-
-        try
-        {
-            Console.Error.WriteLine(line);
-            Console.Error.Flush();
-        }
-        catch (IOException) { }
-    }
-
-    public void WriteLine(string identifier, string message)
-    {
-        Echo("[" + identifier + "] " + message);
-        WriteEntry(GetCategory(identifier), "[" + identifier + "] " + message);
-    }
-
-    public void WriteException(string identifier, Exception ex)
-    {
-        string value = $"0x{ex.HResult:X8}";
-        Echo($"[{identifier}] ({value}) {ex}");
-        WriteEntry(GetCategory(identifier), $"[{identifier}] ({value}) {ex}");
-        Voidstrap.Utility.AppNotifications.RecordError(identifier, ex);
-    }
-
-    private void QueueWrite(string message)
-    {
-        if (!Initialized || NoWriteMode || _disposed || _writer == null)
-        {
-            return;
-        }
-        _writeQueue.Writer.TryWrite(message);
-    }
-
-    private async Task ProcessWritesAsync(StreamWriter writer)
-    {
-        try
-        {
-            while (await _writeQueue.Reader.WaitToReadAsync(_writerCts.SafeToken()).ConfigureAwait(continueOnCapturedContext: false))
-            {
-                await _writerGate.WaitAsync(_writerCts.SafeToken()).ConfigureAwait(continueOnCapturedContext: false);
-                try
-                {
-                    while (_writeQueue.Reader.TryRead(out string? message))
-                    {
-                        await writer.WriteLineAsync(message).ConfigureAwait(continueOnCapturedContext: false);
-                    }
-                    await writer.FlushAsync(_writerCts.SafeToken()).ConfigureAwait(continueOnCapturedContext: false);
-                }
-                finally
-                {
-                    _writerGate.Release();
-                }
-            }
-        }
-        catch (OperationCanceledException) { }
-        catch (ObjectDisposedException) { }
-        catch (IOException)
-        {
-            lock (_historyLock)
-            {
-                NoWriteMode = true;
-                Initialized = false;
-                _writer = null;
-                while (_writeQueue.Reader.TryRead(out _)) { }
-            }
-        }
-        finally
-        {
-            writer.Dispose();
-        }
+        return lines;
     }
 
     public void Flush()
     {
         try
         {
-            Voidstrap.Utility.AppNotifications.Flush();
+            AppNotifications.Flush();
         }
         catch { }
-        StreamWriter? writer;
-        lock (_historyLock)
-        {
-            if (_disposed || !Initialized)
-            {
-                return;
-            }
-            writer = _writer;
-        }
-        if (writer == null)
-        {
-            return;
-        }
-        bool entered = false;
-        try
-        {
-            entered = _writerGate.Wait(TimeSpan.FromSeconds(2));
-            if (!entered)
-            {
-                return;
-            }
-            while (_writeQueue.Reader.TryRead(out string? message))
-            {
-                writer.WriteLine(message);
-            }
-            writer.Flush();
-        }
-        catch { }
-        finally
-        {
-            if (entered)
-            {
-                try
-                {
-                    _writerGate.Release();
-                }
-                catch { }
-            }
-        }
+        WritePending(FlushTimeout);
     }
 
     public void Dispose()
     {
-        Task? writerTask;
-        StreamWriter? writer;
-        lock (_historyLock)
-        {
-            if (_disposed)
-            {
-                return;
-            }
+        lock (_entriesLock)
             _disposed = true;
-            Initialized = false;
-            _writeQueue.Writer.TryComplete();
-            writerTask = _writerTask;
-            writer = _writer;
-            _writerTask = null;
-            _writer = null;
-        }
-        bool writerStopped = writerTask == null;
+
+        if (!_fileLock.TryEnter(FlushTimeout))
+            return;
         try
         {
-            if (writerTask != null)
+            WritePending(FlushTimeout);
+            CloseFile();
+        }
+        finally
+        {
+            _fileLock.Exit();
+        }
+    }
+
+    private void AddEntry(LogSeverity severity, string identifier, string message, string sourceFile, int sourceLine)
+    {
+        int threadId = Environment.CurrentManagedThreadId;
+        Entry entry;
+        lock (_entriesLock)
+        {
+            if (_disposed)
+                return;
+            entry = new Entry(DateTime.UtcNow, severity, threadId, identifier, message, sourceFile, sourceLine);
+            if (_history.Count == MaxHistoryEntries)
+                _history.Dequeue();
+            _history.Enqueue(entry);
+
+            if (_writer != null)
+                QueueEntry(entry);
+        }
+        if (EchoToStandardError)
+            Echo(entry);
+    }
+
+    private void QueueEntry(in Entry entry)
+    {
+        if (_pending.Count >= MaxPendingEntries)
+        {
+            _skippedEntries++;
+            return;
+        }
+        _pending.Add(entry);
+        if (_writeScheduled)
+            return;
+        _writeScheduled = true;
+        ThreadPool.UnsafeQueueUserWorkItem(static logger => logger.WritePending(Timeout.InfiniteTimeSpan), this, preferLocal: false);
+    }
+
+    private void WritePending(TimeSpan timeout)
+    {
+        if (!_fileLock.TryEnter(timeout))
+            return;
+        try
+        {
+            StreamWriter? writer;
+            int skipped;
+            lock (_entriesLock)
             {
-                writerStopped = writerTask.Wait(TimeSpan.FromSeconds(2));
-                if (!writerStopped)
-                {
-                    _writerCts.Cancel();
-                    writerStopped = writerTask.Wait(TimeSpan.FromSeconds(3));
-                }
+                _writeScheduled = false;
+                writer = _writer;
+                if (writer == null || _pending.Count == 0)
+                    return;
+                (_pending, _writing) = (_writing, _pending);
+                skipped = _skippedEntries;
+                _skippedEntries = 0;
             }
+
+            foreach (Entry entry in _writing)
+            {
+                AppendEntry(_buffer, entry);
+                _buffer.AppendLine();
+            }
+            if (skipped > 0)
+                _buffer.Append(skipped).AppendLine(" log lines are missing here, they came in faster than they could be saved");
+            writer.Write(_buffer);
+            writer.Flush();
+        }
+        catch (Exception ex)
+        {
+            CloseFile();
+            NoWriteMode = true;
+            WriteWarning("Logger::WritePending", "The log file can no longer be written: " + ex.Message);
+        }
+        finally
+        {
+            _writing.Clear();
+            if (_writing.Capacity > MaxHistoryEntries)
+                _writing.Capacity = 0;
+            _buffer.Clear();
+            if (_buffer.Capacity > MaxIdleBufferCharacters)
+                _buffer.Capacity = MaxIdleBufferCharacters;
+            _fileLock.Exit();
+        }
+    }
+
+    private void CloseFile()
+    {
+        StreamWriter? writer;
+        lock (_entriesLock)
+        {
+            writer = _writer;
+            _writer = null;
+            _pending.Clear();
+        }
+        try
+        {
+            writer?.Dispose();
         }
         catch { }
-        if (writerStopped)
+    }
+
+    private static string Describe(Exception ex) => $"(0x{ex.HResult:X8}) {ex}";
+
+    private static void AppendEntry(StringBuilder builder, in Entry entry)
+    {
+        string severity = entry.Severity switch
         {
-            _writerCts.Dispose();
-            writer?.Dispose();
-            _writerGate.Dispose();
-        }
-        else if (writerTask != null)
+            LogSeverity.Error => "ERROR",
+            LogSeverity.Warning => "WARN ",
+            _ => "INFO ",
+        };
+        builder.Append(
+            CultureInfo.InvariantCulture,
+            $"{entry.Time:yyyy-MM-dd'T'HH:mm:ss.fff'Z'} {severity} {entry.ThreadId,3} [{entry.Identifier}] "
+        );
+
+        ReadOnlySpan<char> message = HideUserProfile(entry.Message).AsSpan().TrimEnd();
+        int omitted = Math.Max(0, message.Length - MaxEntryCharacters);
+        bool firstLine = true;
+        foreach (ReadOnlySpan<char> line in message[..^omitted].EnumerateLines())
         {
-            _ = writerTask.ContinueWith(
-                _ =>
-                {
-                    writer?.Dispose();
-                    _writerCts.Dispose();
-                    _writerGate.Dispose();
-                },
-                CancellationToken.None,
-                TaskContinuationOptions.ExecuteSynchronously,
-                TaskScheduler.Default
-            );
+            if (!firstLine)
+                builder.AppendLine().Append(ContinuationIndent);
+            builder.Append(line);
+            if (firstLine)
+                builder.Append(" (").Append(FileName(entry.SourceFile)).Append(':').Append(entry.SourceLine).Append(')');
+            firstLine = false;
         }
-        GC.SuppressFinalize(this);
+        if (omitted > 0)
+            builder.AppendLine().Append(ContinuationIndent).Append(omitted).Append(" more characters were left out");
+    }
+
+    private static ReadOnlySpan<char> FileName(string path) => path.AsSpan(path.AsSpan().LastIndexOfAny('/', '\\') + 1);
+
+    private static string HideUserProfile(string message)
+    {
+        if (string.IsNullOrEmpty(message) || string.IsNullOrEmpty(Paths.UserProfile))
+            return message;
+        return OperatingSystem.IsWindows()
+            ? message.Replace(Paths.UserProfile, "%UserProfile%", StringComparison.OrdinalIgnoreCase)
+            : message.Replace(Paths.UserProfile, "~", StringComparison.Ordinal);
+    }
+
+    private static void Echo(in Entry entry)
+    {
+        StringBuilder builder = new();
+        AppendEntry(builder, entry);
+        try
+        {
+            Console.Error.WriteLine(builder);
+            Console.Error.Flush();
+        }
+        catch (IOException) { }
+    }
+
+    private void CleanupOldLogs(string directory, string currentLog)
+    {
+        const string LOG_IDENT = "Logger::CleanupOldLogs";
+
+        FileInfo[] files;
+        try
+        {
+            files = new DirectoryInfo(directory).GetFiles("Voidstrap_*.log");
+            Array.Sort(files, static (a, b) => b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc));
+        }
+        catch (Exception ex)
+        {
+            WriteWarning(LOG_IDENT, "Could not read the log folder: " + ex.Message);
+            return;
+        }
+
+        int removed = 0;
+        int locked = 0;
+        foreach (FileInfo file in files.Skip(MaxLogFiles))
+        {
+            if (string.Equals(file.FullName, currentLog, StringComparison.OrdinalIgnoreCase))
+                continue;
+            try
+            {
+                file.Delete();
+                removed++;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                locked++;
+            }
+        }
+        if (removed > 0 || locked > 0)
+            WriteLine(LOG_IDENT, $"Kept the newest {MaxLogFiles} logs, removed {removed}, still in use {locked}");
     }
 }

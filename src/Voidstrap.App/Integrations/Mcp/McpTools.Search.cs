@@ -193,12 +193,10 @@ public static partial class McpTools
 
         if (source is "all" or "voidstrap")
         {
-            foreach (string line in App.Logger.History)
+            foreach (string line in App.Logger.GetHistory(errorsOnly ? LogSeverity.Warning : LogSeverity.Info))
             {
                 if (hits >= max)
                     break;
-                if (errorsOnly && !MatchesErrorsFilter(line))
-                    continue;
                 if (regex.Match(line).Success)
                     Emit("Voidstrap log", line);
             }
@@ -323,18 +321,8 @@ public static partial class McpTools
 
         output.AppendLine("Error and warning lines in the Voidstrap log:");
         int logErrors = 0;
-        foreach (string line in App.Logger.History)
+        foreach (string line in App.Logger.GetHistory(LogSeverity.Warning))
         {
-            if (
-                !(
-                    line.Contains("error", StringComparison.OrdinalIgnoreCase)
-                    || line.Contains("exception", StringComparison.OrdinalIgnoreCase)
-                    || line.Contains("fail", StringComparison.OrdinalIgnoreCase)
-                    || line.Contains("crash", StringComparison.OrdinalIgnoreCase)
-                    || line.Contains("warn", StringComparison.OrdinalIgnoreCase)
-                )
-            )
-                continue;
             if (filter != null && !filter.Match(line).Success)
                 continue;
             if (logErrors < 40)

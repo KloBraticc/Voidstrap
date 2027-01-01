@@ -75,7 +75,7 @@ namespace Voidstrap.Integrations
                 formatted = message;
             }
 
-            App.Logger.WriteLine(_identifier, formatted);
+            App.Logger.Write(level >= LogLevel.Warning ? LogSeverity.Warning : LogSeverity.Info, _identifier, formatted);
         }
     }
 }
