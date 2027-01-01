@@ -78,6 +78,8 @@ public static partial class RobloxServers
     private static readonly ConcurrentDictionary<string, string> Headshots = new(StringComparer.Ordinal);
 
     // Headshot picture addresses for server list player tokens, cached because the same players show up again
+    public static string? KnownHeadshot(string token) => Headshots.GetValueOrDefault(token);
+
     public static async Task<Dictionary<string, string>> GetHeadshotsAsync(IEnumerable<string> tokens, CancellationToken token)
     {
         Dictionary<string, string> found = new(StringComparer.Ordinal);

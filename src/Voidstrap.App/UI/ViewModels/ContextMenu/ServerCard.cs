@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
-using System.Windows.Media;
 using Voidstrap.Integrations;
 using Voidstrap.Resources;
 
@@ -35,24 +34,11 @@ public sealed class ServerCardLine
 
 public sealed class AvatarSlot : INotifyPropertyChanged
 {
-    private ImageSource? _image;
     private string? _url;
 
     public string Text { get; init; } = string.Empty;
 
     public bool IsMore => Text.Length > 0;
-
-    public ImageSource? Image
-    {
-        get => _image;
-        set
-        {
-            if (ReferenceEquals(_image, value))
-                return;
-            _image = value;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Image)));
-        }
-    }
 
     public string? Url
     {
@@ -97,6 +83,9 @@ public sealed class ServerCard : INotifyPropertyChanged
     public int AvatarAttempts { get; set; }
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    public bool Shows(MatchmakerCandidate server) =>
+        Server != null && Server.MaxPlayers == server.MaxPlayers && Playing == server.Playing && Tokens.ToHashSet(StringComparer.Ordinal).SetEquals(server.PlayerTokens);
 
     public void Locate(MatchmakerCandidate server, bool blocked)
     {

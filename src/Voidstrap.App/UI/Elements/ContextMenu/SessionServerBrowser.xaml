@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:converters="clr-namespace:Voidstrap.UI.Converters"
+        xmlns:util="clr-namespace:Voidstrap.Utility"
         Title="{resources:Loc Ui_Session_Servers}" Width="920" Height="680" MinWidth="560" MinHeight="380"
         WindowStyle="None" AllowsTransparency="False" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True"
@@ -90,7 +91,7 @@
           </RadioButton>
         </StackPanel>
       </Border>
-      <TextBlock x:Name="ScanSummaryText" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"
+      <TextBlock x:Name="ScanSummaryText" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" MaxWidth="460" TextWrapping="Wrap" TextAlignment="Right"
                  Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
     </Grid>
 
@@ -225,7 +226,7 @@
                           <DataTemplate>
                             <Grid Width="56" Height="56" Margin="6,4">
                               <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                              <Image Width="56" Height="56" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Image}">
+                              <Image Width="56" Height="56" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding Url}">
                                 <Image.Clip>
                                   <EllipseGeometry Center="28,28" RadiusX="28" RadiusY="28" />
                                 </Image.Clip>

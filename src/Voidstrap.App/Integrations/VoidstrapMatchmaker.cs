@@ -1978,6 +1978,15 @@ public static partial class VoidstrapMatchmaker
         }
     }
 
+    internal static async Task<List<MatchmakerCandidate>> PreviewServersAsync(long placeId, CancellationToken token)
+    {
+        await PrefetchServersAsync(placeId, token).ConfigureAwait(false);
+        if (!_warmPages.TryGetValue((placeId, App.Settings.Prop.VoidstrapMatchmakerPreferEmpty), out WarmPage? warm))
+            return [];
+        ServerListPage? page = await warm.Page.WaitAsync(token).ConfigureAwait(false);
+        return page == null ? [] : page.Items.Select(ToUnlocatedCandidate).ToList();
+    }
+
     private static async Task<ServerListPage?> TakeWarmPageAsync(long placeId, bool preferEmpty, CancellationToken token)
     {
         if (!_warmPages.TryRemove((placeId, preferEmpty), out WarmPage? warm) || DateTime.UtcNow - warm.StartedUtc >= WarmPageLifetime)
