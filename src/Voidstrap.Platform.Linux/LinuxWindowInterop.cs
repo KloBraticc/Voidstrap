@@ -1424,6 +1424,20 @@ public static partial class LinuxWindowInterop
 		}
 	}
 
+	public static void KeepOwnPicture(nint window)
+	{
+		if (LinuxX11CompositorController.IsWaylandSession() || LinuxSteamOS.Current.IsGamescopeSession)
+			return;
+		lock (Sync)
+		{
+			nint display = Display;
+			if (display == 0 || window == 0 || !SupportsComposite(display))
+				return;
+			XCompositeRedirectWindow(display, window, CompositeRedirectAutomatic);
+			_ = XFlush(display);
+		}
+	}
+
 	private static bool SupportsComposite(nint display)
 	{
 		if (_compositeState == 0)

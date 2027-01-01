@@ -1237,6 +1237,7 @@ public static class LinuxSharedGpuDevice
 		private long _lastRecovery;
 		private int _slowRetries;
 		private DispatcherTimer? _retry;
+		private bool _keepsPicture;
 
 		internal bool IsWaiting => _recoveryQueued && Voidstrap.Utility.Platform.UsesLinuxHost;
 
@@ -1303,6 +1304,11 @@ public static class LinuxSharedGpuDevice
 			{
 				DetachTargetQuietly(_host);
 				return;
+			}
+			if (!_keepsPicture && Voidstrap.Utility.Platform.UsesLinuxHost && _host.SilkWindow?.Native?.X11 is { } x11)
+			{
+				_keepsPicture = true;
+				Voidstrap.Platform.Linux.LinuxWindowInterop.KeepOwnPicture((nint)x11.Window);
 			}
 
 			System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget? target = _host.CompositionTarget;
