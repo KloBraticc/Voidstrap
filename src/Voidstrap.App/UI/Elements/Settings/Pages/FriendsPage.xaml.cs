@@ -24,6 +24,11 @@ public partial class FriendsPage : UiPage
     private bool _loadingFriends;
     private bool _presenceKnown;
     private List<string> _shownStatuses = new();
+    private List<FriendEntry>? _requests;
+    private List<string> _requestStatuses = new();
+    private long _requestsOwner;
+    private int _requestRun;
+    private bool _savedRead;
     private bool _released;
     private DateTime _loadedAt;
 
@@ -175,7 +180,7 @@ public partial class FriendsPage : UiPage
             FriendsLoading.Visibility = Visibility.Visible;
         try
         {
-            await ShowSavedFriendsAsync(token);
+            await ShowSavedAsync(token);
             RobloxChatResult<long> self = await Task.Run(() => RobloxChat.GetSelfAsync(token), token);
             if (self.Status != RobloxChatStatus.Ready)
             {
@@ -277,9 +282,9 @@ public partial class FriendsPage : UiPage
         SetFriends(signedOut ? new() : _friends, Describe(status));
     }
 
-    private async Task ShowSavedFriendsAsync(CancellationToken token)
+    private async Task ShowSavedAsync(CancellationToken token)
     {
-        if (_friends.Count > 0)
+        if (_savedRead)
             return;
         (long owner, FriendsPageCache.SavedList? saved) = await Task.Run(
             static () =>
@@ -289,7 +294,18 @@ public partial class FriendsPage : UiPage
             },
             token
         );
-        if (saved == null || saved.Friends.Count == 0 || _friends.Count > 0 || _released)
+        if (_savedRead || _released)
+            return;
+        _savedRead = true;
+        if (saved == null)
+            return;
+        if (saved.Requests != null && _requests == null)
+        {
+            _requestsOwner = owner;
+            RequestsLoading.Visibility = Visibility.Collapsed;
+            ShowRequestList(saved.Requests);
+        }
+        if (saved.Friends.Count == 0 || _friends.Count > 0)
             return;
         _friendsOwner = owner;
         _presenceKnown = saved.PresenceIsRecent;
@@ -303,17 +319,26 @@ public partial class FriendsPage : UiPage
         {
             List<FriendEntry> first = _friends.Take(DrawnAheadRows).ToList();
             List<string> games = first.Select(static entry => entry.GamePicture).OfType<string>().Distinct().ToList();
+            IEnumerable<FriendEntry> people = first.Concat((_requests ?? new()).Take(DrawnAheadRows));
             await Task.WhenAll(
-                DynamicRenderSystem.PrefetchAllAsync(first.Select(static entry => entry.AvatarPicture).Where(static url => url.Length > 0), 48, 48, scale),
+                DynamicRenderSystem.PrefetchAllAsync(people.Select(static entry => entry.AvatarPicture).Where(static url => url.Length > 0).Distinct(), 48, 48, scale),
                 DynamicRenderSystem.PrefetchAllAsync(games, 0, 0, scale),
                 DynamicRenderSystem.PrefetchAllAsync(games, RowPictureWidth, 0, scale)
             );
         }
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-        if (_released || IsLoaded || size.Width <= 0 || size.Height <= 0)
+        if (_released || size.Width <= 0 || size.Height <= 0)
+            return;
+        Rect place = new(size);
+        if (!RequestsHost.IsLoaded)
+        {
+            RequestsHost.Measure(size);
+            RequestsHost.Arrange(place);
+        }
+        if (IsLoaded)
             return;
         Measure(size);
-        Arrange(new Rect(size));
+        Arrange(place);
     }
 
     private List<FriendEntry> Build(
@@ -360,7 +385,7 @@ public partial class FriendsPage : UiPage
         Task chat = PrepareChatAsync(size, scale);
         try
         {
-            await ShowSavedFriendsAsync(_lifetime.Token);
+            await ShowSavedAsync(_lifetime.Token);
             Task refresh = RefreshAsync();
             await DrawAheadAsync(size, scale);
             await refresh;
@@ -398,29 +423,36 @@ public partial class FriendsPage : UiPage
     private async Task LoadRequestsAsync()
     {
         const string LOG_IDENT = "FriendsPage::LoadRequestsAsync";
+        int run = ++_requestRun;
         CancellationToken token = Token();
-        if (RequestList.ItemsSource == null)
-            RequestsLoading.Visibility = Visibility.Visible;
         try
         {
-            RobloxChatResult<List<FriendRequestInfo>> result = await Task.Run(() => RobloxFriends.GetRequestsAsync(token), token);
-            if (result.Status is RobloxChatStatus.RateLimited or RobloxChatStatus.Unavailable && RequestList.ItemsSource != null)
+            await ShowSavedAsync(token);
+            if (_requests == null)
+                RequestsLoading.Visibility = Visibility.Visible;
+            (RobloxChatResult<List<FriendRequestInfo>> result, long owner) = await Task.Run(
+                async () => (await RobloxFriends.GetRequestsAsync(token), (await RobloxChat.GetSelfAsync(token)).Value),
+                token
+            );
+            if (run != _requestRun)
+                return;
+            bool sameOwner = owner == _requestsOwner;
+            if (result.Status is RobloxChatStatus.RateLimited or RobloxChatStatus.Unavailable && _requests != null && (sameOwner || owner <= 0))
                 return;
             List<FriendRequestInfo> requests = result.Value ?? new();
-            Dictionary<long, string> heads = requests.Count == 0
-                ? new()
-                : await Task.Run(() => RobloxChat.GetHeadshotUrlsAsync(requests.Select(static request => request.UserId).ToList(), token), token);
-            List<FriendEntry> entries = requests
-                .Select(request => new FriendEntry
-                {
-                    UserId = request.UserId,
-                    Name = request.Name,
-                    DisplayName = request.DisplayName,
-                    AvatarUrl = heads.GetValueOrDefault(request.UserId) ?? string.Empty,
-                    RequestedUtc = request.SentUtc,
-                })
-                .ToList();
+            Dictionary<long, FriendEntry> shown = (sameOwner ? _requests : null)?.ToDictionary(static entry => entry.UserId) ?? new();
+            Dictionary<long, string> heads = new();
+            _requestsOwner = owner;
+            if (_requests == null || !sameOwner)
+                SetRequests(BuildRequests(requests, heads, shown));
+            if (requests.Count > 0)
+                heads = await Task.Run(() => RobloxChat.GetHeadshotUrlsAsync(requests.Select(static request => request.UserId).ToList(), token), token);
+            if (run != _requestRun)
+                return;
+            List<FriendEntry> entries = BuildRequests(requests, heads, shown);
             SetRequests(entries);
+            if (owner > 0 && result.Status == RobloxChatStatus.Ready)
+                _ = Task.Run(() => FriendsPageCache.SaveRequests(owner, entries));
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
@@ -429,18 +461,48 @@ public partial class FriendsPage : UiPage
         }
         finally
         {
-            RequestsLoading.Visibility = Visibility.Collapsed;
+            if (run == _requestRun)
+                RequestsLoading.Visibility = Visibility.Collapsed;
         }
     }
 
+    private static List<FriendEntry> BuildRequests(List<FriendRequestInfo> requests, Dictionary<long, string> heads, Dictionary<long, FriendEntry> shown) =>
+        requests
+            .DistinctBy(static request => request.UserId)
+            .Select(request =>
+            {
+                FriendEntry? before = shown.GetValueOrDefault(request.UserId);
+                string avatar = heads.GetValueOrDefault(request.UserId) ?? before?.AvatarUrl ?? string.Empty;
+                return new FriendEntry
+                {
+                    UserId = request.UserId,
+                    Name = request.Name,
+                    DisplayName = request.DisplayName,
+                    AvatarUrl = avatar,
+                    AvatarFile = before?.AvatarUrl == avatar ? before.AvatarFile : null,
+                    RequestedUtc = request.SentUtc,
+                };
+            })
+            .ToList();
+
     private void SetRequests(List<FriendEntry> entries)
     {
+        ShowRequestList(entries);
+        RequestCountChanged?.Invoke(this, entries.Count);
+    }
+
+    private void ShowRequestList(List<FriendEntry> entries)
+    {
+        List<string> statuses = entries.Select(static entry => entry.RequestStatus).ToList();
+        if (_requests != null && entries.SequenceEqual(_requests) && statuses.SequenceEqual(_requestStatuses))
+            return;
+        _requests = entries;
+        _requestStatuses = statuses;
         RequestList.ItemsSource = entries;
         RequestsEmpty.Visibility = entries.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         DeclineAllButton.IsEnabled = entries.Count > 0;
         RequestsTitle.Text = Strings.Ui_Friends_Requests + " (" + entries.Count.ToString(CultureInfo.CurrentCulture) + ")";
-        RequestsHeader.Text = entries.Count > 0 ? Strings.Ui_Friends_Requests + " (" + entries.Count.ToString(CultureInfo.CurrentCulture) + ")" : Strings.Ui_Friends_Requests;
-        RequestCountChanged?.Invoke(this, entries.Count);
+        RequestsHeader.Text = entries.Count > 0 ? RequestsTitle.Text : Strings.Ui_Friends_Requests;
     }
 
     private static FriendEntry? EntryOf(object sender) => (sender as FrameworkElement)?.Tag as FriendEntry;

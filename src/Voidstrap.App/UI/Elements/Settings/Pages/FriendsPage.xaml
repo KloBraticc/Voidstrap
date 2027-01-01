@@ -23,6 +23,28 @@
           </Setter.Value>
         </Setter>
       </Style>
+      <Style x:Key="PeopleList" TargetType="ItemsControl">
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ItemsControl">
+              <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <ItemsPresenter />
+              </ScrollViewer>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+          <Setter.Value>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel />
+            </ItemsPanelTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
       <DataTemplate x:Key="FriendAvatar">
         <Button Style="{StaticResource FriendAvatarButton}" Tag="{Binding}" Click="Person_Click">
         <Grid Width="48" Height="48">
@@ -87,19 +109,7 @@
         <Grid Grid.Row="4">
             <ProgressBar x:Name="FriendsLoading" Height="3" IsIndeterminate="True" Margin="0,0,10,0" VerticalAlignment="Top" />
             <TextBlock x:Name="FriendsEmpty" Margin="2,14,0,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
-            <ItemsControl x:Name="FriendList" Margin="0,9,0,0" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.CanContentScroll="True">
-              <ItemsControl.Template>
-                <ControlTemplate TargetType="ItemsControl">
-                  <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" Focusable="False">
-                    <ItemsPresenter />
-                  </ScrollViewer>
-                </ControlTemplate>
-              </ItemsControl.Template>
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <VirtualizingStackPanel />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
+            <ItemsControl x:Name="FriendList" Margin="0,9,0,0" Style="{StaticResource PeopleList}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
                   <Grid Margin="0,0,10,6" Height="68">
@@ -151,7 +161,7 @@
           <TextBlock x:Name="RequestsHeader" Text="{resources:Loc Ui_Friends_Requests}" />
         </StackPanel>
       </HeaderedContentControl.Header>
-      <Grid Margin="12,12,12,12">
+      <Grid x:Name="RequestsHost" Margin="12,12,12,12">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
           <RowDefinition Height="*" />
@@ -160,36 +170,34 @@
           <TextBlock x:Name="RequestsTitle" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
           <ui:Button x:Name="DeclineAllButton" HorizontalAlignment="Right" Icon="Dismiss24" Content="{resources:Loc Ui_Friends_DeclineAll}" Click="DeclineAll_Click" />
         </Grid>
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-          <StackPanel Margin="0,0,10,0">
-            <ProgressBar x:Name="RequestsLoading" Height="3" IsIndeterminate="True" Margin="0,4,0,8" Visibility="Collapsed" />
-            <TextBlock x:Name="RequestsEmpty" Margin="2,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Friends_NoRequests}" Visibility="Collapsed" />
-            <ItemsControl x:Name="RequestList">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                  <Border Margin="0,0,0,6" Padding="12,10,10,10" CornerRadius="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-                      <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource FriendAvatar}" />
-                      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Background="Transparent" Cursor="Hand" Tag="{Binding}" MouseLeftButtonUp="Person_Click">
-                        <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Margin="0,3,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding RequestStatus}" />
-                      </StackPanel>
-                      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <ui:Button Appearance="Primary" Icon="Checkmark24" Content="{resources:Loc Ui_Friends_Accept}" Tag="{Binding}" Click="Accept_Click" />
-                        <ui:Button Margin="8,0,0,0" Icon="Dismiss24" Content="{resources:Loc Ui_Friends_Decline}" Tag="{Binding}" Click="Decline_Click" />
-                      </StackPanel>
-                    </Grid>
-                  </Border>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </StackPanel>
-        </ScrollViewer>
+        <Grid Grid.Row="1">
+          <ProgressBar x:Name="RequestsLoading" Height="3" IsIndeterminate="True" Margin="0,0,10,0" VerticalAlignment="Top" Visibility="Collapsed" />
+          <TextBlock x:Name="RequestsEmpty" Margin="2,8,0,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Friends_NoRequests}" Visibility="Collapsed" />
+          <ItemsControl x:Name="RequestList" Style="{StaticResource PeopleList}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Margin="0,0,10,6" Padding="12,10,10,10" CornerRadius="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource FriendAvatar}" />
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Background="Transparent" Cursor="Hand" Tag="{Binding}" MouseLeftButtonUp="Person_Click">
+                      <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Margin="0,3,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding RequestStatus}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                      <ui:Button Appearance="Primary" Icon="Checkmark24" Content="{resources:Loc Ui_Friends_Accept}" Tag="{Binding}" Click="Accept_Click" />
+                      <ui:Button Margin="8,0,0,0" Icon="Dismiss24" Content="{resources:Loc Ui_Friends_Decline}" Tag="{Binding}" Click="Decline_Click" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
       </Grid>
     </TabItem>
     <TabItem x:Name="ChatTab">

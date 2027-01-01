@@ -6,17 +6,21 @@ internal static class FriendsPageCache
 
     private const int SavedGames = 12;
 
+    private const int SavedRequestAvatars = 20;
+
     private const long MaxFileBytes = 8 * 1024 * 1024;
 
     private const string AvatarFolder = "Friends";
 
     private const string GameFolder = "FriendGames";
 
+    private const string RequestFolder = "FriendRequests";
+
     private static readonly TimeSpan PresenceFreshFor = TimeSpan.FromMinutes(10);
 
     private static readonly Lock Gate = new();
 
-    internal sealed record SavedList(List<FriendEntry> Friends, bool PresenceIsRecent);
+    internal sealed record SavedList(List<FriendEntry> Friends, bool PresenceIsRecent, List<FriendEntry>? Requests);
 
     private sealed record SavedFriend(
         long UserId,
@@ -29,7 +33,9 @@ internal static class FriendsPageCache
         DateTimeOffset? LastOnline
     );
 
-    private sealed record SavedAccountFriends(DateTimeOffset SavedUtc, List<SavedFriend> Friends);
+    private sealed record SavedRequest(long UserId, string Name, string DisplayName, string AvatarUrl, DateTimeOffset? RequestedUtc);
+
+    private sealed record SavedAccountFriends(DateTimeOffset SavedUtc, List<SavedFriend> Friends, List<SavedRequest>? Requests = null);
 
     private static string FilePath => Path.Combine(Paths.Cache, "FriendsPage.json");
 
@@ -62,7 +68,8 @@ internal static class FriendsPageCache
                     }
                 )
                 .ToList(),
-            recent
+            recent,
+            saved.Requests?.DistinctBy(static request => request.UserId).Select(Restore).ToList()
         );
     }
 
@@ -87,7 +94,22 @@ internal static class FriendsPageCache
         lock (Gate)
         {
             Dictionary<long, SavedAccountFriends> accounts = Read();
-            accounts[userId] = new SavedAccountFriends(DateTimeOffset.UtcNow, list);
+            accounts[userId] = new SavedAccountFriends(DateTimeOffset.UtcNow, list, accounts.GetValueOrDefault(userId)?.Requests);
+            Write(accounts);
+        }
+    }
+
+    public static void SaveRequests(long userId, IReadOnlyList<FriendEntry> requests)
+    {
+        foreach (string url in requests.Take(SavedRequestAvatars).Select(static request => request.AvatarUrl).Where(static url => url.Length > 0))
+            DiskImageCache.Resolve(url, RequestFolder);
+        List<SavedRequest> list = requests
+            .Select(static request => new SavedRequest(request.UserId, request.Name, request.DisplayName, request.AvatarUrl, request.RequestedUtc))
+            .ToList();
+        lock (Gate)
+        {
+            Dictionary<long, SavedAccountFriends> accounts = Read();
+            accounts[userId] = (accounts.GetValueOrDefault(userId) ?? new SavedAccountFriends(default, [])) with { Requests = list };
             Write(accounts);
         }
     }
@@ -115,6 +137,20 @@ internal static class FriendsPageCache
             GameImage = recent ? friend.GameImage : null,
             Presence = recent ? presence : new FriendPresenceInfo(),
             LastOnline = !recent && presence.Kind != FriendPresenceKind.Offline ? savedUtc : friend.LastOnline,
+        };
+    }
+
+    private static FriendEntry Restore(SavedRequest request, int index)
+    {
+        string avatar = request.AvatarUrl ?? string.Empty;
+        return new FriendEntry
+        {
+            UserId = request.UserId,
+            Name = request.Name ?? string.Empty,
+            DisplayName = request.DisplayName ?? string.Empty,
+            AvatarUrl = avatar,
+            AvatarFile = index < SavedRequestAvatars && avatar.Length > 0 ? DiskImageCache.Resolve(avatar, RequestFolder) : null,
+            RequestedUtc = request.RequestedUtc,
         };
     }
 
