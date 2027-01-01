@@ -20,6 +20,7 @@ internal static class NotificationStyle
 {
     private const int FrameRate = 60;
     private static readonly Dictionary<(Color Color, double Opacity), SolidColorBrush> BackgroundBrushes = new();
+    private static readonly bool DesktopBlursShadows = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("HYPRLAND_INSTANCE_SIGNATURE"));
 
     // Room the soft shadow needs around the card
     public const double ShadowSize = 24;
@@ -38,6 +39,8 @@ internal static class NotificationStyle
     // so a flush notification stays flush and the shadow never spills far outside the game
     public static Thickness ShadowMargins(NotificationAppearance appearance)
     {
+        if (DesktopBlursShadows)
+            return default;
         double edge = Math.Min(ShadowSize, appearance.SafeEdgeSpacing);
         return new Thickness(
             appearance.SafeHorizontal <= 0 ? edge : ShadowSize,
