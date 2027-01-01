@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -12,6 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.WindowsAndMessaging;
@@ -36,9 +36,9 @@ internal static class ClassicTopBarOverlay
 
     private static int _reconcilePending;
 
-    private static UnhookWindowsHookExSafeHandle? _hook;
+    private static readonly HOOKPROC KeyboardHook = HookCallback;
 
-    private static HOOKPROC? _hookProc;
+    private static CancellationTokenSource? _hookSession;
 
     public static bool MenuVisible { get; private set; }
 
@@ -113,7 +113,7 @@ internal static class ClassicTopBarOverlay
             {
                 _topBar = window;
             }
-            window.Show();
+            window.Open();
             InstallHook();
             App.Logger?.WriteLine(LogIdent, "The classic topbar overlay is showing");
         }
@@ -317,47 +317,41 @@ internal static class ClassicTopBarOverlay
 
     private static void InstallHook()
     {
-        if (!OperatingSystem.IsWindows())
+        if (!OperatingSystem.IsWindows() || _hookSession != null)
         {
             return;
         }
-        if (_hook is { IsInvalid: false })
-        {
-            return;
-        }
-        try
-        {
-            _hookProc ??= HookCallback;
-            using Process current = Process.GetCurrentProcess();
-            using ProcessModule? module = current.MainModule;
-            if (module == null)
-            {
-                return;
-            }
-            _hook = PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_KEYBOARD_LL, _hookProc, PInvoke.GetModuleHandle(module.ModuleName), 0);
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteException("ClassicTopBarOverlay::InstallHook", ex);
-        }
+        CancellationTokenSource session = new();
+        _hookSession = session;
+        new Thread(() => RunHook(session.Token)) { IsBackground = true, Name = "ClassicTopBarKeys" }.Start();
     }
 
     private static void RemoveHook()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
-        UnhookWindowsHookExSafeHandle? hook = _hook;
-        _hook = null;
-        // The hook delegate stays referenced: a keyboard event already in flight may still call it
+        _hookSession?.Cancel();
+        _hookSession = null;
+    }
+
+    private static void RunHook(CancellationToken session)
+    {
+        const string LOG_IDENT = "ClassicTopBarOverlay::RunHook";
         try
         {
-            hook?.Dispose();
+            CompositorPriority.SetThread(CompositorPriority.TimeCritical);
+            CompositorPriority.LeaveEfficiencyMode();
+            Dispatcher dispatcher = Dispatcher.CurrentDispatcher;
+            using UnhookWindowsHookExSafeHandle hook = PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_KEYBOARD_LL, KeyboardHook, PInvoke.GetModuleHandle((string?)null), 0);
+            if (hook.IsInvalid)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "The keyboard hook could not be installed, error " + Marshal.GetLastPInvokeError());
+                return;
+            }
+            using CancellationTokenRegistration stop = session.Register(() => dispatcher.BeginInvokeShutdown(DispatcherPriority.Send));
+            Dispatcher.Run();
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The keyboard hook could not be released: " + ex.Message);
+            App.Logger?.WriteException(LOG_IDENT, ex);
         }
     }
 
@@ -393,7 +387,7 @@ internal static class ClassicTopBarOverlay
                 App.Logger?.WriteLine(LogIdent, "A key could not be handled: " + ex.Message);
             }
         }
-        return PInvoke.CallNextHookEx(_hook, code, wParam, lParam);
+        return PInvoke.CallNextHookEx(null, code, wParam, lParam);
     }
 
     private static bool ShouldSwallowEscape(ushort key, nuint extraInfo)
@@ -440,7 +434,7 @@ internal static class ClassicTopBarOverlay
         }
         try
         {
-            application.Dispatcher.BeginInvoke(action, System.Windows.Threading.DispatcherPriority.Input);
+            application.Dispatcher.BeginInvoke(action, DispatcherPriority.Input);
         }
         catch (InvalidOperationException)
         {
