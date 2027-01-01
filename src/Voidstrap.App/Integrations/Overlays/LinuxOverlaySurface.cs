@@ -26,6 +26,8 @@ namespace Voidstrap.Integrations.Overlays
 
             if (OverlayWindows.TryAdd(window, OverlayMarker))
                 window.IsVisibleChanged += OnOverlayVisibleChanged;
+            if (Voidstrap.Utility.Platform.IsWindows && Application.Current is { } application && ReferenceEquals(application.MainWindow, window))
+                application.MainWindow = null!;
         }
 
         private static void OnOverlayVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
