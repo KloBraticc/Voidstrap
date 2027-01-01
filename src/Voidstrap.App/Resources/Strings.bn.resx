@@ -11630,4 +11630,16 @@ RiShade চালু করবেন?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>উত্তর: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>সবচেয়ে কাছের সার্ভার খোঁজা হচ্ছে</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} খোঁজা হচ্ছে</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} পাওয়া গেছে</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox সার্ভার বেছে নিচ্ছে</value>
+  </data>
 </root>

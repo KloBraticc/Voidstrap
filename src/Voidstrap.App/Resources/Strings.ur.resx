@@ -11630,4 +11630,16 @@ RiShade فعال کریں؟</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>جوابات: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>قریب ترین سرور تلاش کیا جا رہا ہے</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} تلاش کیا جا رہا ہے</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} مل گیا</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox سرور منتخب کرتا ہے</value>
+  </data>
 </root>

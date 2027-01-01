@@ -11625,4 +11625,16 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Jawaabo: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Waxaa la raadinayaa server-ka ugu dhow</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Waxaa la raadinayaa {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Waa la helay {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ayaa doorta server-ka</value>
+  </data>
 </root>

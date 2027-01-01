@@ -50,6 +50,26 @@ public static partial class VoidstrapMatchmaker
             );
     }
 
+    private static MatchmakerSearch? _launchSearch;
+
+    internal static MatchmakerSearch? LaunchSearch => Volatile.Read(ref _launchSearch);
+
+    internal static event Action? LaunchSearchChanged;
+
+    internal static void ForgetLaunchSearch() => Volatile.Write(ref _launchSearch, null);
+
+    internal static void ReportLaunchServer(MatchmakerCandidate server)
+    {
+        if (LaunchSearch is { } search)
+            ShowLaunchSearch(search with { Found = server });
+    }
+
+    private static void ShowLaunchSearch(MatchmakerSearch search)
+    {
+        Volatile.Write(ref _launchSearch, search);
+        LaunchSearchChanged?.Invoke();
+    }
+
     private sealed class SearchProgress(SearchGoal goal)
     {
         private readonly ConcurrentQueue<MatchmakerCandidate> _found = new();
@@ -99,6 +119,9 @@ public static partial class VoidstrapMatchmaker
         int budget = Math.Clamp(maxCandidates, MinCandidateCount, MaxCandidateCount);
         if (preferred.Length > 0 || blocked.Count > 0)
             budget = Math.Min(FilteredCandidateCeiling, budget * 2);
+
+        if (launching)
+            ShowLaunchSearch(new MatchmakerSearch(preferred.Split('|')[0]));
 
         using CancellationTokenSource limit = CancellationTokenSource.CreateLinkedTokenSource(token);
         limit.CancelAfter(launching ? LaunchLimit : SessionLimit);

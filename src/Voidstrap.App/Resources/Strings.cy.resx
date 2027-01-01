@@ -11630,4 +11630,16 @@ Galluogi RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Atebion: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Yn chwilio am y gweinydd agosaf</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Yn chwilio am {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Wedi dod o hyd i {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox sy'n dewis y gweinydd</value>
+  </data>
 </root>

@@ -11936,4 +11936,16 @@ RiShade فعال شود؟</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>پاسخ‌ها: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>در حال جستجوی نزدیک‌ترین سرور</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>در حال جستجوی {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} پیدا شد</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox سرور را انتخاب می‌کند</value>
+  </data>
 </root>

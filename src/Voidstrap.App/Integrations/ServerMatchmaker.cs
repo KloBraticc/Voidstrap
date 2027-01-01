@@ -863,12 +863,12 @@ public sealed class ServerMatchmaker : IDisposable
 
         if (Voidstrap.Utility.Platform.IsMacOS)
         {
-            await TriggerMacRejoinAsync(launchUri, attemptNumber, targetName, requireEnabled ? null : explicitJobId).ConfigureAwait(false);
+            await TriggerMacRejoinAsync(launchUri, attemptNumber, targetName, explicitJobId, manual: !requireEnabled).ConfigureAwait(false);
             return;
         }
 
         HashSet<int> existingPids = SnapshotRobloxPids();
-        bool spawnedSuccessor = SpawnSuccessor(launchUri, attemptNumber, targetName, requireEnabled ? null : explicitJobId);
+        bool spawnedSuccessor = SpawnSuccessor(launchUri, attemptNumber, targetName, explicitJobId, manual: !requireEnabled);
 
         if (!spawnedSuccessor)
         {
@@ -908,7 +908,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
     }
 
-    private static bool SpawnSuccessor(string launchUri, int attemptNumber, string? targetName, string? manualJobId = null)
+    private static bool SpawnSuccessor(string launchUri, int attemptNumber, string? targetName, string? jobId, bool manual)
     {
         try
         {
@@ -935,10 +935,15 @@ public sealed class ServerMatchmaker : IDisposable
                 startInfo.ArgumentList.Add("-matchmakertarget");
                 startInfo.ArgumentList.Add(clean);
             }
-            if (!string.IsNullOrWhiteSpace(manualJobId))
+            if (VoidstrapMatchmaker.FindLaunchPick(jobId) is { } server)
+            {
+                startInfo.ArgumentList.Add("-matchmakerping");
+                startInfo.ArgumentList.Add(Math.Max(0, server.EstimatedPingMs).ToString(CultureInfo.InvariantCulture));
+            }
+            if (manual && !string.IsNullOrWhiteSpace(jobId))
             {
                 startInfo.ArgumentList.Add("-matchmakermanual");
-                startInfo.ArgumentList.Add(manualJobId);
+                startInfo.ArgumentList.Add(jobId);
             }
             using Process? successor = Process.Start(startInfo);
             if (successor == null)
@@ -959,7 +964,7 @@ public sealed class ServerMatchmaker : IDisposable
 
     internal static bool MacHandoffStarted => Volatile.Read(ref _macHandoff) != null;
 
-    private async Task TriggerMacRejoinAsync(string launchUri, int attemptNumber, string? targetName, string? manualJobId)
+    private async Task TriggerMacRejoinAsync(string launchUri, int attemptNumber, string? targetName, string? jobId, bool manual)
     {
         TaskCompletionSource handoff = new(TaskCreationOptions.RunContinuationsAsynchronously);
         Volatile.Write(ref _macHandoff, handoff);
@@ -974,7 +979,7 @@ public sealed class ServerMatchmaker : IDisposable
                 await Task.Delay(250).ConfigureAwait(false);
             if (Watcher.IsAnyRobloxRunning())
                 App.Logger.WriteLine(LOG_IDENT, "Roblox is still closing, handing off anyway");
-            if (!SpawnSuccessor(launchUri, attemptNumber, targetName, manualJobId))
+            if (!SpawnSuccessor(launchUri, attemptNumber, targetName, jobId, manual))
             {
                 ShowAlert("Voidstrap could not reopen Roblox on the new server", 10);
                 return;

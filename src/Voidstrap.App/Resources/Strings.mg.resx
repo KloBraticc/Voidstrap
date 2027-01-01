@@ -11625,4 +11625,16 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Valiny: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Mitady ny mpizara akaiky indrindra</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Mitady an'i {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Hita i {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox no mifidy ny mpizara</value>
+  </data>
 </root>

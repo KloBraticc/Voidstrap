@@ -11630,4 +11630,16 @@ RiShade gaitu?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Erantzunak: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Zerbitzari hurbilena bilatzen</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} bilatzen</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} aurkitu da</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox-ek zerbitzaria aukeratzen du</value>
+  </data>
 </root>

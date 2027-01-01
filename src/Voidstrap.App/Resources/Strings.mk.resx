@@ -11631,4 +11631,16 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Одговори: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Се бара најблискиот сервер</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Се бара {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Пронајдено: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox го избира серверот</value>
+  </data>
 </root>

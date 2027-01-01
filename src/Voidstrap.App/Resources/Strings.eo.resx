@@ -11630,4 +11630,16 @@ Ekzemplo:
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Respondoj: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Serĉado de la plej proksima servilo</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Serĉado de {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Trovita: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox elektas la servilon</value>
+  </data>
 </root>

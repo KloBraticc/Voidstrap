@@ -11630,4 +11630,16 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Cavab: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Ən yaxın server axtarılır</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} axtarılır</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} tapıldı</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Serveri Roblox seçir</value>
+  </data>
 </root>

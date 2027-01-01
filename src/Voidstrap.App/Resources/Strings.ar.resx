@@ -11936,4 +11936,16 @@
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>الردود: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>جارٍ البحث عن أقرب خادم</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>جارٍ البحث عن {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>تم العثور على {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>يختار Roblox الخادم</value>
+  </data>
 </root>

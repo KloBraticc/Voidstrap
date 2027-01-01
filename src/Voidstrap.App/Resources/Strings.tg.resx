@@ -11630,4 +11630,16 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Ҷавобҳо: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Ҷустуҷӯи наздиктарин сервер</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Ҷустуҷӯи {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} ёфт шуд</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Серверро Roblox интихоб мекунад</value>
+  </data>
 </root>

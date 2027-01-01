@@ -11630,4 +11630,16 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>ပြန်စာများ: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>အနီးဆုံး ဆာဗာကို ရှာနေသည်</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} ကို ရှာနေသည်</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} ကို တွေ့ပြီ</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox က ဆာဗာကို ရွေးပေးသည်</value>
+  </data>
 </root>

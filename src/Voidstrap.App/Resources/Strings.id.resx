@@ -11937,4 +11937,16 @@ Aktifkan RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Balasan: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Mencari server terdekat</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Mencari {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} ditemukan</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox memilih server</value>
+  </data>
 </root>

@@ -97,8 +97,7 @@ public partial class Bootstrapper
         const string LOG_IDENT = "Bootstrapper::StartRoblox";
 
         Stopwatch startTimer = Stopwatch.StartNew();
-        if (_joiningGame == null)
-            SetStatus("Starting Roblox");
+        SetStatus(Strings.Bootstrapper_Status_Starting.Replace("{product}", IsStudioLaunch ? "Roblox Studio" : "Roblox"));
         Task patchingStorage = !_safeMode && ModsAllowedForThisLaunch() ? Task.Run(EnsureStoragePatches, ct) : Task.CompletedTask;
         if (_safeMode)
             _safeLaunch = true;
@@ -229,7 +228,7 @@ public partial class Bootstrapper
                     $"Roblox's settings server did not resolve ({ex.SocketErrorCode}), waiting for DNS before starting Roblox"
                 );
                 if (attempt == 1)
-                    SetStatus("Waiting for your network");
+                    SetStatus("Waiting for your network", matters: true);
                 await Task.Delay(1000, ct).ConfigureAwait(false);
             }
         }
@@ -242,9 +241,21 @@ public partial class Bootstrapper
     private async Task MaybeApplyVoidstrapMatchmakerAsync(CancellationToken ct)
     {
         Task<string> search = LaunchHeadStart.TakeServerAsync(_launchMode, _launchCommandLine);
-        if (!search.IsCompleted)
-            SetJoiningStatus(_joiningGame ?? "Roblox");
-        string rewritten = await search.WaitAsync(ct);
+        string rewritten;
+        VoidstrapMatchmaker.LaunchSearchChanged += ShowServerSearch;
+        try
+        {
+            ShowServerSearch();
+            rewritten = await search.WaitAsync(ct);
+        }
+        finally
+        {
+            VoidstrapMatchmaker.LaunchSearchChanged -= ShowServerSearch;
+        }
+        if (VoidstrapMatchmaker.LaunchSearch is { Found: null })
+            SetServerStatus(Strings.Matchmaker_Launch_Roblox);
+        else
+            ShowServerSearch();
         if (!string.Equals(rewritten, _launchCommandLine, StringComparison.Ordinal))
         {
             _launchCommandLine = rewritten;
@@ -252,8 +263,11 @@ public partial class Bootstrapper
         }
     }
 
-    private void SetJoiningStatus(string gameName) =>
-        SetStatus(string.Format(Strings.Bootstrapper_Status_JoiningGame, gameName), joining: true);
+    private void ShowServerSearch()
+    {
+        if (VoidstrapMatchmaker.LaunchSearch is { } search)
+            SetServerStatus(LaunchServerStatus.Describe(search));
+    }
 
     private async Task ShowLaunchGameAsync(CancellationToken ct)
     {
@@ -268,17 +282,11 @@ public partial class Bootstrapper
         {
             using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
             timeout.CancelAfter(TimeSpan.FromSeconds(5));
-            await UniverseDetails.ResolvePlacesToUniversesAsync([placeId], timeout.Token).ConfigureAwait(false);
-            if (!UniverseDetails.TryGetUniverseForPlace(placeId, out long universeId))
-                return;
-            if (UniverseDetails.LoadFromCache(universeId) == null)
-                await UniverseDetails.FetchSingle(universeId, timeout.Token).ConfigureAwait(false);
-            UniverseDetails? details = UniverseDetails.LoadFromCache(universeId);
+            UniverseDetails? details = await FindGameAsync(placeId, timeout.Token).ConfigureAwait(false);
             string? name = details?.Data?.Name?.Trim();
             if (!string.IsNullOrEmpty(name))
             {
-                _joiningGame = name;
-                SetJoiningStatus(name);
+                SetJoiningGame(name);
             }
             if (App.Settings.Prop.LaunchGameIcon && details?.Thumbnail?.ImageUrl is { Length: > 0 } url)
             {
@@ -300,6 +308,16 @@ public partial class Bootstrapper
         {
             App.Logger.WriteWarning(LOG_IDENT, "Game details could not be loaded: " + ex.Message);
         }
+    }
+
+    internal static async Task<UniverseDetails?> FindGameAsync(long placeId, CancellationToken token)
+    {
+        await UniverseDetails.ResolvePlacesToUniversesAsync([placeId], token).ConfigureAwait(false);
+        if (!UniverseDetails.TryGetUniverseForPlace(placeId, out long universeId))
+            return null;
+        if (UniverseDetails.LoadFromCache(universeId) == null)
+            await UniverseDetails.FetchSingle(universeId, token).ConfigureAwait(false);
+        return UniverseDetails.LoadFromCache(universeId);
     }
 
     private void ShowGameIcon()
@@ -494,7 +512,7 @@ public partial class Bootstrapper
                     "Roblox crashed before it finished loading, so Voidstrap relaunched it automatically."
                 );
             }
-            SetStatus("Roblox crashed while starting, trying again");
+            SetStatus("Roblox crashed while starting, trying again", matters: true);
             existingLogs = GetExistingLogFiles(rbxLogDir);
             (logFile, timedOut, startupCrash) = await LaunchAndWaitForLogFileAsync(rbxLogDir, existingLogs, startInfo, ct)
                 .ConfigureAwait(false);
@@ -508,7 +526,7 @@ public partial class Bootstrapper
                 LOG_IDENT,
                 "Roblox crashed again, relaunching without the process priority, memory limit and throttling changes"
             );
-            SetStatus("Roblox crashed while starting, trying a safe launch");
+            SetStatus("Roblox crashed while starting, trying a safe launch", matters: true);
             existingLogs = GetExistingLogFiles(rbxLogDir);
             (logFile, timedOut, startupCrash) = await LaunchAndWaitForLogFileAsync(rbxLogDir, existingLogs, startInfo, ct)
                 .ConfigureAwait(false);

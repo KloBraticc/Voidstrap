@@ -11631,4 +11631,16 @@ Virkja RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Svör: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Leita að næsta netþjóni</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Leita að {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Fann {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox velur netþjóninn</value>
+  </data>
 </root>

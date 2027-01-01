@@ -11631,4 +11631,16 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>ଉତ୍ତର: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>ସବୁଠାରୁ ନିକଟତମ ସର୍ଭର ଖୋଜାଯାଉଛି</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} ଖୋଜାଯାଉଛି</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} ମିଳିଲା</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ସର୍ଭର ବାଛେ</value>
+  </data>
 </root>

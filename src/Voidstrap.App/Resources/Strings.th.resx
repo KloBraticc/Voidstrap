@@ -11936,4 +11936,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>การตอบกลับ: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>กำลังค้นหาเซิร์ฟเวอร์ที่ใกล้ที่สุด</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>กำลังค้นหา {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>พบ {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox เป็นผู้เลือกเซิร์ฟเวอร์</value>
+  </data>
 </root>

@@ -11631,4 +11631,16 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Պատասխաններ՝ {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Մոտակա սերվերի որոնում</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Որոնում՝ {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Գտնվեց՝ {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox-ն ընտրում է սերվերը</value>
+  </data>
 </root>

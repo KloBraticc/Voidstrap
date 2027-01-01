@@ -11624,4 +11624,16 @@ Bulela RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Dikarabo: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Ho batloa seva e haufi haholo</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Ho batloa {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Ho fumanoe {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox e kgetha seva</value>
+  </data>
 </root>

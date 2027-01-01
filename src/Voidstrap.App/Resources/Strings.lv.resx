@@ -11631,4 +11631,16 @@ Iespējot RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Atbildes: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Meklē tuvāko serveri</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Meklē: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Atrasts: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Serveri izvēlas Roblox</value>
+  </data>
 </root>

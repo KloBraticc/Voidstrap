@@ -157,6 +157,12 @@ public partial class Bootstrapper
 
     private (string Message, bool Joining)? _status;
 
+    private string _step = "";
+
+    private bool _stepMatters;
+
+    private string? _serverStatus;
+
     private bool _cancelAllowed;
 
     private ImageSource? _gameIcon;
@@ -190,7 +196,7 @@ public partial class Bootstrapper
         }
     }
 
-    private static void ShowStatus(IBootstrapperDialog dialog, string message, bool joining)
+    internal static void ShowStatus(IBootstrapperDialog dialog, string message, bool joining)
     {
         if (joining && dialog is FluentDialog fluent)
             fluent.ShowJoining(message);
@@ -402,36 +408,48 @@ public partial class Bootstrapper
         }
     }
 
-    private void SetStatus(string message) => SetStatus(message, joining: false);
+    private void SetStatus(string message) => SetStatus(message, matters: false);
 
-    private void SetStatus(string message, bool joining)
+    private void SetStatus(string message, bool matters) =>
+        UpdateStatus(() =>
+        {
+            _step = (message ?? "").Replace("{product}", "Voidstrap");
+            _stepMatters = matters;
+        });
+
+    private void SetServerStatus(string? details) => UpdateStatus(() => _serverStatus = details);
+
+    private void SetJoiningGame(string name) => UpdateStatus(() => _joiningGame = name);
+
+    private void UpdateStatus(Action change)
     {
-        if (!string.IsNullOrEmpty(message) && message.Contains("{product}"))
-        {
-            message = message.Replace("{product}", "Voidstrap");
-        }
-        if (App.LaunchSettings.MatchmakerRejoinFlag.Active)
-        {
-            _ = int.TryParse(App.LaunchSettings.MatchmakerAttemptFlag.Data, out int result);
-            if (result <= 0)
-            {
-                result = 1;
-            }
-            string? data = App.LaunchSettings.MatchmakerTargetFlag.Data;
-            string text = ((result > 1) ? $" (try #{result})" : "");
-            if (!string.IsNullOrWhiteSpace(data))
-            {
-                message = $"Searching for {data}{text} {message}";
-            }
-            else
-            {
-                message = "Searching for closest server" + text + " " + message;
-            }
-        }
+        string message;
+        bool joining;
         lock (_dialogGate)
+        {
+            change();
+            joining = !string.IsNullOrEmpty(_joiningGame) && !_step.Contains('\n');
+            string title = joining ? LaunchServerStatus.Joining(_joiningGame) : _step;
+            string? details =
+                _step.Contains('\n') || (_stepMatters && !joining) ? null
+                : _stepMatters || _serverStatus == null ? (joining ? _step : null)
+                : _serverStatus;
+            message = string.IsNullOrEmpty(details) ? title : title + "\n" + details;
+            if (_status?.Message == message)
+                return;
             _status = (message, joining);
-        QueueOnDialog(() => ShowStatus(Dialog!, message, joining));
+        }
+        QueueOnDialog(ShowLatestStatus);
         PublishLaunchStatus(message);
+    }
+
+    private void ShowLatestStatus()
+    {
+        (string Message, bool Joining)? status;
+        lock (_dialogGate)
+            status = _status;
+        if (status is { } latest && Dialog is { } dialog)
+            ShowStatus(dialog, latest.Message, latest.Joining);
     }
 
     private static void PublishLaunchStatus(string message)
@@ -657,6 +675,7 @@ public partial class Bootstrapper
             _cancelAllowed = true;
         Dialog?.CancelEnabled = true;
         SetStatus(Strings.Bootstrapper_Status_Connecting);
+        SetServerStatus(LaunchServerStatus.DescribeMove());
         if (
             _launchMode == LaunchMode.Player
             && Voidstrap.Utility.Platform.SupportsWindowsClient
@@ -677,7 +696,7 @@ public partial class Bootstrapper
         if (mutexExists)
         {
             App.Logger.WriteLine(LOG_IDENT, "Another Voidstrap bootstrapper is running, waiting for it to finish");
-            SetStatus(Strings.Bootstrapper_Status_WaitingOtherInstances);
+            SetStatus(Strings.Bootstrapper_Status_WaitingOtherInstances, matters: true);
         }
         await using AsyncMutex mutex = new(initiallyOwned: false, "Voidstrap-Bootstrapper");
         await mutex.AcquireAsync(_cancelTokenSource.Token);
@@ -707,7 +726,7 @@ public partial class Bootstrapper
             {
                 _noConnection = true;
                 App.Logger.WriteLine(LOG_IDENT, "Offline, skipping update checks and launching the installed Roblox");
-                SetStatus("You are offline, launching the installed Roblox");
+                SetStatus("You are offline, launching the installed Roblox", matters: true);
             }
         }
         if (!_noConnection && await TryUpdateLauncherAsync())

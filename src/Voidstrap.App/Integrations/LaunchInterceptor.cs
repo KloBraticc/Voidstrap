@@ -110,6 +110,7 @@ public static partial class LaunchInterceptor
                 $"Rewrote launch for {matchmakerCandidate.Datacenter?.City ?? "?"}, {matchmakerCandidate.DistanceKm:F0}km away"
             );
             VoidstrapMatchmaker.RememberLaunchPick(matchmakerCandidate);
+            VoidstrapMatchmaker.ReportLaunchServer(matchmakerCandidate);
             return text;
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)

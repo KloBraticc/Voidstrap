@@ -11626,4 +11626,16 @@ Vula i-RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Izimpendulo: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Kuseshwa iseva eseduze kakhulu</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Kuseshwa i-{0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Kutholwe u-{0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>I-Roblox ikhetha iseva</value>
+  </data>
 </root>

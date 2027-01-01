@@ -11937,4 +11937,16 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Ответы: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Поиск ближайшего сервера</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Поиск: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Сервер выбирает Roblox</value>
+  </data>
 </root>

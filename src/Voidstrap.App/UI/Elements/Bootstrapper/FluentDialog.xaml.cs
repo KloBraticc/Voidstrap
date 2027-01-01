@@ -222,10 +222,19 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
 
     internal void ShowJoining(string message)
     {
-        if (Message == message)
-            return;
+        (string oldTitle, string oldDetails) = SplitStatus(Message);
+        (string title, string details) = SplitStatus(message);
         Message = message;
-        FadeUp(StatusText);
+        if (title != oldTitle)
+            FadeUp(StatusText);
+        if (details.Length > 0 && oldDetails.Length > 0 && details != oldDetails)
+            FadeUp(DetailText);
+    }
+
+    private static (string Title, string Details) SplitStatus(string? message)
+    {
+        string[] lines = (message ?? "").Split('\n', 2);
+        return (lines[0], lines.Length > 1 ? lines[1] : "");
     }
 
     private static void FadeUp(TextBlock text)

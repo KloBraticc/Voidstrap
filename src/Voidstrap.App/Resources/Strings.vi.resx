@@ -11936,4 +11936,16 @@ Bật RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Trả lời: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Đang tìm máy chủ gần nhất</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Đang tìm {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Đã tìm thấy {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox chọn máy chủ</value>
+  </data>
 </root>

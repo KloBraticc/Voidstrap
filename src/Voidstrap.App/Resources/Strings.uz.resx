@@ -11630,4 +11630,16 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Javoblar: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Eng yaqin server qidirilmoqda</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} qidirilmoqda</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} topildi</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Serverni Roblox tanlaydi</value>
+  </data>
 </root>

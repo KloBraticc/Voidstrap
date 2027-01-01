@@ -11936,4 +11936,16 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>回复：{0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>正在搜索最近的服务器</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>正在搜索 {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>已找到 {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>由 Roblox 选择服务器</value>
+  </data>
 </root>

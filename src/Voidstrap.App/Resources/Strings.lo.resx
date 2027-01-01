@@ -11631,4 +11631,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>ການຕອບກັບ: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>ກຳລັງຊອກຫາເຊີບເວີທີ່ໃກ້ທີ່ສຸດ</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>ກຳລັງຊອກຫາ {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>ພົບ {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ເລືອກເຊີບເວີ</value>
+  </data>
 </root>

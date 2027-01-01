@@ -11937,4 +11937,16 @@ RiShade を有効にしますか?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>返信: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>最も近いサーバーを検索しています</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} を検索しています</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} が見つかりました</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox がサーバーを選びます</value>
+  </data>
 </root>

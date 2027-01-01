@@ -11631,4 +11631,16 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Жооптор: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Эң жакын сервер изделүүдө</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} изделүүдө</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} табылды</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Серверди Roblox тандайт</value>
+  </data>
 </root>

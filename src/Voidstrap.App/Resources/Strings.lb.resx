@@ -11631,4 +11631,16 @@ RiShade aktivéieren?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Äntwerten: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Nooste Server gëtt gesicht</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} gëtt gesicht</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} fonnt</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox wielt de Server</value>
+  </data>
 </root>

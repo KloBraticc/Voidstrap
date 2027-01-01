@@ -11631,4 +11631,16 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>જવાબો: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>સૌથી નજીકનું સર્વર શોધી રહ્યા છીએ</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} શોધી રહ્યા છીએ</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} મળ્યું</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox સર્વર પસંદ કરે છે</value>
+  </data>
 </root>

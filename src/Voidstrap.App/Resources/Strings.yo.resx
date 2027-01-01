@@ -11624,4 +11624,16 @@ Apeere:
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Àwọn èsì: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Ń wá olupin tó sún mọ́ jù lọ</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Ń wá {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>A rí {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ló ń yan olupin</value>
+  </data>
 </root>

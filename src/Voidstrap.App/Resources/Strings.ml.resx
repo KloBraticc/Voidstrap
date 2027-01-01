@@ -11631,4 +11631,16 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>മറുപടികൾ: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>ഏറ്റവും അടുത്ത സെർവർ തിരയുന്നു</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} തിരയുന്നു</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} കണ്ടെത്തി</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox സെർവർ തിരഞ്ഞെടുക്കുന്നു</value>
+  </data>
 </root>

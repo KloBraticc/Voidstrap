@@ -11625,4 +11625,16 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>תגובות: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>מחפש את השרת הקרוב ביותר</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>מחפש את {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>נמצא: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox בוחר את השרת</value>
+  </data>
 </root>

@@ -11631,4 +11631,16 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>जवाफहरू: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>सबैभन्दा नजिकको सर्भर खोज्दै</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} खोज्दै</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} भेटियो</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ले सर्भर छान्छ</value>
+  </data>
 </root>

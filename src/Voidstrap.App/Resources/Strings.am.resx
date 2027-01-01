@@ -11630,4 +11630,16 @@ RiShade ይንቃ?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>ምላሾች፦ {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>ቅርብ የሆነውን ሰርቨር በመፈለግ ላይ</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} በመፈለግ ላይ</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} ተገኝቷል</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ሰርቨሩን ይመርጣል</value>
+  </data>
 </root>

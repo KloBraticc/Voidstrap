@@ -11631,4 +11631,16 @@ Uptime: {1}
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>პასუხები: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>უახლოესი სერვერის ძიება</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>ძიება: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>ნაპოვნია: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>სერვერს Roblox ირჩევს</value>
+  </data>
 </root>

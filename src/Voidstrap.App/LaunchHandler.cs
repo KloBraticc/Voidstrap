@@ -2308,12 +2308,56 @@ public static class LaunchHandler
     {
         Task<string> search = Voidstrap.Utility.LaunchHeadStart.TakeServerAsync(launchMode, launchTarget);
         if (!search.IsCompleted && Voidstrap.Utility.Platform.UsesLinuxHost)
-            SetPortableLaunchStatus("Finding the closest server");
+            await ShowPortableServerSearchAsync(launchTarget, search, cancellation);
         string rewritten = await search.WaitAsync(cancellation);
         cancellation.ThrowIfCancellationRequested();
         if (!string.Equals(rewritten, launchTarget, StringComparison.Ordinal))
             App.LaunchSettings.RobloxLaunchArgs = rewritten;
         return rewritten;
+    }
+
+    private static async Task ShowPortableServerSearchAsync(string launchTarget, Task search, CancellationToken cancellation)
+    {
+        const string LOG_IDENT = "LaunchHandler::ShowPortableServerSearchAsync";
+
+        string? game = null;
+
+        void Show()
+        {
+            string details = VoidstrapMatchmaker.LaunchSearch is { } state ? "\n" + LaunchServerStatus.Describe(state) : "";
+            SetPortableLaunchStatus(LaunchServerStatus.Joining(Volatile.Read(ref game)) + details);
+        }
+
+        async Task FindGameNameAsync()
+        {
+            try
+            {
+                long placeId = LaunchInterceptor.ExtractPlaceId(launchTarget);
+                string? name = placeId > 0 ? (await Bootstrapper.FindGameAsync(placeId, cancellation).ConfigureAwait(false))?.Data?.Name?.Trim() : null;
+                if (string.IsNullOrEmpty(name) || search.IsCompleted)
+                    return;
+                Volatile.Write(ref game, name);
+                Show();
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                App.Logger.WriteWarning(LOG_IDENT, "The name of the game could not be loaded: " + ex.Message);
+            }
+        }
+
+        VoidstrapMatchmaker.LaunchSearchChanged += Show;
+        try
+        {
+            Show();
+            _ = Task.Run(FindGameNameAsync, CancellationToken.None);
+            await search.WaitAsync(cancellation);
+            Show();
+        }
+        finally
+        {
+            VoidstrapMatchmaker.LaunchSearchChanged -= Show;
+        }
     }
 
     private static async Task PrestartMacVirtualDisplayAsync(CancellationToken cancellation)
@@ -2911,7 +2955,7 @@ public static class LaunchHandler
             }
             _portableDownloadStatus?.Dispose();
             _portableDownloadStatus = null;
-            dialog.Message = FormatLaunchStatus(message);
+            Bootstrapper.ShowStatus(dialog, FormatLaunchStatus(message), joining: message.Contains('\n'));
             int open = message.LastIndexOf('(');
             if (
                 open >= 0

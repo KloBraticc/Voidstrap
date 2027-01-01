@@ -11630,4 +11630,16 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Ngā whakautu: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>E rapu ana i te tūmau tata rawa</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>E rapu ana i {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Kua kitea a {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Mā Roblox te tūmau e kōwhiri</value>
+  </data>
 </root>

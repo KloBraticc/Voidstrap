@@ -11625,4 +11625,16 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Azịza: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Na-achọ ihe nkesa kacha nso</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Na-achọ {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Ahụrụ {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox na-ahọrọ ihe nkesa</value>
+  </data>
 </root>

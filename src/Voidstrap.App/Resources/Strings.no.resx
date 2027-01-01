@@ -11631,4 +11631,16 @@ Aktivere RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Svar: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Søker etter nærmeste server</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Søker etter {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Fant {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox velger serveren</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using Voidstrap.Integrations;
 using Voidstrap.RobloxInterfaces;
 
 namespace Voidstrap.Utility;
@@ -49,14 +50,17 @@ internal static class LaunchHeadStart
         }
     }
 
-    private static ServerSearch FindOrStartSearch(LaunchMode mode, string target) =>
-        _search is { } search && search.Target == target && Stopwatch.GetElapsedTime(search.StartedAt) < SearchLifetime
-            ? search
-            : new ServerSearch(
-                target,
-                Stopwatch.GetTimestamp(),
-                Task.Run(() => Bootstrapper.RewriteVoidstrapMatchmakerBeforeDispatchAsync(target, mode, CancellationToken.None))
-            );
+    private static ServerSearch FindOrStartSearch(LaunchMode mode, string target)
+    {
+        if (_search is { } search && search.Target == target && Stopwatch.GetElapsedTime(search.StartedAt) < SearchLifetime)
+            return search;
+        VoidstrapMatchmaker.ForgetLaunchSearch();
+        return new ServerSearch(
+            target,
+            Stopwatch.GetTimestamp(),
+            Task.Run(() => Bootstrapper.RewriteVoidstrapMatchmakerBeforeDispatchAsync(target, mode, CancellationToken.None))
+        );
+    }
 
     private static async Task PrepareVersionAsync(LaunchMode mode)
     {

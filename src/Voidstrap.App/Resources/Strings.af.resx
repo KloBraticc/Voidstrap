@@ -11630,4 +11630,16 @@ Aktiveer RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Antwoorde: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Soek tans die naaste bediener</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Soek tans vir {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} gevind</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox kies die bediener</value>
+  </data>
 </root>

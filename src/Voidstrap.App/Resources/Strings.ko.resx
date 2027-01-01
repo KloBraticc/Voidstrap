@@ -11937,4 +11937,16 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>답글: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>가장 가까운 서버를 찾는 중</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} 찾는 중</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} 찾음</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox가 서버를 선택합니다</value>
+  </data>
 </root>

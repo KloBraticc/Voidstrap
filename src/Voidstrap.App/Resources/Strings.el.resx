@@ -11630,4 +11630,16 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Απαντήσεις: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Αναζήτηση του πλησιέστερου διακομιστή</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Αναζήτηση: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Βρέθηκε: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Το Roblox επιλέγει τον διακομιστή</value>
+  </data>
 </root>

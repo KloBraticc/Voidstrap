@@ -11630,4 +11630,16 @@ Enable RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Replies: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Searching for the closest server</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Searching for {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Found {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox picks the server</value>
+  </data>
 </root>

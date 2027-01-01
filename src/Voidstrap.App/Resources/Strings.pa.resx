@@ -11631,4 +11631,16 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>ਜਵਾਬ: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਨਜ਼ਦੀਕੀ ਸਰਵਰ ਲੱਭ ਰਹੇ ਹਾਂ</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} ਲੱਭ ਰਹੇ ਹਾਂ</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} ਮਿਲਿਆ</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ਸਰਵਰ ਚੁਣਦਾ ਹੈ</value>
+  </data>
 </root>

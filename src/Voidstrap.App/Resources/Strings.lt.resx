@@ -11937,4 +11937,16 @@ Pavyzdys:
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Atsakymai: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Ieškoma artimiausio serverio</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Ieškoma: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Rasta: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Serverį parenka Roblox</value>
+  </data>
 </root>

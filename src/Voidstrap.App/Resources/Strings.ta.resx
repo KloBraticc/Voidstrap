@@ -11630,4 +11630,16 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>பதில்கள்: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>மிக அருகிலுள்ள சேவையகம் தேடப்படுகிறது</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>{0} தேடப்படுகிறது</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>{0} கண்டறியப்பட்டது</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox சேவையகத்தைத் தேர்ந்தெடுக்கிறது</value>
+  </data>
 </root>

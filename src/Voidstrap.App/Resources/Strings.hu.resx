@@ -11937,4 +11937,16 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Válaszok: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>A legközelebbi szerver keresése</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Keresés: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Megtalálva: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>A Roblox választ szervert</value>
+  </data>
 </root>

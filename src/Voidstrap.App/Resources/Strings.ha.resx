@@ -11625,4 +11625,16 @@ A kunna RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Amsoshi: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Ana neman sabar mafi kusa</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Ana neman {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>An sami {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox ne ke zaɓar sabar</value>
+  </data>
 </root>

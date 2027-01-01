@@ -11936,4 +11936,16 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Vastaukset: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Etsitään lähintä palvelinta</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Etsitään: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Löytyi: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox valitsee palvelimen</value>
+  </data>
 </root>

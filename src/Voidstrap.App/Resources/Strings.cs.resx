@@ -11936,4 +11936,16 @@ Zapnout RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Odpovědi: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Hledá se nejbližší server</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Hledá se {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Nalezeno: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Server vybírá Roblox</value>
+  </data>
 </root>

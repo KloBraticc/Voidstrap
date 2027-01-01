@@ -11937,4 +11937,16 @@ Activezi RiShade?</value>
   <data name="Ui.RobloxNews.Replies" xml:space="preserve">
     <value>Răspunsuri: {0}</value>
   </data>
+  <data name="Matchmaker.Launch.Closest" xml:space="preserve">
+    <value>Se caută cel mai apropiat server</value>
+  </data>
+  <data name="Matchmaker.Launch.City" xml:space="preserve">
+    <value>Se caută {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Found" xml:space="preserve">
+    <value>Găsit: {0}</value>
+  </data>
+  <data name="Matchmaker.Launch.Roblox" xml:space="preserve">
+    <value>Roblox alege serverul</value>
+  </data>
 </root>
