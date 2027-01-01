@@ -1,6 +1,4 @@
-using System.Runtime.InteropServices;
 using System.Windows;
-using System.Windows.Interop;
 using System.Windows.Threading;
 using Voidstrap.Integrations.Overlays;
 
@@ -11,8 +9,7 @@ public partial class KeystrokeOverlayWindow : Window
     public const string ResetStatisticsCommand = "Reset keystroke statistics";
 
     private const int ThemeReloadMilliseconds = 500;
-    private const int ExtendedStyleIndex = -20;
-    private const int ClickThroughStyle = 0x20 | 0x80 | 0x08000000;
+    private const string SpeedName = "Keystrokes";
 
     private static KeystrokeOverlayWindow? _active;
     private static bool _screenDragHidden;
@@ -35,18 +32,16 @@ public partial class KeystrokeOverlayWindow : Window
 
         _themeView.ThemeStateChanged += OnThemeStateChanged;
         _themeReload.Tick += OnThemeReload;
-        if (Voidstrap.Utility.Platform.IsWindows)
-            new WindowInteropHelper(this).EnsureHandle();
-        _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputePosition);
+        _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputePosition, clickThrough: true);
+        IsVisibleChanged += OnOverlayVisibleChanged;
         KeystrokeInputService.KeyChanged += OnKeyChanged;
         KeystrokeThemeManager.ActiveThemeChanged += OnActiveThemeChanged;
         WatchThemeFiles();
         RefreshConfiguration();
-        if (!Voidstrap.Utility.Platform.IsWindows)
-            Show();
+        _anchor.Open();
     }
 
-    private static bool InGame => Watcher.Current?.ActivityWatcher?.InGame == true;
+    private static bool InGame => Watcher.Current?.ActivityWatcher is { } activity && (activity.InGame || activity.Data.PlaceId > 0);
 
     internal static bool Wanted => App.Settings.Prop.KeystrokesOverlayEnabled || SoundsWanted;
 
@@ -190,14 +185,10 @@ public partial class KeystrokeOverlayWindow : Window
 
     private void OnOverlayLoaded(object? sender, RoutedEventArgs e)
     {
-        if (!Voidstrap.Utility.Platform.IsWindows)
-        {
-            LinuxOverlaySurface.MakeClickThrough(this);
-            return;
-        }
-        nint handle = new WindowInteropHelper(this).Handle;
-        _ = SetWindowLongW(handle, ExtendedStyleIndex, GetWindowLongW(handle, ExtendedStyleIndex) | ClickThroughStyle);
+        LinuxOverlaySurface.MakeClickThrough(this);
     }
+
+    private void OnOverlayVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => MemoryManager.SetOverlayActive(SpeedName, IsVisible);
 
     private void OnOverlayClosed(object? sender, EventArgs e)
     {
@@ -218,11 +209,7 @@ public partial class KeystrokeOverlayWindow : Window
         _themeView.ThemeStateChanged -= OnThemeStateChanged;
         _themeView.Dispose();
         _anchor.Dispose();
+        IsVisibleChanged -= OnOverlayVisibleChanged;
+        MemoryManager.SetOverlayActive(SpeedName, false);
     }
-
-    [LibraryImport("user32.dll", EntryPoint = "GetWindowLongW", SetLastError = true)]
-    private static partial int GetWindowLongW(nint hWnd, int nIndex);
-
-    [LibraryImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)]
-    private static partial int SetWindowLongW(nint hWnd, int nIndex, int dwNewLong);
 }

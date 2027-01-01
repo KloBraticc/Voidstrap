@@ -12,8 +12,6 @@ internal sealed class KeystrokeRgbEffect : IDisposable
 
     public const double MaxSpeed = 300;
 
-    private const int FrameMs = 50;
-
     private const double SecondsPerCycle = 6;
 
     private const double KeyLightness = 0.35;
@@ -26,6 +24,8 @@ internal sealed class KeystrokeRgbEffect : IDisposable
 
     private const double TextOnLightKeyLightness = 0.35;
 
+    private static readonly int FrameMs = LowEndPc.Processor ? 100 : 50;
+
     private readonly DispatcherTimer _timer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(FrameMs) };
     private readonly FrameworkElement _view;
     private readonly bool _wave;
@@ -34,7 +34,13 @@ internal sealed class KeystrokeRgbEffect : IDisposable
     private readonly bool _colorBorder;
     private readonly bool _colorPressed;
     private readonly double _cyclesPerSecond;
-    private readonly List<(FrameworkElement Element, double Lightness, SolidColorBrush Brush)> _brushes = [];
+    private readonly List<Painted> _painted = [];
+    private bool _placed;
+
+    private sealed record Painted(FrameworkElement Element, double Lightness, SolidColorBrush Brush)
+    {
+        public double Distance { get; set; }
+    }
 
     private KeystrokeRgbEffect(FrameworkElement view, AppSettings settings)
     {
@@ -46,6 +52,7 @@ internal sealed class KeystrokeRgbEffect : IDisposable
         _colorPressed = settings.KeystrokesRgbPressed;
         _cyclesPerSecond = SafeSpeed(settings.KeystrokesRgbSpeed) / 100 / SecondsPerCycle;
         _timer.Tick += OnTick;
+        _view.SizeChanged += OnSizeChanged;
     }
 
     public static double SafeSpeed(double speed) => double.IsFinite(speed) ? Math.Clamp(speed, MinSpeed, MaxSpeed) : 100;
@@ -83,7 +90,8 @@ internal sealed class KeystrokeRgbEffect : IDisposable
     {
         _timer.Stop();
         _timer.Tick -= OnTick;
-        _brushes.Clear();
+        _view.SizeChanged -= OnSizeChanged;
+        _painted.Clear();
     }
 
     private void ColorKey(KeystrokeKeyVisual key)
@@ -121,29 +129,39 @@ internal sealed class KeystrokeRgbEffect : IDisposable
     private SolidColorBrush AddBrush(FrameworkElement element, double lightness)
     {
         SolidColorBrush brush = new();
-        _brushes.Add((element, lightness, brush));
+        _painted.Add(new Painted(element, lightness, brush));
         return brush;
     }
 
-    private void OnTick(object? sender, EventArgs e)
-    {
-        if (_view.IsVisible)
-            Paint();
-    }
+    private void OnTick(object? sender, EventArgs e) => Paint();
+
+    private void OnSizeChanged(object sender, SizeChangedEventArgs e) => _placed = false;
 
     private void Paint()
     {
+        if (_wave && !_placed)
+            Place();
         double time = Stopwatch.GetElapsedTime(0).TotalSeconds * _cyclesPerSecond;
-        double length = _view.ActualWidth + _view.ActualHeight;
-        foreach ((FrameworkElement element, double lightness, SolidColorBrush brush) in _brushes)
+        foreach (Painted painted in _painted)
         {
-            double hue = time;
-            if (_wave && length > 0 && element.IsDescendantOf(_view))
-            {
-                Point place = element.TranslatePoint(new Point(element.ActualWidth / 2, element.ActualHeight / 2), _view);
-                hue -= (place.X + place.Y) / length;
-            }
-            brush.Color = WindowBackdrop.FromHsl(hue - Math.Floor(hue), 1, lightness);
+            double hue = time - painted.Distance;
+            painted.Brush.Color = WindowBackdrop.FromHsl(hue - Math.Floor(hue), 1, painted.Lightness);
+        }
+    }
+
+    private void Place()
+    {
+        double length = _view.ActualWidth + _view.ActualHeight;
+        if (length <= 0)
+            return;
+        _placed = true;
+        foreach (Painted painted in _painted)
+        {
+            FrameworkElement element = painted.Element;
+            if (!element.IsDescendantOf(_view))
+                continue;
+            Point place = element.TranslatePoint(new Point(element.ActualWidth / 2, element.ActualHeight / 2), _view);
+            painted.Distance = (place.X + place.Y) / length;
         }
     }
 }

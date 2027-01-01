@@ -11,10 +11,12 @@ namespace Voidstrap.Integrations
         private const uint InputArrived = 1;
         private const ushort AbsolutePosition = 1;
         private const uint BufferBytes = 4096;
+        private const int BatchMilliseconds = 8;
         private static readonly nint MessageOnly = -3;
 
         private static readonly Lock Gate = new();
         private static Action<MouseReport>? _listeners;
+        private static Action<MouseReport>? _batchListeners;
         private static ManualResetEvent? _stop;
         private static Thread? _thread;
 
@@ -89,18 +91,7 @@ namespace Voidstrap.Integrations
                 lock (Gate)
                 {
                     _listeners += value;
-                    if (_stop != null)
-                        return;
-                    Thread? previous = _thread;
-                    ManualResetEvent stop = new(false);
-                    _stop = stop;
-                    _thread = new Thread(() => Listen(previous, stop))
-                    {
-                        Name = "RawMouse",
-                        IsBackground = true,
-                        Priority = ThreadPriority.Highest,
-                    };
-                    _thread.Start();
+                    Start();
                 }
             }
             remove
@@ -108,12 +99,53 @@ namespace Voidstrap.Integrations
                 lock (Gate)
                 {
                     _listeners -= value;
-                    if (_listeners != null)
-                        return;
-                    _stop?.Set();
-                    _stop = null;
+                    StopIfUnused();
                 }
             }
+        }
+
+        public static event Action<MouseReport> ReportedInBatches
+        {
+            add
+            {
+                lock (Gate)
+                {
+                    _batchListeners += value;
+                    Start();
+                }
+            }
+            remove
+            {
+                lock (Gate)
+                {
+                    _batchListeners -= value;
+                    StopIfUnused();
+                }
+            }
+        }
+
+        private static void Start()
+        {
+            if (_stop != null)
+                return;
+            Thread? previous = _thread;
+            ManualResetEvent stop = new(false);
+            _stop = stop;
+            _thread = new Thread(() => Listen(previous, stop))
+            {
+                Name = "RawMouse",
+                IsBackground = true,
+                Priority = ThreadPriority.Highest,
+            };
+            _thread.Start();
+        }
+
+        private static void StopIfUnused()
+        {
+            if (_listeners != null || _batchListeners != null)
+                return;
+            _stop?.Set();
+            _stop = null;
         }
 
         private static void Listen(Thread? previous, ManualResetEvent stop)
@@ -134,6 +166,8 @@ namespace Voidstrap.Integrations
                 {
                     GetQueueStatus(WaitingInput);
                     ReadReports();
+                    if (_listeners == null && stop.WaitOne(BatchMilliseconds))
+                        break;
                 }
             }
             catch (Exception ex)
@@ -172,7 +206,9 @@ namespace Voidstrap.Integrations
                     if (input.Type == 0)
                     {
                         bool absolute = (input.Flags & AbsolutePosition) != 0;
-                        _listeners?.Invoke(new MouseReport(now, absolute ? 0 : input.DeltaX, absolute ? 0 : input.DeltaY, input.Buttons));
+                        var report = new MouseReport(now, absolute ? 0 : input.DeltaX, absolute ? 0 : input.DeltaY, input.Buttons);
+                        _listeners?.Invoke(report);
+                        _batchListeners?.Invoke(report);
                     }
                     entry += (input.Size + 7) & ~7u;
                 }

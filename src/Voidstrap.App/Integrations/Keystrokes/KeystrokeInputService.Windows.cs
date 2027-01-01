@@ -84,7 +84,7 @@ internal static partial class KeystrokeInputService
                 App.Logger.WriteLine(LOG_IDENT, "Windows refused the key input registration, error " + Marshal.GetLastPInvokeError());
                 return;
             }
-            RawMouse.Reported += OnMouseReport;
+            RawMouse.ReportedInBatches += OnMouseReport;
             heldCheck.Start();
             using CancellationTokenRegistration stop = session.Register(() => dispatcher.BeginInvokeShutdown(DispatcherPriority.Send));
             Dispatcher.Run();
@@ -93,7 +93,7 @@ internal static partial class KeystrokeInputService
         {
             heldCheck.Stop();
             heldCheck.Tick -= OnHeldCheck;
-            RawMouse.Reported -= OnMouseReport;
+            RawMouse.ReportedInBatches -= OnMouseReport;
             RegisterRawInput(RawInputRemove, 0);
             source.RemoveHook(OnWindowsMessage);
         }
