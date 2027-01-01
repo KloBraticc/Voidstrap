@@ -1247,7 +1247,7 @@ public partial class App : Application
                 TryStartup("Portable popup animations", PortablePopupAnimations.Install);
             }
             InitializeWatcherServices();
-            _ = CacheCompression.RunAsync(CacheCompression.DelayInGame, _lifetimeCancellation.SafeToken());
+            _ = CacheCompression.RunInGameAsync(_lifetimeCancellation.SafeToken());
             InitializeLanguage();
             _macOSStartupReady.TrySetResult(true);
             TryStartup("Plugins", Voidstrap.Integrations.Plugins.PluginHost.Start);
@@ -1831,6 +1831,7 @@ public partial class App : Application
             {
                 _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(_lifetimeCancellation.SafeToken());
                 _ = CleanupTempAsync(_lifetimeCancellation.SafeToken());
+                _ = ShrinkCacheAsync(_lifetimeCancellation.SafeToken());
             }
         }
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -1895,6 +1896,7 @@ public partial class App : Application
                 return;
             _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(token);
             _ = CleanupTempAsync(token);
+            _ = ShrinkCacheAsync(token);
             _ = Task.Run(Voidstrap.Platform.Linux.LinuxGlobalHotkey.RestorePlasmaShortcuts, token);
             _ = Task.Run(() => _ = Voidstrap.Utility.GpuInventory.HasNvidia, token);
             Voidstrap.Utility.LinuxRuntimeChoice.PrefetchRosemary();
@@ -2485,6 +2487,20 @@ public partial class App : Application
         }
     }
 
+    private static async Task ShrinkCacheAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await CacheCompression.RunAsync(cancellationToken).ConfigureAwait(false);
+            if (!cancellationToken.IsCancellationRequested)
+                Voidstrap.Integrations.RobloxAvatar.TrimSavedAssets();
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteException("App::ShrinkCacheAsync", ex);
+        }
+    }
+
     private static async Task CleanupTempAsync(CancellationToken cancellationToken)
     {
         try
@@ -2494,8 +2510,6 @@ public partial class App : Application
             Installer.CleanupUpdateBackups();
             Installer.CleanupOldHelpers();
             RobloxCacheCleaner.RemoveLeftovers();
-            await CacheCompression.RunAsync(TimeSpan.Zero, cancellationToken).ConfigureAwait(false);
-            Voidstrap.Integrations.RobloxAvatar.TrimSavedAssets();
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
         catch (Exception ex)

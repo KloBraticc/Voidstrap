@@ -6,9 +6,13 @@ internal static partial class CacheCompression
 {
     private const string Library = "voidcache";
 
-    private const uint LibraryVersion = 1;
+    private const uint LibraryVersion = 2;
 
-    public static readonly TimeSpan DelayInGame = TimeSpan.FromMinutes(5);
+    private static readonly int HalfTheProcessor = Math.Max(1, Environment.ProcessorCount / 2);
+
+    private static readonly TimeSpan StartDelay = TimeSpan.FromSeconds(10);
+
+    private static readonly TimeSpan DelayInGame = TimeSpan.FromMinutes(5);
 
     private enum Status
     {
@@ -31,7 +35,11 @@ internal static partial class CacheCompression
 
     private static bool Supported => OperatingSystem.IsWindows() || OperatingSystem.IsLinux();
 
-    public static async Task RunAsync(TimeSpan delay, CancellationToken token)
+    public static Task RunAsync(CancellationToken token) => RunAsync(StartDelay, HalfTheProcessor, token);
+
+    public static Task RunInGameAsync(CancellationToken token) => RunAsync(DelayInGame, 1, token);
+
+    private static async Task RunAsync(TimeSpan delay, int threads, CancellationToken token)
     {
         const string LOG_IDENT = "CacheCompression::RunAsync";
         if (!Supported)
@@ -39,7 +47,7 @@ internal static partial class CacheCompression
         try
         {
             await Task.Delay(delay, token).ConfigureAwait(false);
-            await Task.Run(() => Run(token), token).ConfigureAwait(false);
+            await Task.Run(() => Run(threads, token), token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
@@ -48,7 +56,7 @@ internal static partial class CacheCompression
         }
     }
 
-    private static void Run(CancellationToken token)
+    private static void Run(int threads, CancellationToken token)
     {
         const string LOG_IDENT = "CacheCompression::Run";
         if (!Paths.Initialized || !Directory.Exists(Paths.Cache) || GetVersion() != LibraryVersion)
@@ -56,7 +64,7 @@ internal static partial class CacheCompression
         Stopwatch clock = Stopwatch.StartNew();
         byte[] folder = Encoding.UTF8.GetBytes(Paths.Cache);
         using CancellationTokenRegistration stop = token.Register(Stop);
-        Status status = Compress(folder, (nuint)folder.Length, out Report report);
+        Status status = Compress(folder, (nuint)folder.Length, (nuint)threads, out Report report);
         string time = $"{clock.ElapsedMilliseconds} ms";
         switch (status)
         {
@@ -86,5 +94,5 @@ internal static partial class CacheCompression
     private static partial void Stop();
 
     [LibraryImport(Library, EntryPoint = "voidcache_compress")]
-    private static partial Status Compress(ReadOnlySpan<byte> folder, nuint length, out Report report);
+    private static partial Status Compress(ReadOnlySpan<byte> folder, nuint length, nuint threads, out Report report);
 }

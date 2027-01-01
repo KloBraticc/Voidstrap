@@ -44,12 +44,12 @@ fn contents_and_times_stay_the_same() {
     let times: Vec<_> = files.iter().map(|(name, _)| fs::metadata(root.join(name)).unwrap().modified().unwrap()).collect();
 
     let mut first = Report::default();
-    let status = compress_folder(&root, later(), &AtomicBool::new(false), &mut first);
+    let status = compress_folder(&root, later(), 4, &AtomicBool::new(false), &mut first);
     assert!(status == DONE || status == UNSUPPORTED);
     if status == DONE {
         assert_eq!((first.files, first.compressed, first.busy), (5, 1, 0));
         let mut second = Report::default();
-        assert_eq!(compress_folder(&root, later(), &AtomicBool::new(false), &mut second), DONE);
+        assert_eq!(compress_folder(&root, later(), 4, &AtomicBool::new(false), &mut second), DONE);
         assert_eq!((second.compressed, second.already_compressed), (0, 1));
     }
     for ((name, contents), time) in files.iter().zip(times) {
@@ -67,7 +67,7 @@ fn fresh_files_wait() {
     let root = folder("fresh");
     fs::write(root.join("list.json"), b"text ".repeat(20_000)).unwrap();
     let mut report = Report::default();
-    compress_folder(&root, SystemTime::now(), &AtomicBool::new(false), &mut report);
+    compress_folder(&root, SystemTime::now(), 4, &AtomicBool::new(false), &mut report);
     assert_eq!(report.compressed, 0);
     fs::remove_dir_all(root).unwrap();
 }
@@ -77,9 +77,9 @@ fn a_missing_folder_or_a_stop_changes_nothing() {
     let root = folder("stop");
     fs::write(root.join("list.json"), b"text ".repeat(20_000)).unwrap();
     let mut report = Report::default();
-    let status = compress_folder(&root, later(), &AtomicBool::new(true), &mut report);
+    let status = compress_folder(&root, later(), 4, &AtomicBool::new(true), &mut report);
     assert!(status == STOPPED || status == UNSUPPORTED);
     assert_eq!(report.compressed, 0);
     fs::remove_dir_all(&root).unwrap();
-    assert_eq!(compress_folder(&root, later(), &AtomicBool::new(false), &mut report), FAILED);
+    assert_eq!(compress_folder(&root, later(), 4, &AtomicBool::new(false), &mut report), FAILED);
 }

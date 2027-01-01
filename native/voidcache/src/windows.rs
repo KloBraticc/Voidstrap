@@ -12,7 +12,7 @@ use std::ptr::{null, null_mut};
 
 const SET_EXTERNAL_BACKING: u32 = 0x9030C;
 const GET_EXTERNAL_BACKING: u32 = 0x90310;
-const LZX_BACKING: [u32; 5] = [1, 2, 1, 1, 0];
+const XPRESS_BACKING: [u32; 5] = [1, 2, 1, 3, 0];
 
 const INVALID_FUNCTION: i32 = 1;
 const NOT_SUPPORTED: i32 = 50;
@@ -76,8 +76,8 @@ pub fn compress(path: &Path, length: u64) -> io::Result<Outcome> {
         DeviceIoControl(
             file.as_raw_handle(),
             SET_EXTERNAL_BACKING,
-            LZX_BACKING.as_ptr().cast(),
-            size_of_val(&LZX_BACKING) as u32,
+            XPRESS_BACKING.as_ptr().cast(),
+            size_of_val(&XPRESS_BACKING) as u32,
             null_mut(),
             0,
             &mut 0,
