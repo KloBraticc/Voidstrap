@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Text.Json.Serialization;
 using Voidstrap.Models.Entities;
 using Voidstrap.Utility;
@@ -15,6 +16,9 @@ public static class PlaySessionLog
     private static readonly TimeSpan ShortestSession = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan LongestSession = TimeSpan.FromDays(2);
     private static readonly object Gate = new();
+
+    private static StoreData? _loaded;
+    private static (DateTime WrittenUtc, long Length) _loadedStamp;
 
     public sealed class Entry
     {
@@ -84,6 +88,7 @@ public static class PlaySessionLog
                 if (entries.Count > MaxEntriesPerAccount)
                     entries.RemoveRange(0, entries.Count - MaxEntriesPerAccount);
                 JsonFile.SerializeAtomic(FilePath, data);
+                _loaded = null;
             }
             Recorded?.Invoke(null, session.UserId);
         }
@@ -93,24 +98,63 @@ public static class PlaySessionLog
         }
     }
 
+    internal static (DateTime WrittenUtc, long Length) Stamp
+    {
+        get
+        {
+            try
+            {
+                FileInfo file = new(FilePath);
+                return file.Exists ? (file.LastWriteTimeUtc, file.Length) : default;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return default;
+            }
+        }
+    }
+
     public static IReadOnlyList<Entry> ForAccount(long userId)
     {
         if (userId <= 0)
             return Array.Empty<Entry>();
         lock (Gate)
+            return EntriesOf(ReadUnchanged(), userId);
+    }
+
+    internal static IReadOnlyList<Entry>? FindLoaded(long userId)
+    {
+        if (!Monitor.TryEnter(Gate))
+            return null;
+        try
         {
-            if (!TryReadCore(out StoreData data))
-                return Array.Empty<Entry>();
-            return data.Accounts.TryGetValue(userId.ToString(System.Globalization.CultureInfo.InvariantCulture), out List<Entry>? entries)
-                ? entries.Where(entry => entry.End > entry.Start).OrderBy(entry => entry.Start).ToList()
-                : Array.Empty<Entry>();
+            return _loaded != null && _loadedStamp == Stamp ? EntriesOf(_loaded, userId) : null;
+        }
+        finally
+        {
+            Monitor.Exit(Gate);
         }
     }
 
     public static IReadOnlyList<Entry> ForEveryone()
     {
         lock (Gate)
-            return TryReadCore(out StoreData data) ? data.Accounts.Values.SelectMany(static entries => entries).Where(static entry => entry.End > entry.Start).ToList() : [];
+            return ReadUnchanged().Accounts.Values.SelectMany(static entries => entries).Where(static entry => entry.End > entry.Start).ToList();
+    }
+
+    private static IReadOnlyList<Entry> EntriesOf(StoreData data, long userId) =>
+        data.Accounts.TryGetValue(userId.ToString(System.Globalization.CultureInfo.InvariantCulture), out List<Entry>? entries)
+            ? entries.Where(entry => entry.End > entry.Start).OrderBy(entry => entry.Start).ToList()
+            : Array.Empty<Entry>();
+
+    private static StoreData ReadUnchanged()
+    {
+        (DateTime WrittenUtc, long Length) stamp = Stamp;
+        if (_loaded != null && _loadedStamp == stamp)
+            return _loaded;
+        _loaded = TryReadCore(out StoreData data) ? data : null;
+        _loadedStamp = stamp;
+        return data;
     }
 
     private static bool TryReadCore(out StoreData data)

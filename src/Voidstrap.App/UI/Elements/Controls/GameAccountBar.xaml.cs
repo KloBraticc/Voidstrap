@@ -159,7 +159,7 @@ public partial class GameAccountBar : UserControl
             if (_userId > 0)
             {
                 string? cookie = await Task.Run(() => account != null ? SavedAccounts.ReadCurrentCookie(account) : RobloxOutfits.CurrentCookie(), token);
-                outfits = await RobloxOutfits.ListAsync(_userId, cookie, token);
+                outfits = await RobloxOutfits.ListAsync(_userId, cookie, token) ?? [];
             }
             if (token.IsCancellationRequested)
                 return;

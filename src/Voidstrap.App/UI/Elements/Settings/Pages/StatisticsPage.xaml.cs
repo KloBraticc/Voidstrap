@@ -1,10 +1,13 @@
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Threading;
 using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Controls;
+using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
 
@@ -26,11 +29,25 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private const int RecentDays = 30;
 
+        private const int FirstGameRows = 8;
+
+        private const int GameRowBatch = 4;
+
+        private const int SavedGameIcons = 12;
+
+        private const string ArtworkFolder = "GameArt";
+
         private readonly SavedAccount _account;
 
         private static readonly Duration LegendFade = new(TimeSpan.FromMilliseconds(160));
 
-        private readonly Dictionary<long, string> _iconUrls = new();
+        private readonly record struct ShownState((DateTime WrittenUtc, long Length) Sessions, DateTime Day, string Language, Color Accent);
+
+        private ShownState? _shown;
+
+        private List<StatsGameRow> _gameRows = new();
+
+        private ObservableCollection<StatsGameRow> _shownGameRows = new();
 
         private List<StatsRing> _rings = new();
 
@@ -44,13 +61,13 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private int _reloadGeneration;
 
-        private int _imageGeneration;
+        private string? _artworkUrl;
 
-        private long _artworkFor = -1;
+        private string? _spotlightIconUrl;
 
-        private bool _avatarRequested;
+        private string? _avatarUrl;
 
-        private CancellationTokenSource? _imageCts;
+        private CancellationTokenSource? _imageCts = new();
 
         private bool _released;
 
@@ -64,13 +81,36 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             PageRoot.SizeChanged += OnRootSizeChanged;
         }
 
+        internal long UserId => _account.UserId;
+
+        internal async Task PrepareAsync(Size size)
+        {
+            if (_released || IsLoaded)
+                return;
+            if (_shown != CurrentState() && !await ShowStatisticsAsync())
+                return;
+            if (!IsLoaded && size.Width > 0 && size.Height > 0)
+            {
+                Measure(size);
+                Arrange(new Rect(size));
+            }
+            await RefreshPicturesAsync();
+            IEnumerable<string?> pictures =
+            [
+                DynamicRenderSystem.GetLazyImageSource(AvatarImage),
+                DynamicRenderSystem.GetLazyImageSource(SpotlightIcon),
+                .. _shownGameRows.Select(static row => row.IconUrl),
+            ];
+            DynamicRenderSystem.Prefetch(pictures.OfType<string>(), DynamicRenderSystem.FallbackDecodeWidth);
+        }
+
         public void Release()
         {
             if (_released)
                 return;
             _released = true;
             _reloadGeneration++;
-            CancelImages();
+            _imageCts?.Cancel();
             _imageCts?.Dispose();
             _imageCts = null;
             PlaySessionLog.Recorded -= OnRecorded;
@@ -85,31 +125,29 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 return;
             PlaySessionLog.Recorded -= OnRecorded;
             PlaySessionLog.Recorded += OnRecorded;
-            _imageCts?.Dispose();
-            _imageCts = new CancellationTokenSource();
-            _artworkFor = -1;
+            if (ImageToken.IsCancellationRequested)
+            {
+                _imageCts?.Dispose();
+                _imageCts = new CancellationTokenSource();
+            }
             ApplyLayout(PageRoot.ActualWidth);
-            LoadAvatar();
-            _ = ReloadAsync();
+            if (_shown == CurrentState())
+                _ = CompleteAsync();
+            else
+                _ = ReloadAsync();
         }
 
         private void OnPageUnloaded(object sender, RoutedEventArgs e)
         {
             PlaySessionLog.Recorded -= OnRecorded;
-            CancelImages();
+            _imageCts?.Cancel();
         }
 
-        private void CancelImages()
-        {
-            _imageGeneration++;
-            _imageCts?.Cancel();
-            _avatarRequested = false;
-        }
+        private Color AccentColor => TryFindResource("AccentFillColorDefaultBrush") is SolidColorBrush brush ? brush.Color : Color.FromRgb(96, 160, 255);
+
+        private ShownState CurrentState() => new(PlaySessionLog.Stamp, DateTime.Today, CultureInfo.CurrentUICulture.Name, AccentColor);
 
         private CancellationToken ImageToken => _imageCts?.Token ?? new CancellationToken(true);
-
-        private bool IsCurrent(int generation) =>
-            generation == _imageGeneration && !_released && !Dispatcher.HasShutdownStarted;
 
         private void OnRootSizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -157,9 +195,18 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private async Task ReloadAsync()
         {
-            const string LOG_IDENT = "StatisticsPage::ReloadAsync";
+            if (await ShowStatisticsAsync())
+                await CompleteAsync();
+        }
+
+        private Task CompleteAsync() => Task.WhenAll(AddGameRowsAsync(_reloadGeneration), RefreshPicturesAsync());
+
+        private async Task<bool> ShowStatisticsAsync()
+        {
+            const string LOG_IDENT = "StatisticsPage::ShowStatisticsAsync";
             int generation = ++_reloadGeneration;
             long userId = _account.UserId;
+            ShownState state = CurrentState();
             PlayStatistics stats;
             try
             {
@@ -172,10 +219,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
 
             if (generation != _reloadGeneration || _released || Dispatcher.HasShutdownStarted)
-                return;
+                return false;
 
             _stats = stats;
+            _shown = state;
             Apply();
+            return true;
         }
 
         private void Apply()
@@ -203,7 +252,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             DrawPattern();
             DrawLengths();
             DrawGames();
-            LoadArtwork();
+            ShowPictures();
         }
 
         public static string Duration(TimeSpan time)
@@ -282,7 +331,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 (SymbolRegular.History24, Strings.Stats_LastPlayed, daysAgo < 0 ? Duration(TimeSpan.Zero) : ShortDate(lastPlayed), recencyRatio, DaysAgoText(daysAgo)),
             };
 
-            Color accent = TryFindResource("AccentFillColorDefaultBrush") is SolidColorBrush accentBrush ? accentBrush.Color : Color.FromRgb(96, 160, 255);
+            Color accent = AccentColor;
             _rings = rings
                 .Select((ring, index) => new StatsRing(index, ring.Symbol, ring.Label, ring.Value, ring.Ratio * 100, ring.Caption, StatsRadialChart.RingColor(accent, index, rings.Length)))
                 .ToList();
@@ -339,7 +388,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             SpotlightMeta.Text = Duration(top.Time) + " · " + JoinsText(top.Joins);
             SpotlightShare.Text = string.Format(Strings.Stats_ShareOfPlaytime, Percent(share));
             SpotlightBar.Value = share * 100;
-            DynamicRenderSystem.SetLazyImageSource(SpotlightIcon, _iconUrls.TryGetValue(top.UniverseId, out string? icon) ? icon : null);
         }
 
         private void DrawDaily()
@@ -480,114 +528,92 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                     MetaText = JoinsText(game.Joins) + " · " + lastPlayed + " · " + average,
                     Details = name + "\n" + Duration(game.Time) + " · " + JoinsText(game.Joins) + "\n" + lastPlayed + "\n" + average,
                     Fill = fill * 100,
-                    IconUrl = _iconUrls.TryGetValue(game.UniverseId, out string? icon) ? icon : null,
                 });
             }
-            GamesList.ItemsSource = rows;
-
-            List<long> missing = rows.Where(row => row.UniverseId > 0 && row.IconUrl == null).Select(row => row.UniverseId).Distinct().ToList();
-            if (missing.Count > 0)
-                _ = LoadIconsAsync(rows, missing, _imageGeneration);
+            _gameRows = rows;
+            _shownGameRows = new ObservableCollection<StatsGameRow>(rows.Take(Math.Max(FirstGameRows, _shownGameRows.Count)));
+            GamesList.ItemsSource = _shownGameRows;
         }
 
-        private async Task LoadIconsAsync(List<StatsGameRow> rows, List<long> missing, int generation)
+        private async Task AddGameRowsAsync(int generation)
         {
-            const string LOG_IDENT = "StatisticsPage::LoadIconsAsync";
-            Dictionary<long, string> icons;
-            try
+            while (_shownGameRows.Count < _gameRows.Count)
             {
-                icons = await UniverseDetails.FetchIconUrlsAsync(missing, ImageToken);
+                await Dispatcher.Yield(DispatcherPriority.Background);
+                if (generation != _reloadGeneration || _released || !IsLoaded)
+                    return;
+                foreach (StatsGameRow row in _gameRows.Skip(_shownGameRows.Count).Take(GameRowBatch).ToList())
+                    _shownGameRows.Add(row);
             }
-            catch (OperationCanceledException)
-            {
-                return;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException(LOG_IDENT, ex);
-                return;
-            }
-            if (!IsCurrent(generation))
-                return;
-            foreach ((long id, string url) in icons)
-                _iconUrls[id] = url;
-            foreach (StatsGameRow row in rows)
-            {
-                if (row.IconUrl == null && _iconUrls.TryGetValue(row.UniverseId, out string? url))
-                    row.IconUrl = url;
-            }
-            if (_stats is { Games.Count: > 0 } stats && _iconUrls.TryGetValue(stats.Games[0].UniverseId, out string? top))
-                DynamicRenderSystem.SetLazyImageSource(SpotlightIcon, top);
         }
 
-        private void LoadArtwork()
+        private void ShowPictures()
         {
             if (_stats == null)
                 return;
-            List<long> candidates = _stats.Games.Select(game => game.UniverseId).Where(id => id > 0).Take(ArtworkCandidates).ToList();
-            long key = candidates.Count == 0 ? 0 : candidates[0];
-            if (key == _artworkFor)
-                return;
-            _artworkFor = key;
-            if (candidates.Count == 0)
+            ShowPicture(ref _avatarUrl, AccountPageCache.Find(_account.UserId)?.AvatarUrl, AccountRow.AvatarFolder, url => DynamicRenderSystem.SetLazyImageSource(AvatarImage, url));
+            ShowPicture(ref _artworkUrl, ArtworkGames().Select(AccountPageCache.FindArtwork).FirstOrDefault(static url => url != null), ArtworkFolder, url => DynamicRenderSystem.SetBrushImageSource(HeroArt, url));
+            ShowPicture(ref _spotlightIconUrl, _stats.Games.Count == 0 ? null : AccountPageCache.FindIcon(_stats.Games[0].UniverseId), AccountsViewModel.GameIconFolder, url => DynamicRenderSystem.SetLazyImageSource(SpotlightIcon, url));
+            for (int i = 0; i < _gameRows.Count; i++)
             {
-                DynamicRenderSystem.SetBrushImageSource(HeroArt, null);
-                return;
+                StatsGameRow row = _gameRows[i];
+                string? icon = AccountPageCache.FindIcon(row.UniverseId);
+                if (icon == row.RemoteIconUrl)
+                    continue;
+                row.RemoteIconUrl = icon;
+                row.IconUrl = icon != null && i < SavedGameIcons ? DiskImageCache.Resolve(icon, AccountsViewModel.GameIconFolder) : icon;
             }
-            _ = LoadArtworkAsync(candidates, _imageGeneration);
         }
 
-        private async Task LoadArtworkAsync(List<long> candidates, int generation)
+        private static void ShowPicture(ref string? shown, string? url, string folder, Action<string?> show)
         {
-            const string LOG_IDENT = "StatisticsPage::LoadArtworkAsync";
-            Dictionary<long, string> artwork;
+            if (shown == url)
+                return;
+            shown = url;
+            show(url == null ? null : DiskImageCache.Resolve(url, folder));
+        }
+
+        private IEnumerable<long> ArtworkGames() =>
+            (_stats?.Games ?? []).Select(static game => game.UniverseId).Where(static id => id > 0).Take(ArtworkCandidates);
+
+        private async Task RefreshPicturesAsync()
+        {
+            const string LOG_IDENT = "StatisticsPage::RefreshPicturesAsync";
+            CancellationToken token = ImageToken;
             try
             {
-                artwork = await UniverseDetails.FetchArtworkUrlsAsync(candidates, ImageToken);
+                await Task.WhenAll(
+                    RefreshIconsAsync(),
+                    RefreshAsync(AccountPageCache.RefreshArtworkAsync(ArtworkGames().ToList(), token)),
+                    RefreshAsync(RefreshAvatarAsync(token))
+                );
             }
-            catch (OperationCanceledException)
-            {
-                return;
-            }
+            catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteException(LOG_IDENT, ex);
-                _artworkFor = -1;
-                return;
+                App.Logger.WriteWarning(LOG_IDENT, "Some pictures could not be loaded: " + ex.Message);
             }
-            if (!IsCurrent(generation))
-                return;
-            string? url = candidates.Select(id => artwork.TryGetValue(id, out string? found) ? found : null).FirstOrDefault(found => found != null);
-            DynamicRenderSystem.SetBrushImageSource(HeroArt, url);
+
+            async Task RefreshIconsAsync()
+            {
+                List<long> games = _gameRows.Select(static row => row.UniverseId).ToList();
+                await RefreshAsync(AccountPageCache.RefreshIconsAsync(games.Take(FirstGameRows), token));
+                await RefreshAsync(AccountPageCache.RefreshIconsAsync(games, token));
+            }
+
+            async Task RefreshAsync(Task refresh)
+            {
+                await refresh;
+                if (!token.IsCancellationRequested && !_released && !Dispatcher.HasShutdownStarted)
+                    ShowPictures();
+            }
         }
 
-        private void LoadAvatar()
+        private async Task RefreshAvatarAsync(CancellationToken token)
         {
-            if (_avatarRequested || _account.UserId <= 0)
-                return;
-            _avatarRequested = true;
-            _ = LoadAvatarAsync(_imageGeneration);
-        }
-
-        private async Task LoadAvatarAsync(int generation)
-        {
-            const string LOG_IDENT = "StatisticsPage::LoadAvatarAsync";
-            Dictionary<long, string> avatars;
-            try
-            {
-                avatars = await SavedAccounts.GetAvatarsAsync(new[] { _account.UserId }, ImageToken);
-            }
-            catch (OperationCanceledException)
-            {
-                return;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException(LOG_IDENT, ex);
-                return;
-            }
-            if (IsCurrent(generation) && avatars.TryGetValue(_account.UserId, out string? url))
-                DynamicRenderSystem.SetLazyImageSource(AvatarImage, url);
+            Dictionary<long, string> avatars = await SavedAccounts.GetAvatarsAsync([_account.UserId], token);
+            if (avatars.TryGetValue(_account.UserId, out string? url))
+                AccountPageCache.Update(_account.UserId, saved => saved with { AvatarUrl = url });
         }
 
         private void Range_Click(object sender, RoutedEventArgs e)

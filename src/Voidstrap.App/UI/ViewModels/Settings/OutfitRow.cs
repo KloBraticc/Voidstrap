@@ -3,6 +3,7 @@ namespace Voidstrap.UI.ViewModels.Settings;
 internal sealed class OutfitRow : NotifyPropertyChangedViewModel
 {
     private string? _imageUrl;
+    private string? _picture;
     private bool _busy;
 
     public OutfitRow(long id, string name)
@@ -24,8 +25,16 @@ internal sealed class OutfitRow : NotifyPropertyChangedViewModel
     public string? ImageUrl
     {
         get => _imageUrl;
-        set => SetProperty(ref _imageUrl, value);
+        set
+        {
+            if (!SetProperty(ref _imageUrl, value))
+                return;
+            _picture = null;
+            OnPropertyChanged(nameof(Picture));
+        }
     }
+
+    public string? Picture => _imageUrl == null ? null : _picture ??= DiskImageCache.Resolve(_imageUrl, "Outfits");
 
     public bool Busy
     {

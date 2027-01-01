@@ -1,6 +1,8 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Threading;
 using Voidstrap.Integrations;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
@@ -25,6 +27,8 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private Task _loading = Task.CompletedTask;
 
+        private StatisticsPage? _nextStatistics;
+
         private Point _dragStart;
 
         private AccountRow? _dragRow;
@@ -39,11 +43,60 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             _sidebar = new PageSidebar(AccountsSidebar, SidebarResizer, this, SetSidebarIconsOnly, SaveSidebarWidth);
             _sidebar.Apply(App.Settings.Prop.AccountsSidebarWidth);
             Loaded += OnPageLoaded;
+            _viewModel.PropertyChanged += OnViewModelChanged;
+        }
+
+        internal async Task WarmAsync(Size size)
+        {
+            Task warming = _viewModel.WarmAsync();
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            if (!IsLoaded && size.Width > 0 && size.Height > 0)
+            {
+                Measure(size);
+                Arrange(new Rect(size));
+            }
+            await warming;
         }
 
         private void OnPageLoaded(object sender, RoutedEventArgs e)
         {
             _loading = _viewModel.LoadAsync();
+            _ = PrepareStatisticsAsync();
+        }
+
+        private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (IsLoaded && e.PropertyName == nameof(AccountsViewModel.DetailVisibility))
+                _ = PrepareStatisticsAsync();
+        }
+
+        private async Task PrepareStatisticsAsync()
+        {
+            const string LOG_IDENT = "AccountsPage::PrepareStatisticsAsync";
+            try
+            {
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                if (!IsLoaded || _viewModel.SelectedAccount is not { Model: { UserId: > 0 } account })
+                    return;
+                if (_nextStatistics?.UserId != account.UserId)
+                {
+                    _nextStatistics?.Release();
+                    _nextStatistics = new StatisticsPage(account);
+                }
+                await _nextStatistics.PrepareAsync(new Size(ActualWidth, ActualHeight));
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+        }
+
+        private StatisticsPage TakeStatistics(SavedAccount account)
+        {
+            if (_nextStatistics is not { } page || page.UserId != account.UserId)
+                return new StatisticsPage(account);
+            _nextStatistics = null;
+            return page;
         }
 
         public bool IsSidebarCollapsed => _sidebar.IsCollapsed;
@@ -56,6 +109,9 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         public void Release()
         {
             Loaded -= OnPageLoaded;
+            _viewModel.PropertyChanged -= OnViewModelChanged;
+            _nextStatistics?.Release();
+            _nextStatistics = null;
             _viewModel.Dispose();
         }
 
@@ -67,7 +123,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 return;
             UiPage? page =
                 pageType == typeof(AvatarPage) ? new AvatarPage(account)
-                : pageType == typeof(StatisticsPage) ? new StatisticsPage(account)
+                : pageType == typeof(StatisticsPage) ? TakeStatistics(account)
                 : pageType == typeof(TransactionsPage) ? new TransactionsPage(account)
                 : null;
             if (page != null)
@@ -76,8 +132,9 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         internal async Task ShowAccountAsync(long userId)
         {
-            await _loading;
             _viewModel.SearchText = "";
+            if (_viewModel.Accounts.All(row => row.Model.UserId != userId))
+                await _loading;
             if (_viewModel.Accounts.FirstOrDefault(row => row.Model.UserId == userId) is { } account)
                 _viewModel.SelectedAccount = account;
         }

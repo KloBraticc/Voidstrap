@@ -5,7 +5,10 @@ namespace Voidstrap.UI.ViewModels.Settings;
 internal sealed class AccountRow : NotifyPropertyChangedViewModel
 {
     private string? _avatarUrl;
+    private string? _avatarPicture;
     private bool _isCurrent;
+
+    internal const string AvatarFolder = "Avatars";
 
     public AccountRow(SavedAccount model)
     {
@@ -43,8 +46,16 @@ internal sealed class AccountRow : NotifyPropertyChangedViewModel
     public string? AvatarUrl
     {
         get => _avatarUrl;
-        set => SetProperty(ref _avatarUrl, value);
+        set
+        {
+            if (!SetProperty(ref _avatarUrl, value))
+                return;
+            _avatarPicture = null;
+            OnPropertyChanged(nameof(AvatarPicture));
+        }
     }
+
+    public string? AvatarPicture => _avatarUrl == null ? null : _avatarPicture ??= DiskImageCache.Resolve(_avatarUrl, AvatarFolder);
 
     public bool IsCurrent
     {
@@ -71,6 +82,25 @@ internal sealed class AccountRow : NotifyPropertyChangedViewModel
 
     public string AddedText =>
         Model.AddedUtc == default ? Strings.Accounts_Never : Model.AddedUtc.ToLocalTime().ToString("d", CultureInfo.CurrentCulture);
+
+    public void Update(SavedAccount stored)
+    {
+        bool noteChanged = Model.Note != stored.Note;
+        Model.UserId = stored.UserId;
+        Model.Username = stored.Username;
+        Model.DisplayName = stored.DisplayName;
+        Model.Note = stored.Note;
+        Model.Pinned = stored.Pinned;
+        Model.Expired = stored.Expired;
+        Model.Order = stored.Order;
+        Model.AddedUtc = stored.AddedUtc;
+        Model.LastUsedUtc = stored.LastUsedUtc;
+        if (noteChanged)
+            OnPropertyChanged(nameof(Note));
+        OnPropertyChanged(nameof(Model));
+        OnPropertyChanged(nameof(AddedText));
+        Refresh();
+    }
 
     public void Refresh()
     {

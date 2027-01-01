@@ -180,7 +180,7 @@
               </Grid.ColumnDefinitions>
               <Grid Width="28" Height="28" Margin="-4,0,10,0">
                 <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
+                <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarPicture, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
                   <Image.Clip><EllipseGeometry Center="14,14" RadiusX="14" RadiusY="14" /></Image.Clip>
                 </Image>
                 <Ellipse Width="9" Height="9" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#FF3FB950" Stroke="{DynamicResource ApplicationBackgroundBrush}" StrokeThickness="1.5" Visibility="{Binding CurrentVisibility}" />
@@ -265,7 +265,7 @@
                   </Grid.ColumnDefinitions>
                   <Grid Width="64" Height="64">
                     <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                    <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedAccount.AvatarUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
+                    <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedAccount.AvatarPicture, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
                       <Image.Clip><EllipseGeometry Center="32,32" RadiusX="32" RadiusY="32" /></Image.Clip>
                     </Image>
                     <Ellipse Stroke="{DynamicResource AccentFillColorDefaultBrush}" StrokeThickness="2" Visibility="{Binding SelectedAccount.CurrentVisibility}" />
@@ -426,7 +426,7 @@
                       <StackPanel HorizontalAlignment="Stretch">
                         <Grid Height="112" util:RoundedClip.Radius="6">
                           <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
-                          <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                          <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Picture, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
                           <ui:ProgressRing Width="18" Height="18" IsIndeterminate="True" Visibility="{Binding Busy, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         </Grid>
                         <TextBlock Margin="0,4,0,0" FontSize="11.5" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />

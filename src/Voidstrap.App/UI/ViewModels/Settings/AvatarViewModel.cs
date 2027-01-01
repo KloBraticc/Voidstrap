@@ -507,7 +507,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             };
 
         private async Task<List<AvatarItemRow>> ListOutfitsAsync(string cookie, CancellationToken token) =>
-            (await RobloxOutfits.ListAsync(_account.UserId, cookie, token)).Select(o => new AvatarItemRow(o.Id, o.Name, "", true)).ToList();
+            (await RobloxOutfits.ListAsync(_account.UserId, cookie, token) ?? []).Select(o => new AvatarItemRow(o.Id, o.Name, "", true)).ToList();
 
         private async Task RefreshAvatarAsync()
         {

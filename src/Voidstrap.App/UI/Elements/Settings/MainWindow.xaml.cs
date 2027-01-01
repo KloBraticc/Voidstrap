@@ -2304,6 +2304,23 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ShowPrivateServersPage();
     }
 
+    private async Task WarmAccountsAsync()
+    {
+        const string LOG_IDENT = "MainWindow::WarmAccountsAsync";
+        try
+        {
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            if (_isClosed || _accountsPage != null)
+                return;
+            _accountsPage = new AccountsPage();
+            await _accountsPage.WarmAsync(new Size(RootFrame.ActualWidth, RootFrame.ActualHeight));
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+        }
+    }
+
     private async Task WarmPrivateServersAsync()
     {
         const string LOG_IDENT = "MainWindow::WarmPrivateServersAsync";
@@ -3772,6 +3789,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             long loadedStarted = System.Diagnostics.Stopwatch.GetTimestamp();
             InitializeNavigation();
             _ = RefreshFriendsBadgeAsync();
+            _ = WarmAccountsAsync();
             _ = WarmPrivateServersAsync();
             _ = WarmModPacksAsync();
             Voidstrap.Integrations.Plugins.PluginTheme.ReapplyActiveBrushes();

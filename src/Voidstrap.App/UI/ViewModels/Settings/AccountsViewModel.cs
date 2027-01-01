@@ -9,7 +9,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 {
     internal sealed class AccountsViewModel : NotifyPropertyChangedViewModel, IDisposable
     {
-        private const string GameIconUrlFormat = "https://thumbnails.roblox.com/v1/games/icons?universeIds={0}&size=150x150&format=Png&isCircular=false";
+        internal const string GameIconFolder = "GameIcons";
 
         private readonly List<AccountRow> _all = new();
         private readonly CancellationTokenSource _cts = new();
@@ -17,11 +17,13 @@ namespace Voidstrap.UI.ViewModels.Settings
         private CancellationTokenSource? _signInCts;
         private CancellationTokenSource? _detailCts;
         private AccountRow? _selected;
+        private AccountRow? _selectedByDefault;
         private string _searchText = "";
         private string _status = "";
         private string _cookieText = "";
         private bool _importVisible;
         private bool _busy;
+        private bool _opened;
         private bool _disposed;
         private bool _updatingList;
         private bool _outfitsLoaded;
@@ -32,6 +34,7 @@ namespace Voidstrap.UI.ViewModels.Settings
         private string _followers = "";
         private string _recentGameName = "";
         private string? _recentGameIconUrl;
+        private string? _recentGameIcon;
         private string _recentGamePlayedText = "";
         private long _recentGamePlaceId;
         private bool _recentGameLoaded;
@@ -147,9 +150,9 @@ namespace Voidstrap.UI.ViewModels.Settings
                 OnPropertyChanged(nameof(EmptyVisibility));
                 OnPropertyChanged(nameof(AvatarToolsVisibility));
                 OnPropertyChanged(nameof(EmptyText));
-                OnPropertyChanged(nameof(CanContinue));
-                OnPropertyChanged(nameof(RecentGameLoadingVisibility));
-                _ = LoadDetailsAsync(value);
+                ShowDetails(value);
+                if (_opened || (value != null && AccountPageCache.Find(value.Model.UserId) == null))
+                    _ = LoadDetailsAsync(value);
             }
         }
 
@@ -300,15 +303,39 @@ namespace Voidstrap.UI.ViewModels.Settings
         private void UpdateOutfitPage()
         {
             List<OutfitRow> page = Outfits.Skip(_outfitOffset).Take(_outfitColumns).ToList();
-            if (!page.SequenceEqual(OutfitPage))
-            {
-                OutfitPage.Clear();
-                foreach (OutfitRow outfit in page)
-                    OutfitPage.Add(outfit);
-            }
+            int kept = page.Zip(OutfitPage).TakeWhile(static pair => ReferenceEquals(pair.First, pair.Second)).Count();
+            while (OutfitPage.Count > kept)
+                OutfitPage.RemoveAt(OutfitPage.Count - 1);
+            foreach (OutfitRow outfit in page.Skip(kept))
+                OutfitPage.Add(outfit);
             OnPropertyChanged(nameof(CanPageOutfitsBack));
             OnPropertyChanged(nameof(CanPageOutfitsForward));
             OnPropertyChanged(nameof(OutfitPagingVisibility));
+        }
+
+        public async Task WarmAsync()
+        {
+            await Task.Run(() => PlaySessionLog.ForAccount(SavedAccounts.KnownUserId));
+            if (_disposed || _opened)
+                return;
+            CancellationToken token = RestartLoad();
+            ShowKnownAccounts();
+            try
+            {
+                if (_all.Any(static row => row.Model.UserId > 0 && row.AvatarUrl == null))
+                    await RefreshAvatarsAsync(token);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            IEnumerable<string?> pictures =
+            [
+                .. Accounts.Select(static row => row.AvatarPicture),
+                .. OutfitPage.Select(static outfit => outfit.Picture),
+                RecentGameIconUrl,
+            ];
+            DynamicRenderSystem.Prefetch(pictures.OfType<string>(), DynamicRenderSystem.FallbackDecodeWidth);
         }
 
         public async Task LoadAsync()
@@ -316,25 +343,23 @@ namespace Voidstrap.UI.ViewModels.Settings
             const string LOG_IDENT = "AccountsViewModel::LoadAsync";
             if (_disposed)
                 return;
+            _opened = true;
             OnPropertyChanged(nameof(InteractiveSignInVisibility));
             CancellationToken token = RestartLoad();
             try
             {
-                long selectedId = _selected?.Model.UserId ?? 0;
-                List<SavedAccount> stored = await SavedAccounts.LoadAsync(token);
+                AccountRow? shown = _selected;
+                ShowKnownAccounts();
+                if (shown != null && ReferenceEquals(shown, _selected))
+                    _ = LoadDetailsAsync(shown);
+                List<SavedAccount> stored = await Task.Run(() => SavedAccounts.LoadAsync(token), token);
                 token.ThrowIfCancellationRequested();
-                ReplaceRows(stored.Select(account => new AccountRow(account)).ToList());
-                ApplyFilter();
-                OnPropertyChanged(nameof(EmptyText));
+                ShowAccounts(stored, SavedAccounts.KnownUserId);
                 CurrentAccountInfo? current = await SavedAccounts.RefreshCurrentAsync(token);
-                MarkCurrent(current?.UserId ?? 0);
-                SelectedAccount =
-                    Accounts.FirstOrDefault(a => a.Model.UserId == selectedId && selectedId != 0)
-                    ?? Accounts.FirstOrDefault(a => a.IsCurrent)
-                    ?? Accounts.FirstOrDefault();
-                Dictionary<long, string> avatars = await SavedAccounts.GetAvatarsAsync(_all.Select(a => a.Model.UserId), token);
-                foreach (AccountRow row in _all)
-                    row.AvatarUrl = avatars.TryGetValue(row.Model.UserId, out string? url) ? url : null;
+                token.ThrowIfCancellationRequested();
+                ShowCurrent(current?.UserId ?? 0);
+                _selectedByDefault = null;
+                await RefreshAvatarsAsync(token);
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
@@ -342,6 +367,63 @@ namespace Voidstrap.UI.ViewModels.Settings
                 App.Logger?.WriteWarning(LOG_IDENT, "The saved accounts could not be loaded: " + ex.Message);
                 Status = AccountException.Describe(ex);
             }
+        }
+
+        private async Task RefreshAvatarsAsync(CancellationToken token)
+        {
+            Dictionary<long, string> avatars = await SavedAccounts.GetAvatarsAsync(_all.Select(a => a.Model.UserId), token);
+            token.ThrowIfCancellationRequested();
+            foreach (AccountRow row in _all)
+            {
+                if (!avatars.TryGetValue(row.Model.UserId, out string? url))
+                    continue;
+                row.AvatarUrl = url;
+                AccountPageCache.Update(row.Model.UserId, saved => saved with { AvatarUrl = url });
+            }
+        }
+
+        private void ShowKnownAccounts()
+        {
+            long current = SavedAccounts.KnownUserId;
+            if (_all.Count == 0)
+                ShowAccounts(SavedAccounts.ReadLaunchAccounts(), current);
+            else
+                ShowCurrent(current);
+        }
+
+        private void ShowAccounts(List<SavedAccount> stored, long currentUserId)
+        {
+            Dictionary<string, AccountRow> known = new(StringComparer.OrdinalIgnoreCase);
+            foreach (AccountRow row in _all)
+                known.TryAdd(row.Model.DatFile, row);
+            List<AccountRow> rows = new(stored.Count);
+            foreach (SavedAccount account in stored)
+            {
+                if (known.Remove(account.DatFile, out AccountRow? row))
+                    row.Update(account);
+                else
+                    row = new AccountRow(account) { AvatarUrl = AccountPageCache.Find(account.UserId)?.AvatarUrl };
+                rows.Add(row);
+            }
+            ReplaceRows(rows);
+            MarkCurrent(currentUserId);
+            ApplyFilter();
+            SelectDefault();
+            OnPropertyChanged(nameof(EmptyText));
+        }
+
+        private void ShowCurrent(long userId)
+        {
+            MarkCurrent(userId);
+            SelectDefault();
+        }
+
+        private void SelectDefault()
+        {
+            if (_selected != null && (!ReferenceEquals(_selected, _selectedByDefault) || _selected.IsCurrent || !Accounts.Any(static row => row.IsCurrent)))
+                return;
+            _selectedByDefault = Accounts.FirstOrDefault(static row => row.IsCurrent) ?? Accounts.FirstOrDefault();
+            SelectedAccount = _selectedByDefault;
         }
 
         private void ReplaceRows(List<AccountRow> rows)
@@ -374,7 +456,7 @@ namespace Voidstrap.UI.ViewModels.Settings
         {
             if (_busy || _disposed)
                 return;
-            Application.Current?.Dispatcher.BeginInvoke(new Action(() => MarkCurrent(SavedAccounts.Current?.UserId ?? 0)));
+            Application.Current?.Dispatcher.BeginInvoke(new Action(() => ShowCurrent(SavedAccounts.Current?.UserId ?? 0)));
         }
 
         private void OnSessionRecorded(object? sender, long userId)
@@ -407,11 +489,14 @@ namespace Voidstrap.UI.ViewModels.Settings
                 static row => [row.Model.Username, row.Model.DisplayName, row.Model.Note, row.Model.UserId.ToString(CultureInfo.InvariantCulture)]
             );
             AccountRow? keep = _selected;
-            _updatingList = true;
-            Accounts.Clear();
-            foreach (AccountRow row in found)
-                Accounts.Add(row);
-            _updatingList = false;
+            if (!found.SequenceEqual(Accounts))
+            {
+                _updatingList = true;
+                Accounts.Clear();
+                foreach (AccountRow row in found)
+                    Accounts.Add(row);
+                _updatingList = false;
+            }
             AccountRow? next = keep != null && Accounts.Contains(keep) ? keep : null;
             if (next == _selected)
                 OnPropertyChanged(nameof(SelectedAccount));
@@ -766,6 +851,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             row.NoteChanged -= OnNoteChanged;
             _all.Remove(row);
             SelectedAccount = null;
+            AccountPageCache.Forget(row.Model.UserId);
             ApplyFilter();
             SelectedAccount = Accounts.FirstOrDefault();
             OnPropertyChanged(nameof(EmptyText));
@@ -820,148 +906,146 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
         }
 
-        private async Task LoadDetailsAsync(AccountRow? row)
+        private void ShowDetails(AccountRow? row)
+        {
+            StopDetails();
+            long userId = row?.Model.UserId ?? 0;
+            AccountOverview? saved = userId > 0 ? AccountPageCache.Find(userId) : null;
+            ShowStats(saved ?? new AccountOverview(), "");
+            ShowOutfits(saved?.Outfits?.Select(static outfit => new OutfitRow(outfit.Id, outfit.Name) { ImageUrl = outfit.ImageUrl }).ToList());
+            _recentGameLoaded = false;
+            _recentGamePlaceId = 0;
+            RecentGameName = "";
+            RecentGamePlayedText = "";
+            ShowRecentGameIcon(0);
+            if (userId > 0 && PlaySessionLog.FindLoaded(userId) is { } sessions)
+                ShowRecentGame(LastPlayed(sessions));
+            OnPropertyChanged(nameof(OutfitsVisibility));
+            NotifyRecentGame();
+        }
+
+        private void StopDetails()
         {
             _detailCts?.Cancel();
             _detailCts?.Dispose();
             _detailCts = null;
-            Robux = Premium = Joined = Friends = Followers = "";
-            Outfits.Clear();
-            _outfitOffset = 0;
-            _outfitsLoaded = false;
-            _recentGameLoaded = false;
-            _recentGamePlaceId = 0;
-            RecentGameName = "";
-            RecentGameIconUrl = null;
-            RecentGamePlayedText = "";
-            UpdateOutfitPage();
-            OnPropertyChanged(nameof(OutfitsVisibility));
-            OnPropertyChanged(nameof(OutfitEmptyVisibility));
-            OnPropertyChanged(nameof(RecentGameVisibility));
-            OnPropertyChanged(nameof(RecentGameEmptyVisibility));
-            OnPropertyChanged(nameof(RecentGameLoadingVisibility));
-            OnPropertyChanged(nameof(CanContinue));
+        }
+
+        private void ShowStats(AccountOverview overview, string? missing = null)
+        {
+            Robux = FormatNumber(overview.Robux) ?? missing ?? Robux;
+            Premium = overview.Premium switch
+            {
+                true => Strings.Accounts_Premium_Active,
+                false => Strings.Accounts_Premium_None,
+                _ => missing ?? Premium,
+            };
+            Joined = overview.Created?.ToLocalTime().ToString("d", CultureInfo.CurrentCulture) ?? missing ?? Joined;
+            Friends = FormatNumber(overview.Friends) ?? missing ?? Friends;
+            Followers = FormatNumber(overview.Followers) ?? missing ?? Followers;
+        }
+
+        private static string? FormatNumber(long? value) => value?.ToString("N0", CultureInfo.CurrentCulture);
+
+        private async Task LoadDetailsAsync(AccountRow? row)
+        {
+            StopDetails();
             if (row == null || row.Model.UserId == 0)
                 return;
             _detailCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
             CancellationToken token = _detailCts.Token;
             long id = row.Model.UserId;
-            string? cookie = SavedAccounts.ReadCurrentCookie(row.Model);
             try
             {
-                Task<RobloxApiResponse> robux = RobloxCookie.SendGetWithCookieAsync(
-                    "https://economy.roblox.com/v1/users/" + id + "/currency",
-                    cookie,
-                    token
-                );
-                Task<RobloxApiResponse> premium = RobloxCookie.SendGetWithCookieAsync(
-                    "https://premiumfeatures.roblox.com/v1/users/" + id + "/validate-membership",
-                    cookie,
-                    token
-                );
-                Task<RobloxApiResponse> user = RobloxCookie.SendGetWithCookieAsync("https://users.roblox.com/v1/users/" + id, null, token);
-                Task<RobloxApiResponse> friends = RobloxCookie.SendGetWithCookieAsync(
-                    "https://friends.roblox.com/v1/users/" + id + "/friends/count",
-                    null,
-                    token
-                );
-                Task<RobloxApiResponse> followers = RobloxCookie.SendGetWithCookieAsync(
-                    "https://friends.roblox.com/v1/users/" + id + "/followers/count",
-                    null,
-                    token
-                );
-                Task outfits = LoadOutfitsAsync(id, cookie, token);
                 Task recent = LoadRecentGameAsync(id, token);
-                await Task.WhenAll(robux, premium, user, friends, followers);
-                if (token.IsCancellationRequested)
-                    return;
-                string none = Strings.Common_NotAvailable;
-                Robux = ReadNumber(robux.Result.Body, "robux") ?? none;
-                Premium = premium.Result.Body?.Trim() switch
-                {
-                    "true" => Strings.Accounts_Premium_Active,
-                    "false" => Strings.Accounts_Premium_None,
-                    _ => none,
-                };
-                Joined = ReadDate(user.Result.Body) ?? none;
-                Friends = ReadNumber(friends.Result.Body, "count") ?? none;
-                Followers = ReadNumber(followers.Result.Body, "count") ?? none;
+                string? cookie = await Task.Run(() => SavedAccounts.ReadCurrentCookie(row.Model), token);
+                Task outfits = LoadOutfitsAsync(id, cookie, token);
+                await Task.WhenAll(
+                    LoadStatAsync(id, "https://economy.roblox.com/v1/users/" + id + "/currency", cookie, static (saved, body) => saved with { Robux = ReadNumber(body, "robux") }, token),
+                    LoadStatAsync(id, "https://premiumfeatures.roblox.com/v1/users/" + id + "/validate-membership", cookie, static (saved, body) => saved with { Premium = ReadFlag(body) }, token),
+                    LoadStatAsync(id, "https://users.roblox.com/v1/users/" + id, null, static (saved, body) => saved with { Created = ReadDate(body) }, token),
+                    LoadStatAsync(id, "https://friends.roblox.com/v1/users/" + id + "/friends/count", null, static (saved, body) => saved with { Friends = ReadNumber(body, "count") }, token),
+                    LoadStatAsync(id, "https://friends.roblox.com/v1/users/" + id + "/followers/count", null, static (saved, body) => saved with { Followers = ReadNumber(body, "count") }, token)
+                );
+                ShowStats(AccountPageCache.Find(id) ?? new AccountOverview(), Strings.Common_NotAvailable);
                 await outfits;
                 await recent;
             }
             catch (OperationCanceledException) { }
         }
 
+        private async Task LoadStatAsync(
+            long userId,
+            string url,
+            string? cookie,
+            Func<AccountOverview, string?, AccountOverview> read,
+            CancellationToken token
+        )
+        {
+            RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token);
+            token.ThrowIfCancellationRequested();
+            if (response.Succeeded || response.StatusCode is 401 or 403)
+                ShowStats(AccountPageCache.Update(userId, saved => read(saved, response.Body)));
+        }
+
+        private static PlaySessionLog.Entry? LastPlayed(IReadOnlyList<PlaySessionLog.Entry> sessions) => sessions.MaxBy(static entry => entry.End);
+
         private async Task LoadRecentGameAsync(long userId, CancellationToken token)
         {
             const string LOG_IDENT = "AccountsViewModel::LoadRecentGameAsync";
             try
             {
-                PlaySessionLog.Entry? last = await Task.Run(
-                    () => PlaySessionLog.ForAccount(userId).OrderByDescending(entry => entry.End).FirstOrDefault(),
-                    token);
+                PlaySessionLog.Entry? last = await Task.Run(() => LastPlayed(PlaySessionLog.ForAccount(userId)), token);
                 if (token.IsCancellationRequested || _selected?.Model.UserId != userId)
                     return;
-                if (last != null)
-                {
-                    _recentGamePlaceId = last.PlaceId;
-                    RecentGameName = string.IsNullOrWhiteSpace(last.Name) ? Strings.Common_NotAvailable : last.Name;
-                    RecentGamePlayedText = string.Format(
-                        Strings.Accounts_Continue_LastPlayed,
-                        last.EndUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)
-                    );
-                }
-                FinishRecentGameLoad();
+                ShowRecentGame(last);
                 if (last?.UniverseId > 0)
                 {
-                    string? icon = await FetchGameIconAsync(last.UniverseId, token);
+                    await AccountPageCache.RefreshIconsAsync([last.UniverseId], token);
                     if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
-                        RecentGameIconUrl = icon;
+                        ShowRecentGameIcon(last.UniverseId);
                 }
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
                 App.Logger?.WriteWarning(LOG_IDENT, "The recent game could not be loaded: " + ex.Message);
-                if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
-                    FinishRecentGameLoad();
+                if (!token.IsCancellationRequested && _selected?.Model.UserId == userId && !_recentGameLoaded)
+                    ShowRecentGame(null);
             }
         }
 
-        private void FinishRecentGameLoad()
+        private void ShowRecentGame(PlaySessionLog.Entry? last)
         {
             _recentGameLoaded = true;
+            _recentGamePlaceId = last?.PlaceId ?? 0;
+            if (last != null)
+            {
+                RecentGameName = string.IsNullOrWhiteSpace(last.Name) ? Strings.Common_NotAvailable : last.Name;
+                RecentGamePlayedText = string.Format(
+                    Strings.Accounts_Continue_LastPlayed,
+                    last.EndUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)
+                );
+            }
+            ShowRecentGameIcon(last?.UniverseId ?? 0);
+            NotifyRecentGame();
+        }
+
+        private void ShowRecentGameIcon(long universeId)
+        {
+            string? icon = universeId > 0 ? AccountPageCache.FindIcon(universeId) : null;
+            if (icon == _recentGameIcon)
+                return;
+            _recentGameIcon = icon;
+            RecentGameIconUrl = icon == null ? null : DiskImageCache.Resolve(icon, GameIconFolder);
+        }
+
+        private void NotifyRecentGame()
+        {
             OnPropertyChanged(nameof(RecentGameVisibility));
             OnPropertyChanged(nameof(RecentGameEmptyVisibility));
             OnPropertyChanged(nameof(RecentGameLoadingVisibility));
             OnPropertyChanged(nameof(CanContinue));
-        }
-
-        private static async Task<string?> FetchGameIconAsync(long universeId, CancellationToken token)
-        {
-            const string LOG_IDENT = "AccountsViewModel::FetchGameIconAsync";
-            try
-            {
-                string url = string.Format(CultureInfo.InvariantCulture, GameIconUrlFormat, universeId);
-                using JsonDocument doc = JsonDocument.Parse(await Http.GetString(url, token));
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
-                    return null;
-                foreach (JsonElement item in data.EnumerateArray())
-                {
-                    if (
-                        item.TryGetProperty("state", out JsonElement state)
-                        && state.GetString() == "Completed"
-                        && item.TryGetProperty("imageUrl", out JsonElement image)
-                    )
-                        return image.GetString();
-                }
-            }
-            catch (OperationCanceledException) { }
-            catch (Exception ex)
-            {
-                App.Logger?.WriteWarning(LOG_IDENT, "The game icon could not be loaded: " + ex.Message);
-            }
-            return null;
         }
 
         private async Task LoadOutfitsAsync(long userId, string? cookie, CancellationToken token)
@@ -969,29 +1053,55 @@ namespace Voidstrap.UI.ViewModels.Settings
             const string LOG_IDENT = "AccountsViewModel::LoadOutfitsAsync";
             try
             {
-                List<OutfitRow> loaded = await RobloxOutfits.ListAsync(userId, cookie, token);
-                if (token.IsCancellationRequested)
-                    return;
-                if (loaded.Count > 0)
+                List<OutfitRow>? loaded = await RobloxOutfits.ListAsync(userId, cookie, token);
+                token.ThrowIfCancellationRequested();
+                if (loaded != null)
                 {
-                    foreach (OutfitRow outfit in loaded)
-                        Outfits.Add(outfit);
-                    UpdateOutfitPage();
-                    OnPropertyChanged(nameof(OutfitsVisibility));
-                    await RobloxOutfits.FillThumbnailsAsync(loaded, token);
+                    if (!loaded.Select(static outfit => (outfit.Id, outfit.Name)).SequenceEqual(Outfits.Select(static outfit => (outfit.Id, outfit.Name))))
+                    {
+                        foreach (OutfitRow outfit in loaded)
+                            outfit.ImageUrl = Outfits.FirstOrDefault(shown => shown.Id == outfit.Id)?.ImageUrl;
+                        ShowOutfits(loaded);
+                    }
+                    SaveOutfits(userId);
+                    await RobloxOutfits.FillThumbnailsAsync(Outfits.ToList(), token);
+                    token.ThrowIfCancellationRequested();
+                    SaveOutfits(userId);
                 }
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
             catch (Exception ex)
             {
                 App.Logger?.WriteWarning(LOG_IDENT, "The outfit list could not be loaded: " + ex.Message);
             }
-            if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
-            {
-                _outfitsLoaded = true;
-                OnPropertyChanged(nameof(OutfitEmptyVisibility));
-            }
-            OnPropertyChanged(nameof(OutfitsVisibility));
+            _outfitsLoaded = true;
+            OnPropertyChanged(nameof(OutfitEmptyVisibility));
+        }
+
+        private void ShowOutfits(List<OutfitRow>? outfits)
+        {
+            Outfits.Clear();
+            foreach (OutfitRow outfit in outfits ?? [])
+                Outfits.Add(outfit);
+            _outfitOffset = 0;
+            _outfitsLoaded = outfits != null;
+            UpdateOutfitPage();
+            OnPropertyChanged(nameof(OutfitEmptyVisibility));
+        }
+
+        private void SaveOutfits(long userId)
+        {
+            List<SavedOutfit> outfits = Outfits.Select(static outfit => new SavedOutfit(outfit.Id, outfit.Name, outfit.ImageUrl)).ToList();
+            AccountPageCache.Update(userId, saved => saved.Outfits?.SequenceEqual(outfits) == true ? saved : saved with { Outfits = outfits });
+        }
+
+        private void SaveShownOutfits(OutfitRow changed)
+        {
+            if (_selected != null && Outfits.Contains(changed))
+                SaveOutfits(_selected.Model.UserId);
         }
 
         private async Task WearOutfitAsync(OutfitRow? outfit)
@@ -1080,6 +1190,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 if (response.StatusCode == 200)
                 {
                     outfit.Name = name;
+                    SaveShownOutfits(outfit);
                     Status = string.Format(Strings.Accounts_Outfits_Updated, name);
                 }
                 else
@@ -1113,6 +1224,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     RobloxOutfits.ForgetThumbnail(outfit.Id);
                     outfit.ImageUrl = null;
                     await RobloxOutfits.FillThumbnailsAsync([outfit], _cts.Token);
+                    SaveShownOutfits(outfit);
                 }
                 else
                 {
@@ -1144,7 +1256,8 @@ namespace Voidstrap.UI.ViewModels.Settings
                 if (response.StatusCode == 200)
                 {
                     RobloxOutfits.ForgetThumbnail(outfit.Id);
-                    Outfits.Remove(outfit);
+                    if (Outfits.Remove(outfit) && _selected != null)
+                        SaveOutfits(_selected.Model.UserId);
                     _outfitOffset = Math.Max(0, Math.Min(_outfitOffset, Outfits.Count - 1) / _outfitColumns * _outfitColumns);
                     UpdateOutfitPage();
                     _outfitsLoaded = true;
@@ -1163,37 +1276,26 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
         }
 
-        private static string? ReadNumber(string? json, string property)
-        {
-            if (string.IsNullOrEmpty(json))
-                return null;
-            try
-            {
-                using JsonDocument doc = JsonDocument.Parse(json);
-                return doc.RootElement.TryGetProperty(property, out JsonElement value) && value.TryGetInt64(out long number)
-                    ? number.ToString("N0", CultureInfo.CurrentCulture)
-                    : null;
-            }
-            catch (JsonException)
-            {
-                return null;
-            }
-        }
+        private static long? ReadNumber(string? json, string property) =>
+            ReadProperty<long?>(json, property, static value => value.TryGetInt64(out long number) ? number : null);
 
-        private static string? ReadDate(string? json)
+        private static DateTime? ReadDate(string? json) =>
+            ReadProperty<DateTime?>(json, "created", static value => value.TryGetDateTime(out DateTime created) ? created : null);
+
+        private static bool? ReadFlag(string? body) => bool.TryParse(body, out bool value) ? value : null;
+
+        private static T? ReadProperty<T>(string? json, string property, Func<JsonElement, T?> read)
         {
             if (string.IsNullOrEmpty(json))
-                return null;
+                return default;
             try
             {
                 using JsonDocument doc = JsonDocument.Parse(json);
-                return doc.RootElement.TryGetProperty("created", out JsonElement value) && value.TryGetDateTime(out DateTime created)
-                    ? created.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)
-                    : null;
+                return doc.RootElement.TryGetProperty(property, out JsonElement value) ? read(value) : default;
             }
-            catch (JsonException)
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException)
             {
-                return null;
+                return default;
             }
         }
 
@@ -1223,9 +1325,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             ReplaceRows([]);
             _loadCts?.Cancel();
             _loadCts?.Dispose();
-            _detailCts?.Cancel();
-            _detailCts?.Dispose();
-            _detailCts = null;
+            StopDetails();
             _cts.Cancel();
             _cts.Dispose();
             GC.SuppressFinalize(this);

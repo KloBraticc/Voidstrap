@@ -33,7 +33,7 @@ internal static class RobloxOutfits
 
     public static void ForgetThumbnail(long outfitId) => ThumbnailCache.TryRemove(outfitId, out _);
 
-    public static async Task<List<OutfitRow>> ListAsync(long userId, string? cookie, CancellationToken token)
+    public static async Task<List<OutfitRow>?> ListAsync(long userId, string? cookie, CancellationToken token)
     {
         List<OutfitRow> loaded = new();
         RobloxApiResponse list = await RobloxCookie.SendGetWithCookieAsync(
@@ -42,7 +42,7 @@ internal static class RobloxOutfits
             token
         );
         if (list.StatusCode != 200 || list.Body == null)
-            return loaded;
+            return null;
         using JsonDocument doc = JsonDocument.Parse(list.Body);
         if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
             return loaded;

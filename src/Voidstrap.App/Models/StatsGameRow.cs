@@ -22,6 +22,8 @@ public sealed partial class StatsGameRow : ObservableObject
 
     public double Fill { get; init; }
 
+    public string? RemoteIconUrl { get; set; }
+
     [ObservableProperty]
     private string? _iconUrl;
 }
