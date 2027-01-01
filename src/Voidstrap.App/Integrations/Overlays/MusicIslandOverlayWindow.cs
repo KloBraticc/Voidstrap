@@ -333,7 +333,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     private async void OnPollTick(object? sender, EventArgs e)
     {
         SyncMusicPanelState();
-        if (RobloxWindowTracker.Current.Foreground)
+        if (Voidstrap.Utility.Platform.UsesLinuxHost || RobloxWindowTracker.Current.Foreground)
             await RefreshNowAsync();
     }
 
