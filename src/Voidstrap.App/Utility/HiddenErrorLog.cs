@@ -610,14 +610,12 @@ internal static partial class HiddenErrorLog
 
     private static bool IsIgnored(Exception ex)
     {
-        // These checks can fail as well, such as when no more files can be opened. On Linux that failure was reported here
-        // again and again until the stack overflowed and the app closed.
-        _inside = OperatingSystem.IsLinux();
+        _inside = true;
         try
         {
             return ex is OperationCanceledException || IsKnownInternalProbe(ex) || IsAbortedTransfer(ex);
         }
-        catch when (OperatingSystem.IsLinux())
+        catch
         {
             return true;
         }
