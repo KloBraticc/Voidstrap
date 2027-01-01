@@ -89,6 +89,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         public void Rest()
         {
             _rested = true;
+            _switchSinceMs = 0;
             DropFrames();
         }
 

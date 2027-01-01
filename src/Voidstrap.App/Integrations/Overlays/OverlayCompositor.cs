@@ -1202,6 +1202,8 @@ namespace Voidstrap.Integrations.Overlays
                         _presented++;
                     _captureSrcMs = frame.CapturedMs;
                     ObserveFrame(frame.CapturedMs);
+                    if (_timeline.Generating)
+                        break;
                 }
                 if (fresh && !measureOnly)
                     LogFirstCapture("window capture");
