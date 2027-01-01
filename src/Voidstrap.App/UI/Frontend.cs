@@ -51,12 +51,17 @@ internal static class Frontend
         MessageBoxResult defaultResult = MessageBoxResult.None
     )
     {
-        App.Logger.WriteLine("Frontend::ShowMessageBox", message);
+        const string LOG_IDENT = "Frontend::ShowMessageBox";
+
+        App.Logger.WriteLine(LOG_IDENT, message);
         if (IsSilent)
         {
+            App.Logger.WriteLine(LOG_IDENT, "Not shown because Voidstrap runs quietly, using the answer " + defaultResult);
             return defaultResult;
         }
-        return ShowFluentMessageBox(message, icon, buttons);
+        MessageBoxResult answer = ShowFluentMessageBox(message, icon, buttons);
+        App.Logger.WriteLine(LOG_IDENT, "Answered " + answer);
+        return answer;
     }
 
     public static MessageBoxResult ShowMessageBox(
@@ -67,9 +72,12 @@ internal static class Frontend
         string closeButtonText
     )
     {
-        App.Logger.WriteLine("Frontend::ShowMessageBox", message);
+        const string LOG_IDENT = "Frontend::ShowMessageBox";
+
+        App.Logger.WriteLine(LOG_IDENT, message);
         if (IsSilent)
         {
+            App.Logger.WriteLine(LOG_IDENT, "Not shown because Voidstrap runs quietly, using the answer " + MessageBoxResult.Cancel);
             return MessageBoxResult.Cancel;
         }
         Dispatcher? dispatcher = UiDispatcher;
@@ -77,17 +85,21 @@ internal static class Frontend
         {
             return MessageBoxResult.Cancel;
         }
-        return dispatcher.Invoke<MessageBoxResult>(() =>
+        MessageBoxResult answer = dispatcher.Invoke<MessageBoxResult>(() =>
         {
             FluentMessageBox fluentMessageBox = new(message, icon, primaryButtonText, secondaryButtonText, closeButtonText);
             fluentMessageBox.ShowOwnedDialog();
             return fluentMessageBox.Result;
         });
+        App.Logger.WriteLine(LOG_IDENT, "Answered " + answer);
+        return answer;
     }
 
     public static bool ShowTimedConfirmation(string messageFormat, int seconds)
     {
-        App.Logger.WriteLine("Frontend::ShowTimedConfirmation", messageFormat);
+        const string LOG_IDENT = "Frontend::ShowTimedConfirmation";
+
+        App.Logger.WriteLine(LOG_IDENT, messageFormat);
         if (IsSilent || UiDispatcher is not { } dispatcher)
         {
             return false;
@@ -97,6 +109,7 @@ internal static class Frontend
             FluentMessageBox dialog = new(string.Format(messageFormat, seconds), MessageBoxImage.Question, MessageBoxButton.YesNo);
             dialog.DeclineAfter(messageFormat, seconds);
             dialog.ShowOwnedDialog();
+            App.Logger.WriteLine(LOG_IDENT, "Answered " + dialog.Result);
             return dialog.Result == MessageBoxResult.Yes;
         });
     }

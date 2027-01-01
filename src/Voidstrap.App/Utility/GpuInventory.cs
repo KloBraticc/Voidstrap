@@ -240,10 +240,9 @@ public static class GpuInventory
                     ? "No graphics adapters detected"
                     : "Detected "
                         + found.Count
-                        + " adapter(s): "
-                        + string.Join(" | ", found.Select(adapter => adapter.ToString()))
-                        + " -> NVIDIA present: "
-                        + found.Any(adapter => adapter.IsNvidia)
+                        + " graphics adapter(s): "
+                        + string.Join(", ", found.Select(adapter => adapter.ToString()))
+                        + (found.Any(adapter => adapter.IsNvidia) ? ", NVIDIA card found" : ", no NVIDIA card")
             );
         }
         catch { }

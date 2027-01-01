@@ -2314,7 +2314,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             Voidstrap.Integrations.PrivateServersStatus status = await Task.Run(() =>
                 Voidstrap.Integrations.PrivateServerStore.RefreshAsync(_lifetimeCts.SafeToken())
             );
-            App.Logger.WriteLine(LOG_IDENT, "The private servers page is ready: " + status);
+            App.Logger.WriteLine(LOG_IDENT, "The private servers page finished loading, status " + status);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)

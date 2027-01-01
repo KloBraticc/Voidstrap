@@ -886,7 +886,7 @@ public partial class App : Application
                 + (int)(_mainEnteredUtc - started).TotalMilliseconds
                 + " ms, app styles "
                 + (int)(_appBuiltUtc - _mainEnteredUtc).TotalMilliseconds
-                + " ms, installed copy check "
+                + " ms, installed copy check and its prompts "
                 + (int)_upgradeCheckTime.TotalMilliseconds
                 + " ms, first window idle "
                 + (int)(DateTime.UtcNow - started).TotalMilliseconds
@@ -1017,7 +1017,7 @@ public partial class App : Application
             Voidstrap.Utility.LinuxStartup.BeginRendererProbe();
             if (Voidstrap.Utility.LinuxStartup.SafeMode)
                 Logger.WriteLine(
-                    "App::OnStartup",
+                    "App::StartAsync",
                     "Safe mode is on after an unstable launch, subpixel text, the shared GPU device and hidden window reveal are off"
                 );
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnLinuxWindowLoaded));
@@ -1142,7 +1142,7 @@ public partial class App : Application
         LinuxUiPerformance.Mark("Logger ready");
         if (!cli && !Logger.Initialized && !Logger.NoWriteMode)
         {
-            Logger.WriteLine("App::OnStartup", "Possible duplicate launch detected, terminating.");
+            Logger.WriteLine("App::StartAsync", "Possible duplicate launch detected, terminating.");
             Terminate();
             return;
         }
@@ -1270,7 +1270,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                Logger.WriteException("App::OnStartup::Upgrade", ex);
+                Logger.WriteException("App::StartAsync", "The installed copy could not be upgraded", ex);
             }
             _upgradeCheckTime = Stopwatch.GetElapsedTime(upgradeStarted);
             LinuxUiPerformance.Duration("Installed copy upgrade", upgradeStarted);
@@ -2523,7 +2523,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            Logger.WriteException("App::OnStartup::" + component, ex);
+            Logger.WriteException("App::TryStartup", component + " could not start", ex);
         }
         finally
         {

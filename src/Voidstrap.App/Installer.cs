@@ -1210,7 +1210,7 @@ internal sealed class Installer
         if (removed > 0)
             App.Logger.WriteLine(
                 "Installer::CleanupStaleBundleExtractions",
-                "Removed " + removed + " stale extraction folders from the temp directory"
+                "Removed " + removed + " stale extraction folder(s) from the temp directory"
             );
     }
 

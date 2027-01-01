@@ -141,11 +141,11 @@ public static class Deployment
             && Stopwatch.GetElapsedTime(cached.FetchedAt) < ClientVersionLifetime
         )
         {
-            App.Logger.WriteLine("Deployment::GetInfo", "Using cached deploy info for channel " + channel);
+            App.Logger.WriteLine("Deployment::GetInfo", $"Using the cached {binaryType} version for channel {channel}");
             resolvedChannel?.Invoke(channel);
             return cached.Version;
         }
-        App.Logger.WriteLine("Deployment::GetInfo", "Fetching deploy info for channel " + channel);
+        App.Logger.WriteLine("Deployment::GetInfo", $"Fetching the latest {binaryType} version for channel {channel}");
         try
         {
             ClientVersion clientVersion = await FetchVersionAsync(channel, binaryType, cancellationToken);
@@ -167,7 +167,7 @@ public static class Deployment
         }
         catch (HttpRequestException ex) when (!isDefault && fallbackToProduction && BadChannelCodes.Contains(ex.StatusCode))
         {
-            App.Logger.WriteWarning("Deployment::GetInfo", $"Channel {channel} failed ({ex.StatusCode}).");
+            App.Logger.WriteWarning("Deployment::GetInfo", $"Channel {channel} has no {binaryType} version, Roblox answered {ex.StatusCode}");
             if (cycleChannels != null)
             {
                 foreach (string next in cycleChannels.Distinct<string>(StringComparer.OrdinalIgnoreCase))
