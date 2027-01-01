@@ -810,9 +810,13 @@ namespace Voidstrap.Integrations.Overlays
         private const uint SWP_SHOWWINDOW = 0x0040;
         private const int ExtendedStyle = -20;
         private const int PassiveStyle = 0x20 | 0x80 | 0x08000000;
+        private const int SystemBackdropType = 38;
+        private const int SystemBackdropNone = 1;
+        private static readonly TimeSpan BackdropCheckDelay = TimeSpan.FromMilliseconds(700);
         private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
 
         private static bool _heldBack;
+        private static bool _backdropLogged;
 
         private readonly Window _window;
         private readonly bool _hideWhenUnfocused;
@@ -829,6 +833,7 @@ namespace Voidstrap.Integrations.Overlays
         private bool _suspended;
         private RobloxWindowRect _pendingRect;
         private int _applyPending;
+        private bool _backdropCheckPending;
 
         public RobloxOverlayAnchor(
             Window window,
@@ -1060,6 +1065,35 @@ namespace Voidstrap.Integrations.Overlays
             DpiScale dpi = VisualTreeHelper.GetDpi(_window);
             (int left, int top, int width, int height) = Measure(rect, dpi.DpiScaleX, dpi.DpiScaleY);
             SetWindowPos(_hwnd, HWND_TOPMOST, left, top, width, height, SWP_NOACTIVATE | flags);
+            RemoveBackdrop();
+            if (!_backdropCheckPending)
+                _ = RemoveLateBackdropAsync();
+        }
+
+        private async Task RemoveLateBackdropAsync()
+        {
+            _backdropCheckPending = true;
+            await Task.Delay(BackdropCheckDelay);
+            _backdropCheckPending = false;
+            if (!_disposed)
+                RemoveBackdrop();
+        }
+
+        private void RemoveBackdrop()
+        {
+            const string LOG_IDENT = "RobloxOverlayAnchor::RemoveBackdrop";
+
+            if (DwmGetWindowAttribute(_hwnd, SystemBackdropType, out int backdrop, sizeof(int)) != 0 || backdrop <= SystemBackdropNone)
+                return;
+            int none = SystemBackdropNone;
+            int result = DwmSetWindowAttribute(_hwnd, SystemBackdropType, ref none, sizeof(int));
+            if (_backdropLogged)
+                return;
+            _backdropLogged = true;
+            App.Logger.WriteWarning(
+                LOG_IDENT,
+                $"Windows drew backdrop {backdrop} behind {_window.GetType().Name}, a program that styles all windows can cause this, removal result 0x{result:X8}"
+            );
         }
 
         private (int Left, int Top, int Width, int Height) Measure(RobloxWindowRect rect, double scaleX, double scaleY)
@@ -1511,5 +1545,11 @@ namespace Voidstrap.Integrations.Overlays
 
         [LibraryImport("user32.dll", EntryPoint = "SetWindowLongW")]
         private static partial int SetWindowLong(IntPtr hwnd, int index, int value);
+
+        [LibraryImport("dwmapi.dll")]
+        private static partial int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out int value, int size);
+
+        [LibraryImport("dwmapi.dll")]
+        private static partial int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
     }
 }
