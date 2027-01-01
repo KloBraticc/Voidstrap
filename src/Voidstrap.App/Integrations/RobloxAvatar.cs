@@ -124,6 +124,10 @@ internal static partial class RobloxAvatar
 
     private static readonly TimeSpan AssetCacheLifetime = TimeSpan.FromDays(7);
 
+    private const long SavedAssetsLimit = 500L * 1024 * 1024;
+
+    private static readonly TimeSpan SavedAssetsKeptAfterUse = TimeSpan.FromDays(1);
+
     private static readonly TimeSpan SceneLifetime = TimeSpan.FromMinutes(5);
 
     private static readonly ConcurrentDictionary<long, byte[]> AssetCache = new();
@@ -623,6 +627,40 @@ internal static partial class RobloxAvatar
 
     private static string AssetPath(string name) => Path.Combine(Paths.Cache, "AvatarAssets", name + ".bin");
 
+    public static void TrimSavedAssets()
+    {
+        const string LOG_IDENT = "RobloxAvatar::TrimSavedAssets";
+        DirectoryInfo folder = new(Path.Combine(Paths.Cache, "AvatarAssets"));
+        if (!folder.Exists)
+            return;
+        DateTime keptSince = DateTime.UtcNow - SavedAssetsKeptAfterUse;
+        long total = 0;
+        long freed = 0;
+        int removed = 0;
+        foreach ((FileInfo file, DateTime used) in folder.EnumerateFiles("*.bin").Select(static file => (file, LastUse(file))).OrderByDescending(static entry => entry.Item2))
+        {
+            long size = RobloxInstallCompression.SizeOnDisk(file);
+            total += size;
+            if (total <= SavedAssetsLimit || used > keptSince)
+                continue;
+            try
+            {
+                file.Delete();
+                removed++;
+                freed += size;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger?.WriteWarning(LOG_IDENT, file.Name + " could not be removed: " + ex.Message);
+            }
+        }
+        if (removed > 0)
+            App.Logger?.WriteLine(LOG_IDENT, $"Removed {removed} avatar files that were not used for the longest time, {freed / 1048576.0:0.0} MB");
+    }
+
+    private static DateTime LastUse(FileInfo file) =>
+        file.LastAccessTimeUtc > file.LastWriteTimeUtc ? file.LastAccessTimeUtc : file.LastWriteTimeUtc;
+
     public static async Task<byte[]?> DownloadAssetAsync(long id, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxAvatar::DownloadAssetAsync";
@@ -644,7 +682,7 @@ internal static partial class RobloxAvatar
                 return stored;
             }
         }
-        catch (IOException ex)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             App.Logger?.WriteWarning(LOG_IDENT, "The saved copy of asset " + number + " could not be read: " + ex.Message);
         }

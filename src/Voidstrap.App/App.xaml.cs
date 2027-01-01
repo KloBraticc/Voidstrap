@@ -2495,6 +2495,7 @@ public partial class App : Application
             Installer.CleanupOldHelpers();
             RobloxCacheCleaner.RemoveLeftovers();
             await CacheCompression.RunAsync(TimeSpan.Zero, cancellationToken).ConfigureAwait(false);
+            Voidstrap.Integrations.RobloxAvatar.TrimSavedAssets();
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
         catch (Exception ex)
