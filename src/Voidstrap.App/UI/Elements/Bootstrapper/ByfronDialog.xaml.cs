@@ -137,7 +137,7 @@ public partial class ByfronDialog : Window, IBootstrapperDialog
         InitializeComponent();
         Voidstrap.UI.WindowSystemMenu.Disable(this);
         _mainWindow = System.Windows.Application.Current.Windows.OfType<MainWindow>().FirstOrDefault();
-        if (App.Settings.Prop.BackgroundWindow)
+        if (Voidstrap.UI.Elements.Bootstrapper.Base.BootstrapperPreview.HidesSettings)
         {
             _mainWindow?.Hide();
         }
@@ -149,7 +149,7 @@ public partial class ByfronDialog : Window, IBootstrapperDialog
     {
         base.Closed -= OnClosed;
         _mainWindow = System.Windows.Application.Current.Windows.OfType<MainWindow>().FirstOrDefault();
-        if (App.Settings.Prop.BackgroundWindow)
+        if (Voidstrap.UI.Elements.Bootstrapper.Base.BootstrapperPreview.HidesSettings)
         {
             _mainWindow?.Show();
         }

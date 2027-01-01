@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
+using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -162,11 +163,25 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
     public FluentDialog(bool aero)
     {
         InitializeComponent();
+        if (Voidstrap.Utility.Platform.IsWindows)
+            Surface.MouseLeftButtonDown += OnSurfaceMouseLeftButtonDown;
+        else
+            Surface.Children.Insert(
+                Surface.Children.IndexOf(GlassTint) + 1,
+                new Wpf.Ui.Controls.TitleBar
+                {
+                    VerticalAlignment = VerticalAlignment.Top,
+                    CanMaximize = false,
+                    ShowClose = false,
+                    ShowMaximize = false,
+                    ShowMinimize = false,
+                }
+            );
         _viewModel = new FluentDialogViewModel(this, aero);
         base.DataContext = _viewModel;
         ApplyScale();
         _mainWindow = System.Windows.Application.Current.Windows.OfType<MainWindow>().FirstOrDefault();
-        if (App.Settings.Prop.BackgroundWindow)
+        if (BootstrapperPreview.HidesSettings)
         {
             _mainWindow?.Hide();
         }
@@ -189,9 +204,13 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
                 }
                 Voidstrap.UI.WindowBackdrop.SetOverride(this, Voidstrap.Models.BackdropType.Aero, forceOpaque: false);
             }
-            base.LocationChanged += OnLocationChanged;
-            base.SizeChanged += OnSizeChanged;
-            base.Loaded += OnLoaded;
+            if (!Voidstrap.Utility.Platform.IsWindows)
+            {
+                GlassTint.Visibility = Visibility.Visible;
+                base.LocationChanged += OnLocationChanged;
+                base.SizeChanged += OnSizeChanged;
+                base.Loaded += OnLoaded;
+            }
         }
         else
         {
@@ -212,6 +231,12 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
         BackgroundEvents.BackgroundChanged += OnBackgroundEventsChanged;
         base.Closed += OnFluentDialogClosed;
         Voidstrap.UI.WindowSystemMenu.Disable(this);
+    }
+
+    private void OnSurfaceMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState == MouseButtonState.Pressed)
+            DragMove();
     }
 
     private void OnDetailVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -277,13 +302,14 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
         BackgroundEvents.BackgroundChanged -= OnBackgroundEventsChanged;
         base.Closed -= OnFluentDialogClosed;
         DetailText.IsVisibleChanged -= OnDetailVisibleChanged;
+        Surface.MouseLeftButtonDown -= OnSurfaceMouseLeftButtonDown;
         base.LocationChanged -= OnLocationChanged;
         base.SizeChanged -= OnSizeChanged;
         base.Loaded -= OnLoaded;
         Voidstrap.UI.WindowBackdrop.ClearOverride(this);
         BackgroundManager.Cancel(BackgroundImage);
         _mainWindow = System.Windows.Application.Current.Windows.OfType<MainWindow>().FirstOrDefault();
-        if (App.Settings.Prop.BackgroundWindow)
+        if (BootstrapperPreview.HidesSettings)
         {
             _mainWindow?.Show();
         }
@@ -341,7 +367,7 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
 
     private void UiWindow_Closing(object sender, CancelEventArgs e)
     {
-        if (!_isClosing)
+        if (!_isClosing && !BootstrapperPreview.IsActive)
         {
             try { CancelCallback?.Invoke(); } catch { }
             Bootstrapper?.Cancel();

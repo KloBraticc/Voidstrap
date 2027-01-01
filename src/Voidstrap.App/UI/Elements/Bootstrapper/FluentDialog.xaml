@@ -2,14 +2,13 @@
   <Window.TaskbarItemInfo>
     <TaskbarItemInfo ProgressState="{Binding TaskbarProgressState}" ProgressValue="{Binding TaskbarProgressValue}" />
   </Window.TaskbarItemInfo>
-  <Grid>
+  <Grid Name="Surface" Background="Transparent">
     <Image Name="BackgroundImage" Stretch="Fill" OpacityMask="#FF000000" Panel.ZIndex="-1" />
-    <Rectangle Name="GlassTint" Margin="-320,-320,-320,-320" Fill="{Binding BackgroundColourBrush, Mode=OneWay}">
+    <Rectangle Name="GlassTint" Visibility="Collapsed" Margin="-320,-320,-320,-320" Fill="{Binding BackgroundColourBrush, Mode=OneWay}">
       <UIElement.RenderTransform>
         <TranslateTransform x:Name="GlassTintTransform" />
       </UIElement.RenderTransform>
     </Rectangle>
-    <ui:TitleBar VerticalAlignment="Top" CanMaximize="False" ShowClose="False" ShowMaximize="False" ShowMinimize="False" />
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
       <StackPanel.LayoutTransform>
         <ScaleTransform x:Name="ContentScale" ScaleX="1" ScaleY="1" />

@@ -22,6 +22,7 @@ using Voidstrap.Models;
 using Voidstrap.Resources;
 using Voidstrap.UI;
 using Voidstrap.UI.Elements.Bootstrapper;
+using Voidstrap.UI.Elements.Bootstrapper.Base;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.Elements.Editor;
 using Voidstrap.UI.Elements.Settings;
@@ -1613,29 +1614,17 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         );
     }
 
-    private void PreviewBootstrapper()
-    {
-        IBootstrapperDialog bootstrapperDialog = App.Settings.Prop.BootstrapperStyle.GetNew();
-        bootstrapperDialog.Message = (
-            (App.Settings.Prop.BootstrapperStyle == BootstrapperStyle.ByfronDialog)
-                ? Strings.Bootstrapper_StylePreview_ImageCancel
-                : Strings.Bootstrapper_StylePreview_TextCancel
-        );
-        bootstrapperDialog.CancelEnabled = true;
-        AudioPlayerHelper.PlayStartupAudio();
-        if (bootstrapperDialog is Window window)
+    private static void PreviewBootstrapper() =>
+        BootstrapperPreview.Show(static () =>
         {
-            window.Closed += OnPreviewBootstrapperClosed;
-        }
-        bootstrapperDialog.ShowBootstrapper();
-    }
-
-    private static void OnPreviewBootstrapperClosed(object? sender, EventArgs e)
-    {
-        if (sender is Window window)
-            window.Closed -= OnPreviewBootstrapperClosed;
-        AudioPlayerHelper.StopAudio();
-    }
+            IBootstrapperDialog dialog = App.Settings.Prop.BootstrapperStyle.GetNew();
+            dialog.Message =
+                App.Settings.Prop.BootstrapperStyle == BootstrapperStyle.ByfronDialog
+                    ? Strings.Bootstrapper_StylePreview_ImageCancel
+                    : Strings.Bootstrapper_StylePreview_TextCancel;
+            dialog.CancelEnabled = true;
+            return dialog;
+        });
 
     private static string CustomIconFilter =>
         Strings.Menu_IconFiles + (Voidstrap.Utility.Platform.IsMacOS ? "|*.icns;" : "|") + Voidstrap.Utility.AnimatedIcon.FileFilterPatterns;

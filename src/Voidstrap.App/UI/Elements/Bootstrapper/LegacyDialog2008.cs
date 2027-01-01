@@ -85,7 +85,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             _mainWindow = System.Windows.Application.Current.Windows
                 .OfType<Voidstrap.UI.Elements.Settings.MainWindow>()
                 .FirstOrDefault();
-            if (App.Settings.Prop.BackgroundWindow)
+            if (Voidstrap.UI.Elements.Bootstrapper.Base.BootstrapperPreview.HidesSettings)
                 _mainWindow?.Show();
             Voidstrap.UI.Elements.Bootstrapper.AudioPlayerHelper.StopAudio();
         }

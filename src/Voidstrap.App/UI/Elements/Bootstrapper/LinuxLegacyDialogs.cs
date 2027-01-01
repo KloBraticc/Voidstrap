@@ -220,7 +220,7 @@ public abstract class LinuxBootstrapperDialogBase : System.Windows.Window, IBoot
         Icon = Voidstrap.Extensions.IconEx.GetBootstrapperWindowIcon();
 
         _mainWindow = System.Windows.Application.Current?.Windows.OfType<MainWindow>().FirstOrDefault();
-        if (App.Settings.Prop.BackgroundWindow)
+        if (Voidstrap.UI.Elements.Bootstrapper.Base.BootstrapperPreview.HidesSettings)
             _mainWindow?.Hide();
 
         AudioPlayerHelper.PlayStartupAudio();
@@ -278,7 +278,7 @@ public abstract class LinuxBootstrapperDialogBase : System.Windows.Window, IBoot
         Progress?.Detach();
 
         _mainWindow = System.Windows.Application.Current?.Windows.OfType<MainWindow>().FirstOrDefault();
-        if (App.Settings.Prop.BackgroundWindow)
+        if (Voidstrap.UI.Elements.Bootstrapper.Base.BootstrapperPreview.HidesSettings)
             _mainWindow?.Show();
 
         AudioPlayerHelper.StopAudio();
