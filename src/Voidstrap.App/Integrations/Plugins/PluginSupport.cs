@@ -109,7 +109,7 @@ internal static class PluginConsent
     {
         if (PluginNative.RefusalReason(manifest) is not { } refusal)
             return false;
-        App.Logger.WriteLine("VoidstrapMods", manifest.Name + ": refused: " + refusal);
+        App.Logger.WriteWarning("VoidstrapMods", manifest.Name + ": refused: " + refusal);
         PluginHost.Problem(manifest.Name, refusal);
         return true;
     }
@@ -498,7 +498,7 @@ internal static class PluginOptions
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            App.Logger.WriteLine("VoidstrapMods", manifest.Name + ": the saved settings could not be read: " + ex.Message);
+            App.Logger.WriteWarning("VoidstrapMods", manifest.Name + ": the saved settings could not be read: " + ex.Message);
         }
         return merged;
     }
@@ -707,7 +707,7 @@ internal sealed class PluginStore
         }
         catch (JsonException ex)
         {
-            App.Logger.WriteLine("VoidstrapMods", "The saved data in " + Path.GetFileName(_path) + " is damaged and starts empty: " + ex.Message);
+            App.Logger.WriteWarning("VoidstrapMods", "The saved data in " + Path.GetFileName(_path) + " is damaged and starts empty: " + ex.Message);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -1020,7 +1020,7 @@ public static class PluginModPages
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, entry.Plugin + ": the menu icon could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, entry.Plugin + ": the menu icon could not be loaded: " + ex.Message);
             return new Wpf.Ui.Controls.SymbolIcon { Symbol = Wpf.Ui.Common.SymbolRegular.PuzzlePiece24, FontSize = 16 };
         }
         return new Wpf.Ui.Controls.SymbolIcon

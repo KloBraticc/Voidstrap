@@ -98,7 +98,7 @@ public abstract class CommonAppData
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "CommonAppData::TryMigrateInstallDirectory",
                 "Could not move the existing install, it will be downloaded again: " + ex.Message
             );

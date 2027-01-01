@@ -121,7 +121,7 @@ internal static class LinuxGameOverlay
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LinuxGameOverlay", "The in game overlay could not be prepared: " + ex.Message);
+                App.Logger.WriteWarning("LinuxGameOverlay", "The in game overlay could not be prepared: " + ex.Message);
                 return null;
             }
         }
@@ -334,7 +334,7 @@ internal static class LinuxGameOverlay
         catch (Exception ex)
         {
             _composedView = null;
-            App.Logger.WriteLine("LinuxGameOverlay", "The in game overlay frame could not be drawn: " + ex.Message);
+            App.Logger.WriteWarning("LinuxGameOverlay", "The in game overlay frame could not be drawn: " + ex.Message);
         }
         finally
         {

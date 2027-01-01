@@ -57,7 +57,7 @@ internal static class LinuxFlatpakScope
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The Flatpak scope could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The Flatpak scope could not be checked: " + ex.Message);
         }
     }
 
@@ -143,7 +143,7 @@ internal static class LinuxFlatpakScope
             }
             else
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LogIdent,
                     $"The app that opened Voidstrap (pid {root}) shares the Voidstrap scope and could not be moved out: "
                         + (result?.StandardError.Trim() ?? "busctl is unavailable")

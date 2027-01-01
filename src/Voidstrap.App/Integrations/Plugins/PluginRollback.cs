@@ -127,7 +127,7 @@ internal static class PluginRollback
             }
             catch (Exception ex) when (ex is JsonException or InvalidOperationException or ArgumentException or IOException)
             {
-                App.Logger.WriteLine(LOG_IDENT, mod + ": could not restore " + entry.Key + ": " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, mod + ": could not restore " + entry.Key + ": " + ex.Message);
             }
         }
         App.Settings.SaveDeferred();

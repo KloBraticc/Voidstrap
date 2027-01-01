@@ -138,7 +138,7 @@ public static class RoReviewCommunityFeed
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
         finally
         {
@@ -218,7 +218,7 @@ public static class RoReviewCommunityFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
         finally
         {
@@ -308,7 +308,7 @@ public static class RoReviewCommunityFeed
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
         return result;
     }
@@ -340,7 +340,7 @@ public static class RoReviewCommunityFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -379,7 +379,7 @@ public static class RoReviewCommunityFeed
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -419,7 +419,7 @@ public static class RoReviewCommunityFeed
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -465,7 +465,7 @@ public static class RoReviewCommunityFeed
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
         finally
         {
@@ -503,7 +503,7 @@ public static class RoReviewCommunityFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
         _cache ??= new FeedCache();
         _cache.Reviews ??= new();
@@ -528,7 +528,7 @@ public static class RoReviewCommunityFeed
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 }

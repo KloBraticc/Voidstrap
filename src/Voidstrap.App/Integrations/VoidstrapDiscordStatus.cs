@@ -104,7 +104,7 @@ internal static class VoidstrapDiscordStatus
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The account picture could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The account picture could not be loaded: " + ex.Message);
         }
     }
 
@@ -233,7 +233,7 @@ internal static class VoidstrapDiscordStatus
 
     private static void Client_OnError(object sender, ErrorMessage e)
     {
-        App.Logger.WriteLine(LogIdent, "DiscordRPC Error: " + e.Message);
+        App.Logger.WriteWarning(LogIdent, "DiscordRPC Error: " + e.Message);
     }
 
     private static void Client_OnPresenceUpdate(object sender, PresenceMessage e)
@@ -430,7 +430,7 @@ internal static class VoidstrapDiscordStatus
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "SetPresence failed: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "SetPresence failed: " + ex.Message);
         }
     }
 

@@ -593,7 +593,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("CursorSettingsViewModel", "Could not open the cursor sets folder: " + ex.Message);
+            App.Logger.WriteWarning("CursorSettingsViewModel", "Could not open the cursor sets folder: " + ex.Message);
         }
     }
 

@@ -151,13 +151,13 @@ public static class LinuxRuntimeChoice
                 Voidstrap.Platform.OperationResult<string>[] results = await Task.WhenAll(work);
                 var failures = results.Where(result => !result.Succeeded).ToArray();
                 foreach (var failure in failures)
-                    App.Logger?.WriteLine(LOG_IDENT, failure.Failure?.Message ?? "Rosemary preparation failed");
+                    App.Logger?.WriteWarning(LOG_IDENT, failure.Failure?.Message ?? "Rosemary preparation failed");
                 if (failures.Length == 0)
                     App.Logger?.WriteLine(LOG_IDENT, "Rosemary is ready in the background after " + clock.ElapsedMilliseconds + " ms");
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     LOG_IDENT,
                     "The background Rosemary update did not finish: " + ex.Message
                 );

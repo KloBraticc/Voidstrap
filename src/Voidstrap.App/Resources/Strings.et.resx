@@ -5014,26 +5014,11 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Otsige oma installimisi</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Installi kaust</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Selle üksikasjade nägemiseks valige vasakult installimine.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Lisad</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, avatud laiendustes</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, avatud laiendustes</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio pistikprogramm, avage jaotises Laiendused</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Muutke installi asukohta</value>
@@ -6455,6 +6440,24 @@ Viga: {0}</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Käivitab Robloxit Linuxis Mocktaili kaudu.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Installi uuesti</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Robloxi klient elamuste mängimiseks</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Loo ja muuda elamusi</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Probleeme ei leitud</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Leitud probleeme: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Installi üks kord uuesti, et lülitada sisse täielik failikontroll</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

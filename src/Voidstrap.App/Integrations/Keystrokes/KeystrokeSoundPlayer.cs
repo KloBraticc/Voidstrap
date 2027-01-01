@@ -34,7 +34,7 @@ internal static class KeystrokeSoundPlayer
             {
                 output.Dispose();
                 _retryAt = Environment.TickCount64 + RetryMilliseconds;
-                App.Logger.WriteLine(LOG_IDENT, "The audio device could not be opened: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The audio device could not be opened: " + ex.Message);
             }
         }
     }
@@ -56,7 +56,7 @@ internal static class KeystrokeSoundPlayer
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The sound could not be played: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The sound could not be played: " + ex.Message);
                 Close();
             }
         }
@@ -72,7 +72,7 @@ internal static class KeystrokeSoundPlayer
                 return;
             if (e.Exception != null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The audio device stopped: " + e.Exception.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The audio device stopped: " + e.Exception.Message);
                 Close();
             }
             else if (_mixer?.MixerInputs.Any() == true)

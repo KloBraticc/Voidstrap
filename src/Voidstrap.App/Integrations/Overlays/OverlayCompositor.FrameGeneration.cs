@@ -149,7 +149,7 @@ namespace Voidstrap.Integrations.Overlays
             _deviceLost |= _device!.DeviceRemovedReason.Failure;
             _frameGenRetryAt = Environment.TickCount64 + (RetryMs << _frameGenFailures++);
             ReleaseFrameGen();
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 _frameGenFailures < MostFailures
                     ? "Frame Generation tries again in a moment, Roblox shows its own frames until then"

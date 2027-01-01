@@ -112,7 +112,7 @@ namespace Voidstrap.Integrations
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Failed to set the Roblox icon: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Failed to set the Roblox icon: " + ex.Message);
             }
 
             App.Logger.WriteLine(LOG_IDENT, $"Setting Roblox title to '{_currentDesiredTitle}'");
@@ -226,7 +226,7 @@ namespace Voidstrap.Integrations
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("WindowManipulation::SetWindowTitleHook", "Error: " + ex.Message);
+                App.Logger.WriteWarning("WindowManipulation::SetWindowTitleHook", "The Roblox window title could not be restored: " + ex.Message);
             }
         }
 
@@ -313,7 +313,7 @@ namespace Voidstrap.Integrations
                         }
                         else
                         {
-                            App.Logger.WriteLine(LOG_IDENT, "SetWindowCompositionAttribute failed for Aero blur");
+                            App.Logger.WriteWarning(LOG_IDENT, "SetWindowCompositionAttribute failed for Aero blur");
                         }
                     }
                     finally
@@ -351,7 +351,7 @@ namespace Voidstrap.Integrations
                 }
                 else
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"DwmSetWindowAttribute returned 0x{hr:X8}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"DwmSetWindowAttribute returned 0x{hr:X8}");
                 }
             }
             catch (Exception ex)
@@ -539,7 +539,7 @@ namespace Voidstrap.Integrations
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Failed to load the custom icon: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Failed to load the custom icon: " + ex.Message);
             }
 
             try
@@ -554,7 +554,7 @@ namespace Voidstrap.Integrations
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "Failed to load the Voidstrap icon: " + ex.Message);
+                        App.Logger.WriteWarning(LOG_IDENT, "Failed to load the Voidstrap icon: " + ex.Message);
                     }
                 }
 
@@ -660,7 +660,7 @@ namespace Voidstrap.Integrations
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Failed to set the game icon: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Failed to set the game icon: " + ex.Message);
 
                 try
                 {
@@ -668,7 +668,7 @@ namespace Voidstrap.Integrations
                 }
                 catch (Exception fallbackEx)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Failed to restore the base icon: " + fallbackEx.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Failed to restore the base icon: " + fallbackEx.Message);
                 }
             }
         }
@@ -710,7 +710,7 @@ namespace Voidstrap.Integrations
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("WindowManipulation::ApplyIconBytes", "The custom icon could not be decoded: " + ex.Message);
+                App.Logger.WriteWarning("WindowManipulation::ApplyIconBytes", "The custom icon could not be decoded: " + ex.Message);
                 return false;
             }
         }
@@ -798,7 +798,7 @@ namespace Voidstrap.Integrations
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("WindowManipulation::Dispose", "Failed to restore the Roblox icon: " + ex.Message);
+                App.Logger.WriteWarning("WindowManipulation::Dispose", "Failed to restore the Roblox icon: " + ex.Message);
             }
 
             if (_activityWatcher != null)

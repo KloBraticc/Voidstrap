@@ -80,7 +80,7 @@ public sealed class RecordingRow(Recording recording, CancellationToken token) :
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A recording could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "A recording could not be read: " + ex.Message);
         }
     }
 

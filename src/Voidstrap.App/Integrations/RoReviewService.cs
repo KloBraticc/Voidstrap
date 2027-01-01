@@ -130,7 +130,7 @@ public static partial class RoReviewService
         long current = Interlocked.Read(ref untilTicks);
         if (until > current)
             Interlocked.Exchange(ref untilTicks, until);
-        App.Logger.WriteLine(LOG_IDENT, "Rate limited, cooling down for " + (int)wait.TotalSeconds + " seconds");
+        App.Logger.WriteWarning(LOG_IDENT, "Rate limited, cooling down for " + (int)wait.TotalSeconds + " seconds");
         return true;
     }
 
@@ -344,7 +344,7 @@ public static partial class RoReviewService
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not restore the saved sign in: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not restore the saved sign in: " + ex.Message);
             return null;
         }
         finally
@@ -443,7 +443,7 @@ public static partial class RoReviewService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException or JsonException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not read the saved sign in: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not read the saved sign in: " + ex.GetType().Name);
             return new();
         }
     }
@@ -485,7 +485,7 @@ public static partial class RoReviewService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException or PlatformNotSupportedException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not save the sign in: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not save the sign in: " + ex.GetType().Name);
         }
     }
 
@@ -534,11 +534,11 @@ public static partial class RoReviewService
             using HttpResponseMessage res = await RobloxClient.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeout.Token).ConfigureAwait(false);
             if (res.IsSuccessStatusCode)
                 return JsonDocument.Parse(await Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, timeout.Token).ConfigureAwait(false));
-            App.Logger.WriteLine(LOG_IDENT, "Roblox lookup returned " + (int)res.StatusCode);
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox lookup returned " + (int)res.StatusCode);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Roblox lookup failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox lookup failed: " + ex.Message);
         }
         return null;
     }
@@ -699,7 +699,7 @@ public static partial class RoReviewService
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Review fetch timed out for place " + placeId.ToString(CultureInfo.InvariantCulture));
+            App.Logger.WriteWarning(LOG_IDENT, "Review fetch timed out for place " + placeId.ToString(CultureInfo.InvariantCulture));
             return null;
         }
         catch (OperationCanceledException)
@@ -708,7 +708,7 @@ public static partial class RoReviewService
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Review fetch failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Review fetch failed: " + ex.Message);
             return null;
         }
     }
@@ -731,7 +731,7 @@ public static partial class RoReviewService
 
         if (session != null && res.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
         {
-            App.Logger.WriteLine(LOG_IDENT, "RoReview rejected the saved sign in, signing out");
+            App.Logger.WriteWarning(LOG_IDENT, "RoReview rejected the saved sign in, signing out");
             ClearSessionIfCurrent(session, true, true);
             return null;
         }
@@ -992,7 +992,7 @@ public static partial class RoReviewService
                 SessionSnapshot? session = await ValidateSessionAsync(CancellationToken.None, true).ConfigureAwait(false);
                 if (session == null || !IsMutationContextCurrent(context, session) || (userId > 0 && session.UserId != userId))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, method + " skipped because the RoReview session could not be confirmed");
+                    App.Logger.WriteWarning(LOG_IDENT, method + " skipped because the RoReview session could not be confirmed");
                     return RoReviewResult.Failed();
                 }
                 userId = session.UserId;
@@ -1017,7 +1017,7 @@ public static partial class RoReviewService
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, method + " failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, method + " failed: " + ex.Message);
             return RoReviewResult.Failed();
         }
         finally
@@ -1061,12 +1061,12 @@ public static partial class RoReviewService
 
         if (!IsMutationContextCurrent(expectedContext))
         {
-            App.Logger.WriteLine(LOG_IDENT, "Sign in skipped because the account changed");
+            App.Logger.WriteWarning(LOG_IDENT, "Sign in skipped because the account changed");
             return Task.FromResult(false);
         }
         if (Environment.TickCount64 < Interlocked.Read(ref _authUnavailableUntil))
         {
-            App.Logger.WriteLine(LOG_IDENT, "Sign in is paused after a recent failure");
+            App.Logger.WriteWarning(LOG_IDENT, "Sign in is paused after a recent failure");
             return Task.FromResult(false);
         }
 
@@ -1142,12 +1142,12 @@ public static partial class RoReviewService
         }
         catch (OperationCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, ct.IsCancellationRequested ? "Sign in was cancelled or ran out of time" : "Sign in timed out");
+            App.Logger.WriteWarning(LOG_IDENT, ct.IsCancellationRequested ? "Sign in was cancelled or ran out of time" : "Sign in timed out");
             return false;
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Sign in failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Sign in failed: " + ex.Message);
             return false;
         }
         finally
@@ -1182,7 +1182,7 @@ public static partial class RoReviewService
         RobloxAccount? account = await RobloxCookie.GetAccountAsync(cookie, ct).ConfigureAwait(false);
         if (account == null || account.UserId <= 0 || (context.UserId > 0 && account.UserId != context.UserId))
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not resolve the signed in Roblox account");
+            App.Logger.WriteWarning(LOG_IDENT, "Could not resolve the signed in Roblox account");
             return false;
         }
 
@@ -1193,7 +1193,7 @@ public static partial class RoReviewService
         bool authorized = await AuthorizeWithAccountAsync(challenge, account.UserId, ct).ConfigureAwait(false);
         if (!authorized && !allowBrowser)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Automatic sign in could not approve RoReview for this account");
+            App.Logger.WriteWarning(LOG_IDENT, "Automatic sign in could not approve RoReview for this account");
             return false;
         }
         if (!authorized)
@@ -1241,12 +1241,12 @@ public static partial class RoReviewService
             long userId = ReadNumber(sRoot, "user_id");
             if (string.IsNullOrWhiteSpace(token) || userId <= 0)
             {
-                App.Logger.WriteLine(LOG_IDENT, "RoReview approved the sign in without a session");
+                App.Logger.WriteWarning(LOG_IDENT, "RoReview approved the sign in without a session");
                 return false;
             }
             if (userId != account.UserId)
             {
-                App.Logger.WriteLine(LOG_IDENT, "RoReview was approved for a different Roblox account than the one signed in to Voidstrap");
+                App.Logger.WriteWarning(LOG_IDENT, "RoReview was approved for a different Roblox account than the one signed in to Voidstrap");
                 return false;
             }
 
@@ -1269,7 +1269,7 @@ public static partial class RoReviewService
             return true;
         }
 
-        App.Logger.WriteLine(LOG_IDENT, authorized ? "RoReview did not confirm the sign in in time" : "The RoReview approval was not completed in the browser in time");
+        App.Logger.WriteWarning(LOG_IDENT, authorized ? "RoReview did not confirm the sign in in time" : "The RoReview approval was not completed in the browser in time");
         return false;
     }
 
@@ -1284,7 +1284,7 @@ public static partial class RoReviewService
         {
             if ((int)res.StatusCode >= 500)
                 Interlocked.Exchange(ref _authUnavailableUntil, Environment.TickCount64 + AuthOutageCooldownMs);
-            App.Logger.WriteLine(LOG_IDENT, "Sign in challenge returned " + (int)res.StatusCode);
+            App.Logger.WriteWarning(LOG_IDENT, "Sign in challenge returned " + (int)res.StatusCode);
             return null;
         }
 
@@ -1300,7 +1300,7 @@ public static partial class RoReviewService
             || !string.Equals(authUri.Host, "authorize.roblox.com", StringComparison.OrdinalIgnoreCase)
         )
         {
-            App.Logger.WriteLine(LOG_IDENT, "Sign in challenge did not return a Roblox authorization link");
+            App.Logger.WriteWarning(LOG_IDENT, "Sign in challenge did not return a Roblox authorization link");
             return null;
         }
         return new OAuthChallenge(sessionId, authUri);
@@ -1320,7 +1320,7 @@ public static partial class RoReviewService
         string? redirectUri = query["redirect_uri"];
         if (string.IsNullOrWhiteSpace(clientId) || !IsApiUrl(redirectUri, out _))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The authorization link is missing its app details");
+            App.Logger.WriteWarning(LOG_IDENT, "The authorization link is missing its app details");
             return false;
         }
         string[] scopes = (query["scope"] ?? "openid profile").Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -1345,7 +1345,7 @@ public static partial class RoReviewService
         RobloxAuthedResult result = await RobloxAuthedClient.PostJsonAsync(RobloxAuthorizeUrl, JsonSerializer.Serialize(body), ct).ConfigureAwait(false);
         if (!result.Succeeded)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Roblox did not authorize RoReview automatically, status " + result.HttpStatus);
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox did not authorize RoReview automatically, status " + result.HttpStatus);
             return false;
         }
 
@@ -1360,7 +1360,7 @@ public static partial class RoReviewService
 
         if (!IsApiUrl(location, out Uri? callback) || callback == null)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Roblox returned no RoReview callback");
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox returned no RoReview callback");
             return false;
         }
         if (string.IsNullOrEmpty(HttpUtility.ParseQueryString(callback.Query)["state"]))

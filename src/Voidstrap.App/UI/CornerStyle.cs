@@ -106,7 +106,7 @@ internal static class CornerStyle
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("CornerStyle::ApplyWindowCorners", "Could not update the corners of " + window.Title + ": " + ex.Message);
+                App.Logger?.WriteWarning("CornerStyle::ApplyWindowCorners", "Could not update the corners of " + window.Title + ": " + ex.Message);
             }
         }
     }

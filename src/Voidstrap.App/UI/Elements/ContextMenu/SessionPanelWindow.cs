@@ -461,7 +461,7 @@ public sealed partial class SessionPanelWindow : Window
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger.WriteLine("SessionPanelWindow", "The panel could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("SessionPanelWindow", "The panel could not be shown: " + ex.Message);
         }
     }
 
@@ -490,7 +490,7 @@ public sealed partial class SessionPanelWindow : Window
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger.WriteLine("SessionPanelWindow", "The panel could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning("SessionPanelWindow", "The panel could not be prepared: " + ex.Message);
         }
     }
 
@@ -759,7 +759,7 @@ public sealed partial class SessionPanelWindow : Window
         catch (InvalidOperationException ex)
         {
             StopEntrance();
-            App.Logger.WriteLine("SessionPanelWindow", "The panel could not be placed: " + ex.Message);
+            App.Logger.WriteWarning("SessionPanelWindow", "The panel could not be placed: " + ex.Message);
         }
     }
 
@@ -1092,7 +1092,7 @@ public sealed partial class SessionPanelWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionPanelWindow", "The panel layout could not be saved: " + ex.Message);
+            App.Logger.WriteWarning("SessionPanelWindow", "The panel layout could not be saved: " + ex.Message);
         }
     }
 

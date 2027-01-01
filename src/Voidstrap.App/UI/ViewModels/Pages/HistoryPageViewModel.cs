@@ -204,7 +204,7 @@ internal sealed class HistoryPageViewModel : NotifyPropertyChangedViewModel
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("HistoryPageViewModel::FetchForEntries", ex);
+                App.Logger.WriteException("HistoryPageViewModel::LoadAsync", ex);
             }
             ((DispatcherObject)Application.Current).Dispatcher.Invoke(
                 (Action)
@@ -330,7 +330,7 @@ internal sealed class HistoryPageViewModel : NotifyPropertyChangedViewModel
         {
             if (!File.Exists(_historyFilePath))
             {
-                App.Logger.WriteLine("HistoryPageViewModel::ReadFromFile", "File does not exist");
+                App.Logger.WriteLine("HistoryPageViewModel::ReadFromFile", "No games were played yet, there is no " + Path.GetFileName(_historyFilePath));
                 return new List<ActivityData>();
             }
             JsonSerializerOptions options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };

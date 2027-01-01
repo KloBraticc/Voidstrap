@@ -35,7 +35,7 @@ internal static class LinuxTitleBar
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxTitleBar::Apply", "Could not apply the Windows caption controls: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxTitleBar::Apply", "Could not apply the Windows caption controls: " + ex.Message);
         }
     }
 
@@ -52,7 +52,7 @@ internal static class LinuxTitleBar
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxTitleBar::OnTitleBarLoaded", "Could not apply the Windows caption controls: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxTitleBar::OnTitleBarLoaded", "Could not apply the Windows caption controls: " + ex.Message);
         }
     }
 
@@ -82,7 +82,7 @@ internal static class LinuxTitleBar
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxTitleBar::OnWindowActivated", "Could not follow the KWin button layout: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxTitleBar::OnWindowActivated", "Could not follow the KWin button layout: " + ex.Message);
         }
     }
 

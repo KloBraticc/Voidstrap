@@ -28,7 +28,7 @@ internal static partial class ClassicTopBarNative
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ClassicTopBar", "The overlay window style could not be set: " + ex.Message);
+            App.Logger?.WriteWarning("ClassicTopBar", "The overlay window style could not be set: " + ex.Message);
         }
     }
 }

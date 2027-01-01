@@ -144,7 +144,7 @@ public static class RobloxProfile
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Your profile background could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Your profile background could not be loaded: " + ex.Message);
             return string.Empty;
         }
     }
@@ -191,7 +191,7 @@ public static class RobloxProfile
                 .ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
+                App.Logger.WriteWarning(LOG_IDENT, $"{new Uri(url).Host} answered {(int)response.StatusCode} {response.StatusCode}");
                 return null;
             }
             return JsonDocument.Parse(
@@ -204,7 +204,7 @@ public static class RobloxProfile
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Part of your profile could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Part of your profile could not be loaded: " + ex.Message);
             return null;
         }
     }

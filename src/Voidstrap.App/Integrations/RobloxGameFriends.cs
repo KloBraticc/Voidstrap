@@ -120,7 +120,7 @@ public static class RobloxGameFriends
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Friends currently playing could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Friends currently playing could not be loaded: " + ex.Message);
             return (GameFriendsStatus.Unavailable, []);
         }
     }
@@ -149,13 +149,13 @@ public static class RobloxGameFriends
         {
             if (IsActive(cancellation))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Friends who play took too long to check for universe " + universeId);
+                App.Logger.WriteWarning(LOG_IDENT, "Friends who play took too long to check for universe " + universeId);
                 PublishFinal(scan, scan.HasFriends ? GameFriendsStatus.Ready : GameFriendsStatus.Unavailable, false);
             }
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Friends who play could not be loaded for universe " + universeId + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Friends who play could not be loaded for universe " + universeId + ": " + ex.Message);
             if (IsActive(cancellation))
                 PublishFinal(scan, scan.HasFriends ? GameFriendsStatus.Ready : GameFriendsStatus.Unavailable, false);
         }
@@ -447,7 +447,7 @@ public static class RobloxGameFriends
 
         scan.Failed[id] = true;
         if (Interlocked.Exchange(ref scan.FailureLogged, 1) == 0)
-            App.Logger.WriteLine(LOG_IDENT, "Badges of a friend could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Badges of a friend could not be checked: " + ex.Message);
     }
 
     private static async Task<int> RunAsync(Scan scan, Task<int> work, CancellationToken token)
@@ -503,7 +503,7 @@ public static class RobloxGameFriends
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The badge list could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The badge list could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -527,7 +527,7 @@ public static class RobloxGameFriends
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Friend presence could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Friend presence could not be loaded: " + ex.Message);
             return null;
         }
         finally
@@ -563,7 +563,7 @@ public static class RobloxGameFriends
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Badge icons could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Badge icons could not be loaded: " + ex.Message);
         }
     }
 
@@ -580,7 +580,7 @@ public static class RobloxGameFriends
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             scan.ProfilesTried.ExceptWith(missing);
-            App.Logger.WriteLine(LOG_IDENT, "Names of friends could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Names of friends could not be loaded: " + ex.Message);
         }
     }
 

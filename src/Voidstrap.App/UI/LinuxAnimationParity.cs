@@ -53,7 +53,7 @@ internal static class LinuxAnimationParity
 
             if (slotType == null || cacheValid == null)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "System animation parameters could not be located");
+                App.Logger?.WriteWarning(LOG_IDENT, "System animation parameters could not be located");
                 return;
             }
 
@@ -112,7 +112,7 @@ internal static class LinuxAnimationParity
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxAnimationParity::ForgetDroppedFrame", "The frame state could not be checked: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxAnimationParity::ForgetDroppedFrame", "The frame state could not be checked: " + ex.Message);
         }
     }
 

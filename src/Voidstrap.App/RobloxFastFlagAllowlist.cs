@@ -43,7 +43,7 @@ public static class RobloxFastFlagAllowlist
             Dictionary<string, string>? parsed = Parse(payload);
             if (parsed == null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Roblox's allowlist setting was empty or unreadable, keeping the last known list");
+                App.Logger.WriteWarning(LOG_IDENT, "Roblox's allowlist setting was empty or unreadable, keeping the last known list");
                 return Flags;
             }
             _remote = parsed;
@@ -52,7 +52,7 @@ public static class RobloxFastFlagAllowlist
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException or InvalidOperationException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Using the last known allowlist: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Using the last known allowlist: " + ex.Message);
             return Flags;
         }
         finally
@@ -105,7 +105,7 @@ public static class RobloxFastFlagAllowlist
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            App.Logger.WriteLine("RobloxFastFlagAllowlist::LoadSaved", "The saved allowlist could not be read: " + ex.Message);
+            App.Logger.WriteWarning("RobloxFastFlagAllowlist::LoadSaved", "The saved allowlist could not be read: " + ex.Message);
         }
         return _saved is { Count: > 0 } ? _saved : null;
     }
@@ -120,7 +120,7 @@ public static class RobloxFastFlagAllowlist
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("RobloxFastFlagAllowlist::Save", "The allowlist could not be saved: " + ex.Message);
+            App.Logger.WriteWarning("RobloxFastFlagAllowlist::Save", "The allowlist could not be saved: " + ex.Message);
         }
     }
 }

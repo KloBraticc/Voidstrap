@@ -78,7 +78,7 @@ internal sealed class MacWindowBackdrop : IDisposable
             {
                 _native?.Dispose();
                 _native = null;
-                App.Logger?.WriteException("MacWindowBackdrop::Apply", ex);
+                App.Logger?.WriteException("MacWindowBackdrop::Update", ex);
             }
         }
         else

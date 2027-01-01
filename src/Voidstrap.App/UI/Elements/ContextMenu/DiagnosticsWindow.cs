@@ -79,7 +79,7 @@ public sealed class DiagnosticsWindow : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("DiagnosticsWindow::Tracker", ex);
+            App.Logger.WriteException("DiagnosticsWindow::OnLoaded", ex);
         }
         RefreshReport();
         _timer.Start();

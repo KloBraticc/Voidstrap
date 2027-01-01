@@ -34,7 +34,7 @@ public sealed class EqualizerSettings
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The equalizer settings could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The equalizer settings could not be loaded: " + ex.Message);
         }
         if (string.IsNullOrEmpty(settings.Preset))
             settings.Preset = FlatPreset;

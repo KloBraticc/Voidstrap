@@ -312,7 +312,7 @@ public static class AudioDucker
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Audio loop error: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Audio loop error: " + ex.Message);
         }
         finally
         {
@@ -640,7 +640,7 @@ public static class AudioDucker
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Audio device access failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Audio device access failed: " + ex.Message);
             return false;
         }
     }

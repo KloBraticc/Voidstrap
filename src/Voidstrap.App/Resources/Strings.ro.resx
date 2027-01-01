@@ -5170,26 +5170,11 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Caută în instalările tale</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Folder de instalare</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Alege o instalare din stânga pentru a vedea detaliile.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Suplimente</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, deschide în Extensii</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, deschide în Extensii</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Pluginul Studio Voidstrap, deschide în Extensii</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Schimbă locația instalării</value>
@@ -6761,6 +6746,24 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Rulează Roblox pe Linux prin Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Reinstalează</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Clientul Roblox pentru a juca experiențe</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Creează și editează experiențe</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Nu s-au găsit probleme</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Probleme găsite: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Reinstalează o dată pentru a activa verificarea completă a fișierelor</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

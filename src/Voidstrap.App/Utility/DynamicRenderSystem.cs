@@ -414,7 +414,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("DynamicRenderSystem", "A brush image could not be loaded: " + ex.Message);
+                App.Logger?.WriteWarning("DynamicRenderSystem", "A brush image could not be loaded: " + ex.Message);
                 TryClearLoadingFlag(brush, uri);
             }
         }
@@ -508,7 +508,7 @@ namespace Voidstrap.Utility
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("DynamicRenderSystem::LinuxImageBytes", "Forum image decode failed: " + ex.Message.Split('\n')[0]);
+                App.Logger?.WriteWarning("DynamicRenderSystem::LinuxImageBytes", "Forum image decode failed: " + ex.Message.Split('\n')[0]);
             }
         }
 
@@ -680,8 +680,8 @@ namespace Voidstrap.Utility
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(
-                    "DynamicRenderSystem::LinuxImageGuard",
+                App.Logger?.WriteWarning(
+                    "DynamicRenderSystem::ReplaceUriBackedImageAsync",
                     "Image load failed for " + uri + ": " + ex.Message.Split('\n')[0]
                 );
             }
@@ -1433,7 +1433,7 @@ namespace Voidstrap.Utility
                         }
                         catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or IOException)
                         {
-                            App.Logger?.WriteLine("DynamicRenderSystem::Decode", "Download failed for " + candidate + ": " + ex.Message);
+                            App.Logger?.WriteWarning("DynamicRenderSystem::Decode", "Download failed for " + candidate + ": " + ex.Message);
                             continue;
                         }
                         if (bytes != null && bytes.Length > 0)
@@ -1451,7 +1451,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("DynamicRenderSystem::Decode", "Lazy image failed for " + uri + ": " + ex.Message);
+                App.Logger?.WriteWarning("DynamicRenderSystem::Decode", "Lazy image failed for " + uri + ": " + ex.Message);
                 return null;
             }
             finally
@@ -1477,7 +1477,7 @@ namespace Voidstrap.Utility
                             }
                             catch (Exception decodeEx)
                             {
-                                App.Logger?.WriteLine(
+                                App.Logger?.WriteWarning(
                                     "DynamicRenderSystem::Decode",
                                     "Decode failed: " + decodeEx.GetType().Name + " " + decodeEx.Message.Split('\n')[0]
                                 );
@@ -1529,7 +1529,7 @@ namespace Voidstrap.Utility
                             }
                             catch (Exception decodeEx)
                             {
-                                App.Logger?.WriteLine(
+                                App.Logger?.WriteWarning(
                                     "DynamicRenderSystem::Decode",
                                     "Decode failed for " + uri + ": " + decodeEx.GetType().Name + " " + decodeEx.Message.Split('\n')[0]
                                 );

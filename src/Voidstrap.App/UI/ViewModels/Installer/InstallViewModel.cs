@@ -248,7 +248,8 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
                 Voidstrap.Platform.OperationResult<string> result = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
                     processes
                 ).EnsureReadyAsync(current, forceReinstall: false, report: status, cancellationToken: cancellation.Token);
-                App.Logger.WriteLine(
+                App.Logger.Write(
+                    result.Succeeded ? LogSeverity.Info : LogSeverity.Warning,
                     "InstallViewModel::DoInstall",
                     result.Succeeded ? (result.Value ?? "Mocktail installed") : (result.Failure?.Message ?? "Mocktail could not be installed")
                 );
@@ -300,11 +301,12 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
                 await System.Threading.Tasks.Task.WhenAll(runtimeTask, robloxTask);
                 Voidstrap.Platform.OperationResult<string> runtime = runtimeTask.Result;
                 if (!robloxTask.Result.Succeeded)
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         "InstallViewModel::DoInstall",
                         robloxTask.Result.Failure?.Message ?? "macOS Roblox could not be downloaded yet, it downloads on the first launch"
                     );
-                App.Logger.WriteLine(
+                App.Logger.Write(
+                    runtime.Succeeded ? LogSeverity.Info : LogSeverity.Warning,
                     "InstallViewModel::DoInstall",
                     runtime.Succeeded ? "Rosemary installed" : (runtime.Failure?.Message ?? "Rosemary could not be installed")
                 );
@@ -342,7 +344,8 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
                 Voidstrap.Platform.OperationResult result = await new Voidstrap.Platform.Linux.LinuxSoberInstaller(
                     new Voidstrap.Core.SystemProcessService()
                 ).InstallAsync(cancellation.Token, report);
-                App.Logger.WriteLine(
+                App.Logger.Write(
+                    result.Succeeded ? LogSeverity.Info : LogSeverity.Warning,
                     "InstallViewModel::DoInstall",
                     result.Succeeded ? "Sober installed" : (result.Failure?.Message ?? "Sober could not be installed")
                 );

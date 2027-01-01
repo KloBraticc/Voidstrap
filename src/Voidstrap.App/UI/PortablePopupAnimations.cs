@@ -56,7 +56,7 @@ internal static class PortablePopupAnimations
 
             if (_popupRootField is null || _setupFadeAnimation is null || _setupTranslateAnimations is null || _stopAnimations is null)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Portable popup animation hooks could not be resolved");
+                App.Logger?.WriteWarning(LOG_IDENT, "Portable popup animation hooks could not be resolved");
                 return;
             }
 

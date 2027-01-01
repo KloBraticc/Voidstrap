@@ -126,7 +126,7 @@ internal static partial class LinuxWindowMemory
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The closed " + closed.GetType().Name + " could not be released from input: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The closed " + closed.GetType().Name + " could not be released from input: " + ex.Message);
         }
     }
 
@@ -154,7 +154,7 @@ internal static partial class LinuxWindowMemory
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Memory could not be released after closing " + windowName + ": " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Memory could not be released after closing " + windowName + ": " + ex.Message);
         }
         finally
         {
@@ -182,7 +182,7 @@ internal static partial class LinuxWindowMemory
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LogIdent, "Memory could not be released after the game: " + ex.Message);
+                    App.Logger.WriteWarning(LogIdent, "Memory could not be released after the game: " + ex.Message);
                 }
                 finally
                 {
@@ -220,7 +220,7 @@ internal static partial class LinuxWindowMemory
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LogIdent, "Session memory trimming stopped: " + ex.Message);
+                    App.Logger.WriteWarning(LogIdent, "Session memory trimming stopped: " + ex.Message);
                 }
                 finally
                 {
@@ -289,7 +289,7 @@ internal static partial class LinuxWindowMemory
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Memory could not be released while the app was backgrounded: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Memory could not be released while the app was backgrounded: " + ex.Message);
         }
     }
 
@@ -305,7 +305,7 @@ internal static partial class LinuxWindowMemory
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Memory could not be trimmed after navigation: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Memory could not be trimmed after navigation: " + ex.Message);
         }
     }
 

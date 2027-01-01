@@ -168,7 +168,7 @@ internal static class EmoteWheelGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The saved emote wheel settings could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The saved emote wheel settings could not be read: " + ex.Message);
             return null;
         }
     }
@@ -224,7 +224,7 @@ internal static class EmoteWheelGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The emote wheel mod could not be refreshed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The emote wheel mod could not be refreshed: " + ex.Message);
         }
         finally
         {
@@ -273,7 +273,7 @@ internal static class EmoteWheelGenerator
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine(LogIdent, "Old emote wheel files could not be removed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Old emote wheel files could not be removed: " + ex.Message);
             }
         }
     }
@@ -296,7 +296,7 @@ internal static class EmoteWheelGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The emote wheel preview could not be drawn: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The emote wheel preview could not be drawn: " + ex.Message);
             return null;
         }
     }
@@ -461,7 +461,7 @@ internal static class EmoteWheelGenerator
                 catch (Exception ex)
                 {
                     Interlocked.Increment(ref skipped);
-                    App.Logger?.WriteLine(LOG_IDENT, "Skipped " + target.Relative + ": " + ex.Message);
+                    App.Logger?.WriteWarning(LOG_IDENT, "Skipped " + target.Relative + ": " + ex.Message);
                 }
                 progress?.Report(0.05 + 0.9 * Interlocked.Increment(ref done) / targets.Count);
             }
@@ -621,7 +621,7 @@ internal static class EmoteWheelGenerator
         }
         if (!File.Exists(source))
         {
-            App.Logger?.WriteLine(LogIdent, "The image " + Path.GetFileName(source) + " no longer exists, leaving it out");
+            App.Logger?.WriteWarning(LogIdent, "The image " + Path.GetFileName(source) + " no longer exists, leaving it out");
             return null;
         }
         (byte[] pixels, int width, int height) = ModGenerator.Load(source);
@@ -691,7 +691,7 @@ internal static class EmoteWheelGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The image " + Path.GetFileName(path) + " could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The image " + Path.GetFileName(path) + " could not be read: " + ex.Message);
             return null;
         }
     }

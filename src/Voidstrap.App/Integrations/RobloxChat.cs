@@ -556,7 +556,7 @@ public static class RobloxChat
                 return (RobloxChatStatus.RateLimited, null);
             if (!response.IsSuccessStatusCode)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"{uri.Host}{uri.AbsolutePath} answered {(int)response.StatusCode} {response.StatusCode}");
+                App.Logger.WriteWarning(LOG_IDENT, $"{uri.Host}{uri.AbsolutePath} answered {(int)response.StatusCode} {response.StatusCode}");
                 return (RobloxChatStatus.Unavailable, null);
             }
             string text = await Utility.Http.ReadStringBoundedAsync(response.Content, MaxResponseBytes, token).ConfigureAwait(false);
@@ -566,7 +566,7 @@ public static class RobloxChat
             }
             catch (JsonException ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"{uri.AbsolutePath} returned unreadable data: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, $"{uri.AbsolutePath} returned unreadable data: " + ex.Message);
                 return (RobloxChatStatus.Unavailable, null);
             }
         }

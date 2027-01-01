@@ -44,7 +44,7 @@ internal static class RecordingLibrary
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine("RecordingLibrary::List", "A video folder could not be read: " + ex.Message);
+                App.Logger.WriteWarning("RecordingLibrary::List", "A video folder could not be read: " + ex.Message);
             }
         }
         return (recordings, hasUnfinished);
@@ -84,7 +84,7 @@ internal static class RecordingLibrary
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine("RecordingLibrary::RemoveOldPictures", "Old pictures could not be removed: " + ex.Message);
+            App.Logger.WriteWarning("RecordingLibrary::RemoveOldPictures", "Old pictures could not be removed: " + ex.Message);
         }
     }
 

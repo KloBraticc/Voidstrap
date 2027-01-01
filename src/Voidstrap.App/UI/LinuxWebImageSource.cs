@@ -116,7 +116,7 @@ internal static class LinuxWebImageSource
             FieldInfo? instanceSet = converter?.GetType().GetField("_instanceIsSet", BindingFlags.NonPublic | BindingFlags.Instance);
             if (instance == null || instanceSet == null)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LogIdent,
                     "The image source converter could not be located, web images keep loading on the interface thread"
                 );
@@ -220,7 +220,7 @@ internal static class LinuxWebImageSource
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Loaded web images could not update their layout: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Loaded web images could not update their layout: " + ex.Message);
         }
         finally
         {

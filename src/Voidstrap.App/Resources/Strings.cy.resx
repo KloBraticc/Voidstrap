@@ -5014,26 +5014,11 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Chwiliwch eich gosodiadau</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Gosod ffolder</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Dewiswch osodiad ar y chwith i weld ei fanylion.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, ar agor mewn Estyniadau</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, yn agored mewn Estyniadau</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Ategyn StiwdioVoidstrap , ar agor mewn Estyniadau</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Newid lleoliad gosod</value>
@@ -6455,6 +6440,24 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Yn rhedeg Roblox ar Linux drwy Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Ailosod</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Y cleient Roblox ar gyfer chwarae profiadau</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Creu a golygu profiadau</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Ni chafwyd unrhyw broblemau</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Problemau a gafwyd: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Ailosodwch unwaith i droi gwiriadau ffeiliau llawn ymlaen</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

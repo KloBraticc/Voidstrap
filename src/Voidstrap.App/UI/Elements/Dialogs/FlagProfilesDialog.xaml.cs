@@ -103,13 +103,13 @@ public partial class FlagProfilesDialog : WpfUiWindow
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteException("FlagProfiles::LoadDeviceProfile", ex);
+                    App.Logger.WriteException("FlagProfilesDialog::LoadLocalProfiles", ex);
                 }
             }
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FlagProfiles::LoadDeviceProfiles", ex);
+            App.Logger.WriteException("FlagProfilesDialog::LoadLocalProfiles", ex);
         }
         return profiles;
     }
@@ -147,7 +147,7 @@ public partial class FlagProfilesDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FlagProfiles::Save", ex);
+            App.Logger.WriteException("FlagProfilesDialog::OKButton_Click", ex);
             Frontend.ShowMessageBox("That profile could not be saved. Try again.", MessageBoxImage.Hand);
         }
     }
@@ -171,7 +171,7 @@ public partial class FlagProfilesDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FlagProfiles::Delete", ex);
+            App.Logger.WriteException("FlagProfilesDialog::DeleteButton_Click", ex);
             Frontend.ShowMessageBox("That profile could not be deleted. Try again.", MessageBoxImage.Hand);
         }
     }
@@ -202,7 +202,7 @@ public partial class FlagProfilesDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("FlagProfiles::Rename", ex);
+            App.Logger.WriteException("FlagProfilesDialog::RenameButton_Click", ex);
             Frontend.ShowMessageBox("That profile could not be renamed: " + ex.Message, MessageBoxImage.Hand);
         }
     }

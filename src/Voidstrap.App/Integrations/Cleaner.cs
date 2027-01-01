@@ -106,16 +106,14 @@ public class Cleaner
                             }
                             catch (Exception ex)
                             {
-                                App.Logger.WriteLine("Cleaner::DoCleaning", "Unable to delete " + text);
-                                App.Logger.WriteException("Cleaner::DoCleaning", ex);
+                                App.Logger.WriteException("Cleaner::DoCleaning", "Unable to delete " + text, ex);
                             }
                         }
                     }
                 }
                 catch (Exception ex2)
                 {
-                    App.Logger.WriteLine("Cleaner::DoCleaning", "Failed to clean up " + value);
-                    App.Logger.WriteException("Cleaner::DoCleaning", ex2);
+                    App.Logger.WriteException("Cleaner::DoCleaning", "Failed to clean up " + value, ex2);
                 }
             }
         }
@@ -127,7 +125,7 @@ public class Cleaner
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("Cleaner::DoCleaning", "Failed to clean up the Sober logs: " + ex.Message);
+                App.Logger.WriteWarning("Cleaner::DoCleaning", "Failed to clean up the Sober logs: " + ex.Message);
             }
         }
         App.Logger.WriteLine("Cleaner::DoCleaning", "Cleaner finished");
@@ -176,10 +174,10 @@ public class Cleaner
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("Cleaner::DoCleaning", "Unable to delete " + Path.GetFileName(file) + ": " + ex.Message);
+                App.Logger.WriteWarning("Cleaner::CleanSoberLogs", "Unable to delete " + Path.GetFileName(file) + ": " + ex.Message);
             }
         }
-        App.Logger.WriteLine("Cleaner::DoCleaning", $"Running cleaner in SoberLogs, removed {removed} and kept {kept}");
+        App.Logger.WriteLine("Cleaner::CleanSoberLogs", $"Running cleaner in SoberLogs, removed {removed} and kept {kept}");
     }
 
     private static bool IsLiveVoidstrapLog(string file, Lazy<HashSet<int>> livePids)

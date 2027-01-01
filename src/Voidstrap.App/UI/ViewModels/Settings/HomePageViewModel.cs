@@ -1005,7 +1005,7 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         private static async Task SafeAsync(Func<Task> work, string stage)
         {
-            const string LOG_IDENT = "HomePageViewModel::Load";
+            const string LOG_IDENT = "HomePageViewModel::SafeAsync";
             long started = Environment.TickCount64;
             try
             {
@@ -1018,7 +1018,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, stage + " stage failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, stage + " stage failed: " + ex.Message);
             }
         }
 
@@ -1134,7 +1134,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("HomePageViewModel::FetchForEntries", ex);
+                App.Logger.WriteException("HomePageViewModel::EnrichHistoryAsync", ex);
             }
 
             await FetchVotesAndPlayingAsync();
@@ -1284,7 +1284,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             {
                 if (!File.Exists(_historyFilePath))
                 {
-                    App.Logger.WriteLine("HomePageViewModel::ReadFromFile", "File does not exist");
+                    App.Logger.WriteLine("HomePageViewModel::ReadFromFile", "No games were played yet, there is no " + Path.GetFileName(_historyFilePath));
                     return new List<ActivityData>();
                 }
 
@@ -1558,7 +1558,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("HomePageViewModel::LaunchGame", ex);
+                App.Logger.WriteException("HomePageViewModel::LaunchPlace", ex);
                 Frontend.ShowMessageBox(string.Format(Strings.Ui_Shortcuts_LaunchFailed, ex.Message), MessageBoxImage.Error);
             }
         }
@@ -1581,7 +1581,7 @@ namespace Voidstrap.UI.ViewModels.Pages
                 }
                 if (exited && child.ExitCode != 0)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"The launch process stopped right away with exit code {child.ExitCode}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"The launch process stopped right away with exit code {child.ExitCode}");
                     Frontend.ShowMessageBox(string.Format(Strings.Ui_Shortcuts_LaunchFailed, child.ExitCode), MessageBoxImage.Error);
                     return;
                 }

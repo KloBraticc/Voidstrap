@@ -113,7 +113,7 @@ internal sealed class RobloxQuickSignIn
         }
         catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
         {
-            App.Logger.WriteLine("RobloxQuickSignIn::CancelAsync", "The unused code could not be cancelled: " + ex.Message);
+            App.Logger.WriteWarning("RobloxQuickSignIn::CancelAsync", "The unused code could not be cancelled: " + ex.Message);
         }
     }
 

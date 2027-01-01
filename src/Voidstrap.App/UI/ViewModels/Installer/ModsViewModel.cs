@@ -53,7 +53,7 @@ public class ModsViewModel : NotifyPropertyChangedViewModel
 
     public void Apply()
     {
-        const string LOG_IDENT = "InstallerModsViewModel::Apply";
+        const string LOG_IDENT = "ModsViewModel::Apply";
 
         foreach (BaseTask task in _tasks)
         {
@@ -65,7 +65,7 @@ public class ModsViewModel : NotifyPropertyChangedViewModel
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not apply " + task.Name + ": " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not apply " + task.Name + ": " + ex.Message);
                 }
             }
 

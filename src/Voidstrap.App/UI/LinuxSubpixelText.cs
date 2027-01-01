@@ -64,7 +64,7 @@ public static class LinuxSubpixelText
         FieldInfo? field = shaders?.GetField("TextShader", BindingFlags.Public | BindingFlags.Static);
         if (shaders is null || field is null || field.FieldType != typeof(string))
         {
-            App.Logger.WriteLine(LogIdent, "The renderer text shader was not found, keeping grayscale text");
+            App.Logger.WriteWarning(LogIdent, "The renderer text shader was not found, keeping grayscale text");
             return;
         }
 
@@ -92,7 +92,7 @@ public static class LinuxSubpixelText
         setter.CreateDelegate<Action<string>>()(patched);
 
         bool applied = ReferenceEquals(field.GetValue(null), patched);
-        App.Logger.WriteLine(LogIdent, applied
+        App.Logger.Write(applied ? LogSeverity.Info : LogSeverity.Warning, LogIdent, applied
             ? "Subpixel text rendering is on"
             : "The renderer text shader could not be replaced, keeping grayscale text");
     }

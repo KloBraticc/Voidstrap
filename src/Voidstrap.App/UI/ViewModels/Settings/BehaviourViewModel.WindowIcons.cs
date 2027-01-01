@@ -242,7 +242,7 @@ public partial class BehaviourViewModel
         {
             if (!ReferenceEquals(_windowIconPlacesCts, cts))
                 return;
-            App.Logger.WriteLine(LOG_IDENT, "The subplaces could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The subplaces could not be loaded: " + ex.Message);
             WindowIconPlacesStatus = Strings.Ui_Bootstrapper_WindowIconsSubplacesFailed;
         }
         finally
@@ -342,7 +342,7 @@ public partial class BehaviourViewModel
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "BehaviourViewModel::ResolveWindowIconOverrideDetails",
                     "Could not resolve override game details: " + ex.Message
                 );

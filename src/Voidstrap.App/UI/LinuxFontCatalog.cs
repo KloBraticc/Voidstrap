@@ -37,7 +37,7 @@ public static class LinuxFontCatalog
 
 		if (FontsField is not { } fontsField || LockField?.GetValue(null) is not object gate)
 		{
-			App.Logger.WriteLine("LinuxFontCatalog", "The renderer font catalog was not found, keeping its order");
+			App.Logger.WriteWarning("LinuxFontCatalog", "The renderer font catalog was not found, keeping its order");
 			return;
 		}
 
@@ -124,7 +124,7 @@ public static class LinuxFontCatalog
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("LinuxFontCatalog", "The fonts could not be read ahead, the renderer reads them itself: " + ex.Message);
+			App.Logger?.WriteWarning("LinuxFontCatalog", "The fonts could not be read ahead, the renderer reads them itself: " + ex.Message);
 		}
 	}
 
@@ -235,7 +235,7 @@ public static class LinuxFontCatalog
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("LinuxFontCatalog", "The font families could not be read ahead, the interface reads them itself: " + ex.Message);
+			App.Logger?.WriteWarning("LinuxFontCatalog", "The font families could not be read ahead, the interface reads them itself: " + ex.Message);
 		}
 	}
 

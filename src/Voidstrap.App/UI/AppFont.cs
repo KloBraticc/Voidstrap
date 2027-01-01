@@ -140,7 +140,7 @@ public static class AppFont
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AppFont", "The custom font could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning("AppFont", "The custom font could not be loaded: " + ex.Message);
             _current = null;
         }
     }
@@ -176,7 +176,7 @@ public static class AppFont
 			);
 			if (fontsField is null || lockField?.GetValue(null) is not object gate)
 			{
-				App.Logger?.WriteLine(
+				App.Logger?.WriteWarning(
 					"AppFont",
 					"The renderer font catalog was not found, the custom font only applies where it is drawn by name"
 				);
@@ -196,7 +196,7 @@ public static class AppFont
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("AppFont", "The custom font could not be registered with the renderer: " + ex.Message);
+			App.Logger?.WriteWarning("AppFont", "The custom font could not be registered with the renderer: " + ex.Message);
 		}
 	}
 #else
@@ -227,7 +227,7 @@ public static class AppFont
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AppFont", "Could not inspect font family metadata: " + ex.Message);
+            App.Logger?.WriteWarning("AppFont", "Could not inspect font family metadata: " + ex.Message);
         }
 
         System.Collections.Generic.ICollection<FontFamily> families = Fonts.GetFontFamilies(fileUri);
@@ -279,7 +279,7 @@ public static class AppFont
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AppFont", "The font could not be applied: " + ex.Message);
+            App.Logger?.WriteWarning("AppFont", "The font could not be applied: " + ex.Message);
         }
     }
 

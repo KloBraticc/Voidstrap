@@ -5014,26 +5014,11 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Søg efter dine installationer</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Installer mappe</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Vælg en installation til venstre for at se detaljerne.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Tilføjelser</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, åben i Extensions</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, åben i Extensions</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio plugin, åben i Extensions</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Skift installationssted</value>
@@ -6455,6 +6440,24 @@ Fejl: {0}</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Kører Roblox på Linux via Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Geninstaller</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Roblox-klienten til at spille oplevelser</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Opret og rediger oplevelser</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Ingen problemer fundet</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Fundne problemer: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Geninstaller én gang for at slå fuld filkontrol til</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

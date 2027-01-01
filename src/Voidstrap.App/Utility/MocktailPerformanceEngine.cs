@@ -243,7 +243,7 @@ internal static class MocktailPerformanceEngine
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not switch the Linux power profile: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not switch the Linux power profile: " + ex.Message);
             }
         }
     }
@@ -287,7 +287,7 @@ internal static class MocktailPerformanceEngine
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not restore the Linux power profile: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not restore the Linux power profile: " + ex.Message);
         }
     }
 
@@ -324,7 +324,7 @@ internal static class MocktailPerformanceEngine
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The power profile could not be noted down: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The power profile could not be noted down: " + ex.Message);
         }
     }
 

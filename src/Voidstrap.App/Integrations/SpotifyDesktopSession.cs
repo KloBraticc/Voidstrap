@@ -129,14 +129,14 @@ public static class SpotifyDesktopSession
         }
         catch (DBusException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be read: " + ex.ErrorName);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not be read: " + ex.ErrorName);
         }
         catch (Exception ex)
         {
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 ResetBus(ex);
             else
-                App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be read: " + ex.GetType().Name);
+                App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not be read: " + ex.GetType().Name);
         }
         return track != null && track.Title == knownTitle ? track with { Cover = null } : track;
     }
@@ -163,13 +163,13 @@ public static class SpotifyDesktopSession
         }
         catch (DBusException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player did not open the item: " + ex.ErrorName);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player did not open the item: " + ex.ErrorName);
             return false;
         }
         catch (Exception ex)
         {
             ResetBus(ex);
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not open the item: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not open the item: " + ex.GetType().Name);
             return false;
         }
     }
@@ -191,14 +191,14 @@ public static class SpotifyDesktopSession
         }
         catch (DBusException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player did not take the command: " + ex.ErrorName);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player did not take the command: " + ex.ErrorName);
             return false;
         }
         catch (Exception ex)
         {
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 ResetBus(ex);
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be controlled: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not be controlled: " + ex.GetType().Name);
             return false;
         }
     }
@@ -222,7 +222,7 @@ public static class SpotifyDesktopSession
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not seek: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not seek: " + ex.GetType().Name);
             return false;
         }
 #else
@@ -292,7 +292,7 @@ public static class SpotifyDesktopSession
         catch (Exception ex)
         {
             ResetBus(ex);
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not change " + property + ": " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not change " + property + ": " + ex.GetType().Name);
             return false;
         }
 #else
@@ -330,7 +330,7 @@ public static class SpotifyDesktopSession
                 if (!_macDeniedLogged)
                 {
                     _macDeniedLogged = true;
-                    App.Logger.WriteLine(LOG_IDENT, "macOS blocked access to Spotify, allow Voidstrap under System Settings, Privacy and Security, Automation");
+                    App.Logger.WriteWarning(LOG_IDENT, "macOS blocked access to Spotify, allow Voidstrap under System Settings, Privacy and Security, Automation");
                 }
             }
             return null;
@@ -387,7 +387,7 @@ public static class SpotifyDesktopSession
         if (_busFailureLogged)
             return;
         _busFailureLogged = true;
-        App.Logger.WriteLine(LOG_IDENT, "The session bus connection was lost: " + ex.GetType().Name);
+        App.Logger.WriteWarning(LOG_IDENT, "The session bus connection was lost: " + ex.GetType().Name);
     }
 
     private static async Task WithTimeout(Task task)
@@ -722,7 +722,7 @@ public static class SpotifyDesktopSession
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not be read: " + ex.GetType().Name);
             return null;
         }
     }
@@ -797,12 +797,12 @@ public static class SpotifyDesktopSession
                 return false;
             bool accepted = await change(session).ConfigureAwait(false);
             if (!accepted)
-                App.Logger.WriteLine(LOG_IDENT, "The desktop player " + session.SourceAppUserModelId + " refused the " + command + " command");
+                App.Logger.WriteWarning(LOG_IDENT, "The desktop player " + session.SourceAppUserModelId + " refused the " + command + " command");
             return accepted;
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not run the " + command + " command: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The desktop player could not run the " + command + " command: " + ex.GetType().Name);
             return false;
         }
     }

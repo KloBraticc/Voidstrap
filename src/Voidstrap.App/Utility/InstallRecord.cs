@@ -52,7 +52,7 @@ internal static class InstallRecord
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("InstallRecord::Write", "Could not save install location: " + ex.Message);
+            App.Logger?.WriteWarning("InstallRecord::Write", "Could not save install location: " + ex.Message);
         }
     }
 
@@ -89,7 +89,7 @@ internal static class InstallRecord
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("InstallRecord::MakeExecutable", "Could not set executable bit: " + ex.Message);
+            App.Logger?.WriteWarning("InstallRecord::MakeExecutable", "Could not set executable bit: " + ex.Message);
         }
     }
 }

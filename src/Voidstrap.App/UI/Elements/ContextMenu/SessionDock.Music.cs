@@ -146,7 +146,7 @@ public sealed partial class SessionDock
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The current song could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The current song could not be read: " + ex.GetType().Name);
         }
         finally
         {
@@ -484,7 +484,7 @@ public sealed partial class SessionDock
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The music queue could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The music queue could not be read: " + ex.GetType().Name);
         }
         if (!_closed && version == _musicQueueVersion)
             _musicView?.SetQueue(entries);

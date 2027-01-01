@@ -620,7 +620,7 @@ public sealed partial class SpotifyEngine
                 return;
             using JsonDocument document = JsonDocument.Parse(message);
             if (Text(document.RootElement, "fault") is { } fault)
-                App.Logger.WriteLine(LOG_IDENT, "Spotify reported a playback problem: " + fault);
+                App.Logger.WriteWarning(LOG_IDENT, "Spotify reported a playback problem: " + fault);
             if (Flag(document.RootElement, "ready"))
                 _ready?.TrySetResult();
             if (
@@ -659,19 +659,19 @@ public sealed partial class SpotifyEngine
                 return null;
             if (Text(answer, "error") is { } error)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"The player page could not do {name}: {error}");
+                App.Logger.WriteWarning(LOG_IDENT, $"The player page could not do {name}: {error}");
                 return null;
             }
             return answer.TryGetProperty("value", out JsonElement value) && value.ValueKind != JsonValueKind.Null ? value : null;
         }
         catch (TimeoutException)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"The player page did not answer {name} in time");
+            App.Logger.WriteWarning(LOG_IDENT, $"The player page did not answer {name} in time");
             return null;
         }
         catch (Exception ex) when (IsClosed(ex))
         {
-            App.Logger.WriteLine(LOG_IDENT, $"The player page could not be asked for {name}: {ex.GetType().Name}");
+            App.Logger.WriteWarning(LOG_IDENT, $"The player page could not be asked for {name}: {ex.GetType().Name}");
             return null;
         }
         finally
@@ -715,7 +715,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex) when (ex is JsonException or TimeoutException || IsClosed(ex))
         {
-            App.Logger.WriteLine(LOG_IDENT, "A player request failed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "A player request failed: " + ex.GetType().Name);
             return null;
         }
     }

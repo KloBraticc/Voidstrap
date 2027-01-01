@@ -161,13 +161,13 @@ public class LaunchSettings
             string text2 = Args[k];
             if (!text2.StartsWith('-'))
             {
-                App.Logger.WriteLine("LaunchSettings", "Ignored an argument that is not an option, length " + text2.Length);
+                App.Logger.WriteWarning("LaunchSettings", "Ignored an argument that is not an option, length " + text2.Length);
                 continue;
             }
             string text3 = text2.Substring(1);
             if (!_flagMap.TryGetValue(text3, out LaunchFlag? value) || value == null)
             {
-                App.Logger.WriteLine("LaunchSettings", "Unknown argument: " + text3);
+                App.Logger.WriteWarning("LaunchSettings", "Unknown argument: " + text3);
                 continue;
             }
             value.Active = true;
@@ -202,7 +202,7 @@ public class LaunchSettings
 
     private void RejectLink()
     {
-        App.Logger.WriteLine("LaunchSettings", "The Roblox link is malformed and was rejected");
+        App.Logger.WriteWarning("LaunchSettings", "The Roblox link is malformed and was rejected");
         RejectedLink = true;
         RobloxLaunchMode = LaunchMode.None;
         RobloxLaunchArgs = "";

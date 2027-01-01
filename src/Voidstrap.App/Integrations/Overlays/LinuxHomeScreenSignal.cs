@@ -66,7 +66,7 @@ internal static class LinuxHomeScreenSignal
             if (_failureLogged)
                 return;
             _failureLogged = true;
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "LinuxHomeScreenSignal",
                 "The home screen signal could not be written, the homepage background stays off: " + ex.Message
             );

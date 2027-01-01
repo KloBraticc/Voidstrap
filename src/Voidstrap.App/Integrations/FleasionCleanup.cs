@@ -233,7 +233,7 @@ internal static partial class FleasionCleanup
                 }
                 catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or NotSupportedException)
                 {
-                    App.Logger.WriteLine(LogIdent, "Could not close " + process.Id + ": " + ex.Message);
+                    App.Logger.WriteWarning(LogIdent, "Could not close " + process.Id + ": " + ex.Message);
                 }
             }
         }
@@ -284,7 +284,8 @@ internal static partial class FleasionCleanup
         if (RobloxCacheCleaner.Clean().InUse > 0)
             problems.Add("part of the Roblox asset cache (close Roblox and try again)");
 
-        App.Logger.WriteLine(
+        App.Logger.Write(
+            problems.Count == 0 ? LogSeverity.Info : LogSeverity.Warning,
             LogIdent,
             problems.Count == 0 ? "Fleasion was removed completely" : "Fleasion was removed except: " + string.Join("; ", problems)
         );
@@ -312,19 +313,19 @@ internal static partial class FleasionCleanup
                 return false;
             if (!process.WaitForExit(120000))
             {
-                App.Logger.WriteLine(LogIdent, "The elevated Fleasion cleanup timed out");
+                App.Logger.WriteWarning(LogIdent, "The elevated Fleasion cleanup timed out");
                 return false;
             }
             return process.ExitCode == 0;
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
-            App.Logger.WriteLine(LogIdent, "Elevation was declined");
+            App.Logger.WriteWarning(LogIdent, "Elevation was declined");
             return false;
         }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
         {
-            App.Logger.WriteLine(LogIdent, "The elevated Fleasion cleanup could not start: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The elevated Fleasion cleanup could not start: " + ex.Message);
             return false;
         }
     }
@@ -367,7 +368,7 @@ internal static partial class FleasionCleanup
             StripFleasionCertificates(bundle, problems);
 
         foreach (string problem in problems)
-            App.Logger.WriteLine(LogIdent, "Elevated cleanup could not finish: " + problem);
+            App.Logger.WriteWarning(LogIdent, "Elevated cleanup could not finish: " + problem);
         return problems.Count == 0 ? 0 : 1;
     }
 
@@ -395,7 +396,7 @@ internal static partial class FleasionCleanup
         }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
         {
-            App.Logger.WriteLine(LogIdent, tool + " could not run: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, tool + " could not run: " + ex.Message);
         }
     }
 

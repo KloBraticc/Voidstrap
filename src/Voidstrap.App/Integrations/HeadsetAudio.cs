@@ -160,7 +160,7 @@ public static partial class HeadsetAudio
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Headset audio loop error: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Headset audio loop error: " + ex.Message);
         }
         finally
         {
@@ -174,7 +174,7 @@ public static partial class HeadsetAudio
         {
             _lastFailureReason = reason;
             _consecutiveFailures = 0;
-            App.Logger?.WriteLine(LOG_IDENT, reason);
+            App.Logger?.WriteWarning(LOG_IDENT, reason);
         }
         if (_consecutiveFailures < int.MaxValue)
             _consecutiveFailures++;
@@ -334,7 +334,7 @@ public static partial class HeadsetAudio
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Headset audio session error: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Headset audio session error: " + ex.Message);
             token.WaitHandle.WaitOne(IdlePollMs);
         }
         finally

@@ -54,7 +54,7 @@ internal static class Connectivity
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Connectivity::Probe", "Offline: " + ex.Message);
+            App.Logger.WriteWarning("Connectivity::IsOnlineAsync", "Offline: " + ex.Message);
             online = false;
         }
         Interlocked.Exchange(ref _lastProbeTicks, Environment.TickCount64);
@@ -86,7 +86,7 @@ internal static class Connectivity
             return;
         }
         Volatile.Write(ref _lastOnline, 0);
-        App.Logger.WriteLine("Connectivity::WarnOffline", feature + " could not be saved because Voidstrap is offline");
+        App.Logger.WriteWarning("Connectivity::WarnOffline", feature + " could not be saved because Voidstrap is offline");
         try
         {
             Frontend.ShowBalloonTip(
@@ -98,7 +98,7 @@ internal static class Connectivity
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Connectivity::WarnOffline", ex.Message);
+            App.Logger.WriteWarning("Connectivity::WarnOffline", ex.Message);
         }
     }
 }

@@ -31,7 +31,7 @@ internal static class LegacyClientCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Old client cleanup failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Old client cleanup failed: " + ex.Message);
         }
     }
 
@@ -46,7 +46,7 @@ internal static class LegacyClientCleanup
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LegacyClientCleanup::Remove", "Could not remove " + path + ": " + ex.Message);
+            App.Logger?.WriteWarning("LegacyClientCleanup::Remove", "Could not remove " + path + ": " + ex.Message);
             return false;
         }
     }

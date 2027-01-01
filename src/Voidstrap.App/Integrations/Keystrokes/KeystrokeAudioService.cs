@@ -73,7 +73,7 @@ internal static class KeystrokeAudioService
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Dock audio could not be played: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Dock audio could not be played: " + ex.Message);
         }
     }
 
@@ -146,7 +146,7 @@ internal static class KeystrokeAudioService
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The sound could not be played: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The sound could not be played: " + ex.Message);
         }
         finally
         {
@@ -213,7 +213,7 @@ internal static class KeystrokeAudioService
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The sound could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The sound could not be loaded: " + ex.Message);
             return null;
         }
     }

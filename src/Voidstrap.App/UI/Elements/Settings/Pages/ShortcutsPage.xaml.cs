@@ -279,7 +279,7 @@ public partial class ShortcutsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Shortcuts::ResolvePrivateServer", "Private server link resolution failed: " + ex.Message);
+            App.Logger.WriteWarning("ShortcutsPage::ResolvePrivateServerAsync", "Private server link resolution failed: " + ex.Message);
             return ("", "");
         }
         return long.TryParse(placeId, out long parsedPlaceId) && parsedPlaceId > 0 ? (placeId, code) : ("", "");

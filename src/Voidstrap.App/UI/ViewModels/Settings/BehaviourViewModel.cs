@@ -1217,7 +1217,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "BehaviourViewModel::ResolveExcludedGameDetails",
                     "Could not resolve excluded game details: " + ex.Message
                 );
@@ -1478,7 +1478,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("BehaviourViewModel::LoadDatacenters", "Failed: " + ex.Message);
+            App.Logger.WriteWarning("BehaviourViewModel::LoadDatacenters", "The datacenter list could not be loaded: " + ex.Message);
         }
     }
 
@@ -1551,7 +1551,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("BehaviourViewModel::FetchPreset", "Datacenter fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("BehaviourViewModel::FetchPreset", "Datacenter fetch failed: " + ex.Message);
         }
         finally
         {
@@ -1607,7 +1607,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("BehaviourViewModel::RefreshPreferredDatacenterOptions", "Failed: " + ex.Message);
+            App.Logger.WriteWarning("BehaviourViewModel::RefreshPreferredDatacenterOptions", "The preferred datacenter choices could not be refreshed: " + ex.Message);
         }
     }
 
@@ -1684,7 +1684,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("BehaviourViewModel::MeasureDatacenterPings", "Latency check failed for " + item.Location + ": " + ex.Message);
+                App.Logger.WriteWarning("BehaviourViewModel::MeasureDatacenterPings", "Latency check failed for " + item.Location + ": " + ex.Message);
             }
         });
         try
@@ -1701,7 +1701,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("BehaviourViewModel::MeasureDatacenterPings", "Latency check failed: " + ex.Message);
+            App.Logger.WriteWarning("BehaviourViewModel::MeasureDatacenterPings", "Latency check failed: " + ex.Message);
         }
     }
 

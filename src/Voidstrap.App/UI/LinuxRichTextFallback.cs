@@ -81,7 +81,7 @@ internal static class LinuxRichTextFallback
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxRichTextFallback", "The text could not be shown in a plain text box: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxRichTextFallback", "The text could not be shown in a plain text box: " + ex.Message);
         }
     }
 }

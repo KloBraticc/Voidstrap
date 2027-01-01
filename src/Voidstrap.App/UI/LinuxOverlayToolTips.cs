@@ -188,7 +188,7 @@ internal static class LinuxOverlayToolTips
             catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
             {
                 Hide();
-                App.Logger?.WriteLine("LinuxOverlayToolTips", "The hover label could not be shown: " + ex.Message);
+                App.Logger?.WriteWarning("LinuxOverlayToolTips", "The hover label could not be shown: " + ex.Message);
             }
         }
 

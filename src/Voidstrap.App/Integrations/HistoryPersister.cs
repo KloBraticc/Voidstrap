@@ -78,7 +78,7 @@ public static class PlayTimeStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("PlayTimeStore", "Read failed: " + ex.Message);
+            App.Logger.WriteWarning("PlayTimeStore", "Read failed: " + ex.Message);
             return new StoreData();
         }
     }
@@ -119,7 +119,7 @@ public static class PlayTimeStore
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("PlayTimeStore", "Remove failed: " + ex.Message);
+                App.Logger.WriteWarning("PlayTimeStore", "Remove failed: " + ex.Message);
             }
         }
     }
@@ -168,7 +168,7 @@ public static class PlayTimeStore
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("PlayTimeStore", "MergeRemote failed: " + ex.Message);
+                App.Logger.WriteWarning("PlayTimeStore", "MergeRemote failed: " + ex.Message);
             }
         }
     }
@@ -242,7 +242,7 @@ public static class PlayTimeStore
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("PlayTimeStore", "Accumulate failed: " + ex.Message);
+                App.Logger.WriteWarning("PlayTimeStore", "Accumulate failed: " + ex.Message);
             }
         }
     }

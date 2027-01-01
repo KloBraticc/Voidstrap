@@ -58,7 +58,7 @@ internal static class LinuxShapeOutline
         }
         catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException or ArgumentException)
         {
-            App.Logger.WriteLine(LogIdent, "An outline kept the default look: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "An outline kept the default look: " + ex.Message);
             return false;
         }
     }

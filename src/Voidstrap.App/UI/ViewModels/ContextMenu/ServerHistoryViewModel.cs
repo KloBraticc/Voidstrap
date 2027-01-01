@@ -276,7 +276,7 @@ internal sealed class ServerHistoryViewModel : NotifyPropertyChangedViewModel, I
         }
         catch (Exception ex) when (!_token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Some game details could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Some game details could not be loaded: " + ex.Message);
         }
     }
 

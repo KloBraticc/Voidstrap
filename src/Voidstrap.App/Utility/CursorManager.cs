@@ -108,7 +108,7 @@ internal static class CursorManager
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("CursorManager", "Could not prepare the custom cursor folder: " + ex.Message);
+            App.Logger.WriteWarning("CursorManager", "Could not prepare the custom cursor folder: " + ex.Message);
         }
     }
 
@@ -147,7 +147,7 @@ internal static class CursorManager
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(logIdent, "Could not apply the custom " + slot + " cursor: " + ex.Message);
+                    App.Logger.WriteWarning(logIdent, "Could not apply the custom " + slot + " cursor: " + ex.Message);
                 }
             }
             return;
@@ -169,7 +169,7 @@ internal static class CursorManager
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(logIdent, "Could not apply the " + CurrentStyle + " cursor: " + ex.Message);
+                App.Logger.WriteWarning(logIdent, "Could not apply the " + CurrentStyle + " cursor: " + ex.Message);
             }
         }
     }
@@ -182,7 +182,7 @@ internal static class CursorManager
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, message + ex.Message);
+            App.Logger.WriteWarning(logIdent, message + ex.Message);
         }
     }
 
@@ -302,7 +302,7 @@ internal static class CursorManager
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine("CursorManager", "Could not hide the Roblox " + slot + " cursor: " + ex.Message);
+                App.Logger.WriteWarning("CursorManager", "Could not hide the Roblox " + slot + " cursor: " + ex.Message);
             }
         }
     }
@@ -398,7 +398,7 @@ internal static class CursorManager
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("CursorManager", "Could not list cursor sets: " + ex.Message);
+            App.Logger.WriteWarning("CursorManager", "Could not list cursor sets: " + ex.Message);
             return new List<string>();
         }
     }
@@ -610,7 +610,7 @@ internal static class CursorManager
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("CursorManager", "Could not resize " + label + ", using the original image: " + ex.Message);
+            App.Logger.WriteWarning("CursorManager", "Could not resize " + label + ", using the original image: " + ex.Message);
             return source;
         }
     }
@@ -727,7 +727,7 @@ internal static class CursorManager
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("CursorManager", "Could not read the built in cursor " + resourceName + ": " + ex.Message);
+                    App.Logger.WriteWarning("CursorManager", "Could not read the built in cursor " + resourceName + ": " + ex.Message);
                 }
             }
         }
@@ -746,7 +746,7 @@ internal static class CursorManager
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("CursorManager", "Could not read " + path + ": " + ex.Message);
+            App.Logger.WriteWarning("CursorManager", "Could not read " + path + ": " + ex.Message);
             return false;
         }
     }
@@ -814,7 +814,7 @@ internal static class CursorManager
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("CursorManager", "Could not remove " + folder + ": " + ex.Message);
+            App.Logger.WriteWarning("CursorManager", "Could not remove " + folder + ": " + ex.Message);
         }
     }
 }

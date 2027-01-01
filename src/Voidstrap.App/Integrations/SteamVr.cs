@@ -104,7 +104,7 @@ public static partial class SteamVr
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Steam could not be opened: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Steam could not be opened: " + ex.Message);
             return false;
         }
     }
@@ -121,7 +121,7 @@ public static partial class SteamVr
         if (File.Exists(runtime))
             Environment.SetEnvironmentVariable(RuntimeVariable, runtime);
         else
-            App.Logger.WriteLine(LOG_IDENT, "SteamVR OpenXR runtime manifest is missing, using the system default runtime");
+            App.Logger.WriteWarning(LOG_IDENT, "SteamVR OpenXR runtime manifest is missing, using the system default runtime");
 
         if (!App.GlobalSettings.GetBool("VREnabled"))
         {
@@ -150,7 +150,7 @@ public static partial class SteamVr
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "SteamVR could not be started: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "SteamVR could not be started: " + ex.Message);
             return false;
         }
         return true;

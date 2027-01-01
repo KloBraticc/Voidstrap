@@ -834,7 +834,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ExtensionViewModel::TryDeleteFile", ex.Message);
+                App.Logger.WriteWarning("ExtensionViewModel::TryDeleteFile", ex.Message);
             }
         }
 

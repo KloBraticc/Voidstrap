@@ -86,10 +86,10 @@ internal static class LinuxBootstrapperSources
         }
 
         if (newest is not null)
-            App.Logger.WriteLine("BootstrapperImport::FindSettings", "Found " + source + " settings at " + newest);
+            App.Logger.WriteLine("LinuxBootstrapperSources::FindSettingsAsync", "Found " + source + " settings at " + newest);
         else
             App.Logger.WriteLine(
-                "BootstrapperImport::FindSettings",
+                "LinuxBootstrapperSources::FindSettingsAsync",
                 "No " + source + " settings were found in Wine, Proton, Bottles, Lutris or mounted Windows drives"
             );
         return newest;
@@ -136,15 +136,15 @@ internal static class LinuxBootstrapperSources
 				string hostPath = Encoding.UTF8.GetString(bytes).TrimEnd('\0');
 				if (Path.IsPathRooted(hostPath))
 				{
-					App.Logger.WriteLine("BootstrapperImport::ResolvePickedPath", "The picked file is " + hostPath + " on the host");
+					App.Logger.WriteLine("LinuxBootstrapperSources::ResolvePickedPathAsync", "The picked file is " + hostPath + " on the host");
 					return hostPath;
 				}
 			}
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine(
-				"BootstrapperImport::ResolvePickedPath",
+			App.Logger.WriteWarning(
+				"LinuxBootstrapperSources::ResolvePickedPathAsync",
 				"The picked file stays sandboxed, FastFlags next to it cannot be read: " + ex.GetBaseException().Message
 			);
 		}

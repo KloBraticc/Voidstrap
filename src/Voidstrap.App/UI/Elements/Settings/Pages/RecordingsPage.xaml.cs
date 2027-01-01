@@ -166,7 +166,7 @@ public partial class RecordingsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RecordingsPage::Drag", "The recordings could not be dragged: " + ex.Message);
+            App.Logger.WriteWarning("RecordingsPage::Videos_PreviewMouseMove", "The recordings could not be dragged: " + ex.Message);
         }
     }
 
@@ -332,7 +332,7 @@ public partial class RecordingsPage : UiPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RecordingsPage::Copy_Click", "The recordings could not be copied: " + ex.Message);
+            App.Logger.WriteWarning("RecordingsPage::Copy_Click", "The recordings could not be copied: " + ex.Message);
         }
     }
 

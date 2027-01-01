@@ -51,7 +51,7 @@ internal static class SupportBundle
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 lastError = ex;
-                App.Logger.WriteLine(LOG_IDENT, "The support file could not be saved in one location, trying the next: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The support file could not be saved in one location, trying the next: " + ex.Message);
             }
         }
         throw lastError ?? new IOException("No folder was available for the support file.");
@@ -492,9 +492,10 @@ internal static class SupportBundle
         text.AppendLine("* " + CrashFileName + ": crashes and errors the system recorded for Voidstrap and Roblox");
         text.AppendLine();
         text.AppendLine("FOR DEVELOPERS");
+        text.AppendLine("* Every log line holds the UTC time, INFO, WARN or ERROR, the thread, the [tag], the text and the source file with its line");
         text.AppendLine("* HiddenErrors: errors Voidstrap caught and handled, with the code that caused them");
         text.AppendLine("* UiFreeze: times the window stopped responding");
-        text.AppendLine("* App::Diagnostics: system details and sessions that ended uncleanly");
+        text.AppendLine("* LogDiagnostics: system details and sessions that ended uncleanly");
         return text.ToString();
     }
 
@@ -529,7 +530,7 @@ internal static class SupportBundle
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Saved account names could not be read for redaction: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Saved account names could not be read for redaction: " + ex.Message);
             }
             redactor._rules.Add((new Regex(@"\.ROBLOSECURITY(?:[""']?\s*[:=]\s*[""']?)?[^\s;""']*", RegexOptions.IgnoreCase), "[removed cookie]"));
             redactor._rules.Add((new Regex(@"_\|WARNING:-DO-NOT-SHARE-THIS[^\s;""']*", RegexOptions.IgnoreCase), "[removed cookie]"));

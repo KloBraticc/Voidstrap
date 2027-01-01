@@ -157,7 +157,7 @@ public partial class IntegrationsPage
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("IntegrationsPage", "Preview server location failed: " + ex.Message);
+                    App.Logger.WriteWarning("IntegrationsPage", "Preview server location failed: " + ex.Message);
                 }
             }
             _rpcPreviewGame = resolved;
@@ -186,7 +186,7 @@ public partial class IntegrationsPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("IntegrationsPage", "Preview avatar fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("IntegrationsPage", "Preview avatar fetch failed: " + ex.Message);
         }
     }
 
@@ -212,7 +212,7 @@ public partial class IntegrationsPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("IntegrationsPage", "Preview universe lookup failed: " + ex.Message);
+            App.Logger.WriteWarning("IntegrationsPage", "Preview universe lookup failed: " + ex.Message);
         }
         return UniverseDetails.TryGetUniverseForPlace(placeId, out long resolved) ? resolved : 0;
     }
@@ -230,7 +230,7 @@ public partial class IntegrationsPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("IntegrationsPage", "Preview universe fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("IntegrationsPage", "Preview universe fetch failed: " + ex.Message);
         }
         return UniverseDetails.LoadFromCache(universeId);
     }
@@ -266,7 +266,7 @@ public partial class IntegrationsPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("IntegrationsPage", "Preview history read failed: " + ex.Message);
+            App.Logger.WriteWarning("IntegrationsPage", "Preview history read failed: " + ex.Message);
             return new PreviewGame();
         }
     }
@@ -439,7 +439,7 @@ public partial class IntegrationsPage
                 ResetPreviewImage(host, image, state, hideHostWhenEmpty);
                 state.RequestedKey = key;
                 state.FailureLogged = true;
-                App.Logger.WriteLine("IntegrationsPage", "Preview image key is unsupported: " + key);
+                App.Logger.WriteWarning("IntegrationsPage", "Preview image key is unsupported: " + key);
             }
             return;
         }
@@ -489,7 +489,7 @@ public partial class IntegrationsPage
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("IntegrationsPage", "Preview image load failed: " + ex.Message);
+            App.Logger.WriteWarning("IntegrationsPage", "Preview image load failed: " + ex.Message);
         }
         try
         {
@@ -507,7 +507,7 @@ public partial class IntegrationsPage
                         if (!state.FailureLogged)
                         {
                             state.FailureLogged = true;
-                            App.Logger.WriteLine("IntegrationsPage", "Preview image could not be loaded: " + key);
+                            App.Logger.WriteWarning("IntegrationsPage", "Preview image could not be loaded: " + key);
                         }
                         image.Source = null;
                         image.Visibility = Visibility.Collapsed;
@@ -536,7 +536,7 @@ public partial class IntegrationsPage
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("IntegrationsPage", "Preview image display failed: " + ex.Message);
+            App.Logger.WriteWarning("IntegrationsPage", "Preview image display failed: " + ex.Message);
         }
         finally
         {
@@ -658,7 +658,7 @@ public partial class IntegrationsPage
                 return;
             }
             if (!Utilities.IsWebLink(url) || !Voidstrap.Utility.PlatformShell.TryOpenUrl(url))
-                App.Logger.WriteLine("IntegrationsPage", "Preview button link could not be opened");
+                App.Logger.WriteWarning("IntegrationsPage", "Preview button link could not be opened");
         }
         catch (Exception ex)
         {

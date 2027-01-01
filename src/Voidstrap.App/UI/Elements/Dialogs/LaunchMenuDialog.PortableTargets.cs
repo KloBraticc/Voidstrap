@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Voidstrap.UI.ViewModels.Installer;
+using Voidstrap.UI.ViewModels.Settings.Clients;
 
 namespace Voidstrap.UI.Elements.Dialogs;
 
@@ -34,9 +35,9 @@ public partial class LaunchMenuDialog
         card.SetResourceReference(Border.BorderBrushProperty, "MenuBorderColorDefaultBrush");
 
         StackPanel rows = new();
-        object? current = _viewModel.CurrentTarget();
+        ManagedClient? current = _viewModel.CurrentTarget();
         Style rowStyle = (Style)FindResource("PortableLaunchAccountRow");
-        foreach (object target in _viewModel.LaunchTargets())
+        foreach (ManagedClient target in _viewModel.LaunchTargets())
         {
             Button row = new()
             {
@@ -46,7 +47,7 @@ public partial class LaunchMenuDialog
                 Padding = new Thickness(6, 5, 6, 5),
                 Content = CreatePortableTargetRow(target, ReferenceEquals(target, current)),
             };
-            AutomationProperties.SetName(row, LaunchMenuViewModel.TargetTitle(target) ?? string.Empty);
+            AutomationProperties.SetName(row, target.Title);
             row.Click += PortableLaunchTargetItem_Click;
             rows.Children.Add(row);
         }
@@ -68,7 +69,7 @@ public partial class LaunchMenuDialog
         RotateChevron(180);
     }
 
-    private UIElement CreatePortableTargetRow(object target, bool selected)
+    private UIElement CreatePortableTargetRow(ManagedClient target, bool selected)
     {
         StackPanel row = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         Border check = new()
@@ -98,7 +99,7 @@ public partial class LaunchMenuDialog
         }
         row.Children.Add(check);
 
-        ImageSource? icon = LaunchMenuViewModel.TargetTitle(target) == Strings.Menu_Mocktail_Title
+        ImageSource? icon = target is LinuxRuntimeClient { RuntimeKey: LinuxRuntimeChoice.Mocktail }
             ? FindResource("MocktailRuntimeIcon") as ImageSource ?? LaunchMenuViewModel.TargetIcon(target)
             : LaunchMenuViewModel.TargetIcon(target);
         if (icon != null)
@@ -119,7 +120,7 @@ public partial class LaunchMenuDialog
 
         row.Children.Add(new TextBlock
         {
-            Text = LaunchMenuViewModel.TargetTitle(target) ?? string.Empty,
+            Text = target.Title,
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
         });
@@ -128,7 +129,7 @@ public partial class LaunchMenuDialog
 
     private void PortableLaunchTargetItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is Button { Tag: object target })
+        if (sender is Button { Tag: ManagedClient target })
             _viewModel.SelectTarget(target);
         ClosePortableLaunchTargetMenu();
     }

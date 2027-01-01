@@ -319,7 +319,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
             {
-                App.Logger.WriteLine(LogIdent, "The ReShade effects could not be checked: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The ReShade effects could not be checked: " + ex.Message);
                 CheckFailed = true;
                 return false;
             }
@@ -381,7 +381,7 @@ namespace Voidstrap.Integrations.RiShade
                     using Stream? library = typeof(LinuxReShade).Assembly.GetManifestResourceStream(OverlayResource);
                     if (library == null)
                     {
-                        App.Logger.WriteLine(LogIdent, "This build has no ReShade layer, using vkBasalt without the in-game menu");
+                        App.Logger.WriteLine(LogIdent, "This build has no ReShade layer, using vkBasalt without the in game menu");
                         return null;
                     }
                     using MemoryStream buffer = new();
@@ -406,7 +406,7 @@ namespace Voidstrap.Integrations.RiShade
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    App.Logger.WriteLine(LogIdent, "The ReShade layer could not be extracted: " + ex.Message);
+                    App.Logger.WriteWarning(LogIdent, "The ReShade layer could not be extracted: " + ex.Message);
                     _overlayChecked = false;
                     return null;
                 }
@@ -445,7 +445,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LogIdent, $"{repair.File} could not be changed: {ex.Message}");
+                App.Logger.WriteWarning(LogIdent, $"{repair.File} could not be changed: {ex.Message}");
             }
         }
 
@@ -523,7 +523,7 @@ namespace Voidstrap.Integrations.RiShade
                     }
                     catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
                     {
-                        App.Logger.WriteLine(LogIdent, "Skipped the ReShade package " + package.Name + ": " + ex.Message);
+                        App.Logger.WriteWarning(LogIdent, "Skipped the ReShade package " + package.Name + ": " + ex.Message);
                     }
                     finally
                     {
@@ -546,7 +546,7 @@ namespace Voidstrap.Integrations.RiShade
                     }
                     catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
                     {
-                        App.Logger.WriteLine(LogIdent, "Could not install the ReShade package " + packages[index].Name + ": " + ex.Message);
+                        App.Logger.WriteWarning(LogIdent, "Could not install the ReShade package " + packages[index].Name + ": " + ex.Message);
                     }
                 }
                 if (!File.Exists(Path.Combine(staging, "Shaders", "ReShade.fxh")))
@@ -562,7 +562,7 @@ namespace Voidstrap.Integrations.RiShade
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 LastError = ex.Message;
-                App.Logger.WriteLine(LogIdent, "The ReShade shaders could not be downloaded: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The ReShade shaders could not be downloaded: " + ex.Message);
                 return false;
             }
             finally
@@ -633,7 +633,7 @@ namespace Voidstrap.Integrations.RiShade
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LogIdent, "The previous ReShade shaders could not be removed: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The previous ReShade shaders could not be removed: " + ex.Message);
             }
         }
 

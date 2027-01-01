@@ -286,7 +286,7 @@ namespace Voidstrap.UI.Elements.Crosshair
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("CrosshairWindow::ApplyLinuxShape", "The crosshair shape could not be applied: " + ex.Message);
+                App.Logger?.WriteWarning("CrosshairWindow::ApplyLinuxShape", "The crosshair shape could not be applied: " + ex.Message);
                 return false;
             }
         }
@@ -426,7 +426,7 @@ namespace Voidstrap.UI.Elements.Crosshair
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("CrosshairWindow::Update", ex);
+                App.Logger.WriteException("CrosshairWindow::RefreshCrosshair", ex);
                 ReleaseImageCrosshair();
                 ReleaseShapeCrosshair();
                 CrosshairCanvas.Children.Clear();
@@ -595,7 +595,7 @@ namespace Voidstrap.UI.Elements.Crosshair
             catch (Exception ex)
             {
                 if (!_disposed && generation == _imageLoadGeneration)
-                    App.Logger.WriteLine("CrosshairWindow::Gif", "The custom GIF could not be loaded: " + ex.Message);
+                    App.Logger.WriteWarning("CrosshairWindow::Gif", "The custom GIF could not be loaded: " + ex.Message);
             }
         }
 
@@ -625,7 +625,7 @@ namespace Voidstrap.UI.Elements.Crosshair
             catch (Exception ex)
             {
                 if (!_disposed && generation == _imageLoadGeneration)
-                    App.Logger.WriteLine("CrosshairWindow::Image", "The custom image could not be loaded: " + ex.Message);
+                    App.Logger.WriteWarning("CrosshairWindow::Image", "The custom image could not be loaded: " + ex.Message);
             }
         }
 

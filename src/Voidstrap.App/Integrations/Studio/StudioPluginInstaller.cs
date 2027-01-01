@@ -95,7 +95,7 @@ public static class StudioPluginInstaller
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Install failed: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Install failed: " + ex.Message);
         }
     }
 
@@ -150,7 +150,7 @@ public static class StudioPluginInstaller
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Icon install failed: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Icon install failed: " + ex.Message);
         }
     }
 
@@ -186,7 +186,7 @@ public static class StudioPluginInstaller
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Install failed: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Install failed: " + ex.Message);
             return false;
         }
     }
@@ -202,7 +202,7 @@ public static class StudioPluginInstaller
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Uninstall failed: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Uninstall failed: " + ex.Message);
         }
     }
 
@@ -229,7 +229,7 @@ public static class StudioPluginInstaller
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogTag, "Could not move " + name + " out of the plugins folder: " + ex.Message);
+                App.Logger.WriteWarning(LogTag, "Could not move " + name + " out of the plugins folder: " + ex.Message);
             }
         }
         if (moved > 0)
@@ -256,7 +256,7 @@ public static class StudioPluginInstaller
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogTag, "Could not restore " + name + ": " + ex.Message);
+                App.Logger.WriteWarning(LogTag, "Could not restore " + name + ": " + ex.Message);
             }
         }
         if (restored > 0)

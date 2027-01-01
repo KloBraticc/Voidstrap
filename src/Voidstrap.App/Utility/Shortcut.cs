@@ -80,8 +80,7 @@ internal static class Shortcut
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Shortcut::Create", "Failed to create a shortcut for " + lnkPath + "!");
-            App.Logger.WriteException("Shortcut::Create", ex);
+            App.Logger.WriteException("Shortcut::Create", "Failed to create a shortcut for " + lnkPath, ex);
             if (_loadStatus != GenericTriState.Failed)
             {
                 _loadStatus = GenericTriState.Failed;

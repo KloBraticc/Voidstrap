@@ -5014,26 +5014,11 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>ଆପଣଙ୍କର ସଂସ୍ଥାଗୁଡ଼ିକୁ ସନ୍ଧାନ କରନ୍ତୁ |</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ଫୋଲ୍ଡର ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>ଏହାର ବିବରଣୀ ଦେଖିବାକୁ ବାମ ପାର୍ଶ୍ୱରେ ଏକ ଇନଷ୍ଟଲ୍ ବାଛନ୍ତୁ |</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>ଆଡନ୍ସ |</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, ଏକ୍ସଟେନ୍ସନ୍ ରେ ଖୋଲ |</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>ରୋଜୋ, ଏକ୍ସଟେନ୍ସନ୍ ରେ ଖୋଲ |</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap ଷ୍ଟୁଡିଓ ପ୍ଲଗଇନ୍, ଏକ୍ସଟେନ୍ସନ୍ ରେ ଖୋଲ |</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ସଂସ୍ଥାପନ ଅବସ୍ଥାନ ପରିବର୍ତ୍ତନ କରନ୍ତୁ |</value>
@@ -6455,6 +6440,24 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail ମାଧ୍ୟମରେ Linux ରେ Roblox ଚଲାଏ।</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>ପୁଣି ଇନଷ୍ଟଲ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>ଏକ୍ସପିରିଏନ୍ସ ଖେଳିବା ପାଇଁ Roblox କ୍ଲାଏଣ୍ଟ</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>ଏକ୍ସପିରିଏନ୍ସ ତିଆରି ଓ ସମ୍ପାଦନ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>କୌଣସି ସମସ୍ୟା ମିଳିଲା ନାହିଁ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>ମିଳିଥିବା ସମସ୍ୟା: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>ସମ୍ପୂର୍ଣ୍ଣ ଫାଇଲ୍ ଯାଞ୍ଚ ଚାଲୁ କରିବା ପାଇଁ ଥରେ ପୁଣି ଇନଷ୍ଟଲ୍ କରନ୍ତୁ</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

@@ -241,7 +241,7 @@ public sealed class CrosshairPresetStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not write crosshair.ini: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not write crosshair.ini: " + ex.Message);
         }
     }
 
@@ -299,7 +299,7 @@ public sealed class CrosshairPresetStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not migrate crosshair.ini: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not migrate crosshair.ini: " + ex.Message);
         }
     }
 

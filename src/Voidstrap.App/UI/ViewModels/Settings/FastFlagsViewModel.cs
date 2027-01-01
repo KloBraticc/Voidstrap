@@ -423,12 +423,12 @@ public class FastFlagsViewModel : NotifyPropertyChangedViewModel
             }
             else
             {
-                App.Logger.WriteLine("FFlagPresets::GetCpuThreads", "Logical processor count returned 0.");
+                App.Logger.WriteWarning("FastFlagsViewModel::GetCpuThreads", "Logical processor count returned 0.");
             }
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("FFlagPresets::GetCpuThreads", "Failed to get CPU thread count: " + ex.Message);
+            App.Logger.WriteWarning("FastFlagsViewModel::GetCpuThreads", "Failed to get CPU thread count: " + ex.Message);
         }
         return dictionary;
     }
@@ -447,7 +447,7 @@ public class FastFlagsViewModel : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("FFlagPresets::GetCpuCoreMinThreadCount", "Failed to get CPU thread count: " + ex.Message);
+            App.Logger.WriteWarning("FastFlagsViewModel::GetCpuCoreMinThreadCount", "Failed to get CPU thread count: " + ex.Message);
         }
         return dictionary;
     }

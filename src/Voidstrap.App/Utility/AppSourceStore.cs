@@ -82,7 +82,7 @@ internal static class AppSourceStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The app source list could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The app source list could not be read: " + ex.Message);
             _entries = new Dictionary<string, ZipArchiveEntry>(StringComparer.OrdinalIgnoreCase);
         }
         return _entries;
@@ -167,7 +167,7 @@ internal static class AppSourceStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The edited files could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The edited files could not be listed: " + ex.Message);
             return [];
         }
     }
@@ -185,7 +185,7 @@ internal static class AppSourceStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The edited copy could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The edited copy could not be read: " + ex.Message);
         }
         lock (Gate)
         {
@@ -236,7 +236,7 @@ internal static class AppSourceStore
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The edited copy could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The edited copy could not be removed: " + ex.Message);
             return false;
         }
     }

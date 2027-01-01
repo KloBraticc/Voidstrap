@@ -49,7 +49,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(logIdent, "Roblox cache copy failed: " + ex.Message);
+                App.Logger.WriteWarning(logIdent, "Roblox cache copy failed: " + ex.Message);
             }
         }
         int maxParallelSegments = DownloadConfiguration.NormalizeSegments(App.Settings.Prop.MaxDownloadSegments);
@@ -136,7 +136,7 @@ public partial class Bootstrapper
                     string resumedHash = MD5Hash.FromFile(tempFile);
                     if (!resumedHash.Equals(package.Signature, StringComparison.OrdinalIgnoreCase))
                     {
-                        App.Logger.WriteLine(logIdent, "Resumed file failed checksum, restarting download from scratch");
+                        App.Logger.WriteWarning(logIdent, "Resumed file failed checksum, restarting download from scratch");
                         progress.Set(0);
                         File.Delete(tempFile);
                         continue;
@@ -182,7 +182,7 @@ public partial class Bootstrapper
                 {
                     HttpStatusCode statusCode = response.StatusCode;
                     Deployment.ReportMirrorFailure(packageUrl, $"package HTTP {(int)statusCode}");
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         logIdent,
                         $"Package '{package.Name}' returned HTTP {(int)statusCode} ({statusCode}) from {packageUrl} (attempt {attempt})"
                     );
@@ -197,7 +197,7 @@ public partial class Bootstrapper
                     {
                         urlIndex++;
                         packageUrl = packageUrls[urlIndex];
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             logIdent,
                             $"Endpoint returned {(int)statusCode}, trying mirror {urlIndex + 1} of {packageUrls.Count}: {packageUrl}"
                         );
@@ -244,7 +244,7 @@ public partial class Bootstrapper
                     }
                 }
                 catch { }
-                App.Logger.WriteLine(logIdent, $"Attempt {attempt}/{App.MaxPackageDownloadAttempts}: {exception.Message}");
+                App.Logger.WriteWarning(logIdent, $"Attempt {attempt}/{App.MaxPackageDownloadAttempts}: {exception.Message}");
                 if (attempt < App.MaxPackageDownloadAttempts)
                 {
                     urlIndex = (urlIndex + 1) % packageUrls.Count;
@@ -266,7 +266,7 @@ public partial class Bootstrapper
                 {
                     ex3 = ex4.Flatten().InnerException ?? ex4;
                 }
-                App.Logger.WriteLine(logIdent, $"Attempt {attempt}/{App.MaxPackageDownloadAttempts}: {ex3.Message}");
+                App.Logger.WriteWarning(logIdent, $"Attempt {attempt}/{App.MaxPackageDownloadAttempts}: {ex3.Message}");
                 if (attempt == App.MaxPackageDownloadAttempts)
                 {
                     throw;
@@ -424,7 +424,7 @@ public partial class Bootstrapper
                 throw new EndOfStreamException("Package response ended before the manifest size was reached");
             }
             await file.FlushAsync(token).ConfigureAwait(continueOnCapturedContext: false);
-            App.Logger.WriteLine(logIdent, $"Downloaded {total:N0} bytes (single-thread)");
+            App.Logger.WriteLine(logIdent, $"Downloaded {total:N0} bytes (single stream)");
         }
         finally
         {

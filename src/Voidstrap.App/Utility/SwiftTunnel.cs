@@ -121,7 +121,7 @@ internal static class SwiftTunnel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SwiftTunnel::FindInstallation", ex.Message);
+            App.Logger.WriteWarning("SwiftTunnel::FindInstallation", ex.Message);
         }
         return null;
     }

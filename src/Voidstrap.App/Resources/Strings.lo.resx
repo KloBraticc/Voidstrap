@@ -5014,26 +5014,11 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>ຊອກຫາການຕິດຕັ້ງຂອງທ່ານ</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ຕິດຕັ້ງໂຟນເດີ</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>ເລືອກການຕິດຕັ້ງຢູ່ເບື້ອງຊ້າຍເພື່ອເບິ່ງລາຍລະອຽດຂອງມັນ.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, ເປີດຢູ່ໃນສ່ວນຂະຫຍາຍ</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, ເປີດຢູ່ໃນສ່ວນຂະຫຍາຍ</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio plugin, ເປີດຢູ່ໃນສ່ວນຂະຫຍາຍ</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ປ່ຽນສະຖານທີ່ຕິດຕັ້ງ</value>
@@ -6455,6 +6440,24 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>ເປີດ Roblox ໃນ Linux ຜ່ານ Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>ຕິດຕັ້ງຄືນໃໝ່</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>ໂປຣແກຣມ Roblox ສຳລັບຫຼິ້ນປະສົບການ</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>ສ້າງ ແລະ ແກ້ໄຂປະສົບການ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>ບໍ່ພົບບັນຫາ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>ບັນຫາທີ່ພົບ: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>ຕິດຕັ້ງຄືນໃໝ່ໜຶ່ງຄັ້ງເພື່ອເປີດການກວດສອບໄຟລ໌ແບບເຕັມ</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

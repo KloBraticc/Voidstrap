@@ -185,7 +185,7 @@ public partial class SessionDock
                 RenderOptions.SetBitmapScalingMode((Image)button.Content, BitmapScalingMode.HighQuality);
                 return;
             }
-            App.Logger?.WriteLine(LOG_IDENT, "Could not load the dock icon image " + imagePath);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not load the dock icon image " + imagePath);
         }
 
         if (

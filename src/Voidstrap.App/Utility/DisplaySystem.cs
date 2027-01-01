@@ -359,7 +359,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("DisplaySystem", "Failed to enumerate displays: " + ex.Message);
+                App.Logger.WriteWarning("DisplaySystem", "Failed to enumerate displays: " + ex.Message);
             }
             if (list.Count == 0)
             {
@@ -576,7 +576,7 @@ namespace Voidstrap.Utility
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("DisplaySystem", "Identify overlay failed: " + ex.Message);
+                    App.Logger.WriteWarning("DisplaySystem", "Identify overlay failed: " + ex.Message);
                 }
             }
             if (windows.Count > 0)

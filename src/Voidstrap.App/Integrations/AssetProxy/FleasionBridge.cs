@@ -333,7 +333,7 @@ internal static class FleasionBridge
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("FleasionBridge", "Fleasion routing recovery is pending: " + ex.Message);
+                App.Logger?.WriteWarning("FleasionBridge", "Fleasion routing recovery is pending: " + ex.Message);
             }
         }
     }

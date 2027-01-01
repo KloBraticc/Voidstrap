@@ -80,7 +80,7 @@ public static class McpConnectInfo
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("McpConnectInfo", "Could not refresh MCP client configs: " + ex.Message.Replace('-', ' '));
+            App.Logger?.WriteWarning("McpConnectInfo", "Could not refresh MCP client configs: " + ex.Message.Replace('-', ' '));
         }
     }
 
@@ -116,7 +116,7 @@ public static class McpConnectInfo
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("McpConnectInfo", "Could not configure desktop MCP client: " + ex.Message.Replace('-', ' '));
+            App.Logger?.WriteWarning("McpConnectInfo", "Could not configure desktop MCP client: " + ex.Message.Replace('-', ' '));
             return false;
         }
     }
@@ -234,7 +234,7 @@ public static class McpConnectInfo
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("McpConnectInfo", "Could not configure CLI MCP client: " + ex.Message.Replace('-', ' '));
+            App.Logger?.WriteWarning("McpConnectInfo", "Could not configure CLI MCP client: " + ex.Message.Replace('-', ' '));
             return false;
         }
     }
@@ -274,7 +274,7 @@ public static class McpConnectInfo
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("McpConnectInfo", "Could not configure OpenCode MCP client: " + ex.Message.Replace('-', ' '));
+            App.Logger?.WriteWarning("McpConnectInfo", "Could not configure OpenCode MCP client: " + ex.Message.Replace('-', ' '));
             return false;
         }
     }

@@ -130,7 +130,7 @@ internal static class VoidstrapPresence
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("VoidstrapPresence::ResolveGameIcon", "The game icon could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning("VoidstrapPresence::ResolveGameIcon", "The game icon could not be loaded: " + ex.Message);
         }
     }
 
@@ -204,7 +204,7 @@ internal static class VoidstrapPresence
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Xml.XmlException)
             {
-                App.Logger.WriteLine("VoidstrapPresence", "The macOS version could not be read: " + ex.Message);
+                App.Logger.WriteWarning("VoidstrapPresence", "The macOS version could not be read: " + ex.Message);
             }
             return "Mac";
         }

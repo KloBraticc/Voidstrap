@@ -316,7 +316,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             if (!_pollFailureLogged)
             {
                 _pollFailureLogged = true;
-                App.Logger.WriteLine("MusicIslandOverlayWindow", "Spotify status could not be refreshed: " + ex.GetType().Name);
+                App.Logger.WriteWarning("MusicIslandOverlayWindow", "Spotify status could not be refreshed: " + ex.GetType().Name);
             }
         }
         finally
@@ -476,7 +476,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MusicIslandOverlayWindow", "Spotify status could not be refreshed after the music page closed: " + ex.GetType().Name);
+            App.Logger.WriteWarning("MusicIslandOverlayWindow", "Spotify status could not be refreshed after the music page closed: " + ex.GetType().Name);
         }
         finally
         {
@@ -618,7 +618,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MusicIslandOverlayWindow", "The music queue could not be read: " + ex.GetType().Name);
+            App.Logger.WriteWarning("MusicIslandOverlayWindow", "The music queue could not be read: " + ex.GetType().Name);
             if (!_disposed && version == _queueRequestVersion && _view.IsQueueOpen)
                 _view.SetQueue(null);
         }

@@ -35,7 +35,7 @@ internal static class LinuxNvidiaSettings
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or FormatException)
         {
-            App.Logger.WriteLine("LinuxNvidiaSettings", "The NVIDIA settings could not be read: " + ex.Message);
+            App.Logger.WriteWarning("LinuxNvidiaSettings", "The NVIDIA settings could not be read: " + ex.Message);
             return Choices.None;
         }
     }
@@ -113,11 +113,11 @@ internal static class LinuxNvidiaSettings
             if (App.GlobalSettings.SetInt("FramerateCap", choices.FrameRateLimit) && App.GlobalSettings.Save())
                 App.Logger.WriteLine("LinuxNvidiaSettings", "Roblox frame rate limited to " + choices.FrameRateLimit.ToString(CultureInfo.InvariantCulture));
             else
-                App.Logger.WriteLine("LinuxNvidiaSettings", "The Roblox frame rate limit could not be saved");
+                App.Logger.WriteWarning("LinuxNvidiaSettings", "The Roblox frame rate limit could not be saved");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            App.Logger.WriteLine("LinuxNvidiaSettings", "The Roblox frame rate limit could not be saved: " + ex.Message);
+            App.Logger.WriteWarning("LinuxNvidiaSettings", "The Roblox frame rate limit could not be saved: " + ex.Message);
         }
     }
 

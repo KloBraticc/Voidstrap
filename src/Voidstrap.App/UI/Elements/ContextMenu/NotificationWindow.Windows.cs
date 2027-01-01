@@ -501,7 +501,8 @@ public partial class NotificationWindow
         {
             Interlocked.Exchange(ref _focusReturnedTicks, Environment.TickCount64);
             bool returned = Voidstrap.Platform.MacOS.MacOSOverlayWindow.ActivateProcess(roblox);
-            App.Logger.WriteLine(
+            App.Logger.Write(
+                returned ? LogSeverity.Info : LogSeverity.Warning,
                 "NotificationWindow",
                 returned
                     ? "Returned focus to Roblox after the notification took it"

@@ -35,7 +35,7 @@ internal static class MacAnimationPump
         MethodInfo? addNeedTick = timeManagerType?.GetEvent("NeedTickSooner", BindingFlags.NonPublic | BindingFlags.Instance)?.GetAddMethod(true);
         if (mediaContext is null || mediaContextType is null || timeManager is null || nextTick is null || addNeedTick is null)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The animation clock could not be located, animations only advance on input");
+            App.Logger?.WriteWarning(LOG_IDENT, "The animation clock could not be located, animations only advance on input");
             return;
         }
 

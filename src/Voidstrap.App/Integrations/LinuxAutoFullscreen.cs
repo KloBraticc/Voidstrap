@@ -51,7 +51,7 @@ namespace Voidstrap.Integrations
             catch (Exception ex)
             {
                 _timer.Stop();
-                App.Logger.WriteLine("LinuxAutoFullscreen", "Fullscreen could not be applied: " + ex.Message);
+                App.Logger.WriteWarning("LinuxAutoFullscreen", "Fullscreen could not be applied: " + ex.Message);
             }
         }
 

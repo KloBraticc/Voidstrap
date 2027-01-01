@@ -59,7 +59,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The private server settings could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The private server settings could not be loaded: " + ex.Message);
         }
         if (settings != null && (_settings == null || (!_busy && !HasEdits(_settings))))
             ShowSettings(settings);
@@ -106,7 +106,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The player pictures could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The player pictures could not be loaded: " + ex.Message);
         }
     }
 
@@ -206,7 +206,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A new link could not be made: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "A new link could not be made: " + ex.Message);
             ShowStatus(string.Format(Strings.Library_PrivateServers_Settings_SaveFailed, string.Empty).Trim());
         }
         SetBusy(false);
@@ -239,7 +239,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The friends list could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The friends list could not be loaded: " + ex.Message);
         }
     }
 
@@ -354,7 +354,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "A player could not be found: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "A player could not be found: " + ex.Message);
             ShowStatus(string.Format(Strings.Ui_Friends_UserNotFound, name));
         }
         SetBusy(false);
@@ -411,7 +411,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The private server settings could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The private server settings could not be saved: " + ex.Message);
             errors.Add(string.Empty);
         }
         if (errors.Count == 0)

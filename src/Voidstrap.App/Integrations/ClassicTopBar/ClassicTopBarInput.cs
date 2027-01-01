@@ -80,7 +80,7 @@ internal static partial class ClassicTopBarInput
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ClassicTopBarInput", "Roblox could not be focused: " + ex.Message);
+            App.Logger?.WriteWarning("ClassicTopBarInput", "Roblox could not be focused: " + ex.Message);
         }
     }
 

@@ -155,7 +155,7 @@ internal static class LinuxPointerRefresh
 			}
 			catch (Exception ex)
 			{
-				App.Logger?.WriteLine("LinuxPointerRefresh", "The pointer position could not be refreshed: " + ex.Message);
+				App.Logger?.WriteWarning("LinuxPointerRefresh", "The pointer position could not be refreshed: " + ex.Message);
 				_timer?.Stop();
 			}
 		}

@@ -347,7 +347,7 @@ internal static class RobloxUserProfile
         }
         catch (JsonException ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "A profile response could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "A profile response could not be read: " + ex.Message);
             return null;
         }
     }

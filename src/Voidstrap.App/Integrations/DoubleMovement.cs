@@ -71,7 +71,7 @@ namespace Voidstrap.Integrations
         private long _scrollReleaseTime;
         private bool _sendRightStick;
 
-        private const string Tag = "DM";
+        private const string Tag = "DoubleMovement";
 
         private static readonly Dictionary<string, int> BtnIndex = new()
         {
@@ -198,7 +198,7 @@ namespace Voidstrap.Integrations
             RefreshCache();
             _focused = IsRobloxFocused();
 
-            App.Logger.WriteLine(Tag, $"Init PID={targetPid} focused={_focused}");
+            App.Logger.WriteLine(Tag, $"Starting for Roblox process {targetPid}, focused {_focused}");
 
             try
             {
@@ -208,7 +208,7 @@ namespace Voidstrap.Integrations
             catch (Exception ex)
             {
                 bool svc = ViGEmInterop.IsServiceInstalled();
-                App.Logger.WriteLine(Tag, $"No ViGEmBus ({ex.Message}) service={svc}");
+                App.Logger.WriteWarning(Tag, $"No ViGEmBus ({ex.Message}) service={svc}");
                 return;
             }
 
@@ -245,11 +245,11 @@ namespace Voidstrap.Integrations
                 _hook = PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_KEYBOARD_LL, _hookProc, hm, 0);
                 HookInstalled = _hook is { IsInvalid: false };
                 if (HookInstalled)
-                    App.Logger.WriteLine(Tag, "Hook=all-keys blocker active");
+                    App.Logger.WriteLine(Tag, "The keyboard hook is active");
 
                 _mouseHook = PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_MOUSE_LL, _mouseHookProc, hm, 0);
                 if (_mouseHook is { IsInvalid: false })
-                    App.Logger.WriteLine(Tag, "MouseHook active (block+mouse->right stick)");
+                    App.Logger.WriteLine(Tag, "The mouse hook is active, mouse movement drives the right stick");
             }
 
             _updateThread = new Thread(SmoothLoop)
@@ -260,7 +260,7 @@ namespace Voidstrap.Integrations
             };
             _updateThread.Start();
 
-            App.Logger.WriteLine(Tag, $"Ready bus={BusAvailable} ctl={ControllerPlugged} hook={HookInstalled}");
+            App.Logger.WriteLine(Tag, $"Ready, ViGEmBus {BusAvailable}, controller {ControllerPlugged}, keyboard hook {HookInstalled}");
         }
 
         private static void ConnectTarget(Action connect)
@@ -325,7 +325,7 @@ namespace Voidstrap.Integrations
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(Tag, $"Cache refresh error: {ex.Message}");
+                App.Logger.WriteWarning(Tag, $"Cache refresh error: {ex.Message}");
             }
         }
 
@@ -682,7 +682,7 @@ namespace Voidstrap.Integrations
                     if (!_submitEverFailed)
                     {
                         _submitEverFailed = true;
-                        App.Logger.WriteLine(Tag, "Submit failed, controller may be disconnected");
+                        App.Logger.WriteWarning(Tag, "Submit failed, controller may be disconnected");
                     }
                 }
                 else
@@ -869,7 +869,7 @@ namespace Voidstrap.Integrations
             if (_disposed)
                 return;
             _disposed = true;
-            App.Logger.WriteLine(Tag, "Dispose");
+            App.Logger.WriteLine(Tag, "Stopping");
 
             _cts.Cancel();
             _stateChanged.Set();
@@ -877,7 +877,7 @@ namespace Voidstrap.Integrations
             if (_updateThread != null && _updateThread.IsAlive)
             {
                 if (!_updateThread.Join(1000))
-                    App.Logger.WriteLine(Tag, "Thread did not exit in time");
+                    App.Logger.WriteWarning(Tag, "Thread did not exit in time");
             }
 
             _cts.Dispose();

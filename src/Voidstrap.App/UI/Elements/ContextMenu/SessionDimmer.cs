@@ -71,7 +71,7 @@ internal sealed partial class SessionDimmer : IDisposable
             0, 0, 1, 1, IntPtr.Zero, IntPtr.Zero, instance, IntPtr.Zero);
         if (_hwnd == IntPtr.Zero)
         {
-            App.Logger.WriteLine("SessionDimmer", "The dimmer window could not be created, error " + Marshal.GetLastWin32Error());
+            App.Logger.WriteWarning("SessionDimmer", "The dimmer window could not be created, error " + Marshal.GetLastWin32Error());
             return;
         }
         AntiAliasingInterop.SetLayeredWindowAttributes(_hwnd, 0, 0, AntiAliasingInterop.LWA_ALPHA);
@@ -97,7 +97,7 @@ internal sealed partial class SessionDimmer : IDisposable
                 };
                 _classAtom = AntiAliasingInterop.RegisterClassExW(ref wc);
                 if (_classAtom == 0)
-                    App.Logger.WriteLine("SessionDimmer", "The dimmer window class could not be registered, error " + Marshal.GetLastWin32Error());
+                    App.Logger.WriteWarning("SessionDimmer", "The dimmer window class could not be registered, error " + Marshal.GetLastWin32Error());
                 return _classAtom;
             }
             finally
@@ -129,7 +129,7 @@ internal sealed partial class SessionDimmer : IDisposable
                 _macBackdrop?.Dispose();
                 _macBackdrop = null;
                 _portable.Background = System.Windows.Media.Brushes.Black;
-                App.Logger.WriteLine("SessionDimmer", "The blur backdrop could not be enabled: " + ex.Message);
+                App.Logger.WriteWarning("SessionDimmer", "The blur backdrop could not be enabled: " + ex.Message);
             }
         }
         _portableOpacityApplied = false;

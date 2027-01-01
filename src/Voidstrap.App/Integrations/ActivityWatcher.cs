@@ -249,7 +249,7 @@ public partial class ActivityWatcher : IDisposable
             }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
             {
-                App.Logger.WriteLine("ActivityWatcher", "The Roblox process start time could not be read: " + ex.Message);
+                App.Logger.WriteWarning("ActivityWatcher", "The Roblox process start time could not be read: " + ex.Message);
             }
         }
         if (!string.IsNullOrEmpty(logFile))
@@ -463,7 +463,7 @@ public partial class ActivityWatcher : IDisposable
             _serverListBackoffUntilUtc = until;
             _serverListStrikes++;
         }
-        App.Logger.WriteLine(
+        App.Logger.WriteWarning(
             "ActivityWatcher::ServerList",
             $"Roblox is rate limiting the server list, pausing lookups for {(int)Math.Ceiling(wait.TotalSeconds)} seconds"
         );
@@ -548,7 +548,7 @@ public partial class ActivityWatcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ActivityWatcher::ServerList", "The player count could not be read: " + ex.Message);
+            App.Logger.WriteWarning("ActivityWatcher::RefreshServerSnapshotAsync", "The player count could not be read: " + ex.Message);
             outcome = ServerLookupOutcome.Failed;
         }
         if (server is { MaxPlayers: > 0 })
@@ -867,7 +867,7 @@ public partial class ActivityWatcher : IDisposable
         FileInfo? logFileInfo = null;
         if (!string.IsNullOrEmpty(LogLocation) && !File.Exists(LogLocation))
         {
-            App.Logger.WriteLine("ActivityWatcher::Start", "The given log file is gone, searching for the current one");
+            App.Logger.WriteWarning("ActivityWatcher::RunAsync", "The given log file is gone, searching for the current one");
             LogLocation = null!;
         }
         if (string.IsNullOrEmpty(LogLocation) && Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -881,7 +881,7 @@ public partial class ActivityWatcher : IDisposable
         }
         else if (string.IsNullOrEmpty(LogLocation))
         {
-            App.Logger.WriteLine("ActivityWatcher::Start", "Opening Roblox log file...");
+            App.Logger.WriteLine("ActivityWatcher::RunAsync", "Opening Roblox log file...");
             while (!IsDisposed && !token.IsCancellationRequested)
             {
                 string[] logDirectories = GetClientLogDirectories();
@@ -913,7 +913,7 @@ public partial class ActivityWatcher : IDisposable
                     break;
                 }
                 App.Logger.WriteLine(
-                    "ActivityWatcher::Start",
+                    "ActivityWatcher::RunAsync",
                     "Could not find recent enough log file, waiting... (newest is " + logFileInfo.Name + ")"
                 );
                 if (!await WaitAsync(1500, token))
@@ -940,10 +940,10 @@ public partial class ActivityWatcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ActivityWatcher::Start", "Failed to open log: " + ex.Message);
+            App.Logger.WriteWarning("ActivityWatcher::RunAsync", "Failed to open log: " + ex.Message);
             return;
         }
-        App.Logger.WriteLine("ActivityWatcher::Start", "Opened " + LogLocation);
+        App.Logger.WriteLine("ActivityWatcher::RunAsync", "Opened " + LogLocation);
         StartLogWatcher(logFileInfo);
         RaiseEvent(OnLogOpen, "OnLogOpen");
         StreamReader streamReader = new StreamReader(fileStream);
@@ -963,7 +963,7 @@ public partial class ActivityWatcher : IDisposable
                 }
                 catch (Exception ex2)
                 {
-                    App.Logger.WriteLine("ActivityWatcher::Start", "Read failed: " + ex2.Message);
+                    App.Logger.WriteWarning("ActivityWatcher::RunAsync", "Read failed: " + ex2.Message);
                     break;
                 }
                 if (text == null)
@@ -974,7 +974,7 @@ public partial class ActivityWatcher : IDisposable
                         fileStream.Seek(0, SeekOrigin.Begin);
                         streamReader.DiscardBufferedData();
                         lines = new LogLineReader(streamReader);
-                        App.Logger.WriteLine("ActivityWatcher::Start", "The Roblox log started over, reading it again from the top");
+                        App.Logger.WriteLine("ActivityWatcher::RunAsync", "The Roblox log started over, reading it again from the top");
                         continue;
                     }
                     if (NewerLinuxLog(File.GetLastWriteTimeUtc(fileStream.SafeFileHandle)) is FileInfo replacement)
@@ -989,13 +989,13 @@ public partial class ActivityWatcher : IDisposable
                             LogLocation = replacement.FullName;
                             StopLogWatcher();
                             StartLogWatcher(replacement);
-                            App.Logger.WriteLine("ActivityWatcher::Start", "The selected player runtime started a new log, now reading " + LogLocation);
+                            App.Logger.WriteLine("ActivityWatcher::RunAsync", "The selected player runtime started a new log, now reading " + LogLocation);
                             CloseSessionForNewLinuxLog();
                             continue;
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("ActivityWatcher::Start", "Could not open the new player runtime log: " + ex.Message);
+                            App.Logger.WriteWarning("ActivityWatcher::RunAsync", "Could not open the new player runtime log: " + ex.Message);
                         }
                     }
                     ReportHomeScreen();
@@ -1016,7 +1016,7 @@ public partial class ActivityWatcher : IDisposable
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteException("ActivityWatcher::ReadLogEntry", ex);
+                        App.Logger.WriteException("ActivityWatcher::RunAsync", ex);
                     }
                 }
             }
@@ -1029,7 +1029,7 @@ public partial class ActivityWatcher : IDisposable
 
     private async Task RunNativeAsync(NativeLogTail tail, FileInfo logFileInfo, CancellationToken token)
     {
-        App.Logger.WriteLine("ActivityWatcher::Start", "Opened " + LogLocation + " with the native reader");
+        App.Logger.WriteLine("ActivityWatcher::RunNativeAsync", "Opened " + LogLocation + " with the native reader");
         StartLogWatcher(logFileInfo);
         RaiseEvent(OnLogOpen, "OnLogOpen");
         try
@@ -1045,19 +1045,19 @@ public partial class ActivityWatcher : IDisposable
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteException("ActivityWatcher::ReadLogEntry", ex);
+                        App.Logger.WriteException("ActivityWatcher::RunNativeAsync", ex);
                     }
                     continue;
                 }
                 if (result == NativeLogTail.Result.Failed)
                 {
-                    App.Logger.WriteLine("ActivityWatcher::Start", "Read failed in the native reader");
+                    App.Logger.WriteWarning("ActivityWatcher::RunNativeAsync", "Read failed in the native reader");
                     return;
                 }
                 if (result == NativeLogTail.Result.Restarted)
                 {
                     LeaveHomeScreen();
-                    App.Logger.WriteLine("ActivityWatcher::Start", "The Roblox log started over, reading it again from the top");
+                    App.Logger.WriteLine("ActivityWatcher::RunNativeAsync", "The Roblox log started over, reading it again from the top");
                     continue;
                 }
                 if (
@@ -1071,7 +1071,7 @@ public partial class ActivityWatcher : IDisposable
                     LogLocation = replacement.FullName;
                     StopLogWatcher();
                     StartLogWatcher(replacement);
-                    App.Logger.WriteLine("ActivityWatcher::Start", "The selected player runtime started a new log, now reading " + LogLocation);
+                    App.Logger.WriteLine("ActivityWatcher::RunNativeAsync", "The selected player runtime started a new log, now reading " + LogLocation);
                     CloseSessionForNewLinuxLog();
                     continue;
                 }
@@ -1096,7 +1096,7 @@ public partial class ActivityWatcher : IDisposable
     {
         DateTime threshold = _createdUtc.AddSeconds(-5);
         bool reported = false;
-        App.Logger.WriteLine("ActivityWatcher::Start", "Opening Roblox log file...");
+        App.Logger.WriteLine("ActivityWatcher::WaitForLinuxLogAsync", "Opening Roblox log file...");
         while (!IsDisposed && !token.IsCancellationRequested)
         {
             FileInfo? newest = FindNewestLinuxLog(threshold, out _);
@@ -1108,7 +1108,7 @@ public partial class ActivityWatcher : IDisposable
             {
                 reported = true;
                 App.Logger.WriteLine(
-                    "ActivityWatcher::Start",
+                    "ActivityWatcher::WaitForLinuxLogAsync",
                     Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail
                         ? "Waiting for Mocktail to write the Roblox session log"
                         : Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary
@@ -1218,7 +1218,7 @@ public partial class ActivityWatcher : IDisposable
         if (!InGame)
         {
             App.Logger.WriteLine(
-                "ActivityWatcher::Start",
+                "ActivityWatcher::CloseSessionForNewLinuxLog",
                 "Sober restarted before the join finished (" + Data.JobId + "), waiting for the next join"
             );
             ResetData();
@@ -1226,7 +1226,7 @@ public partial class ActivityWatcher : IDisposable
             return;
         }
         App.Logger.WriteLine(
-            "ActivityWatcher::Start",
+            "ActivityWatcher::CloseSessionForNewLinuxLog",
             "Sober restarted during the game, closing the previous session (" + Data.JobId + ")"
         );
         InGameResolution.Restore();
@@ -1245,7 +1245,7 @@ public partial class ActivityWatcher : IDisposable
             InGameResolution.Restore();
         if (wasInGame)
         {
-            App.Logger.WriteLine("ActivityWatcher::ReadLogEntry", "Disconnected from Game (" + Data.JobId + ")");
+            App.Logger.WriteLine("ActivityWatcher::CompleteGameLeave", "Disconnected from Game (" + Data.JobId + ")");
             SaveCompletedSession();
         }
         InGame = false;
@@ -1310,14 +1310,14 @@ public partial class ActivityWatcher : IDisposable
                 watcher.Error -= OnLogWatcherError;
                 watcher.Dispose();
             }
-            App.Logger.WriteLine(LOG_IDENT, "Log change notifications unavailable: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Log change notifications unavailable: " + ex.Message);
         }
     }
 
     private void OnLogWatcherError(object sender, ErrorEventArgs e)
     {
         const string LOG_IDENT = "ActivityWatcher::OnLogWatcherError";
-        App.Logger.WriteLine(LOG_IDENT, "The Roblox log watch hit an error: " + e.GetException().Message);
+        App.Logger.WriteWarning(LOG_IDENT, "The Roblox log watch hit an error: " + e.GetException().Message);
         SignalLogChange();
     }
 
@@ -1350,12 +1350,12 @@ public partial class ActivityWatcher : IDisposable
     {
         if (!TryParseServerStart(entry, out DateTimeOffset serverStarted))
         {
-            App.Logger.WriteLine("ActivityWatcher::ReadLogEntry", "Server log prefix did not contain a start time: " + entry.Trim());
+            App.Logger.WriteWarning("ActivityWatcher::RecordServerPrefix", "Server log prefix did not contain a start time: " + entry.Trim());
             return;
         }
         Data.ServerStartedUtc = serverStarted;
         App.Logger.WriteLine(
-            "ActivityWatcher::ReadLogEntry",
+            "ActivityWatcher::RecordServerPrefix",
             $"Server {Data.JobId} process started at {serverStarted.UtcDateTime:yyyy'/'MM'/'dd HH:mm:ss} UTC, from the server log prefix"
         );
     }

@@ -79,8 +79,7 @@ internal static class TextureSwaps
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Roblox starts with its own textures, the changed ones could not be prepared");
-            App.Logger.WriteException(LOG_IDENT, ex);
+            App.Logger.WriteException(LOG_IDENT, "Roblox starts with its own textures, the changed ones could not be prepared", ex);
             return Nothing;
         }
     }
@@ -109,7 +108,7 @@ internal static class TextureSwaps
                 problem = ex.Message;
             }
             complete = false;
-            App.Logger.WriteLine("TextureSwaps::Build", swap.Title + " stays the way Roblox ships it: " + problem);
+            App.Logger.WriteWarning("TextureSwaps::Build", swap.Title + " stays the way Roblox ships it: " + problem);
         }
         return (files, complete);
     }
@@ -126,7 +125,7 @@ internal static class TextureSwaps
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
         {
-            App.Logger.WriteLine("TextureSwaps::FindBuilt", "The changed textures are made again: " + ex.Message);
+            App.Logger.WriteWarning("TextureSwaps::FindBuilt", "The changed textures are made again: " + ex.Message);
             return null;
         }
     }

@@ -48,7 +48,7 @@ public static class LinuxClipboardBridge
 				: !Voidstrap.Platform.Linux.LinuxClipboard.IsAvailable
 		)
 		{
-			App.Logger.WriteLine(LogIdent, "No system clipboard is available, text boxes keep the renderer clipboard");
+			App.Logger.WriteWarning(LogIdent, "No system clipboard is available, text boxes keep the renderer clipboard");
 			return;
 		}
 
@@ -142,7 +142,7 @@ public static class LinuxClipboardBridge
 			}
 			catch (Exception ex)
 			{
-				App.Logger.WriteLine(LogIdent, "The system clipboard could not be connected for " + key + ": " + ex.Message);
+				App.Logger.WriteWarning(LogIdent, "The system clipboard could not be connected for " + key + ": " + ex.Message);
 			}
 		}
 	}
@@ -190,7 +190,7 @@ public static class LinuxClipboardBridge
 					: Voidstrap.Platform.Linux.LinuxClipboard.SetText(text ?? string.Empty)
 			)
 		)
-			App.Logger.WriteLine(LogIdent, "The system clipboard could not be updated");
+			App.Logger.WriteWarning(LogIdent, "The system clipboard could not be updated");
 	}
 #endif
 }

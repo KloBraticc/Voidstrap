@@ -126,7 +126,7 @@ public partial class GameAccountBar : UserControl
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not load avatars: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not load avatars: " + ex.Message);
                 }
                 if (token.IsCancellationRequested)
                     return;
@@ -145,7 +145,7 @@ public partial class GameAccountBar : UserControl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -183,7 +183,7 @@ public partial class GameAccountBar : UserControl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The outfit list could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The outfit list could not be loaded: " + ex.Message);
         }
     }
 
@@ -233,7 +233,7 @@ public partial class GameAccountBar : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The account switch failed: " + ex);
+            App.Logger.WriteWarning(LOG_IDENT, "The account switch failed: " + ex);
             Frontend.ShowMessageBox(AccountException.Describe(ex), MessageBoxImage.Warning);
             Revert(previous);
         }

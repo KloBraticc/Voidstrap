@@ -35,7 +35,7 @@ internal static class RobloxGameExtras
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Social links could not be loaded for " + universeId + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Social links could not be loaded for " + universeId + ": " + ex.Message);
         }
         return links;
     }
@@ -74,7 +74,7 @@ internal static class RobloxGameExtras
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Discord server icon could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Discord server icon could not be loaded: " + ex.Message);
         }
     }
 
@@ -140,7 +140,7 @@ internal static class RobloxGameExtras
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Game updates could not be loaded for " + universeId + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Game updates could not be loaded for " + universeId + ": " + ex.Message);
         }
         return posts;
     }

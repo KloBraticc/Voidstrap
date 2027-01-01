@@ -162,7 +162,7 @@ internal static class AppControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The text overrides could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The text overrides could not be read: " + ex.Message);
         }
         return new Dictionary<string, string>(StringComparer.Ordinal);
     }
@@ -190,7 +190,7 @@ internal static class AppControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The text overrides could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The text overrides could not be saved: " + ex.Message);
         }
     }
 
@@ -218,7 +218,7 @@ internal static class AppControl
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "A window could not be updated: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "A window could not be updated: " + ex.Message);
             }
         }
     }
@@ -345,7 +345,7 @@ internal static class AppControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The background state could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The background state could not be read: " + ex.Message);
         }
         return result;
     }
@@ -392,7 +392,7 @@ internal static class AppControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The stored background could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The stored background could not be removed: " + ex.Message);
         }
         WriteBackgroundState(null, 1.0, 0.0, false);
     }
@@ -428,7 +428,7 @@ internal static class AppControl
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The background state could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The background state could not be saved: " + ex.Message);
             return;
         }
         Application? app = System.Windows.Application.Current;
@@ -444,7 +444,7 @@ internal static class AppControl
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LogIdent, "The background could not be applied: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The background could not be applied: " + ex.Message);
                 }
             }),
             System.Windows.Threading.DispatcherPriority.Background

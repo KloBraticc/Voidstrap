@@ -5,6 +5,7 @@ using System.Windows.Media.Imaging;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.UI.Elements.About;
 using Voidstrap.UI.ViewModels.Settings;
+using Voidstrap.UI.ViewModels.Settings.Clients;
 using SettingsViewModel = Voidstrap.UI.ViewModels.Settings.MainWindowViewModel;
 
 namespace Voidstrap.UI.ViewModels.Installer
@@ -40,7 +41,7 @@ namespace Voidstrap.UI.ViewModels.Installer
 
         public event EventHandler<NextAction>? CloseWindowRequest;
 
-        public string SelectedTargetName => TargetTitle(CurrentTarget()) ?? Strings.LaunchMenu_LaunchRoblox;
+        public string SelectedTargetName => CurrentTarget()?.Title ?? Strings.LaunchMenu_LaunchRoblox;
 
         public string CurrentAccountTitle =>
             string.IsNullOrWhiteSpace(_currentAccount?.DisplayName) ? _currentAccount?.Username ?? Strings.Accounts_NotSignedIn
@@ -126,7 +127,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The account switch failed: " + ex);
+                App.Logger.WriteWarning(LOG_IDENT, "The account switch failed: " + ex);
                 Frontend.ShowMessageBox(AccountException.Describe(ex), MessageBoxImage.Warning);
             }
             finally
@@ -163,7 +164,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
                 _accountStatus = AccountException.Describe(ex);
             }
             finally
@@ -196,7 +197,7 @@ namespace Voidstrap.UI.ViewModels.Installer
                 }
                 catch (Exception ex) when (!token.IsCancellationRequested)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "The current account could not be refreshed: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "The current account could not be refreshed: " + ex.Message);
                 }
 
                 List<SavedAccount> saved = await SavedAccounts.LoadAsync(token);
@@ -210,7 +211,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Saved accounts could not be reloaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Saved accounts could not be reloaded: " + ex.Message);
             }
         }
 
@@ -272,7 +273,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The account avatar could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The account avatar could not be loaded: " + ex.Message);
             }
             finally
             {
@@ -281,59 +282,20 @@ namespace Voidstrap.UI.ViewModels.Installer
             }
         }
 
-        public IReadOnlyList<object> LaunchTargets()
-        {
-            DownloadsViewModel downloads = DownloadsViewModel.Shared;
-            IEnumerable<object> players = downloads.Items.Where(download => download.LaunchMode == LaunchMode.Player && !download.IsComingSoon);
-            IEnumerable<object> studios = downloads.Items.Where(download => download.LaunchMode == LaunchMode.Studio);
-            if (!Voidstrap.Utility.Platform.IsWindows)
-                return [.. players, .. studios];
-            return [.. players, .. studios, .. (downloads.Vr != null ? new object[] { downloads.Vr } : [])];
-        }
+        public IReadOnlyList<ManagedClient> LaunchTargets() =>
+            [
+                .. DownloadsViewModel
+                    .Shared.Clients.Where(static client => client is not SmoothieClient)
+                    .OrderBy(static client => client is SteamVrClient ? 2 : client.LaunchMode == LaunchMode.Studio ? 1 : 0),
+            ];
 
-        public object? CurrentTarget()
-        {
-            DownloadsViewModel downloads = DownloadsViewModel.Shared;
-            string code = SettingsViewModel.StoredLaunchClient;
-            if (downloads.Vr != null && string.Equals(code, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
-                return downloads.Vr;
-            LaunchMode mode = StudioSelected ? LaunchMode.Studio : LaunchMode.Player;
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                bool mocktail = LinuxRuntimeChoice.UsesMocktail(mode);
-                bool rosemary = LinuxRuntimeChoice.UsesRosemary(mode);
-                DownloadsViewModel.DownloadItem? runtime = downloads.Items.FirstOrDefault(download =>
-                    download.LaunchMode == mode && !download.IsComingSoon && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
-                );
-                if (runtime != null)
-                    return runtime;
-            }
-            if (mode == LaunchMode.Player && App.Settings.Prop.UseVng && downloads.VngItem is DownloadsViewModel.DownloadItem vng)
-                return vng;
-            return downloads.Items.FirstOrDefault(download => download.LaunchMode == mode && !download.IsVng && !download.IsComingSoon);
-        }
+        public ManagedClient? CurrentTarget() =>
+            DownloadsViewModel.Shared.FindLaunchTarget(SettingsViewModel.StoredLaunchClient, StudioSelected ? LaunchMode.Studio : LaunchMode.Player);
 
         public static bool StudioSelected => App.Settings.Prop.LaunchSelectionIndex == 1;
 
-        public static string? TargetTitle(object? target) =>
-            target switch
-            {
-                DownloadsViewModel.DownloadItem download => download.Title,
-                DownloadsViewModel.VrItem vr => vr.Title,
-                _ => null,
-            };
-
-        public static ImageSource? TargetIcon(object? target)
-        {
-            if (target is DownloadsViewModel.DownloadItem download)
-                return download.ListIconImage ?? (download.IsMocktail ? MocktailIconSource.Value : null);
-
-            return target switch
-            {
-                DownloadsViewModel.VrItem vr => vr.IconImage,
-                _ => null,
-            };
-        }
+        public static ImageSource? TargetIcon(ManagedClient? target) =>
+            target?.Icon ?? (target is LinuxRuntimeClient { RuntimeKey: LinuxRuntimeChoice.Mocktail } ? MocktailIconSource.Value : null);
 
         private static ImageSource? LoadMocktailIcon()
         {
@@ -358,28 +320,13 @@ namespace Voidstrap.UI.ViewModels.Installer
             }
         }
 
-        public void SelectTarget(object target)
+        public void SelectTarget(ManagedClient target)
         {
-            if (target is DownloadsViewModel.DownloadItem { IsComingSoon: true })
+            if (!DownloadsViewModel.Shared.TryUseForLaunches(target))
                 return;
             bool accountSwitchingWasSupported = SavedAccounts.SwitchingSupported;
-            switch (target)
-            {
-                case DownloadsViewModel.VrItem:
-                    App.Settings.Prop.LaunchSelectedClient = App.SteamVrLaunchClientCode;
-                    App.Settings.Prop.LaunchSelectionIndex = 0;
-                    break;
-                case DownloadsViewModel.DownloadItem download:
-                    App.Settings.Prop.LaunchSelectedClient = "";
-                    App.Settings.Prop.LaunchSelectionIndex = download.LaunchMode == LaunchMode.Studio ? 1 : 0;
-                    if (Voidstrap.Utility.Platform.UsesLinuxHost)
-                        LinuxRuntimeChoice.Select(download.LaunchMode, download.RuntimeKey);
-                    if (download.LaunchMode == LaunchMode.Player && DownloadsViewModel.Shared.VngItem is DownloadsViewModel.DownloadItem vng)
-                        vng.UseVng = download.IsVng;
-                    break;
-                default:
-                    return;
-            }
+            App.Settings.Prop.LaunchSelectedClient = target is SteamVrClient ? App.SteamVrLaunchClientCode : "";
+            App.Settings.Prop.LaunchSelectionIndex = target.LaunchMode == LaunchMode.Studio ? 1 : 0;
             App.Settings.SaveDeferred();
             OnPropertyChanged(nameof(SelectedTargetName));
             if (accountSwitchingWasSupported != SavedAccounts.SwitchingSupported)

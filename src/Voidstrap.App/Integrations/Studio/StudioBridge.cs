@@ -88,7 +88,7 @@ public static class StudioBridge
                 {
                 }
                 _listener = null;
-                App.Logger.WriteLine(LogTag, "Could not start listener: " + ex.Message);
+                App.Logger.WriteWarning(LogTag, "Could not start listener: " + ex.Message);
             }
             StartFallbackCore();
         }
@@ -119,7 +119,7 @@ public static class StudioBridge
             _cts?.Dispose();
             _cts = null;
             _loopTask = null;
-            App.Logger.WriteLine(LogTag, "Could not start the fallback listener: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Could not start the fallback listener: " + ex.Message);
         }
     }
 
@@ -146,7 +146,7 @@ public static class StudioBridge
             }
             catch (Exception ex3)
             {
-                App.Logger.WriteLine(LogTag, "Request error: " + ex3.Message);
+                App.Logger.WriteWarning(LogTag, "Request error: " + ex3.Message);
                 try
                 {
                     context.Response.StatusCode = 500;
@@ -322,7 +322,7 @@ public static class StudioBridge
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogTag, "Request error: " + ex.Message);
+            App.Logger.WriteWarning(LogTag, "Request error: " + ex.Message);
         }
     }
 
@@ -568,7 +568,7 @@ public static class StudioBridge
         }
         catch (Exception ex2)
         {
-            App.Logger.WriteLine(LogTag, "Shutdown failed: " + ex2.Message);
+            App.Logger.WriteWarning(LogTag, "Shutdown failed: " + ex2.Message);
         }
         try
         {

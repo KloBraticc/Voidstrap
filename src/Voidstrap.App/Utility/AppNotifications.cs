@@ -421,7 +421,7 @@ public static class AppNotifications
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not update the notification inbox: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not update the notification inbox: " + ex.Message);
         }
         finally
         {
@@ -446,7 +446,7 @@ public static class AppNotifications
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not read the notification inbox: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not read the notification inbox: " + ex.Message);
             return [];
         }
     }
@@ -476,7 +476,7 @@ public static class AppNotifications
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "A notification listener failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "A notification listener failed: " + ex.Message);
             }
         }
     }

@@ -29,7 +29,7 @@ public class LanguageFlagConverter : IValueConverter
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LanguageFlagConverter", "Flag could not be loaded from " + source + ": " + ex.Message);
+            App.Logger?.WriteWarning("LanguageFlagConverter", "Flag could not be loaded from " + source + ": " + ex.Message);
             return null;
         }
     }

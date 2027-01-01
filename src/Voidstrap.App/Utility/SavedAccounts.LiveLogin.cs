@@ -49,7 +49,7 @@ public static partial class SavedAccounts
             var read = Task.Run(() => host.SecureStore.GetAsync(MocktailSecretName, path, timeout.Token));
             if (!read.Wait(TimeSpan.FromSeconds(3)))
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The Mocktail secure login did not answer in time, continuing without it");
+                App.Logger?.WriteWarning(LOG_IDENT, "The Mocktail secure login did not answer in time, continuing without it");
                 return null;
             }
             var result = read.Result;
@@ -58,7 +58,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The Mocktail secure login could not be read: " + ex.GetType().Name);
+            App.Logger?.WriteWarning(LOG_IDENT, "The Mocktail secure login could not be read: " + ex.GetType().Name);
         }
         return _mocktailSecretCookie;
     }
@@ -89,7 +89,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The Mocktail login could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The Mocktail login could not be saved: " + ex.Message);
             return false;
         }
         finally
@@ -197,7 +197,7 @@ public static partial class SavedAccounts
             }
             catch (AccountException)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Roblox did not answer, so the saved login of this account was not refreshed");
+                App.Logger?.WriteWarning(LOG_IDENT, "Roblox did not answer, so the saved login of this account was not refreshed");
             }
 
             RoReviewService.InvalidateSession();
@@ -231,7 +231,7 @@ public static partial class SavedAccounts
         {
             var result = await host.SecureStore.DeleteAsync(MocktailSecretName, live).ConfigureAwait(false);
             if (!result.Succeeded)
-                App.Logger?.WriteLine(LOG_IDENT, "The old Mocktail secure login could not be removed: " + result.Failure?.Code);
+                App.Logger?.WriteWarning(LOG_IDENT, "The old Mocktail secure login could not be removed: " + result.Failure?.Code);
         }
         _mocktailSecretReadAt = DateTime.MinValue;
         _mocktailSecretCookie = null;
@@ -248,7 +248,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (IsConnectionFailure(ex))
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Roblox did not confirm the saved login, switching to it anyway: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Roblox did not confirm the saved login, switching to it anyway: " + ex.Message);
             return;
         }
         if (verified != null && !Matches(saved, verified))
@@ -276,7 +276,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (IsConnectionFailure(ex))
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Roblox did not confirm the signed in account: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Roblox did not confirm the signed in account: " + ex.Message);
             userId = FindLaunchAccountPreview(liveCookie)?.Account.UserId ?? 0;
             if (userId == 0 || userId == targetUserId)
                 throw new AccountException(Strings.Ui_Friends_Failed, ex);
@@ -298,7 +298,7 @@ public static partial class SavedAccounts
             }
             catch (InvalidDataException)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The Roblox login file is damaged, so only its session is kept");
+                App.Logger?.WriteWarning(LOG_IDENT, "The Roblox login file is damaged, so only its session is kept");
             }
         }
         if (!string.IsNullOrEmpty(liveCookie))
@@ -368,7 +368,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "A rotated Roblox session could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "A rotated Roblox session could not be saved: " + ex.Message);
         }
         finally
         {

@@ -42,7 +42,7 @@ internal static class MacOSFileDialog
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("MacOSFileDialog::Attach", "Could not register the file picker: " + ex.Message);
+			App.Logger.WriteWarning("MacOSFileDialog::Attach", "Could not register the file picker: " + ex.Message);
 		}
 	}
 
@@ -83,7 +83,7 @@ internal static class MacOSFileDialog
 			{
 				string detail = error.GetAwaiter().GetResult().Trim();
 				if (detail.Length > 0 && !detail.Contains("(-128)", StringComparison.Ordinal))
-					App.Logger.WriteLine(LOG_IDENT, "The file picker failed: " + detail);
+					App.Logger.WriteWarning(LOG_IDENT, "The file picker failed: " + detail);
 				return null;
 			}
 
@@ -96,7 +96,7 @@ internal static class MacOSFileDialog
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine(LOG_IDENT, "The file picker failed: " + ex.Message);
+			App.Logger.WriteWarning(LOG_IDENT, "The file picker failed: " + ex.Message);
 			return null;
 		}
 	}
@@ -130,7 +130,7 @@ internal static class MacOSFileDialog
 			{
 				string detail = (await error).Trim();
 				if (detail.Length > 0 && !detail.Contains("(-128)", StringComparison.Ordinal))
-					App.Logger.WriteLine(LOG_IDENT, "The file picker failed: " + detail);
+					App.Logger.WriteWarning(LOG_IDENT, "The file picker failed: " + detail);
 				return null;
 			}
 			string[] paths = ReadPaths(await output, allowMultiple);
@@ -138,7 +138,7 @@ internal static class MacOSFileDialog
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine(LOG_IDENT, "The file picker failed: " + ex.Message);
+			App.Logger.WriteWarning(LOG_IDENT, "The file picker failed: " + ex.Message);
 			return null;
 		}
 		finally
@@ -159,7 +159,7 @@ internal static class MacOSFileDialog
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine(LOG_IDENT, "The session overlay could not be hidden for the file picker: " + ex.Message);
+			App.Logger.WriteWarning(LOG_IDENT, "The session overlay could not be hidden for the file picker: " + ex.Message);
 			return false;
 		}
 	}
@@ -175,7 +175,7 @@ internal static class MacOSFileDialog
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine(LOG_IDENT, "The session overlay could not be restored after the file picker: " + ex.Message);
+			App.Logger.WriteWarning(LOG_IDENT, "The session overlay could not be restored after the file picker: " + ex.Message);
 		}
 	}
 

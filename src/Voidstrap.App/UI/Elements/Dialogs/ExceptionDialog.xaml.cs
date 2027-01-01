@@ -122,7 +122,7 @@ public partial class ExceptionDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ExceptionDialog::Copy", "Clipboard write failed: " + ex.Message);
+            App.Logger.WriteWarning("ExceptionDialog::Copy", "Clipboard write failed: " + ex.Message);
             return;
         }
         ShowCopyFeedback();

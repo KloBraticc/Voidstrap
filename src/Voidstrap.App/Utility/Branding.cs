@@ -213,7 +213,7 @@ internal static class Branding
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The custom icon could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The custom icon could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -302,7 +302,7 @@ internal static class Branding
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The icon file could not be read directly: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The icon file could not be read directly: " + ex.Message);
         }
         try
         {
@@ -310,7 +310,7 @@ internal static class Branding
         }
         catch (Exception ex) when (ex is InvalidDataException or NotSupportedException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The image library could not read the file, trying the system decoder: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The image library could not read the file, trying the system decoder: " + ex.Message);
         }
         BitmapSource? system = SafeImaging.FromFile(path, 1024);
         if (system == null)

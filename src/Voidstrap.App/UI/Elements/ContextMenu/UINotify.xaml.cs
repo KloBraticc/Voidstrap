@@ -199,7 +199,7 @@ namespace Voidstrap.UI.Elements.Overlay
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("NotificationWindow::ProcessQueue", "Notification cleanup failed: " + ex.Message);
+                App.Logger.WriteWarning("NotificationWindow::ProcessQueue", "Notification cleanup failed: " + ex.Message);
             }
         }
 
@@ -293,7 +293,7 @@ namespace Voidstrap.UI.Elements.Overlay
             catch (Exception ex)
             {
                 _queue.Clear();
-                App.Logger.WriteLine("NotificationWindow::ProcessQueue", "Notification processing stopped: " + ex.Message);
+                App.Logger.WriteWarning("NotificationWindow::ProcessQueue", "Notification processing stopped: " + ex.Message);
             }
             finally
             {
@@ -357,7 +357,7 @@ namespace Voidstrap.UI.Elements.Overlay
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("NotificationWindow", "The notification image could not be resized: " + ex.Message);
+                App.Logger.WriteWarning("NotificationWindow", "The notification image could not be resized: " + ex.Message);
                 return source;
             }
         }
@@ -499,7 +499,7 @@ namespace Voidstrap.UI.Elements.Overlay
                 }
                 catch (InvalidOperationException ex)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         "NotificationWindow::Prewarm",
                         "The notification window could not be built ahead of time: " + ex.Message
                     );
@@ -545,7 +545,7 @@ namespace Voidstrap.UI.Elements.Overlay
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("NotificationWindow::Prewarm", "The notification surface could not be prepared: " + ex.Message);
+                App.Logger.WriteWarning("NotificationWindow::Prewarm", "The notification surface could not be prepared: " + ex.Message);
             }
         }
 
@@ -973,7 +973,7 @@ namespace Voidstrap.UI.Elements.Overlay
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("NotificationWindow::MoveTopRight", "The notification could not be positioned: " + ex.Message);
+                App.Logger.WriteWarning("NotificationWindow::MoveTopRight", "The notification could not be positioned: " + ex.Message);
                 return false;
             }
         }

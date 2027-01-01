@@ -161,7 +161,7 @@ public static class StudioProjects
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Studio history read failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Studio history read failed: " + ex.Message);
         }
         return keys;
     }
@@ -311,7 +311,7 @@ public static class StudioProjects
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Universe details failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Universe details failed: " + ex.Message);
             }
         }
         list = list.OrderBy(p => Array.IndexOf(universeIds.ToArray(), p.UniverseId)).ToList();
@@ -401,7 +401,7 @@ public static class StudioProjects
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Icon fetch failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Icon fetch failed: " + ex.Message);
                 pending.AddRange(chunk.Where(p => string.IsNullOrEmpty(p.IconUrl)));
             }
         }
@@ -421,7 +421,7 @@ public static class StudioProjects
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Modified dates failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Modified dates failed: " + ex.Message);
         }
     }
 }

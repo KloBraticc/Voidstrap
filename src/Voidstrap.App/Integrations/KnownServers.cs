@@ -96,7 +96,7 @@ internal static class KnownServers
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The known servers could not be saved: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The known servers could not be saved: " + ex.Message);
             }
         }
     }
@@ -119,7 +119,7 @@ internal static class KnownServers
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The known servers could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The known servers could not be read: " + ex.Message);
         }
         return place;
     }

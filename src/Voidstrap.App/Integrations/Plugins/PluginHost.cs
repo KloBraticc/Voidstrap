@@ -310,7 +310,7 @@ public static partial class PluginHost
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The mods folder could not be watched: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The mods folder could not be watched: " + ex.Message);
         }
         if (!PluginConsent.GetStates().Any(state => state.Value && !state.Key.Contains('#')))
             FirstLoad.TrySetResult();
@@ -426,7 +426,7 @@ public static partial class PluginHost
     {
         try
         {
-            App.Logger.WriteLine(LogIdent, "The mods folder watch hit an error: " + Describe(e.GetException()));
+            App.Logger.WriteWarning(LogIdent, "The mods folder watch hit an error: " + Describe(e.GetException()));
             lock (Gate)
             {
                 if (!_started)
@@ -440,7 +440,7 @@ public static partial class PluginHost
                 _watcherErrors++;
                 if (_watcherErrors > 5)
                 {
-                    App.Logger.WriteLine(LogIdent, "Paused automatic mods folder watching after repeated errors");
+                    App.Logger.WriteWarning(LogIdent, "Paused automatic mods folder watching after repeated errors");
                     return;
                 }
                 int delayMs = Math.Min(16000, 500 * (1 << Math.Min(_watcherErrors - 1, 5)));
@@ -450,7 +450,7 @@ public static partial class PluginHost
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The mods folder watch error could not be handled: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The mods folder watch error could not be handled: " + ex.Message);
         }
     }
 
@@ -479,7 +479,7 @@ public static partial class PluginHost
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogIdent, "The mods folder could not be watched again: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The mods folder could not be watched again: " + ex.Message);
             }
         }
     }

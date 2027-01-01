@@ -104,6 +104,8 @@ internal static partial class NativeImaging
     [LibraryImport(Library, EntryPoint = "vi_free")]
     private static partial void Free(IntPtr pixels, nuint length);
 
+    private const uint RequiredVersion = 8;
+
     public static bool IsAvailable
     {
         get
@@ -112,17 +114,21 @@ internal static partial class NativeImaging
             if (state != StateUnknown)
                 return state == StateReady;
             int resolved;
+            string reason = "";
             try
             {
-                resolved = Version() >= 8 ? StateReady : StateMissing;
+                uint version = Version();
+                resolved = version >= RequiredVersion ? StateReady : StateMissing;
+                reason = "version " + version + " is older than " + RequiredVersion;
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
                 resolved = StateMissing;
+                reason = ex.GetType().Name;
             }
             Interlocked.CompareExchange(ref _state, resolved, StateUnknown);
             if (resolved == StateMissing)
-                App.Logger?.WriteLine("NativeImaging", "Native image library is not available, using the managed decoder");
+                App.Logger?.WriteWarning("NativeImaging", "Native image library is not usable (" + reason + "), using the managed decoder");
             return resolved == StateReady;
         }
     }
@@ -173,7 +179,7 @@ internal static partial class NativeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("NativeImaging", "Native decode failed: " + ex.Message);
+            App.Logger?.WriteWarning("NativeImaging", "Native decode failed: " + ex.Message);
             return false;
         }
         finally
@@ -197,7 +203,7 @@ internal static partial class NativeImaging
             status = TextureDecode(data, (nuint)bytes.Length, (uint)format, (uint)width, (uint)height, output, (nuint)decoded.Length);
         if (status != StatusOk)
         {
-            App.Logger?.WriteLine(LOG_IDENT, $"A {format} texture could not be decoded, status {status}");
+            App.Logger?.WriteWarning(LOG_IDENT, $"A {format} texture could not be decoded, status {status}");
             return false;
         }
         pixels = decoded;
@@ -253,7 +259,7 @@ internal static partial class NativeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("NativeImaging", "Native resize failed: " + ex.Message);
+            App.Logger?.WriteWarning("NativeImaging", "Native resize failed: " + ex.Message);
             return false;
         }
     }
@@ -287,7 +293,7 @@ internal static partial class NativeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("NativeImaging", "Native encode failed: " + ex.Message);
+            App.Logger?.WriteWarning("NativeImaging", "Native encode failed: " + ex.Message);
             encoded = Array.Empty<byte>();
             return false;
         }
@@ -325,7 +331,7 @@ internal static partial class NativeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("NativeImaging", "Native identify failed: " + ex.Message);
+            App.Logger?.WriteWarning("NativeImaging", "Native identify failed: " + ex.Message);
             return false;
         }
     }
@@ -407,7 +413,7 @@ internal static partial class NativeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("NativeImaging", "Native animation decode failed: " + ex.Message);
+            App.Logger?.WriteWarning("NativeImaging", "Native animation decode failed: " + ex.Message);
             return false;
         }
         finally
@@ -480,7 +486,7 @@ internal static partial class NativeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("NativeImaging", "Native GIF encode failed: " + ex.Message);
+            App.Logger?.WriteWarning("NativeImaging", "Native GIF encode failed: " + ex.Message);
             encoded = Array.Empty<byte>();
             return false;
         }

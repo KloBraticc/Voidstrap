@@ -178,7 +178,7 @@ public class FastFlagManager : JsonManager<Dictionary<string, object>>
 
     private void LogChanges()
     {
-        const string LOG_IDENT = "FastFlagManager::SetValue";
+        const string LOG_IDENT = "FastFlagManager::LogChanges";
         KeyValuePair<string, (string? From, string? To)>[] changes;
         lock (_changes)
         {
@@ -244,7 +244,7 @@ public class FastFlagManager : JsonManager<Dictionary<string, object>>
         {
             return GetValue(flag);
         }
-        App.Logger.WriteLine("FastFlagManager::GetPreset", "Could not find preset " + name);
+        App.Logger.WriteWarning("FastFlagManager::GetPreset", "Could not find preset " + name);
         return null;
     }
 

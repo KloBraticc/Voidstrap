@@ -36,7 +36,7 @@ internal sealed class WindowsMusicDuckingAudio : IMusicDuckingAudio
         catch (Exception ex) when (ex is COMException or InvalidOperationException)
         {
             if (!_failureLogged)
-                App.Logger?.WriteLine(LOG_IDENT, "Windows audio could not be read: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Windows audio could not be read: " + ex.Message);
             _failureLogged = true;
         }
         _sources = sources;

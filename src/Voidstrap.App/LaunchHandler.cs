@@ -54,7 +54,7 @@ public static class LaunchHandler
         }
         catch (Exception auditEx)
         {
-            App.Logger.WriteLine("WindowAudit", "audit harness failed: " + auditEx);
+            App.Logger.WriteWarning("WindowAudit", "audit harness failed: " + auditEx);
         }
         RestoreConfiguration(configuration);
         App.Terminate(passed ? ErrorCode.ERROR_SUCCESS : ErrorCode.ERROR_INSTALL_FAILURE);
@@ -73,7 +73,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("WindowAudit", "Could not snapshot the configuration: " + ex.Message);
+            App.Logger.WriteWarning("WindowAudit", "Could not snapshot the configuration: " + ex.Message);
         }
         return files;
     }
@@ -97,7 +97,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("WindowAudit", "Could not restore the configuration: " + ex.Message);
+            App.Logger.WriteWarning("WindowAudit", "Could not restore the configuration: " + ex.Message);
         }
     }
 
@@ -379,7 +379,8 @@ public static class LaunchHandler
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             bool raised = Voidstrap.Platform.Linux.LinuxWindowInterop.TryRaiseVoidstrapWindow(Strings.Menu_Title);
-            App.Logger.WriteLine(
+            App.Logger.Write(
+                raised ? LogSeverity.Info : LogSeverity.Warning,
                 "LaunchHandler::LaunchSettings",
                 raised ? "Brought the open Voidstrap window to the front" : "The open Voidstrap window could not be found on this desktop"
             );
@@ -403,7 +404,8 @@ public static class LaunchHandler
                 foreach (Process other in others)
                     other.Dispose();
             }
-            App.Logger.WriteLine(
+            App.Logger.Write(
+                raised ? LogSeverity.Info : LogSeverity.Warning,
                 "LaunchHandler::LaunchSettings",
                 raised ? "Brought the open Voidstrap window to the front" : "The open Voidstrap window could not be brought to the front"
             );
@@ -619,7 +621,7 @@ public static class LaunchHandler
             }
             if (AssetWarpLegacyCleanup.HasHostsEntries())
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "LaunchHandler::LaunchRoblox",
                     "Leftover AssetWarp routing is still in the hosts file, Roblox assets will fail to load until it is removed"
                 );
@@ -645,7 +647,7 @@ public static class LaunchHandler
                     catch { }
                     App.Logger.WriteLine(
                         "LaunchHandler::LaunchRoblox",
-                        "Fresh user-initiated launch detected cleared stale matchmaker attempt counters"
+                        "New launch by the user, cleared the old matchmaker attempt counters"
                     );
                 }
             }
@@ -729,7 +731,7 @@ public static class LaunchHandler
                         }
                         else if (t.IsFaulted)
                         {
-                            App.Logger.WriteLine("LaunchHandler::LaunchRoblox", "An exception occurred when running the bootstrapper");
+                            App.Logger.WriteWarning("LaunchHandler::LaunchRoblox", "An exception occurred when running the bootstrapper");
                             if (t.Exception != null)
                             {
                                 App.FinalizeExceptionHandling(t.Exception);
@@ -814,7 +816,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::KeepAliveUntilPortableSessionEnds", "The shutdown mode could not be set: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::KeepAliveUntilPortableSessionEnds", "The shutdown mode could not be set: " + ex.Message);
         }
 
         try
@@ -849,7 +851,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::KeepAliveUntilPortableSessionEnds", "The session could not be held open: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::KeepAliveUntilPortableSessionEnds", "The session could not be held open: " + ex.Message);
         }
 
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -885,7 +887,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::CloseSettingsWindows", "The Voidstrap window could not be closed: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::CloseSettingsWindows", "The Voidstrap window could not be closed: " + ex.Message);
         }
     }
 
@@ -912,7 +914,7 @@ public static class LaunchHandler
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LaunchHandler::ReleaseLaunchKeepAlive", "The session window could not be closed: " + ex.Message);
+                App.Logger.WriteWarning("LaunchHandler::ReleaseLaunchKeepAlive", "The session window could not be closed: " + ex.Message);
             }
         }
 
@@ -929,7 +931,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::ReleaseLaunchKeepAlive", "The session window could not be reached: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::ReleaseLaunchKeepAlive", "The session window could not be reached: " + ex.Message);
         }
     }
 
@@ -941,7 +943,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::WaitForPortableSession", "The launch wait ended early: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::WaitForPortableSession", "The launch wait ended early: " + ex.Message);
         }
     }
 
@@ -982,7 +984,7 @@ public static class LaunchHandler
             }
             await Task.Delay(500, cancellationToken);
         }
-        App.Logger.WriteLine(
+        App.Logger.WriteWarning(
             "LaunchHandler::WaitForMacProcessAsync",
             processName + " did not appear in the process list, activity tracking is skipped for this launch"
         );
@@ -1097,7 +1099,7 @@ public static class LaunchHandler
                     catch (OperationCanceledException) { }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("LaunchHandler::StartStudioResident", "Waiting for Roblox Studio failed: " + ex.Message);
+                        App.Logger.WriteWarning("LaunchHandler::StartStudioResident", "Waiting for Roblox Studio failed: " + ex.Message);
                     }
 
                     App.Logger.WriteLine("LaunchHandler::StartStudioResident", "Roblox Studio has exited, shutting down");
@@ -1107,7 +1109,7 @@ public static class LaunchHandler
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "LaunchHandler::StartStudioResident",
                             "The Studio integration could not be stopped: " + ex.Message
                         );
@@ -1121,7 +1123,7 @@ public static class LaunchHandler
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("LaunchHandler::StartStudioResident", "The cleaner could not finish: " + ex.Message);
+                            App.Logger.WriteWarning("LaunchHandler::StartStudioResident", "The cleaner could not finish: " + ex.Message);
                         }
                     }
 
@@ -1143,7 +1145,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "LaunchHandler::StartStudioResident",
                 "Voidstrap could not stay resident for Roblox Studio: " + ex.Message
             );
@@ -1244,7 +1246,7 @@ public static class LaunchHandler
                     catch (OperationCanceledException) { }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "LaunchHandler::StartResidentWatcher",
                             "The resident watcher stopped unexpectedly: " + ex.Message
                         );
@@ -1268,7 +1270,7 @@ public static class LaunchHandler
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "Auto fullscreen could not be released: " + ex.Message);
+                        App.Logger.WriteWarning("LaunchHandler::StartResidentWatcher", "Auto fullscreen could not be released: " + ex.Message);
                     }
 
                     try
@@ -1277,7 +1279,7 @@ public static class LaunchHandler
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "The watcher could not be disposed: " + ex.Message);
+                        App.Logger.WriteWarning("LaunchHandler::StartResidentWatcher", "The watcher could not be disposed: " + ex.Message);
                     }
 
                     if (App.Settings.Prop.CleanerOptions != CleanerOptions.Never)
@@ -1288,7 +1290,7 @@ public static class LaunchHandler
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "The cleaner could not finish: " + ex.Message);
+                            App.Logger.WriteWarning("LaunchHandler::StartResidentWatcher", "The cleaner could not finish: " + ex.Message);
                         }
                     }
 
@@ -1331,7 +1333,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "The resident watcher could not start: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::StartResidentWatcher", "The resident watcher could not start: " + ex.Message);
             return false;
         }
     }
@@ -1347,12 +1349,12 @@ public static class LaunchHandler
                 App.Logger.WriteLine(LOG_IDENT, "Rosemary closed normally with code " + exitCode);
                 return;
             }
-            App.Logger.WriteLine(LOG_IDENT, "Rosemary closed unexpectedly with code " + exitCode);
+            App.Logger.WriteWarning(LOG_IDENT, "Rosemary closed unexpectedly with code " + exitCode);
             ShowRosemaryFailure(Strings.Dialog_PlayerError_ClosedUnexpectedly, canRetry: false);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Rosemary exit code could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The Rosemary exit code could not be read: " + ex.Message);
         }
     }
 
@@ -1389,7 +1391,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::RuntimeProcessExit", "Mocktail exit diagnostics could not be read: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::RuntimeProcessExit", "Mocktail exit diagnostics could not be read: " + ex.Message);
         }
     }
 
@@ -1486,11 +1488,11 @@ public static class LaunchHandler
                     Directory.CreateDirectory(Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot);
                     App.GlobalSettings.Load();
                     if (!File.Exists(App.GlobalSettings.FileLocation) && !App.GlobalSettings.Save())
-                        App.Logger.WriteLine(LOG_IDENT, "Roblox's global settings file could not be created");
+                        App.Logger.WriteWarning(LOG_IDENT, "Roblox's global settings file could not be created");
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Roblox's global settings could not be prepared: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Roblox's global settings could not be prepared: " + ex.Message);
                 }
             }
             App.FastFlags.Save();
@@ -1501,7 +1503,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "FastFlags could not be applied: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "FastFlags could not be applied: " + ex.Message);
         }
         try
         {
@@ -1513,7 +1515,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Mods could not be applied: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Mods could not be applied: " + ex.Message);
         }
 
         launchTarget = await TakePortableServerAsync(player ? LaunchMode.Player : LaunchMode.Studio, launchTarget, cancellation);
@@ -1560,7 +1562,7 @@ public static class LaunchHandler
             int processId = await ObserveRosemaryStartupAsync(process, application, cancellation);
             if (processId == 0)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Rosemary exited during startup with code " + process.ExitCode);
+                App.Logger.WriteWarning(LOG_IDENT, "Rosemary exited during startup with code " + process.ExitCode);
                 ShowRosemaryFailure(Strings.Dialog_PlayerError_FailedLaunch);
                 return false;
             }
@@ -1594,7 +1596,7 @@ public static class LaunchHandler
         if (await Voidstrap.Platform.Linux.LinuxRosemary.CloseAsync(application, cancellation))
             return true;
 
-        App.Logger.WriteLine(LOG_IDENT, "The previous Rosemary session did not exit");
+        App.Logger.WriteWarning(LOG_IDENT, "The previous Rosemary session did not exit");
         ShowPortableLaunchFailure(Strings.Accounts_CloseRobloxFailed);
         return false;
     }
@@ -1771,7 +1773,7 @@ public static class LaunchHandler
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "LaunchHandler::LaunchPortableRuntime",
                             "Linux modifications could not be prepared: " + ex.Message
                         );
@@ -1790,7 +1792,7 @@ public static class LaunchHandler
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "LaunchHandler::LaunchPortableRuntime",
                             "Studio modifications could not be prepared: " + ex.Message
                         );
@@ -1896,7 +1898,7 @@ public static class LaunchHandler
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "LaunchHandler::LaunchPortableRuntime",
                             "Linux modifications could not be prepared: " + ex.Message
                         );
@@ -1911,7 +1913,7 @@ public static class LaunchHandler
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "LaunchHandler::LaunchPortableRuntime",
                             "Mocktail settings could not be prepared: " + ex.Message
                         );
@@ -1937,7 +1939,8 @@ public static class LaunchHandler
                         ClosePortableLaunchDialog
                     );
 
-                    App.Logger.WriteLine(
+                    App.Logger.Write(
+                        downloaded ? LogSeverity.Info : LogSeverity.Warning,
                         "LaunchHandler::FirstRun",
                         downloaded
                             ? "Roblox downloaded, settings and mods will apply on this launch"
@@ -2026,7 +2029,7 @@ public static class LaunchHandler
                 }
                 if (configuration.RetainedConfigurationFile is { } retainedFile)
                 {
-                    App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", "The damaged runtime configuration was replaced, the original is kept as " + retainedFile);
+                    App.Logger.WriteWarning("LaunchHandler::LaunchPortableRuntime", "The damaged runtime configuration was replaced, the original is kept as " + retainedFile);
                     Voidstrap.Utility.AppNotifications.RecordInfo("runtime:recovery", Strings.Notifications_Recovery, retainedFile);
                 }
                 if (!prepared.Succeeded)
@@ -2050,7 +2053,7 @@ public static class LaunchHandler
                 ReportSkippedAssets(configuration);
                 if (configuration.ConflictingAssets.Count > 0)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         "LaunchHandler::LaunchPortableRuntime",
                         configuration.ConflictingAssets.Count
                             + " mod files were skipped because an overlay path already exists: "
@@ -2110,7 +2113,7 @@ public static class LaunchHandler
                         {
                             App.GlobalSettings.Load();
                             if (!App.GlobalSettings.Save())
-                                App.Logger.WriteLine(
+                                App.Logger.WriteWarning(
                                     "LaunchHandler::LaunchPortableRuntime",
                                     "Roblox's global settings file could not be created"
                                 );
@@ -2124,7 +2127,7 @@ public static class LaunchHandler
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", "FastFlags could not be applied: " + ex.Message);
+                    App.Logger.WriteWarning("LaunchHandler::LaunchPortableRuntime", "FastFlags could not be applied: " + ex.Message);
                 }
                 try
                 {
@@ -2139,7 +2142,7 @@ public static class LaunchHandler
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", "Mods could not be applied: " + ex.Message);
+                    App.Logger.WriteWarning("LaunchHandler::LaunchPortableRuntime", "Mods could not be applied: " + ex.Message);
                 }
             }
 
@@ -2324,8 +2327,9 @@ public static class LaunchHandler
         session.Start();
         Stopwatch waited = Stopwatch.StartNew();
         bool ready = await session.WaitUntilReadyAsync(TimeSpan.FromSeconds(12), cancellation);
-        App.Logger.WriteLine(
-            "LaunchHandler::LaunchPortableRuntime",
+        App.Logger.Write(
+            ready ? LogSeverity.Info : LogSeverity.Warning,
+            "LaunchHandler::PrestartMacVirtualDisplayAsync",
             (ready ? "The virtual display was ready" : "The virtual display did not start")
                 + " after "
                 + waited.ElapsedMilliseconds
@@ -2450,7 +2454,7 @@ public static class LaunchHandler
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LaunchHandler::ShowPortableLaunchDialog", "The launch dialog could not be shown: " + ex.Message);
+                App.Logger.WriteWarning("LaunchHandler::ShowPortableLaunchDialog", "The launch dialog could not be shown: " + ex.Message);
             }
         }
 
@@ -2467,7 +2471,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::ShowPortableLaunchDialog", "The launch dialog could not be reached: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::ShowPortableLaunchDialog", "The launch dialog could not be reached: " + ex.Message);
         }
     }
 
@@ -2485,7 +2489,7 @@ public static class LaunchHandler
         if (Voidstrap.Integrations.RiShade.LinuxReShade.MissingEffects() is { Count: > 0 } missingEffects)
         {
             string missingText = Strings.FlagSearch_NotFound + ": " + string.Join(", ", missingEffects);
-            App.Logger.WriteLine("LaunchHandler::EnsureReShadeShaders", "ReShade effects missing: " + string.Join(", ", missingEffects));
+            App.Logger.WriteWarning("LaunchHandler::EnsureReShadeShaders", "ReShade effects missing: " + string.Join(", ", missingEffects));
             Voidstrap.Utility.AppNotifications.RecordInfo("reshade:missing", "ReShade", missingText);
         }
     }
@@ -2502,13 +2506,13 @@ public static class LaunchHandler
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
             if (!options.WantsOverlay)
             {
-                App.Logger.WriteLine(LOG_IDENT, "ReShade is on but its Vulkan layer is not available, launching without it");
+                App.Logger.WriteWarning(LOG_IDENT, "ReShade is on but its Vulkan layer is not available, launching without it");
                 return;
             }
             Voidstrap.Platform.OperationResult written = Voidstrap.Platform.Linux.LinuxEffectLayers.WriteConfiguration(options);
             if (!written.Succeeded)
             {
-                App.Logger.WriteLine(LOG_IDENT, written.Failure?.Message ?? "The effect configuration could not be written");
+                App.Logger.WriteWarning(LOG_IDENT, written.Failure?.Message ?? "The effect configuration could not be written");
                 return;
             }
             foreach ((string name, string value) in Voidstrap.Platform.Linux.LinuxEffectLayers.BuildNativeLaunchEnvironment(options))
@@ -2529,7 +2533,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "ReShade could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "ReShade could not be prepared: " + ex.Message);
         }
     }
 
@@ -2602,7 +2606,7 @@ public static class LaunchHandler
             Voidstrap.Platform.OperationResult written = Voidstrap.Platform.Linux.LinuxEffectLayers.WriteConfiguration(options);
             if (!written.Succeeded)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "LaunchHandler::PrepareLinuxEffectLayers",
                     written.Failure?.Message ?? "The effect configuration could not be written"
                 );
@@ -2674,7 +2678,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::PrepareLinuxEffectLayers", "The effect layers could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::PrepareLinuxEffectLayers", "The effect layers could not be prepared: " + ex.Message);
             if (forMocktail)
             {
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.EffectLayerArguments = [];
@@ -2765,7 +2769,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::PrepareLinuxNvidiaSettings", "The NVIDIA settings could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::PrepareLinuxNvidiaSettings", "The NVIDIA settings could not be prepared: " + ex.Message);
             return Voidstrap.Utility.LinuxNvidiaSettings.Choices.None;
         }
     }
@@ -2849,7 +2853,7 @@ public static class LaunchHandler
         MessageBoxResult answer = Frontend.ShowMessageBox(question, MessageBoxImage.Question, MessageBoxButton.YesNo);
         if (answer != MessageBoxResult.Yes)
         {
-            App.Logger.WriteLine("LaunchHandler::EffectLayers", "The user declined installing " + layerId);
+            App.Logger.WriteLine("LaunchHandler::PromptInstallEffectLayerAsync", "The user declined installing " + layerId);
             return true;
         }
 
@@ -2860,8 +2864,9 @@ public static class LaunchHandler
             flatpakAppId,
             CancellationToken.None
         );
-        App.Logger.WriteLine(
-            "LaunchHandler::EffectLayers",
+        App.Logger.Write(
+            result.Succeeded ? LogSeverity.Info : LogSeverity.Warning,
+            "LaunchHandler::PromptInstallEffectLayerAsync",
             result.Succeeded ? layerId + " installed" : (result.Failure?.Message ?? "The effect layer could not be installed")
         );
         return result.Succeeded
@@ -2925,7 +2930,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::SetPortableLaunchStatus", "The launch dialog could not be updated: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::SetPortableLaunchStatus", "The launch dialog could not be updated: " + ex.Message);
         }
     }
 
@@ -2950,7 +2955,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::ClosePortableLaunchDialog", "The launch dialog could not be closed: " + ex.Message);
+            App.Logger.WriteWarning("LaunchHandler::ClosePortableLaunchDialog", "The launch dialog could not be closed: " + ex.Message);
         }
     }
 
@@ -2964,7 +2969,7 @@ public static class LaunchHandler
         List<string> arguments = [launchMode == LaunchMode.Player ? "-player" : "-studio"];
         if (!string.IsNullOrWhiteSpace(App.LaunchSettings.RobloxLaunchArgs))
             arguments.Add(App.LaunchSettings.RobloxLaunchArgs);
-        App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", "Trying the launch again");
+        App.Logger.WriteLine("LaunchHandler::TryRestartPortableLaunch", "Trying the launch again");
         return App.RestartApplication(arguments, closeRuntime: false);
     }
 
@@ -2999,7 +3004,7 @@ public static class LaunchHandler
         if (configuration.SkippedAssets.Count == 0)
             return;
         foreach (Voidstrap.Platform.Linux.LinuxSkippedAsset skipped in configuration.SkippedAssets.Take(50))
-            App.Logger.WriteLine("LaunchHandler::SkippedAssets", "Not applied: " + skipped);
+            App.Logger.WriteWarning("LaunchHandler::SkippedAssets", "Not applied: " + skipped);
         string names = string.Join(
             "\n",
             configuration.SkippedAssets.Take(5).Select(skipped =>
@@ -3023,7 +3028,7 @@ public static class LaunchHandler
         bool keepDialogOpen = Voidstrap.Utility.Platform.UsesLinuxHost;
         if (!keepDialogOpen)
             ClosePortableLaunchDialog();
-        App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", message);
+        App.Logger.WriteLine("LaunchHandler::ShowPortableLaunchFailure", message);
         void show()
         {
             try
@@ -3137,13 +3142,13 @@ public static class LaunchHandler
                         continue;
                     }
 
-                    App.Logger.WriteLine("LaunchHandler::CloseOtherInstances", $"Closing other {"Voidstrap"} window (pid {process.Id})");
+                    App.Logger.WriteLine("LaunchHandler::CloseOtherInstances", $"Closing the other Voidstrap window (pid {process.Id})");
                     if (!process.CloseMainWindow() || !process.WaitForExit(1500))
                     {
                         try
                         {
                             process.Kill();
-                            App.Logger.WriteLine("LaunchHandler::CloseOtherInstances", $"Stopped pid {process.Id} because it did not close in time");
+                            App.Logger.WriteWarning("LaunchHandler::CloseOtherInstances", $"Stopped pid {process.Id} because it did not close in time");
                         }
                         catch { }
                         LogDiagnostics.ForgetSession(process.Id);
@@ -3151,7 +3156,7 @@ public static class LaunchHandler
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("LaunchHandler::CloseOtherInstances", $"Couldn't close pid {process.Id}: {ex.Message}");
+                    App.Logger.WriteWarning("LaunchHandler::CloseOtherInstances", $"Couldn't close pid {process.Id}: {ex.Message}");
                 }
                 finally
                 {
@@ -3165,7 +3170,7 @@ public static class LaunchHandler
         }
         catch (Exception ex2)
         {
-            App.Logger.WriteLine("LaunchHandler::CloseOtherInstances", "Failed: " + ex2.Message);
+            App.Logger.WriteWarning("LaunchHandler::CloseOtherInstances", "Other Voidstrap windows could not be closed: " + ex2.Message);
         }
     }
 
@@ -3198,7 +3203,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The session could not be carried on: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The session could not be carried on: " + ex.Message);
             return false;
         }
     }
@@ -3243,7 +3248,7 @@ public static class LaunchHandler
                     }
                     if (t.IsFaulted)
                     {
-                        App.Logger.WriteLine("LaunchHandler::LaunchWatcher", "An exception occurred when running the watcher");
+                        App.Logger.WriteWarning("LaunchHandler::LaunchWatcher", "An exception occurred when running the watcher");
                         if (t.Exception != null)
                         {
                             App.FinalizeExceptionHandling(t.Exception);
@@ -3262,7 +3267,7 @@ public static class LaunchHandler
 
     public static void LaunchBloxshadeConfig()
     {
-        App.Logger.WriteLine("LaunchHandler::LaunchBloxshade", "Showing unsupported warning");
+        App.Logger.WriteWarning("LaunchHandler::LaunchBloxshade", "Showing unsupported warning");
         new BloxshadeDialog().ShowTopLevelDialog();
         App.SoftTerminate();
     }

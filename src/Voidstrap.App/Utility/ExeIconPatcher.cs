@@ -71,7 +71,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Restore failed: {ex.Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Restore failed: {ex.Message}");
                 return false;
             }
         }
@@ -82,14 +82,14 @@ namespace Voidstrap.Utility
             {
                 if (!File.Exists(exePath) || !File.Exists(icoPath))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Target executable or icon file not found.");
+                    App.Logger.WriteWarning(LOG_IDENT, "Target executable or icon file not found.");
                     return false;
                 }
 
                 var entries = ParseIcoFile(icoPath, out byte[] fileBytes);
                 if (entries.Count == 0)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Icon file had no images.");
+                    App.Logger.WriteWarning(LOG_IDENT, "Icon file had no images.");
                     return false;
                 }
 
@@ -107,7 +107,7 @@ namespace Voidstrap.Utility
                 IntPtr hUpdate = BeginUpdateResource(exePath, false);
                 if (hUpdate == IntPtr.Zero)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"BeginUpdateResource failed ({Marshal.GetLastWin32Error()})");
+                    App.Logger.WriteWarning(LOG_IDENT, $"BeginUpdateResource failed ({Marshal.GetLastWin32Error()})");
                     return false;
                 }
 
@@ -124,7 +124,7 @@ namespace Voidstrap.Utility
 
                     if (!UpdateResource(hUpdate, RT_ICON, (IntPtr)iconId, lang, imageData, (uint)imageData.Length))
                     {
-                        App.Logger.WriteLine(LOG_IDENT, $"UpdateResource (RT_ICON {iconId}) failed ({Marshal.GetLastWin32Error()})");
+                        App.Logger.WriteWarning(LOG_IDENT, $"UpdateResource (RT_ICON {iconId}) failed ({Marshal.GetLastWin32Error()})");
                         EndUpdateResource(hUpdate, true);
                         return false;
                     }
@@ -146,20 +146,20 @@ namespace Voidstrap.Utility
 
                 if (!UpdateResource(hUpdate, RT_GROUP_ICON, (IntPtr)groupId, lang, groupData, (uint)groupData.Length))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"UpdateResource (RT_GROUP_ICON {groupId}) failed ({Marshal.GetLastWin32Error()}).");
+                    App.Logger.WriteWarning(LOG_IDENT, $"UpdateResource (RT_GROUP_ICON {groupId}) failed ({Marshal.GetLastWin32Error()}).");
                     EndUpdateResource(hUpdate, true);
                     return false;
                 }
 
                 if (!EndUpdateResource(hUpdate, false))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"EndUpdateResource failed ({Marshal.GetLastWin32Error()}). Restoring backup.");
+                    App.Logger.WriteWarning(LOG_IDENT, $"EndUpdateResource failed ({Marshal.GetLastWin32Error()}). Restoring backup.");
                     Restore(exePath);
                     return false;
                 }
                 if (!IsValidExecutable(exePath))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Patched executable failed validation; restoring backup.");
+                    App.Logger.WriteWarning(LOG_IDENT, "Patched executable failed validation; restoring backup.");
                     Restore(exePath);
                     return false;
                 }

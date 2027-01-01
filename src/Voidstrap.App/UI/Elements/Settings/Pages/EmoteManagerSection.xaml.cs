@@ -65,7 +65,7 @@ public partial class EmoteManagerSection : UserControl
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The saved emote wheel could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The saved emote wheel could not be loaded: " + ex.Message);
             }
             finally
             {
@@ -413,7 +413,7 @@ public partial class EmoteManagerSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Generation failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Generation failed: " + ex.Message);
             StatusText.Text = string.Format(CultureInfo.CurrentCulture, Strings.Ui_ModGen_Failed, ex.Message);
         }
         finally
@@ -455,7 +455,7 @@ public partial class EmoteManagerSection : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The emote mod could not be removed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The emote mod could not be removed: " + ex.Message);
             StatusText.Text = string.Format(CultureInfo.CurrentCulture, Strings.Ui_ModGen_Failed, ex.Message);
         }
         finally

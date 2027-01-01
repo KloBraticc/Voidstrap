@@ -353,7 +353,7 @@ internal static partial class ModVariantStore
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine(LogIdent, "The file " + slot.TargetRelative + " could not be changed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The file " + slot.TargetRelative + " could not be changed: " + ex.Message);
             }
         }
         App.Logger?.WriteLine(
@@ -408,7 +408,7 @@ internal static partial class ModVariantStore
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine(LogIdent, "The installed file " + relative + " could not be kept as an option: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The installed file " + relative + " could not be kept as an option: " + ex.Message);
             }
         }
     }

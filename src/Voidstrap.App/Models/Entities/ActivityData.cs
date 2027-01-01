@@ -210,7 +210,7 @@ public class ActivityData
             RobloxDatacenter? dc = await VoidstrapMatchmaker.LookupUnknownIpAsync(address, timeout.Token).ConfigureAwait(false);
             if (dc == null || string.IsNullOrEmpty(dc.Country))
             {
-                App.Logger.WriteLine("ActivityData::QueryServerLocation", "Failed to get server location for " + address);
+                App.Logger.WriteWarning("ActivityData::QueryServerLocation", "Failed to get server location for " + address);
                 return null;
             }
             string iso = VoidstrapMatchmaker.CountryToIso2(dc.Country);
@@ -233,8 +233,7 @@ public class ActivityData
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ActivityData::QueryServerLocation", "Failed to get server location for " + MachineAddress);
-            App.Logger.WriteException("ActivityData::QueryServerLocation", ex);
+            App.Logger.WriteException("ActivityData::QueryServerLocation", "Failed to get server location for " + MachineAddress, ex);
             return null;
         }
         finally

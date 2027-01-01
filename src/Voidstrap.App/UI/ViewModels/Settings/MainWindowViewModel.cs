@@ -145,13 +145,13 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
             string code = SelectedLaunchClient;
             if (IsSteamVrSelection(code))
                 return Strings.Vr_Title;
-            if (SelectedLaunchModeIndex != 1)
-            {
-                return "Roblox";
-            }
-            return "Roblox Studio";
+            if (SelectedLaunchModeIndex == 1)
+                return "Roblox Studio";
+            return App.Settings.Prop.UseVng && Voidstrap.Utility.Platform.IsWindows ? Strings.Vng_Title : "Roblox";
         }
     }
+
+    public void RefreshLaunchTargetName() => OnPropertyChanged(nameof(SelectedLaunchTargetName));
 
     public new event PropertyChangedEventHandler? PropertyChanged;
 
@@ -241,7 +241,7 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
     {
         if (!await TrySaveSettingsAsync(false, false))
         {
-            App.Logger.WriteLine("MainWindowViewModel::LaunchForTestMode", "Settings could not be saved, continuing the test mode launch with what was stored");
+            App.Logger.WriteWarning("MainWindowViewModel::LaunchForTestMode", "Settings could not be saved, continuing the test mode launch with what was stored");
         }
         try
         {

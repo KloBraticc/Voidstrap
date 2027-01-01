@@ -101,7 +101,7 @@ internal static class GitHubCache
         catch (Exception ex3)
         {
             FailedUntil[url] = Environment.TickCount64 + FailureCooldownMs;
-            App.Logger.WriteLine("GitHubCache::Fetch", $"Fetch failed for {url}, using cached copy: {cached != null}. {ex3.Message}");
+            App.Logger.WriteWarning("GitHubCache::Fetch", $"Fetch failed for {url}, using cached copy: {cached != null}. {ex3.Message}");
             return useStaleOnFailure ? cached : null;
         }
     }

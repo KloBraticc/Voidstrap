@@ -75,8 +75,8 @@ public static class Deployment
             if (lastError != null && !IsUnreachableError(lastError, cancellationToken))
                 break;
             if (lastError != null)
-                App.Logger.WriteLine(
-                    "Deployment::GetInfo",
+                App.Logger.WriteWarning(
+                    "Deployment::SafeGetJson",
                     "Roblox deployment services were not reachable, retrying through encrypted DNS and a split TLS handshake"
                 );
             foreach (string host in ClientSettingsHosts)
@@ -116,7 +116,7 @@ public static class Deployment
                     when (ex is HttpRequestException or InvalidHTTPResponseException or JsonException or TaskCanceledException)
                 {
                     lastError = ex;
-                    App.Logger.WriteLine("Deployment::GetInfo", "Deployment source failed: " + host + ", " + ex.Message);
+                    App.Logger.WriteWarning("Deployment::SafeGetJson", "Deployment source failed: " + host + ", " + ex.Message);
                 }
             }
         }
@@ -141,11 +141,11 @@ public static class Deployment
             && Stopwatch.GetElapsedTime(cached.FetchedAt) < ClientVersionLifetime
         )
         {
-            App.Logger.WriteLine("Deployment::GetInfo", "Using cached deploy info for channel " + channel);
+            App.Logger.WriteLine("Deployment::GetInfo", $"Using the cached {binaryType} version for channel {channel}");
             resolvedChannel?.Invoke(channel);
             return cached.Version;
         }
-        App.Logger.WriteLine("Deployment::GetInfo", "Fetching deploy info for channel " + channel);
+        App.Logger.WriteLine("Deployment::GetInfo", $"Fetching the latest {binaryType} version for channel {channel}");
         try
         {
             ClientVersion clientVersion = await FetchVersionAsync(channel, binaryType, cancellationToken);
@@ -156,7 +156,7 @@ public static class Deployment
         }
         catch (Exception ex) when (IsUnreachableError(ex, cancellationToken) && TryLoadKnownVersion(cacheKey, out ClientVersion? known))
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "Deployment::GetInfo",
                 "Roblox deployment services could not be reached (" + ex.Message + "), using the last known version " + known.VersionGuid
             );
@@ -167,14 +167,14 @@ public static class Deployment
         }
         catch (HttpRequestException ex) when (!isDefault && fallbackToProduction && BadChannelCodes.Contains(ex.StatusCode))
         {
-            App.Logger.WriteLine("Deployment::GetInfo", $"Channel {channel} failed ({ex.StatusCode}).");
+            App.Logger.WriteWarning("Deployment::GetInfo", $"Channel {channel} has no {binaryType} version, Roblox answered {ex.StatusCode}");
             if (cycleChannels != null)
             {
                 foreach (string next in cycleChannels.Distinct<string>(StringComparer.OrdinalIgnoreCase))
                 {
                     try
                     {
-                        App.Logger.WriteLine("Deployment::GetInfo", "Trying next channel: " + next);
+                        App.Logger.WriteWarning("Deployment::GetInfo", "Trying next channel: " + next);
                         ClientVersion clientVersion2 = await SafeGetJson<ClientVersion>(next, binaryType, cancellationToken);
                         if (!string.IsNullOrWhiteSpace(clientVersion2.Version))
                         {
@@ -188,7 +188,7 @@ public static class Deployment
                     catch { }
                 }
             }
-            App.Logger.WriteLine("Deployment::GetInfo", "All cycle channels failed. Falling back to production.");
+            App.Logger.WriteWarning("Deployment::GetInfo", "All cycle channels failed. Falling back to production.");
             ClientVersion clientVersion3 = await SafeGetJson<ClientVersion>("production", binaryType, cancellationToken);
             CacheVersion("production|" + binaryType, clientVersion3);
             resolvedChannel?.Invoke("production");
@@ -257,7 +257,7 @@ public static class Deployment
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Deployment::ReadKnownVersions", "The saved deploy info could not be read: " + ex.Message);
+            App.Logger.WriteWarning("Deployment::ReadKnownVersions", "The saved deploy info could not be read: " + ex.Message);
         }
         return new();
     }
@@ -292,7 +292,7 @@ public static class Deployment
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("Deployment::SaveKnownVersion", "The deploy info could not be saved: " + ex.Message);
+                App.Logger.WriteWarning("Deployment::SaveKnownVersion", "The deploy info could not be saved: " + ex.Message);
             }
         }
     }
@@ -329,7 +329,7 @@ public static class Deployment
         bool alreadyUnhealthy = !IsMirrorHealthy(host);
         UnhealthyMirrors[host] = DateTime.UtcNow + MirrorPenalty;
         if (!alreadyUnhealthy)
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "Deployment::ReportMirrorFailure",
                 $"Mirror {host} is unhealthy ({reason}), trying it last for the next {MirrorPenalty.TotalMinutes:0} minutes"
             );
@@ -358,7 +358,7 @@ public static class Deployment
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Deployment::CheckMirrorHealth", "Mirror health check stopped: " + ex.Message);
+            App.Logger.WriteWarning("Deployment::CheckMirrorHealth", "Mirror health check stopped: " + ex.Message);
         }
     }
 
@@ -380,7 +380,7 @@ public static class Deployment
                 _ = CheckMirrorHealthAsync(BaseUrl);
                 return null;
             }
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "Preferred mirror did not respond, falling back to automatic: " + preferred
             );

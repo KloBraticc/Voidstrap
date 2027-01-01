@@ -122,7 +122,7 @@ internal static class DiscordInvites
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not register Discord invites: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not register Discord invites: " + ex.Message);
         }
     }
 
@@ -168,7 +168,7 @@ internal static class DiscordInvites
 
         if (!TryParseSecret(message.Secret, out string link))
         {
-            App.Logger.WriteLine(LOG_IDENT, "Ignored a join with an invalid secret");
+            App.Logger.WriteWarning(LOG_IDENT, "Ignored a join with an invalid secret");
             return;
         }
         try
@@ -181,7 +181,7 @@ internal static class DiscordInvites
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not start the join: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not start the join: " + ex.Message);
         }
     }
 
@@ -202,7 +202,7 @@ internal static class DiscordInvites
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("DiscordInvites::HandleJoinRequest", "Could not answer join request: " + ex.Message);
+                App.Logger.WriteWarning("DiscordInvites::HandleJoinRequest", "Could not answer join request: " + ex.Message);
             }
         });
     }
@@ -234,7 +234,7 @@ internal static class DiscordInvites
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Join failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Join failed: " + ex.Message);
             return null;
         }
         finally

@@ -125,7 +125,7 @@ public static class GpuInventory
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("GpuInventory", "DXGI enumeration failed: " + ex.Message);
+            App.Logger?.WriteWarning("GpuInventory", "DXGI enumeration failed: " + ex.Message);
         }
     }
 
@@ -148,7 +148,7 @@ public static class GpuInventory
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("GpuInventory", "WMI enumeration failed: " + ex.Message);
+            App.Logger?.WriteWarning("GpuInventory", "WMI enumeration failed: " + ex.Message);
         }
     }
 
@@ -173,7 +173,7 @@ public static class GpuInventory
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("GpuInventory", "sysfs enumeration failed: " + ex.Message);
+            App.Logger?.WriteWarning("GpuInventory", "sysfs enumeration failed: " + ex.Message);
         }
     }
 
@@ -240,10 +240,9 @@ public static class GpuInventory
                     ? "No graphics adapters detected"
                     : "Detected "
                         + found.Count
-                        + " adapter(s): "
-                        + string.Join(" | ", found.Select(adapter => adapter.ToString()))
-                        + " -> NVIDIA present: "
-                        + found.Any(adapter => adapter.IsNvidia)
+                        + " graphics adapter(s): "
+                        + string.Join(", ", found.Select(adapter => adapter.ToString()))
+                        + (found.Any(adapter => adapter.IsNvidia) ? ", NVIDIA card found" : ", no NVIDIA card")
             );
         }
         catch { }

@@ -59,7 +59,7 @@ internal static class LegacyTextureMods
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LogIdent, "The textures of an older Voidstrap could not be removed yet: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The textures of an older Voidstrap could not be removed yet: " + ex.Message);
         }
         finally
         {
@@ -91,7 +91,7 @@ internal static class LegacyTextureMods
         }
         catch (JsonException ex)
         {
-            App.Logger.WriteLine(LogIdent, "The list of an older Voidstrap is damaged: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The list of an older Voidstrap is damaged: " + ex.Message);
             return [];
         }
     }

@@ -121,7 +121,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "Recent games could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("SessionGameBrowser", "Recent games could not be shown: " + ex.Message);
         }
     }
 
@@ -155,7 +155,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "Recent games could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionGameBrowser", "Recent games could not be loaded: " + ex.Message);
             if (!_closed)
                 StatusText.Text = Strings.ContextMenu_GameBrowser_Failed;
         }
@@ -204,7 +204,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "Saved game history could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionGameBrowser", "Saved game history could not be loaded: " + ex.Message);
             return new List<ActivityData>();
         }
     }
@@ -243,7 +243,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "Favorite games could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionGameBrowser", "Favorite games could not be loaded: " + ex.Message);
             if (!_closed)
                 StatusText.Text = Strings.ContextMenu_GameBrowser_Failed;
         }
@@ -313,7 +313,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "Game search could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("SessionGameBrowser", "Game search could not be shown: " + ex.Message);
         }
     }
 
@@ -345,7 +345,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "Game search failed: " + ex.Message);
+            App.Logger.WriteWarning("SessionGameBrowser", "Game search failed: " + ex.Message);
             if (!_closed && generation == _searchGeneration)
                 StatusText.Text = Strings.ContextMenu_GameBrowser_Failed;
         }
@@ -512,7 +512,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "Private servers could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionGameBrowser", "Private servers could not be loaded: " + ex.Message);
             if (!_closed)
             {
                 await Dispatcher.InvokeAsync(() =>
@@ -553,7 +553,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The selected game could not be opened: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The selected game could not be opened: " + ex.Message);
         }
         finally
         {
@@ -700,7 +700,7 @@ public sealed class GameBrowserTile : System.ComponentModel.INotifyPropertyChang
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionGameBrowser", "A game thumbnail could not be loaded: " + ex.Message.Split('\n')[0]);
+            App.Logger.WriteWarning("SessionGameBrowser", "A game thumbnail could not be loaded: " + ex.Message.Split('\n')[0]);
         }
     }
 

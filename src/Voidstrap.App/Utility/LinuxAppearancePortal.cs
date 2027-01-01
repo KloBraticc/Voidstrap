@@ -74,7 +74,7 @@ internal static class LinuxAppearancePortal
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine(LogIdent, "The desktop color scheme could not be read: " + ex.GetBaseException().Message);
+			App.Logger?.WriteWarning(LogIdent, "The desktop color scheme could not be read: " + ex.GetBaseException().Message);
 			return false;
 		}
 	}
@@ -83,7 +83,7 @@ internal static class LinuxAppearancePortal
 	{
 		if (read.Exception is { } problem)
 		{
-			App.Logger?.WriteLine(LogIdent, "The desktop color scheme could not be read: " + problem.GetBaseException().Message);
+			App.Logger?.WriteWarning(LogIdent, "The desktop color scheme could not be read: " + problem.GetBaseException().Message);
 			return;
 		}
 		if (read.Result is not 2u)
@@ -103,11 +103,11 @@ internal static class LinuxAppearancePortal
 			if (read.Wait(ReadTimeout))
 				return read.Result;
 			_ = read.ContinueWith(ApplyLateAnswer, TaskScheduler.Default);
-			App.Logger?.WriteLine(LogIdent, "The desktop portal did not answer the accent request in time");
+			App.Logger?.WriteWarning(LogIdent, "The desktop portal did not answer the accent request in time");
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine(LogIdent, "The desktop portal accent could not be read: " + ex.GetBaseException().Message);
+			App.Logger?.WriteWarning(LogIdent, "The desktop portal accent could not be read: " + ex.GetBaseException().Message);
 		}
 		return null;
 	}
@@ -205,7 +205,7 @@ internal static class LinuxAppearancePortal
 				Color? color = ToColor(change.Namespace, change.Value);
 				if (color.HasValue)
 					changed(color.Value);
-			}, ex => App.Logger?.WriteLine(LogIdent, "Accent change notifications stopped: " + ex.GetBaseException().Message)).ConfigureAwait(false);
+			}, ex => App.Logger?.WriteWarning(LogIdent, "Accent change notifications stopped: " + ex.GetBaseException().Message)).ConfigureAwait(false);
 			lock (WatchGate)
 			{
 				if (!_watching)
@@ -221,7 +221,7 @@ internal static class LinuxAppearancePortal
 		catch (Exception ex)
 		{
 			connection?.Dispose();
-			App.Logger?.WriteLine(LogIdent, "Accent changes cannot be followed: " + ex.GetBaseException().Message);
+			App.Logger?.WriteWarning(LogIdent, "Accent changes cannot be followed: " + ex.GetBaseException().Message);
 		}
 	}
 

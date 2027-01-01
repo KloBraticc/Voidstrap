@@ -81,7 +81,7 @@ public static partial class ModGenerator
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or NotSupportedException or ArgumentException)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not prepare " + relative + ": " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not prepare " + relative + ": " + ex.Message);
                 }
             }
         }

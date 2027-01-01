@@ -221,7 +221,7 @@ public class NotifyIconWrapper : IDisposable
             return;
         if (!EnableAppNotifications)
         {
-            App.Logger.WriteLine("NotifyIconWrapper::ShowAlert", "Notifications disabled skipping alert display");
+            App.Logger.WriteLine("NotifyIconWrapper::ShowAlert", "Notifications are off, skipping the alert");
             return;
         }
         Dispatcher? dispatcher = System.Windows.Application.Current?.Dispatcher;
@@ -338,7 +338,7 @@ public class NotifyIconWrapper : IDisposable
                 }
                 catch (Exception value)
                 {
-                    App.Logger.WriteLine("NotifyIconWrapper::Dispose", $"Failed to close menu container: {value}");
+                    App.Logger.WriteWarning("NotifyIconWrapper::Dispose", "Failed to close the menu container: " + value);
                 }
                 _menuContainer = null;
             }

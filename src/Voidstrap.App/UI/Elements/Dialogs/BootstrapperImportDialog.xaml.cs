@@ -41,7 +41,7 @@ public partial class BootstrapperImportDialog : UserControl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, source + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, source + ": " + ex.Message);
             status.Text = Strings.Menu_Import_NotFound;
         }
     }

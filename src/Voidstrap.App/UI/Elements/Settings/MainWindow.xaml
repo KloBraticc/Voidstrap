@@ -279,33 +279,6 @@
         </Border.Background>
       </Border>
     </Grid>
-    <Grid x:Name="ClientBackdropLayer" Grid.RowSpan="3" Panel.ZIndex="-9" IsHitTestVisible="False" ClipToBounds="True" Opacity="0" Visibility="Collapsed">
-      <Image x:Name="ClientBackdropImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" RenderTransformOrigin="0.5,0.5">
-        <Image.RenderTransform>
-          <TransformGroup>
-            <ScaleTransform ScaleX="1.08" ScaleY="1.08" />
-            <TranslateTransform x:Name="ClientBackdropShift" />
-          </TransformGroup>
-        </Image.RenderTransform>
-      </Image>
-      <Border>
-        <Border.Background>
-          <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Offset="0" Color="#59000000" />
-            <GradientStop Offset="0.5" Color="#66000000" />
-            <GradientStop Offset="1" Color="#E6000000" />
-          </LinearGradientBrush>
-        </Border.Background>
-      </Border>
-      <Border>
-        <Border.Background>
-          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Offset="0" Color="#99000000" />
-            <GradientStop Offset="0.55" Color="#00000000" />
-          </LinearGradientBrush>
-        </Border.Background>
-      </Border>
-    </Grid>
     <Grid x:Name="GameBackdropLayer" Grid.RowSpan="3" Panel.ZIndex="-9" IsHitTestVisible="False" ClipToBounds="True" Opacity="0" Visibility="Collapsed">
       <Image x:Name="GameBackdropImage" Stretch="UniformToFill" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="Linear">
         <Image.OpacityMask>
@@ -491,9 +464,6 @@
           </MenuItem>
           <MenuItem x:Name="TopNavRecordings" Header="{resources:Loc Ui_Recordings_Title}" Style="{StaticResource TopBarMenuItemStyle}" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsAndLinuxIntegration}" Click="TopNavRecordings_Click">
             <MenuItem.Icon><ui:SymbolIcon Symbol="Video24" FontSize="16" /></MenuItem.Icon>
-          </MenuItem>
-          <MenuItem x:Name="TopNavManager" Header="{resources:Loc Ui_Nav_Manager}" Style="{StaticResource TopBarMenuItemStyle}" Visibility="Collapsed" Click="TopNavManager_Click">
-            <MenuItem.Icon><ui:SymbolIcon Symbol="ArrowDownload24" FontSize="16" /></MenuItem.Icon>
           </MenuItem>
           <MenuItem x:Name="TopNavNews" Header="{resources:Loc Ui_Nav_News}" Style="{StaticResource TopBarMenuItemStyle}" Click="TopNavNews_Click">
             <MenuItem.Icon><ui:SymbolIcon Symbol="News24" FontSize="16" /></MenuItem.Icon>

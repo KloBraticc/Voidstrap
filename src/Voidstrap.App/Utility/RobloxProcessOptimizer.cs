@@ -203,7 +203,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxProcessOptimizer", "Runtime optimizer failed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxProcessOptimizer", "Runtime optimizer failed: " + ex.Message);
         }
         finally
         {
@@ -252,7 +252,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("RobloxProcessOptimizer", "Priority boost could not be enabled: " + ex.Message);
+                App.Logger.WriteWarning("RobloxProcessOptimizer", "Priority boost could not be enabled: " + ex.Message);
             }
         }
         else if (_originalPriorityBoostEnabled.HasValue)
@@ -266,7 +266,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("RobloxProcessOptimizer", "Priority boost could not be restored: " + ex.Message);
+                App.Logger.WriteWarning("RobloxProcessOptimizer", "Priority boost could not be restored: " + ex.Message);
             }
         }
         int? cpuLimit = GetCpuLimit(settings.SelectedCpuPriority);
@@ -319,7 +319,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxProcessOptimizer", "Working set trim failed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxProcessOptimizer", "Working set trim failed: " + ex.Message);
         }
     }
 
@@ -341,7 +341,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("RobloxProcessOptimizer", "CPU affinity could not be restored: " + ex.Message);
+                App.Logger.WriteWarning("RobloxProcessOptimizer", "CPU affinity could not be restored: " + ex.Message);
             }
         }
         if (_originalPriorityBoostEnabled.HasValue)
@@ -352,7 +352,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("RobloxProcessOptimizer", "Priority boost could not be restored: " + ex.Message);
+                App.Logger.WriteWarning("RobloxProcessOptimizer", "Priority boost could not be restored: " + ex.Message);
             }
         }
         if (_memoryPriorityLowered)
@@ -418,7 +418,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
         catch (Exception ex)
         {
             if (logFailure)
-                App.Logger.WriteLine("RobloxProcessOptimizer", "Priority change failed: " + ex.Message);
+                App.Logger.WriteWarning("RobloxProcessOptimizer", "Priority change failed: " + ex.Message);
             return false;
         }
     }
@@ -436,7 +436,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("RobloxProcessOptimizer", "CPU affinity could not be restored: " + ex.Message);
+                    App.Logger.WriteWarning("RobloxProcessOptimizer", "CPU affinity could not be restored: " + ex.Message);
                 }
             }
             return;
@@ -458,7 +458,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("RobloxProcessOptimizer", "CPU affinity could not be restored: " + ex.Message);
+                    App.Logger.WriteWarning("RobloxProcessOptimizer", "CPU affinity could not be restored: " + ex.Message);
                 }
             }
             return;
@@ -471,7 +471,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxProcessOptimizer", "CPU limit change failed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxProcessOptimizer", "CPU limit change failed: " + ex.Message);
         }
     }
 
@@ -579,7 +579,7 @@ internal sealed partial class RobloxProcessOptimizer : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxProcessOptimizer", "Shutdown failed: " + ex.Message);
+            App.Logger.WriteWarning("RobloxProcessOptimizer", "Shutdown failed: " + ex.Message);
         }
         _loopTask = null;
         _cancellationTokenSource.Dispose();

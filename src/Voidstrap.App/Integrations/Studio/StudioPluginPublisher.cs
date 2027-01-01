@@ -152,7 +152,7 @@ public static partial class StudioPluginPublisher
         }
         if (error.Length > 0)
         {
-            App.Logger?.WriteLine(LogIdent, "Roblox refused the plugin upload: " + error);
+            App.Logger?.WriteWarning(LogIdent, "Roblox refused the plugin upload: " + error);
             return new StudioPluginPublishResult(StudioPluginPublishError.Failed, 0, error);
         }
         if (existingAssetId > 0 && assetId <= 0)

@@ -199,7 +199,7 @@ internal static class ClassicTopBarOverlay
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The image " + name + " could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The image " + name + " could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -343,7 +343,7 @@ internal static class ClassicTopBarOverlay
             using UnhookWindowsHookExSafeHandle hook = PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_KEYBOARD_LL, KeyboardHook, PInvoke.GetModuleHandle((string?)null), 0);
             if (hook.IsInvalid)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The keyboard hook could not be installed, error " + Marshal.GetLastPInvokeError());
+                App.Logger?.WriteWarning(LOG_IDENT, "The keyboard hook could not be installed, error " + Marshal.GetLastPInvokeError());
                 return;
             }
             using CancellationTokenRegistration stop = session.Register(() => dispatcher.BeginInvokeShutdown(DispatcherPriority.Send));
@@ -384,7 +384,7 @@ internal static class ClassicTopBarOverlay
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "A key could not be handled: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "A key could not be handled: " + ex.Message);
             }
         }
         return PInvoke.CallNextHookEx(null, code, wParam, lParam);

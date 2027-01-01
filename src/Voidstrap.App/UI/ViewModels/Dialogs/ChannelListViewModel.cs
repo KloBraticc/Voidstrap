@@ -100,17 +100,17 @@ namespace Voidstrap.UI.ViewModels.Dialogs
                     }
                     catch (HttpRequestException ex)
                     {
-                        App.Logger.WriteLine("ChannelListsViewModel::RefreshAsync", $"Failed to fetch from {url}: {ex.Message}");
+                        App.Logger.WriteWarning("ChannelListsViewModel::RefreshAsync", $"Failed to fetch from {url}: {ex.Message}");
                     }
                     catch (Exception ex)
                     {
-                        App.Logger.WriteLine("ChannelListsViewModel::RefreshAsync", $"Unexpected error on {url}: {ex.Message}");
+                        App.Logger.WriteWarning("ChannelListsViewModel::RefreshAsync", $"Unexpected error on {url}: {ex.Message}");
                     }
                 }
 
                 if (string.IsNullOrWhiteSpace(json))
                 {
-                    App.Logger.WriteLine("ChannelListsViewModel::RefreshAsync", "All URLs failed to fetch channel data.");
+                    App.Logger.WriteWarning("ChannelListsViewModel::RefreshAsync", "All URLs failed to fetch channel data.");
                     return;
                 }
 
@@ -177,7 +177,7 @@ namespace Voidstrap.UI.ViewModels.Dialogs
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelListsViewModel::RefreshAsync", $"Failed to refresh channels: {ex.Message}");
+                App.Logger.WriteWarning("ChannelListsViewModel::RefreshAsync", $"Failed to refresh channels: {ex.Message}");
             }
             finally
             {
@@ -202,7 +202,7 @@ namespace Voidstrap.UI.ViewModels.Dialogs
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelListsViewModel::SaveCacheToDisk", $"Failed to save cache: {ex.Message}");
+                App.Logger.WriteWarning("ChannelListsViewModel::SaveCacheToDisk", $"Failed to save cache: {ex.Message}");
             }
         }
 
@@ -233,7 +233,7 @@ namespace Voidstrap.UI.ViewModels.Dialogs
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelListsViewModel::LoadCacheFromDisk", $"Failed to load cache: {ex.Message}");
+                App.Logger.WriteWarning("ChannelListsViewModel::LoadCacheFromDisk", $"Failed to load cache: {ex.Message}");
             }
         }
 
@@ -250,7 +250,7 @@ namespace Voidstrap.UI.ViewModels.Dialogs
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelListsViewModel::SaveCacheMeta", $"Failed to save cache meta: {ex.Message}");
+                App.Logger.WriteWarning("ChannelListsViewModel::SaveCacheMeta", $"Failed to save cache meta: {ex.Message}");
             }
         }
 
@@ -276,7 +276,7 @@ namespace Voidstrap.UI.ViewModels.Dialogs
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ChannelListsViewModel::LoadCacheMeta", $"Failed to load cache meta: {ex.Message}");
+                App.Logger.WriteWarning("ChannelListsViewModel::LoadCacheMeta", $"Failed to load cache meta: {ex.Message}");
             }
         }
 

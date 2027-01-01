@@ -9,8 +9,7 @@ internal static class ModCrashGuard
         string? mod = FindMod(ex);
         if (mod == null)
             return false;
-        App.Logger.WriteLine(LogIdent, mod + ": contained an error that would have crashed Voidstrap");
-        App.Logger.WriteException(LogIdent, ex);
+        App.Logger.WriteException(LogIdent, mod + ": contained an error that would have crashed Voidstrap", ex);
         PluginHost.Problem(mod, "caused an error that would have crashed Voidstrap: " + ex.Message);
         return true;
     }

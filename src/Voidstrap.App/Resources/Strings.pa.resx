@@ -5014,26 +5014,11 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>ਆਪਣੀਆਂ ਸਥਾਪਨਾਵਾਂ ਦੀ ਖੋਜ ਕਰੋ</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ਫੋਲਡਰ ਇੰਸਟਾਲ ਕਰੋ</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>ਇਸਦੇ ਵੇਰਵੇ ਦੇਖਣ ਲਈ ਖੱਬੇ ਪਾਸੇ ਇੱਕ ਸਥਾਪਨਾ ਚੁਣੋ।</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>ਐਡਆਨ</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, ਐਕਸਟੈਂਸ਼ਨਾਂ ਵਿੱਚ ਖੋਲ੍ਹੋ</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, ਐਕਸਟੈਂਸ਼ਨਾਂ ਵਿੱਚ ਖੋਲ੍ਹੋ</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap ਸਟੂਡੀਓ ਪਲੱਗਇਨ, ਐਕਸਟੈਂਸ਼ਨਾਂ ਵਿੱਚ ਖੋਲ੍ਹੋ</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ਸਥਾਪਨਾ ਸਥਾਨ ਬਦਲੋ</value>
@@ -6455,6 +6440,24 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail ਰਾਹੀਂ Linux ਉੱਤੇ Roblox ਚਲਾਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>ਐਕਸਪੀਰੀਅੰਸ ਖੇਡਣ ਲਈ Roblox ਕਲਾਇੰਟ</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>ਐਕਸਪੀਰੀਅੰਸ ਬਣਾਓ ਅਤੇ ਸੰਪਾਦਿਤ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>ਕੋਈ ਸਮੱਸਿਆ ਨਹੀਂ ਮਿਲੀ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>ਮਿਲੀਆਂ ਸਮੱਸਿਆਵਾਂ: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>ਪੂਰੀ ਫਾਈਲ ਜਾਂਚ ਚਾਲੂ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

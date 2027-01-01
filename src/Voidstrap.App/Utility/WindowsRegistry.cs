@@ -43,7 +43,7 @@ internal static class WindowsRegistry
         }
         catch (Exception value2)
         {
-            App.Logger.WriteLine("Registry::RegisterProtocol", $"Failed to register {key}: {value2}");
+            App.Logger.WriteWarning("WindowsRegistry::RegisterProtocol", $"Failed to register {key}: {value2}");
         }
     }
 
@@ -139,7 +139,7 @@ internal static class WindowsRegistry
         }
         catch (Exception value3)
         {
-            App.Logger.WriteLine("Registry::RegisterStudioFileClass", $"Failed: {value3}");
+            App.Logger.WriteWarning("WindowsRegistry::RegisterStudioFileClass", "The Studio file class could not be registered: " + value3);
         }
     }
 
@@ -157,7 +157,7 @@ internal static class WindowsRegistry
         }
         catch (Exception value)
         {
-            App.Logger.WriteLine("Registry::RegisterStudioFileType", $"Failed for {extension}: {value}");
+            App.Logger.WriteWarning("WindowsRegistry::RegisterStudioFileType", $"Could not register {extension} files: {value}");
         }
     }
 
@@ -175,7 +175,7 @@ internal static class WindowsRegistry
         }
         catch (Exception value)
         {
-            App.Logger.WriteLine("Registry::RegisterApis", $"Failed: {value}");
+            App.Logger.WriteWarning("WindowsRegistry::RegisterApis", "The installation path could not be registered: " + value);
         }
     }
 
@@ -191,7 +191,7 @@ internal static class WindowsRegistry
         }
         catch (Exception value)
         {
-            App.Logger.WriteLine("Registry::Unregister", $"Failed to unregister {key}: {value}");
+            App.Logger.WriteWarning("WindowsRegistry::Unregister", $"Failed to unregister {key}: {value}");
         }
     }
 }

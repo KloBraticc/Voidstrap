@@ -255,7 +255,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Syntax palette step failed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Syntax palette step failed: " + ex.Message);
             }
         }
 
@@ -270,7 +270,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Could not apply highlighting: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Could not apply highlighting: " + ex.Message);
             }
         }
 
@@ -336,7 +336,7 @@ namespace Voidstrap.Utility
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine(LOG_IDENT, "Skipped " + resource + ": " + ex.Message);
+                    App.Logger?.WriteWarning(LOG_IDENT, "Skipped " + resource + ": " + ex.Message);
                 }
             }
         }

@@ -416,7 +416,7 @@ public static partial class StudioPluginCatalog
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LogIdent, "Could not delete " + System.IO.Path.GetFileName(path) + ": " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Could not delete " + System.IO.Path.GetFileName(path) + ": " + ex.Message);
         }
     }
 

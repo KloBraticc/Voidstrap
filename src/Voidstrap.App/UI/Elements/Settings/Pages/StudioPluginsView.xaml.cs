@@ -248,7 +248,7 @@ public partial class StudioPluginsView : UserControl
         }
         catch (StudioPluginException ex)
         {
-            App.Logger.WriteLine(LogIdent, $"Installing plugin {listing.Id} failed: {ex.Message}");
+            App.Logger.WriteWarning(LogIdent, $"Installing plugin {listing.Id} failed: {ex.Message}");
             ShowStatus(
                 ex.Failure switch
                 {
@@ -291,7 +291,7 @@ public partial class StudioPluginsView : UserControl
             }
             catch (StudioPluginException ex)
             {
-                App.Logger.WriteLine(LogIdent, "Import refused: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "Import refused: " + ex.Message);
                 ShowStatus(Strings.Ui_Mods_StudioPlugins_InvalidFile);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

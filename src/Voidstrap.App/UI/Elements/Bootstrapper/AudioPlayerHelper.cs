@@ -36,7 +36,7 @@ public static class AudioPlayerHelper
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("AudioPlayerHelper::Player", "Audio unavailable: " + ex.Message);
+                App.Logger?.WriteWarning("AudioPlayerHelper::Player", "Audio unavailable: " + ex.Message);
                 return null;
             }
         }
@@ -224,7 +224,7 @@ public static class AudioPlayerHelper
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("AudioPlayerHelper::ResolveLinuxPlayer", "Audio unavailable: " + ex.Message);
+            App.Logger?.WriteWarning("AudioPlayerHelper::ResolveLinuxPlayer", "Audio unavailable: " + ex.Message);
         }
 
         return null;

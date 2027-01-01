@@ -75,7 +75,7 @@ internal static partial class RobloxPlayerGuard
                     claimed = await CloseAsync(running, token).ConfigureAwait(false);
                     if (claimed)
                         return gate;
-                    App.Logger.WriteLine(LOG_IDENT, "The running Roblox could not be closed, so the launch was stopped");
+                    App.Logger.WriteWarning(LOG_IDENT, "The running Roblox could not be closed, so the launch was stopped");
                     Frontend.ShowMessageBox(Strings.Accounts_CloseRobloxFailed, MessageBoxImage.Warning);
                     return null;
                 }
@@ -108,7 +108,7 @@ internal static partial class RobloxPlayerGuard
     {
         if (!Platform.IsWindows || !IsPlayerExecutable(integration.Location))
             return false;
-        App.Logger.WriteLine("RobloxPlayerGuard::RefuseIntegration", $"Integration '{integration.Name}' opens the Roblox player, so it was not started");
+        App.Logger.WriteWarning("RobloxPlayerGuard::RefuseIntegration", $"Integration '{integration.Name}' opens the Roblox player, so it was not started");
         Notify(string.Format(Strings.Bootstrapper_SecondRoblox_Integration, integration.Name));
         return true;
     }
@@ -191,7 +191,7 @@ internal static partial class RobloxPlayerGuard
                     continue;
 
                 RunningPlayer extra = lasting.MaxBy(static player => player.StartedUtc);
-                App.Logger.WriteLine(LOG_IDENT, $"Roblox process {extra.ProcessId} is a second Roblox that was started outside Voidstrap");
+                App.Logger.WriteWarning(LOG_IDENT, $"Roblox process {extra.ProcessId} is a second Roblox that was started outside Voidstrap");
                 if (await CloseAsync([extra], token).ConfigureAwait(false))
                 {
                     seen.Remove(extra);
@@ -224,7 +224,7 @@ internal static partial class RobloxPlayerGuard
         );
         if (answer != MessageBoxResult.Yes)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The second Roblox was not started");
+            App.Logger.WriteWarning(LOG_IDENT, "The second Roblox was not started");
             return false;
         }
         Approved.UnionWith(running);
@@ -264,7 +264,7 @@ internal static partial class RobloxPlayerGuard
         catch (Exception ex)
             when (!token.IsCancellationRequested && ex is OperationCanceledException or UnauthorizedAccessException or IOException)
         {
-            App.Logger.WriteLine("RobloxPlayerGuard::EnterGateAsync", "The launch gate is unavailable, checking the running processes only");
+            App.Logger.WriteWarning("RobloxPlayerGuard::EnterGateAsync", "The launch gate is unavailable, checking the running processes only");
         }
         return gate;
     }
@@ -364,7 +364,7 @@ internal static partial class RobloxPlayerGuard
                 process.Kill();
                 if (!await RobloxProcesses.WaitForExitAsync(process, CloseTimeout, token).ConfigureAwait(false))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"Roblox process {player.ProcessId} did not close in time");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Roblox process {player.ProcessId} did not close in time");
                     closed = false;
                     continue;
                 }
@@ -375,7 +375,7 @@ internal static partial class RobloxPlayerGuard
             }
             catch (Exception ex) when (ex is Win32Exception or NotSupportedException)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Roblox process {player.ProcessId} could not be closed: {ex.Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Roblox process {player.ProcessId} could not be closed: {ex.Message}");
                 closed = false;
             }
         }

@@ -46,7 +46,7 @@ public class ModPresetTask : BoolBaseTask
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("ModPresetTask", "Could not update " + data.FilePath + ": " + ex.Message);
+                App.Logger.WriteWarning("ModPresetTask", "Could not update " + data.FilePath + ": " + ex.Message);
             }
         }
     }
@@ -108,12 +108,12 @@ public class ModPresetTask : BoolBaseTask
             catch (Exception ex)
             {
                 failed++;
-                App.Logger.WriteLine("ModPresetTask::Execute", "Could not change " + item.Key + ": " + ex.Message);
+                App.Logger.WriteWarning("ModPresetTask::Execute", "Could not change " + item.Key + ": " + ex.Message);
             }
         }
         if (failed > 0)
         {
-            App.Logger.WriteLine("ModPresetTask::Execute", failed + " file(s) in " + Name + " could not be changed, the setting has been left as it was.");
+            App.Logger.WriteWarning("ModPresetTask::Execute", failed + " file(s) in " + Name + " could not be changed, the setting has been left as it was.");
             return;
         }
         OriginalState = NewState;

@@ -103,7 +103,7 @@ public sealed class ModExplorerRow : NotifyPropertyChangedViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"No thumbnail for {file.Name}: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"No thumbnail for {file.Name}: {ex.Message}");
             return null;
         }
     }

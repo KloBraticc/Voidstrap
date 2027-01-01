@@ -175,7 +175,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The browser could not start: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The browser could not start: " + ex.Message);
             // A broken shared engine is created fresh next time
             _sharedEnvironment = null;
             _environment = null;
@@ -211,7 +211,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Browser processes could not be watched: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Browser processes could not be watched: " + ex.Message);
         }
     }
 
@@ -288,7 +288,7 @@ public partial class SessionWebBrowser : Window
             DisposeView(tab, view, frame);
             if (!wanted)
                 return null;
-            App.Logger?.WriteLine(LogIdent, $"A tab could not be opened: {ex.GetType().Name}, 0x{ex.HResult:X8}, {ex.Message}");
+            App.Logger?.WriteWarning(LogIdent, $"A tab could not be opened: {ex.GetType().Name}, 0x{ex.HResult:X8}, {ex.Message}");
             tab.Title = "Could not open";
             tab.IsLoading = false;
             if (_tabs.All(each => each.Core == null))
@@ -648,7 +648,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Browser settings could not be applied: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Browser settings could not be applied: " + ex.Message);
         }
         core.NavigationStarting += (_, e) =>
             Fenced(() =>
@@ -786,7 +786,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A new tab could not be opened: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "A new tab could not be opened: " + ex.Message);
         }
         finally
         {
@@ -808,7 +808,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Ad blocking could not be set up: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Ad blocking could not be set up: " + ex.Message);
             return;
         }
         core.WebResourceRequested += (_, e) =>
@@ -970,7 +970,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Your tabs could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Your tabs could not be saved: " + ex.Message);
         }
     }
 
@@ -980,7 +980,7 @@ public partial class SessionWebBrowser : Window
     {
         if (!ReferenceEquals(tab.Core, core))
             return;
-        App.Logger?.WriteLine(LogIdent, $"A browser process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
+        App.Logger?.WriteWarning(LogIdent, $"A browser process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
         switch (e.ProcessFailedKind)
         {
             case CoreWebView2ProcessFailedKind.BrowserProcessExited when !_rebuilding:
@@ -1029,7 +1029,7 @@ public partial class SessionWebBrowser : Window
     {
         if (!await WebViewStart.IsHungAsync(core) || !ReferenceEquals(tab.Core, core))
             return;
-        App.Logger?.WriteLine(LogIdent, "A page stopped answering, its tab is opened again");
+        App.Logger?.WriteWarning(LogIdent, "A page stopped answering, its tab is opened again");
         if (!tab.IsShown)
         {
             Hibernate(tab);
@@ -1060,7 +1060,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The browser could not be rebuilt: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The browser could not be rebuilt: " + ex.Message);
         }
         finally
         {
@@ -1081,7 +1081,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The browser could not be restarted: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The browser could not be restarted: " + ex.Message);
         }
     }
 
@@ -1123,7 +1123,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A tab could not be put to sleep: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "A tab could not be put to sleep: " + ex.Message);
         }
     }
 
@@ -1166,7 +1166,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Browser processes could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Browser processes could not be listed: " + ex.Message);
         }
         foreach (int id in ids.Distinct())
         {
@@ -1213,7 +1213,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The accent style could not be added: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The accent style could not be added: " + ex.Message);
         }
     }
 
@@ -1241,7 +1241,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A browser event failed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "A browser event failed: " + ex.Message);
         }
     }
 
@@ -1269,7 +1269,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A site icon could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "A site icon could not be loaded: " + ex.Message);
         }
     }
 
@@ -1325,7 +1325,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A tab could not be detached: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "A tab could not be detached: " + ex.Message);
         }
         try
         {
@@ -1334,7 +1334,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A tab could not be closed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "A tab could not be closed: " + ex.Message);
         }
     }
 
@@ -1375,7 +1375,7 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The browser data folder could not be created: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The browser data folder could not be created: " + ex.Message);
         }
         return folder;
     }

@@ -56,7 +56,7 @@ internal static class CommunityModPageStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The saved mod list could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The saved mod list could not be read: " + ex.Message);
             return null;
         }
     }
@@ -70,7 +70,7 @@ internal static class CommunityModPageStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The mod list could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The mod list could not be saved: " + ex.Message);
         }
     }
 }

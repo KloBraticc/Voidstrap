@@ -53,7 +53,7 @@ internal static partial class NativePackageExtractor
                 }
                 catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Native extractor unavailable, using the managed extractor: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Native extractor unavailable, using the managed extractor: " + ex.Message);
                 }
             }
             Volatile.Write(ref _state, ready ? StateReady : StateMissing);

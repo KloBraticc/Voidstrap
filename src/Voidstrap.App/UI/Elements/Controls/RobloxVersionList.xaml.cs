@@ -1,16 +1,13 @@
 using System;
 using System.Collections;
-using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Resources;
-using Voidstrap.UI.ViewModels.Settings;
+using Voidstrap.UI.ViewModels.Settings.Clients;
 
 namespace Voidstrap.UI.Elements.Controls;
 
@@ -23,15 +20,15 @@ public partial class RobloxVersionList : UserControl
         InitializeComponent();
     }
 
-    public event EventHandler<object>? ItemChosen;
+    public event EventHandler<ManagedClient>? ItemChosen;
 
-    public event EventHandler<object>? ItemScrolled;
+    public event EventHandler<ManagedClient>? ItemScrolled;
 
-    public event EventHandler<object>? ItemPlayed;
+    public event EventHandler<ManagedClient>? ItemPlayed;
 
-    public event EventHandler<object>? ItemManagementCompleted;
+    public event EventHandler<ManagedClient>? ItemManagementCompleted;
 
-    public event EventHandler<DownloadsViewModel.DownloadItem>? InstallRequested;
+    public event EventHandler<ManagedClient>? InstallRequested;
 
     public IEnumerable? ItemsSource
     {
@@ -52,16 +49,6 @@ public partial class RobloxVersionList : UserControl
         }
     }
 
-    public static bool IsSelectable(object? item)
-    {
-        return item switch
-        {
-            DownloadsViewModel.DownloadItem download => download.IsLaunchSelectable,
-            DownloadsViewModel.VrItem vr => vr.IsInstalled,
-            _ => false
-        };
-    }
-
     public void FocusList()
     {
         object? selected = VersionsListBox.SelectedItem;
@@ -73,25 +60,20 @@ public partial class RobloxVersionList : UserControl
 
     private void VersionItem_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        if (sender is ListBoxItem container && !IsSelectable(container.DataContext) && !IsInsideButton(e.OriginalSource as DependencyObject, container))
+        if (sender is ListBoxItem { DataContext: ManagedClient { CanLaunch: false } } container && !IsInsideButton(e.OriginalSource as DependencyObject, container))
             e.Handled = true;
     }
 
     private void VersionItem_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
     {
-        if (sender is not ListBoxItem container || IsInsideButton(e.OriginalSource as DependencyObject, container))
-            return;
-        object? item = container.DataContext;
-        if (item == null || !IsSelectable(item))
-            return;
-        ItemChosen?.Invoke(this, item);
+        if (sender is ListBoxItem { DataContext: ManagedClient { CanLaunch: true } client } container && !IsInsideButton(e.OriginalSource as DependencyObject, container))
+            ItemChosen?.Invoke(this, client);
     }
 
     private void VersionItem_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
         if (!Voidstrap.Utility.Platform.IsWindows
-            || sender is not ListBoxItem { DataContext: { } item, ContextMenu: { } menu }
-            || GetManagementCommand(item) is not { } action)
+            || sender is not ListBoxItem { DataContext: ManagedClient { CanManage: true } client, ContextMenu: { } menu })
         {
             e.Handled = true;
             return;
@@ -99,44 +81,30 @@ public partial class RobloxVersionList : UserControl
 
         MenuItem entry = new()
         {
-            Header = action.IsUninstall ? Strings.Uninstaller_Uninstall : Strings.Common_Navigation_Install,
-            IsEnabled = !action.IsBusy && action.Command.CanExecute(null),
-            Tag = (item, action.IsUninstall),
+            Header = client.IsInstalled ? Strings.Uninstaller_Uninstall : Strings.Common_Navigation_Install,
+            IsEnabled = client.IsIdle,
+            Tag = (client, client.IsInstalled),
         };
-        if (action.IsUninstall)
+        if (client.IsInstalled)
             entry.SetResourceReference(ForegroundProperty, "SystemFillColorCriticalBrush");
         entry.Click += ManageVersion_Click;
         menu.Items.Clear();
         menu.Items.Add(entry);
     }
 
-    private static (ICommand Command, bool IsUninstall, bool IsBusy)? GetManagementCommand(object item) => item switch
-    {
-        DownloadsViewModel.DownloadItem { IsComingSoon: true } => null,
-        DownloadsViewModel.DownloadItem download => (
-            download.IsInstalled ? download.UninstallCommand : download.InstallCommand, download.IsInstalled, download.IsBusy),
-        DownloadsViewModel.VrItem vr => (vr.IsInstalled ? vr.UninstallCommand : vr.InstallCommand, vr.IsInstalled, vr.IsBusy),
-        _ => null
-    };
-
     private async void ManageVersion_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuItem { Tag: ValueTuple<object, bool> request }
-            || GetManagementCommand(request.Item1) is not { IsBusy: false } action
-            || action.IsUninstall != request.Item2 || !action.Command.CanExecute(null))
+        if (sender is not MenuItem { Tag: (ManagedClient { IsIdle: true } client, bool uninstall) } || client.IsInstalled != uninstall)
             return;
 
-        if (!action.IsUninstall && request.Item1 is DownloadsViewModel.DownloadItem download && InstallRequested is { } install)
+        if (!uninstall && client is RobloxInstall && InstallRequested is { } install)
         {
-            install(this, download);
+            install(this, client);
             return;
         }
 
-        if (action.Command is IAsyncRelayCommand asyncCommand)
-            await asyncCommand.ExecuteAsync(null);
-        else
-            action.Command.Execute(null);
-        ItemManagementCompleted?.Invoke(this, request.Item1);
+        await (uninstall ? client.UninstallCommand : client.PrimaryCommand).ExecuteAsync(null);
+        ItemManagementCompleted?.Invoke(this, client);
     }
 
     private static readonly IEasingFunction HoverEaseOut = new CubicEase { EasingMode = EasingMode.EaseOut };
@@ -145,7 +113,7 @@ public partial class RobloxVersionList : UserControl
 
     private void VersionItem_MouseEnter(object sender, MouseEventArgs e)
     {
-        if (sender is ListBoxItem container && IsSelectable(container.DataContext))
+        if (sender is ListBoxItem { DataContext: ManagedClient { CanLaunch: true } } container)
             AnimateHover(container, true);
     }
 
@@ -180,14 +148,13 @@ public partial class RobloxVersionList : UserControl
 
     private void PlayButton_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { DataContext: { } item } || !IsSelectable(item))
-            return;
-        ItemPlayed?.Invoke(this, item);
+        if (sender is FrameworkElement { DataContext: ManagedClient { CanLaunch: true } client })
+            ItemPlayed?.Invoke(this, client);
     }
 
     private void VersionsListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_updatingSelection || e.AddedItems.Count == 0 || IsSelectable(e.AddedItems[0]))
+        if (_updatingSelection || e.AddedItems.Count == 0 || e.AddedItems[0] is ManagedClient { CanLaunch: true })
             return;
         _updatingSelection = true;
         VersionsListBox.SelectedItem = e.RemovedItems.Count > 0 ? e.RemovedItems[0] : null;
@@ -200,10 +167,9 @@ public partial class RobloxVersionList : UserControl
             return;
         if (e.OriginalSource is ButtonBase)
             return;
-        object? item = VersionsListBox.SelectedItem;
-        if (item == null || !IsSelectable(item))
+        if (VersionsListBox.SelectedItem is not ManagedClient { CanLaunch: true } client)
             return;
-        ItemChosen?.Invoke(this, item);
+        ItemChosen?.Invoke(this, client);
         e.Handled = true;
     }
 
@@ -217,13 +183,12 @@ public partial class RobloxVersionList : UserControl
             index = direction > 0 ? -1 : VersionsListBox.Items.Count;
         for (int i = index + direction; i >= 0 && i < VersionsListBox.Items.Count; i += direction)
         {
-            object item = VersionsListBox.Items[i];
-            if (!IsSelectable(item))
+            if (VersionsListBox.Items[i] is not ManagedClient { CanLaunch: true, NeedsConsent: false } client)
                 continue;
-            VersionsListBox.SelectedItem = item;
-            VersionsListBox.ScrollIntoView(item);
+            VersionsListBox.SelectedItem = client;
+            VersionsListBox.ScrollIntoView(client);
             FocusList();
-            ItemScrolled?.Invoke(this, item);
+            ItemScrolled?.Invoke(this, client);
             break;
         }
         e.Handled = true;
@@ -251,18 +216,5 @@ public partial class RobloxVersionList : UserControl
             source = source is Visual || source is System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(source) : LogicalTreeHelper.GetParent(source);
         }
         return false;
-    }
-}
-
-public sealed class RobloxVersionSelectableConverter : IMultiValueConverter
-{
-    public object? Convert(object[] values, Type targetType, object? parameter, CultureInfo culture)
-    {
-        return values.Length > 0 && RobloxVersionList.IsSelectable(values[0]);
-    }
-
-    public object[] ConvertBack(object? value, Type[] targetTypes, object? parameter, CultureInfo culture)
-    {
-        throw new NotSupportedException();
     }
 }

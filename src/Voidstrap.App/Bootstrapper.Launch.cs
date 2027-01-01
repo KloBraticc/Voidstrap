@@ -41,7 +41,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The Roblox log folder could not be watched: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The Roblox log folder could not be watched: " + ex.Message);
             }
         }
 
@@ -49,7 +49,7 @@ public partial class Bootstrapper
         {
             const string LOG_IDENT = "Bootstrapper::RobloxLogWaiter";
 
-            App.Logger.WriteLine(LOG_IDENT, "The Roblox log watch hit an error: " + e.GetException().Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The Roblox log watch hit an error: " + e.GetException().Message);
         }
 
         private void OnCreated(object sender, FileSystemEventArgs e)
@@ -159,7 +159,7 @@ public partial class Bootstrapper
                             ? ""
                             : " The old cache was saved to " + App.State.Prop.LastCacheBackup + ", you can delete it."
                     );
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     "Safe launch with a reset Roblox cache reached the renderer, the crash came from the Roblox local cache"
                 );
@@ -174,7 +174,7 @@ public partial class Bootstrapper
                 string safeWorked = Voidstrap.Utility.Platform.UsesLinuxHost
                     ? "Roblox started once Voidstrap launched it without your mods, FastFlags, matchmaker and launch integrations, so one of those made Roblox crash while starting. They are all back on for your next launch. If Roblox crashes again, turn your mods off in My Mods first, then reset your FastFlags, then turn off AssetWarp, until it starts."
                     : "Roblox started once Voidstrap launched it without your mods, FastFlags, matchmaker and launch integrations, so one of those made Roblox crash while starting. They are all back on for your next launch. If Roblox crashes again, turn your mods off in My Mods first, then reset your FastFlags, until it starts.";
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     "Safe launch reached the Roblox renderer, the crash comes from something Voidstrap adds"
                 );
@@ -185,7 +185,7 @@ public partial class Bootstrapper
                 return;
             if (string.IsNullOrEmpty(logFileName))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Unable to identify log file.");
+                App.Logger.WriteWarning(LOG_IDENT, "Unable to identify log file.");
                 Frontend.ShowPlayerErrorDialog();
                 return;
             }
@@ -204,14 +204,14 @@ public partial class Bootstrapper
         }
         catch (Exception value)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Unexpected error in StartRoblox: {value}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Unexpected error in StartRoblox: {value}");
             Frontend.ShowPlayerErrorDialog();
         }
     }
 
     private async Task WarmRobloxSettingsDnsAsync(CancellationToken ct)
     {
-        const string LOG_IDENT = "Bootstrapper::StartRoblox";
+        const string LOG_IDENT = "Bootstrapper::WarmRobloxSettingsDnsAsync";
 
         for (int attempt = 1; attempt <= 6; attempt++)
         {
@@ -224,7 +224,7 @@ public partial class Bootstrapper
             }
             catch (SocketException ex)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     $"Roblox's settings server did not resolve ({ex.SocketErrorCode}), waiting for DNS before starting Roblox"
                 );
@@ -294,11 +294,11 @@ public partial class Bootstrapper
         }
         catch (OperationCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Game details took too long, keeping the default launch window");
+            App.Logger.WriteWarning(LOG_IDENT, "Game details took too long, keeping the default launch window");
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Game details could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Game details could not be loaded: " + ex.Message);
         }
     }
 
@@ -329,7 +329,7 @@ public partial class Bootstrapper
         CancellationToken cancellationToken
     )
     {
-        const string LOG_IDENT = "Bootstrapper::MaybeApplyVoidstrapMatchmakerAsync";
+        const string LOG_IDENT = "Bootstrapper::RewriteVoidstrapMatchmakerBeforeDispatchAsync";
 
         if (
             launchMode != LaunchMode.Player
@@ -386,13 +386,13 @@ public partial class Bootstrapper
                 );
                 break;
             case MatchmakerRewriteOutcome.Cancelled:
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     "Voidstrap Matchmaker timed out, launching with the original URL."
                 );
                 break;
             case MatchmakerRewriteOutcome.Failed:
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     "Voidstrap Matchmaker error, launching with the original URL: " + result.Error
                 );
@@ -487,7 +487,7 @@ public partial class Bootstrapper
             bool triesWithoutDirectX12 = RobloxDirectX12.SkipAfterCrash(AppData.ExecutablePath);
             if (!triesWithoutDirectX12)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Roblox crashed before its renderer started, relaunching once as is");
+                App.Logger.WriteWarning(LOG_IDENT, "Roblox crashed before its renderer started, relaunching once as is");
                 Voidstrap.Utility.AppNotifications.RecordInfo(
                     "roblox:startupcrash",
                     "Roblox crashed while starting",
@@ -504,7 +504,7 @@ public partial class Bootstrapper
         if (startupCrash && !ct.IsCancellationRequested && _launchMode == LaunchMode.Player)
         {
             _safeLaunch = true;
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "Roblox crashed again, relaunching without the process priority, memory limit and throttling changes"
             );
@@ -537,7 +537,7 @@ public partial class Bootstrapper
             TerminateFailedLaunchProcess();
             Directory.CreateDirectory(Path.GetDirectoryName(disabledPath)!);
             File.Move(clientSettingsPath, disabledPath, overwrite: true);
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "Roblox did not become ready, retrying once without the installed FastFlag file"
             );
@@ -563,7 +563,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "FastFlag launch recovery failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "FastFlag launch recovery failed: " + ex.Message);
             try
             {
                 if (!File.Exists(clientSettingsPath) && File.Exists(disabledPath))
@@ -691,7 +691,7 @@ public partial class Bootstrapper
 
     private async Task<bool> CrashedBeforeRendererAsync(string? logFile, CancellationToken ct)
     {
-        const string LOG_IDENT = "Bootstrapper::WaitForLogFile";
+        const string LOG_IDENT = "Bootstrapper::CrashedBeforeRendererAsync";
 
         Process? process = _robloxProcess;
         if (process == null || _launchMode != LaunchMode.Player)
@@ -715,7 +715,7 @@ public partial class Bootstrapper
                 {
                     int exitCode = process.ExitCode;
                     bool crashed = IsCrashExitCode(exitCode);
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         $"Roblox exited before renderer readiness, code 0x{(uint)exitCode:X8}, classified as crash: {crashed}, log: {Path.GetFileName(logFile) ?? "none"}"
                     );
@@ -724,7 +724,7 @@ public partial class Bootstrapper
                 TimeSpan remaining = deadline - DateTime.UtcNow;
                 if (remaining <= TimeSpan.Zero)
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         $"Roblox did not report its renderer within {RendererReadyTimeout.TotalSeconds:0} seconds, skipping the startup crash check"
                     );
@@ -752,14 +752,14 @@ public partial class Bootstrapper
 
     private static void ReportRepeatedStartupCrash(string? robloxLogFile)
     {
-        const string LOG_IDENT = "Bootstrapper::WaitForLogFile";
+        const string LOG_IDENT = "Bootstrapper::ReportRepeatedStartupCrash";
 
-        App.Logger.WriteLine(LOG_IDENT, "Roblox crashed before its renderer started on every attempt, giving up");
+        App.Logger.WriteWarning(LOG_IDENT, "Roblox crashed before its renderer started on every attempt, giving up");
         if (App.State.Prop.SafeLaunchPending && !App.State.Prop.CacheResetPending)
         {
             App.State.Prop.CacheResetPending = true;
             App.State.Save();
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "Safe launch crashed, trying once more with Roblox's local cache moved aside"
             );
@@ -782,7 +782,7 @@ public partial class Bootstrapper
             string outside = Voidstrap.Utility.Platform.UsesLinuxHost
                 ? "Roblox still crashes while starting with a fresh install, a reset Roblox cache and everything Voidstrap adds turned off: no mods, no FastFlags, no matchmaker and no launch integrations. The crash is inside the Roblox client or this PC, not in your Voidstrap setup. Update your graphics driver, close overlays and antivirus tools that inject into games, and try launching Roblox without Voidstrap to confirm."
                 : "Roblox still crashes while starting with a fresh install, a reset Roblox cache and everything Voidstrap adds turned off: no mods, no FastFlags, no matchmaker and no launch integrations. The crash is inside the Roblox client or this PC, not in your Voidstrap setup. Update your graphics driver, close overlays and antivirus tools that inject into games, and try launching Roblox without Voidstrap to confirm.";
-            App.Logger.WriteLine(LOG_IDENT, "Safe launch also crashed, the crash is outside anything Voidstrap adds");
+            App.Logger.WriteWarning(LOG_IDENT, "Safe launch also crashed, the crash is outside anything Voidstrap adds");
             Voidstrap.Utility.AppNotifications.RecordInfo("roblox:safelaunchcrashed", "Roblox crashes even in a safe launch", outside);
             Frontend.ShowMessageBox(outside, MessageBoxImage.Warning);
             return;
@@ -797,7 +797,7 @@ public partial class Bootstrapper
             App.State.Save();
             App.Settings.Prop.ForceRobloxReinstall = true;
             App.Settings.Save();
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "Installing a fresh copy of Roblox automatically after repeated startup crashes"
             );
@@ -808,13 +808,13 @@ public partial class Bootstrapper
             );
             if (App.RestartApplication(App.LaunchSettings.Args))
                 return;
-            App.Logger.WriteLine(LOG_IDENT, "The automatic reinstall could not restart Voidstrap");
+            App.Logger.WriteWarning(LOG_IDENT, "The automatic reinstall could not restart Voidstrap");
         }
         if (App.State.Prop.LastSafeLaunchResult == SafeLaunchCrashed)
         {
             const string confirmed =
                 "Roblox crashed while starting again. A safe launch in the last few hours already crashed the same way with a fresh Roblox install, a reset Roblox cache and nothing from Voidstrap turned on, so this crash is inside the Roblox client or this PC, not your Voidstrap setup. Update your graphics driver from your GPU maker's website, close overlays and antivirus tools that inject into games, and check whether Roblox starts from the official Roblox launcher.";
-            App.Logger.WriteLine(LOG_IDENT, "Skipping another reinstall, the last safe launch already crashed");
+            App.Logger.WriteWarning(LOG_IDENT, "Skipping another reinstall, the last safe launch already crashed");
             Voidstrap.Utility.AppNotifications.RecordInfo("roblox:safelaunchcrashed", "Roblox crashes even in a safe launch", confirmed);
             Frontend.ShowMessageBox(confirmed, MessageBoxImage.Warning);
             return;
@@ -853,7 +853,7 @@ public partial class Bootstrapper
             App.State.Save();
             App.Settings.Prop.ForceRobloxReinstall = true;
             App.Settings.Save();
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "A fresh Roblox installation was requested after repeated startup crashes"
             );
@@ -881,7 +881,7 @@ public partial class Bootstrapper
 
     private void TerminateFailedLaunchProcess()
     {
-        const string LOG_IDENT = "Bootstrapper::WaitForLogFile";
+        const string LOG_IDENT = "Bootstrapper::TerminateFailedLaunchProcess";
 
         Process? process = _robloxProcess;
         _robloxProcess = null;
@@ -898,7 +898,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not terminate the failed Roblox process: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not terminate the failed Roblox process: " + ex.Message);
         }
         finally
         {

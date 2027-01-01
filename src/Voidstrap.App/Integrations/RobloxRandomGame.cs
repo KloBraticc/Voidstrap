@@ -36,7 +36,7 @@ public static class RobloxRandomGame
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The random game request failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The random game request failed: " + ex.Message);
             return new RandomGameRollResult(RandomGameRollStatus.Failed, 0, 0, null);
         }
 
@@ -48,7 +48,7 @@ public static class RobloxRandomGame
 
         if (response.StatusCode != 200 || string.IsNullOrEmpty(response.Body))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The random game request returned " + response.StatusCode);
+            App.Logger.WriteWarning(LOG_IDENT, "The random game request returned " + response.StatusCode);
             return new RandomGameRollResult(RandomGameRollStatus.Failed, 0, 0, null);
         }
 

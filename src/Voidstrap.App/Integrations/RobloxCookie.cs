@@ -79,7 +79,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RobloxCookie", "The Sober cookie could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "The Sober cookie could not be read: " + ex.Message);
             return null;
         }
     }
@@ -98,7 +98,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("RobloxCookie", "The Roblox cookie store could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "The Roblox cookie store could not be read: " + ex.Message);
             return null;
         }
     }
@@ -234,7 +234,7 @@ public static partial class RobloxCookie
         }
         catch (OperationCanceledException) when (!throwOnFailure)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "RobloxCookie",
                 ct.IsCancellationRequested
                     ? "The Roblox account check was stopped before users.roblox.com answered"
@@ -244,7 +244,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex) when (!throwOnFailure)
         {
-            App.Logger?.WriteLine("RobloxCookie", "GetAccountAsync failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "GetAccountAsync failed: " + ex.Message);
             return null;
         }
     }
@@ -267,7 +267,7 @@ public static partial class RobloxCookie
             ObserveRotation(res, cookie);
             if (!res.IsSuccessStatusCode)
             {
-                App.Logger?.WriteLine("RobloxCookie", "Authenticated GET returned " + (int)res.StatusCode);
+                App.Logger?.WriteWarning("RobloxCookie", "Authenticated GET returned " + (int)res.StatusCode);
                 return null;
             }
             return await Utility
@@ -280,7 +280,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException)
         {
-            App.Logger?.WriteLine("RobloxCookie", "Authenticated GET failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "Authenticated GET failed: " + ex.Message);
             return null;
         }
     }
@@ -355,7 +355,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException)
         {
-            App.Logger?.WriteLine("RobloxCookie", "GET " + target!.Host + target.AbsolutePath + " failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "GET " + target!.Host + target.AbsolutePath + " failed: " + ex.Message);
             return new RobloxApiResponse(0, null, null);
         }
     }
@@ -424,7 +424,7 @@ public static partial class RobloxCookie
                 int status = (int)res.StatusCode;
                 if (!res.IsSuccessStatusCode)
                 {
-                    App.Logger?.WriteLine("RobloxCookie", method.Method + " " + target!.Host + target.AbsolutePath + " returned " + status);
+                    App.Logger?.WriteWarning("RobloxCookie", method.Method + " " + target!.Host + target.AbsolutePath + " returned " + status);
                     string? error = await Utility
                         .Http.ReadStringBoundedAsync(res.Content, MaxApiResponseBytes, ct)
                         .ConfigureAwait(continueOnCapturedContext: false);
@@ -446,7 +446,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException)
         {
-            App.Logger?.WriteLine("RobloxCookie", method.Method + " " + target!.Host + target.AbsolutePath + " failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", method.Method + " " + target!.Host + target.AbsolutePath + " failed: " + ex.Message);
             return new RobloxApiResponse(0, null, null);
         }
     }
@@ -482,7 +482,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RobloxCookie", "ExtractCookieFromDat failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "ExtractCookieFromDat failed: " + ex.Message);
             return null;
         }
     }
@@ -511,7 +511,7 @@ public static partial class RobloxCookie
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
             {
-                App.Logger?.WriteLine("RobloxCookie", "The login file could not be written: " + ex.Message);
+                App.Logger?.WriteWarning("RobloxCookie", "The login file could not be written: " + ex.Message);
                 return false;
             }
         }
@@ -551,7 +551,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RobloxCookie", "The login file could not be written: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "The login file could not be written: " + ex.Message);
             return false;
         }
     }
@@ -617,7 +617,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RobloxCookie", "SynthesizeDatWithCookie failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "SynthesizeDatWithCookie failed: " + ex.Message);
             return false;
         }
     }
@@ -757,7 +757,7 @@ public static partial class RobloxCookie
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("RobloxCookie", "Authenticated name resolve failed: " + ex.Message);
+                App.Logger?.WriteWarning("RobloxCookie", "Authenticated name resolve failed: " + ex.Message);
             }
         }
         if (DateTime.UtcNow < _economyCooldownUntil)
@@ -982,7 +982,7 @@ public static partial class RobloxCookie
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RobloxCookie", "Registry read failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxCookie", "Registry read failed: " + ex.Message);
         }
         return null;
     }

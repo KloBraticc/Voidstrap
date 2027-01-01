@@ -183,7 +183,7 @@ public partial class Watcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Watcher", "Settings watcher failed: " + ex.Message);
+            App.Logger.WriteWarning("Watcher", "Settings watcher failed: " + ex.Message);
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 PollSettings();
         }
@@ -232,7 +232,7 @@ public partial class Watcher : IDisposable
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            App.Logger.WriteLine("Watcher", "Could not monitor the Roblox process lifetime: " + ex.Message);
+            App.Logger.WriteWarning("Watcher", "Could not monitor the Roblox process lifetime: " + ex.Message);
         }
     }
 
@@ -260,7 +260,7 @@ public partial class Watcher : IDisposable
 
     private void SettingsWatcherError(object sender, ErrorEventArgs e)
     {
-        App.Logger.WriteLine("Watcher", "The settings file watch hit an error: " + e.GetException().Message);
+        App.Logger.WriteWarning("Watcher", "The settings file watch hit an error: " + e.GetException().Message);
     }
 
     private void ScheduleSettingsReload()
@@ -296,7 +296,7 @@ public partial class Watcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Watcher", "Settings reload failed: " + ex.Message);
+            App.Logger.WriteWarning("Watcher", "Settings reload failed: " + ex.Message);
         }
     }
 
@@ -808,7 +808,7 @@ public partial class Watcher : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("Watcher::KillRobloxProcess", "The Roblox runtime could not be closed: " + ex.Message);
+                App.Logger.WriteWarning("Watcher::KillRobloxProcess", "The Roblox runtime could not be closed: " + ex.Message);
             }
         }
 
@@ -890,8 +890,7 @@ public partial class Watcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Watcher::CloseProcess", $"PID {pid} could not be closed");
-            App.Logger.WriteException("Watcher::CloseProcess", ex);
+            App.Logger.WriteException("Watcher::CloseProcess", $"PID {pid} could not be closed", ex);
         }
     }
 
@@ -933,7 +932,7 @@ public partial class Watcher : IDisposable
                 {
                     if (!await RobloxExitsSoonAsync().ConfigureAwait(false))
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "Watcher::MonitorModCrash",
                             "Roblox wrote a crash report but kept running, so it was not treated as a crash"
                         );
@@ -960,7 +959,7 @@ public partial class Watcher : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Watcher::MonitorModCrash", "The crash guard stopped: " + ex.Message);
+            App.Logger.WriteWarning("Watcher::MonitorModCrash", "The crash guard stopped: " + ex.Message);
         }
     }
 
@@ -1031,7 +1030,7 @@ public partial class Watcher : IDisposable
                     catch (Exception ex)
                         when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
                     {
-                        App.Logger.WriteLine(
+                        App.Logger.WriteWarning(
                             "Watcher::DisableCrashHandler",
                             "CrashHandler " + handler.Id + " could not be closed: " + ex.Message
                         );
@@ -1042,7 +1041,7 @@ public partial class Watcher : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            App.Logger.WriteLine("Watcher::DisableCrashHandler", "The crash handler check stopped: " + ex.Message);
+            App.Logger.WriteWarning("Watcher::DisableCrashHandler", "The crash handler check stopped: " + ex.Message);
         }
     }
 
@@ -1090,7 +1089,7 @@ public partial class Watcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Watcher::ReportModCrash", "Roblox could not be launched again: " + ex.Message);
+            App.Logger.WriteWarning("Watcher::RelaunchRoblox", "Roblox could not be launched again: " + ex.Message);
         }
     }
 
@@ -1237,7 +1236,7 @@ public partial class Watcher : IDisposable
         }
         catch (System.ComponentModel.Win32Exception ex)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "Watcher::WaitForProcessExitAsync",
                 $"Roblox process {processId} does not allow a wait handle ({ex.Message}), watching it by polling instead"
             );
@@ -1303,7 +1302,8 @@ public partial class Watcher : IDisposable
             startInfo.ArgumentList.Add("-settings");
             startInfo.ArgumentList.Add(Voidstrap.UI.TaskbarJumpList.HomeView);
             using Process? settingsProcess = Process.Start(startInfo);
-            App.Logger.WriteLine(
+            App.Logger.Write(
+                settingsProcess != null ? LogSeverity.Info : LogSeverity.Warning,
                 LOG_IDENT,
                 settingsProcess == null ? "Voidstrap could not reopen: " + reason : reason + ", Voidstrap reopened on the Home page"
             );
@@ -1330,7 +1330,7 @@ public partial class Watcher : IDisposable
             using Process? settingsProcess = Process.Start(startInfo);
             if (settingsProcess == null)
             {
-                App.Logger.WriteLine("Watcher::ReopenSettingsForTestMode", "Settings did not reopen, the test mode cycle has stopped");
+                App.Logger.WriteWarning("Watcher::ReopenSettingsForTestMode", "Settings did not reopen, the test mode cycle has stopped");
                 return;
             }
             App.Logger.WriteLine("Watcher::ReopenSettingsForTestMode", "Roblox closed, settings reopened for the next test mode pass");
@@ -1460,7 +1460,7 @@ public partial class Watcher : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("Watcher::FindRobloxGameWindow", "Window search failed: " + ex.Message);
+            App.Logger.WriteWarning("Watcher::FindRobloxGameWindow", "Window search failed: " + ex.Message);
             return IntPtr.Zero;
         }
 
@@ -1532,7 +1532,7 @@ public partial class Watcher : IDisposable
                 catch (OperationCanceledException) when (token.IsCancellationRequested) { }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("Watcher::StartWindowManipulation", "Failed: " + ex.Message);
+                    App.Logger.WriteWarning("Watcher::StartWindowManipulation", "The Roblox window changes could not be started: " + ex.Message);
                 }
             }
         );

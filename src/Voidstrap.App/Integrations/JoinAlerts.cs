@@ -84,7 +84,7 @@ internal static class JoinAlerts
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Roblox did not say where the user is: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Roblox did not say where the user is: " + ex.Message);
         }
         if (presence == null)
             return Strings.Ui_Friends_Failed;
@@ -105,7 +105,7 @@ internal static class JoinAlerts
             Dictionary<long, FriendPresenceInfo> found = await RobloxFriends.GetPresenceAsync(watched, token, cookie, false).ConfigureAwait(false);
             if (found.Count == 0 && watched.Count > 0)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Roblox did not say what the watched users are doing");
+                App.Logger.WriteWarning(LOG_IDENT, "Roblox did not say what the watched users are doing");
                 return false;
             }
             List<JoinAlert> joined = [];
@@ -129,7 +129,7 @@ internal static class JoinAlerts
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The watched users could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The watched users could not be checked: " + ex.Message);
             return false;
         }
     }
@@ -224,7 +224,7 @@ internal static class JoinAlerts
         }
         catch (Exception ex) when (ex is InvalidOperationException or TaskCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The notification could not be shown on the screen: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The notification could not be shown on the screen: " + ex.Message);
         }
     }
 
@@ -238,7 +238,7 @@ internal static class JoinAlerts
             return true;
         if (!JsonFile.TryLoad(FilePath, JsonOptions.Tolerant, out JoinAlertList? saved, out _, out Exception? failure) || saved == null)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The list of watched users could not be read: " + failure?.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The list of watched users could not be read: " + failure?.Message);
             return !File.Exists(FilePath);
         }
         saved.Users = (saved.Users ?? []).Where(static user => user is { UserId: > 0 }).DistinctBy(static user => user.UserId).ToList();
@@ -264,7 +264,7 @@ internal static class JoinAlerts
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The list of watched users could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The list of watched users could not be saved: " + ex.Message);
         }
     }
 }

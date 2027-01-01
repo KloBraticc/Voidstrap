@@ -87,7 +87,7 @@ internal static class LanguageMetadata
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LanguageMetadata::ResolveFlagSource", "No region for " + identifier + ": " + ex.Message);
+            App.Logger?.WriteWarning("LanguageMetadata::ResolveFlagSource", "No region for " + identifier + ": " + ex.Message);
             return null;
         }
     }
@@ -118,7 +118,7 @@ internal static class LanguageMetadata
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LanguageMetadata::MeasureCompletion", "Could not measure " + identifier + ": " + ex.Message);
+            App.Logger?.WriteWarning("LanguageMetadata::MeasureCompletion", "Could not measure " + identifier + ": " + ex.Message);
             return -1;
         }
     }
@@ -148,7 +148,7 @@ internal static class LanguageMetadata
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LanguageMetadata::GetKeys", "Could not read resources for " + culture.Name + ": " + ex.Message);
+            App.Logger?.WriteWarning("LanguageMetadata::GetKeys", "Could not read resources for " + culture.Name + ": " + ex.Message);
         }
         return keys;
     }

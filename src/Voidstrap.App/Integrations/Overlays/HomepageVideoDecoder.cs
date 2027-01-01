@@ -181,7 +181,7 @@ internal sealed class HomepageVideoDecoder : IDisposable
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"{(IsHardware ? "Hardware" : "Software")} video decoding stopped: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"{(IsHardware ? "Hardware" : "Software")} video decoding stopped: {ex.Message}");
             _failed = true;
         }
         catch { }

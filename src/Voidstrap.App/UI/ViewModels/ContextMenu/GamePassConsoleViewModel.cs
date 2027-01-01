@@ -75,7 +75,7 @@ internal sealed class GamePassConsoleViewModel : NotifyPropertyChangedViewModel,
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GamePassConsoleViewModel", "Gamepass fetch failed: " + ex.Message);
+            App.Logger.WriteWarning("GamePassConsoleViewModel", "Gamepass fetch failed: " + ex.Message);
             ErrorMessage = "Could not load gamepasses right now. Please try again.";
             LoadState = GenericTriState.Failed;
         }
@@ -246,7 +246,7 @@ internal sealed class GamePassConsoleViewModel : NotifyPropertyChangedViewModel,
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GamePassConsoleViewModel", "Gamepass price failed: " + ex.Message);
+            App.Logger.WriteWarning("GamePassConsoleViewModel", "Gamepass price failed: " + ex.Message);
         }
     }
 

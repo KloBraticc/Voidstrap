@@ -120,7 +120,7 @@ internal static class RobloxFavorites
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The favorite update check failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The favorite update check failed: " + ex.Message);
             }
         }, token);
     }
@@ -228,7 +228,7 @@ internal static class RobloxFavorites
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The favorites cache could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The favorites cache could not be read: " + ex.Message);
         }
         return _store ??= new StoreData();
     }
@@ -242,7 +242,7 @@ internal static class RobloxFavorites
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The favorites cache could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The favorites cache could not be saved: " + ex.Message);
         }
     }
 }

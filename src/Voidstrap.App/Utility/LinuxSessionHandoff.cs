@@ -33,7 +33,7 @@ internal static class LinuxSessionHandoff
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxSessionHandoff::RegisterResident", "The session marker could not be written: " + ex.Message);
+            App.Logger.WriteWarning("LinuxSessionHandoff::RegisterResident", "The session marker could not be written: " + ex.Message);
         }
     }
 
@@ -93,7 +93,7 @@ internal static class LinuxSessionHandoff
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxSessionHandoff::RequestHandoff", "The handoff request could not be written: " + ex.Message);
+            App.Logger.WriteWarning("LinuxSessionHandoff::RequestHandoff", "The handoff request could not be written: " + ex.Message);
             return false;
         }
 
@@ -102,7 +102,7 @@ internal static class LinuxSessionHandoff
         {
             if (Environment.TickCount64 >= deadline)
             {
-                App.Logger.WriteLine("LinuxSessionHandoff::RequestHandoff", "The previous Voidstrap session did not finish in time, continuing anyway");
+                App.Logger.WriteWarning("LinuxSessionHandoff::RequestHandoff", "The previous Voidstrap session did not finish in time, continuing anyway");
                 TryDelete(RequestFile, resident);
                 return false;
             }

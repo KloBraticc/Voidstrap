@@ -66,7 +66,7 @@ internal static class MediaContentFilter
                 catch (Exception ex)
                 {
                     _retryAfter = DateTime.UtcNow.AddSeconds(15);
-                    App.Logger?.WriteLine("MediaContentFilter", "Background content checker setup failed: " + ex.GetType().Name);
+                    App.Logger?.WriteWarning("MediaContentFilter", "Background content checker setup failed: " + ex.GetType().Name);
                 }
                 finally
                 {
@@ -90,7 +90,7 @@ internal static class MediaContentFilter
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("MediaContentFilter", "The mod icon was hidden: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("MediaContentFilter", "The mod icon was hidden: " + ex.GetType().Name);
             return null;
         }
     }
@@ -140,7 +140,7 @@ internal static class MediaContentFilter
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("MediaContentFilter", "The mod icon was hidden: " + ex.GetType().Name);
+                App.Logger?.WriteWarning("MediaContentFilter", "The mod icon was hidden: " + ex.GetType().Name);
                 return null;
             }
         });
@@ -192,7 +192,7 @@ internal static class MediaContentFilter
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine("MediaContentFilter", "The icon check result could not be saved: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("MediaContentFilter", "The icon check result could not be saved: " + ex.GetType().Name);
         }
     }
 
@@ -228,7 +228,7 @@ internal static class MediaContentFilter
         catch (Exception ex)
         {
             _retryAfter = DateTime.UtcNow.AddMinutes(1);
-            App.Logger?.WriteLine("MediaContentFilter", "Media was hidden because local content checking failed: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("MediaContentFilter", "Media was hidden because local content checking failed: " + ex.GetType().Name);
             return false;
         }
         finally
@@ -400,7 +400,7 @@ internal static class MediaContentFilter
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("MediaContentFilter", "The local content checker runtime could not be downloaded: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("MediaContentFilter", "The local content checker runtime could not be downloaded: " + ex.GetType().Name);
         }
         finally
         {
@@ -526,7 +526,7 @@ internal static class MediaContentFilter
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("MediaContentFilter", "Range download fallback triggered: " + ex.GetType().Name);
+            App.Logger?.WriteWarning("MediaContentFilter", "Range download fallback triggered: " + ex.GetType().Name);
             return false;
         }
         finally

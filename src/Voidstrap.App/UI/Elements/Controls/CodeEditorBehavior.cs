@@ -62,7 +62,7 @@ public static class CodeEditorBehavior
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not set up the editor: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not set up the editor: " + ex.Message);
         }
     }
 
@@ -95,7 +95,7 @@ public static class CodeEditorBehavior
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Search is unavailable: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Search is unavailable: " + ex.Message);
         }
 
         BindPrimary(editor, Key.F, ModifierKeys.None, () => OpenSearch(editor, replace: false));
@@ -246,7 +246,7 @@ public static class CodeEditorBehavior
             new Action(() =>
             {
                 try { ThemeSearchPanel(panel); }
-                catch (Exception ex) { App.Logger?.WriteLine(LOG_IDENT, "Could not theme search: " + ex.Message); }
+                catch (Exception ex) { App.Logger?.WriteWarning(LOG_IDENT, "Could not theme search: " + ex.Message); }
             }),
             System.Windows.Threading.DispatcherPriority.Loaded);
     }
@@ -278,7 +278,7 @@ public static class CodeEditorBehavior
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not open search: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not open search: " + ex.Message);
         }
     }
 

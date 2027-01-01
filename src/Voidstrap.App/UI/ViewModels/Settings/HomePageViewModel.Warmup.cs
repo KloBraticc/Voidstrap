@@ -51,7 +51,7 @@ internal sealed partial class HomePageViewModel
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The homepage cache could not be warmed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The homepage cache could not be warmed: " + ex.Message);
             return false;
         }
     }

@@ -69,7 +69,7 @@ internal static class MacModSync
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Managed mods could not be indexed: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Managed mods could not be indexed: " + ex.Message);
         }
         return selected;
     }
@@ -91,7 +91,7 @@ internal static class MacModSync
     {
         if (!Directory.Exists(resources))
         {
-            App.Logger.WriteLine(LogIdent, "The Roblox resources folder is missing: " + resources);
+            App.Logger.WriteWarning(LogIdent, "The Roblox resources folder is missing: " + resources);
             return;
         }
 
@@ -108,7 +108,7 @@ internal static class MacModSync
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogIdent, "The previous mod list could not be read: " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "The previous mod list could not be read: " + ex.Message);
             }
         }
         else if (Directory.Exists(backupRoot))
@@ -138,7 +138,7 @@ internal static class MacModSync
             catch (Exception ex)
             {
                 next.Files[relative] = hadOriginal;
-                App.Logger.WriteLine(LogIdent, "Could not restore " + relative + ": " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "Could not restore " + relative + ": " + ex.Message);
             }
         }
 
@@ -170,7 +170,7 @@ internal static class MacModSync
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogIdent, "Could not apply " + relative + ": " + ex.Message);
+                App.Logger.WriteWarning(LogIdent, "Could not apply " + relative + ": " + ex.Message);
             }
         }
 

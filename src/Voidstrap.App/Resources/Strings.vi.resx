@@ -5185,26 +5185,11 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Tìm trong các bản cài</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Thư mục cài đặt</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Chọn một bản cài bên trái để xem chi tiết.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Tiện ích bổ sung</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, mở trong Tiện ích mở rộng</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, mở trong Tiện ích mở rộng</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Plugin Studio của Voidstrap, mở trong Tiện ích mở rộng</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Đổi vị trí cài đặt</value>
@@ -6761,6 +6746,24 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Chạy Roblox trên Linux thông qua Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Cài đặt lại</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Ứng dụng Roblox để chơi các trải nghiệm</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Tạo và chỉnh sửa trải nghiệm</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Không tìm thấy vấn đề nào</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Số vấn đề tìm thấy: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Hãy cài đặt lại một lần để bật tính năng kiểm tra toàn bộ tệp</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

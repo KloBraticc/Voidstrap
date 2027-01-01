@@ -267,7 +267,7 @@ namespace Voidstrap.Utility
                 return;
             }
             if (!_failureLogged)
-                App.Logger?.WriteLine("ScreenColorEffect", "Windows refused the screen colors for now, error " + Marshal.GetLastWin32Error());
+                App.Logger?.WriteWarning("ScreenColorEffect", "Windows refused the screen colors for now, error " + Marshal.GetLastWin32Error());
             _failureLogged = true;
         }
 
@@ -279,7 +279,7 @@ namespace Voidstrap.Utility
             {
                 _initialized = MagInitialize();
                 if (!_initialized)
-                    App.Logger?.WriteLine("ScreenColorEffect", "MagInitialize failed. Error: " + Marshal.GetLastWin32Error());
+                    App.Logger?.WriteWarning("ScreenColorEffect", "MagInitialize failed. Error: " + Marshal.GetLastWin32Error());
             }
             catch
             {

@@ -66,7 +66,7 @@ internal static partial class CloudFiles
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("CloudFiles::Hydrate", "Could not download " + path + " from the cloud provider: " + ex.Message);
+            App.Logger?.WriteWarning("CloudFiles::Hydrate", "Could not download " + path + " from the cloud provider: " + ex.Message);
             return false;
         }
     }
@@ -92,7 +92,7 @@ internal static partial class CloudFiles
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("CloudFiles::PinLocally", "Could not pin " + path + ": " + ex.Message);
+            App.Logger?.WriteWarning("CloudFiles::PinLocally", "Could not pin " + path + ": " + ex.Message);
         }
     }
 

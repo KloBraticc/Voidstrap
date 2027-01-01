@@ -172,7 +172,10 @@ internal static partial class WindowAudit
         AuditKeystrokeEditorAndControls();
         AuditPlacement();
         AuditOwnedDialogs();
-        AuditDownloadBindings();
+        AuditManagerPage();
+        AuditManagerOperations();
+        AuditManagerFolders();
+        AuditLaunchTargetChoice();
         AuditLogRegressions();
         AuditAutoTranslate();
         AuditModReload();
@@ -1126,56 +1129,6 @@ internal static partial class WindowAudit
             nested.Close();
             dialog.Close();
             owner.Close();
-            Pump(80);
-        }
-    }
-
-    private static void AuditDownloadBindings()
-    {
-        using System.IO.StringWriter errors = new();
-        using System.Diagnostics.TextWriterTraceListener listener = new(errors);
-        System.Diagnostics.TraceSource bindings = System.Diagnostics.PresentationTraceSources.DataBindingSource;
-        System.Diagnostics.SourceLevels previousLevel = bindings.Switch.Level;
-        Window? window = null;
-        bindings.Switch.Level = System.Diagnostics.SourceLevels.Error;
-        bindings.Listeners.Add(listener);
-        try
-        {
-            UI.Elements.Settings.Pages.DownloadsPage page = new();
-            UI.ViewModels.Settings.DownloadsViewModel viewModel = (UI.ViewModels.Settings.DownloadsViewModel)page.DataContext;
-            window = new Window
-            {
-                Title = "Downloads binding probe",
-                Width = 1100,
-                Height = 700,
-                Content = page,
-                ShowInTaskbar = false,
-            };
-            window.Show();
-            Pump(150);
-            ((FrameworkElement)page.FindName("DetailPanel")).Visibility = Visibility.Visible;
-            ((System.Windows.Controls.ColumnDefinition)page.FindName("DetailColumn")).Width = new GridLength(300);
-            foreach (UI.ViewModels.Settings.DownloadsViewModel.DownloadItem item in viewModel.Items)
-            {
-                viewModel.SelectedItem = item;
-                Pump(80);
-            }
-            viewModel.SelectedItem = viewModel.Vr;
-            Pump(150);
-            viewModel.SelectedItem = null;
-            Pump(80);
-            listener.Flush();
-            Emit(
-                errors.GetStringBuilder().Length == 0
-                    ? "downloads bindings audit: PASS, native, VR and empty selections have no binding errors"
-                    : "downloads bindings audit: FAIL, " + errors.ToString()
-            );
-        }
-        finally
-        {
-            window?.Close();
-            bindings.Listeners.Remove(listener);
-            bindings.Switch.Level = previousLevel;
             Pump(80);
         }
     }

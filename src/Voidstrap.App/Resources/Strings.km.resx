@@ -5014,26 +5014,11 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>ស្វែងរកការដំឡើងរបស់អ្នក។</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ដំឡើងថត</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>ជ្រើសរើសការដំឡើងនៅខាងឆ្វេង ដើម្បីមើលព័ត៌មានលម្អិតរបស់វា។</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>សារធាតុបន្ថែម</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShadeបើកក្នុងផ្នែកបន្ថែម</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo បើកនៅក្នុងផ្នែកបន្ថែម</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>កម្មវិធីជំនួយVoidstrap Studio បើកនៅក្នុងផ្នែកបន្ថែម</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ផ្លាស់ប្តូរទីតាំងដំឡើង</value>
@@ -6455,6 +6440,24 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>ដំណើរការ Roblox លើ Linux តាមរយៈ Mocktail។</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>ដំឡើងឡើងវិញ</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>កម្មវិធី Roblox សម្រាប់លេងបទពិសោធន៍</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>បង្កើត និងកែសម្រួលបទពិសោធន៍</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>រកមិនឃើញបញ្ហាទេ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>បញ្ហាដែលរកឃើញ៖ {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>ដំឡើងឡើងវិញម្តង ដើម្បីបើកការពិនិត្យឯកសារពេញលេញ</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

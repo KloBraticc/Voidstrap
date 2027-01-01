@@ -5188,26 +5188,11 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>설치 항목 검색</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>설치 폴더</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>왼쪽에서 설치 항목을 선택하면 세부 정보가 표시됩니다.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>애드온</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, 확장 프로그램에서 열기</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, 확장 프로그램에서 열기</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio 플러그인, 확장 프로그램에서 열기</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>설치 위치 변경</value>
@@ -6761,6 +6746,24 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail을 통해 Linux에서 Roblox를 실행합니다.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>다시 설치</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>체험을 플레이하는 Roblox 클라이언트</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>체험을 만들고 편집합니다</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>문제가 없습니다</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>발견된 문제: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>전체 파일 검사를 켜려면 한 번 다시 설치하세요</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

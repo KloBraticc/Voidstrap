@@ -46,7 +46,7 @@ public class FontModPresetTask : StringBaseTask
             FileInfo source = new(sourcePath);
             if (!source.Exists || source.Length < 12 || source.Length > GoogleFontsService.MaximumFontBytes)
             {
-                App.Logger.WriteLine("FontModPresetTask::Write", "The selected font size is invalid");
+                App.Logger.WriteWarning("FontModPresetTask::Write", "The selected font size is invalid");
                 return false;
             }
             string? directoryName = Path.GetDirectoryName(Paths.CustomFont);
@@ -59,7 +59,7 @@ public class FontModPresetTask : StringBaseTask
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("FontModPresetTask::Write", "Could not write the selected font: " + ex.Message);
+            App.Logger.WriteWarning("FontModPresetTask::Write", "Could not write the selected font: " + ex.Message);
             return false;
         }
     }
@@ -77,7 +77,7 @@ public class FontModPresetTask : StringBaseTask
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("FontModPresetTask::RememberSource", "Could not keep a copy of the font: " + ex.Message);
+            App.Logger.WriteWarning("FontModPresetTask::RememberSource", "Could not keep a copy of the font: " + ex.Message);
         }
     }
 
@@ -120,7 +120,7 @@ public class FontModPresetTask : StringBaseTask
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("FontModPresetTask::Execute", "Could not remove the stored font: " + ex.Message);
+                    App.Logger.WriteWarning("FontModPresetTask::Execute", "Could not remove the stored font: " + ex.Message);
                 }
             }
         }

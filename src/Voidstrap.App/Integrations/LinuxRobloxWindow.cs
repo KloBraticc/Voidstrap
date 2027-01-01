@@ -250,7 +250,7 @@ internal sealed class LinuxRobloxWindow : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The game icon could not be prepared: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The game icon could not be prepared: " + ex.Message);
             return [];
         }
     }
@@ -275,7 +275,7 @@ internal sealed class LinuxRobloxWindow : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The game icon could not be prepared: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The game icon could not be prepared: " + ex.Message);
             return [];
         }
     }

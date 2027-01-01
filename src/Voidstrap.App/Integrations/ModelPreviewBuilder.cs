@@ -157,7 +157,7 @@ internal sealed class ModelPreviewBuilder
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or HttpRequestException or ArgumentException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "A file of the model could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "A file of the model could not be loaded: " + ex.Message);
         }
         return null;
     }
@@ -401,7 +401,7 @@ internal sealed class ModelPreviewBuilder
         }
         catch (Exception ex) when (ex is InvalidDataException or ArgumentException or IndexOutOfRangeException or NotSupportedException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The mesh " + uri + " could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The mesh " + uri + " could not be read: " + ex.Message);
             return null;
         }
     }

@@ -38,14 +38,14 @@ internal static class InGameResolution
             DisplayMode? target = DisplaySystem.FindMode(device, wanted.Width, wanted.Height, original.RefreshRate);
             if (target == null)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"The screen Roblox is on does not support {wanted.Width}x{wanted.Height}");
+                App.Logger.WriteWarning(LOG_IDENT, $"The screen Roblox is on does not support {wanted.Width}x{wanted.Height}");
                 return;
             }
 
             int code = DisplaySystem.ApplyTemporaryMode(device, target);
             if (code != DisplaySystem.Success)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Could not switch to {target.DisplayName}: {DisplaySystem.DescribeError(code)}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Could not switch to {target.DisplayName}: {DisplaySystem.DescribeError(code)}");
                 return;
             }
             _applied = new AppliedMode(device, original, target.Width, target.Height);
@@ -68,7 +68,8 @@ internal static class InGameResolution
                 return;
             }
             int code = DisplaySystem.RestoreMode(applied.Device, applied.Original);
-            App.Logger.WriteLine(
+            App.Logger.Write(
+                code == DisplaySystem.Success ? LogSeverity.Info : LogSeverity.Warning,
                 LOG_IDENT,
                 code == DisplaySystem.Success
                     ? "Restored " + applied.Original.DisplayName
@@ -96,7 +97,7 @@ internal static class InGameResolution
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The newest settings could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The newest settings could not be read: " + ex.Message);
         }
         return App.Settings.Prop;
     }

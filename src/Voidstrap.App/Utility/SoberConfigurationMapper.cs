@@ -40,14 +40,14 @@ internal static class SoberConfigurationMapper
             }
 
             foreach ((string id, string message) in scan.Failures)
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     "SoberConfigurationMapper::CollectManagedModSources",
                     "Managed mod " + id[..Math.Min(8, id.Length)] + " could not be indexed: " + message
                 );
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SoberConfigurationMapper::CollectManagedModSources", "Managed mods could not be indexed: " + ex.Message);
+            App.Logger.WriteWarning("SoberConfigurationMapper::CollectManagedModSources", "Managed mods could not be indexed: " + ex.Message);
         }
 
         return sources;

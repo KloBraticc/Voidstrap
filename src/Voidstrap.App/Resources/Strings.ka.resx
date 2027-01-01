@@ -5014,26 +5014,11 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>მოძებნეთ თქვენი ინსტალაციები</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>დააინსტალირეთ საქაღალდე</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>აირჩიეთ ინსტალაცია მარცხნივ, რომ ნახოთ მისი დეტალები.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>დამატებები</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, გახსნილია გაფართოებებში</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, გახსნილია გაფართოებებში</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio მოდული, გახსნილია გაფართოებებში</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ინსტალაციის ადგილის შეცვლა</value>
@@ -6455,6 +6440,24 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Roblox-ს Linux-ზე Mocktail-ის მეშვეობით უშვებს.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>ხელახლა დაყენება</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Roblox კლიენტი გამოცდილებების სათამაშოდ</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>შექმენით და დაარედაქტირეთ გამოცდილებები</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>პრობლემები ვერ მოიძებნა</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>ნაპოვნი პრობლემები: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>ერთხელ ხელახლა დააყენეთ ფაილების სრული შემოწმების ჩასართავად</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

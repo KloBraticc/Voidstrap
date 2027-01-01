@@ -80,7 +80,7 @@ internal static class SkyboxCachePatch
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The default sky could not be " + (active ? "replaced: " : "restored: ") + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The default sky could not be " + (active ? "replaced: " : "restored: ") + ex.Message);
         }
     }
 

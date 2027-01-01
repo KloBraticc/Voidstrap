@@ -145,7 +145,7 @@ public static partial class McpTools
         if (source is "all" or "voidstrap")
         {
             sb.AppendLine("=== Voidstrap Log History ===");
-            IEnumerable<string> lines = App.Logger.History;
+            IEnumerable<string> lines = App.Logger.GetHistory();
             if (!string.IsNullOrEmpty(filter))
                 lines = lines.Where(l => l.Contains(filter, StringComparison.OrdinalIgnoreCase));
             foreach (string line in lines.TakeLast(maxLines))

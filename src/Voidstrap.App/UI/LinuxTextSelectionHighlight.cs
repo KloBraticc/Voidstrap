@@ -73,7 +73,7 @@ internal static class LinuxTextSelectionHighlight
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxTextSelectionHighlight", "The selection highlight could not be updated: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxTextSelectionHighlight", "The selection highlight could not be updated: " + ex.Message);
         }
     }
 

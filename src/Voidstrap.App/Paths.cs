@@ -439,7 +439,7 @@ internal static class Paths
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "Paths::ResolveLibraryRoot",
                 "The documents folder is not usable, keeping the library beside the app data: " + ex.Message
             );
@@ -471,7 +471,7 @@ internal static class Paths
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("Paths::MigrateLibrary", "Could not move " + Path.GetFileName(source) + ": " + ex.Message);
+                App.Logger?.WriteWarning("Paths::MigrateLibrary", "Could not move " + Path.GetFileName(source) + ": " + ex.Message);
             }
         }
     }
@@ -551,7 +551,7 @@ internal static class Paths
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("Paths::WriteVersionStamp", "Could not write the install version stamp: " + ex.Message);
+            App.Logger?.WriteWarning("Paths::WriteVersionStamp", "Could not write the install version stamp: " + ex.Message);
         }
     }
 
@@ -675,7 +675,7 @@ internal static class Paths
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("Paths::ResetLinuxUserData", "Could not remove " + entry + ": " + ex.Message);
+                App.Logger?.WriteWarning("Paths::ResetLinuxTemp", "Could not remove " + entry + ": " + ex.Message);
             }
         }
     }
@@ -704,7 +704,7 @@ internal static class Paths
         string running = Path.GetFullPath(Process);
         if (running.StartsWith(fullPath + Path.DirectorySeparatorChar, PathComparison))
         {
-            App.Logger?.WriteLine("Paths::ResetLinuxUserData", "Preserving the folder that contains the running executable: " + fullPath);
+            App.Logger?.WriteLine("Paths::DeleteLinuxOwnedDirectory", "Preserving the folder that contains the running executable: " + fullPath);
             return;
         }
 
@@ -808,7 +808,7 @@ internal static class Paths
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("Paths::EnsureDirectoryExists", "Failed to create directory " + directoryPath + ": " + ex.Message);
+                App.Logger?.WriteWarning("Paths::EnsureDirectoryExists", "Failed to create directory " + directoryPath + ": " + ex.Message);
             }
         }
     }

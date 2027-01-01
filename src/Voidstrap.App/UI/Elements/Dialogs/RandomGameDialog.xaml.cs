@@ -173,7 +173,7 @@ public partial class RandomGameDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The random game roll failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The random game roll failed: " + ex.Message);
             outcome = new RandomGameRollResult(RandomGameRollStatus.Failed, 0, 0, null);
         }
 
@@ -221,7 +221,7 @@ public partial class RandomGameDialog : WpfUiWindow
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not load the game pictures: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not load the game pictures: " + ex.Message);
         }
     }
 

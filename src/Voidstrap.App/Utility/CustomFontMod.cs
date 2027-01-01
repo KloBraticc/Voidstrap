@@ -22,7 +22,7 @@ internal static class CustomFontMod
 
         if (!Directory.Exists(sourceDirectory))
         {
-            App.Logger.WriteLine(logIdent, "Custom font skipped, the installed Roblox font families folder is missing: " + sourceDirectory);
+            App.Logger.WriteWarning(logIdent, "Custom font skipped, the installed Roblox font families folder is missing: " + sourceDirectory);
             return;
         }
 
@@ -54,7 +54,7 @@ internal static class CustomFontMod
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(logIdent, "Skipping invalid font family JSON: " + Path.GetFileName(sourcePath) + ", " + ex.Message);
+                App.Logger.WriteWarning(logIdent, "Skipping invalid font family JSON: " + Path.GetFileName(sourcePath) + ", " + ex.Message);
             }
         }
         App.Logger.WriteLine(logIdent, "Custom font applied.");
@@ -80,7 +80,7 @@ internal static class CustomFontMod
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("CustomFontMod::RemoveGeneratedFamilies", "Could not remove " + Path.GetFileName(path) + ": " + ex.Message);
+                App.Logger.WriteWarning("CustomFontMod::RemoveGeneratedFamilies", "Could not remove " + Path.GetFileName(path) + ": " + ex.Message);
             }
         }
 
@@ -109,7 +109,7 @@ internal static class CustomFontMod
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("CustomFontMod::FindGeneratedFamilyNames", "Could not inspect " + Path.GetFileName(path) + ": " + ex.Message);
+                App.Logger.WriteWarning("CustomFontMod::FindGeneratedFamilyNames", "Could not inspect " + Path.GetFileName(path) + ": " + ex.Message);
             }
         }
         return names;

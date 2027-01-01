@@ -76,9 +76,9 @@ internal static class SafeImaging
             }
             catch (Exception fallbackEx)
             {
-                App.Logger?.WriteLine("SafeImaging::FromBytes", "Fallback decode failed: " + fallbackEx.Message.Split('\n')[0]);
+                App.Logger?.WriteWarning("SafeImaging::FromBytes", "Fallback decode failed: " + fallbackEx.Message.Split('\n')[0]);
             }
-            App.Logger?.WriteLine("SafeImaging::FromBytes", "Decode failed: " + ex.Message.Split('\n')[0]);
+            App.Logger?.WriteWarning("SafeImaging::FromBytes", "Decode failed: " + ex.Message.Split('\n')[0]);
             return null;
         }
     }
@@ -284,7 +284,7 @@ internal static class SafeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("SafeImaging::FromFile", "Could not read " + path + ": " + ex.Message.Split('\n')[0]);
+            App.Logger?.WriteWarning("SafeImaging::FromFile", "Could not read " + path + ": " + ex.Message.Split('\n')[0]);
             return null;
         }
     }
@@ -319,7 +319,7 @@ internal static class SafeImaging
         }
         if (loaded == null)
         {
-            App.Logger?.WriteLine("SafeImaging::FromUri", "Could not load " + uri);
+            App.Logger?.WriteWarning("SafeImaging::FromUri", "Could not load " + uri);
             return null;
         }
         if (loaded.IsFrozen)
@@ -492,7 +492,7 @@ internal static class SafeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("SafeImaging::FromStream", "Decode failed: " + ex.Message.Split('\n')[0]);
+            App.Logger?.WriteWarning("SafeImaging::FromStream", "Decode failed: " + ex.Message.Split('\n')[0]);
             return null;
         }
     }
@@ -653,7 +653,7 @@ internal static class SafeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("SafeImaging::DecodeAnimationPortable", "Animation decode failed: " + ex.Message.Split('\n')[0]);
+            App.Logger?.WriteWarning("SafeImaging::DecodeAnimationPortable", "Animation decode failed: " + ex.Message.Split('\n')[0]);
             return [];
         }
     }
@@ -680,7 +680,7 @@ internal static class SafeImaging
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("SafeImaging::DecodeAnimationPortable", "Animation byte decode failed: " + ex.Message.Split('\n')[0]);
+            App.Logger?.WriteWarning("SafeImaging::DecodeAnimationPortable", "Animation byte decode failed: " + ex.Message.Split('\n')[0]);
             return [];
         }
     }

@@ -327,7 +327,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("TranslationService::ProcessQueue", $"Error: {ex.Message}");
+                App.Logger.WriteWarning("TranslationService::ProcessQueue", "The translation queue could not be processed: " + ex.Message);
             }
             finally
             {
@@ -384,7 +384,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("TranslationService::TranslateChunk", $"Error: {ex.Message}");
+                App.Logger.WriteWarning("TranslationService::TranslateChunk", "A batch of texts could not be translated: " + ex.Message);
             }
             finally
             {
@@ -406,7 +406,7 @@ namespace Voidstrap.Utility
         {
             Volatile.Write(ref _pausedUntilTicks, Environment.TickCount64 + PauseMilliseconds);
             string reason = Connectivity.IsConnectionFailure(ex) ? "Offline" : ex.Message;
-            App.Logger.WriteLine(logIdent, $"Pausing translation requests for {PauseMilliseconds / 1000} seconds: {reason}");
+            App.Logger.WriteWarning(logIdent, $"Pausing translation requests for {PauseMilliseconds / 1000} seconds: {reason}");
         }
 
         private static async Task<string?[]> TranslateBatchAsync(List<string> texts, string targetLanguage)
@@ -435,7 +435,7 @@ namespace Voidstrap.Utility
                 if (ParseBatch(body, texts.Count) is { } parsed)
                     return parsed;
 
-                App.Logger.WriteLine(LOG_IDENT, $"Unexpected batch shape for {texts.Count} entries, falling back");
+                App.Logger.WriteWarning(LOG_IDENT, $"Unexpected batch shape for {texts.Count} entries, falling back");
             }
             catch (Exception ex)
             {
@@ -686,7 +686,7 @@ namespace Voidstrap.Utility
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("TranslationService::LoadCommunityLanguage", $"Error: {ex.Message}");
+                App.Logger.WriteWarning("TranslationService::LoadCommunityLanguage", "The community translations could not be loaded: " + ex.Message);
             }
         }
 

@@ -101,7 +101,7 @@ internal static class ThemeSwatch
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ThemeSwatch", "The " + theme + " theme preview could not be drawn: " + ex.Message);
+            App.Logger?.WriteWarning("ThemeSwatch", "The " + theme + " theme preview could not be drawn: " + ex.Message);
             return null;
         }
     }

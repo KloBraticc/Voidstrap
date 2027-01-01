@@ -152,7 +152,7 @@ internal static class RobloxCatalog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RobloxCatalog", "The item thumbnails could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("RobloxCatalog", "The item thumbnails could not be loaded: " + ex.Message);
         }
 
         return images;

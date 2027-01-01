@@ -55,7 +55,7 @@ internal static class IconFontLoader
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("IconFontLoader::Install", "Could not create font directory: " + ex.Message);
+            App.Logger?.WriteWarning("IconFontLoader::Install", "Could not create font directory: " + ex.Message);
             return;
         }
 
@@ -66,7 +66,7 @@ internal static class IconFontLoader
                 string path = Path.Combine(directory, fileName);
                 if (!Extract(resourcePath, path))
                 {
-                    App.Logger?.WriteLine("IconFontLoader::Install", "Could not extract " + fileName);
+                    App.Logger?.WriteWarning("IconFontLoader::Install", "Could not extract " + fileName);
                     continue;
                 }
                 System.Windows.Media.FontFamily family = new System.Windows.Media.FontFamily(
@@ -75,7 +75,7 @@ internal static class IconFontLoader
                 );
                 if (!HasGlyphs(family))
                 {
-                    App.Logger?.WriteLine("IconFontLoader::Install", familyName + " loaded from disk but exposes no glyphs");
+                    App.Logger?.WriteWarning("IconFontLoader::Install", familyName + " loaded from disk but exposes no glyphs");
                     continue;
                 }
                 Application.Current.Resources[resourceKey] = family;
@@ -83,7 +83,7 @@ internal static class IconFontLoader
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("IconFontLoader::Install", "Failed for " + fileName + ": " + ex.Message);
+                App.Logger?.WriteWarning("IconFontLoader::Install", "Failed for " + fileName + ": " + ex.Message);
             }
         }
     }
@@ -98,15 +98,15 @@ internal static class IconFontLoader
             );
             if (!HasGlyphs(family))
             {
-                App.Logger?.WriteLine("IconFontLoader::Install", familyName + " exposes no glyphs in the application resources");
+                App.Logger?.WriteWarning("IconFontLoader::RegisterFromResources", familyName + " exposes no glyphs in the application resources");
                 return;
             }
             Application.Current.Resources[resourceKey] = family;
-            App.Logger?.WriteLine("IconFontLoader::Install", "Registered " + familyName + " from the application resources");
+            App.Logger?.WriteLine("IconFontLoader::RegisterFromResources", "Registered " + familyName + " from the application resources");
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("IconFontLoader::Install", "Failed for " + familyName + ": " + ex.Message);
+            App.Logger?.WriteWarning("IconFontLoader::RegisterFromResources", "Failed for " + familyName + ": " + ex.Message);
         }
     }
 

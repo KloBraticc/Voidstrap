@@ -131,18 +131,18 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
                 .ConfigureAwait(false);
             if (!result.Succeeded)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "WebKitGTK 4.1 could not be installed: " + (result.Failure?.Message ?? "unknown error"));
+                App.Logger?.WriteWarning(LOG_IDENT, "WebKitGTK 4.1 could not be installed: " + (result.Failure?.Message ?? "unknown error"));
                 return false;
             }
 
             bool loaded = EnsureWebKit();
             if (!loaded)
-                App.Logger?.WriteLine(LOG_IDENT, "WebKitGTK 4.1 remained unavailable after installation");
+                App.Logger?.WriteWarning(LOG_IDENT, "WebKitGTK 4.1 remained unavailable after installation");
             return loaded;
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "WebKitGTK 4.1 installation failed: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "WebKitGTK 4.1 installation failed: " + ex.Message);
             return false;
         }
         finally
@@ -246,7 +246,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
                     {
                         _gtkReady = false;
                         _gtkThread = null;
-                        App.Logger?.WriteLine(LOG_IDENT, "GTK could not be loaded: " + ex.Message);
+                        App.Logger?.WriteWarning(LOG_IDENT, "GTK could not be loaded: " + ex.Message);
                     }
                     started.Set();
                     if (_gtkReady)
@@ -260,7 +260,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
                 _gtkThread.Start();
                 started.Wait(5000);
                 if (!_gtkReady)
-                    App.Logger?.WriteLine(LOG_IDENT, "The portable web engine could not start");
+                    App.Logger?.WriteWarning(LOG_IDENT, "The portable web engine could not start");
                 else
                     App.Logger?.WriteLine(LOG_IDENT, $"engine thread ready in {Elapsed(start)}ms");
 
@@ -268,7 +268,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The portable web engine is unavailable: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The portable web engine is unavailable: " + ex.Message);
                 return false;
             }
         }
@@ -315,7 +315,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "A web panel operation failed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "A web panel operation failed: " + ex.Message);
             }
 
             if (!again)
@@ -369,7 +369,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
             if (reason == WebKitProcessTerminatedByApi)
                 return;
 
-            App.Logger?.WriteLine(LOG_IDENT, $"The process of {page} ended, reason {reason}");
+            App.Logger?.WriteWarning(LOG_IDENT, $"The process of {page} ended, reason {reason}");
             if (crashes.TryUse())
                 webkit_web_view_load_uri(view, start);
             else
@@ -393,7 +393,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         _hostXid = ResolveHostWindow(host);
         if (_hostXid == 0)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The host window could not be resolved for " + (host.Title ?? "no title"));
+            App.Logger?.WriteWarning(LOG_IDENT, "The host window could not be resolved for " + (host.Title ?? "no title"));
             return;
         }
 
@@ -548,7 +548,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxWebPanel::OnScriptMessage", "A panel message failed: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxWebPanel::OnScriptMessage", "A panel message failed: " + ex.Message);
         }
     }
 
@@ -594,7 +594,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
             if (IsAllowed(ThemeFolder, uri))
                 return false;
 
-            App.Logger?.WriteLine("LinuxWebPanel::OnDecidePolicy", "Blocked navigation to " + (uri ?? "an unknown target"));
+            App.Logger?.WriteWarning("LinuxWebPanel::OnDecidePolicy", "Blocked navigation to " + (uri ?? "an unknown target"));
             webkit_policy_decision_ignore(decision);
             return true;
         }

@@ -32,7 +32,7 @@ internal static class HomePageWarmup
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The homepage warm up stopped: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The homepage warm up stopped: " + ex.Message);
         }
     }
 }

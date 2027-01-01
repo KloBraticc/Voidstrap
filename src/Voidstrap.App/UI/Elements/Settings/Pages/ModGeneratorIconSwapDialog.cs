@@ -65,7 +65,7 @@ public sealed class IconSwapItem : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ModGeneratorIconSwapDialog", "The swap image could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("ModGeneratorIconSwapDialog", "The swap image could not be shown: " + ex.Message);
             return null;
         }
     }
@@ -253,7 +253,7 @@ public sealed class ModGeneratorIconSwapDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The icon list could not be built: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The icon list could not be built: " + ex.Message);
         }
         if (!IsLoaded)
         {

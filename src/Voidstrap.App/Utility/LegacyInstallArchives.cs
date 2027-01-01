@@ -80,7 +80,7 @@ internal static class LegacyInstallArchives
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Could not restore {data.ProductName}, it will be installed again: {ex.Message}");
+            App.Logger.WriteWarning(LOG_IDENT, $"Could not restore {data.ProductName}, it will be installed again: {ex.Message}");
             if (Directory.Exists(partial))
                 Filesystem.DeleteDirectoryRobust(partial);
         }

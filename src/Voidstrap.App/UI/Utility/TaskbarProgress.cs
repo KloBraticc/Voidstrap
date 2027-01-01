@@ -49,7 +49,7 @@ internal static unsafe partial class TaskbarProgress
         Dispose();
         if (Interlocked.Exchange(ref _failureLogged, 1) == 0)
         {
-            App.Logger.WriteLine("TaskbarProgress", "Taskbar progress is unavailable: " + ex.Message);
+            App.Logger.WriteWarning("TaskbarProgress", "Taskbar progress is unavailable: " + ex.Message);
         }
     }
 

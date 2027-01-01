@@ -297,7 +297,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("CustomDialog::DragFromWebPanel", ex.Message);
+                App.Logger.WriteWarning("CustomDialog::DragFromWebPanel", ex.Message);
             }
         }
 
@@ -385,7 +385,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             }
             catch (Exception ex) when (ex is not OperationCanceledException && !token.IsCancellationRequested)
             {
-                App.Logger.WriteLine("CustomDialog::PushWebPanelState", ex.Message);
+                App.Logger.WriteWarning("CustomDialog::PushWebPanelState", ex.Message);
             }
             finally
             {

@@ -137,7 +137,7 @@ internal static class LinuxUiPerformance
         long delayed = (long)Stopwatch.GetElapsedTime(_lastDispatchTick, now).TotalMilliseconds - 500;
         _lastDispatchTick = now;
         if (delayed > 50 && _reportedStalls++ < 100)
-            App.Logger.WriteLine(Category, "UI thread timer was delayed by " + delayed + " ms");
+            App.Logger.WriteWarning(Category, "UI thread timer was delayed by " + delayed + " ms");
     }
 
     internal static void Shutdown()

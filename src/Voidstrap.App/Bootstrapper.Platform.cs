@@ -42,7 +42,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Fast flags could not be written before launch: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Fast flags could not be written before launch: " + ex.Message);
         }
 
         if (!ModsAllowedForThisLaunch())
@@ -65,7 +65,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Cursors could not be applied: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Cursors could not be applied: " + ex.Message);
         }
 
         App.Logger.WriteLine(logIdent, "Studio modifications are ready for Vinegar");
@@ -92,7 +92,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Fast flags could not be written before launch: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Fast flags could not be written before launch: " + ex.Message);
         }
 
         SetStatus(Strings.Bootstrapper_Status_ApplyingModifications);
@@ -110,7 +110,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Font families could not be prepared: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Font families could not be prepared: " + ex.Message);
         }
 
         if (!ModsAllowedForThisLaunch())
@@ -131,7 +131,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Cursors could not be applied: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Cursors could not be applied: " + ex.Message);
         }
 
         (string ClientDirectory, string VersionGuid)? client = null;
@@ -145,7 +145,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "The Sober Roblox files could not be unpacked for mods: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "The Sober Roblox files could not be unpacked for mods: " + ex.Message);
         }
 
         if (!IsStudioLaunch)
@@ -161,7 +161,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Mod folders could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Mod folders could not be checked: " + ex.Message);
         }
 
         if (IsStudioLaunch)
@@ -179,7 +179,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "The generated UI mod could not be refreshed: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "The generated UI mod could not be refreshed: " + ex.Message);
         }
     }
 
@@ -198,7 +198,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Custom font failed: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Custom font failed: " + ex.Message);
         }
 
         IReadOnlyDictionary<string, string> textureSwaps = await PrepareTextureSwapsAsync(
@@ -225,7 +225,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Cursors could not be applied: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Cursors could not be applied: " + ex.Message);
         }
 
         if (!IsStudioLaunch)
@@ -236,7 +236,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(logIdent, "Mod folders could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(logIdent, "Mod folders could not be checked: " + ex.Message);
         }
 
         IReadOnlyDictionary<string, string>? preparedTextures = null;
@@ -252,7 +252,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(logIdent, "The generated UI mod could not be refreshed: " + ex.Message);
+                App.Logger.WriteWarning(logIdent, "The generated UI mod could not be refreshed: " + ex.Message);
             }
         }
 
@@ -327,7 +327,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not move the " + name + " mod folder: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Could not move the " + name + " mod folder: " + ex.Message);
             }
         }
     }
@@ -378,7 +378,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not move " + name + ": " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Could not move " + name + ": " + ex.Message);
             }
         }
     }
@@ -407,7 +407,7 @@ public partial class Bootstrapper
         OperationResult<SoberApkAssetIndex> indexResult = await CreateLinuxAssetIndexProvider().LoadAsync(cancellationToken);
         if (!indexResult.Succeeded || indexResult.Value is null)
         {
-            App.Logger.WriteLine(logIdent, indexResult.Failure?.Message ?? $"The {runtimeName} Roblox package is unavailable");
+            App.Logger.WriteWarning(logIdent, indexResult.Failure?.Message ?? $"The {runtimeName} Roblox package is unavailable");
             return null;
         }
 
@@ -433,7 +433,7 @@ public partial class Bootstrapper
             OperationResult<int> extracted = await indexResult.Value.ExtractClientTreeAsync(directory, cancellationToken);
             if (!extracted.Succeeded)
             {
-                App.Logger.WriteLine(logIdent, extracted.Failure?.Message ?? $"The {runtimeName} Roblox files could not be unpacked");
+                App.Logger.WriteWarning(logIdent, extracted.Failure?.Message ?? $"The {runtimeName} Roblox files could not be unpacked");
                 return null;
             }
 
@@ -464,7 +464,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(logIdent, $"An old {runtimeName} file cache could not be removed: " + ex.Message);
+                App.Logger.WriteWarning(logIdent, $"An old {runtimeName} file cache could not be removed: " + ex.Message);
             }
         }
 
@@ -485,7 +485,7 @@ public partial class Bootstrapper
         OperationResult<SoberApkAssetIndex> indexResult = await CreateLinuxAssetIndexProvider().LoadAsync(cancellationToken);
         if (!indexResult.Succeeded || indexResult.Value is null)
         {
-            App.Logger.WriteLine(logIdent, indexResult.Failure?.Message ?? $"The {runtimeName} Roblox package is unavailable");
+            App.Logger.WriteWarning(logIdent, indexResult.Failure?.Message ?? $"The {runtimeName} Roblox package is unavailable");
             return;
         }
 
@@ -498,7 +498,7 @@ public partial class Bootstrapper
         );
         if (!extracted.Succeeded)
         {
-            App.Logger.WriteLine(logIdent, extracted.Failure?.Message ?? $"The {runtimeName} font families could not be extracted");
+            App.Logger.WriteWarning(logIdent, extracted.Failure?.Message ?? $"The {runtimeName} font families could not be extracted");
             return;
         }
 

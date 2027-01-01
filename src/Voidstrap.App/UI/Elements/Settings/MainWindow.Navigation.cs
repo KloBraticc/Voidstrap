@@ -111,7 +111,7 @@ public partial class MainWindow
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, page.Name + " could not be opened: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, page.Name + " could not be opened: " + ex.Message);
         }
     }
 

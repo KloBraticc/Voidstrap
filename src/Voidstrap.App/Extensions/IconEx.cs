@@ -44,7 +44,7 @@ public static class IconEx
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine("IconEx::LoadPortableIcon", "Could not read the custom icon: " + ex.Message);
+                    App.Logger?.WriteWarning("IconEx::LoadPortableIcon", "Could not read the custom icon: " + ex.Message);
                 }
             }
             icon = BootstrapperIcon.IconVoidstrap;
@@ -125,7 +125,7 @@ public static class IconEx
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("IconEx::GetIconSource", "System.Drawing fallback failed: " + ex.Message);
+                App.Logger?.WriteWarning("IconEx::GetIconSource", "System.Drawing fallback failed: " + ex.Message);
             }
         }
 

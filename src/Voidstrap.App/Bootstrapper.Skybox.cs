@@ -32,7 +32,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex) when (!_cancelTokenSource.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The " + name + " skybox could not be changed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The " + name + " skybox could not be changed: " + ex.Message);
         }
     }
 
@@ -48,7 +48,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Asset cache mods could not be reapplied: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Asset cache mods could not be reapplied: " + ex.Message);
         }
     }
 }

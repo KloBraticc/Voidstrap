@@ -117,7 +117,7 @@ internal static class MocktailConfiguration
 			: null;
 		if (stream is null)
 		{
-			App.Logger.WriteLine("MocktailConfiguration", "The example Mocktail configuration is missing from this build");
+			App.Logger.WriteWarning("MocktailConfiguration", "The example Mocktail configuration is missing from this build");
 			return string.Empty;
 		}
 		using (stream)
@@ -242,7 +242,7 @@ internal static class MocktailConfiguration
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("MocktailConfiguration", "Could not update Mocktail frame rate settings: " + ex.Message);
+			App.Logger?.WriteWarning("MocktailConfiguration", "Could not update Mocktail frame rate settings: " + ex.Message);
 		}
 	}
 
@@ -339,7 +339,7 @@ internal static class MocktailConfiguration
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("MocktailConfiguration", "Mocktail FastFlags could not be synchronized: " + ex.Message);
+			App.Logger?.WriteWarning("MocktailConfiguration", "Mocktail FastFlags could not be synchronized: " + ex.Message);
 		}
 	}
 
@@ -455,7 +455,7 @@ internal static class MocktailConfiguration
 		}
 
 		File.Copy(path, path + ".invalid", true);
-		App.Logger?.WriteLine(LOG_IDENT, "Mocktail's fflags.json was not valid JSON, kept a copy as fflags.json.invalid and started a new file");
+		App.Logger?.WriteWarning(LOG_IDENT, "Mocktail's fflags.json was not valid JSON, kept a copy as fflags.json.invalid and started a new file");
 		return (new JsonObject(), true);
 	}
 
@@ -535,7 +535,7 @@ internal static class MocktailConfiguration
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
 		{
-			App.Logger?.WriteLine("MocktailConfiguration", "The managed FastFlag index could not be read: " + ex.Message);
+			App.Logger?.WriteWarning("MocktailConfiguration", "The managed FastFlag index could not be read: " + ex.Message);
 			return new HashSet<string>(StringComparer.Ordinal);
 		}
 	}

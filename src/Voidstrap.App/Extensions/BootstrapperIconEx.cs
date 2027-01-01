@@ -31,7 +31,7 @@ internal static class BootstrapperIconEx
                     string bootstrapperIconCustomLocation = App.Settings.Prop.BootstrapperIconCustomLocation;
                     if (string.IsNullOrEmpty(bootstrapperIconCustomLocation))
                     {
-                        App.Logger.WriteLine("BootstrapperIconEx::GetIcon", "Warning: custom icon is not set.");
+                        App.Logger.WriteWarning("BootstrapperIconEx::GetIcon", "The custom icon is selected but no icon file is set");
                     }
                     else
                     {
@@ -41,8 +41,7 @@ internal static class BootstrapperIconEx
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("BootstrapperIconEx::GetIcon", "Failed to load custom icon!");
-                            App.Logger.WriteException("BootstrapperIconEx::GetIcon", ex);
+                            App.Logger.WriteException("BootstrapperIconEx::GetIcon", "Failed to load custom icon", ex);
                         }
                     }
                     return icon2 ?? Voidstrap.Properties.Resources.IconVoidstrap;

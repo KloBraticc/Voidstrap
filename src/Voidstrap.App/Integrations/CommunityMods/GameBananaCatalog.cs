@@ -267,7 +267,7 @@ public static partial class GameBananaCatalog
         using JsonDocument document = await GetProfileAsync(listing.Id, token).ConfigureAwait(false);
         if (!ApplyProfile(listing, document.RootElement))
         {
-            App.Logger?.WriteLine(LogIdent, "Refused mod " + listing.Id + " because it does not belong to Roblox");
+            App.Logger?.WriteWarning(LogIdent, "Refused mod " + listing.Id + " because it does not belong to Roblox");
             return null;
         }
         return listing;
@@ -679,7 +679,7 @@ public static partial class GameBananaCatalog
                 }
                 catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
                 {
-                    App.Logger?.WriteLine(LogIdent, "The options for " + entry.Name + " could not be kept: " + ex.Message);
+                    App.Logger?.WriteWarning(LogIdent, "The options for " + entry.Name + " could not be kept: " + ex.Message);
                 }
                 token.ThrowIfCancellationRequested();
                 SavePackInfo(entry, record.Id, "My Mods");
@@ -803,7 +803,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex) when (ex is InvalidOperationException or InvalidDataException or IOException)
         {
-            App.Logger?.WriteLine(LogIdent, "The file " + originalName + " could not be paired: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The file " + originalName + " could not be paired: " + ex.Message);
             return false;
         }
     }
@@ -866,7 +866,7 @@ public static partial class GameBananaCatalog
         }
         catch (InvalidDataException ex)
         {
-            App.Logger?.WriteLine(LogIdent, ex.Message);
+            App.Logger?.WriteWarning(LogIdent, ex.Message);
             throw new InvalidDataException("The " + extension.TrimStart('.') + " package could not be unpacked.");
         }
     }
@@ -999,7 +999,7 @@ public static partial class GameBananaCatalog
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine(LogIdent, "The cached package could not be reused: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The cached package could not be reused: " + ex.Message);
             }
         }
 
@@ -1035,7 +1035,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LogIdent, "The package could not be cached: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The package could not be cached: " + ex.Message);
         }
     }
 
@@ -1090,7 +1090,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LogIdent, "The community package cache could not be pruned: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The community package cache could not be pruned: " + ex.Message);
         }
     }
 
@@ -1117,7 +1117,7 @@ public static partial class GameBananaCatalog
             }
             catch (Exception ex) when (attempt < 3 && !token.IsCancellationRequested && ex is HttpRequestException or IOException)
             {
-                App.Logger?.WriteLine(LogIdent, "Download attempt " + attempt + " for " + file.FileName + " failed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Download attempt " + attempt + " for " + file.FileName + " failed: " + ex.Message);
                 await Task.Delay(TimeSpan.FromSeconds(2 * attempt), token).ConfigureAwait(false);
             }
         }
@@ -1378,7 +1378,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The package could not be scanned for asset cache entries: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The package could not be scanned for asset cache entries: " + ex.Message);
         }
         return false;
     }
@@ -1473,7 +1473,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The mod pack details could not be stored: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The mod pack details could not be stored: " + ex.Message);
         }
     }
 
@@ -1494,7 +1494,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The My Mods entry for " + label + " could not be created: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The My Mods entry for " + label + " could not be created: " + ex.Message);
         }
     }
 
@@ -1506,7 +1506,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The half installed mod entry could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The half installed mod entry could not be removed: " + ex.Message);
         }
     }
 
@@ -1594,7 +1594,7 @@ public static partial class GameBananaCatalog
                     catch (Exception ex)
                         when (ex is InvalidOperationException or InvalidDataException or HttpRequestException or IOException)
                     {
-                        App.Logger?.WriteLine(LogIdent, "The file " + item.File.FileName + " could not be added as options: " + ex.Message);
+                        App.Logger?.WriteWarning(LogIdent, "The file " + item.File.FileName + " could not be added as options: " + ex.Message);
                     }
                     progress?.Report("Downloaded " + Interlocked.Increment(ref finished) + " of " + work.Count + " files");
                 }
@@ -1956,7 +1956,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Optional community details could not be loaded: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Optional community details could not be loaded: " + ex.Message);
             return new List<JsonElement>();
         }
     }
@@ -2316,7 +2316,7 @@ public static partial class GameBananaCatalog
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The staging folder could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The staging folder could not be removed: " + ex.Message);
         }
     }
 }

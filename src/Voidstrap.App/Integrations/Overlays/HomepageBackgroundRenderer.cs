@@ -80,7 +80,7 @@ internal sealed class HomepageBackgroundRenderer : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The background media failed, continuing without it: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The background media failed, continuing without it: " + ex.Message);
             ReleaseMedia();
             _mediaPath = settings.MediaPath;
             _mediaRetryAt = long.MaxValue;
@@ -188,7 +188,7 @@ internal sealed class HomepageBackgroundRenderer : IDisposable
         }
         catch (Exception ex) when (hardware)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The video cannot be decoded on the GPU: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The video cannot be decoded on the GPU: " + ex.Message);
             _video = new HomepageVideoDecoder(_device, _mediaPath, false);
         }
         _mediaWidth = _video.Width;

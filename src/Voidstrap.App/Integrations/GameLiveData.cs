@@ -187,7 +187,7 @@ public static class GameLiveData
                 {
                     if (IsRateLimit(ex))
                         Backoff(TimeSpan.FromSeconds(60));
-                    App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, ex.Message);
                     break;
                 }
             }
@@ -303,7 +303,7 @@ public static class GameLiveData
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, ex.Message);
                     break;
                 }
             }
@@ -373,7 +373,7 @@ public static class GameLiveData
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -412,13 +412,13 @@ public static class GameLiveData
                 CanVote[universeId] = false;
                 return GameVoteOutcome.PlayFirst;
             }
-            App.Logger.WriteLine(LOG_IDENT, "Vote rejected with status " + result.HttpStatus);
+            App.Logger.WriteWarning(LOG_IDENT, "Vote rejected with status " + result.HttpStatus);
             return GameVoteOutcome.Failed;
         }
         catch (Exception ex)
         {
             Restore(universeId, previous, before);
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             return GameVoteOutcome.Failed;
         }
     }
@@ -484,7 +484,7 @@ public static class GameLiveData
         catch (Exception ex)
         {
             Backoff(ref _voteBackoffUntilTicks, IsRateLimit(ex) ? TimeSpan.FromSeconds(30) : TimeSpan.FromSeconds(10));
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -507,7 +507,7 @@ public static class GameLiveData
         catch (Exception ex)
         {
             Backoff(IsRateLimit(ex) ? TimeSpan.FromSeconds(60) : TimeSpan.FromSeconds(15));
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, ex.Message);
         }
     }
 
@@ -534,7 +534,7 @@ public static class GameLiveData
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GameLiveData::Raise", ex.Message);
+            App.Logger.WriteWarning("GameLiveData::Raise", ex.Message);
         }
     }
 }

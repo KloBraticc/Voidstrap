@@ -38,7 +38,7 @@ internal static class MusicIslandCommands
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The music command could not be completed: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The music command could not be completed: " + ex.GetType().Name);
         }
     }
 

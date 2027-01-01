@@ -50,7 +50,7 @@ public static partial class LaunchInterceptor
         CancellationToken token = default(CancellationToken)
     )
     {
-        App.Logger.WriteLine("LaunchInterceptor", "MaybeRewriteForClosestAsync entered.");
+        App.Logger.WriteLine("LaunchInterceptor", "Checking whether this launch can join a closer server");
         if (string.IsNullOrWhiteSpace(robloxLaunchArgs))
         {
             App.Logger.WriteLine("LaunchInterceptor", "Launch arguments are empty, aborting");
@@ -63,7 +63,7 @@ public static partial class LaunchInterceptor
             App.Logger.WriteLine("LaunchInterceptor", $"Extracted placeId={placeId}");
             if (placeId == 0L)
             {
-                App.Logger.WriteLine("LaunchInterceptor", "No placeId in launch args; skipping rewrite.");
+                App.Logger.WriteLine("LaunchInterceptor", "The launch arguments have no placeId, skipping rewrite");
                 return null;
             }
             if (!ServerMatchmaker.IsEnabled())
@@ -80,29 +80,29 @@ public static partial class LaunchInterceptor
             {
                 App.Logger.WriteLine(
                     "LaunchInterceptor",
-                    "Launch already targets a specific server (gameInstanceId / gameId present); not rewriting."
+                    "Launch already targets a specific server (gameInstanceId or gameId is set), skipping rewrite"
                 );
                 return null;
             }
             if (string.IsNullOrEmpty(RobloxAuthLauncher.TryGetRobloxSecurityCookie()))
             {
-                App.Logger.WriteLine("LaunchInterceptor", "No Roblox cookie is available, sign in through Settings > Server Matchmaker");
+                App.Logger.WriteWarning("LaunchInterceptor", "No Roblox cookie is available, sign in through Settings > Server Matchmaker");
                 return null;
             }
-            App.Logger.WriteLine("LaunchInterceptor", "Cookie present, geo + matchmaker proceeding.");
+            App.Logger.WriteLine("LaunchInterceptor", "Signed in, asking the matchmaker for a server");
             string preferredKey = ServerMatchmaker.ResolvePreferredDatacenterKey(placeId);
             MatchmakerCandidate? matchmakerCandidate = await VoidstrapMatchmaker
                 .PickBestJobIdAsync(placeId, null, VoidstrapMatchmaker.ResolveEffectiveCandidateCount(), preferredKey, token, launching: true)
                 .ConfigureAwait(continueOnCapturedContext: false);
             if (matchmakerCandidate == null || string.IsNullOrEmpty(matchmakerCandidate.JobId))
             {
-                App.Logger.WriteLine("LaunchInterceptor", "Matchmaker returned no candidate; using original launch args.");
+                App.Logger.WriteLine("LaunchInterceptor", "The matchmaker found no server, using the original launch arguments");
                 return null;
             }
             string? text = RewriteLauncherUrl(robloxLaunchArgs, placeId, matchmakerCandidate.JobId);
             if (text == null)
             {
-                App.Logger.WriteLine("LaunchInterceptor", "RewriteLauncherUrl returned null; using original.");
+                App.Logger.WriteWarning("LaunchInterceptor", "The launch link could not be rewritten, using the original launch arguments");
                 return null;
             }
             App.Logger.WriteLine(
@@ -118,7 +118,7 @@ public static partial class LaunchInterceptor
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchInterceptor", "MaybeRewriteForClosestAsync failed: " + ex.GetType().Name + ", " + ex.Message);
+            App.Logger.WriteWarning("LaunchInterceptor", "MaybeRewriteForClosestAsync failed: " + ex.GetType().Name + ", " + ex.Message);
             return null;
         }
     }
@@ -206,7 +206,7 @@ public static partial class LaunchInterceptor
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchInterceptor", "RewriteLauncherUrl threw: " + ex.Message);
+            App.Logger.WriteWarning("LaunchInterceptor", "RewriteLauncherUrl threw: " + ex.Message);
         }
         return null;
     }

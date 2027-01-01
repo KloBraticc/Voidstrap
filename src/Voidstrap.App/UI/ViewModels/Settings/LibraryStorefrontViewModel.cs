@@ -219,7 +219,7 @@ public class LibraryStorefrontViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Ignored the saved store: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Ignored the saved store: " + ex.Message);
             return null;
         }
     }
@@ -254,7 +254,7 @@ public class LibraryStorefrontViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The store could not be saved: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The store could not be saved: " + ex.Message);
         }
     }
 
@@ -364,7 +364,7 @@ public class LibraryStorefrontViewModel : INotifyPropertyChanged
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            App.Logger.WriteLine("LibraryStorefrontViewModel::FetchChunkAsync", "Store images could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("LibraryStorefrontViewModel::FetchChunkAsync", "Store images could not be loaded: " + ex.Message);
         }
     }
 

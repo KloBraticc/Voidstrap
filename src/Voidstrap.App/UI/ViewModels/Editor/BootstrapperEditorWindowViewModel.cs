@@ -53,8 +53,7 @@ public class BootstrapperEditorWindowViewModel : NotifyPropertyChangedViewModel,
         catch (Exception ex)
         {
             try { customDialog?.Close(); } catch { }
-            App.Logger.WriteLine("BootstrapperEditorWindowViewModel::Preview", "Failed to preview custom theme");
-            App.Logger.WriteException("BootstrapperEditorWindowViewModel::Preview", ex);
+            App.Logger.WriteException("BootstrapperEditorWindowViewModel::Preview", "Failed to preview custom theme", ex);
             Frontend.ShowMessageBox("Failed to preview theme: " + ex.Message, MessageBoxImage.Hand);
         }
     }
@@ -80,7 +79,7 @@ public class BootstrapperEditorWindowViewModel : NotifyPropertyChangedViewModel,
         {
             if (!LooksLikeThemeXml(Code))
             {
-                App.Logger.WriteLine("BootstrapperEditorWindowViewModel::Save", "Refused to write non theme content into Theme.xml");
+                App.Logger.WriteWarning("BootstrapperEditorWindowViewModel::Save", "Refused to write non theme content into Theme.xml");
                 ThemeSavedCallback?.Invoke(arg1: false, "That content is not a theme file, so Theme.xml was left alone.");
                 return;
             }
@@ -91,8 +90,7 @@ public class BootstrapperEditorWindowViewModel : NotifyPropertyChangedViewModel,
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("BootstrapperEditorWindowViewModel::Save", "Failed to save custom theme");
-            App.Logger.WriteException("BootstrapperEditorWindowViewModel::Save", ex);
+            App.Logger.WriteException("BootstrapperEditorWindowViewModel::Save", "Failed to save custom theme", ex);
             ThemeSavedCallback?.Invoke(arg1: false, ex.Message);
         }
     }

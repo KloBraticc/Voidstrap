@@ -273,7 +273,7 @@ public partial class RoReviewControl : UserControl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Refreshing the reviews stopped: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Refreshing the reviews stopped: " + ex.Message);
         }
     }
 
@@ -302,7 +302,7 @@ public partial class RoReviewControl : UserControl
         }
         else if (!HasData && !LoadFailed)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not load the reviews of place " + Rating.PlaceId.ToString(CultureInfo.InvariantCulture));
+            App.Logger.WriteWarning(LOG_IDENT, "Could not load the reviews of place " + Rating.PlaceId.ToString(CultureInfo.InvariantCulture));
             LoadFailed = true;
         }
     }
@@ -324,7 +324,7 @@ public partial class RoReviewControl : UserControl
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             string reason = ex is OperationCanceledException ? "Roblox did not answer in time" : ex.Message;
-            App.Logger.WriteLine(LOG_IDENT, "Could not resolve the start place: " + reason);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not resolve the start place: " + reason);
             return (placeId, false);
         }
         return (startPlaceId > 0 ? startPlaceId : placeId, true);

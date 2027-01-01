@@ -65,7 +65,7 @@ public static class LinuxVectorQuality
         Type? shaders = Type.GetType("ProGPU.Backend.Shaders, ProGPU.Backend", false);
         if (shaders is null)
         {
-            App.Logger.WriteLine(LogIdent, "The renderer shader container was not found, keeping default vector shaders");
+            App.Logger.WriteWarning(LogIdent, "The renderer shader container was not found, keeping default vector shaders");
             return;
         }
 

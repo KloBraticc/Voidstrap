@@ -53,7 +53,7 @@ namespace Voidstrap.Integrations.Studio
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LogTag, "Start failed: " + ex.Message);
+                App.Logger.WriteWarning(LogTag, "Start failed: " + ex.Message);
             }
         }
 

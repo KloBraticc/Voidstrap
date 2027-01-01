@@ -633,7 +633,7 @@ public partial class SessionDock : Window
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your profile could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your profile could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -944,7 +944,7 @@ public partial class SessionDock : Window
                     bounds.Left + bounds.Width / 2,
                     bounds.Top + bounds.Height / 2
                 );
-                App.Logger.WriteLine(LOG_IDENT, taken
+                App.Logger.Write(taken ? LogSeverity.Info : LogSeverity.Warning, LOG_IDENT, taken
                     ? $"Asked the desktop to focus the dock over the game, focus window 0x{(long)Voidstrap.Platform.Linux.LinuxWindowInterop.FocusAnchor:x}"
                     : "The dock could not take focus from the game");
             }
@@ -960,7 +960,7 @@ public partial class SessionDock : Window
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The dock could not be shown: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The dock could not be shown: " + ex.Message);
             _opened = false;
             _deckOpening = false;
             UpdateSpeed();
@@ -1201,7 +1201,7 @@ public partial class SessionDock : Window
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("SessionDock", $"The pinned panel '{key}' could not be restored: " + ex.Message);
+                    App.Logger.WriteWarning("SessionDock", $"The pinned panel '{key}' could not be restored: " + ex.Message);
                 }
             }
         }
@@ -1714,7 +1714,7 @@ public partial class SessionDock : Window
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("SessionDock", "Some server details are unavailable: " + ex.Message);
+                App.Logger.WriteWarning("SessionDock", "Some server details are unavailable: " + ex.Message);
             }
             if (_closed || token.IsCancellationRequested || !ReferenceEquals(_data, data))
                 return;
@@ -1737,7 +1737,7 @@ public partial class SessionDock : Window
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Server information could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Server information could not be loaded: " + ex.Message);
         }
     }
 
@@ -1767,7 +1767,7 @@ public partial class SessionDock : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Friends in this server could not be refreshed: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Friends in this server could not be refreshed: " + ex.Message);
         }
         finally
         {
@@ -1881,7 +1881,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your Robux purchases could not be opened: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your Robux purchases could not be opened: " + ex.Message);
         }
     }
 
@@ -2095,7 +2095,7 @@ public partial class SessionDock : Window
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger.WriteLine("SessionDock", "The server popout could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "The server popout could not be shown: " + ex.Message);
             return;
         }
         RaiseAboveDimmer(_popout);
@@ -2162,7 +2162,7 @@ public partial class SessionDock : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your profile could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your profile could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -2234,7 +2234,7 @@ public partial class SessionDock : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Profile images could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Profile images could not be loaded: " + ex.Message);
         }
     }
 
@@ -2276,7 +2276,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your profile could not be opened: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your profile could not be opened: " + ex.Message);
         }
     }
 
@@ -2297,7 +2297,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your profile link could not be copied: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your profile link could not be copied: " + ex.Message);
         }
     }
 
@@ -2319,7 +2319,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your Robux timer failed: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your Robux timer failed: " + ex.Message);
         }
     }
 
@@ -2347,7 +2347,7 @@ public partial class SessionDock : Window
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("SessionDock", "Your Robux balance could not be shown: " + ex.Message);
+                    App.Logger.WriteWarning("SessionDock", "Your Robux balance could not be shown: " + ex.Message);
                 }
             });
         }
@@ -2356,7 +2356,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your Robux balance could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your Robux balance could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -2419,7 +2419,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your game purchases could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your game purchases could not be loaded: " + ex.Message);
             if (!_closed && _popoutView == PopoutView.Robux)
                 ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Session_Robux_LoadFailed, "Could not load purchases"));
         }
@@ -2443,7 +2443,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your Robux status could not be updated: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your Robux status could not be updated: " + ex.Message);
         }
     }
 
@@ -2507,7 +2507,7 @@ public partial class SessionDock : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "Your game purchases could not be rendered: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "Your game purchases could not be rendered: " + ex.Message);
             ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Session_Robux_LoadFailed, "Could not load purchases"));
         }
     }
@@ -2787,7 +2787,7 @@ public partial class SessionDock : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionDock", "The server popout could not be filled: " + ex.Message);
+            App.Logger.WriteWarning("SessionDock", "The server popout could not be filled: " + ex.Message);
         }
     }
 

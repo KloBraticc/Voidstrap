@@ -238,7 +238,7 @@ public partial class SearchPalette : UserControl
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"The {group} search failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, $"The {group} search failed: " + ex.Message);
             ShowRows(text, [.. rows], rows.Count(static row => !row.IsHeader), Strings.Ui_Main_PaletteGamesFailed, canRetry: true);
             if (rows.Count > 0)
                 CountText.Text = Strings.Ui_Main_PaletteGamesFailed;

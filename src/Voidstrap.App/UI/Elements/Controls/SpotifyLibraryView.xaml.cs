@@ -332,7 +332,7 @@ public partial class SpotifyLibraryView : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SpotifyLibraryView::Engine_EngineStateChanged", "The Spotify state could not be applied: " + ex.GetType().Name);
+            App.Logger.WriteWarning("SpotifyLibraryView::Engine_EngineStateChanged", "The Spotify state could not be applied: " + ex.GetType().Name);
         }
     }
 

@@ -119,7 +119,7 @@ public class ExternalEditorPickerDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "No icon for " + path + ": " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "No icon for " + path + ": " + ex.Message);
             return null;
         }
     }

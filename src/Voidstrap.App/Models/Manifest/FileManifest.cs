@@ -43,7 +43,7 @@ public class FileManifest : List<ManifestFile>
             catch (System.Exception ex)
             {
                 lastError = ex;
-                App.Logger.WriteLine("FileManifest::Get", $"Manifest fetch failed from {location}: {ex.Message}");
+                App.Logger.WriteWarning("FileManifest::Get", $"Manifest fetch failed from {location}: {ex.Message}");
             }
         }
         throw lastError ?? new System.Net.Http.HttpRequestException("Failed to fetch file manifest from any mirror.");

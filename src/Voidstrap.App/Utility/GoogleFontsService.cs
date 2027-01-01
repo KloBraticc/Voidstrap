@@ -105,7 +105,7 @@ internal static partial class GoogleFontsService
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GoogleFontsService::LoadCatalog", "Font catalog unavailable: " + ex.Message);
+            App.Logger.WriteWarning("GoogleFontsService::LoadCatalog", "Font catalog unavailable: " + ex.Message);
             if (TryLoadCache(out IReadOnlyList<GoogleFontOption> cached))
                 return cached;
             return StarterFamilies.Select(family => new GoogleFontOption { Family = family, Category = "starter" }).ToArray();
@@ -292,7 +292,7 @@ internal static partial class GoogleFontsService
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("GoogleFontsService::MaintainCache", "Font cache maintenance failed: " + ex.Message);
+                            App.Logger.WriteWarning("GoogleFontsService::MaintainCache", "Font cache maintenance failed: " + ex.Message);
                         }
                     },
                     token

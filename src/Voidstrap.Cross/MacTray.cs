@@ -29,7 +29,7 @@ public static class MacTray
             return true;
         if (!MacOSStatusItem.Show(title, Voidstrap.Utility.Branding.MacIconPath))
         {
-            App.Logger?.WriteLine("MacTray::TryStart", "The menu bar icon could not be created");
+            App.Logger?.WriteWarning("MacTray::TryStart", "The menu bar icon could not be created");
             return false;
         }
         MacOSStatusItem.MenuOpening += OnMenuOpening;
@@ -93,7 +93,7 @@ public static class MacTray
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("MacTray::Refresh", "The menu bar menu could not be built: " + ex.Message);
+            App.Logger?.WriteWarning("MacTray::Refresh", "The menu bar menu could not be built: " + ex.Message);
         }
         finally
         {

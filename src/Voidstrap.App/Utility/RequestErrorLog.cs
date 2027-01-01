@@ -43,7 +43,7 @@ internal static class RequestErrorLog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Request error reporting could not start: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Request error reporting could not start: " + ex.Message);
         }
     }
 
@@ -99,7 +99,7 @@ internal static class RequestErrorLog
         if (count != 1 || Failures.Count > MaxDistinctFailures)
             return;
         double? seconds = Activity.Current?.Duration.TotalSeconds;
-        App.Logger.WriteLine(
+        App.Logger.WriteWarning(
             LOG_IDENT,
             key
                 + (

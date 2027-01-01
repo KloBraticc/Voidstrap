@@ -154,7 +154,7 @@ internal static class RecordingStore
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The recording collections could not be saved: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The recording collections could not be saved: " + ex.Message);
             }
         }
     }
@@ -167,7 +167,7 @@ internal static class RecordingStore
         if (failure is IOException or UnauthorizedAccessException && File.Exists(FilePath))
         {
             _canSave = false;
-            App.Logger.WriteLine(LOG_IDENT, "The recording collections could not be read, so they are left untouched: " + failure.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The recording collections could not be read, so they are left untouched: " + failure.Message);
         }
         return new StoreData();
     }

@@ -131,7 +131,7 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The image could not be added: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The image could not be added: " + ex.Message);
             Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Hand);
             return null;
         }

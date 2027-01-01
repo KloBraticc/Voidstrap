@@ -76,7 +76,7 @@ internal static class LinuxScreenMetrics
         if (!TryReadLayout(out int width, out int height, out int workLeft, out int workTop, out int workWidth, out int workHeight))
         {
             if (!_applied)
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "LinuxScreenMetrics::Apply",
                     "The display size could not be read, the built in defaults stay in place"
                 );
@@ -193,7 +193,7 @@ internal static class LinuxScreenMetrics
 
             if (slotType == null || cacheValid == null)
             {
-                App.Logger?.WriteLine("LinuxScreenMetrics::Apply", "The screen metrics could not be located");
+                App.Logger?.WriteWarning("LinuxScreenMetrics::Publish", "The screen metrics could not be located");
                 return false;
             }
 
@@ -216,7 +216,7 @@ internal static class LinuxScreenMetrics
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxScreenMetrics::Apply", $"The screen metrics could not be applied: {ex.Message}");
+            App.Logger?.WriteWarning("LinuxScreenMetrics::Publish", $"The screen metrics could not be applied: {ex.Message}");
             return false;
         }
     }

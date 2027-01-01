@@ -174,7 +174,7 @@ public sealed class ServerMatchmaker : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The servers of this game could not be learned: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The servers of this game could not be learned: " + ex.Message);
         }
         finally
         {
@@ -258,7 +258,7 @@ public sealed class ServerMatchmaker : IDisposable
             ActivityData? data = _activityWatcher.Data;
             if (data == null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Activity data unavailable, skipping");
+                App.Logger.WriteWarning(LOG_IDENT, "Activity data unavailable, skipping");
                 CancelPrefetch();
                 return;
             }
@@ -269,7 +269,7 @@ public sealed class ServerMatchmaker : IDisposable
             }
             if (!data.MachineAddressValid)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     $"No routable server address for job {data.JobId}, skipping (address was '{data.MachineAddress}')"
                 );
@@ -344,8 +344,7 @@ public sealed class ServerMatchmaker : IDisposable
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Game join handling failed: " + ex.Message);
-            App.Logger.WriteException(LOG_IDENT, ex);
+            App.Logger.WriteException(LOG_IDENT, "Game join handling failed", ex);
         }
         finally
         {
@@ -376,11 +375,11 @@ public sealed class ServerMatchmaker : IDisposable
             if (dc != null)
                 App.Logger.WriteLine(LOG_IDENT, $"Logged join: {data.MachineAddress} in {dc.City}, {dc.Country}");
             else
-                App.Logger.WriteLine(LOG_IDENT, "Logged join, datacenter could not be resolved: " + data.MachineAddress);
+                App.Logger.WriteWarning(LOG_IDENT, "Logged join, datacenter could not be resolved: " + data.MachineAddress);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Learning store write failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Learning store write failed: " + ex.Message);
         }
     }
 
@@ -422,7 +421,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("ServerMatchmaker::SetExcluded", "Could not update the matchmaker exclusion list: " + ex.Message);
+            App.Logger?.WriteWarning("ServerMatchmaker::SetExcluded", "Could not update the matchmaker exclusion list: " + ex.Message);
         }
     }
 
@@ -443,7 +442,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not read the matchmaker setting, treating it as off: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not read the matchmaker setting, treating it as off: " + ex.Message);
             return false;
         }
     }
@@ -505,7 +504,7 @@ public sealed class ServerMatchmaker : IDisposable
             ?? await VoidstrapMatchmaker.LookupUnknownIpAsync(data.MachineAddress, decideBy).ConfigureAwait(false);
         if (currentDc == null)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Current datacenter could not be resolved, staying put instead of hopping blind");
+            App.Logger.WriteWarning(LOG_IDENT, "Current datacenter could not be resolved, staying put instead of hopping blind");
             ClearLinuxRejoin();
             ClearAttempt(data.PlaceId);
             return;
@@ -716,7 +715,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
         catch (Exception ex) when (ex is InvalidOperationException or TaskCanceledException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The move prompt could not be shown, staying put: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The move prompt could not be shown, staying put: " + ex.Message);
             return false;
         }
     }
@@ -845,7 +844,7 @@ public sealed class ServerMatchmaker : IDisposable
             }
             catch (Exception ex) when (!decideBy.IsCancellationRequested)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Auth URI build failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Auth URI build failed: " + ex.Message);
             }
         }
         if (_disposed || token.IsCancellationRequested)
@@ -890,8 +889,7 @@ public sealed class ServerMatchmaker : IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Fallback launch failed: " + ex.Message);
-                App.Logger.WriteException(LOG_IDENT, ex);
+                App.Logger.WriteException(LOG_IDENT, "Fallback launch failed", ex);
                 return;
             }
         }
@@ -906,7 +904,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Closing the old Roblox failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Closing the old Roblox failed: " + ex.Message);
         }
     }
 
@@ -950,7 +948,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not spawn successor Voidstrap: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not spawn successor Voidstrap: " + ex.Message);
             return false;
         }
     }
@@ -997,7 +995,7 @@ public sealed class ServerMatchmaker : IDisposable
         Voidstrap.Platform.IPlatformHost? host = Voidstrap.Utility.Platform.RuntimeHost;
         if (host is null || !Uri.TryCreate(launchUri, UriKind.Absolute, out Uri? deeplink))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Linux Roblox runtime could not accept the matchmaker rejoin");
+            App.Logger.WriteWarning(LOG_IDENT, "The Linux Roblox runtime could not accept the matchmaker rejoin");
             return;
         }
 
@@ -1030,7 +1028,7 @@ public sealed class ServerMatchmaker : IDisposable
         catch (Exception ex)
         {
             ClearLinuxRejoin();
-            App.Logger.WriteLine(LOG_IDENT, runtimeName + " matchmaker rejoin failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, runtimeName + " matchmaker rejoin failed: " + ex.Message);
             ShowAlert(runtimeName + " could not join the selected server: " + ex.Message, 10);
             return;
         }
@@ -1048,7 +1046,7 @@ public sealed class ServerMatchmaker : IDisposable
 
         ClearLinuxRejoin();
         string error = result.Failure?.Message ?? (runtimeName + " did not accept the matchmaker rejoin");
-        App.Logger.WriteLine(LOG_IDENT, error);
+        App.Logger.WriteWarning(LOG_IDENT, error);
         ShowAlert(error, 10);
     }
 
@@ -1130,7 +1128,7 @@ public sealed class ServerMatchmaker : IDisposable
             }
             catch { }
         }
-        App.Logger.WriteLine(
+        App.Logger.WriteWarning(
             LOG_IDENT,
             $"The successor did not start Roblox within {HandoffPollCount * HandoffPollIntervalMs / 1000}s, keeping the current session"
         );
@@ -1193,7 +1191,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Attempt counter failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Attempt counter failed: " + ex.Message);
             return 1;
         }
     }
@@ -1233,11 +1231,11 @@ public sealed class ServerMatchmaker : IDisposable
                 .Notifications.ShowAsync(new Voidstrap.Platform.NotificationRequest("Voidstrap Matchmaker", text))
                 .ConfigureAwait(false);
             if (!result.Succeeded)
-                App.Logger.WriteLine(LOG_IDENT, "Notification failed: " + result.Failure?.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Notification failed: " + result.Failure?.Message);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Notification failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Notification failed: " + ex.Message);
         }
     }
 
@@ -1258,7 +1256,7 @@ public sealed class ServerMatchmaker : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Notification failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Notification failed: " + ex.Message);
         }
     }
 

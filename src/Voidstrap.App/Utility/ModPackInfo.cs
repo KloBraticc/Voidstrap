@@ -53,7 +53,7 @@ public sealed class ModPackInfo
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The mod pack details could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The mod pack details could not be saved: " + ex.Message);
         }
     }
 
@@ -75,7 +75,7 @@ public sealed class ModPackInfo
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The mod pack details could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The mod pack details could not be read: " + ex.Message);
             return null;
         }
     }

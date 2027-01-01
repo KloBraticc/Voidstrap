@@ -329,7 +329,7 @@ internal static class LinuxWindowUpdatePump
 			catch (Exception ex)
 			{
 				_renderWakeup = null;
-				App.Logger?.WriteLine(
+				App.Logger?.WriteWarning(
 					"LinuxWindowUpdatePump",
 					_window.GetType().Name + " keeps the steady pump because render wakeups are unavailable, " + ex.Message
 				);
@@ -534,7 +534,7 @@ internal static class LinuxWindowUpdatePump
 				if (++_failures >= MostFailures || !Voidstrap.Utility.Platform.UsesLinuxHost)
 					Stop("the window update failed, " + ex.Message);
 				else
-					App.Logger?.WriteLine("LinuxWindowUpdatePump", "Updating " + _window.GetType().Name + " failed, " + ex.Message);
+					App.Logger?.WriteWarning("LinuxWindowUpdatePump", "Updating " + _window.GetType().Name + " failed, " + ex.Message);
 			}
 			finally
 			{

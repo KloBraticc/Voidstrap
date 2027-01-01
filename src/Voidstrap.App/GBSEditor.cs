@@ -171,7 +171,7 @@ public class GBSEditor
     {
         if (!KnownProperties.TryGetValue(name, out GBSProperty? property))
         {
-            App.Logger?.WriteLine("GBSEditor::SetProperty", "Refusing to write the unknown setting " + name);
+            App.Logger?.WriteWarning("GBSEditor::SetProperty", "Refusing to write the unknown setting " + name);
             return false;
         }
 
@@ -181,7 +181,7 @@ public class GBSEditor
             XElement? properties = EnsureProperties(Document);
             if (properties is null)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "GBSEditor::SetProperty",
                     "The settings document has no properties container, " + name + " was not changed"
                 );
@@ -191,7 +191,7 @@ public class GBSEditor
             string? normalized = Normalize(property, value);
             if (normalized is null)
             {
-                App.Logger?.WriteLine("GBSEditor::SetProperty", "The value for " + name + " could not be interpreted, it was not changed");
+                App.Logger?.WriteWarning("GBSEditor::SetProperty", "The value for " + name + " could not be interpreted, it was not changed");
                 return false;
             }
 
@@ -325,8 +325,7 @@ public class GBSEditor
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("GBSEditor::SetReadOnly", "Failed to set read-only on " + FileLocation);
-            App.Logger?.WriteException("GBSEditor::SetReadOnly", ex);
+            App.Logger?.WriteException("GBSEditor::SetReadOnly", "Could not change the read only state of " + FileLocation, ex);
         }
     }
 
@@ -339,7 +338,7 @@ public class GBSEditor
         info.ArgumentList.Add(path);
         using System.Diagnostics.Process? process = System.Diagnostics.Process.Start(info);
         if (process == null || !process.WaitForExit(5000) || process.ExitCode != 0)
-            App.Logger?.WriteLine("GBSEditor::SetMacImmutable", "Could not " + (immutable ? "lock " : "unlock ") + path);
+            App.Logger?.WriteWarning("GBSEditor::SetMacImmutable", "Could not " + (immutable ? "lock " : "unlock ") + path);
     }
 
     public bool GetReadOnly()
@@ -370,8 +369,7 @@ public class GBSEditor
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("GBSEditor::Load", "Failed to load, the settings file will be rebuilt");
-            App.Logger?.WriteException("GBSEditor::Load", ex);
+            App.Logger?.WriteException("GBSEditor::Load", "Failed to load, the settings file will be rebuilt", ex);
             loaded = null;
             _repairedOnLoad = true;
         }
@@ -386,7 +384,7 @@ public class GBSEditor
         }
         else
         {
-            App.Logger?.WriteLine(
+            App.Logger?.WriteWarning(
                 "GBSEditor::Load",
                 "The settings file is not a valid Roblox document, rebuilding it and keeping the recognised values"
             );
@@ -420,7 +418,7 @@ public class GBSEditor
 
                 if (!Save())
                 {
-                    App.Logger?.WriteLine("GBSEditor::RepairFile", "The settings file needed repair but could not be written");
+                    App.Logger?.WriteWarning("GBSEditor::RepairFile", "The settings file needed repair but could not be written");
                     return false;
                 }
 
@@ -501,7 +499,7 @@ public class GBSEditor
         string? directory = Path.GetDirectoryName(location);
         if (string.IsNullOrEmpty(directory))
         {
-            App.Logger?.WriteLine("GBSEditor::Save", "The settings directory could not be resolved");
+            App.Logger?.WriteWarning("GBSEditor::Save", "The settings directory could not be resolved");
             return false;
         }
 
@@ -520,7 +518,7 @@ public class GBSEditor
                 }
                 catch (Exception replaceException)
                 {
-                    App.Logger?.WriteLine(
+                    App.Logger?.WriteWarning(
                         "GBSEditor::Save",
                         "Atomic replace was unavailable, writing in place: " + replaceException.Message
                     );
@@ -532,13 +530,12 @@ public class GBSEditor
                 File.Move(tempPath, location);
             }
             _loadedWriteTimeUtc = File.GetLastWriteTimeUtc(location);
-            App.Logger?.WriteLine("GBSEditor::Save", "Save complete!");
+            App.Logger?.WriteLine("GBSEditor::Save", "Saved successfully");
             return true;
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("GBSEditor::Save", "Failed to save");
-            App.Logger?.WriteException("GBSEditor::Save", ex);
+            App.Logger?.WriteException("GBSEditor::Save", "Failed to save", ex);
             return false;
         }
         finally

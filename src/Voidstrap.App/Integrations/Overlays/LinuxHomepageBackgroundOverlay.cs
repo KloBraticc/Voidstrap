@@ -127,7 +127,7 @@ internal sealed class LinuxHomepageBackgroundOverlay : IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("LinuxHomepageBackground::Start", ex);
+            App.Logger.WriteException("LinuxHomepageBackgroundOverlay::Reconcile", ex);
             OnRendererFailure();
         }
     }

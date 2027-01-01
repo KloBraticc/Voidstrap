@@ -137,7 +137,7 @@ internal static class KeystrokeThemeManager
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The theme folder could not be read: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The theme folder could not be read: " + ex.Message);
             return [];
         }
     }
@@ -233,7 +233,7 @@ internal static class KeystrokeThemeManager
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The theme could not be saved: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The theme could not be saved: " + ex.Message);
                 return false;
             }
         }
@@ -273,7 +273,7 @@ internal static class KeystrokeThemeManager
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The theme could not be deleted: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The theme could not be deleted: " + ex.Message);
                 return false;
             }
         }
@@ -300,7 +300,7 @@ internal static class KeystrokeThemeManager
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The theme could not be renamed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The theme could not be renamed: " + ex.Message);
                 return false;
             }
         }
@@ -335,7 +335,7 @@ internal static class KeystrokeThemeManager
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The theme could not be exported: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The theme could not be exported: " + ex.Message);
                 return false;
             }
         }
@@ -363,7 +363,7 @@ internal static class KeystrokeThemeManager
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The theme could not be imported: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The theme could not be imported: " + ex.Message);
             }
             if (!imported)
             {
@@ -422,7 +422,7 @@ internal static class KeystrokeThemeManager
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The unfinished import could not be removed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The unfinished import could not be removed: " + ex.Message);
         }
     }
 
@@ -450,7 +450,7 @@ internal static class KeystrokeThemeManager
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not load theme " + name + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not load theme " + name + ": " + ex.Message);
             return null;
         }
     }

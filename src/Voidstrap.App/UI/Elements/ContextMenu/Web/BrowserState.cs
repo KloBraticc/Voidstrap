@@ -52,7 +52,7 @@ public sealed class BrowserState
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("SessionWebBrowser", "The saved browser state could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("SessionWebBrowser", "The saved browser state could not be read: " + ex.Message);
         }
         return new BrowserState();
     }

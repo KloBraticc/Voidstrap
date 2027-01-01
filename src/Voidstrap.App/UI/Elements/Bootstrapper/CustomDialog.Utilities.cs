@@ -276,7 +276,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("CustomDialog::ResolveFontFamily", "Could not read " + path + ": " + ex.Message);
+                App.Logger?.WriteWarning("CustomDialog::ResolveFontFamily", "Could not read " + path + ": " + ex.Message);
                 throw new CustomThemeException("CustomTheme.Errors.ElementAttributeParseError", xmlElement.Name, "FontFamily", "font file");
             }
 

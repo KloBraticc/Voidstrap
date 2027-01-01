@@ -141,7 +141,7 @@ public static class ServerFetchStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ServerFetchStore", "PruneStalePreSeeded failed: " + ex.Message);
+            App.Logger.WriteWarning("ServerFetchStore", "PruneStalePreSeeded failed: " + ex.Message);
         }
     }
 
@@ -170,7 +170,7 @@ public static class ServerFetchStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ServerFetchStore", "PrunePrivateCidrs failed: " + ex.Message);
+            App.Logger.WriteWarning("ServerFetchStore", "PrunePrivateCidrs failed: " + ex.Message);
         }
     }
 
@@ -203,7 +203,7 @@ public static class ServerFetchStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ServerFetchStore", "Load failed: " + ex.Message + " starting fresh");
+            App.Logger.WriteWarning("ServerFetchStore", "The learned datacenters could not be loaded, starting fresh: " + ex.Message);
             _data = new ServerFetchData();
         }
     }
@@ -229,7 +229,7 @@ public static class ServerFetchStore
         }
         if (num > 0)
         {
-            App.Logger.WriteLine("ServerFetchStore", $"Pruned {num} unseen pre-seeded entries from learned datacenters");
+            App.Logger.WriteLine("ServerFetchStore", $"Pruned {num} unseen preseeded entries from learned datacenters");
             SaveNow();
         }
         return num;
@@ -269,7 +269,7 @@ public static class ServerFetchStore
             }
             if (serverFetchData == null || serverFetchData.Servers == null || serverFetchData.Servers.Count == 0)
             {
-                App.Logger.WriteLine("ServerFetchStore", "The server locations file has no usable entries");
+                App.Logger.WriteWarning("ServerFetchStore", "The server locations file has no usable entries");
                 return 0;
             }
             serverFetchData = NormalizeData(serverFetchData);
@@ -415,7 +415,7 @@ public static class ServerFetchStore
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("ServerFetchStore", $"Failed to inject {list.Count} CIDR into map: {ex.Message}");
+                    App.Logger.WriteWarning("ServerFetchStore", $"Failed to inject {list.Count} CIDR into map: {ex.Message}");
                 }
             }
             if (updated > 0)
@@ -430,7 +430,7 @@ public static class ServerFetchStore
         }
         catch (Exception ex2)
         {
-            App.Logger.WriteLine("ServerFetchStore", "Server locations import failed: " + ex2.Message);
+            App.Logger.WriteWarning("ServerFetchStore", "Server locations import failed: " + ex2.Message);
             return 0;
         }
     }
@@ -636,7 +636,7 @@ public static class ServerFetchStore
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("ServerFetchStore", "Save failed: " + ex.Message);
+            App.Logger.WriteWarning("ServerFetchStore", "Save failed: " + ex.Message);
         }
     }
 

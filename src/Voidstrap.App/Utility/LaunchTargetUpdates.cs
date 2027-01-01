@@ -57,7 +57,7 @@ internal static class LaunchTargetUpdates
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Could not check " + mode + " for updates: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not check " + mode + " for updates: " + ex.Message);
                     continue;
                 }
                 lock (StateLock)
@@ -97,7 +97,7 @@ internal static class LaunchTargetUpdates
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or OperationCanceledException or InvalidOperationException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not update " + id + ": " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not update " + id + ": " + ex.Message);
             return false;
         }
     }
@@ -161,7 +161,7 @@ internal static class LaunchTargetUpdates
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or OperationCanceledException or InvalidOperationException or IOException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Flatpak updates could not be listed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Flatpak updates could not be listed: " + ex.Message);
         }
         return ids;
     }

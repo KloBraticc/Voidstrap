@@ -5014,26 +5014,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Насбҳои худро ҷустуҷӯ кунед</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Папка насб кунед</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Барои дидани тафсилоти он насбро дар тарафи чап интихоб кунед.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Иловаҳо</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, дар васеъшавӣ кушода</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, дар васеъшавӣ кушода</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>ВаслкунакиVoidstrap Studio, дар Extensions кушоед</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Ҷойгиркунии насбро тағир диҳед</value>
@@ -6455,6 +6440,24 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Roblox-ро дар Linux тавассути Mocktail иҷро мекунад.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Аз нав насб кардан</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Барномаи Roblox барои бозӣ кардани таҷрибаҳо</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Таҷрибаҳоро созед ва таҳрир кунед</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Ягон мушкилот ёфт нашуд</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Мушкилоти ёфтшуда: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Барои фаъол кардани санҷиши пурраи файлҳо як бор аз нав насб кунед</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

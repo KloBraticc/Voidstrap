@@ -63,7 +63,7 @@ internal static class VoidEditLauncher
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or JsonException or TaskCanceledException or InvalidOperationException or IndexOutOfRangeException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not check for an update: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not check for an update: " + ex.GetType().Name);
             return InstallState.Installed;
         }
     }
@@ -77,7 +77,7 @@ internal static class VoidEditLauncher
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or JsonException or TaskCanceledException or InvalidOperationException or IndexOutOfRangeException or KeyNotFoundException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Void Edit could not be downloaded: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Void Edit could not be downloaded: " + ex.GetType().Name);
             return false;
         }
     }
@@ -98,7 +98,7 @@ internal static class VoidEditLauncher
             }
             catch (System.ComponentModel.Win32Exception)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The saved copy would not start, downloading it again");
+                App.Logger.WriteWarning(LOG_IDENT, "The saved copy would not start, downloading it again");
                 if (!await DownloadAsync())
                     throw;
                 Launch(project);
@@ -106,7 +106,7 @@ internal static class VoidEditLauncher
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or JsonException or TaskCanceledException or InvalidOperationException or IndexOutOfRangeException or KeyNotFoundException or System.ComponentModel.Win32Exception)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Void Edit could not open: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "Void Edit could not open: " + ex.GetType().Name);
             Utilities.OpenWebLink(ReleasePage);
         }
     }
@@ -138,7 +138,7 @@ internal static class VoidEditLauncher
         using HttpResponseMessage response = await Client.GetAsync(NewestRelease);
         if (!response.IsSuccessStatusCode)
         {
-            App.Logger.WriteLine(LOG_IDENT, "No release is available: " + (int)response.StatusCode);
+            App.Logger.WriteWarning(LOG_IDENT, "No release is available: " + (int)response.StatusCode);
             return false;
         }
         using JsonDocument releases = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
@@ -155,7 +155,7 @@ internal static class VoidEditLauncher
             byte[] data = await Client.GetByteArrayAsync(url);
             if (!Convert.ToHexString(SHA256.HashData(data)).Equals(digest[7..], StringComparison.OrdinalIgnoreCase))
             {
-                App.Logger.WriteLine(LOG_IDENT, "The download failed its integrity check");
+                App.Logger.WriteWarning(LOG_IDENT, "The download failed its integrity check");
                 return false;
             }
             Directory.CreateDirectory(Path.GetDirectoryName(ExecutablePath)!);

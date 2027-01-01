@@ -1171,7 +1171,7 @@ internal sealed partial class MusicIslandView : UserControl
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("MusicIslandView", "Queue artwork could not be loaded: " + ex.GetType().Name);
+            App.Logger.WriteWarning("MusicIslandView", "Queue artwork could not be loaded: " + ex.GetType().Name);
         }
     }
 

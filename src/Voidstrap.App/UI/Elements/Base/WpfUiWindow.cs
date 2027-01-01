@@ -82,7 +82,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
                 }
                 catch (Exception ex)
                 {
-                    App.Logger?.WriteLine("WpfUiWindow::ApplyTheme", "Wpf.Ui theme service failed: " + ex.Message);
+                    App.Logger?.WriteWarning("WpfUiWindow::EnsureThemeDictionary", "Wpf.Ui theme service failed: " + ex.Message);
                 }
                 Voidstrap.Utility.SystemAccent.ApplyResources();
             }
@@ -98,7 +98,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("WpfUiWindow::ApplyTheme", "The theme could not be applied: " + ex.Message);
+            App.Logger?.WriteWarning("WpfUiWindow::EnsureThemeDictionary", "The theme could not be applied: " + ex.Message);
         }
     }
 
@@ -139,7 +139,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("WpfUiWindow::LoadCustomThemeDict", "Custom theme failed, falling back: " + ex.Message);
+            App.Logger?.WriteWarning("WpfUiWindow::LoadCustomThemeDict", "Custom theme failed, falling back: " + ex.Message);
             return null;
         }
     }
@@ -174,7 +174,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("WpfUiWindow::LoadBuiltInThemeDict", "Failed to load " + name + ".xaml: " + ex.Message);
+            App.Logger?.WriteWarning("WpfUiWindow::TryLoadStyleDictionary", "Failed to load " + name + ".xaml: " + ex.Message);
             return null;
         }
     }
@@ -239,7 +239,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("WpfUiWindow::RefreshDerivedBrushes", "The shared brushes could not be refreshed: " + ex.Message);
+                App.Logger?.WriteWarning("WpfUiWindow::RefreshDerivedBrushes", "The shared brushes could not be refreshed: " + ex.Message);
             }
             return;
         }
@@ -259,7 +259,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
         foreach (ResourceDictionary dictionary in resources.MergedDictionaries)
             failed += InflateThemeValuesIn(dictionary);
         if (failed > 0)
-            App.Logger?.WriteLine(LOG_IDENT, failed + " theme resources could not be created ahead of use");
+            App.Logger?.WriteWarning(LOG_IDENT, failed + " theme resources could not be created ahead of use");
     }
 
     private static int InflateThemeValuesIn(ResourceDictionary dictionary)
@@ -416,7 +416,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("WpfUiWindow::OnSourceInitialized", "Failed to set window icon: " + ex.Message);
+                App.Logger?.WriteWarning("WpfUiWindow::OnSourceInitialized", "Failed to set window icon: " + ex.Message);
             }
         }
         Voidstrap.UI.LiveLanguageRefresher.ApplyBrandImage(this, IconProperty);

@@ -5014,26 +5014,11 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>قاچىلاشلىرىڭىزنى ئىزدەڭ</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>قىسقۇچ ئورنىتىڭ</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>ئۇنىڭ تەپسىلاتلىرىنى كۆرۈش ئۈچۈن سول تەرەپتىن قاچىلاشنى تاللاڭ.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade، كېڭەيتىلمە ھالەتتە ئېچىڭ</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo ، كېڭەيتىلمە ھالەتتە ئېچىڭ</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio قىستۇرمىسى ، كېڭەيتىلمە ھالەتتە ئېچىلدى</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>قاچىلاش ئورنىنى ئۆزگەرتىڭ</value>
@@ -6455,6 +6440,24 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Roblox نى Linux تا Mocktail ئارقىلىق ئىجرا قىلىدۇ.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>قايتا ئورنىتىش</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>ئويۇنلارنى ئويناش ئۈچۈن Roblox پروگراممىسى</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>ئويۇنلارنى قۇرۇڭ ۋە تەھرىرلەڭ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>مەسىلە تېپىلمىدى</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>تېپىلغان مەسىلىلەر: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>ھۆججەتلەرنى تولۇق تەكشۈرۈشنى ئېچىش ئۈچۈن بىر قېتىم قايتا ئورنىتىڭ</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

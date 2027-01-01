@@ -39,7 +39,7 @@ public static partial class RobloxAnimationParser
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("RobloxAnimationParser", "Parse failed: " + ex.Message);
+            App.Logger?.WriteWarning("RobloxAnimationParser", "Parse failed: " + ex.Message);
             return null;
         }
     }

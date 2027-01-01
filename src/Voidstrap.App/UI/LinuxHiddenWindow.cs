@@ -112,7 +112,7 @@ internal static class LinuxHiddenWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LinuxHiddenWindow::TryHide", "The window could not be hidden: " + ex.Message);
+            App.Logger.WriteWarning("LinuxHiddenWindow::TryHide", "The window could not be hidden: " + ex.Message);
             return true;
         }
     }

@@ -63,7 +63,7 @@ internal static partial class NativeStateLoader
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "NativeStateLoader",
                     $"Native voidstate library is unavailable ({ex.GetType().Name}), settings load in managed code"
                 );

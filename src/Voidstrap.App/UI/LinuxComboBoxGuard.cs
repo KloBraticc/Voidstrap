@@ -301,7 +301,7 @@ public static class LinuxComboBoxGuard
             }
             catch (System.Reflection.TargetInvocationException ex)
             {
-                App.Logger.WriteLine("LinuxComboBoxGuard", "The dropdown scale could not be matched to its window: " + ex.InnerException?.Message);
+                App.Logger.WriteWarning("LinuxComboBoxGuard", "The dropdown scale could not be matched to its window: " + ex.InnerException?.Message);
                 return;
             }
 

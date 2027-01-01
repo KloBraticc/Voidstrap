@@ -117,7 +117,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
             if (version > Version)
             {
-                App.Logger?.WriteLine(
+                App.Logger?.WriteWarning(
                     "CustomDialog::AssertThemeVersion",
                     $"{rootName} declares version {version}, this build understands up to {Version}. Loading it anyway, anything newer will be ignored.");
             }

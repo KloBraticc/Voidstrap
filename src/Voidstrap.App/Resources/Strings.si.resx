@@ -5014,26 +5014,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>ඔබගේ ස්ථාපනයන් සොයන්න</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ෆෝල්ඩරය ස්ථාපනය කරන්න</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>එහි විස්තර බැලීමට වම් පසින් ස්ථාපනයක් තෝරන්න.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>ඇඩෝන</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, දිගු තුළ විවෘත කරන්න</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, Extensions තුළ විවෘත කරන්න</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio ප්ලගිනය, දිගු තුළ විවෘතයි</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ස්ථාපන ස්ථානය වෙනස් කරන්න</value>
@@ -6455,6 +6440,24 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail හරහා Linux මත Roblox ධාවනය කරයි.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>නැවත ස්ථාපනය කරන්න</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>අත්දැකීම් සෙල්ලම් කිරීමට Roblox යෙදුම</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>අත්දැකීම් සාදා සංස්කරණය කරන්න</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>ගැටලු හමු නොවීය</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>හමු වූ ගැටලු: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>සම්පූර්ණ ගොනු පරීක්ෂාව සක්‍රිය කිරීමට එක් වරක් නැවත ස්ථාපනය කරන්න</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

@@ -135,7 +135,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "The account preview could not be saved: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "The account preview could not be saved: " + ex.Message);
         }
     }
 
@@ -160,7 +160,7 @@ public static partial class SavedAccounts
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The account preview could not be cleared: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "The account preview could not be cleared: " + ex.Message);
             }
         }
     }
@@ -179,7 +179,7 @@ public static partial class SavedAccounts
         }
         catch (Exception ex) when (!token.IsCancellationRequested && IsConnectionFailure(ex))
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Roblox could not confirm the signed in account, keeping the last known one: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Roblox could not confirm the signed in account, keeping the last known one: " + ex.Message);
             return _current != before ? _current : SetCurrent(FindLaunchAccountPreview(cookie)?.Account ?? _current);
         }
         token.ThrowIfCancellationRequested();
@@ -275,7 +275,7 @@ public static partial class SavedAccounts
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Avatar fetch failed: " + ex.Message);
+                App.Logger?.WriteWarning(LOG_IDENT, "Avatar fetch failed: " + ex.Message);
             }
         }
     }

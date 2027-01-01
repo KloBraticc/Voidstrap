@@ -242,7 +242,7 @@ public sealed class McpConnectDialog : WpfUiWindow
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException)
         {
-            App.Logger?.WriteLine(LogIdent, "An icon could not be drawn: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "An icon could not be drawn: " + ex.Message);
             geometry = Geometry.Empty;
         }
         return new System.Windows.Shapes.Path
@@ -273,7 +273,7 @@ public sealed class McpConnectDialog : WpfUiWindow
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The connection check failed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "The connection check failed: " + ex.Message);
                 connected = false;
             }
             if (!IsLoaded)
@@ -309,7 +309,7 @@ public sealed class McpConnectDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Connecting failed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Connecting failed: " + ex.Message);
             ok = false;
         }
         finally

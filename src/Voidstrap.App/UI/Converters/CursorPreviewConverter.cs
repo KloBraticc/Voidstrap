@@ -70,7 +70,7 @@ internal sealed class CursorPreviewConverter : IValueConverter
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("CursorPreviewConverter", "Could not load the preview for " + type + ": " + ex.Message);
+            App.Logger?.WriteWarning("CursorPreviewConverter", "Could not load the preview for " + type + ": " + ex.Message);
             return null;
         }
     }

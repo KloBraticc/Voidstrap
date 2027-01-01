@@ -375,7 +375,7 @@ public partial class SessionOverlayLayoutEditor : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The setting could not be shown: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The setting could not be shown: " + ex.Message);
         }
     }
 
@@ -1382,7 +1382,7 @@ public partial class SessionOverlayLayoutEditor : Window
             {
                 preview = SafeImaging.FromFile(imagePath, 48);
                 if (preview == null)
-                    App.Logger?.WriteLine(LOG_IDENT, "Could not load the dock icon image " + imagePath);
+                    App.Logger?.WriteWarning(LOG_IDENT, "Could not load the dock icon image " + imagePath);
             }
 
             _dockActionItems.Add(
@@ -1574,7 +1574,7 @@ public partial class SessionOverlayLayoutEditor : Window
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not save the dock icon image: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not save the dock icon image: " + ex.Message);
             ShowDockActionImageError();
             return false;
         }
@@ -1614,7 +1614,7 @@ public partial class SessionOverlayLayoutEditor : Window
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not remove an old dock icon image: " + ex.Message);
+            App.Logger?.WriteWarning(LOG_IDENT, "Could not remove an old dock icon image: " + ex.Message);
         }
     }
 

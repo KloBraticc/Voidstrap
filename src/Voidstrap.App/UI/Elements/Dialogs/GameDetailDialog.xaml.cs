@@ -109,7 +109,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
 
@@ -141,7 +141,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             {
                 if (ex is Http.RateLimitedException)
                     GameLiveData.NoteRateLimit();
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
 
@@ -220,7 +220,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
 
@@ -252,7 +252,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
 
@@ -293,7 +293,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
             }
         }
 
@@ -355,7 +355,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, ex.Message);
                 status = Strings.Shortcuts_SubplaceFailed;
                 retry = true;
             }

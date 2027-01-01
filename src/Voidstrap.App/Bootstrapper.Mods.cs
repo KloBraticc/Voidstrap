@@ -42,7 +42,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Mod progress status stopped: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Mod progress status stopped: " + ex.Message);
         }
     }
 
@@ -80,7 +80,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Custom font failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Custom font failed: " + ex.Message);
         }
         bool modsAllowed = ModsAllowedForThisLaunch();
         bool fastFlagsAllowed = FastFlagsAllowedForThisLaunch();
@@ -139,7 +139,7 @@ public partial class Bootstrapper
                     }
                     catch (Exception ex5)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "Could not remove README.txt: " + ex5.Message);
+                        App.Logger.WriteWarning(LOG_IDENT, "Could not remove README.txt: " + ex5.Message);
                     }
                 }
                 else if (modsAllowed && ModAutoFixer.IsIgnoredModFile(text2))
@@ -180,7 +180,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The generated UI mod could not be refreshed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The generated UI mod could not be refreshed: " + ex.Message);
             }
         }
         try
@@ -210,7 +210,7 @@ public partial class Bootstrapper
             Dictionary<string, List<string>> previousManagedManifest = GetPreviousManagedModManifest();
             foreach ((string id, string message) in scan.Failures)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Managed mod " + id[..8] + " could not be indexed: " + message);
+                App.Logger.WriteWarning(LOG_IDENT, "Managed mod " + id[..8] + " could not be indexed: " + message);
                 if (previousManagedManifest.TryGetValue(id, out List<string>? previousPaths))
                 {
                     nextManagedManifest[id] = [.. previousPaths];
@@ -226,7 +226,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Managed mods could not be indexed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Managed mods could not be indexed: " + ex.Message);
             nextManagedManifest = GetPreviousManagedModManifest()
                 .ToDictionary(item => item.Key, item => new List<string>(item.Value), StringComparer.OrdinalIgnoreCase);
             preservedManagedPaths.UnionWith(GetPreviousModManifest());
@@ -240,7 +240,7 @@ public partial class Bootstrapper
         {
             string names =
                 string.Join(", ", nativeCode.Take(12)) + (nativeCode.Count > 12 ? " and " + (nativeCode.Count - 12) + " more" : "");
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "Skipped "
                     + nativeCode.Count
@@ -256,7 +256,7 @@ public partial class Bootstrapper
         }
         if (ignoredModFiles > 0)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 "Skipped "
                     + ignoredModFiles
@@ -370,12 +370,12 @@ public partial class Bootstrapper
         }
         while (applyErrors.TryDequeue(out (string Relative, string Message) error))
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not apply " + error.Relative + ": " + error.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not apply " + error.Relative + ": " + error.Message);
         }
         App.Logger.WriteLine(LOG_IDENT, $"Applied {appliedModCount} changed mod files.");
         if (failedModCount > 0)
         {
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 $"{failedModCount} mod files could not be applied, the rest were still applied."
             );
@@ -390,7 +390,7 @@ public partial class Bootstrapper
         catch (Exception autoFixError)
         {
             folderState = null;
-            App.Logger.WriteLine(LOG_IDENT, "The mod auto fixer could not run: " + autoFixError.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The mod auto fixer could not run: " + autoFixError.Message);
         }
         Dictionary<string, List<string>> dictionary = [];
         KeyValuePair<string, string>[] packagePrefixes =
@@ -419,7 +419,7 @@ public partial class Bootstrapper
             }
             if (!TryResolveVersionRelativePath(loc, out string safeTarget))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Ignored an invalid stale mod path");
+                App.Logger.WriteWarning(LOG_IDENT, "Ignored an invalid stale mod path");
                 continue;
             }
             KeyValuePair<string, string> keyValuePair = packagePrefixes.FirstOrDefault(item =>
@@ -440,7 +440,7 @@ public partial class Bootstrapper
                 catch (Exception ex)
                 {
                     unresolvedStalePaths.Add(loc);
-                    App.Logger.WriteLine(LOG_IDENT, "Could not remove stale mod " + loc + ": " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Could not remove stale mod " + loc + ": " + ex.Message);
                 }
             }
             else
@@ -476,7 +476,7 @@ public partial class Bootstrapper
                 {
                     unresolvedStalePaths.Add(prefix + file);
                 }
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     "Could not restore stale files from " + pkgName + ": " + ex.Message
                 );
@@ -518,7 +518,7 @@ public partial class Bootstrapper
         }
         catch (Exception ex4)
         {
-            App.Logger.WriteLine(LOG_IDENT, "EuroTrucks rename failed: " + ex4.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The Roblox executable could not be renamed: " + ex4.Message);
         }
     }
 

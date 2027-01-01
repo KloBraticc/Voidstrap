@@ -5014,26 +5014,11 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>ನಿಮ್ಮ ಸ್ಥಾಪನೆಗಳನ್ನು ಹುಡುಕಿ</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ಫೋಲ್ಡರ್ ಅನ್ನು ಸ್ಥಾಪಿಸಿ</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>ಅದರ ವಿವರಗಳನ್ನು ನೋಡಲು ಎಡಭಾಗದಲ್ಲಿರುವ ಅನುಸ್ಥಾಪನೆಯನ್ನು ಆರಿಸಿ.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>ಆಡ್ಆನ್ಗಳು</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, ವಿಸ್ತರಣೆಗಳಲ್ಲಿ ತೆರೆಯಿರಿ</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>ರೋಜೋ, ವಿಸ್ತರಣೆಗಳಲ್ಲಿ ತೆರೆಯಿರಿ</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap ಸ್ಟುಡಿಯೋ ಪ್ಲಗಿನ್, ವಿಸ್ತರಣೆಗಳಲ್ಲಿ ತೆರೆಯಿರಿ</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ಅನುಸ್ಥಾಪನೆಯ ಸ್ಥಳವನ್ನು ಬದಲಾಯಿಸಿ</value>
@@ -6455,6 +6440,24 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail ಮೂಲಕ Linux ನಲ್ಲಿ Roblox ಅನ್ನು ಚಲಾಯಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>ಮರುಸ್ಥಾಪಿಸಿ</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>ಎಕ್ಸ್‌ಪೀರಿಯನ್ಸ್‌ಗಳನ್ನು ಆಡಲು Roblox ಕ್ಲೈಂಟ್</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>ಎಕ್ಸ್‌ಪೀರಿಯನ್ಸ್‌ಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಸಂಪಾದಿಸಿ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>ಯಾವುದೇ ಸಮಸ್ಯೆ ಕಂಡುಬಂದಿಲ್ಲ</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>ಕಂಡುಬಂದ ಸಮಸ್ಯೆಗಳು: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>ಪೂರ್ಣ ಫೈಲ್ ಪರಿಶೀಲನೆಯನ್ನು ಆನ್ ಮಾಡಲು ಒಮ್ಮೆ ಮರುಸ್ಥಾಪಿಸಿ</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

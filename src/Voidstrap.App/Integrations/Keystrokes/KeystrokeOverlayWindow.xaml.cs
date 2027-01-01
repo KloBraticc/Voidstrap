@@ -146,7 +146,7 @@ public partial class KeystrokeOverlayWindow : Window
         }
         catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Theme edits will show after the next game join: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Theme edits will show after the next game join: " + ex.Message);
         }
     }
 
@@ -176,7 +176,7 @@ public partial class KeystrokeOverlayWindow : Window
         if (error == null || error == _themeFailure)
             return;
         _themeFailure = error;
-        App.Logger.WriteLine(LOG_IDENT, "Keystroke theme error: " + error);
+        App.Logger.WriteWarning(LOG_IDENT, "Keystroke theme error: " + error);
     }
 
     private void OnKeyChanged(string name, bool isDown) => Dispatcher.BeginInvoke(DispatcherPriority.Input, () => _themeView.SetKey(name, isDown));

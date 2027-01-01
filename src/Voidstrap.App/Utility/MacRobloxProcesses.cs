@@ -73,7 +73,7 @@ internal static class MacRobloxProcesses
         }
         catch (Exception ex) when (ex is InvalidOperationException or Win32Exception or IOException)
         {
-            App.Logger?.WriteLine("MacRobloxProcesses", "The Roblox processes could not be listed: " + ex.Message);
+            App.Logger?.WriteWarning("MacRobloxProcesses", "The Roblox processes could not be listed: " + ex.Message);
             foreach (Process process in Process.GetProcessesByName(Platform.RobloxPlayerProcessName))
             {
                 games.Add(process.Id);

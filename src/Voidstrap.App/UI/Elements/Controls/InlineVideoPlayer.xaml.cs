@@ -123,7 +123,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         catch (Exception ex)
         {
             Discard(view);
-            App.Logger?.WriteLine(LogIdent, "Inline playback failed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Inline playback failed: " + ex.Message);
             ShowFallback();
         }
         finally
@@ -150,7 +150,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not serve the player page: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not serve the player page: " + ex.Message);
         }
     }
 
@@ -169,7 +169,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not apply player settings: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not apply player settings: " + ex.Message);
         }
         try
         {
@@ -177,7 +177,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not lower the player memory target: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not lower the player memory target: " + ex.Message);
         }
         try
         {
@@ -185,7 +185,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not hook window requests: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not hook window requests: " + ex.Message);
         }
     }
 
@@ -211,7 +211,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not open " + url + ": " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not open " + url + ": " + ex.Message);
         }
     }
 
@@ -245,7 +245,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not blank the player: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not blank the player: " + ex.Message);
         }
         try
         {
@@ -253,7 +253,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not detach the player: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not detach the player: " + ex.Message);
         }
         try
         {
@@ -261,7 +261,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not dispose the player: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not dispose the player: " + ex.Message);
         }
     }
 
@@ -274,7 +274,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not read the player data path: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not read the player data path: " + ex.Message);
         }
         if (string.IsNullOrWhiteSpace(folder))
             folder = Path.Combine(Path.GetTempPath(), "Voidstrap", "WebView2");
@@ -284,7 +284,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not create the player data folder: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not create the player data folder: " + ex.Message);
         }
         return folder;
     }
@@ -299,7 +299,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "WebView2 runtime probe failed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "WebView2 runtime probe failed: " + ex.Message);
             return false;
         }
     }
@@ -315,7 +315,7 @@ public partial class InlineVideoPlayer : UserControl, IDisposable
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not cancel the player lifetime: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not cancel the player lifetime: " + ex.Message);
         }
         Teardown();
         _lifetime.Dispose();

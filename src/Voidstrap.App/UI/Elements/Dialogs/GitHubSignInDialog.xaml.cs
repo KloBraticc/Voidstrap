@@ -83,7 +83,7 @@ public partial class GitHubSignInDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("GitHubSignInDialog", "The code could not be copied: " + ex.Message);
+            App.Logger.WriteWarning("GitHubSignInDialog", "The code could not be copied: " + ex.Message);
         }
     }
 

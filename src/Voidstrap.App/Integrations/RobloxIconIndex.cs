@@ -75,7 +75,7 @@ public static class RobloxIconIndex
                     List<(string Name, string Set, int X, int Y, int Width, int Height)>? icons = LuauAssetTables.Read(bytecode);
                     if (icons == null)
                     {
-                        App.Logger?.WriteLine(LogIdent, "Could not read the icon table in " + modulePath);
+                        App.Logger?.WriteWarning(LogIdent, "Could not read the icon table in " + modulePath);
                         continue;
                     }
                     foreach ((string name, string set, int x, int y, int width, int height) in icons)
@@ -96,7 +96,7 @@ public static class RobloxIconIndex
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not read " + bundle + ": " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not read " + bundle + ": " + ex.Message);
             }
         }
         Dictionary<string, List<IconRect>> result = new(StringComparer.OrdinalIgnoreCase);
@@ -175,7 +175,7 @@ public static class RobloxIconIndex
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The cached icon index could not be read: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The cached icon index could not be read: " + ex.Message);
             return false;
         }
     }
@@ -202,7 +202,7 @@ public static class RobloxIconIndex
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The icon index could not be cached: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The icon index could not be cached: " + ex.Message);
         }
     }
 }

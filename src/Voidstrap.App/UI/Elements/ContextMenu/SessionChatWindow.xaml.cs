@@ -98,7 +98,7 @@ public partial class SessionChatWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Chat could not be opened: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Chat could not be opened: " + ex.Message);
             if (!_closed)
                 ShowListStatus("Chat could not be opened");
         }
@@ -168,7 +168,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Chats could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Chats could not be loaded: " + ex.Message);
             if (!_closed && _conversations.Count == 0)
                 ShowListStatus("Chats could not be loaded");
         }
@@ -206,7 +206,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Friends could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Friends could not be loaded: " + ex.Message);
             if (!_closed)
                 ShowListStatus("Friends could not be loaded");
         }
@@ -283,7 +283,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "The chat could not be opened: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "The chat could not be opened: " + ex.Message);
             if (!_closed)
                 ChatStatus.Text = "The chat could not be opened";
         }
@@ -323,7 +323,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Messages could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Messages could not be loaded: " + ex.Message);
             if (!_closed && generation == _messageGeneration)
                 ChatStatus.Text = "Messages could not be loaded, trying again shortly";
         }
@@ -420,7 +420,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Older messages could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Older messages could not be loaded: " + ex.Message);
         }
         finally
         {
@@ -441,7 +441,7 @@ public partial class SessionChatWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Older messages could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Older messages could not be shown: " + ex.Message);
         }
     }
 
@@ -509,7 +509,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Chat refresh failed: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Chat refresh failed: " + ex.Message);
         }
         finally
         {
@@ -571,7 +571,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "The message could not be sent: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "The message could not be sent: " + ex.Message);
             if (!_closed)
             {
                 RemoveEcho(echo);
@@ -608,7 +608,7 @@ public partial class SessionChatWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Sending failed: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Sending failed: " + ex.Message);
         }
     }
 
@@ -626,7 +626,7 @@ public partial class SessionChatWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Sending failed: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Sending failed: " + ex.Message);
         }
     }
 
@@ -688,7 +688,7 @@ public partial class SessionChatWindow : Window
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Friends could not be shown: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Friends could not be shown: " + ex.Message);
         }
     }
 
@@ -733,7 +733,7 @@ public partial class SessionChatWindow : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionChatWindow", "Avatar URLs could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning("SessionChatWindow", "Avatar URLs could not be loaded: " + ex.Message);
         }
     }
 

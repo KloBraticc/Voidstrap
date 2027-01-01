@@ -29,7 +29,7 @@ internal static class PrivateServerCreator
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The private server price could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The private server price could not be loaded: " + ex.Message);
             }
         }
         if (!stillWanted())
@@ -67,7 +67,7 @@ internal static class PrivateServerCreator
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The private server could not be created: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The private server could not be created: " + ex.Message);
         }
         if (server == null)
             Frontend.ShowMessageBox(string.Format(Strings.Library_PrivateServers_Create_Failed, error).Trim(), MessageBoxImage.Error);

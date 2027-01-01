@@ -366,7 +366,7 @@ public static partial class VoidstrapMatchmaker
             }
             if (result == null || !IsValidCoordinate(result.Lat, result.Lon))
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     known == null
                         ? "All geo providers failed and no location was saved yet, cannot match by location"
@@ -473,7 +473,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not save the last known location: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Could not save the last known location: " + ex.Message);
         }
     }
 
@@ -504,7 +504,7 @@ public static partial class VoidstrapMatchmaker
         {
             if (ex is Utility.Http.RateLimitedException)
                 _geoCooldowns[host] = DateTime.UtcNow.AddMinutes(15);
-            App.Logger.WriteLine(LOG_IDENT, "Geo provider failed (" + url + "): " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Geo provider failed (" + url + "): " + ex.Message);
             return null;
         }
     }
@@ -761,8 +761,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Matchmaking failed: " + ex.Message);
-            App.Logger.WriteException(LOG_IDENT, ex);
+            App.Logger.WriteException(LOG_IDENT, "Matchmaking failed", ex);
             return null;
         }
     }
@@ -836,7 +835,7 @@ public static partial class VoidstrapMatchmaker
             };
         if (geo == null)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The server browser cannot rank servers without your location");
+            App.Logger.WriteWarning(LOG_IDENT, "The server browser cannot rank servers without your location");
             return new MatchmakerServerScan { Status = MatchmakerScanStatus.NoLocation, Listed = pool.Count };
         }
 
@@ -931,7 +930,7 @@ public static partial class VoidstrapMatchmaker
         List<MatchmakerCandidate> allowed = probed.Where(c => !blocked.Contains(BlockKey(c.Datacenter))).ToList();
         if (allowed.Count == 0)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Every probed server was in a blocked datacenter, nothing to pick");
+            App.Logger.WriteWarning(LOG_IDENT, "Every probed server was in a blocked datacenter, nothing to pick");
             return null;
         }
         List<MatchmakerCandidate> verified = allowed.Where(c => c.LocationVerified).ToList();
@@ -1105,7 +1104,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "CSRF prime failed, probes will fetch it on demand: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "CSRF prime failed, probes will fetch it on demand: " + ex.Message);
         }
         finally
         {
@@ -1280,7 +1279,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Current server resolution failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Current server resolution failed: " + ex.Message);
             return null;
         }
     }
@@ -1320,7 +1319,7 @@ public static partial class VoidstrapMatchmaker
             HttpStatusCode.NotFound => "the server has shut down or no longer exists",
             _ => "Roblox refused the probe",
         };
-        App.Logger.WriteLine(LOG_IDENT, "Server probe returned HTTP " + (int)status + ", " + hint);
+        App.Logger.WriteWarning(LOG_IDENT, "Server probe returned HTTP " + (int)status + ", " + hint);
     }
 
     // A server's start time if a probe already saw it, without asking Roblox again
@@ -1356,7 +1355,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Server uptime lookup failed: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Server uptime lookup failed: " + ex.Message);
             return new ServerStartLookup(ServerStartStatus.Unavailable, default);
         }
     }
@@ -1409,7 +1408,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(CHECK_IDENT, "The server could not be checked: " + ex.Message);
+            App.Logger.WriteWarning(CHECK_IDENT, "The server could not be checked: " + ex.Message);
         }
         return ServerCheck.Unknown;
     }
@@ -1446,7 +1445,7 @@ public static partial class VoidstrapMatchmaker
                 {
                     if (useV2 && res.StatusCode == HttpStatusCode.NotFound)
                         Volatile.Write(ref _uptimeV2Missing, true);
-                    App.Logger.WriteLine(LOG_IDENT, $"Server uptime lookup through gamejoin {api} answered {(int)res.StatusCode}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Server uptime lookup through gamejoin {api} answered {(int)res.StatusCode}");
                     return new ServerStartLookup(ServerStartStatus.Unavailable, default);
                 }
                 DateTimeOffset? serverDate = res.Headers.Date;
@@ -1458,7 +1457,7 @@ public static partial class VoidstrapMatchmaker
                 if (!joinScript.HasValue)
                 {
                     int? status = TryGetInt(root, "status");
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         $"Server uptime lookup through gamejoin {api} had no join data, status {status?.ToString(CultureInfo.InvariantCulture) ?? "unknown"}"
                     );
@@ -1469,7 +1468,7 @@ public static partial class VoidstrapMatchmaker
                 {
                     if (IsEmptyClaimedTime(joinScript.Value))
                         return new ServerStartLookup(ServerStartStatus.NotShared, default);
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         $"Server uptime lookup through gamejoin {api} could not read ServerClaimedTime, value was {DescribeServerClaimedTime(joinScript.Value)}"
                     );
@@ -1492,7 +1491,7 @@ public static partial class VoidstrapMatchmaker
             }
             catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Server uptime lookup through gamejoin {api} failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, $"Server uptime lookup through gamejoin {api} failed: " + ex.Message);
                 return new ServerStartLookup(ServerStartStatus.Unavailable, default);
             }
         }
@@ -1743,7 +1742,7 @@ public static partial class VoidstrapMatchmaker
             catch (Exception ex)
             {
                 Interlocked.Increment(ref _joinFailuresInARow);
-                App.Logger.WriteLine(LOG_IDENT, "Probe of " + jobId + " failed: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Probe of " + jobId + " failed: " + ex.Message);
                 return new ResolveAttempt("", 0, false, true);
             }
         }
@@ -1975,7 +1974,7 @@ public static partial class VoidstrapMatchmaker
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT_PREFETCH, "The server list could not be prepared early: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT_PREFETCH, "The server list could not be prepared early: " + ex.Message);
         }
     }
 
@@ -2075,7 +2074,7 @@ public static partial class VoidstrapMatchmaker
                 }
                 if (!res.IsSuccessStatusCode)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"Server list page {pageNumber} returned HTTP {(int)res.StatusCode}");
+                    App.Logger.WriteWarning(LOG_IDENT, $"Server list page {pageNumber} returned HTTP {(int)res.StatusCode}");
                     return null;
                 }
 
@@ -2131,10 +2130,10 @@ public static partial class VoidstrapMatchmaker
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Server list page {pageNumber} threw: {ex.Message}");
+                App.Logger.WriteWarning(LOG_IDENT, $"Server list page {pageNumber} threw: {ex.Message}");
             }
         }
-        App.Logger.WriteLine(LOG_IDENT, $"Server list page {pageNumber} could not be read after {backoffMs.Length} tries");
+        App.Logger.WriteWarning(LOG_IDENT, $"Server list page {pageNumber} could not be read after {backoffMs.Length} tries");
         if (rateLimited)
             ActivityWatcher.NoteServerListRateLimited(rateLimitDelay);
         return null;
@@ -2145,7 +2144,7 @@ public static partial class VoidstrapMatchmaker
         TimeSpan pause = retryAfter > PrefetchPause ? retryAfter : PrefetchPause;
         long now = Environment.TickCount64;
         if (Interlocked.Exchange(ref _prefetchPausedUntilTicks, now + (long)pause.TotalMilliseconds) <= now)
-            App.Logger.WriteLine(LOG_IDENT, $"Roblox is rate limiting the server list, preparing it early is paused for {(int)pause.TotalSeconds} seconds");
+            App.Logger.WriteWarning(LOG_IDENT, $"Roblox is rate limiting the server list, preparing it early is paused for {(int)pause.TotalSeconds} seconds");
     }
 
     private static List<ServerListItem> SortServers(List<ServerListItem> items, bool preferEmpty)

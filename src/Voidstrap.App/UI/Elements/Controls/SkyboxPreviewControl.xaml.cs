@@ -143,7 +143,7 @@ public partial class SkyboxPreviewControl : UserControl
         {
             if (token.IsCancellationRequested)
                 return;
-            App.Logger.WriteLine(LOG_IDENT, "The skybox preview could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The skybox preview could not be loaded: " + ex.Message);
             Clear();
             LoadingRing.Visibility = Visibility.Collapsed;
             StatusText.Text = Strings.Ui_Mods_SkyboxPreviewFailed;

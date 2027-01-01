@@ -54,7 +54,7 @@ namespace Voidstrap.Integrations.FrameWarp
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The frames of Roblox cannot be shared, Frame Warp captures them on the device it draws with from now on: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "The frames of Roblox cannot be shared, Frame Warp captures them on the device it draws with from now on: " + ex.Message);
                 Reset();
                 _capture.Dispose();
                 _capture = null;

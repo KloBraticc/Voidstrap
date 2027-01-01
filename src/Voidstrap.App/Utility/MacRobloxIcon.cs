@@ -28,7 +28,7 @@ internal static class MacRobloxIcon
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger.WriteLine(LogIdent, "The Roblox icon could not be restored: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "The Roblox icon could not be restored: " + ex.Message);
         }
     }
 }

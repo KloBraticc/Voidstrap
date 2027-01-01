@@ -149,7 +149,7 @@ internal static class LinuxTextLayout
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "Text could not be fitted: " + ex.Message);
+            App.Logger.WriteWarning(LogIdent, "Text could not be fitted: " + ex.Message);
         }
     }
 

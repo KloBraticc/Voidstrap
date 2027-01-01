@@ -72,7 +72,7 @@ public partial class SidebarIconPickerDialog : WpfUiWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("SidebarIconPickerDialog", "The icon font could not be read: " + ex.Message);
+            App.Logger?.WriteWarning("SidebarIconPickerDialog", "The icon font could not be read: " + ex.Message);
         }
         return null;
     }

@@ -120,7 +120,7 @@ public sealed partial class SpotifyEngine
         }
         catch (Exception ex) when (ex is TimeoutException || IsClosed(ex))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The equalizer could not be sent to the player: " + ex.GetType().Name);
+            App.Logger.WriteWarning(LOG_IDENT, "The equalizer could not be sent to the player: " + ex.GetType().Name);
         }
         finally
         {

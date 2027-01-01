@@ -144,7 +144,7 @@ internal static partial class HiddenErrorLog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "WPF error reporting could not start: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "WPF error reporting could not start: " + ex.Message);
         }
         StartWatchdog();
     }
@@ -189,7 +189,7 @@ internal static partial class HiddenErrorLog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The freeze watchdog could not start: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The freeze watchdog could not start: " + ex.Message);
         }
     }
 
@@ -257,7 +257,7 @@ internal static partial class HiddenErrorLog
                     && Interlocked.Exchange(ref _stuckReported, 1) == 0
                 )
                 {
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         "UiFreeze",
                         "The window has not responded for "
                             + (waited / TimeSpan.TicksPerMillisecond)
@@ -358,7 +358,7 @@ internal static partial class HiddenErrorLog
         }
         if (Interlocked.Increment(ref _starvedTicks) != StarvationTicksBeforeReport || Interlocked.Exchange(ref _starvationReported, 1) == 1)
             return;
-        App.Logger.WriteLine(
+        App.Logger.WriteWarning(
             "ThreadPool",
             "Background work is backing up, "
                 + queued
@@ -414,7 +414,7 @@ internal static partial class HiddenErrorLog
             if (reason == null)
                 return;
             Interlocked.Increment(ref _resourceReports);
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "ResourceLeak",
                 "Possible leak: "
                     + reason
@@ -463,7 +463,7 @@ internal static partial class HiddenErrorLog
             return;
         string late = Interlocked.Exchange(ref _frozenStack, "");
         if (late.Length > 0)
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 "UiFreeze",
                 "The stack of the last freeze needed " + (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds + " ms and arrived after it ended" + late
             );
@@ -554,7 +554,7 @@ internal static partial class HiddenErrorLog
         }
         if (Interlocked.Increment(ref _freezeReports) > MaxFreezeReports)
             return;
-        App.Logger.WriteLine(
+        App.Logger.WriteWarning(
             "UiFreeze",
             "The window was frozen for "
                 + (waited / TimeSpan.TicksPerMillisecond)
@@ -585,13 +585,13 @@ internal static partial class HiddenErrorLog
             if (Sites.Count > MaxDistinctSites)
             {
                 if (Interlocked.Exchange(ref _overflowReported, 1) == 0)
-                    App.Logger.WriteLine(
+                    App.Logger.WriteWarning(
                         LOG_IDENT,
                         "Over " + MaxDistinctSites + " different error sites this session, further new sites are counted but not described"
                     );
                 return;
             }
-            App.Logger.WriteLine(
+            App.Logger.WriteWarning(
                 LOG_IDENT,
                 site
                     + ": "
@@ -740,8 +740,9 @@ internal static partial class HiddenErrorLog
                 App.Logger.WriteLine(
                     LOG_IDENT,
                     "Session lasted "
-                        + (int)session.TotalMinutes
-                        + " minute(s), peak memory "
+                        + (int)session.TotalHours
+                        + session.ToString(@"\:mm\:ss", CultureInfo.InvariantCulture)
+                        + ", peak memory "
                         + (process.PeakWorkingSet64 / (1024 * 1024))
                         + " MB, processor time "
                         + processor.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture)
@@ -830,7 +831,7 @@ internal static partial class HiddenErrorLog
             {
                 string text = Trim(EmbeddedExceptionPattern.Replace(HashCodePattern.Replace(message, ""), ""));
                 if (Seen.Count < MaxDistinctSites && Seen.TryAdd(category + text, 0))
-                    App.Logger.WriteLine(category, text);
+                    App.Logger.WriteWarning(category, text);
             }
             catch { }
             finally

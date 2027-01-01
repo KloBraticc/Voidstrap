@@ -440,7 +440,7 @@ internal static partial class WindowsColorEmoji
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Color emoji font could not be loaded: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Color emoji font could not be loaded: " + ex.Message);
                 _baseGlyphs = null;
                 _layers = null;
                 _palette = null;
@@ -543,7 +543,7 @@ internal static partial class WindowsColorEmoji
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Color emoji glyph could not be built: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Color emoji glyph could not be built: " + ex.Message);
                 built = null;
             }
             LayerCache[glyph] = built;

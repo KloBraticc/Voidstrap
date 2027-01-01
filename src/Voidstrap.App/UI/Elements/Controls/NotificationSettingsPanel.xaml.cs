@@ -253,7 +253,7 @@ public partial class NotificationSettingsPanel : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The test notification could not be sent: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The test notification could not be sent: " + ex.Message);
         }
     }
 

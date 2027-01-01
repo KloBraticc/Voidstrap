@@ -8,6 +8,10 @@
 		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+	</PropertyGroup>
+
 	<PropertyGroup Condition="'$(MSBuildProjectName)' == 'Voidstrap.Cross'">
 		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
 	</PropertyGroup>

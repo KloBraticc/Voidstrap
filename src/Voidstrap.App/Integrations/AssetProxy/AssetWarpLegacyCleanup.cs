@@ -66,7 +66,7 @@ internal static partial class AssetWarpLegacyCleanup
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine(LogIdent, "Leftover AssetWarp data could not be removed: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Leftover AssetWarp data could not be removed: " + ex.Message);
             }
         }
     }
@@ -103,7 +103,7 @@ internal static partial class AssetWarpLegacyCleanup
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LogIdent, "Leftover AssetWarp routing could not be removed from the hosts file: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Leftover AssetWarp routing could not be removed from the hosts file: " + ex.Message);
         }
     }
 
@@ -131,7 +131,7 @@ internal static partial class AssetWarpLegacyCleanup
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            App.Logger?.WriteLine(LogIdent, "The DNS cache could not be flushed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The DNS cache could not be flushed: " + ex.Message);
         }
     }
 
@@ -157,7 +157,7 @@ internal static partial class AssetWarpLegacyCleanup
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            App.Logger?.WriteLine(LogIdent, "The AssetWarp recovery task could not be removed: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The AssetWarp recovery task could not be removed: " + ex.Message);
         }
     }
 
@@ -192,7 +192,7 @@ internal static partial class AssetWarpLegacyCleanup
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LogIdent, "The Sober trust store could not be restored: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The Sober trust store could not be restored: " + ex.Message);
         }
     }
 
@@ -215,7 +215,7 @@ internal static partial class AssetWarpLegacyCleanup
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine(LogIdent, "A Roblox trust bundle could not be cleaned: " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "A Roblox trust bundle could not be cleaned: " + ex.Message);
             }
         }
         RemoveFromRootStore();
@@ -307,7 +307,7 @@ internal static partial class AssetWarpLegacyCleanup
         }
         catch (Exception ex) when (ex is System.Security.Cryptography.CryptographicException or System.Security.SecurityException)
         {
-            App.Logger?.WriteLine(LogIdent, "The AssetWarp certificate could not be removed from the root store: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The AssetWarp certificate could not be removed from the root store: " + ex.Message);
         }
     }
 }

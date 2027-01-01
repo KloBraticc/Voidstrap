@@ -282,7 +282,8 @@ public static class LinuxSharedGpuDevice
 			App.Logger.WriteLine("LinuxSharedGpuDevice", "Every window gets its own GPU device");
 
 		bool registered = System.Windows.Media.ProGPU.WpfPortableWindowActivation.TryRegisterPresentationFrameworkActivation(CreateHost);
-		App.Logger.WriteLine(
+		App.Logger.Write(
+			registered ? LogSeverity.Info : LogSeverity.Warning,
 			"LinuxSharedGpuDevice",
 			registered
 				? (_shareDevice ? "New windows reuse one GPU device" : "New windows use the Voidstrap host setup")
@@ -297,7 +298,7 @@ public static class LinuxSharedGpuDevice
 		const string LOG_IDENT = "LinuxSharedGpuDevice::InstallCoveredWindowGate";
 		if (RenderGateField is null || HostConsumeRenderMethod is null || HostRequestRenderMethod is null)
 		{
-			App.Logger.WriteLine(LOG_IDENT, "The renderer has no render gate, covered windows keep drawing");
+			App.Logger.WriteWarning(LOG_IDENT, "The renderer has no render gate, covered windows keep drawing");
 			return;
 		}
 		RenderGateField.SetValue(null, (Func<System.Windows.Media.ProGPU.ProGpuWpfWindowHost, bool>)RenderUnlessCovered);
@@ -343,7 +344,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "The tuned window host failed, falling back to the default host: " + ex.Message);
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "The tuned window host failed, falling back to the default host: " + ex.Message);
 			_shareDevice = false;
 			return AttachRenderGuard(
 				WithOwnImageContext(
@@ -420,7 +421,7 @@ public static class LinuxSharedGpuDevice
 			}
 			catch (Exception ex)
 			{
-				App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not share the GPU device: " + ex.Message);
+				App.Logger.WriteWarning("LinuxSharedGpuDevice", "Could not share the GPU device: " + ex.Message);
 			}
 		}
 
@@ -453,7 +454,7 @@ public static class LinuxSharedGpuDevice
 			catch (Exception ex)
 			{
 				_imageAdapterFailed = true;
-				App.Logger.WriteLine("LinuxSharedGpuDevice", "Images keep the default texture context: " + ex.Message);
+				App.Logger.WriteWarning("LinuxSharedGpuDevice", "Images keep the default texture context: " + ex.Message);
 			}
 		}
 
@@ -470,7 +471,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not attach the frame safety guard: " + ex.Message);
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "Could not attach the frame safety guard: " + ex.Message);
 		}
 		return host;
 	}
@@ -615,7 +616,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not tune the window renderer: " + ex.Message);
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "Could not tune the window renderer: " + ex.Message);
 		}
 	}
 
@@ -643,7 +644,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not raise the popup atlas limits: " + ex.Message);
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "Could not raise the popup atlas limits: " + ex.Message);
 		}
 	}
 
@@ -812,14 +813,14 @@ public static class LinuxSharedGpuDevice
 	{
 		if (_shuttingDown)
 			return;
-		App.Logger?.WriteLine(
+		App.Logger?.WriteWarning(
 			"LinuxSharedGpuDevice",
 			"WebGPU device lost (" + reason + "): " + (string.IsNullOrWhiteSpace(message) ? "no details" : message)
 		);
 		if (Voidstrap.Utility.Platform.UsesLinuxHost)
 		{
 			LinuxFrameStall.ExpectFrame();
-			App.Logger?.WriteLine("LinuxSharedGpuDevice", "Windows before the loss: " + LinuxGpuMessages.DescribeRecentWindows());
+			App.Logger?.WriteWarning("LinuxSharedGpuDevice", "Windows before the loss: " + LinuxGpuMessages.DescribeRecentWindows());
 		}
 		DispatchRecoveryForLostHosts();
 	}
@@ -845,11 +846,11 @@ public static class LinuxSharedGpuDevice
 				message?.Contains("SurfaceConfigure", StringComparison.OrdinalIgnoreCase) == true
 				&& Interlocked.Exchange(ref _refusalLogged, 1) == 0
 			)
-				App.Logger?.WriteLine("LinuxSharedGpuDevice", "The graphics driver refused a window: " + message.ReplaceLineEndings(" "));
+				App.Logger?.WriteWarning("LinuxSharedGpuDevice", "The graphics driver refused a window: " + message.ReplaceLineEndings(" "));
 			return;
 		}
 
-		App.Logger?.WriteLine(
+		App.Logger?.WriteWarning(
 			"LinuxSharedGpuDevice",
 			"WebGPU reported device loss (" + type + "): " + (string.IsNullOrWhiteSpace(message) ? "no details" : message)
 		);
@@ -901,7 +902,7 @@ public static class LinuxSharedGpuDevice
 			return;
 		}
 		int seconds = ShortageRetrySeconds[_shortageRetries++];
-		App.Logger?.WriteLine("LinuxSharedGpuDevice", "Video memory is full, drawing every window again in " + seconds + " s");
+		App.Logger?.WriteWarning("LinuxSharedGpuDevice", "Video memory is full, drawing every window again in " + seconds + " s");
 		DispatcherTimer timer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(seconds) };
 		timer.Tick += delegate
 		{
@@ -1182,7 +1183,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			App.Logger?.WriteLine("LinuxSharedGpuDevice", "Could not release a lost render target: " + ex.Message);
+			App.Logger?.WriteWarning("LinuxSharedGpuDevice", "Could not release a lost render target: " + ex.Message);
 		}
 	}
 
@@ -1317,7 +1318,7 @@ public static class LinuxSharedGpuDevice
 			if (context is null || IsContextHealthy(context, out string? failure))
 				return;
 
-			App.Logger?.WriteLine(
+			App.Logger?.WriteWarning(
 				"LinuxSharedGpuDevice",
 				"Prevented surface presentation on a lost GPU device (" + (failure ?? "unknown") + "), rebuilding the render target"
 			);
@@ -1346,7 +1347,7 @@ public static class LinuxSharedGpuDevice
 			}
 			else if (_recoveries >= MaxHostRecoveries)
 			{
-				App.Logger?.WriteLine("LinuxSharedGpuDevice", "Stopped recreating a window render target after repeated GPU device losses");
+				App.Logger?.WriteWarning("LinuxSharedGpuDevice", "Stopped recreating a window render target after repeated GPU device losses");
 				return false;
 			}
 			if (_recoveryQueued)
@@ -1380,7 +1381,7 @@ public static class LinuxSharedGpuDevice
 		{
 			_recoveryQueued = true;
 			int seconds = Math.Min(1 << Math.Min(_slowRetries++, 5), slowestSeconds);
-			App.Logger?.WriteLine("LinuxSharedGpuDevice", "'" + _host.SilkWindow?.Title + "' " + reason + ", trying again in " + seconds + " s");
+			App.Logger?.WriteWarning("LinuxSharedGpuDevice", "'" + _host.SilkWindow?.Title + "' " + reason + ", trying again in " + seconds + " s");
 			_retry ??= new DispatcherTimer(DispatcherPriority.Background);
 			_retry.Interval = TimeSpan.FromSeconds(seconds);
 			_retry.Tick -= OnRetry;
@@ -1431,7 +1432,7 @@ public static class LinuxSharedGpuDevice
 			}
 			catch (Exception ex)
 			{
-				App.Logger?.WriteLine("LinuxSharedGpuDevice", "Could not rebuild a lost render target: " + ex.GetBaseException().Message);
+				App.Logger?.WriteWarning("LinuxSharedGpuDevice", "Could not rebuild a lost render target: " + ex.GetBaseException().Message);
 				if (Voidstrap.Utility.Platform.UsesLinuxHost)
 					_ = ScheduleRecovery();
 			}
@@ -1477,7 +1478,7 @@ public static class LinuxSharedGpuDevice
 		catch (Exception ex)
 		{
 			_lastFailedOpen = System.Diagnostics.Stopwatch.GetTimestamp();
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "No new GPU device could be opened: " + ex.GetBaseException().Message.ReplaceLineEndings(" "));
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "No new GPU device could be opened: " + ex.GetBaseException().Message.ReplaceLineEndings(" "));
 			return false;
 		}
 		finally
@@ -1495,7 +1496,7 @@ public static class LinuxSharedGpuDevice
 		if (keeper is not null)
 		{
 			InvalidateSharedKeeper();
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "The shared GPU device was lost, the next window starts a new one");
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "The shared GPU device was lost, the next window starts a new one");
 		}
 
 		if (
@@ -1534,7 +1535,7 @@ public static class LinuxSharedGpuDevice
 				FieldInfo? field = typeof(ProGPU.Backend.WgpuContext).GetField(name, InstanceMembers);
 				if (field is null)
 				{
-					App.Logger.WriteLine("LinuxSharedGpuDevice", "The renderer changed, no long lived device keeper");
+					App.Logger.WriteWarning("LinuxSharedGpuDevice", "The renderer changed, no long lived device keeper");
 					return null;
 				}
 				fields.Add(field);
@@ -1548,7 +1549,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not keep the GPU device alive: " + ex.Message);
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "Could not keep the GPU device alive: " + ex.Message);
 			return null;
 		}
 	}
@@ -1563,7 +1564,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not release the old GPU device: " + ex.Message);
+			App.Logger.WriteWarning("LinuxSharedGpuDevice", "Could not release the old GPU device: " + ex.Message);
 		}
 	}
 #endif

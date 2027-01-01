@@ -70,7 +70,7 @@ internal static class LaunchHeadStart
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Roblox version is asked for again during the launch: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "The Roblox version is asked for again during the launch: " + ex.Message);
         }
     }
 
@@ -84,7 +84,7 @@ internal static class LaunchHeadStart
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Not every Roblox server name could be looked up early: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Not every Roblox server name could be looked up early: " + ex.Message);
         }
     }
 }

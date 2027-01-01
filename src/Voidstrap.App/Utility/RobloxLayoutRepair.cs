@@ -59,7 +59,7 @@ internal static class RobloxLayoutRepair
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The installed Roblox folder could not be located: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "The installed Roblox folder could not be located: " + ex.Message);
         }
         return _clientFolder;
     }
@@ -210,7 +210,7 @@ internal static class RobloxLayoutRepair
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not remap " + relative + ": " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not remap " + relative + ": " + ex.Message);
             return false;
         }
     }
@@ -231,7 +231,7 @@ internal static class RobloxLayoutRepair
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "Could not tidy an empty mod folder: " + ex.Message);
+            App.Logger?.WriteWarning(LogIdent, "Could not tidy an empty mod folder: " + ex.Message);
         }
     }
 
@@ -269,7 +269,7 @@ internal static class RobloxLayoutRepair
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Could not index " + relativeRoot + ": " + ex.Message);
+                App.Logger?.WriteWarning(LogIdent, "Could not index " + relativeRoot + ": " + ex.Message);
             }
         }
         _index = index;

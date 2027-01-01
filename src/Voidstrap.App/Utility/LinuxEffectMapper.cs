@@ -103,7 +103,7 @@ internal static class LinuxEffectMapper
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine("LinuxEffectMapper::RefreshConfiguration", "The effect configuration could not be refreshed: " + ex.Message);
+            App.Logger?.WriteWarning("LinuxEffectMapper::RefreshConfiguration", "The effect configuration could not be refreshed: " + ex.Message);
         }
     }
 }

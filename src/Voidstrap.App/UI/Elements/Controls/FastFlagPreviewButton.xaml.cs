@@ -150,7 +150,7 @@ namespace Voidstrap.UI.Elements.Controls
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Large preview frames unavailable: " + ex.Message);
+                    App.Logger.WriteWarning(LOG_IDENT, "Large preview frames unavailable: " + ex.Message);
                     beforeRing.Visibility = Visibility.Collapsed;
                     afterRing.Visibility = Visibility.Collapsed;
                 }
@@ -247,7 +247,7 @@ namespace Voidstrap.UI.Elements.Controls
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Preview frames unavailable: " + ex.Message);
+                App.Logger.WriteWarning(LOG_IDENT, "Preview frames unavailable: " + ex.Message);
                 if (version != _version)
                     return;
                 Ring.Visibility = Visibility.Collapsed;
