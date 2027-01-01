@@ -21,6 +21,10 @@ internal static class SmoothProgress
 
     private const int MaxRestartAttempts = 30;
 
+    private const int FastFrameRate = 120;
+
+    private const int SlowFrameRate = 30;
+
     private static readonly DependencyProperty StateProperty = DependencyProperty.RegisterAttached(
         "State",
         typeof(BarState),
@@ -231,21 +235,54 @@ internal static class SmoothProgress
         state.MarqueeWidth = trackWidth;
 
         double distance = trackWidth + GlowWidth;
+        TimeSpan duration = TimeSpan.FromSeconds(Math.Clamp(distance / MarqueePixelsPerSecond, 0.9, 4.0));
+        if (FindMarquee(bar, create: true) is { } marquee)
+        {
+            marquee.Start(new Size(trackWidth, ((FrameworkElement)marquee.Parent).ActualHeight), GlowWidth, duration, FrameRate);
+            return;
+        }
         DoubleAnimation animation = new()
         {
             From = -GlowWidth,
             To = trackWidth,
-            Duration = TimeSpan.FromSeconds(Math.Clamp(distance / MarqueePixelsPerSecond, 0.9, 4.0)),
+            Duration = duration,
             RepeatBehavior = RepeatBehavior.Forever
         };
         animation.Freeze();
         transform.BeginAnimation(TranslateTransform.XProperty, animation);
     }
 
+    internal static ProgressMarquee? FindMarquee(ProgressBar bar, bool create = false)
+    {
+        if (!Voidstrap.Utility.Platform.IsWindows || bar.Template?.FindName(GlowName, bar) is not FrameworkElement { Parent: Grid track } glow)
+            return null;
+        if (track.Children.OfType<ProgressMarquee>().FirstOrDefault() is { } marquee)
+            return marquee;
+        if (!create)
+            return null;
+        marquee = new ProgressMarquee(bar);
+        glow.Visibility = Visibility.Collapsed;
+        track.Clip = null;
+        track.ClipToBounds = false;
+        track.Children.Add(marquee);
+        return marquee;
+    }
+
+    private static int FrameRate
+    {
+        get
+        {
+            int refresh = Math.Max(30, Voidstrap.Utility.DisplaySystem.GetCurrentMode(null)?.RefreshRate ?? 60);
+            int limit = LinuxUiPerformance.ReducedMotion ? SlowFrameRate : FastFrameRate;
+            return refresh / (int)Math.Ceiling(refresh / (double)limit);
+        }
+    }
+
     private static void StopMarquee(ProgressBar bar)
     {
         try
         {
+            FindMarquee(bar)?.Stop();
             if (bar.Template?.FindName(GlowName, bar) is FrameworkElement glow && glow.RenderTransform is TranslateTransform transform && !transform.IsFrozen)
             {
                 transform.BeginAnimation(TranslateTransform.XProperty, null);

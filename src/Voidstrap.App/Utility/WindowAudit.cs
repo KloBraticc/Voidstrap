@@ -993,6 +993,8 @@ internal static partial class WindowAudit
 
     private static double GlowOffset(System.Windows.Controls.ProgressBar bar)
     {
+        if (Voidstrap.UI.SmoothProgress.FindMarquee(bar) is { } marquee)
+            return marquee.Position;
         return bar.Template?.FindName("GlowRect", bar) is FrameworkElement glow && glow.RenderTransform is TranslateTransform transform
             ? transform.X
             : double.NaN;
