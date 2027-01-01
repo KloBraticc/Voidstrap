@@ -36,7 +36,6 @@ namespace Voidstrap.Integrations.Overlays
         private const double CaptureRetryMs = 2000;
         private const double WindowRetryMs = 250;
         private const int SteadyFrames = 10;
-        private const double OverlayRefreshIntervalMs = 250.0;
 
         private Interop.WndProcDelegate? _wndProc;
         private IntPtr _hwnd;
@@ -94,9 +93,6 @@ namespace Voidstrap.Integrations.Overlays
         private HomepageBackgroundRenderer? _homepage;
         private volatile bool _homepageRepaintDue = true;
         private double _homepageIdleNextMs;
-
-        private readonly OverlayCrosshair _crosshair = new OverlayCrosshair();
-        private double _crosshairRefreshMs;
 
         private readonly RenderImage?[] _stages = new RenderImage?[2];
         private RenderImage? _raw;
@@ -633,7 +629,6 @@ namespace Voidstrap.Integrations.Overlays
             _hudBlend = _device.CreateBlendState(
                 new BlendDescription(Blend.SourceAlpha, Blend.InverseSourceAlpha, Blend.One, Blend.InverseSourceAlpha)
             );
-            _crosshair.Init(_device);
 
             _sampler = _device.CreateSamplerState(
                 new SamplerDescription
@@ -1564,41 +1559,6 @@ namespace Voidstrap.Integrations.Overlays
             _context.PSSetShaderResources(0, _nullSrvs);
         }
 
-        private void DrawCrosshair(ID3D11RenderTargetView target)
-        {
-            if (!OverlayCrosshair.CanComposite())
-                return;
-            try
-            {
-                double nowMs = _clock.Elapsed.TotalMilliseconds;
-                if (_crosshair.Srv == null || nowMs - _crosshairRefreshMs >= OverlayRefreshIntervalMs)
-                {
-                    _crosshairRefreshMs = nowMs;
-                    _crosshair.Update(_context!);
-                }
-                if (_crosshair.Srv == null)
-                    return;
-                var layout = App.Settings.Prop.OverlayLayout;
-                int offsetX = layout?.SafeCrosshairOffsetX ?? 0;
-                int offsetY = layout?.SafeCrosshairOffsetY ?? 0;
-                float x = Math.Clamp(
-                    (_width - OverlayCrosshair.TexWidth) * 0.5f + offsetX,
-                    0f,
-                    Math.Max(0, _width - OverlayCrosshair.TexWidth)
-                );
-                float y = Math.Clamp(
-                    (_height - OverlayCrosshair.TexHeight) * 0.5f + offsetY,
-                    0f,
-                    Math.Max(0, _height - OverlayCrosshair.TexHeight)
-                );
-                DrawOverlay(target, _crosshair.Srv, x, y, OverlayCrosshair.TexWidth, OverlayCrosshair.TexHeight);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::DrawCrosshair", ex);
-            }
-        }
-
         private bool Present()
         {
             if (!FinishImage(_output!))
@@ -1624,7 +1584,6 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (image == _output || _warp == null)
                 DrawReadout(image.Target);
-            DrawCrosshair(image.Target);
             SharpGen.Runtime.Result result = image.Chain.Present(0, PresentFlags.None);
             if (result == Vortice.DXGI.ResultCode.DeviceRemoved || result == Vortice.DXGI.ResultCode.DeviceReset)
             {
@@ -1722,7 +1681,6 @@ namespace Voidstrap.Integrations.Overlays
                 ReleaseHomepage();
                 _duplication?.Dispose();
                 ReleaseSizedResources();
-                _crosshair.Dispose();
                 _hudBlend?.Dispose();
                 _cbuffer?.Dispose();
                 _sampler?.Dispose();

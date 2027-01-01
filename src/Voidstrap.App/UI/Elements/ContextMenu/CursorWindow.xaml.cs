@@ -77,8 +77,7 @@ namespace Voidstrap.UI.Elements.Crosshair
         private static void ReconcileCore()
         {
             Interlocked.Exchange(ref _reconcilePending, 0);
-            bool wanted = OverlayCrosshair.IsEnabled() && !OverlayHub.CompositorCrosshairActive;
-            if (!wanted)
+            if (!OverlayCrosshair.IsEnabled())
             {
                 CloseAll();
                 return;

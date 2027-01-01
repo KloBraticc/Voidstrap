@@ -87,8 +87,6 @@ namespace Voidstrap.Integrations.Overlays
             || _linuxGameplayLeaseOperational
                 && Volatile.Read(ref _linuxGameplayLeaseAcknowledgedGeneration) == Volatile.Read(ref _linuxGameplayLeaseCommandGeneration);
 
-        public static bool CompositorCrosshairActive => _compositorLive && OverlayCrosshair.CanComposite();
-
         private const int MostMissingChecks = 4;
         private const int WantedCheckMs = 2000;
         private const int WindowCheckMs = 100;
