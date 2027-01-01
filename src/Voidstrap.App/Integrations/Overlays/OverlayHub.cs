@@ -90,6 +90,10 @@ namespace Voidstrap.Integrations.Overlays
         public static bool CompositorCrosshairActive => _compositorLive && OverlayCrosshair.CanComposite();
 
         private const int MostMissingChecks = 4;
+        private const int WantedCheckMs = 2000;
+        private const int WindowCheckMs = 100;
+        private static readonly AutoResetEvent _changed = new(false);
+        private static bool _oldWindowsLogged;
 
         internal static void SetCompositorLive(bool live)
         {
@@ -185,7 +189,10 @@ namespace Voidstrap.Integrations.Overlays
             RefreshCrosshair();
             LinuxHomeScreenSignal.Set(LinuxHomepageSignalWanted);
             if (OverlaySettings.AnyEnabled && !_gameTransition)
+            {
+                _changed.Set();
                 return Start();
+            }
             Stop();
             return true;
         }
@@ -516,7 +523,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private static bool Start()
         {
-            if (_shutdown || _gameTransition || !_hostProcess)
+            if (_shutdown || _gameTransition || !_hostProcess || OverlayCompositor.Unsupported)
                 return false;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 return StartLinuxHomepage();
@@ -524,6 +531,13 @@ namespace Voidstrap.Integrations.Overlays
                 return StartMacHomepage();
             if (!Voidstrap.Utility.Platform.IsWindows)
                 return false;
+            if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
+            {
+                if (!_oldWindowsLogged)
+                    App.Logger.WriteLine("Overlays", "Game effects need Windows 10 version 2004 or newer, they stay off because an older Windows would cover Roblox with a black picture");
+                _oldWindowsLogged = true;
+                return false;
+            }
             lock (_lock)
             {
                 if (_thread != null)
@@ -914,6 +928,7 @@ namespace Voidstrap.Integrations.Overlays
             try
             {
                 mutex = new Mutex(false, "VoidstrapOverlayCompositorActive");
+                WaitHandle[] signals = [token.WaitHandle, _changed];
                 bool homepagePrepared = false;
                 bool loggedWaitOwner = false;
                 bool loggedWaitRoblox = false;
@@ -954,7 +969,7 @@ namespace Voidstrap.Integrations.Overlays
 
                     if (!CompositorWanted)
                     {
-                        if (token.WaitHandle.WaitOne(100))
+                        if (WaitHandle.WaitAny(signals, WantedCheckMs) == 0)
                             break;
                         continue;
                     }
@@ -967,7 +982,7 @@ namespace Voidstrap.Integrations.Overlays
                             loggedWaitRoblox = true;
                             App.Logger.WriteLine("Overlays", "Waiting for the Roblox window");
                         }
-                        if (token.WaitHandle.WaitOne(250))
+                        if (token.WaitHandle.WaitOne(WindowCheckMs))
                             break;
                         continue;
                     }
@@ -996,7 +1011,7 @@ namespace Voidstrap.Integrations.Overlays
                         }
                     }
 
-                    if (!OverlaySettings.AnyEnabled)
+                    if (!OverlaySettings.AnyEnabled || OverlayCompositor.Unsupported)
                         break;
                     if (!CompositorWanted)
                     {

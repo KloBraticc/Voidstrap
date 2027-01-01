@@ -321,6 +321,8 @@ namespace Voidstrap.Integrations.Overlays
         private const DeviceCreationFlags DeviceFlags =
             DeviceCreationFlags.BgraSupport | DeviceCreationFlags.PreventInternalThreadingOptimizations;
 
+        internal static bool Unsupported { get; private set; }
+
         private static readonly FeatureLevel[] _featureLevels = new[] { FeatureLevel.Level_11_1, FeatureLevel.Level_11_0 };
 
         private void CreateDevice()
@@ -389,30 +391,13 @@ namespace Voidstrap.Integrations.Overlays
                 chosen?.Dispose();
             }
 
-            try
+            SharpGen.Runtime.Result result = CreateD3DDevice(null, DriverType.Hardware);
+            if (result.Failure)
             {
-                CreateD3DDevice(null, DriverType.Hardware).CheckError();
-                App.Logger.WriteLine(LOG_IDENT, $"D3D11 device created on the default adapter, feature level {_device!.FeatureLevel}");
+                Unsupported = result == Vortice.DXGI.ResultCode.Unsupported;
+                throw new InvalidOperationException($"Game effects stay off because no graphics card with feature level 11 is available, error {result.Code:X8}");
             }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Hardware device unavailable, using the software rasterizer: " + ex.Message);
-                _context?.Dispose();
-                _device?.Dispose();
-                _context = null;
-                _device = null;
-                D3D11
-                    .D3D11CreateDevice(
-                        (IDXGIAdapter?)null,
-                        DriverType.Warp,
-                        DeviceCreationFlags.BgraSupport,
-                        _featureLevels,
-                        out _device,
-                        out _context
-                    )
-                    .CheckError();
-                App.Logger.WriteLine(LOG_IDENT, $"WARP device created, feature level {_device!.FeatureLevel}");
-            }
+            App.Logger.WriteLine(LOG_IDENT, $"D3D11 device created on the default adapter, feature level {_device!.FeatureLevel}");
         }
 
         private IDXGIAdapter1? FindRobloxRenderAdapter()
@@ -944,6 +929,7 @@ namespace Voidstrap.Integrations.Overlays
             _captureRestartAllowedAtMs = 0;
             _homepageRepaintDue = true;
             RestartReadout();
+            RestartStats();
             ResumeFrameGen();
             App.Logger.WriteLine(
                 LOG_IDENT,
@@ -1454,7 +1440,7 @@ namespace Voidstrap.Integrations.Overlays
             }
 
             bool covering = _clock.Elapsed.TotalMilliseconds < _coverUntilMs;
-            bool idle = (frameGen || warp) && !_aaAttached && !_mbAttached && !homepage && !covering && (_readout == null || _wgc != null);
+            bool idle = !_aaAttached && !_mbAttached && !homepage && !covering && (_readout == null || _wgc != null);
             if (idle)
                 ShowNative();
             bool fresh = CaptureFrame(idle);
@@ -1687,19 +1673,13 @@ namespace Voidstrap.Integrations.Overlays
             double window = now - _lastStatsLog;
             if (window < 30.0)
                 return;
-            _lastStatsLog = now;
             double captured = (_captured - _capturedAtLastLog) / window;
             double presented = (_presented - _presentedAtLastLog) / window;
             double generated = (_generated - _generatedAtLastLog) / window;
             double late = (_late - _lateAtLastLog) / window;
             double looks = (_looks - _looksAtLastLog) / window;
             double extra = (_extra - _extraAtLastLog) / window;
-            _capturedAtLastLog = _captured;
-            _presentedAtLastLog = _presented;
-            _generatedAtLastLog = _generated;
-            _lateAtLastLog = _late;
-            _looksAtLastLog = _looks;
-            _extraAtLastLog = _extra;
+            RestartStats();
             string made = _interpolator == null ? "" : $", {generated:0} fps generated, {late:0} fps ready too late, GPU share {_gpuShare * 100:0.0} percent";
             if (_unlimited)
                 made += $", unlimited shows {presented + extra:0} moments a second";
@@ -1711,6 +1691,17 @@ namespace Voidstrap.Integrations.Overlays
                 LOG_IDENT,
                 $"chain [{_chain}], Roblox {captured:0} fps, presented {presented:0} fps on a {_refreshHz:0}Hz display{made}"
             );
+        }
+
+        private void RestartStats()
+        {
+            _lastStatsLog = _clock.Elapsed.TotalSeconds;
+            _capturedAtLastLog = _captured;
+            _presentedAtLastLog = _presented;
+            _generatedAtLastLog = _generated;
+            _lateAtLastLog = _late;
+            _looksAtLastLog = _looks;
+            _extraAtLastLog = _extra;
         }
 
         private void Cleanup()
