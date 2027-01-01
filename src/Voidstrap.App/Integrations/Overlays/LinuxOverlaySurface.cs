@@ -19,13 +19,17 @@ namespace Voidstrap.Integrations.Overlays
 
         private static readonly ConditionalWeakTable<Window, object> OverlayWindows = new();
 
-        public static void ReleaseMainWindowClaim(Window window)
+        public static void ReleaseMainWindowClaim(Window window, bool shapesItself = false)
         {
             if (window == null)
                 return;
 
             if (OverlayWindows.TryAdd(window, OverlayMarker))
+            {
                 window.IsVisibleChanged += OnOverlayVisibleChanged;
+                if (!shapesItself)
+                    Voidstrap.UI.LinuxOverlayCutout.Attach(window);
+            }
             if (Voidstrap.Utility.Platform.IsWindows && Application.Current is { } application && ReferenceEquals(application.MainWindow, window))
                 application.MainWindow = null!;
         }
@@ -330,6 +334,8 @@ namespace Voidstrap.Integrations.Overlays
 
         private static bool ApplyRoundedShape(Window window, nint handle, int cornerRadius)
         {
+            if (Voidstrap.UI.LinuxOverlayCutout.IsCutting(window))
+                return true;
             if (handle == 0
                 || !LinuxWindowInterop.TryGetWindowGeometry(handle, out _, out _, out int width, out int height)
                 || width <= 0

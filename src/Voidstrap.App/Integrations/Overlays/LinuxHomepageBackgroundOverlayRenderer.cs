@@ -112,14 +112,14 @@ internal sealed class LinuxHomepageBackgroundOverlayRenderer : IDisposable
             Child = _image,
         };
         _window = new LinuxHomepageOverlayWindow(_surface, Interlocked.Increment(ref _nextSurfaceId));
-        LinuxOverlaySurface.ReleaseMainWindowClaim(_window);
+        LinuxOverlaySurface.ReleaseMainWindowClaim(_window, shapesItself: true);
         _window.SourceInitialized += OnWindowSourceInitialized;
         _window.Loaded += OnWindowLoaded;
         _window.Closed += OnWindowClosed;
         try
         {
             _window.Show();
-            LinuxOverlaySurface.ReleaseMainWindowClaim(_window);
+            LinuxOverlaySurface.ReleaseMainWindowClaim(_window, shapesItself: true);
             if (!_window.IsVisible)
                 throw new InvalidOperationException("The Linux homepage overlay surface closed during startup");
             ScheduleNativeFinalization();

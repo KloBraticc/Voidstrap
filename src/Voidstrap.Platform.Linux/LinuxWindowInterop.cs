@@ -1176,6 +1176,7 @@ public static partial class LinuxWindowInterop
 					for (int index = 3; index < rowBytes * height; index += 4)
 						buffer[index] = 255;
 				}
+				ClearOutsideShape(display, window, buffer, width, height);
 				return true;
 			}
 			catch (DllNotFoundException)
@@ -1196,6 +1197,48 @@ public static partial class LinuxWindowInterop
 					_ = XFreePixmap(display, pixmap);
 			}
 		}
+	}
+
+	private static unsafe void ClearOutsideShape(nint display, nint window, byte[] buffer, int width, int height)
+	{
+		if (!HasShapeExtension(display))
+			return;
+		nint data = XShapeGetRectangles(display, window, ShapeBounding, out int count, out _);
+		try
+		{
+			ReadOnlySpan<XRectangle> rectangles = data == 0 ? [] : new((void*)data, count);
+			int row = 0;
+			while (!rectangles.IsEmpty)
+			{
+				XRectangle band = rectangles[0];
+				int parts = 1;
+				while (parts < rectangles.Length && rectangles[parts].Y == band.Y)
+					parts++;
+				int top = Math.Clamp(band.Y, row, height);
+				int bottom = Math.Clamp(band.Y + band.Height, top, height);
+				ClearPixels(row, 0, (top - row) * width);
+				for (row = top; row < bottom; row++)
+				{
+					int column = 0;
+					foreach (XRectangle part in rectangles[..parts])
+					{
+						int left = Math.Clamp(part.X, column, width);
+						ClearPixels(row, column, left - column);
+						column = Math.Clamp(part.X + part.Width, left, width);
+					}
+					ClearPixels(row, column, width - column);
+				}
+				rectangles = rectangles[parts..];
+			}
+			ClearPixels(row, 0, (height - row) * width);
+		}
+		finally
+		{
+			if (data != 0)
+				_ = XFree(data);
+		}
+
+		void ClearPixels(int line, int start, int length) => Array.Clear(buffer, (line * width + start) * 4, length * 4);
 	}
 
 	public static bool TryCaptureWindowBgra32(nint window, byte[] destination, out int width, out int height)

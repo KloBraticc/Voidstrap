@@ -364,7 +364,8 @@ public sealed partial class SessionDock
             top = nativeTop;
         }
         PortableOverlay.Place(_musicWindow!, left + stage.X, top + stage.Y, stage.Width, stage.Height);
-        LinuxWindowInterop.TryClearShape(PortableOverlay.Handle(_musicWindow!));
+        if (!LinuxOverlayCutout.TryClip(_musicWindow!, null))
+            LinuxWindowInterop.TryClearShape(PortableOverlay.Handle(_musicWindow!));
         QueueMusicShape();
     }
 

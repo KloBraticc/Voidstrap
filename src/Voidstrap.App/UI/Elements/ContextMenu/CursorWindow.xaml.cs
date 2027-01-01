@@ -168,7 +168,7 @@ namespace Voidstrap.UI.Elements.Crosshair
             {
                 InitializeComponent();
                 CrosshairCanvas.Opacity = _screenDragHidden ? 0 : 1;
-                Voidstrap.Integrations.Overlays.LinuxOverlaySurface.ReleaseMainWindowClaim(this);
+                Voidstrap.Integrations.Overlays.LinuxOverlaySurface.ReleaseMainWindowClaim(this, shapesItself: true);
 
                 Title = "Voidstrap Crosshair";
                 WindowStyle = WindowStyle.None;

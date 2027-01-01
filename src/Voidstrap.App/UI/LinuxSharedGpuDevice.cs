@@ -231,12 +231,15 @@ public static class LinuxSharedGpuDevice
 #endif
     }
 
+#if CROSSPLAT
+	internal static System.Windows.Media.ProGPU.ProGpuWpfWindowHost? PopupHost(object? nativePopupHost) =>
+		nativePopupHost is null ? null : PopupHostField?.GetValue(nativePopupHost) as System.Windows.Media.ProGPU.ProGpuWpfWindowHost;
+#endif
+
     internal static nint NativePopupCocoaWindow(object? nativePopupHost)
     {
 #if CROSSPLAT
-		if (nativePopupHost is not null
-			&& PopupHostField?.GetValue(nativePopupHost) is System.Windows.Media.ProGPU.ProGpuWpfWindowHost popupHost
-			&& popupHost.SilkWindow?.Native?.Cocoa is { } cocoa)
+		if (PopupHost(nativePopupHost)?.SilkWindow?.Native?.Cocoa is { } cocoa)
 			return cocoa;
 #endif
         return 0;
@@ -250,7 +253,7 @@ public static class LinuxSharedGpuDevice
 			AttachRenderGuard(WithOwnImageContext(directHost));
 			return;
 		}
-		if (nativePopupHost is not null && PopupHostField?.GetValue(nativePopupHost) is System.Windows.Media.ProGPU.ProGpuWpfWindowHost popupHost)
+		if (PopupHost(nativePopupHost) is { } popupHost)
 		{
 			RaisePopupAtlasLimits(popupHost);
 			AttachRenderGuard(WithOwnImageContext(popupHost));
@@ -515,6 +518,7 @@ public static class LinuxSharedGpuDevice
 			{
 				scope?.Dispose();
 				ValidateHostBeforePresent(host);
+				LinuxOverlayCutout.BeforePresent(host);
 			}
 		}
 	}

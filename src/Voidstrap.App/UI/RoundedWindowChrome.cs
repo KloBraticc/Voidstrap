@@ -525,7 +525,7 @@ public static class RoundedWindowChrome
 
     private static void ApplyNativeRounding(Window window)
     {
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost || IsOverlaySurface(window))
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || IsOverlaySurface(window) || LinuxOverlayCutout.IsCutting(window))
         {
             return;
         }

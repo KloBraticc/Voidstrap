@@ -145,7 +145,7 @@ internal sealed partial class NativeSlide
     {
         if (PortableOverlay.Active)
         {
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && !LinuxOverlayCutout.TryClip(_window, null))
                 Voidstrap.Platform.Linux.LinuxWindowInterop.TryClearShape(PortableOverlay.Handle(_window));
             if (_clippedContent != null)
                 _clippedContent.Clip = _originalClip;
@@ -212,10 +212,11 @@ internal sealed partial class NativeSlide
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
                 Voidstrap.Platform.Linux.LinuxWindowInterop.TryMoveResize(_handle, left, top, _width, _height);
-                Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetBoundingRectangles(
-                    _handle,
-                    new[] { (x0, y0, Math.Max(0, x1 - x0), Math.Max(0, y1 - y0)) }
-                );
+                if (!LinuxOverlayCutout.TryClip(_window, new Int32Rect(x0, y0, Math.Max(0, x1 - x0), Math.Max(0, y1 - y0))))
+                    Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetBoundingRectangles(
+                        _handle,
+                        new[] { (x0, y0, Math.Max(0, x1 - x0), Math.Max(0, y1 - y0)) }
+                    );
             }
             else
             {

@@ -2859,7 +2859,7 @@ public partial class SessionDock : Window
         if (_closed || !Voidstrap.Utility.Platform.UsesLinuxHost || !IsVisible)
             return;
         nint handle = PortableOverlay.Handle(this);
-        if (handle != 0)
+        if (handle != 0 && !LinuxOverlayCutout.TryClip(this, null))
             Voidstrap.Platform.Linux.LinuxWindowInterop.TryClearShape(handle);
     }
 }

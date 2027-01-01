@@ -78,6 +78,7 @@ internal sealed class PortableMenuWindow : Window
 
         MaxHeight = content.MaxHeight = Math.Max(1, maxHeight);
         Content = content;
+        LinuxOverlayCutout.Attach(this);
     }
 
 #if CROSSPLAT

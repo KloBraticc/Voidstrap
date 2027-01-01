@@ -78,7 +78,10 @@ internal static class PortableDropdowns
         if (host is null)
             return;
         NativePopups.Add(box, host);
-        if (OperatingSystem.IsMacOS() && box.Template?.FindName("Popup", box) is Popup popup)
+        if (box.Template?.FindName("Popup", box) is not Popup popup)
+            return;
+        LinuxOverlayCutout.Attach(popup, host);
+        if (OperatingSystem.IsMacOS())
         {
             popup.Opened -= OnNativePopupOpened;
             popup.Opened += OnNativePopupOpened;
