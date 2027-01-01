@@ -4,6 +4,7 @@
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:converters="clr-namespace:Voidstrap.UI.Converters"
         xmlns:util="clr-namespace:Voidstrap.Utility"
+        xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls"
         Title="{resources:Loc Ui_Session_Servers}" Width="920" Height="680" MinWidth="560" MinHeight="380"
         WindowStyle="None" AllowsTransparency="False" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True"
@@ -184,7 +185,7 @@
       <!-- Rows of cards, only the rows on screen are built so long lists stay fast -->
       <ListView x:Name="ServerList" BorderThickness="0" Background="Transparent" Focusable="False"
                 ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.ScrollUnit="Pixel"
-                VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.CacheLength="0" ScrollViewer.VerticalScrollBarVisibility="Auto"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" SizeChanged="ServerList_SizeChanged">
         <ListView.ItemContainerStyle>
           <Style TargetType="ListViewItem">
@@ -204,25 +205,15 @@
         </ListView.ItemContainerStyle>
         <ListView.ItemTemplate>
           <DataTemplate>
-            <ItemsControl ItemsSource="{Binding Cards}" Focusable="False">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <UniformGrid Rows="1" Columns="{Binding Columns}" />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
+            <controls:ReusingGrid Items="{Binding Cards}" Columns="{Binding Columns}">
+              <controls:ReusingGrid.ItemTemplate>
                 <DataTemplate>
                   <Border Margin="0,0,10,10" Padding="12" CornerRadius="8" Loaded="Card_Loaded" DataContextChanged="Card_DataContextChanged"
                           Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                           BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel>
-                      <ItemsControl ItemsSource="{Binding Avatars}" HorizontalAlignment="Center" Focusable="False" Margin="0,2,0,6">
-                        <ItemsControl.ItemsPanel>
-                          <ItemsPanelTemplate>
-                            <UniformGrid Columns="3" />
-                          </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
+                      <controls:ReusingGrid Items="{Binding Avatars}" Columns="3" HorizontalAlignment="Center" Margin="0,2,0,6">
+                        <controls:ReusingGrid.ItemTemplate>
                           <DataTemplate>
                             <Grid Width="56" Height="56" Margin="6,4">
                               <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
@@ -235,11 +226,11 @@
                                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                             </Grid>
                           </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                      </ItemsControl>
+                        </controls:ReusingGrid.ItemTemplate>
+                      </controls:ReusingGrid>
                       <TextBlock Text="{Binding Title}" FontSize="16" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                      <ItemsControl ItemsSource="{Binding Lines}" Focusable="False" Margin="0,6,0,0">
-                        <ItemsControl.ItemTemplate>
+                      <controls:ReusingGrid Items="{Binding Lines}" Margin="0,6,0,0">
+                        <controls:ReusingGrid.ItemTemplate>
                           <DataTemplate>
                             <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                               <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="26" VerticalAlignment="Center"
@@ -248,21 +239,21 @@
                                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                             </StackPanel>
                           </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                      </ItemsControl>
+                        </controls:ReusingGrid.ItemTemplate>
+                      </controls:ReusingGrid>
                       <ProgressBar Margin="0,10,0,0" Height="4" Minimum="0" Maximum="1" Value="{Binding Fill, Mode=OneWay}" />
                       <ui:Button Margin="0,10,0,0" HorizontalAlignment="Stretch" Appearance="Secondary" Focusable="False"
                                  Content="{Binding JoinText}" IsEnabled="{Binding CanJoin}" Click="JoinButton_Click" />
                     </StackPanel>
                   </Border>
                 </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
+              </controls:ReusingGrid.ItemTemplate>
+            </controls:ReusingGrid>
           </DataTemplate>
         </ListView.ItemTemplate>
       </ListView>
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
-        <ProgressBar x:Name="LoadingBar" Width="180" Height="4" IsIndeterminate="True" Visibility="Collapsed" />
+        <ProgressBar x:Name="LoadingBar" Width="180" Height="4" IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}, Mode=OneWay}" Visibility="Collapsed" />
         <TextBlock x:Name="StatusText" Margin="0,10,0,0" MaxWidth="380" TextAlignment="Center" TextWrapping="Wrap" FontSize="14"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
       </StackPanel>
