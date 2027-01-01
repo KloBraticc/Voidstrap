@@ -1804,22 +1804,18 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     internal async Task OpenSpotifyAsync()
     {
-        if (SpotifyOverlay.Visibility != Visibility.Visible)
-        {
-            SpotifyPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
-            SpotifyPanelSlide.X = SpotifyPanel.Width;
-            SpotifyOverlay.BeginAnimation(OpacityProperty, null);
-            SpotifyOverlay.Opacity = 0;
-        }
-        SpotifyOverlay.Visibility = Visibility.Visible;
-        SpotifyOverlay.IsHitTestVisible = true;
-        AnimateSpotifyPanel(true);
+        if (_isClosed)
+            return;
+        _spotifyMotion ??= new SidePanelMotion(SpotifyOverlay, SpotifyScrim, SpotifyPanel, SpotifyPanelSlide, null, SpotifyPlayer.Hide);
+        Task<bool> opened = _spotifyMotion.Open();
         SpotifyPlayer.StateChanged -= SpotifyPlayer_StateChanged;
         SpotifyPlayer.StateChanged += SpotifyPlayer_StateChanged;
         SpotifyPlayer.MiniPlayerToggled -= SpotifyPlayer_MiniPlayerToggled;
         SpotifyPlayer.MiniPlayerToggled += SpotifyPlayer_MiniPlayerToggled;
-        await SpotifyPlayer.ShowAsync();
+        await SpotifyPlayer.ShowAsync(opened);
     }
+
+    private SidePanelMotion? _spotifyMotion;
 
     private readonly System.Windows.Threading.DispatcherTimer _spotifyDesktopTimer = new() { Interval = TimeSpan.FromSeconds(2) };
 
@@ -1946,28 +1942,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             await SpotifyPlayer.TogglePlaybackAsync();
     }
 
-    private void SpotifyFade_Completed(object? sender, EventArgs e)
-    {
-        if (!SpotifyOverlay.IsHitTestVisible)
-            SpotifyOverlay.Visibility = Visibility.Hidden;
-    }
+    private void SpotifyClose_Click(object sender, RoutedEventArgs e) => _spotifyMotion?.Close();
 
-    private void SpotifyClose_Click(object sender, RoutedEventArgs e) => AnimateSpotifyPanel(false);
-
-    private void SpotifyScrim_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => AnimateSpotifyPanel(false);
-
-    private void AnimateSpotifyPanel(bool open)
-    {
-        TimeSpan duration = TimeSpan.FromMilliseconds(open ? 260 : 200);
-        CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
-        SpotifyOverlay.IsHitTestVisible = open;
-        SpotifyPanelSlide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(open ? 0 : SpotifyPanel.Width, duration) { EasingFunction = ease });
-        DoubleAnimation fade = new(open ? 1 : 0, duration) { EasingFunction = ease };
-        fade.Completed += SpotifyFade_Completed;
-        SpotifyOverlay.BeginAnimation(OpacityProperty, fade);
-        if (!open)
-            SpotifyPlayer.Hide();
-    }
+    private void SpotifyScrim_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => _spotifyMotion?.Close();
 
     private void ExtensionsTitleButton_Click(object sender, RoutedEventArgs e)
     {
@@ -3957,9 +3934,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             e.Handled = true;
             return;
         }
-        if (e.Key == Key.Escape && SpotifyOverlay.IsHitTestVisible && SpotifyOverlay.Visibility == Visibility.Visible)
+        if (e.Key == Key.Escape && _spotifyMotion is { IsOpen: true })
         {
-            AnimateSpotifyPanel(false);
+            _spotifyMotion.Close();
             e.Handled = true;
             return;
         }
@@ -5806,6 +5783,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (_isClosed)
             return;
         _isClosed = true;
+        _spotifyMotion?.Stop();
+        _launchTargetMotion?.Stop();
         InstallLaunchButton.DropDownClick -= LaunchTargetButton_Click;
         StopLaunchTargetWarmupTimer();
         _openViewSource?.RemoveHook(OpenViewHook);
@@ -6391,7 +6370,17 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool ModalIsSidebar => ReferenceEquals(_modalPanel, LaunchTargetPanel);
 
-    private double SidebarOffset => Math.Max(LaunchTargetPanel.ActualWidth, LaunchTargetPanel.Width);
+    private SidePanelMotion? _launchTargetMotion;
+
+    private SidePanelMotion LaunchTargetMotion =>
+        _launchTargetMotion ??= new SidePanelMotion(
+            LaunchTargetOverlay,
+            LaunchTargetScrim,
+            LaunchTargetPanel,
+            LaunchTargetPanelSlide,
+            () => FinishLaunchTargetOpen(_launchTargetOverlayGeneration),
+            () => FinishLaunchTargetClose(_launchTargetOverlayGeneration)
+        );
 
     private void OpenModalOverlay(Border panel, ScaleTransform scale)
     {
@@ -6420,22 +6409,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 Opacity = 0.37,
                 Color = Colors.Black,
             };
+        if (ModalIsSidebar)
+        {
+            StopLaunchTargetSettleTimer();
+            HideModalSnapshot();
+            SetModalScale(scale, 1.0);
+            _ = LaunchTargetMotion.Open();
+            return;
+        }
+        LaunchTargetMotion.Rest();
         if (fresh)
         {
             LaunchTargetOverlay.BeginAnimation(OpacityProperty, null);
             LaunchTargetOverlay.Opacity = 0;
-            if (ModalIsSidebar)
-            {
-                SetModalScale(scale, 1.0);
-                LaunchTargetPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
-                LaunchTargetPanelSlide.X = SidebarOffset;
-                LaunchTargetScrim.BeginAnimation(OpacityProperty, null);
-                LaunchTargetScrim.Opacity = 0;
-            }
-            else
-            {
-                SetModalScale(scale, ModalScaleOffset);
-            }
+            SetModalScale(scale, ModalScaleOffset);
         }
         if (!Voidstrap.Utility.Platform.UsesPortableUi)
             panel.CacheMode = new BitmapCache { SnapsToDevicePixels = true };
@@ -6454,15 +6441,17 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (ModalOpen || _modalPanel == null)
             return;
         int generation = ++_launchTargetOverlayGeneration;
+        if (ModalIsSidebar)
+        {
+            LaunchTargetMotion.Close();
+            return;
+        }
         LaunchTargetOverlay.IsHitTestVisible = false;
         if (Voidstrap.Utility.Platform.IsWindows)
             _modalPanel.CacheMode = new BitmapCache { SnapsToDevicePixels = true };
         if (_modalSnapshotPanel == null && _modalScale != null)
             ShowModalSnapshot(_modalPanel, _modalScale);
-        if (ModalIsSidebar)
-            AnimateLaunchTargetOverlay(0.0, 1.0, ModalOpenFadeDuration, generation, true);
-        else
-            AnimateLaunchTargetOverlay(0.0, ModalScaleOffset, ModalCloseFadeDuration, generation, true);
+        AnimateLaunchTargetOverlay(0.0, ModalScaleOffset, ModalCloseFadeDuration, generation, true);
     }
 
     private bool _launchTargetsWarmed;
@@ -6573,18 +6562,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 FinishLaunchTargetOpen(generation);
         }
         done.Completed += Completed;
-        if (ModalIsSidebar)
-        {
-            LaunchTargetOverlay.BeginAnimation(OpacityProperty, null);
-            LaunchTargetOverlay.Opacity = 1;
-            LaunchTargetScrim.BeginAnimation(OpacityProperty, fade, HandoffBehavior.SnapshotAndReplace);
-            DoubleAnimation slide = CreateLaunchTargetAnimation(finishClose ? SidebarOffset : 0.0, fadeDuration, ModalScaleEase);
-            LaunchTargetPanelSlide.BeginAnimation(TranslateTransform.XProperty, slide, HandoffBehavior.SnapshotAndReplace);
-        }
-        else
-        {
-            LaunchTargetOverlay.BeginAnimation(OpacityProperty, fade, HandoffBehavior.SnapshotAndReplace);
-        }
+        LaunchTargetOverlay.BeginAnimation(OpacityProperty, fade, HandoffBehavior.SnapshotAndReplace);
         ScaleTransform target = _modalScale ?? LaunchTargetPanelScale;
         target.BeginAnimation(ScaleTransform.ScaleXProperty, scale, HandoffBehavior.SnapshotAndReplace);
         target.BeginAnimation(ScaleTransform.ScaleYProperty, scale, HandoffBehavior.SnapshotAndReplace);
@@ -6604,9 +6582,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         try
         {
             double startScale = scale.ScaleX;
-            double startSlide = LaunchTargetPanelSlide.X;
-            LaunchTargetPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
-            LaunchTargetPanelSlide.X = 0;
             SetModalScale(scale, 1.0);
             LaunchTargetOverlay.UpdateLayout();
             double width = panel.ActualWidth;
@@ -6614,7 +6589,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             if (width <= 0 || height <= 0)
             {
                 SetModalScale(scale, startScale);
-                LaunchTargetPanelSlide.X = startSlide;
                 return;
             }
             double pad = ModalSnapshotPadding;
@@ -6642,7 +6616,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             bitmap.Render(drawing);
             bitmap.Freeze();
             SetModalScale(scale, startScale);
-            LaunchTargetPanelSlide.X = startSlide;
             if (_modalSnapshot == null)
             {
                 _modalSnapshot = new Image
@@ -6735,10 +6708,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             ReleaseModalContent(_modalPanel);
         if (_modalScale != null)
             SetModalScale(_modalScale, 1.0);
-        LaunchTargetPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
-        LaunchTargetPanelSlide.X = 0;
-        LaunchTargetScrim.BeginAnimation(OpacityProperty, null);
-        LaunchTargetScrim.Opacity = 1;
+        LaunchTargetMotion.Rest();
         LaunchTargetOverlay.BeginAnimation(OpacityProperty, null);
         LaunchTargetOverlay.Opacity = 0;
         _modalPanel = null;

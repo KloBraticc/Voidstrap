@@ -175,8 +175,7 @@ public partial class MainWindow
         {
             PopulateLaunchTargets();
             SetModalScale(LaunchTargetPanelScale, 1.0);
-            LaunchTargetPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
-            LaunchTargetPanelSlide.X = 0;
+            LaunchTargetMotion.Rest();
             LaunchTargetPanel.IsHitTestVisible = false;
             KeyboardNavigation.SetTabNavigation(LaunchTargetPanel, KeyboardNavigationMode.None);
             LaunchTargetPanel.Visibility = Visibility.Visible;

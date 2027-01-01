@@ -158,9 +158,11 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
-    public Task ShowAsync() => PortableOverlay.RunAsync(this, ShowCoreAsync);
+    public Task ShowAsync() => ShowAsync(Task.FromResult(true));
 
-    private async Task ShowCoreAsync()
+    public Task ShowAsync(Task<bool> opened) => PortableOverlay.RunAsync(this, () => ShowCoreAsync(opened));
+
+    private async Task ShowCoreAsync(Task<bool> opened)
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
             return;
@@ -181,7 +183,8 @@ public partial class SpotifyLibraryView : UserControl
             _timer.Tick -= Timer_Tick;
             _timer.Tick += Timer_Tick;
             _timer.Start();
-            await RefreshDesktopStateAsync();
+            if (await opened)
+                await RefreshDesktopStateAsync();
             return;
         }
         if (!_shown)
@@ -193,9 +196,13 @@ public partial class SpotifyLibraryView : UserControl
         if (_library.Count == 0 && App.Settings.Prop.SpotifySignedIn)
         {
             List<SpotifyItem> cached = await Task.Run(SpotifyEngine.ReadCachedLibrary);
+            if (!await opened)
+                return;
             if (_library.Count == 0)
                 SetLibrary(cached);
         }
+        if (!await opened)
+            return;
         _timer.Tick -= Timer_Tick;
         _timer.Tick += Timer_Tick;
         _timer.Start();
