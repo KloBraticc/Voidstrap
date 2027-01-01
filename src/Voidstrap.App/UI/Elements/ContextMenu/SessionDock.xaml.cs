@@ -34,6 +34,10 @@ public partial class SessionDock : Window
     private const int GwlExStyle = -20;
     private const nint WsExToolWindow = 0x80;
     private const nint WsExNoActivate = 0x08000000;
+    private const int WmWindowPosChanging = 0x0046;
+    private const uint SwpNoZOrder = 0x0004;
+    private const uint GwHwndNext = 2;
+    private HwndSource? _surface;
     private const double DimmerFadeMs = 190;
     private const string SpeedName = "Session dock";
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(30);
@@ -551,6 +555,7 @@ public partial class SessionDock : Window
             return;
         _tookPointer = true;
         PortableOverlay.Focus(this);
+        RaiseAboveDimmer();
         _dimmer?.SetCatchesPointer(true);
         App.Logger.WriteLine(LOG_IDENT, "The game had the mouse locked, the dock took it so it can be clicked");
     }
@@ -558,7 +563,10 @@ public partial class SessionDock : Window
     internal static void ReturnFocusFromPanel()
     {
         if (ActiveInstance is { _tookPointer: true, IsOpen: true } dock)
+        {
             PortableOverlay.Focus(dock);
+            dock.RaiseAboveDimmer();
+        }
         else
             PortableOverlay.ReturnFocus();
     }
@@ -1505,7 +1513,8 @@ public partial class SessionDock : Window
 
     private void RaiseAboveDimmer(Window? active = null)
     {
-        RaiseDockWindow(this);
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            RaiseDockWindow(this);
         RaiseMusicPlayer();
         foreach (SessionPanelWindow panel in _panels.Values)
             if (!ReferenceEquals(panel, active))
@@ -1514,6 +1523,41 @@ public partial class SessionDock : Window
             RaiseDockWindow(_popout);
         RaiseDockWindow(active);
         RaiseDockWindow(_deckJoinDialog);
+        if (Voidstrap.Utility.Platform.IsWindows)
+            RaiseDockWindow(this);
+    }
+
+    private IntPtr KeepBelowPanels(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (message != WmWindowPosChanging || lParam == IntPtr.Zero)
+            return IntPtr.Zero;
+        WindowPosition position = Marshal.PtrToStructure<WindowPosition>(lParam);
+        if ((position.Flags & SwpNoZOrder) != 0)
+            return IntPtr.Zero;
+        IntPtr lowest = LowestPanel();
+        if (lowest == IntPtr.Zero)
+            return IntPtr.Zero;
+        position.InsertAfter = lowest;
+        Marshal.StructureToPtr(position, lParam, false);
+        return IntPtr.Zero;
+    }
+
+    private IntPtr LowestPanel()
+    {
+        HashSet<IntPtr> panels = _panels.Values
+            .Append<Window?>(_popout)
+            .Append(_musicWindow)
+            .Where(static window => window is { IsVisible: true, Topmost: true })
+            .Select(static window => new WindowInteropHelper(window!).Handle)
+            .Where(static handle => handle != IntPtr.Zero)
+            .ToHashSet();
+        IntPtr lowest = panels.FirstOrDefault();
+        for (IntPtr below = lowest; below != IntPtr.Zero; below = GetWindow(below, GwHwndNext))
+        {
+            if (panels.Contains(below))
+                lowest = below;
+        }
+        return lowest;
     }
 
     private static void RaiseDockWindow(Window? window)
@@ -2989,6 +3033,8 @@ public partial class SessionDock : Window
             _cardTimer.Tick -= OnCardFrame;
             _cardTimer = null;
         }
+        _surface?.RemoveHook(KeepBelowPanels);
+        _surface = null;
         PreviewKeyDown -= OnDockKey;
         PortableOverlay.Release(this);
         SourceInitialized -= OnSourceInitialized;
@@ -3042,6 +3088,21 @@ public partial class SessionDock : Window
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
 
+    [LibraryImport("user32.dll")]
+    private static partial IntPtr GetWindow(IntPtr hwnd, uint command);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WindowPosition
+    {
+        public IntPtr Hwnd;
+        public IntPtr InsertAfter;
+        public int X;
+        public int Y;
+        public int Width;
+        public int Height;
+        public uint Flags;
+    }
+
     [StructLayout(LayoutKind.Sequential)]
     private struct NativeRect
     {
@@ -3073,6 +3134,8 @@ public partial class SessionDock : Window
         _ = DwmSetWindowAttribute(handle, 3, ref disabled, sizeof(int));
         if (UsesGlassSurface)
             ApplyGlassSurface(handle);
+        _surface = HwndSource.FromHwnd(handle);
+        _surface?.AddHook(KeepBelowPanels);
     }
 
     private void OnDockLoaded(object sender, RoutedEventArgs e)

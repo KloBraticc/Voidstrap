@@ -73,7 +73,10 @@ public partial class SessionDock
     {
         IntPtr game = RobloxWindowTracker.Current.Hwnd;
         if (PortableOverlay.Active && game == IntPtr.Zero && _opened)
+        {
             PortableOverlay.Focus(this);
+            RaiseAboveDimmer();
+        }
         else if (PortableOverlay.Active)
             ReturnFocusFromPanel();
         else if (game != IntPtr.Zero)
