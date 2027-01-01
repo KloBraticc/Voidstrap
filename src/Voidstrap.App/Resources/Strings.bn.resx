@@ -5014,26 +5014,11 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>আপনার ইনস্টল অনুসন্ধান করুন</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ফোল্ডার ইনস্টল করুন</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>এর বিশদ বিবরণ দেখতে বাম দিকে একটি ইনস্টল বাছুন।</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>অ্যাডঅনস</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, এক্সটেনশনে খুলুন</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>রোজো, এক্সটেনশনে খুলুন</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap স্টুডিও প্লাগইন, এক্সটেনশনে খুলুন</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>ইনস্টল করার অবস্থান পরিবর্তন করুন</value>
@@ -6455,6 +6440,24 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail দিয়ে Linux-এ Roblox চালায়।</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>আবার ইনস্টল করুন</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>এক্সপেরিয়েন্স খেলার জন্য Roblox ক্লায়েন্ট</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>এক্সপেরিয়েন্স তৈরি ও সম্পাদনা করুন</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>কোনো সমস্যা পাওয়া যায়নি</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>সমস্যা পাওয়া গেছে: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>সম্পূর্ণ ফাইল পরীক্ষা চালু করতে একবার আবার ইনস্টল করুন</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

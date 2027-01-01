@@ -5167,26 +5167,11 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Pesquisar suas instalações</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Pasta de instalação</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Escolha uma instalação à esquerda para ver os detalhes.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Complementos</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, abrir em Extensões</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, abrir em Extensões</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Plugin do Studio do Voidstrap, abrir em Extensões</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Mudar local de instalação</value>
@@ -6761,6 +6746,24 @@ Erro: {0}</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Executa Roblox no Linux com o Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Reinstalar</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>O cliente do Roblox para jogar experiências</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Crie e edite experiências</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Nenhum problema encontrado</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Problemas encontrados: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Reinstale uma vez para ativar a verificação completa dos arquivos</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

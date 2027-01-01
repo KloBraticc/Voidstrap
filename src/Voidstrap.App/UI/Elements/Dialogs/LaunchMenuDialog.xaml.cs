@@ -10,6 +10,7 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.ViewModels.Installer;
+using Voidstrap.UI.ViewModels.Settings.Clients;
 using Wpf.Ui.Common;
 using WpfContextMenu = System.Windows.Controls.ContextMenu;
 
@@ -273,7 +274,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void LaunchTargetItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuItem { Tag: object target } chosen || _menuCloseTimer != null)
+        if (sender is not MenuItem { Tag: ManagedClient target } chosen || _menuCloseTimer != null)
             return;
         _viewModel.SelectTarget(target);
         if (chosen.Parent is ItemsControl menu)

@@ -5014,26 +5014,11 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Wa awọn fifi sori ẹrọ rẹ</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Fi sori ẹrọ folda</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Mu fifi sori ẹrọ ni apa osi lati wo awọn alaye rẹ.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Awọn afikun</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, ṣii ni Awọn amugbooro</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, ṣii ni Awọn amugbooro</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Ohun itanna Studio Voidstrap, ṣii ni Awọn amugbooro</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Yi ipo fifi sori ẹrọ pada</value>
@@ -6449,6 +6434,24 @@ Voidstrap ko le kọ si folda tabili.</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Ó ń ṣiṣẹ́ Roblox lórí Linux nípasẹ̀ Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Tún fi sórí ẹ̀rọ</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Ètò Roblox fún ṣíṣe àwọn ìrírí</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Ṣẹ̀dá kí o sì ṣàtúnṣe àwọn ìrírí</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>A kò rí ìṣòro kankan</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Àwọn ìṣòro tí a rí: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Tún fi sórí ẹ̀rọ lẹ́ẹ̀kan láti tan àyẹ̀wò fáìlì kíkún</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

@@ -5014,26 +5014,11 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Shakisha ibyo winjije</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Shyiramo ububiko</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Tora igikoresho ibumoso kugirango ubone ibisobanuro byacyo.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Inyongera</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, fungura muri Kwagura</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, fungura muri Kwagura</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Amacomeka ya Voidstrap, fungura muri Kwagura</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Hindura aho ushyira</value>
@@ -6455,6 +6440,24 @@ Ikosa: {0}</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Ikoresha Roblox kuri Linux ikoresheje Mocktail.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Ongera ushyiremo</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Porogaramu ya Roblox yo gukina imikino</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Kora kandi uhindure imikino</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Nta kibazo cyabonetse</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Ibibazo byabonetse: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Ongera ushyiremo rimwe kugira ngo ufungure igenzura ryuzuye rya dosiye</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

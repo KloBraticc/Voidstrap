@@ -17,6 +17,7 @@ using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.Elements.Settings.Pages;
 using Voidstrap.UI.ViewModels.Settings;
+using Voidstrap.UI.ViewModels.Settings.Clients;
 using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Controls.Interfaces;
@@ -952,8 +953,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         if (content is not LibraryPage)
             SetGameBackdrop(null);
-        if (content is not DownloadsPage)
-            SetClientBackdrop(null);
         bool hasOwnSidebar = content is LibraryPage or PrivateServersPage or AccountsPage;
         bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or RecordingsPage or ExtensionPage or FriendsPage or AvatarPage or UserProfilePage or ThemeEditorPage or EffectsPage;
         SetRootNavigationShown(!hasOwnSidebar && !hidesSidebar);
@@ -1071,7 +1070,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         TopNavHome.Tag = content is HomePage ? "Active" : null;
         TopNavLibrary.Tag = content is LibraryPage ? "Active" : null;
         TopNavServers.Tag = content is PrivateServersPage ? "Active" : null;
-        TopNavManager.Tag = content is DownloadsPage ? "Active" : null;
         TopNavNews.Tag = content is NewsPage ? "Active" : null;
         TopNavRecordings.Tag = content is RecordingsPage ? "Active" : null;
         TopNavVoidstrapMods.Tag = content is VoidstrapModsPage ? "Active" : null;
@@ -2188,14 +2186,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         CloseOverlayPopups();
         Navigate(typeof(ChannelPage));
     }
-
-    private void TopNavManager_Click(object sender, RoutedEventArgs e)
-    {
-        PagesMenuPopup.IsOpen = false;
-        ShowPage(ref _managerPage);
-    }
-
-    private DownloadsPage? _managerPage;
 
     private NewsPage? _newsPage;
 
@@ -6233,28 +6223,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
         DownloadsViewModel downloads = DownloadsViewModel.Shared;
 
-        List<object> entries = !Voidstrap.Utility.Platform.IsWindows
-            ? [.. downloads.Items]
-            : [.. downloads.Items, .. (downloads.Vr != null ? new object[] { downloads.Vr } : [])];
-        if (LaunchTargetList.ItemsSource is not IList<object> shown || !shown.SequenceEqual(entries))
-            LaunchTargetList.ItemsSource = entries;
-        object? current = null;
+        LaunchTargetList.ItemsSource = downloads.Clients;
+        ManagedClient? current = null;
         if (base.DataContext is MainWindowViewModel vm)
         {
             string code = vm.SelectedLaunchClient;
-            if (downloads.Vr != null && string.Equals(code, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
-                current = downloads.Vr;
+            if (string.Equals(code, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
+                current = downloads.SteamVr;
             Voidstrap.Enums.LaunchMode mode =
                 vm.SelectedLaunchModeIndex == 1 ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player;
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                bool mocktail = Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(mode);
-                bool rosemary = Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(mode);
-                current ??= downloads.Items.FirstOrDefault(download =>
-                    download.LaunchMode == mode && !download.IsComingSoon && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
-                );
-            }
-            current ??= downloads.Items.FirstOrDefault(download => download.LaunchMode == mode && !download.IsComingSoon);
+            current ??= downloads.FindLinuxRuntime(mode) ?? downloads.Clients.FirstOrDefault(client => client.LaunchMode == mode);
         }
         if (!ReferenceEquals(LaunchTargetList.SelectedItem, current))
             LaunchTargetList.SelectedItem = current;
@@ -6264,46 +6242,32 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         if (!_launchTargetOverlayOpen || _isClosed)
             return;
-        DownloadsViewModel downloads = DownloadsViewModel.Shared;
-        foreach (DownloadsViewModel.DownloadItem download in downloads.Items)
-            download.RefreshInstallState();
-        downloads.Vr?.RefreshInstallState();
+        DownloadsViewModel.Shared.Refresh();
         PopulateLaunchTargets();
     }
 
-    private void LaunchTargetList_ItemChosen(object? sender, object item)
+    private void LaunchTargetList_ItemChosen(object? sender, ManagedClient item)
     {
-        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
-            return;
         ApplyLaunchTarget(item);
         CloseLaunchTargetOverlay();
     }
 
-    private void LaunchTargetList_ItemPlayed(object? sender, object item)
+    private void LaunchTargetList_ItemPlayed(object? sender, ManagedClient item)
     {
-        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
-            return;
         ApplyLaunchTarget(item);
         CloseLaunchTargetOverlay();
         if (base.DataContext is MainWindowViewModel viewModel && viewModel.SaveAndLaunchSettingsCommand.CanExecute(null))
             viewModel.SaveAndLaunchSettingsCommand.Execute(null);
     }
 
-    private void LaunchTargetList_ItemScrolled(object? sender, object item)
-    {
-        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
-            return;
-        ApplyLaunchTarget(item);
-    }
+    private void LaunchTargetList_ItemScrolled(object? sender, ManagedClient item) => ApplyLaunchTarget(item);
 
-    private DownloadsViewModel.DownloadItem? _launchTargetInstallItem;
+    private ManagedClient? _launchTargetInstallItem;
     private bool _closeAfterLaunchTargetInstall;
 
-    private async void LaunchTargetList_InstallRequested(object? sender, DownloadsViewModel.DownloadItem item)
+    private async void LaunchTargetList_InstallRequested(object? sender, ManagedClient item)
     {
-        if (item.IsComingSoon || _isClosed || _launchTargetInstallItem != null || item.IsBusy
-            || item.InstallCommand is not CommunityToolkit.Mvvm.Input.IAsyncRelayCommand command
-            || !command.CanExecute(null))
+        if (_isClosed || _launchTargetInstallItem != null || item.IsBusy || !item.PrimaryCommand.CanExecute(null))
             return;
 
         _launchTargetInstallItem = item;
@@ -6311,7 +6275,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             if (args.PropertyName == nameof(item.Progress) && item.Progress > 0)
                 LaunchTargetInstallCard.Update(item.Title, item.Progress / 100);
-            else if (args.PropertyName == nameof(item.IsBusy) && !item.IsBusy)
+            else if (string.IsNullOrEmpty(args.PropertyName) && !item.IsBusy)
                 LaunchTargetInstallCard.Hide();
         }
 
@@ -6319,7 +6283,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         LaunchTargetInstallCard.Show(item.Title, () => item.CancelCommand.Execute(null), install: true);
         try
         {
-            await command.ExecuteAsync(null);
+            await item.PrimaryCommand.ExecuteAsync(null);
         }
         finally
         {
@@ -6338,7 +6302,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    private void LaunchTargetList_ItemManagementCompleted(object? sender, object item)
+    private void LaunchTargetList_ItemManagementCompleted(object? sender, ManagedClient item)
     {
         if (_isClosed)
             return;
@@ -6346,29 +6310,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         UpdateButtonContent();
     }
 
-    private void ApplyLaunchTarget(object item)
+    private void ApplyLaunchTarget(ManagedClient item)
     {
-        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
+        if (!item.CanLaunch)
             return;
         if (base.DataContext is MainWindowViewModel mainWindowViewModel)
         {
-            switch (item)
-            {
-                case DownloadsViewModel.VrItem:
-                    mainWindowViewModel.SelectedLaunchClient = App.SteamVrLaunchClientCode;
-                    mainWindowViewModel.SelectedLaunchModeIndex = 0;
-                    break;
-                case DownloadsViewModel.DownloadItem download:
-                    mainWindowViewModel.SelectedLaunchClient = "";
-                    if (Voidstrap.Utility.Platform.UsesLinuxHost)
-                    {
-                        Voidstrap.Utility.LinuxRuntimeChoice.Select(download.LaunchMode, download.RuntimeKey);
-                    }
-                    mainWindowViewModel.SelectedLaunchModeIndex = download.LaunchMode == Voidstrap.Enums.LaunchMode.Studio ? 1 : 0;
-                    break;
-                default:
-                    return;
-            }
+            mainWindowViewModel.SelectedLaunchClient = item is SteamVrClient ? App.SteamVrLaunchClientCode : "";
+            if (item is LinuxRuntimeClient runtime)
+                Voidstrap.Utility.LinuxRuntimeChoice.Select(runtime.LaunchMode, runtime.RuntimeKey);
+            mainWindowViewModel.SelectedLaunchModeIndex = item.LaunchMode == Voidstrap.Enums.LaunchMode.Studio ? 1 : 0;
         }
         UpdateButtonContent();
     }
@@ -6518,7 +6469,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private async void LaunchTargetWarmupTimer_Tick(object? sender, EventArgs e)
     {
         StopLaunchTargetWarmupTimer();
-        await DownloadsViewModel.Shared.LoadPicturesAsync(posters: false);
+        await DownloadsViewModel.Shared.WarmIconsAsync();
         WarmLaunchTargets();
     }
 
@@ -6855,7 +6806,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void RiShadeReleaseOpen_Click(object sender, RoutedEventArgs e)
     {
         CloseSimpleModal();
-        ExtensionPage.RequestedExtension = "rishade";
+        OpenExtension("rishade");
+    }
+
+    internal void OpenExtension(string id)
+    {
+        ExtensionPage.RequestedExtension = id;
         Navigate(typeof(ExtensionPage));
     }
 

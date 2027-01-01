@@ -5173,26 +5173,11 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Hae asennuksistasi</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Asennuskansio</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Valitse asennus vasemmalta nähdäksesi sen tiedot.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Lisäosat</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, avaa laajennuksissa</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo, avaa laajennuksissa</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrapin Studio-liitännäinen, avaa laajennuksissa</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Vaihda asennuspaikkaa</value>
@@ -6761,6 +6746,24 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Suorittaa Robloxia Linuxissa Mocktailin kautta.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Asenna uudelleen</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Roblox-ohjelma kokemusten pelaamiseen</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Luo ja muokkaa kokemuksia</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Ongelmia ei löytynyt</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Löydetyt ongelmat: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Asenna kerran uudelleen, niin tiedostojen täysi tarkistus tulee käyttöön</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

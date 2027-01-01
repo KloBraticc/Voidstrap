@@ -278,6 +278,53 @@ internal static class Filesystem
         Directory.Delete(directoryPath, true);
     }
 
+    internal static void MoveDirectory(string source, string destination)
+    {
+        const string LOG_IDENT = "Filesystem::MoveDirectory";
+
+        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+        bool merging = Directory.Exists(destination);
+        if (!merging)
+        {
+            try
+            {
+                Directory.Move(source, destination);
+                return;
+            }
+            catch (IOException ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Copying " + source + " because it could not be moved directly: " + ex.Message);
+            }
+        }
+        try
+        {
+            CopyDirectory(source, destination);
+        }
+        catch
+        {
+            if (!merging)
+                DeleteDirectoryRobust(destination);
+            throw;
+        }
+        try
+        {
+            DeleteDirectoryRobust(source);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The old copy in " + source + " could not be removed fully: " + ex.Message);
+        }
+    }
+
+    private static void CopyDirectory(string source, string destination)
+    {
+        Directory.CreateDirectory(destination);
+        foreach (string file in Directory.GetFiles(source))
+            File.Copy(file, Path.Combine(destination, Path.GetFileName(file)), true);
+        foreach (string folder in Directory.GetDirectories(source))
+            CopyDirectory(folder, Path.Combine(destination, Path.GetFileName(folder)));
+    }
+
     private static bool TryDeleteFile(string file)
     {
         for (int attempt = 0; attempt < 3; attempt++)

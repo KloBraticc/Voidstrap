@@ -618,6 +618,7 @@ public partial class Bootstrapper
 
         if (UseVng && !Frontend.ConfirmVng())
         {
+            LaunchRefused = true;
             Dialog?.CloseBootstrapper();
             return;
         }

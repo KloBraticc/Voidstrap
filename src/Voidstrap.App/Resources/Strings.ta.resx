@@ -5014,26 +5014,11 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>உங்கள் நிறுவல்களைத் தேடுங்கள்</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>கோப்புறையை நிறுவவும்</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>அதன் விவரங்களைக் காண இடதுபுறத்தில் நிறுவலைத் தேர்ந்தெடுக்கவும்.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>துணை நிரல்கள்</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, நீட்டிப்புகளில் திறக்கவும்</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>ரோஜோ, நீட்டிப்புகளில் திறக்கவும்</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio செருகுநிரல், நீட்டிப்புகளில் திறக்கவும்</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>நிறுவல் இடத்தை மாற்றவும்</value>
@@ -6455,6 +6440,24 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail மூலம் Linux இல் Roblox ஐ இயக்குகிறது.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>மீண்டும் நிறுவு</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>அனுபவங்களை விளையாடுவதற்கான Roblox கிளையண்ட்</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>அனுபவங்களை உருவாக்கித் திருத்துங்கள்</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>சிக்கல்கள் எதுவும் இல்லை</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>கண்டறியப்பட்ட சிக்கல்கள்: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>முழு கோப்புச் சரிபார்ப்பை இயக்க ஒருமுறை மீண்டும் நிறுவுங்கள்</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

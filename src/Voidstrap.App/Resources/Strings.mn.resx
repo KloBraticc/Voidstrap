@@ -5014,26 +5014,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>Суулгацуудаа хайх</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Фолдер суулгах</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>Дэлгэрэнгүйг харахын тулд зүүн талд байгаа суулгацыг сонго.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Нэмэлтүүд</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, Өргөтгөлүүд дотор нээгдэнэ</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Рожо, Өргөтгөл дээр нээнэ үү</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap Studio залгаас Өргөтгөлүүд дээр нээгдэнэ</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Суулгах байршлыг өөрчлөх</value>
@@ -6455,6 +6440,24 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail-ээр дамжуулан Linux дээр Roblox ажиллуулна.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>Дахин суулгах</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>Туршлагуудыг тоглох Roblox програм</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>Туршлага үүсгэж засварлаарай</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>Асуудал олдсонгүй</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>Олдсон асуудал: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>Файлын бүрэн шалгалтыг асаахын тулд нэг удаа дахин суулгана уу</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

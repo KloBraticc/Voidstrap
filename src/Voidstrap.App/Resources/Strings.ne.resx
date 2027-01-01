@@ -5014,26 +5014,11 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>आफ्नो स्थापनाहरू खोज्नुहोस्</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>फोल्डर स्थापना गर्नुहोस्</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>यसको विवरणहरू हेर्न बाँयामा स्थापना गर्नुहोस्।</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade, विस्तारमा खोल्नुहोस्</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>रोजो, एक्स्टेन्सनमा खोल्नुहोस्</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Voidstrap स्टुडियो प्लगइन, विस्तारहरूमा खोल्नुहोस्</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>स्थापना स्थान परिवर्तन गर्नुहोस्</value>
@@ -6455,6 +6440,24 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Mocktail मार्फत Linux मा Roblox चलाउँछ।</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>फेरि स्थापना गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>एक्सपिरियन्स खेल्नका लागि Roblox क्लाइन्ट</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>एक्सपिरियन्स सिर्जना र सम्पादन गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>कुनै समस्या भेटिएन</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>भेटिएका समस्याहरू: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>पूर्ण फाइल जाँच सुरु गर्न एक पटक फेरि स्थापना गर्नुहोस्</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>

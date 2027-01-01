@@ -5215,26 +5215,11 @@
   <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
     <value>Coming soon in v2.1</value>
   </data>
-  <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
-    <value>جستجو در نصب‌های شما</value>
-  </data>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>پوشه نصب</value>
   </data>
-  <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
-    <value>برای دیدن جزئیات، یک نصب را از سمت چپ انتخاب کنید.</value>
-  </data>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>افزودنی‌ها</value>
-  </data>
-  <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
-    <value>RiShade، باز کردن در افزونه‌ها</value>
-  </data>
-  <data name="Ui.Pages.RojoOpenInExtensions" xml:space="preserve">
-    <value>Rojo، باز کردن در افزونه‌ها</value>
-  </data>
-  <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>افزونه Studio از Voidstrap، باز کردن در افزونه‌ها</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>تغییر محل نصب</value>
@@ -6761,6 +6746,24 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>Roblox را در Linux با Mocktail اجرا می‌کند.</value>
+  </data>
+  <data name="Ui.Downloads.Reinstall" xml:space="preserve">
+    <value>نصب دوباره</value>
+  </data>
+  <data name="Ui.Downloads.PlayerSubtitle" xml:space="preserve">
+    <value>برنامه Roblox برای بازی کردن تجربه‌ها</value>
+  </data>
+  <data name="Ui.Downloads.StudioSubtitle" xml:space="preserve">
+    <value>تجربه‌ها را بسازید و ویرایش کنید</value>
+  </data>
+  <data name="Ui.Downloads.VerifyPassed" xml:space="preserve">
+    <value>مشکلی پیدا نشد</value>
+  </data>
+  <data name="Ui.Downloads.VerifyProblems" xml:space="preserve">
+    <value>مشکلات پیدا شده: {0}</value>
+  </data>
+  <data name="Ui.Downloads.VerifyNeedsReinstall" xml:space="preserve">
+    <value>برای فعال شدن بررسی کامل فایل‌ها یک بار دوباره نصب کنید</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
