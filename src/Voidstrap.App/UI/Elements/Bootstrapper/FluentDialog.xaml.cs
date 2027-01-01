@@ -164,10 +164,10 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
     {
         InitializeComponent();
         if (Voidstrap.Utility.Platform.IsWindows)
-            Surface.MouseLeftButtonDown += OnSurfaceMouseLeftButtonDown;
+            DragBar.MouseLeftButtonDown += OnDragBarMouseLeftButtonDown;
         else
             Surface.Children.Insert(
-                Surface.Children.IndexOf(GlassTint) + 1,
+                Surface.Children.IndexOf(DragBar) + 1,
                 new Wpf.Ui.Controls.TitleBar
                 {
                     VerticalAlignment = VerticalAlignment.Top,
@@ -233,7 +233,7 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
         Voidstrap.UI.WindowSystemMenu.Disable(this);
     }
 
-    private void OnSurfaceMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    private void OnDragBarMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.ButtonState == MouseButtonState.Pressed)
             DragMove();
@@ -302,7 +302,7 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
         BackgroundEvents.BackgroundChanged -= OnBackgroundEventsChanged;
         base.Closed -= OnFluentDialogClosed;
         DetailText.IsVisibleChanged -= OnDetailVisibleChanged;
-        Surface.MouseLeftButtonDown -= OnSurfaceMouseLeftButtonDown;
+        DragBar.MouseLeftButtonDown -= OnDragBarMouseLeftButtonDown;
         base.LocationChanged -= OnLocationChanged;
         base.SizeChanged -= OnSizeChanged;
         base.Loaded -= OnLoaded;
