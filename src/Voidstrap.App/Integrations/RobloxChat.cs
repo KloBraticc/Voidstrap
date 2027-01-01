@@ -109,6 +109,12 @@ public static class RobloxChat
             return Users.TryGetValue(id, out RobloxChatUser? user) ? user : null;
     }
 
+    public static long KnownSelf()
+    {
+        string? cookie = RobloxCookie.Get();
+        return !string.IsNullOrEmpty(cookie) && _self is { } known && known.CookieHash == StringComparer.Ordinal.GetHashCode(cookie) ? known.UserId : 0;
+    }
+
     public static async Task<RobloxChatResult<long>> GetSelfAsync(CancellationToken token)
     {
         string? cookie = RobloxCookie.Get();

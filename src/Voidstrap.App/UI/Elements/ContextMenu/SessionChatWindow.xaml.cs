@@ -54,12 +54,13 @@ public partial class SessionChatWindow : Window, IDockPanelView
         Closed += OnClosed;
     }
 
+    internal long SelfId => _selfId;
+
     public UIElement DetachContent()
     {
         Loaded -= OnLoaded;
         UIElement content = (UIElement)Content;
         Content = null;
-        Begin();
         return content;
     }
 
@@ -72,8 +73,22 @@ public partial class SessionChatWindow : Window, IDockPanelView
             {
                 if (_closed || userId <= 0)
                     return;
+                _autoOpened = true;
                 try
                 {
+                    RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(_lifetimeToken);
+                    if (_closed)
+                        return;
+                    if (self.Status == RobloxChatStatus.Ready)
+                    {
+                        _selfId = self.Value;
+                        if (RobloxChatMemory.Direct(_selfId, userId) is { } known)
+                        {
+                            SetMode(false);
+                            await OpenConversationAsync(known);
+                            return;
+                        }
+                    }
                     RobloxChatResult<RobloxConversation> opened = await RobloxChat.OpenDirectAsync(userId, _lifetimeToken);
                     if (_closed)
                         return;
@@ -113,7 +128,7 @@ public partial class SessionChatWindow : Window, IDockPanelView
             {
                 _poll.Start();
                 _ticks = ConversationRefreshTicks;
-                OnPoll(this, EventArgs.Empty);
+                _ = Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new EventHandler(OnPoll), this, EventArgs.Empty);
             }
             return;
         }
@@ -240,9 +255,7 @@ public partial class SessionChatWindow : Window, IDockPanelView
         if (_shown && !_autoOpened && _active == null && _conversations.Count > 0)
         {
             _autoOpened = true;
-            ChatListItem first = _conversations[0];
-            SelectSilently(first);
-            _ = OpenConversationAsync(first.Conversation!);
+            _ = OpenConversationAsync(_conversations[0].Conversation!);
         }
         else if (_conversations.Count == 0 && _active == null)
         {
@@ -387,6 +400,8 @@ public partial class SessionChatWindow : Window, IDockPanelView
         InputBox.IsEnabled = true;
         SendButton.IsEnabled = true;
         ClearUnread(conversation.Id);
+        if (!_showFriends && ConversationList.Items.OfType<ChatListItem>().FirstOrDefault(item => item.ConversationId == conversation.Id) is { } row)
+            SelectSilently(row);
         RobloxChatPage? known = RobloxChatMemory.Messages(_selfId, conversation.Id);
         ChatStatus.Text = known == null ? "Loading messages" : string.Empty;
         if (known != null)
@@ -411,16 +426,7 @@ public partial class SessionChatWindow : Window, IDockPanelView
                 return;
             }
             RobloxChatMemory.Remember(_selfId, conversation.Id, new RobloxChatPage(result.Value, result.Cursor));
-            if (!result.Value.Any(message => _messageIds.Contains(message.Id)))
-            {
-                foreach (ChatMessageItem old in _messages.Where(static message => !message.IsEcho).ToList())
-                {
-                    _messages.Remove(old);
-                    _messageIds.Remove(old.Id);
-                }
-                _olderCursor = result.Cursor;
-            }
-            AppendMessages(result.Value, known == null);
+            ShowLatest(result.Value, result.Cursor, known == null);
             ChatStatus.Text = _messages.Count == 0 ? "No messages yet, say hi" : string.Empty;
             if (known == null)
                 InputBox.Focus();
@@ -432,6 +438,20 @@ public partial class SessionChatWindow : Window, IDockPanelView
             if (!_closed && generation == _messageGeneration && _messages.Count == 0)
                 ChatStatus.Text = "Messages could not be loaded, trying again shortly";
         }
+    }
+
+    private void ShowLatest(List<RobloxChatMessage> latest, string? cursor, bool forceScroll)
+    {
+        if (latest.Count > 0 && !latest.Any(message => _messageIds.Contains(message.Id)))
+        {
+            foreach (ChatMessageItem old in _messages.Where(static message => !message.IsEcho).ToList())
+            {
+                _messages.Remove(old);
+                _messageIds.Remove(old.Id);
+            }
+            _olderCursor = cursor;
+        }
+        AppendMessages(latest, forceScroll);
     }
 
     private void ClearUnread(string conversationId)
@@ -596,9 +616,7 @@ public partial class SessionChatWindow : Window, IDockPanelView
                 if (result.Status == RobloxChatStatus.Ready && result.Value != null)
                 {
                     RobloxChatMemory.Remember(_selfId, active.Id, new RobloxChatPage(result.Value, result.Cursor));
-                    if (_messages.Count == 0)
-                        _olderCursor = result.Cursor;
-                    AppendMessages(result.Value, false);
+                    ShowLatest(result.Value, result.Cursor, false);
                     if (_messages.Count == 0)
                         ChatStatus.Text = "No messages yet, say hi";
                 }

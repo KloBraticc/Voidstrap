@@ -34,6 +34,12 @@ internal static class RobloxChatMemory
             return userId == _userId ? _conversations : null;
     }
 
+    public static RobloxConversation? Direct(long userId, long friendId) =>
+        Conversations(userId)
+            ?.Find(chat =>
+                string.Equals(chat.Type, "one_to_one", StringComparison.OrdinalIgnoreCase) && chat.ParticipantIds.Contains(friendId)
+            );
+
     public static List<RobloxChatUser>? Friends(long userId)
     {
         lock (Lock)

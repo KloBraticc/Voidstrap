@@ -1194,6 +1194,13 @@ namespace Voidstrap.Utility
                 Prefetch(uri, DecodeBucket((int)Math.Ceiling(Math.Max(width, height * WideImageAspect) * dpi)));
         }
 
+        internal static Task PrefetchAllAsync(IEnumerable<string> uris, double width, double height, double dpi)
+        {
+            double side = Math.Max(width, height * WideImageAspect);
+            int[] sizes = new[] { DecodeBucket((int)Math.Ceiling(side)), DecodeBucket((int)Math.Ceiling(side * dpi)) }.Distinct().ToArray();
+            return Task.WhenAll(uris.SelectMany(uri => sizes.Select(size => GetOrDecodeAsync(uri, size))));
+        }
+
         private static int DecodeBucket(int px)
         {
             if (px <= 64)

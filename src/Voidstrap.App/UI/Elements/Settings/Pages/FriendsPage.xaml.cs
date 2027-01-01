@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Overlay;
@@ -11,12 +12,15 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class FriendsPage : UiPage
 {
+    private readonly CancellationTokenSource _lifetime = new();
     private List<FriendEntry> _friends = new();
+    private long _friendsOwner;
     private CancellationTokenSource? _cts;
     private SessionChatWindow? _chat;
     private FriendEntry? _nicknameTarget;
     private bool _busy;
     private bool _loadingFriends;
+    private bool _released;
     private DateTime _loadedAt;
 
     public event EventHandler<int>? RequestCountChanged;
@@ -37,6 +41,15 @@ public partial class FriendsPage : UiPage
         _cts?.Cancel();
         _cts?.Dispose();
         _cts = null;
+    }
+
+    public void Release()
+    {
+        if (_released)
+            return;
+        _released = true;
+        _lifetime.Cancel();
+        _lifetime.Dispose();
         ReleaseChat();
     }
 
@@ -59,13 +72,58 @@ public partial class FriendsPage : UiPage
         return _chat;
     }
 
+    private void ChatHost_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (_released)
+            return;
+        if (!ChatHost.IsVisible)
+        {
+            _chat?.SetPanelVisible(false);
+            return;
+        }
+        DropForeignChat();
+        EnsureChat().SetPanelVisible(true);
+    }
+
+    private void DropForeignChat()
+    {
+        if (_chat is { SelfId: > 0 } chat && chat.SelfId != RobloxChat.KnownSelf())
+            ReleaseChat();
+    }
+
+    private async Task PrepareChatAsync(Size size, double scale)
+    {
+        const string LOG_IDENT = "FriendsPage::PrepareChatAsync";
+        CancellationToken token = _lifetime.Token;
+        try
+        {
+            RobloxChatResult<long> self = await Task.Run(() => RobloxChat.GetSelfAsync(token), token);
+            if (self.Status != RobloxChatStatus.Ready)
+                return;
+            IReadOnlyList<string> faces = await Task.Run(() => RobloxChatMemory.PrepareAsync(self.Value, token), token);
+            if (!LowEndPc.Memory)
+                await DynamicRenderSystem.PrefetchAllAsync(faces, 36, 36, scale);
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            if (_released || _chat != null)
+                return;
+            EnsureChat().Preload();
+            if (size.Width <= 0 || size.Height <= 0)
+                return;
+            ChatHost.Measure(size);
+            ChatHost.Arrange(new Rect(size));
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, "The chats could not be prepared: " + ex.Message);
+        }
+    }
+
     private void FriendTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (e.OriginalSource != FriendTabs)
             return;
-        if (FriendTabs.SelectedItem == ChatTab)
-            EnsureChat();
-        else if (FriendTabs.SelectedItem == RequestsTab)
+        if (FriendTabs.SelectedItem == RequestsTab)
             _ = LoadRequestsAsync();
     }
 
@@ -77,7 +135,11 @@ public partial class FriendsPage : UiPage
         return _cts.Token;
     }
 
-    private void Refresh_Click(object sender, RoutedEventArgs e) => _ = RefreshAsync();
+    private void Refresh_Click(object sender, RoutedEventArgs e)
+    {
+        FriendsLoading.Visibility = Visibility.Visible;
+        _ = RefreshAsync();
+    }
 
     private async Task RefreshAsync()
     {
@@ -105,30 +167,42 @@ public partial class FriendsPage : UiPage
             return;
         _loadingFriends = true;
         CancellationToken token = Token();
-        FriendsLoading.Visibility = Visibility.Visible;
+        if (_friends.Count == 0)
+            FriendsLoading.Visibility = Visibility.Visible;
         try
         {
             RobloxChatResult<long> self = await Task.Run(() => RobloxChat.GetSelfAsync(token), token);
             if (self.Status != RobloxChatStatus.Ready)
             {
-                SetFriends(new(), Describe(self.Status));
+                ShowFailure(self.Status);
                 return;
+            }
+            if (self.Value != _friendsOwner)
+            {
+                _friendsOwner = self.Value;
+                if (_friends.Count > 0)
+                    SetFriends(new(), null);
             }
             RobloxChatResult<List<RobloxChatUser>> friends = await Task.Run(() => RobloxChat.GetFriendsAsync(self.Value, token), token);
             if (friends.Status != RobloxChatStatus.Ready || friends.Value == null)
             {
-                SetFriends(new(), Describe(friends.Status));
+                ShowFailure(friends.Status);
                 return;
             }
             List<RobloxChatUser> users = friends.Value;
             List<long> ids = users.Select(static user => user.Id).ToList();
             Dictionary<long, string> heads = _friends.Where(static f => f.AvatarUrl.Length > 0).ToDictionary(static f => f.UserId, static f => f.AvatarUrl);
             Dictionary<long, FriendPresenceInfo> presence = _friends.ToDictionary(static f => f.UserId, static f => f.Presence);
-            Dictionary<long, DateTimeOffset> lastOnline = new();
+            Dictionary<long, DateTimeOffset> lastOnline = _friends.Where(static f => f.LastOnline != null).ToDictionary(static f => f.UserId, static f => f.LastOnline!.Value);
             Dictionary<long, string> nicknames = _friends.Where(static f => f.Nickname.Length > 0).ToDictionary(static f => f.UserId, static f => f.Nickname);
-            Dictionary<long, string> games = new();
+            Dictionary<long, string> games = _friends
+                .Where(static f => f.GameImage != null)
+                .DistinctBy(static f => f.Presence.UniverseId)
+                .ToDictionary(static f => f.Presence.UniverseId, static f => f.GameImage!);
+            bool empty = _friends.Count == 0;
             void Publish() => SetFriends(Build(users, heads, presence, lastOnline, nicknames, games), null);
-            Publish();
+            if (empty)
+                Publish();
             Task<Dictionary<long, string>> headsTask = Task.Run(() => RobloxChat.GetHeadshotUrlsAsync(ids, token), token);
             Task<Dictionary<long, FriendPresenceInfo>> presenceTask = Task.Run(() => RobloxFriends.GetPresenceAsync(ids, token), token);
             Task<Dictionary<long, DateTimeOffset>> lastTask = Task.Run(() => RobloxFriends.GetLastOnline(ids), token);
@@ -140,7 +214,10 @@ public partial class FriendsPage : UiPage
                 Task done = await Task.WhenAny(pending);
                 pending.Remove(done);
                 if (done == headsTask)
-                    heads = headsTask.Result;
+                {
+                    foreach ((long id, string url) in headsTask.Result)
+                        heads[id] = url;
+                }
                 else if (done == presenceTask)
                 {
                     presence = presenceTask.Result;
@@ -153,8 +230,12 @@ public partial class FriendsPage : UiPage
                 else if (done == nickTask)
                     nicknames = nickTask.Result;
                 else if (done == gamesTask)
-                    games = gamesTask.Result;
-                Publish();
+                {
+                    foreach ((long id, string url) in gamesTask.Result)
+                        games[id] = url;
+                }
+                if (empty || pending.Count == 0)
+                    Publish();
             }
             _loadedAt = DateTime.UtcNow;
         }
@@ -162,13 +243,19 @@ public partial class FriendsPage : UiPage
         catch (Exception ex)
         {
             App.Logger.WriteException(LOG_IDENT, ex);
-            SetFriends(new(), Strings.Ui_Friends_Failed);
+            ShowFailure(RobloxChatStatus.Unavailable);
         }
         finally
         {
             _loadingFriends = false;
             FriendsLoading.Visibility = Visibility.Collapsed;
         }
+    }
+
+    private void ShowFailure(RobloxChatStatus status)
+    {
+        bool signedOut = status is RobloxChatStatus.NotSignedIn or RobloxChatStatus.SignInExpired;
+        SetFriends(signedOut ? new() : _friends, Describe(status));
     }
 
     private static List<FriendEntry> Build(
@@ -201,7 +288,7 @@ public partial class FriendsPage : UiPage
             .ToList();
     }
 
-    public Task PreloadAsync() => RefreshAsync();
+    public Task PreloadAsync(Size size, double scale) => Task.WhenAll(RefreshAsync(), PrepareChatAsync(size, scale));
 
     private void SetFriends(List<FriendEntry> entries, string? error)
     {
@@ -225,10 +312,13 @@ public partial class FriendsPage : UiPage
     {
         const string LOG_IDENT = "FriendsPage::LoadRequestsAsync";
         CancellationToken token = Token();
-        RequestsLoading.Visibility = Visibility.Visible;
+        if (RequestList.ItemsSource == null)
+            RequestsLoading.Visibility = Visibility.Visible;
         try
         {
             RobloxChatResult<List<FriendRequestInfo>> result = await Task.Run(() => RobloxFriends.GetRequestsAsync(token), token);
+            if (result.Status is RobloxChatStatus.RateLimited or RobloxChatStatus.Unavailable && RequestList.ItemsSource != null)
+                return;
             List<FriendRequestInfo> requests = result.Value ?? new();
             Dictionary<long, string> heads = requests.Count == 0
                 ? new()
@@ -309,6 +399,7 @@ public partial class FriendsPage : UiPage
     internal void OpenChat(long userId)
     {
         FriendTabs.SelectedItem = ChatTab;
+        DropForeignChat();
         _ = EnsureChat().OpenWithAsync(userId);
     }
 

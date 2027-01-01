@@ -199,7 +199,7 @@
           <TextBlock Text="{resources:Loc Ui_Friends_Chat}" />
         </StackPanel>
       </HeaderedContentControl.Header>
-      <ContentPresenter x:Name="ChatHost" />
+      <ContentPresenter x:Name="ChatHost" IsVisibleChanged="ChatHost_IsVisibleChanged" />
     </TabItem>
   </TabControl>
 </ui:UiPage>

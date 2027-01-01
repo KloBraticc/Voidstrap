@@ -2229,13 +2229,19 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     internal FriendsPage ShowFriendsPage()
     {
+        FriendsPage page = EnsureFriendsPage();
+        if (!ReferenceEquals(RootFrame.Content, page))
+            RootNavigation.NavigateExternal(page);
+        return page;
+    }
+
+    private FriendsPage EnsureFriendsPage()
+    {
         if (_friendsPage == null)
         {
             _friendsPage = new FriendsPage();
             _friendsPage.RequestCountChanged += FriendsPage_RequestCountChanged;
         }
-        if (!ReferenceEquals(RootFrame.Content, _friendsPage))
-            RootNavigation.NavigateExternal(_friendsPage);
         return _friendsPage;
     }
 
@@ -2247,22 +2253,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         FriendsBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private async Task RefreshFriendsBadgeAsync()
+    private async Task WarmFriendsAsync()
     {
-        const string LOG_IDENT = "MainWindow::RefreshFriendsBadgeAsync";
+        const string LOG_IDENT = "MainWindow::WarmFriendsAsync";
         try
         {
-            SetFriendsBadge(await Task.Run(() => RobloxFriends.GetRequestCountAsync(CancellationToken.None)));
+            Task<int> requests = Task.Run(() => RobloxFriends.GetRequestCountAsync(_lifetimeCts.SafeToken()));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             if (_isClosed)
                 return;
-            if (_friendsPage == null)
-            {
-                _friendsPage = new FriendsPage();
-                _friendsPage.RequestCountChanged += FriendsPage_RequestCountChanged;
-            }
-            await _friendsPage.PreloadAsync();
+            Task preload = EnsureFriendsPage().PreloadAsync(new Size(RootFrame.ActualWidth, RootFrame.ActualHeight), VisualTreeHelper.GetDpi(this).DpiScaleX);
+            SetFriendsBadge(await requests);
+            await preload;
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
             App.Logger.WriteException(LOG_IDENT, ex);
@@ -3765,7 +3769,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             long loadedStarted = System.Diagnostics.Stopwatch.GetTimestamp();
             InitializeNavigation();
-            _ = RefreshFriendsBadgeAsync();
+            _ = WarmFriendsAsync();
             _ = WarmAccountsAsync();
             _ = WarmPrivateServersAsync();
             _ = WarmModPacksAsync();
@@ -5779,7 +5783,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Voidstrap.UI.NavigationSoundSuppressor.Detach(RootFrame);
         TeardownHoverTag();
         if (_friendsPage != null)
+        {
             _friendsPage.RequestCountChanged -= FriendsPage_RequestCountChanged;
+            _friendsPage.Release();
+        }
         if (_isClosed)
             return;
         _isClosed = true;
