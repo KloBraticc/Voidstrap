@@ -240,11 +240,12 @@ namespace Voidstrap.UI
                 _frames = frames;
                 _image.Loaded += OnLoaded;
                 _image.Unloaded += OnUnloaded;
+                _image.IsVisibleChanged += OnVisibleChanged;
             }
 
             public void Start()
             {
-                if (_stopped || _timer != null || !_image.IsLoaded)
+                if (_stopped || _timer != null || !_image.IsLoaded || !_image.IsVisible)
                     return;
 
                 int delay = Math.Clamp(_frames[_index].DelayMilliseconds, 16, 10000);
@@ -260,6 +261,7 @@ namespace Voidstrap.UI
                 Pause();
                 _image.Loaded -= OnLoaded;
                 _image.Unloaded -= OnUnloaded;
+                _image.IsVisibleChanged -= OnVisibleChanged;
                 if (ReferenceEquals(_image.GetValue(PortableAnimationStateProperty), this))
                     _image.ClearValue(PortableAnimationStateProperty);
             }
@@ -278,6 +280,14 @@ namespace Voidstrap.UI
             private void OnUnloaded(object sender, RoutedEventArgs e)
             {
                 Pause();
+            }
+
+            private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+            {
+                if (_image.IsVisible)
+                    Start();
+                else
+                    Pause();
             }
 
             private void OnTimer(object? state)
