@@ -550,6 +550,8 @@ public partial class Watcher : IDisposable
             || App.Settings.Prop.Crosshair
             || Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Wanted
             || Voidstrap.Integrations.MusicDucking.MusicDucker.Wanted
+            || (App.Settings.Prop.MusicIslandOverlay && !Voidstrap.Utility.Platform.IsMacOS)
+            || ScreenColorEffect.Wanted
             || (Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.ClassicTopBarEnabled)
             || Voidstrap.Integrations.Overlays.OverlaySettings.HomepageBackgroundEnabled
             || (!Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Integrations.Overlays.OverlaySettings.GameEffectsEnabled);
@@ -715,6 +717,7 @@ public partial class Watcher : IDisposable
         RunRuntimeAction(() => OverlayWindow.Reconcile(ActivityWatcher), "RefreshOverlay");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Reconcile, "RefreshKeystrokes");
         RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.ApplyVisualSettings, "RefreshMusicIsland");
+        RunRuntimeAction(ScreenColorEffect.ApplyConfigured, "RefreshScreenColors");
         RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Reconcile, "RefreshMusicDucking");
     }
 
