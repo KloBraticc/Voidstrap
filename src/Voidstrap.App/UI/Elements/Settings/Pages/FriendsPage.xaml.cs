@@ -12,6 +12,8 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class FriendsPage : UiPage
 {
+    private const int DrawnAheadRows = 12;
+    private const double RowPictureWidth = 1000;
     private readonly CancellationTokenSource _lifetime = new();
     private List<FriendEntry> _friends = new();
     private long _friendsOwner;
@@ -20,6 +22,8 @@ public partial class FriendsPage : UiPage
     private FriendEntry? _nicknameTarget;
     private bool _busy;
     private bool _loadingFriends;
+    private bool _presenceKnown;
+    private List<string> _shownStatuses = new();
     private bool _released;
     private DateTime _loadedAt;
 
@@ -171,6 +175,7 @@ public partial class FriendsPage : UiPage
             FriendsLoading.Visibility = Visibility.Visible;
         try
         {
+            await ShowSavedFriendsAsync(token);
             RobloxChatResult<long> self = await Task.Run(() => RobloxChat.GetSelfAsync(token), token);
             if (self.Status != RobloxChatStatus.Ready)
             {
@@ -201,8 +206,12 @@ public partial class FriendsPage : UiPage
                 .ToDictionary(static f => f.Presence.UniverseId, static f => f.GameImage!);
             bool empty = _friends.Count == 0;
             void Publish() => SetFriends(Build(users, heads, presence, lastOnline, nicknames, games), null);
+            bool answered = false;
             if (empty)
+            {
+                _presenceKnown = false;
                 Publish();
+            }
             Task<Dictionary<long, string>> headsTask = Task.Run(() => RobloxChat.GetHeadshotUrlsAsync(ids, token), token);
             Task<Dictionary<long, FriendPresenceInfo>> presenceTask = Task.Run(() => RobloxFriends.GetPresenceAsync(ids, token), token);
             Task<Dictionary<long, DateTimeOffset>> lastTask = Task.Run(() => RobloxFriends.GetLastOnline(ids), token);
@@ -220,7 +229,12 @@ public partial class FriendsPage : UiPage
                 }
                 else if (done == presenceTask)
                 {
-                    presence = presenceTask.Result;
+                    if (presenceTask.Result.Count > 0)
+                    {
+                        presence = presenceTask.Result;
+                        _presenceKnown = true;
+                        answered = true;
+                    }
                     List<long> universes = presence.Values.Select(static p => p.UniverseId).ToList();
                     gamesTask = Task.Run(() => RobloxFriends.GetGameThumbnailsAsync(universes, token), token);
                     pending.Add(gamesTask);
@@ -238,6 +252,11 @@ public partial class FriendsPage : UiPage
                     Publish();
             }
             _loadedAt = DateTime.UtcNow;
+            if (!answered)
+                return;
+            long owner = self.Value;
+            List<FriendEntry> loaded = _friends;
+            _ = Task.Run(() => FriendsPageCache.Save(owner, loaded));
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
@@ -258,7 +277,46 @@ public partial class FriendsPage : UiPage
         SetFriends(signedOut ? new() : _friends, Describe(status));
     }
 
-    private static List<FriendEntry> Build(
+    private async Task ShowSavedFriendsAsync(CancellationToken token)
+    {
+        if (_friends.Count > 0)
+            return;
+        (long owner, FriendsPageCache.SavedList? saved) = await Task.Run(
+            static () =>
+            {
+                long userId = SavedAccounts.KnownUserId;
+                return (userId, userId > 0 ? FriendsPageCache.Find(userId) : null);
+            },
+            token
+        );
+        if (saved == null || saved.Friends.Count == 0 || _friends.Count > 0 || _released)
+            return;
+        _friendsOwner = owner;
+        _presenceKnown = saved.PresenceIsRecent;
+        FriendsLoading.Visibility = Visibility.Collapsed;
+        SetFriends(saved.Friends, null);
+    }
+
+    private async Task DrawAheadAsync(Size size, double scale)
+    {
+        if (!LowEndPc.Memory)
+        {
+            List<FriendEntry> first = _friends.Take(DrawnAheadRows).ToList();
+            List<string> games = first.Select(static entry => entry.GamePicture).OfType<string>().Distinct().ToList();
+            await Task.WhenAll(
+                DynamicRenderSystem.PrefetchAllAsync(first.Select(static entry => entry.AvatarPicture).Where(static url => url.Length > 0), 48, 48, scale),
+                DynamicRenderSystem.PrefetchAllAsync(games, 0, 0, scale),
+                DynamicRenderSystem.PrefetchAllAsync(games, RowPictureWidth, 0, scale)
+            );
+        }
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        if (_released || IsLoaded || size.Width <= 0 || size.Height <= 0)
+            return;
+        Measure(size);
+        Arrange(new Rect(size));
+    }
+
+    private List<FriendEntry> Build(
         List<RobloxChatUser> users,
         Dictionary<long, string> heads,
         Dictionary<long, FriendPresenceInfo> presence,
@@ -267,20 +325,29 @@ public partial class FriendsPage : UiPage
         Dictionary<long, string> games
     )
     {
+        Dictionary<long, FriendEntry> shown = _friends.ToDictionary(static entry => entry.UserId);
+        Dictionary<string, string> files = _friends
+            .Where(static entry => entry is { GameImage: not null, GameFile: not null })
+            .DistinctBy(static entry => entry.GameImage)
+            .ToDictionary(static entry => entry.GameImage!, static entry => entry.GameFile!);
         return users
             .Select(user =>
             {
                 FriendPresenceInfo info = presence.GetValueOrDefault(user.Id) ?? new FriendPresenceInfo();
+                string avatar = heads.GetValueOrDefault(user.Id) ?? string.Empty;
+                string? game = info.Kind == FriendPresenceKind.InGame ? games.GetValueOrDefault(info.UniverseId) : null;
                 return new FriendEntry
                 {
                     UserId = user.Id,
                     Name = user.Name,
                     DisplayName = user.DisplayName,
                     Nickname = nicknames.GetValueOrDefault(user.Id) ?? string.Empty,
-                    AvatarUrl = heads.GetValueOrDefault(user.Id) ?? string.Empty,
+                    AvatarUrl = avatar,
+                    AvatarFile = shown.GetValueOrDefault(user.Id) is { } before && before.AvatarUrl == avatar ? before.AvatarFile : null,
                     Presence = info,
-                    LastOnline = lastOnline.TryGetValue(user.Id, out DateTimeOffset when) ? when : null,
-                    GameImage = info.Kind == FriendPresenceKind.InGame ? games.GetValueOrDefault(info.UniverseId) : null,
+                    LastOnline = info.Kind == FriendPresenceKind.Offline && lastOnline.TryGetValue(user.Id, out DateTimeOffset when) ? when : null,
+                    GameImage = game,
+                    GameFile = game == null ? null : files.GetValueOrDefault(game),
                 };
             })
             .OrderByDescending(static entry => entry.Presence.Kind == FriendPresenceKind.InGame ? 3 : entry.IsOnline ? 2 : 0)
@@ -288,13 +355,33 @@ public partial class FriendsPage : UiPage
             .ToList();
     }
 
-    public Task PreloadAsync(Size size, double scale) => Task.WhenAll(RefreshAsync(), PrepareChatAsync(size, scale));
+    public async Task PreloadAsync(Size size, double scale)
+    {
+        Task chat = PrepareChatAsync(size, scale);
+        try
+        {
+            await ShowSavedFriendsAsync(_lifetime.Token);
+            Task refresh = RefreshAsync();
+            await DrawAheadAsync(size, scale);
+            await refresh;
+            await DrawAheadAsync(size, scale);
+        }
+        catch (OperationCanceledException) { }
+        await chat;
+    }
 
     private void SetFriends(List<FriendEntry> entries, string? error)
     {
-        _friends = entries;
+        List<string> statuses = entries.Select(static entry => entry.Status).ToList();
+        bool unchanged = entries.Count > 0 && entries.SequenceEqual(_friends) && statuses.SequenceEqual(_shownStatuses);
         ShowStatus(error);
-        FriendsHeader.Text = string.Format(Strings.Ui_Friends_Header, entries.Count(static entry => entry.IsOnline));
+        FriendsHeader.Text = _presenceKnown || entries.Count == 0
+            ? string.Format(Strings.Ui_Friends_Header, entries.Count(static entry => entry.IsOnline))
+            : Strings.Ui_Friends_Title;
+        if (unchanged)
+            return;
+        _friends = entries;
+        _shownStatuses = statuses;
         ApplyFilter();
     }
 

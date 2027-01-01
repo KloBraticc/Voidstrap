@@ -4,7 +4,7 @@ using Voidstrap.Integrations;
 
 namespace Voidstrap.Models;
 
-public sealed class FriendEntry
+public sealed record FriendEntry
 {
     private static readonly Brush OnlineBrush = Frozen(0x00, 0xB0, 0x6F);
     private static readonly Brush GameBrush = Frozen(0x33, 0x95, 0xFF);
@@ -21,7 +21,15 @@ public sealed class FriendEntry
 
     public string AvatarUrl { get; init; } = string.Empty;
 
+    public string? AvatarFile { get; init; }
+
+    public string AvatarPicture => AvatarFile ?? AvatarUrl;
+
     public string? GameImage { get; init; }
+
+    public string? GameFile { get; init; }
+
+    public string? GamePicture => GameFile ?? GameImage;
 
     public FriendPresenceInfo Presence { get; init; } = new();
 

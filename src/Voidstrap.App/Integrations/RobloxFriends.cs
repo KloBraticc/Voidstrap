@@ -8,7 +8,7 @@ public enum FriendPresenceKind
     InStudio = 3,
 }
 
-public sealed class FriendPresenceInfo
+public sealed record FriendPresenceInfo
 {
     public FriendPresenceKind Kind { get; init; }
 

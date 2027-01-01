@@ -706,7 +706,8 @@ namespace Voidstrap.Utility
             if (string.IsNullOrEmpty(uri))
                 return;
             img.Visibility = Visibility.Visible;
-            if (DecodeWidthFor(img) is int width and > 0 && CachePeek(CacheKey(uri, width)) is BitmapSource ready)
+            int width = DecodeWidthFor(img);
+            if (CachePeek(CacheKey(uri, width > 0 ? width : FallbackDecodeWidth)) is BitmapSource ready)
                 img.Source = ready;
             if (img.IsLoaded)
             {
@@ -1197,7 +1198,7 @@ namespace Voidstrap.Utility
         internal static Task PrefetchAllAsync(IEnumerable<string> uris, double width, double height, double dpi)
         {
             double side = Math.Max(width, height * WideImageAspect);
-            int[] sizes = new[] { DecodeBucket((int)Math.Ceiling(side)), DecodeBucket((int)Math.Ceiling(side * dpi)) }.Distinct().ToArray();
+            int[] sizes = (side <= 0 ? [FallbackDecodeWidth] : new[] { DecodeBucket((int)Math.Ceiling(side)), DecodeBucket((int)Math.Ceiling(side * dpi)) }).Distinct().ToArray();
             return Task.WhenAll(uris.SelectMany(uri => sizes.Select(size => GetOrDecodeAsync(uri, size))));
         }
 

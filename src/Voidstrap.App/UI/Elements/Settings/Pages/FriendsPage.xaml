@@ -27,7 +27,7 @@
         <Button Style="{StaticResource FriendAvatarButton}" Tag="{Binding}" Click="Person_Click">
         <Grid Width="48" Height="48">
           <Ellipse Fill="{DynamicResource SubtleFillColorSecondaryBrush}" />
-          <Image Width="48" Height="48" Stretch="UniformToFill" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarUrl}">
+          <Image Width="48" Height="48" Stretch="UniformToFill" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarPicture}">
             <UIElement.Clip>
               <EllipseGeometry Center="24,24" RadiusX="24" RadiusY="24" />
             </UIElement.Clip>
@@ -105,7 +105,7 @@
                   <Grid Margin="0,0,10,6" Height="68">
                     <Border CornerRadius="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" />
                     <Border Margin="1" Opacity="0.45" util:RoundedClip.Radius="8">
-                      <Image util:DynamicRenderSystem.LazyImageSource="{Binding GameImage, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" VerticalAlignment="Center" />
+                      <Image util:DynamicRenderSystem.LazyImageSource="{Binding GamePicture, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" VerticalAlignment="Center" />
                     </Border>
                     <Border CornerRadius="8" Margin="1">
                       <Border.Background>

@@ -852,6 +852,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             _all.Remove(row);
             SelectedAccount = null;
             AccountPageCache.Forget(row.Model.UserId);
+            FriendsPageCache.Forget(row.Model.UserId);
             ApplyFilter();
             SelectedAccount = Accounts.FirstOrDefault();
             OnPropertyChanged(nameof(EmptyText));
