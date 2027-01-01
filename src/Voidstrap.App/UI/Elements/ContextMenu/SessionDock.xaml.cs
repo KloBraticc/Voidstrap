@@ -119,15 +119,19 @@ public partial class SessionDock : Window
 
     private sealed record RobuxPurchaseRow(string Name, string Subtitle, string AmountText, string? ImageUrl);
 
+    private sealed class RobuxPurchasePair(RobuxPurchaseRow left, RobuxPurchaseRow? right)
+    {
+        public RobuxPurchaseRow Left { get; } = left;
+
+        public RobuxPurchaseRow? Right { get; } = right;
+    }
+
     private PopoutView _popoutView = PopoutView.Server;
     private long _selfUserId;
     private DispatcherTimer? _robuxTimer;
     private bool _robuxRefreshing;
     private DateTime _robuxLoadedUtc = DateTime.MinValue;
-    private bool _robuxPurchasesLoading;
-    private (long UniverseId, long PlaceId) _robuxPurchasesCacheKey;
-    private DateTime _robuxPurchasesUtc = DateTime.MinValue;
-    private IReadOnlyList<RobloxPurchase>? _robuxPurchasesCache;
+    private List<RobuxPurchaseRow> _purchaseRows = new();
     private RobloxProfileInfo? _profileInfo;
     private DateTime _profileInfoUtc = DateTime.MinValue;
     private bool _profileInfoLoading;
@@ -208,6 +212,7 @@ public partial class SessionDock : Window
         GameCard.SizeChanged += OnPillSizeChanged;
         ActionButtons.SizeChanged += OnPillSizeChanged;
         TrailingButtons.SizeChanged += OnPillSizeChanged;
+        RobloxPurchases.Updated += OnPurchasesUpdated;
         RobloxWindowTracker.Changed += OnTrackerChanged;
         _trackerLease = RobloxWindowTracker.Acquire();
     }
@@ -2068,10 +2073,8 @@ public partial class SessionDock : Window
         ShowPopout();
     }
 
-    private void ShowPopout()
+    private Window EnsurePopout()
     {
-        if (_closed || !_opened)
-            return;
         if (_popout == null)
         {
             _popout = new Window
@@ -2099,14 +2102,22 @@ public partial class SessionDock : Window
                 _popout.PreviewMouseDown += OnPopoutPointerDown;
             }
         }
+        return _popout;
+    }
+
+    private void ShowPopout()
+    {
+        if (_closed || !_opened)
+            return;
+        Window popout = EnsurePopout();
         object view = _popoutView switch
         {
             PopoutView.Profile => ProfilePanel,
             PopoutView.Robux => RobuxPanel,
             _ => ServerPanel,
         };
-        if (!ReferenceEquals(_popout.Content, view))
-            _popout.Content = view;
+        if (!ReferenceEquals(popout.Content, view))
+            popout.Content = view;
         GameChevron.Text = _popoutView == PopoutView.Server ? "\uE70D" : "\uE70E";
         ProfileChevron.Text = _popoutView == PopoutView.Profile ? "\uE70D" : "\uE70E";
         RobuxChevron.Text = _popoutView == PopoutView.Robux ? "\uE70D" : "\uE70E";
@@ -2117,12 +2128,14 @@ public partial class SessionDock : Window
             _ => GameCard,
         });
         UpdateReadout();
-        bool wasVisible = _popout.IsVisible;
+        bool wasVisible = popout.IsVisible;
+        if (_popoutView == PopoutView.Robux)
+            ShowKnownPurchases();
         try
         {
             if (PortableOverlay.Active)
             {
-                if (!PlacePortablePopout(_popout))
+                if (!PlacePortablePopout(popout))
                 {
                     HidePopout();
                     return;
@@ -2130,11 +2143,11 @@ public partial class SessionDock : Window
             }
             else
             {
-                new WindowInteropHelper(_popout).EnsureHandle();
+                new WindowInteropHelper(popout).EnsureHandle();
                 if (!wasVisible)
                     StartPopoutSlide();
                 PlacePopout(opening: true);
-                _popout.Show();
+                popout.Show();
             }
         }
         catch (InvalidOperationException ex)
@@ -2142,7 +2155,7 @@ public partial class SessionDock : Window
             App.Logger.WriteWarning("SessionDock", "The server popout could not be shown: " + ex.Message);
             return;
         }
-        RaiseAboveDimmer(_popout);
+        RaiseAboveDimmer(popout);
         if (_popoutView == PopoutView.Profile)
         {
             _ = PortableOverlay.RunAsync(this, LoadProfileDetailsAsync);
@@ -2400,69 +2413,56 @@ public partial class SessionDock : Window
         }
     }
 
+    private static (long UniverseId, long PlaceId) GameIds(ActivityData? data) =>
+        data == null ? default : (data.UniverseId > 0 ? data.UniverseId : data.UniverseDetails?.Data?.Id ?? 0, data.PlaceId);
+
+    private void OnPurchasesUpdated()
+    {
+        if (!_closed && !Dispatcher.HasShutdownStarted)
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(ShowUpdatedPurchases));
+    }
+
+    private void ShowUpdatedPurchases()
+    {
+        if (!_closed && PopoutOpen && _popoutView == PopoutView.Robux)
+            ShowKnownPurchases();
+    }
+
+    private bool ShowKnownPurchases()
+    {
+        (long universeId, long placeId) = GameIds(_data);
+        if (_selfUserId <= 0 || RobloxPurchases.Find(_selfUserId, universeId, placeId) is not { } purchases)
+        {
+            ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Misc2_Loading, "Loading..."));
+            return false;
+        }
+        ShowRobuxPurchases(purchases);
+        return true;
+    }
+
     private async Task LoadRobuxPurchasesAsync()
     {
-        bool owns = false;
+        const string LOG_IDENT = "SessionDock::LoadRobuxPurchasesAsync";
         try
         {
             _ = RefreshRobuxAsync();
-            if (_closed)
-                return;
             if (_selfUserId <= 0)
             {
                 ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Session_Robux_SignIn, "Sign in to see purchases"));
                 return;
             }
-
-            long universeId = _data is { } data ? (data.UniverseId > 0 ? data.UniverseId : data.UniverseDetails?.Data?.Id ?? 0) : 0;
-            long placeId = _data?.PlaceId ?? 0;
-            if (universeId <= 0 && placeId <= 0)
-            {
-                ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Session_Robux_LoadFailed, "Could not load purchases"));
-                return;
-            }
-
-            (long UniverseId, long PlaceId) key = (universeId, placeId);
-            if (_robuxPurchasesCache != null && _robuxPurchasesCacheKey == key && DateTime.UtcNow - _robuxPurchasesUtc < TimeSpan.FromMinutes(2))
-            {
-                ShowRobuxPurchases(_robuxPurchasesCache);
-                return;
-            }
-
-            if (_robuxPurchasesLoading)
-                return;
-
-            _robuxPurchasesLoading = true;
-            owns = true;
-            ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Misc2_Loading, "Loading..."));
-
-            IReadOnlyList<RobloxPurchase>? purchases = await RobloxEconomy.GetGamePurchasesAsync(_selfUserId, universeId, placeId, _lifetimeToken);
+            (long universeId, long placeId) = GameIds(_data);
+            bool loaded = await RobloxPurchases.RefreshAsync(_selfUserId, universeId, placeId);
             if (_closed || _popoutView != PopoutView.Robux)
                 return;
-            if (purchases == null)
-            {
+            if (!ShowKnownPurchases() && !loaded)
                 ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Session_Robux_LoadFailed, "Could not load purchases"));
-                return;
-            }
-
-            _robuxPurchasesCacheKey = key;
-            _robuxPurchasesUtc = DateTime.UtcNow;
-            _robuxPurchasesCache = purchases;
-            ShowRobuxPurchases(purchases);
-        }
-        catch (OperationCanceledException)
-        {
         }
         catch (Exception ex)
         {
-            App.Logger.WriteWarning("SessionDock", "Your game purchases could not be loaded: " + ex.Message);
+            App.Logger.WriteWarning(LOG_IDENT, "Your game purchases could not be loaded: " + ex.Message);
             if (!_closed && _popoutView == PopoutView.Robux)
                 ShowRobuxStatus(Res(Voidstrap.Resources.Strings.Ui_Session_Robux_LoadFailed, "Could not load purchases"));
-        }
-        finally
-        {
-            if (owns)
-                _robuxPurchasesLoading = false;
         }
     }
 
@@ -2470,6 +2470,7 @@ public partial class SessionDock : Window
     {
         try
         {
+            _purchaseRows = new();
             RobuxList.ItemsSource = null;
             RobuxList.Visibility = Visibility.Collapsed;
             RobuxCountText.Text = string.Empty;
@@ -2529,7 +2530,11 @@ public partial class SessionDock : Window
             }
 
             RobuxStatus.Visibility = Visibility.Collapsed;
-            RobuxList.ItemsSource = rows;
+            if (!_purchaseRows.SequenceEqual(rows))
+            {
+                _purchaseRows = rows;
+                RobuxList.ItemsSource = rows.Chunk(2).Select(static pair => new RobuxPurchasePair(pair[0], pair.ElementAtOrDefault(1))).ToList();
+            }
             RobuxList.Visibility = Visibility.Visible;
             RobuxCountText.Text = rows.Count == 1
                 ? Res(Voidstrap.Resources.Strings.Ui_Session_Robux_OnePurchase, "1 purchase")
@@ -2998,6 +3003,7 @@ public partial class SessionDock : Window
         StopPopoutSlide();
         CloseMusicPlayer();
         ClipperService.StateChanged -= OnClipperStateChanged;
+        RobloxPurchases.Updated -= OnPurchasesUpdated;
         RobloxWindowTracker.Changed -= OnTrackerChanged;
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
         {
