@@ -35,10 +35,10 @@ public partial class ServerInformation : WpfUiWindow
         _viewModel.SetActive(e.NewValue is true);
     }
 
-    // IsCancel alone only closes modal dialogs, this window is shown normally or hosted in a dock panel,
-    // where closing the view closes the panel around it
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
+        if (!IsVisible)
+            return;
         try
         {
             Close();

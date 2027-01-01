@@ -123,7 +123,7 @@
         </Grid>
       </Border>
       <StackPanel Grid.Row="2">
-        <ProgressBar x:Name="BadgesLoading" Height="4" Margin="0,0,0,10" IsIndeterminate="True" />
+        <ProgressBar x:Name="BadgesLoading" Height="4" Margin="0,0,0,10" IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}, Mode=OneWay}" />
         <TextBlock x:Name="BadgeStatus" Margin="2,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
       </StackPanel>
       <ui:DynamicScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">

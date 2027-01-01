@@ -583,7 +583,7 @@ public partial class SessionDock
     private void OnDeckWindowVisibilityChanged(object sender, DependencyPropertyChangedEventArgs e) => RefreshDeckVisibility();
 
     private void UpdateSpeed() =>
-        MemoryManager.SetOverlayActive(SpeedName, !_closed && (_opened || IsVisible || _panels.Values.Any(static panel => panel.IsVisible)));
+        MemoryManager.SetOverlayActive(SpeedName, !_closed && (_opened || IsVisible || _panels.Values.Any(static panel => panel.IsRequested && panel.IsVisible)));
 
     private void OnDockVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => UpdateSpeed();
 

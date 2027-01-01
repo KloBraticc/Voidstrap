@@ -212,7 +212,7 @@
         </ItemsControl>
       </ScrollViewer>
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
-        <ProgressBar x:Name="LoadingBar" Width="180" Height="4" IsIndeterminate="True" Visibility="Collapsed" />
+        <ProgressBar x:Name="LoadingBar" Width="180" Height="4" IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}, Mode=OneWay}" Visibility="Collapsed" />
         <TextBlock x:Name="StatusText" Margin="0,10,0,0" MaxWidth="400" TextAlignment="Center" TextWrapping="Wrap" FontSize="14"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
       </StackPanel>

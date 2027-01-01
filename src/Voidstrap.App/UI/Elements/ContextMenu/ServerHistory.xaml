@@ -85,7 +85,7 @@
       </ComboBox>
       <ui:Button Grid.Column="3" Width="36" Height="36" Margin="8,0,0,0" Padding="0" Icon="ArrowClockwise24" ToolTip="{resources:Loc Common_Refresh}" AutomationProperties.Name="{resources:Loc Common_Refresh}" Command="{Binding RefreshCommand}" />
     </Grid>
-    <ui:ProgressRing Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource WhenTrue}}" />
+    <ui:ProgressRing Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}, Mode=OneWay}" Visibility="{Binding IsBusy, Converter={StaticResource WhenTrue}}" />
     <TextBlock Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_GameHistory_Empty}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding IsEmpty, Converter={StaticResource WhenTrue}}" />
     <DockPanel Grid.Row="2">
       <ui:InfoBar DockPanel.Dock="Top" Margin="20,0,20,10" Padding="12,8" IsOpen="True" IsClosable="False" Severity="Error" Message="{Binding Error}" Visibility="{Binding HasError, Converter={StaticResource WhenTrue}}" />

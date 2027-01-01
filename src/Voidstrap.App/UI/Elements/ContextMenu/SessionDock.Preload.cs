@@ -12,9 +12,9 @@ namespace Voidstrap.UI.Elements.Overlay;
 
 public partial class SessionDock
 {
-    private static readonly TimeSpan PrewarmDelay = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan PrewarmDelay = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan RebuildDelay = TimeSpan.FromSeconds(3);
-    private static readonly TimeSpan PrewarmSpacing = TimeSpan.FromMilliseconds(500);
+    private static readonly TimeSpan PrewarmSpacing = TimeSpan.FromMilliseconds(100);
     private static readonly string[] PrewarmActions =
     [
         "browser",
@@ -24,9 +24,13 @@ public partial class SessionDock
         "games",
         "layout",
         "adjustments",
+        "music",
+        HubKey,
         "details",
         "history",
+        "keybindings",
         "clips",
+        "web",
     ];
     private readonly HashSet<string> _failedPrewarms = new(StringComparer.Ordinal);
     private DispatcherTimer? _prewarmTimer;
@@ -78,7 +82,11 @@ public partial class SessionDock
                 : Task.FromResult<IReadOnlyList<string>>([]);
             Task<bool> purchases = RobloxPurchases.RefreshAsync(userId, universeId, placeId);
             await Task.WhenAll(servers, reviews, chats, purchases);
-            if (_closed || LowEndPc.Memory)
+            if (_closed || !ReferenceEquals(_data, data))
+                return;
+            foreach (SessionPanelWindow panel in _panels.Values.Where(static panel => !panel.NeedsLayout).ToArray())
+                panel.PreloadView();
+            if (LowEndPc.Memory)
                 return;
             double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
             foreach (string face in servers.Result)
@@ -125,7 +133,7 @@ public partial class SessionDock
 
     private void StartPrewarm(TimeSpan delay)
     {
-        if (_closed || _opened || IsVisible || LowEndPc.Memory || NextPrewarm() == null)
+        if (_closed || LowEndPc.Memory || (NextUnfinished() == null && NextPrewarm() == null))
             return;
         if (_prewarmTimer == null)
         {
@@ -146,6 +154,14 @@ public partial class SessionDock
         _prewarmTimer = null;
     }
 
+    private SessionPanelWindow? NextUnfinished() =>
+        _panels.Values.FirstOrDefault(static panel => panel.NeedsLayout) ?? _panels.Values.FirstOrDefault(static panel => panel.NeedsDrawing);
+
+    private bool IsPrewarmBlocked =>
+        NotificationWindow.AnyMoving
+        || _dockTransition != null
+        || (_opened ? _deckOpening || _panels.Values.Any(static panel => panel.IsRequested) : IsVisible);
+
     private string? NextPrewarm() =>
         PrewarmActions.FirstOrDefault(action =>
             !_failedPrewarms.Contains(action)
@@ -156,16 +172,25 @@ public partial class SessionDock
     private void OnPrewarmTick(object? sender, EventArgs e)
     {
         const string LOG_IDENT = "SessionDock::OnPrewarmTick";
-        if (_closed || _opened || IsVisible || !_activity.InGame || NextPrewarm() is not { } action)
+        SessionPanelWindow? unfinished = NextUnfinished();
+        string? action = unfinished == null ? NextPrewarm() : null;
+        if (_closed || !_activity.InGame || (unfinished == null && action == null))
         {
             _prewarmTimer?.Stop();
             return;
         }
         if (_prewarmTimer != null)
             _prewarmTimer.Interval = PrewarmSpacing;
-        if (NotificationWindow.AnyPresenting)
+        if (IsPrewarmBlocked)
             return;
         long started = Stopwatch.GetTimestamp();
+        if (unfinished != null)
+        {
+            FinishAhead(unfinished, started);
+            return;
+        }
+        if (action == null)
+            return;
         _prewarming = true;
         try
         {
@@ -185,6 +210,26 @@ public partial class SessionDock
         finally
         {
             _prewarming = false;
+        }
+    }
+
+    private static void FinishAhead(SessionPanelWindow panel, long started)
+    {
+        const string LOG_IDENT = "SessionDock::FinishAhead";
+        try
+        {
+            if (panel.NeedsLayout)
+                panel.LayOutAhead();
+            else
+                panel.DrawAhead();
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                $"Prepared the {panel.PanelKey} panel ahead of time in {Stopwatch.GetElapsedTime(started).TotalMilliseconds:0} ms"
+            );
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, $"The {panel.PanelKey} panel could not be finished ahead of time: " + ex.Message);
         }
     }
 

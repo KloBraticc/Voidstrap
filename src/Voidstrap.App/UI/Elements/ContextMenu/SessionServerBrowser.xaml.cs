@@ -21,7 +21,7 @@ using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionServerBrowser : Window
+public partial class SessionServerBrowser : Window, IDockPanelView
 {
     private enum BrowserTab
     {
@@ -33,6 +33,7 @@ public partial class SessionServerBrowser : Window
     private const string AllRegions = "All regions";
     private const double CardMinWidth = 260;
     private static readonly TimeSpan ScanTimeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan ScanLifetime = TimeSpan.FromSeconds(20);
     private readonly ActivityWatcher _activity;
     private readonly ServerMatchmaker? _matchmaker;
     private readonly ActivityData _gameData;
@@ -65,6 +66,8 @@ public partial class SessionServerBrowser : Window
     private bool _privateLoaded;
     private bool _joinBestWhenReady;
     private bool _avatarsLoading;
+    private bool _panelVisible;
+    private DateTime _scannedUtc;
 
     public SessionServerBrowser(ActivityWatcher activity, ServerMatchmaker? matchmaker = null)
         : this(activity, matchmaker, activity.Data.PlaceId, activity.Data.GameName) { }
@@ -101,7 +104,44 @@ public partial class SessionServerBrowser : Window
         _ = PortableOverlay.RunAsync(this, LoadQueuedAvatarsAsync);
     }
 
+    public bool StaysLoaded => ReferenceEquals(_gameData, _activity.Data);
+
+    public void Preload()
+    {
+        if (!_closed && !_busy)
+            ShowKnownServers();
+    }
+
+    public void SetPanelVisible(bool visible)
+    {
+        _panelVisible = visible;
+        if (_closed)
+            return;
+        if (!visible)
+        {
+            _joinBestWhenReady = false;
+            _rescanPending = false;
+            _scanCts?.Cancel();
+            return;
+        }
+        if (_tab == BrowserTab.Recent)
+        {
+            LoadRecentServers();
+            Render();
+        }
+        if (!_started)
+            Start();
+        else if (!_joining && (_busy || DateTime.UtcNow - _scannedUtc >= ScanLifetime))
+            _ = PortableOverlay.RunAsync(this, ScanServersAsync);
+    }
+
     private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (IsVisible)
+            Start();
+    }
+
+    private void Start()
     {
         if (_started)
             return;
@@ -338,6 +378,7 @@ public partial class SessionServerBrowser : Window
         {
             _joinBestWhenReady = false;
             ShowKnownServers();
+            StopLocating();
             ShowStatus(Strings.ContextMenu_ServerBrowser_RateLimited);
             return;
         }
@@ -375,6 +416,7 @@ public partial class SessionServerBrowser : Window
             StopLocating();
             if (scan.Listed > 0)
             {
+                _scannedUtc = DateTime.UtcNow;
                 ForgetUnlisted();
                 RememberServers(placeId);
             }
@@ -416,7 +458,7 @@ public partial class SessionServerBrowser : Window
             {
                 UpdateLoadingBar();
                 RefreshButton.IsEnabled = true;
-                if (_rescanPending)
+                if (_rescanPending && (_panelVisible || IsVisible))
                 {
                     _rescanPending = false;
                     _ = PortableOverlay.RunAsync(this, ScanServersAsync);

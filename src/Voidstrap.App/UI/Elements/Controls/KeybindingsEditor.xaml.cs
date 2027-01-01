@@ -82,6 +82,25 @@ public partial class KeybindingsEditor : UserControl
         ];
     }
 
+    public void ReadBindings()
+    {
+        Dictionary<string, OverlayShortcut?> current = BuildGroups()
+            .SelectMany(static group => group.Entries)
+            .ToDictionary(static entry => entry.Id, static entry => entry.Binding);
+        foreach (KeybindingEntry entry in AllEntries)
+        {
+            OverlayShortcut? binding = current[entry.Id];
+            if (binding == null ? entry.Binding is { IsSet: true } : !binding.SameAs(entry.Binding))
+                entry.Binding = binding;
+        }
+    }
+
+    public void CancelRecording()
+    {
+        StopRecording();
+        ShowStatus(null);
+    }
+
     private IEnumerable<KeybindingEntry> AllEntries => _groups.SelectMany(static group => group.Entries);
 
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)

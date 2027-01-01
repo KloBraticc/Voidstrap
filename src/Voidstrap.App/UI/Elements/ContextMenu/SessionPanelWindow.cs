@@ -52,8 +52,16 @@ public sealed partial class SessionPanelWindow : Window
     private bool _requested;
     private bool _closed;
     private bool _viewLoaded;
+    private bool _viewVisible;
     private bool _userClosed;
-    private bool _cloaked;
+    private readonly ContentControl _host;
+    private bool _laidOut;
+    private bool _drawn;
+    private bool _drawingAhead;
+    private bool _creatingHandle;
+    private bool _revealPending;
+    private int _revealTicket;
+    private bool _screenDragHidden;
     private const string PinGlyph = "\uE718";
 
     // The solid pin, clearly different from the outline one even when the accent colour is close to white
@@ -65,6 +73,12 @@ public sealed partial class SessionPanelWindow : Window
     public bool IsPinned { get; private set; }
     public bool IsClosed => _closed;
     public bool KeepsRunning => _key == "web" && App.Settings.Prop.OverlayBrowserKeepRunning;
+
+    public bool StaysLoaded => _view is not IDockPanelView view || view.StaysLoaded;
+
+    public bool NeedsLayout => !_laidOut && !_closed && !IsVisible;
+
+    public bool NeedsDrawing => _laidOut && !_drawn && !_closed && !IsVisible && Voidstrap.Utility.Platform.IsWindows;
 
     // Asked to be on screen whenever the dock is open, as opposed to only built ahead of time
     public bool IsRequested => _requested && !_closed;
@@ -146,12 +160,12 @@ public sealed partial class SessionPanelWindow : Window
         }
         TextBlock captionText = new()
         {
-            Text = title,
             FontSize = 12,
             FontWeight = FontWeights.Normal,
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
         };
+        captionText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(Title)) { Source = this });
         captionText.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
         caption.Children.Add(captionText);
         header.Children.Add(caption);
@@ -169,7 +183,7 @@ public sealed partial class SessionPanelWindow : Window
         actions.Children.Add(_pin);
         actions.Children.Add(_close);
         header.Children.Add(actions);
-        ContentControl host = new() { Content = body, Margin = new Thickness(1, 0, 1, 1) };
+        ContentControl host = _host = new() { Margin = new Thickness(1, 0, 1, 1) };
         if (underTitle != null)
         {
             // The view starts under the title bar, its scrolled content is pushed down by the bar's height
@@ -288,11 +302,11 @@ public sealed partial class SessionPanelWindow : Window
         frame.SetResourceReference(Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
         frame.SetResourceReference(Border.BorderBrushProperty, "SurfaceStrokeColorDefaultBrush");
         Content = frame;
+        host.Content = body;
         RestoreLayout();
         SourceInitialized += OnSourceReady;
         Loaded += OnLoaded;
         SizeChanged += OnSizeChanged;
-        ContentRendered += OnContentRendered;
         Closed += OnClosed;
         PreviewKeyDown += OnKey;
         PreviewMouseDown += OnPointerDown;
@@ -448,7 +462,8 @@ public sealed partial class SessionPanelWindow : Window
         _interactive = interactive;
         try
         {
-            _handle = PortableOverlay.Active ? PortableOverlay.Handle(this) : new WindowInteropHelper(this).EnsureHandle();
+            if (!CreateHandle())
+                return;
             UpdateInputStyle();
             ApplyBounds(RobloxWindowTracker.Current);
             if (activate && interactive && IsVisible)
@@ -463,6 +478,22 @@ public sealed partial class SessionPanelWindow : Window
         {
             App.Logger.WriteWarning("SessionPanelWindow", "The panel could not be shown: " + ex.Message);
         }
+    }
+
+    private bool CreateHandle()
+    {
+        if (_creatingHandle)
+            return false;
+        _creatingHandle = true;
+        try
+        {
+            _handle = PortableOverlay.Active ? PortableOverlay.Handle(this) : new WindowInteropHelper(this).EnsureHandle();
+        }
+        finally
+        {
+            _creatingHandle = false;
+        }
+        return !_closed;
     }
 
     public void Prepare()
@@ -485,13 +516,35 @@ public sealed partial class SessionPanelWindow : Window
                 };
                 warmup.Start();
             }
-            _handle = PortableOverlay.Active ? PortableOverlay.Handle(this) : new WindowInteropHelper(this).EnsureHandle();
+            if (!CreateHandle())
+                return;
             UpdateInputStyle();
+            if (_requested)
+                ApplyBounds(RobloxWindowTracker.Current);
         }
         catch (InvalidOperationException ex)
         {
             App.Logger.WriteWarning("SessionPanelWindow", "The panel could not be prepared: " + ex.Message);
         }
+    }
+
+    public void LayOutAhead()
+    {
+        if (!NeedsLayout)
+            return;
+        _laidOut = true;
+        PreloadView();
+        if (!Voidstrap.Utility.Platform.IsWindows || Content is not UIElement content)
+            return;
+        content.Measure(new Size(Width, Height));
+        content.Arrange(new Rect(0, 0, Width, Height));
+        content.UpdateLayout();
+    }
+
+    public void PreloadView()
+    {
+        if (!_closed && !_viewVisible)
+            (_view as IDockPanelView)?.Preload();
     }
 
     public void SetInteractive(bool interactive)
@@ -507,6 +560,8 @@ public sealed partial class SessionPanelWindow : Window
     {
         _requested = false;
         HidePanel();
+        if (!_closed && !StaysLoaded)
+            Close();
     }
 
     private void OnSourceReady(object? sender, EventArgs e)
@@ -583,17 +638,17 @@ public sealed partial class SessionPanelWindow : Window
 
     private void HidePanel()
     {
+        if (_drawingAhead)
+            return;
         StopEntrance();
         _placed = false;
         EndGesture();
+        bool wasVisible = _viewVisible;
         SetHostedViewVisible(false);
         if (_closed)
             return;
-        if (_key == "web" && !KeepsRunning)
-        {
-            Close();
-            return;
-        }
+        if (wasVisible && _key == "web" && !KeepsRunning)
+            UnloadView();
         if (!IsVisible)
             return;
         try
@@ -603,23 +658,23 @@ public sealed partial class SessionPanelWindow : Window
         catch (InvalidOperationException) { }
     }
 
+    private void UnloadView() => (_view as IDockPanelView)?.Unload();
+
     private void SetHostedViewVisible(bool visible)
     {
-        if (_view is SessionOverlayLayoutEditor layoutEditor)
-            layoutEditor.SetPanelVisible(visible);
-        else if (_view is SessionSearchPanel search)
-            search.SetPanelVisible(visible);
-        else if (_view is SessionNotificationSettings settings && Voidstrap.Utility.Platform.UsesLinuxHost)
-            settings.SetPanelVisible(visible);
+        if (_viewVisible == visible)
+            return;
+        _viewVisible = visible;
+        (_view as IDockPanelView)?.SetPanelVisible(visible);
     }
 
     internal void SetScreenDragHidden(bool hidden)
     {
         IsHitTestVisible = !hidden;
+        _screenDragHidden = hidden;
         if (Voidstrap.Utility.Platform.IsWindows && _handle != IntPtr.Zero)
         {
-            int value = hidden ? 1 : 0;
-            _ = DwmSetWindowAttribute(_handle, 13, ref value, sizeof(int));
+            SetCloak(hidden || _revealPending);
             return;
         }
         Opacity = hidden ? 0 : 1;
@@ -628,18 +683,71 @@ public sealed partial class SessionPanelWindow : Window
 
     private void SetCloak(bool cloak)
     {
-        if (_handle == IntPtr.Zero)
+        if (_handle == IntPtr.Zero || !Voidstrap.Utility.Platform.IsWindows)
             return;
         int value = cloak ? 1 : 0;
-        if (DwmSetWindowAttribute(_handle, 13, ref value, sizeof(int)) == 0)
-            _cloaked = cloak;
+        _ = DwmSetWindowAttribute(_handle, 13, ref value, sizeof(int));
     }
 
-    private void OnContentRendered(object? sender, EventArgs e)
+    private void RevealWhenDrawn()
     {
-        ContentRendered -= OnContentRendered;
-        if (_cloaked && !_closed)
-            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Render, new Action(() => SetCloak(false)));
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return;
+        SetCloak(true);
+        _drawn = true;
+        _revealPending = true;
+        _revealTicket++;
+        CompositionTarget.Rendering -= OnFrameRendering;
+        CompositionTarget.Rendering += OnFrameRendering;
+    }
+
+    private void OnFrameRendering(object? sender, EventArgs e)
+    {
+        CompositionTarget.Rendering -= OnFrameRendering;
+        int ticket = _revealTicket;
+        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => Reveal(ticket)));
+    }
+
+    private void Reveal(int ticket)
+    {
+        if (!_revealPending || ticket != _revealTicket)
+            return;
+        _revealPending = false;
+        if (_closed)
+            return;
+        if (_drawingAhead)
+        {
+            StopDrawingAhead();
+            Hide();
+        }
+        SetCloak(_screenDragHidden);
+        if (_requested && !IsVisible)
+            ApplyBounds(RobloxWindowTracker.Current);
+    }
+
+    public void DrawAhead()
+    {
+        if (!NeedsDrawing || _handle == IntPtr.Zero)
+            return;
+        _drawingAhead = true;
+        _host.Visibility = Visibility.Hidden;
+        RobloxWindowRect bounds = RobloxWindowTracker.Current;
+        if (bounds.Valid)
+            SetWindowPos(_handle, HwndTopmost, bounds.Left, bounds.Top, 0, 0, 0x0001 | 0x0010);
+        RevealWhenDrawn();
+        Show();
+    }
+
+    private void StopDrawingAhead()
+    {
+        _drawingAhead = false;
+        _host.Visibility = Visibility.Visible;
+    }
+
+    private void CancelReveal()
+    {
+        CompositionTarget.Rendering -= OnFrameRendering;
+        _revealPending = false;
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
@@ -674,7 +782,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void ApplyBounds(RobloxWindowRect bounds)
     {
-        if (_closed || (_handle == IntPtr.Zero && !PortableOverlay.Active))
+        if (_closed || _creatingHandle || (_handle == IntPtr.Zero && !PortableOverlay.Active))
             return;
         // Panels only show while the dock is open, pinned ones included
         if (!_requested || !_interactive || !bounds.Valid || !bounds.Foreground)
@@ -704,6 +812,11 @@ public sealed partial class SessionPanelWindow : Window
             int topOffset = UsableTopOffset(bounds, dpi);
             int left = UsableLeft(bounds, dpi) + (int)Math.Round(_x * Math.Max(0, UsableWidth(bounds, dpi) - pixelWidth));
             int top = bounds.Top + topOffset + (int)Math.Round(_y * Math.Max(0, usableHeight - pixelHeight));
+            if (_drawingAhead)
+            {
+                StopDrawingAhead();
+                RevealWhenDrawn();
+            }
             bool shown = IsVisible;
             if (shown && _placed && left == _lastLeft && top == _lastTop && pixelWidth == _lastWidth && pixelHeight == _lastHeight)
                 return;
@@ -723,16 +836,17 @@ public sealed partial class SessionPanelWindow : Window
                 SetWindowPos(_handle, HwndTopmost, left, top, pixelWidth, pixelHeight, 0x0010);
                 if (!shown)
                 {
-                    // The very first show is cloaked until WPF has drawn it, otherwise it appears blank for a frame
-                    if (!_viewLoaded && !_cloaked && Voidstrap.Utility.Platform.IsWindows)
-                        SetCloak(true);
+                    RevealWhenDrawn();
                     Show();
                 }
             }
+            if (_closed || !IsVisible)
+                return;
             if (!shown && Voidstrap.Utility.Platform.UsesLinuxHost)
                 StartEntrance();
             SetHostedViewVisible(true);
             ApplyLinuxRoundedCorners();
+            _laidOut = true;
             _placed = true;
             _lastLeft = left;
             _lastTop = top;
@@ -923,14 +1037,24 @@ public sealed partial class SessionPanelWindow : Window
     {
         if (_closed)
             return;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && _view is SessionNotificationSettings)
+        if (StaysLoaded)
         {
-            SetPinStateLive(false);
+            if (IsPinned)
+                SetPinStateLive(false);
             HideForSession();
+            UnloadView();
             HiddenByUser?.Invoke();
-            PortableOverlay.ReturnFocus();
+            if (PortableOverlay.Active)
+                SessionDock.ReturnFocusFromPanel();
             return;
         }
+        CloseForGood();
+    }
+
+    private void CloseForGood()
+    {
+        if (_closed)
+            return;
         _userClosed = true;
         if (PortableOverlay.Active)
             Dispatcher.BeginInvoke(new Action(CloseRequested));
@@ -958,7 +1082,7 @@ public sealed partial class SessionPanelWindow : Window
         Dispatcher.BeginInvoke(new Action(CloseByUser));
     }
 
-    private void OnViewClosed(object? sender, EventArgs e) => CloseByUser();
+    private void OnViewClosed(object? sender, EventArgs e) => CloseForGood();
 
     private void OnKey(object sender, KeyEventArgs e)
     {
@@ -1117,7 +1241,7 @@ public sealed partial class SessionPanelWindow : Window
         SourceInitialized -= OnSourceReady;
         Loaded -= OnLoaded;
         SizeChanged -= OnSizeChanged;
-        ContentRendered -= OnContentRendered;
+        CancelReveal();
         Closed -= OnClosed;
         PreviewKeyDown -= OnKey;
         PreviewMouseDown -= OnPointerDown;

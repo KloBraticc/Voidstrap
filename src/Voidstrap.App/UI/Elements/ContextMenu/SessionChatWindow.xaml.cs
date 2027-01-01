@@ -11,7 +11,7 @@ using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionChatWindow : Window
+public partial class SessionChatWindow : Window, IDockPanelView
 {
     private const int ConversationRefreshTicks = 6;
     private const int MaxMessages = 400;
@@ -37,6 +37,9 @@ public partial class SessionChatWindow : Window
     private bool _pollBusy;
     private bool _loadingOlder;
     private bool _autoOpened;
+    private bool _shown;
+    private bool _startRequested;
+    private bool _startFailed;
     private bool _closed;
     private DateTime _lastTypingUtc = DateTime.MinValue;
 
@@ -56,7 +59,7 @@ public partial class SessionChatWindow : Window
         Loaded -= OnLoaded;
         UIElement content = (UIElement)Content;
         Content = null;
-        _ = PortableOverlay.RunAsync(this, () => OnLoadedAsync(this, new RoutedEventArgs()));
+        Begin();
         return content;
     }
 
@@ -87,17 +90,79 @@ public partial class SessionChatWindow : Window
             }
         );
 
-    private void OnLoaded(object sender, RoutedEventArgs e) => _ = PortableOverlay.RunAsync(this, () => OnLoadedAsync(sender, e));
+    public void Preload()
+    {
+        if (!_startRequested)
+            _ = PortableOverlay.RunAsync(this, ShowKnownConversationsAsync);
+    }
 
-    private async Task OnLoadedAsync(object sender, RoutedEventArgs e)
+    public void SetPanelVisible(bool visible)
+    {
+        if (_closed)
+            return;
+        if (!visible)
+        {
+            _shown = false;
+            _poll.Stop();
+            return;
+        }
+        if (_startRequested && !_startFailed)
+        {
+            _shown = true;
+            if (_selfId > 0)
+            {
+                _poll.Start();
+                _ticks = ConversationRefreshTicks;
+                OnPoll(this, EventArgs.Empty);
+            }
+            return;
+        }
+        Begin();
+    }
+
+    private async Task ShowKnownConversationsAsync()
+    {
+        const string LOG_IDENT = "SessionChatWindow::ShowKnownConversationsAsync";
+        try
+        {
+            RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(_lifetimeToken);
+            if (_closed || _startRequested || self.Status != RobloxChatStatus.Ready)
+                return;
+            _selfId = self.Value;
+            if (RobloxChatMemory.Conversations(_selfId) is { } known)
+                ShowConversations(known);
+        }
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, "The known chats could not be shown ahead of time: " + ex.Message);
+        }
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (IsVisible)
+            Begin();
+    }
+
+    private void Begin()
     {
         Loaded -= OnLoaded;
+        _shown = true;
+        _startRequested = true;
+        _startFailed = false;
+        _ = PortableOverlay.RunAsync(this, BeginAsync);
+    }
+
+    private async Task BeginAsync()
+    {
         try
         {
             await StartAsync();
         }
         catch (Exception ex)
         {
+            _startFailed = true;
             App.Logger.WriteWarning("SessionChatWindow", "Chat could not be opened: " + ex.Message);
             if (!_closed)
                 ShowListStatus("Chat could not be opened");
@@ -106,12 +171,14 @@ public partial class SessionChatWindow : Window
 
     private async Task StartAsync()
     {
-        ShowListStatus("Loading chats");
+        if (_conversations.Count == 0)
+            ShowListStatus("Loading chats");
         RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(_lifetimeToken);
         if (_closed)
             return;
         if (self.Status != RobloxChatStatus.Ready)
         {
+            _startFailed = true;
             ShowListStatus(Describe(self.Status));
             ChatStatus.Text = Describe(self.Status);
             return;
@@ -120,7 +187,7 @@ public partial class SessionChatWindow : Window
         if (RobloxChatMemory.Conversations(_selfId) is { } known)
             ShowConversations(known);
         await LoadConversationsAsync();
-        if (!_closed)
+        if (!_closed && _shown)
             _poll.Start();
     }
 
@@ -170,7 +237,7 @@ public partial class SessionChatWindow : Window
         if (!_showFriends)
             RenderList(false);
 
-        if (!_autoOpened && _active == null && _conversations.Count > 0)
+        if (_shown && !_autoOpened && _active == null && _conversations.Count > 0)
         {
             _autoOpened = true;
             ChatListItem first = _conversations[0];

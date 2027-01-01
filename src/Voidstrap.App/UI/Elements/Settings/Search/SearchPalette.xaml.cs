@@ -278,6 +278,8 @@ public partial class SearchPalette : UserControl
     private void ShowRows(string text, List<SearchRow> rows, int count, string? emptyText, bool canRetry = false)
     {
         string? selected = _shownText == text ? (Results.SelectedItem as SearchRow)?.Key : null;
+        if (_shownText == text && Results.ItemsSource is List<SearchRow> shown && shown.Count == rows.Count && shown.Zip(rows).All(static pair => pair.First.LooksLike(pair.Second)))
+            rows = shown;
         _shownText = text;
         Results.ItemsSource = rows;
         bool isEmpty = count == 0 && (text.Length > 0 || rows.Count == 0);
@@ -304,7 +306,8 @@ public partial class SearchPalette : UserControl
             if (count > 0 || IsOnline(group) || group == _group)
                 chips.Add(new SearchChip(group, TitleOf(group), count, _group == group));
         }
-        Chips.ItemsSource = chips;
+        if (Chips.ItemsSource is not List<SearchChip> shown || !shown.SequenceEqual(chips))
+            Chips.ItemsSource = chips;
     }
 
     private static string TitleOf(SearchGroup group) => group switch

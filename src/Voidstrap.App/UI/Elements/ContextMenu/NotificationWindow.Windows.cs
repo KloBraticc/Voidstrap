@@ -32,7 +32,8 @@ public partial class NotificationWindow
     // The game's area (or the screen's work area) the notification is placed in, in screen pixels
     private Int32Rect _area;
     private static long _focusReturnedTicks;
-    private static int _presentingCount;
+    private static int _movingCount;
+    private bool _moving;
     private const int GameReturnMs = 30000;
     private const int GameCheckMs = 500;
 
@@ -40,7 +41,16 @@ public partial class NotificationWindow
 
     internal bool PinTopRight { get; init; }
 
-    internal static bool AnyPresenting => Volatile.Read(ref _presentingCount) > 0;
+    internal static bool AnyMoving => Volatile.Read(ref _movingCount) > 0;
+
+    private void SetMoving(bool moving)
+    {
+        if (_moving == moving)
+            return;
+        _moving = moving;
+        Interlocked.Add(ref _movingCount, moving ? 1 : -1);
+    }
+
     private int _placeLogs;
     private double _lastPlaceLeft = double.NaN;
     private double _lastPlaceTop = double.NaN;
@@ -64,7 +74,6 @@ public partial class NotificationWindow
 
         using CancellationTokenSource presentation = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCts.SafeToken(), item.Token);
         CancellationToken token = presentation.Token;
-        bool counted = false;
         try
         {
             if (!await WaitForGameAsync(token))
@@ -75,8 +84,7 @@ public partial class NotificationWindow
             RobloxWindowRect bounds = RobloxWindowTracker.Current;
             _dismissRequested = false;
             _presenting = true;
-            Interlocked.Increment(ref _presentingCount);
-            counted = true;
+            SetMoving(true);
             _placeLogs = 0;
             SetImage(item.Image);
             SetText(item.Text, item.Flag);
@@ -139,6 +147,7 @@ public partial class NotificationWindow
             }
             if (intro > 0)
                 await Task.Delay(intro, token);
+            SetMoving(false);
             EndCachedAnimation();
             _nativeSlide?.Stop(true);
             PlaceWindowsNotification(RobloxWindowTracker.Current);
@@ -164,6 +173,7 @@ public partial class NotificationWindow
                         : $"Notification expired after {clock.Elapsed.TotalSeconds:0.0}s"
                 );
             // Fades out while easing back down below the edge
+            SetMoving(true);
             _hoverTimer?.Stop();
             DismissButton.BeginAnimation(OpacityProperty, null);
             DismissButton.Opacity = 0;
@@ -202,8 +212,7 @@ public partial class NotificationWindow
         }
         finally
         {
-            if (counted)
-                Interlocked.Decrement(ref _presentingCount);
+            SetMoving(false);
             RobloxWindowTracker.Changed -= OnNotificationBoundsChanged;
             lock (Presenting)
                 Presenting.Remove(this);

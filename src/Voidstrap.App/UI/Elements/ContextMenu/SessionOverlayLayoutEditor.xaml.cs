@@ -22,7 +22,7 @@ using Wpf.Ui.Common;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionOverlayLayoutEditor : Window
+public partial class SessionOverlayLayoutEditor : Window, IDockPanelView
 {
     internal static SessionOverlayLayoutEditor? ActiveInstance { get; private set; }
 
@@ -67,7 +67,6 @@ public partial class SessionOverlayLayoutEditor : Window
     private readonly List<DockActionEditorItem> _dockActionItems = new();
 
     private OverlayStudioLayer _selectedLayer = OverlayStudioLayer.Readout;
-    private bool _panelVisible;
     private OverlayStudioLayer? _stageDraggingLayer;
     private Point _stageDragStartPointer;
     private Point _stageDragStartOrigin;
@@ -155,6 +154,10 @@ public partial class SessionOverlayLayoutEditor : Window
         private void OnPropertyChanged(string propertyName) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
+
+    private bool _panelVisible;
+
+    private int _inspectorsReady;
 
     private readonly System.Windows.Threading.DispatcherTimer _presetPickerTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
 
@@ -287,16 +290,37 @@ public partial class SessionOverlayLayoutEditor : Window
         return wrapper;
     }
 
-    internal void SetPanelVisible(bool visible)
+    public void Preload() => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(LayOutNextInspector));
+
+    private void LayOutNextInspector()
     {
-        if (!visible)
-            CloseScreenDragWindow();
-        else if (!_panelVisible)
+        FrameworkElement[] inspectors = [NotificationsInspector, DockInspector, CrosshairInspector, KeystrokesInspector, PanelsInspector, MusicInspector];
+        if (_closed || _panelVisible || _inspectorsReady >= inspectors.Length)
+            return;
+        FrameworkElement inspector = inspectors[_inspectorsReady++];
+        if (inspector.Visibility == Visibility.Collapsed)
         {
-            RefreshKeystrokesMacInputRow();
-            NotificationSettings.RefreshFromSettings();
+            if (inspector == DockInspector && !_dockActionRowsLoaded)
+                LoadDockActionRows();
+            inspector.Visibility = Visibility.Hidden;
+            inspector.UpdateLayout();
+            inspector.Visibility = Visibility.Collapsed;
         }
+        Preload();
+    }
+
+    public void SetPanelVisible(bool visible)
+    {
         _panelVisible = visible;
+        if (visible)
+        {
+            LoadAllControls();
+            if (_selectedLayer == OverlayStudioLayer.Panels)
+                RebuildPanelsList();
+            return;
+        }
+        CloseScreenDragWindow();
+        MusicSettings.CompletePendingChanges();
     }
 
     private void RefreshKeystrokesMacInputRow()

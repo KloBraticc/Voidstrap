@@ -7,13 +7,12 @@ using Voidstrap.UI.Elements.ContextMenu;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionNotificationSettings : Window
+public partial class SessionNotificationSettings : Window, IDockPanelView
 {
     private const string ShortcutHintText = "The key combination that opens the overlay.";
     private bool _ready;
     private bool _closed;
     private bool _recording;
-    private bool _panelVisible;
     internal bool IsRecordingShortcut => _recording;
 
     public SessionNotificationSettings()
@@ -26,15 +25,17 @@ public partial class SessionNotificationSettings : Window
         IsVisibleChanged += OnVisibleChanged;
     }
 
-    internal void SetPanelVisible(bool visible)
+    public void SetPanelVisible(bool visible)
     {
-        if (_closed || _panelVisible == visible)
+        if (_closed)
             return;
-        _panelVisible = visible;
         if (!visible)
+        {
             StopRecording(false);
-        else
-            RefreshClipperToggle();
+            return;
+        }
+        ShowShortcut();
+        RefreshClipperToggle();
     }
 
     private void OnClosed(object? sender, EventArgs e)

@@ -33,6 +33,11 @@ internal sealed record SearchRow(HighlightedText Title)
 
     public override string ToString() => Title.Text;
 
+    public bool LooksLike(SearchRow other) =>
+        (Key, Icon, Detail, Shortcut, ImageUrl) == (other.Key, other.Icon, other.Detail, other.Shortcut, other.ImageUrl)
+        && Title.Text == other.Title.Text
+        && Subtitle.Text == other.Subtitle.Text;
+
     public static SearchRow Header(string title) => new(HighlightedText.Plain(title));
 
     public static SearchRow Of(SearchEntry entry, SearchQuery query)

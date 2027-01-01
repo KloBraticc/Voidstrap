@@ -179,7 +179,7 @@
             <TextBlock Margin="0,0,10,0" VerticalAlignment="Center" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding AccountText, Mode=OneWay}" Visibility="{Binding AccountText, Mode=OneWay, Converter={StaticResource TextToVisibility}}" />
           </DockPanel>
           <StackPanel Grid.Column="1" Orientation="Horizontal">
-            <ui:ProgressRing Width="18" Height="18" Margin="8,0,4,0" IsIndeterminate="True" Visibility="{Binding IsSubmitting, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <ui:ProgressRing Width="18" Height="18" Margin="8,0,4,0" IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}, Mode=OneWay}" Visibility="{Binding IsSubmitting, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
             <ui:Button Style="{StaticResource TextAction}" Appearance="Primary" Command="{Binding SignInCommand}" Content="{resources:Loc Accounts_SignIn_LogIn}" Visibility="{Binding CanSignIn, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
             <ui:Button Style="{StaticResource TextAction}" Appearance="Primary" Command="{Binding SubmitCommand}" Content="{resources:Loc Ui_Session_SubmitReview}" Visibility="{Binding CanSignIn, Mode=OneWay, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
           </StackPanel>

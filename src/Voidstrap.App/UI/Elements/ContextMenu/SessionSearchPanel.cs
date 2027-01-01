@@ -6,7 +6,7 @@ using Voidstrap.UI.Elements.Settings.Search;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-internal sealed class SessionSearchPanel : Window
+internal sealed class SessionSearchPanel : Window, IDockPanelView
 {
     private readonly SessionDock _dock;
 
@@ -38,7 +38,9 @@ internal sealed class SessionSearchPanel : Window
         _ = PortableOverlay.RunAsync(this, LoadGamesAsync);
     }
 
-    internal void SetPanelVisible(bool visible)
+    public void Preload() => _palette.Open(false);
+
+    public void SetPanelVisible(bool visible)
     {
         if (_isShown == visible)
             return;

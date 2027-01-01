@@ -7,7 +7,7 @@ using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionHubPanel : Window
+public partial class SessionHubPanel : Window, IDockPanelView
 {
     private readonly CancellationTokenSource _lifetime = new();
     private readonly ObservableCollection<GameUpdatePost> _news = new();
@@ -17,6 +17,8 @@ public partial class SessionHubPanel : Window
     private readonly long _universeId;
     private readonly string _gameName;
     private volatile bool _closed;
+    private bool _loading;
+    private DateTime _loadedUtc;
 
     private sealed record HubCache(DateTime At, List<GameUpdatePost> News, List<GameSocialLink> Links, List<LibraryEventEntry> Events);
 
@@ -37,7 +39,25 @@ public partial class SessionHubPanel : Window
         BadgeList.ItemsSource = _badges;
         Reviews.SetGame(_universeId, activity?.Data?.PlaceId ?? 0);
         Closed += OnHubClosed;
-        _ = LoadAsync();
+    }
+
+    public void SetPanelVisible(bool visible)
+    {
+        if (visible && !_closed && !_loading && DateTime.UtcNow - _loadedUtc >= CacheLifetime)
+            _ = RefreshAsync();
+    }
+
+    private async Task RefreshAsync()
+    {
+        _loading = true;
+        try
+        {
+            await LoadAsync();
+        }
+        finally
+        {
+            _loading = false;
+        }
     }
 
     private void OnHubClosed(object? sender, EventArgs e)
@@ -74,6 +94,7 @@ public partial class SessionHubPanel : Window
                 Fill(_events, cached.Events);
                 ShowEmptyStates();
             });
+            _loadedUtc = cached.At;
             await badges;
             return;
         }
@@ -98,6 +119,7 @@ public partial class SessionHubPanel : Window
                 foreach (long stale in Cache.Where(pair => now - pair.Value.At >= CacheLifetime).Select(static pair => pair.Key).ToList())
                     Cache.Remove(stale);
                 Cache[_universeId] = new HubCache(now, newsList, linkList, eventList);
+                _loadedUtc = now;
             }
             await badges;
         }

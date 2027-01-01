@@ -18,7 +18,7 @@ using Microsoft.Web.WebView2.Wpf;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionWebBrowser : Window
+public partial class SessionWebBrowser : Window, IDockPanelView
 {
     private const string LogIdent = "SessionWebBrowser";
     private const int MaxRebuildsPerMinute = 3;
@@ -82,6 +82,7 @@ public partial class SessionWebBrowser : Window
     private bool _rebuilding;
     private bool _closed;
     private bool _panelHidden;
+    private bool _engineWanted;
 
     public SessionWebBrowser()
     {
@@ -93,9 +94,7 @@ public partial class SessionWebBrowser : Window
         _saveTimer.Tick += OnSaveTick;
         _sleepTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMinutes(1) };
         _sleepTimer.Tick += OnSleepTick;
-        _sleepTimer.Start();
         InitializeChrome();
-        Loaded += OnLoaded;
         Closed += OnClosed;
         ViewHost.IsVisibleChanged += OnHostVisibleChanged;
     }
@@ -115,11 +114,28 @@ public partial class SessionWebBrowser : Window
     private bool IsSplitShown =>
         _splitLeft != null && _splitRight != null && (ReferenceEquals(_active, _splitLeft) || ReferenceEquals(_active, _splitRight));
 
-    private void OnLoaded(object sender, RoutedEventArgs e)
+    public void SetPanelVisible(bool visible)
     {
-        Loaded -= OnLoaded;
-        RestoreTabs();
+        if (!visible || _closed || _engineWanted)
+            return;
+        _engineWanted = true;
+        _sleepTimer.Start();
+        if (_tabs.Count == 0)
+            RestoreTabs();
         _ = StartAsync();
+    }
+
+    public void Unload()
+    {
+        if (_closed || !_engineWanted)
+            return;
+        _engineWanted = false;
+        _sleepTimer.Stop();
+        _ = SaveSessionAsync();
+        CloseFloatingParts();
+        StopChrome();
+        TearDownAll();
+        _sharedEnvironment = null;
     }
 
     // ---- Starting, restoring and rebuilding ----
@@ -162,7 +178,7 @@ public partial class SessionWebBrowser : Window
         try
         {
             CoreWebView2Environment environment = await GetEnvironmentAsync();
-            if (_closed)
+            if (_closed || !_engineWanted)
                 return;
             _environment = environment;
             HookEnvironment(environment);
@@ -1351,7 +1367,6 @@ public partial class SessionWebBrowser : Window
         _closed = true;
         CloseFloatingParts();
         ReleaseChrome();
-        Loaded -= OnLoaded;
         Closed -= OnClosed;
         ViewHost.IsVisibleChanged -= OnHostVisibleChanged;
         TearDownAll();

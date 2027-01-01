@@ -436,6 +436,7 @@ public partial class SessionDock : Window
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
         }
+        panel.Title = title;
         if (_prewarming)
         {
             panel.Prepare();
@@ -721,17 +722,12 @@ public partial class SessionDock : Window
         StopHeartbeat();
         CancelRefresh();
         HidePopout();
-        // Pinned panels belong to the dock: they hide with it and come back when it opens. The rest close.
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
         {
-            if (panel.PanelKey == HubKey)
-                panel.Close();
-            else if (panel.IsPinned || keepPanels || !panel.IsRequested || panel.KeepsRunning)
+            if (!panel.IsRequested || (panel.PanelKey != HubKey && (panel.IsPinned || keepPanels || panel.KeepsRunning)))
                 panel.SetInteractive(false);
-            else if (panel.PanelKey == SearchKey)
-                panel.HideForSession();
             else
-                panel.Close();
+                panel.HideForSession();
         }
         FadeDimmer(0);
         StartDockTransition(false, animate, playSound);
@@ -1181,6 +1177,7 @@ public partial class SessionDock : Window
         _deckOpening = false;
         RefreshDeckVisibility();
         RaiseAboveDimmer();
+        StartPrewarm(PrewarmDelay);
     }
 
     private void RestorePinnedPanels()
@@ -1521,7 +1518,7 @@ public partial class SessionDock : Window
         if (!Voidstrap.Utility.Platform.IsWindows)
             RaiseDockWindow(this);
         RaiseMusicPlayer();
-        foreach (SessionPanelWindow panel in _panels.Values)
+        foreach (SessionPanelWindow panel in _panels.Values.ToArray())
             if (!ReferenceEquals(panel, active))
                 RaiseDockWindow(panel);
         if (!ReferenceEquals(_popout, active))

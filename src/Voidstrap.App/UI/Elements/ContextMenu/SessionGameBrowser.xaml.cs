@@ -21,7 +21,7 @@ using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyPropertyChanged
+public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyPropertyChanged, IDockPanelView
 {
     private const double TileMinWidth = 150;
     private int _columns = 4;
@@ -53,6 +53,8 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
     private readonly DispatcherTimer _searchTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private CancellationTokenSource? _searchCts;
     private bool _continueLoaded;
+    private long _continuePlaceId;
+    private bool _continueLoading;
     private bool _favoritesLoaded;
     private List<GameBrowserTile> _continue = new();
     private List<GameBrowserTile> _favorites = new();
@@ -109,12 +111,30 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
             SetBusy(false, Strings.ContextMenu_GameBrowser_NoFavorites);
     }
 
-    private void OnLoaded(object sender, RoutedEventArgs e)
-        => _ = PortableOverlay.RunAsync(this, () => OnLoadedAsync(sender, e));
+    public void Preload() => RefreshContinue();
 
-    private async Task OnLoadedAsync(object sender, RoutedEventArgs e)
+    public void SetPanelVisible(bool visible)
     {
-        Loaded -= OnLoaded;
+        if (visible)
+            RefreshContinue();
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e) => RefreshContinue();
+
+    private void RefreshContinue()
+    {
+        long placeId = _activity.InGame ? _activity.Data.PlaceId : 0;
+        if (_closed || (_continueLoaded && _continuePlaceId == placeId) || (_continueLoading && _continuePlaceId == placeId))
+            return;
+        _continuePlaceId = placeId;
+        _continueLoaded = false;
+        if (_mode == "search" && SearchBox.Text.Trim().Length < 2)
+            _ = PortableOverlay.RunAsync(this, RefreshContinueAsync);
+    }
+
+    private async Task RefreshContinueAsync()
+    {
+        _continueLoading = true;
         try
         {
             await LoadContinueAsync();
@@ -122,6 +142,10 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         catch (Exception ex)
         {
             App.Logger.WriteWarning("SessionGameBrowser", "Recent games could not be shown: " + ex.Message);
+        }
+        finally
+        {
+            _continueLoading = false;
         }
     }
 

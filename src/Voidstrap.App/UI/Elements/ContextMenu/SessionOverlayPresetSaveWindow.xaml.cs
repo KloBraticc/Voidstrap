@@ -7,8 +7,10 @@ using Voidstrap.UI.Elements.ContextMenu;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
-public partial class SessionOverlayPresetSaveWindow : Window
+public partial class SessionOverlayPresetSaveWindow : Window, IDockPanelView
 {
+    public bool StaysLoaded => false;
+
     public const string ToolKey = "overlay-preset-save";
     public const string CrosshairToolKey = "crosshair-preset-save";
 
