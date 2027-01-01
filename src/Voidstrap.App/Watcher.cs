@@ -377,6 +377,10 @@ public partial class Watcher : IDisposable
         Voidstrap.Integrations.Overlays.OverlayHub.Refresh();
         RunOnApplicationDispatcher(ReconcileRuntimeSessionWindows);
         MenuContainer.SyncClipperHotkey();
+        MenuContainer.SyncSessionDockHotkey();
+        MenuContainer.SyncCrosshairHotkey();
+        MenuContainer.SyncCatalogHotkeys();
+        MenuContainer.SyncRiShadeHotkey();
         ClipperService.ApplySettings();
     }
 

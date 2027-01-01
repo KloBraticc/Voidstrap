@@ -104,6 +104,7 @@ public partial class MenuContainer : WpfUiWindow
     private OverlayShortcut? _registeredCrosshairShortcut;
     private IDisposable? _portableCrosshairHotkey;
     private readonly Dictionary<int, string> _catalogHotkeyCommands = [];
+    private string _registeredCatalog = string.Empty;
     private readonly Dictionary<int, IDisposable> _portableCatalogHotkeys = [];
     private readonly ClipperIndicator? _clipperIndicator;
     private int _clipperTriggered;
@@ -265,6 +266,13 @@ public partial class MenuContainer : WpfUiWindow
     {
         if (_closed)
             return;
+        string requested = string.Join(
+            '|',
+            (App.Settings.Prop.SessionKeybindings ?? []).Where(entry => entry.Value?.IsSet == true).Select(entry => $"{entry.Key}:{entry.Value.Modifiers}:{entry.Value.Key}")
+        );
+        if (requested == _registeredCatalog)
+            return;
+        _registeredCatalog = requested;
         if (Voidstrap.Utility.Platform.IsWindows)
         {
             foreach (int id in _catalogHotkeyCommands.Keys.ToArray())
@@ -363,12 +371,15 @@ public partial class MenuContainer : WpfUiWindow
             return;
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             return;
+        bool wanted = App.Settings.Prop.RiShadeEnabled && Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.RuntimeSupported && _activityWatcher != null;
+        if (wanted == _riShadeHotkeyRegistered)
+            return;
         _portableRiShadeHome?.Dispose();
         _portableRiShadeInsert?.Dispose();
         _portableRiShadeHome = null;
         _portableRiShadeInsert = null;
         _riShadeHotkeyRegistered = false;
-        if (App.Settings.Prop.RiShadeEnabled && Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.RuntimeSupported && _activityWatcher != null)
+        if (wanted)
         {
             Action toggle = () =>
             {
