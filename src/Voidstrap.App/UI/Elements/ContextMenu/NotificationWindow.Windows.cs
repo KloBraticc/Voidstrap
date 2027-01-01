@@ -33,6 +33,8 @@ public partial class NotificationWindow
     private Int32Rect _area;
     private static long _focusReturnedTicks;
     private static int _presentingCount;
+    private const int GameReturnMs = 30000;
+    private const int GameCheckMs = 500;
 
     private static readonly List<NotificationWindow> Presenting = new();
 
@@ -60,15 +62,17 @@ public partial class NotificationWindow
                 SizeChanged += OnNotificationSizeChanged;
         }
 
-        RobloxWindowRect bounds = RobloxWindowTracker.Current;
-        if (OverlayHub.InGame && (!bounds.Valid || !bounds.Foreground))
-            return;
-
         using CancellationTokenSource presentation = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCts.SafeToken(), item.Token);
         CancellationToken token = presentation.Token;
         bool counted = false;
         try
         {
+            if (!await WaitForGameAsync(token))
+            {
+                App.Logger.WriteLine("NotificationWindow", "Notification skipped because Roblox stayed in the background");
+                return;
+            }
+            RobloxWindowRect bounds = RobloxWindowTracker.Current;
             _dismissRequested = false;
             _presenting = true;
             Interlocked.Increment(ref _presentingCount);
@@ -200,6 +204,7 @@ public partial class NotificationWindow
         {
             if (counted)
                 Interlocked.Decrement(ref _presentingCount);
+            RobloxWindowTracker.Changed -= OnNotificationBoundsChanged;
             lock (Presenting)
                 Presenting.Remove(this);
             _presenting = false;
@@ -221,6 +226,20 @@ public partial class NotificationWindow
                 NotificationText.Inlines.Clear();
             }
         }
+    }
+
+    private static async Task<bool> WaitForGameAsync(CancellationToken token)
+    {
+        if (!OverlayHub.InGame)
+            return true;
+        long until = Environment.TickCount64 + GameReturnMs;
+        while (RobloxWindowTracker.Current is not { Valid: true, Foreground: true })
+        {
+            if (!OverlayHub.InGame || Environment.TickCount64 >= until)
+                return false;
+            await Task.Delay(GameCheckMs, token);
+        }
+        return true;
     }
 
     // Applied on every notification so changes in the notification settings show on the next one
@@ -738,7 +757,6 @@ public partial class NotificationWindow
         _nativeSlide?.Stop(true);
         _presenting = false;
         _dismissRequested = true;
-        RobloxWindowTracker.Changed -= OnNotificationBoundsChanged;
         DismissButton.MouseLeftButtonDown -= OnDismissNotification;
         MouseMove -= OnNotificationMouse;
         MouseLeave -= OnNotificationMouse;
