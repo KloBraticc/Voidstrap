@@ -35,8 +35,6 @@ namespace Voidstrap.Integrations.Fullscreen
 
         private static uint _hookThreadId;
 
-        private static nint _hook;
-
         private static nint _guardHwnd;
 
         private static int _left;
@@ -102,7 +100,7 @@ namespace Voidstrap.Integrations.Fullscreen
             {
                 if (_hookThread != null)
                     return;
-                _hookThread = new Thread(RunHook) { IsBackground = true, Name = "RobloxTitleBarGuard", Priority = ThreadPriority.AboveNormal };
+                _hookThread = new Thread(RunHook) { IsBackground = true, Name = "RobloxTitleBarGuard" };
                 _hookThread.Start();
             }
         }
@@ -184,9 +182,11 @@ namespace Voidstrap.Integrations.Fullscreen
                     return;
                 _hookThreadId = GetCurrentThreadId();
             }
+            CompositorPriority.SetThread(CompositorPriority.TimeCritical);
+            CompositorPriority.LeaveEfficiencyMode();
             _ = SetThreadDpiAwarenessContext(PerMonitorAwareV2);
-            _hook = SetWindowsHookExW(WH_MOUSE_LL, (nint)(delegate* unmanaged<int, nint, nint, nint>)&HookProc, GetModuleHandleW(null), 0);
-            if (_hook == 0)
+            nint hook = SetWindowsHookExW(WH_MOUSE_LL, (nint)(delegate* unmanaged<int, nint, nint, nint>)&HookProc, GetModuleHandleW(null), 0);
+            if (hook == 0)
             {
                 App.Logger.WriteWarning(LOG_IDENT, "The mouse hook could not be installed, error " + Marshal.GetLastPInvokeError());
                 return;
@@ -199,8 +199,7 @@ namespace Voidstrap.Integrations.Fullscreen
             }
             finally
             {
-                _ = UnhookWindowsHookEx(_hook);
-                _hook = 0;
+                _ = UnhookWindowsHookEx(hook);
             }
         }
 

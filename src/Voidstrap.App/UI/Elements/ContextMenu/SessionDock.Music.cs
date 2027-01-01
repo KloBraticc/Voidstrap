@@ -62,6 +62,7 @@ public sealed partial class SessionDock
         else if (!wanted && _musicTimer.IsEnabled)
             StopMusicPlayer();
         UpdateMusicVisibility();
+        MusicIslandOverlayWindow.SyncWithDock();
     }
 
     public void ApplyMusicSettings()

@@ -20,6 +20,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private const double MouseDecayMs = 120.0;
 
+    private static readonly int ReleaseFadeFrameRate = LowEndPc.Processor ? 30 : 60;
+
     private static readonly DoubleAnimation ReleaseFade = CreateReleaseFade();
     private readonly DispatcherTimer _statsTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(StatsIntervalMs) };
     private readonly DispatcherTimer _trailTimer = new(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(TrailIntervalMs) };
@@ -57,9 +59,12 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         _mouseTimer.Tick += OnMouseTick;
         Loaded += OnViewLoaded;
         Unloaded += OnViewUnloaded;
+        IsVisibleChanged += OnViewVisibleChanged;
     }
 
     public bool IsRunning { get; private set; }
+
+    private bool IsShown => IsRunning && IsLoaded && IsVisible;
 
     internal IReadOnlyList<KeystrokeKeyVisual> Keys => _keys;
 
@@ -155,7 +160,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
             return;
         foreach (KeystrokeKeyVisual key in _keys)
             ApplyText(key, _held.Contains(key.Input));
-        if (IsLoaded)
+        if (IsShown)
             _rgb.Start();
     }
 
@@ -284,7 +289,17 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private void OnViewLoaded(object sender, RoutedEventArgs e) => StartTimers();
 
-    private void OnViewUnloaded(object sender, RoutedEventArgs e)
+    private void OnViewUnloaded(object sender, RoutedEventArgs e) => StopTimers();
+
+    private void OnViewVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (IsVisible)
+            StartTimers();
+        else
+            StopTimers();
+    }
+
+    private void StopTimers()
     {
         _statsTimer.Stop();
         _trailTimer.Stop();
@@ -294,7 +309,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private void StartTimers()
     {
-        if (!IsRunning || !IsLoaded)
+        if (!IsShown)
             return;
         _rgb?.Start();
         StartStatsTimer();
@@ -308,7 +323,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private void StartStatsTimer()
     {
-        if (!IsRunning || !IsLoaded || (_cpsTexts.Count == 0 && _statTexts.Count == 0))
+        if (!IsShown || (_cpsTexts.Count == 0 && _statTexts.Count == 0))
             return;
         if (!_statsTimer.IsEnabled)
             _statsTimer.Start();
@@ -316,7 +331,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private void StartTrailTimer()
     {
-        if (!IsRunning || !IsLoaded || _trailTimer.IsEnabled)
+        if (!IsShown || _trailTimer.IsEnabled)
             return;
         if (_keys.Any(static key => key.PressTrail is { ActiveCount: > 0 }))
             _trailTimer.Start();
@@ -324,9 +339,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private void Reset()
     {
-        _statsTimer.Stop();
-        _trailTimer.Stop();
-        _mouseTimer.Stop();
+        StopTimers();
         _rgb?.Dispose();
         _rgb = null;
         IsRunning = false;
@@ -365,6 +378,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     private static DoubleAnimation CreateReleaseFade()
     {
         DoubleAnimation animation = new(1.0, 0.0, TimeSpan.FromMilliseconds(ReleaseFadeMs), FillBehavior.Stop);
+        Timeline.SetDesiredFrameRate(animation, ReleaseFadeFrameRate);
         animation.Freeze();
         return animation;
     }
@@ -467,6 +481,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         _mouseTimer.Tick -= OnMouseTick;
         Loaded -= OnViewLoaded;
         Unloaded -= OnViewUnloaded;
+        IsVisibleChanged -= OnViewVisibleChanged;
         Reset();
         _telemetry.Reset();
         Content = null;

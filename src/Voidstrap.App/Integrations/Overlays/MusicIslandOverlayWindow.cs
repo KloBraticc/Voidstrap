@@ -16,6 +16,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     private const string ResourceKey = "MusicIslandOverlayWindow";
     private const double EdgeMargin = 14;
     private const double EnvelopeHeight = 520;
+    private const double CompactEnvelopeHeight = 64;
     private const double CompactShellHeight = 44;
 
     private static MusicIslandOverlayWindow? _active;
@@ -27,7 +28,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     private readonly double _room;
     private readonly RobloxOverlayAnchor _anchor;
     private readonly DispatcherTimer _poll = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) };
-    private readonly DispatcherTimer _clock = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(200) };
+    private readonly DispatcherTimer _clock = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(500) };
     private readonly DispatcherTimer _feedbackTimer = new(DispatcherPriority.Background);
     private readonly DispatcherTimer _collapseTimer = new(DispatcherPriority.Background);
     private readonly DispatcherTimer _inputRegionTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(50) };
@@ -38,6 +39,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     private bool _disposed;
     private bool _shown;
     private bool _expanded;
+    private bool _tall;
     private bool _hovered;
     private bool _pressClosedVolume;
     private bool _polling;
@@ -111,19 +113,15 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         }
         _active = new MusicIslandOverlayWindow(WantsInteractive);
         application.Resources[ResourceKey] = _active;
-        _active.Show();
+        _active.Open();
     }
 
     public static void SyncWithDock()
     {
-        if (_active is { _disposed: false } active)
-            active.UpdateVisibility();
-    }
-
-    public static void Refresh()
-    {
-        if (_active is { _disposed: false } active)
-            _ = active.RefreshNowAsync(force: true);
+        if (_active is not { _disposed: false } active)
+            return;
+        active.SyncMusicPanelState();
+        active.UpdateVisibility();
     }
 
     public static void ToggleExpanded()
@@ -189,7 +187,6 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         Focusable = false;
         WindowStartupLocation = WindowStartupLocation.Manual;
         SizeToContent = SizeToContent.Manual;
-        Opacity = _screenDragHidden ? 0 : 1;
         UseLayoutRounding = true;
         SnapsToDevicePixels = true;
         LinuxOverlaySurface.ReleaseMainWindowClaim(this);
@@ -204,7 +201,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _view.QueueRequested += OnQueueRequested;
         _view.ShellAnimationCompleted += OnShellAnimationCompleted;
         _view.InputBoundsChanged += OnInputBoundsChanged;
-        _view.MovingChanged += ApplyNativeInputRegion;
+        _view.MovingChanged += OnMovingChanged;
         _view.PillClicked += OnPillClicked;
         PreviewMouseLeftButtonDown += OnPreviewMouseDown;
         Content = new Border { Padding = new Thickness(_room), Child = _view };
@@ -216,10 +213,11 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _inputRegionTimer.Tick += OnInputRegionTimerTick;
         SizeChanged += OnWindowSizeChanged;
 
-        _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputeOverlayPosition);
+        _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputeOverlayPosition) { Suspended = true };
         SpotifyNowPlaying.CurrentChanged += OnCurrentChanged;
         SpotifyNowPlaying.Feedback += OnServiceFeedback;
         Loaded += OnLoaded;
+        IsVisibleChanged += OnVisibleChanged;
         Closed += OnClosed;
 
         _track = SpotifyNowPlaying.Current;
@@ -270,12 +268,24 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         return dock?.IsOpen == true && dock.IsMusicPanelOpen;
     }
 
+    private void Open()
+    {
+        _anchor.Open();
+        ApplyWindowStyle();
+        _poll.Start();
+        _ = RefreshNowAsync();
+    }
+
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         ApplyWindowStyle();
         UpdateNativeInputRegion();
-        _poll.Start();
-        _ = RefreshNowAsync(force: true);
+    }
+
+    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (IsVisible && !_initialRefreshPending)
+            _ = RefreshNowAsync();
     }
 
     private void ApplySettings()
@@ -289,7 +299,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         ApplyWindowStyle();
     }
 
-    private async Task RefreshNowAsync(bool force)
+    private async Task RefreshNowAsync()
     {
         if (_disposed || _polling)
             return;
@@ -323,9 +333,8 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     private async void OnPollTick(object? sender, EventArgs e)
     {
         SyncMusicPanelState();
-        if (_polling)
-            return;
-        await RefreshNowAsync(force: false);
+        if (RobloxWindowTracker.Current.Foreground)
+            await RefreshNowAsync();
     }
 
     private void OnClockTick(object? sender, EventArgs e)
@@ -348,7 +357,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     private void ApplyTrack(MusicPlaybackSnapshot? track)
     {
-        if (_disposed)
+        if (_disposed || ReferenceEquals(_track, track))
             return;
         MusicPlaybackSnapshot? previous = _track;
         bool naturalChange = previous != null && track != null && (previous.Title != track.Title || previous.Artist != track.Artist);
@@ -396,7 +405,6 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _shown = show;
         if (!show)
         {
-            _clock.Stop();
             _collapseTimer.Stop();
             _queueRequestVersion++;
             _feedbackTimer.Stop();
@@ -409,20 +417,29 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             _view.AnimateShellHeight(from, _view.TargetCompactShellHeight, true);
             _view.Leave(animate: !_screenDragHidden);
             _expanded = false;
+            if (!_view.IsLeaving)
+                _anchor.Suspended = true;
         }
         else
         {
-            _clock.Start();
+            _tall = _expanded;
             _view.SetTrack(_track);
             _view.SetFeedback(_feedback);
             _view.SetExpanded(_expanded);
             _view.Appear();
             _view.SetMusicAvailable(SessionDock.ActiveInstance != null && _interactive);
             ResizeToContent();
-            _anchor.Refresh();
+            _anchor.Suspended = false;
         }
+        UpdateClock();
         ApplyWindowStyle();
         UpdateNativeInputRegion();
+    }
+
+    private void UpdateClock()
+    {
+        _clock.IsEnabled = _shown && (_expanded || _hovered);
+        MemoryManager.SetOverlayActive(ResourceKey, _clock.IsEnabled);
     }
 
     private void SyncMusicPanelState()
@@ -489,6 +506,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             return;
         _hovered = true;
         _view.SetHovered(true);
+        UpdateClock();
     }
 
     private void OnPointerLeft()
@@ -513,6 +531,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _view.SetHovered(false);
         if (_expanded)
             SetExpanded(false);
+        UpdateClock();
     }
 
     private void SetExpanded(bool expanded)
@@ -533,8 +552,18 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             _queueRequestVersion++;
         double from = _view.DisplayedShellHeight;
         double previousTop = Top;
+        if (expanded)
+        {
+            _view.SetMusicAvailable(SessionDock.ActiveInstance != null && _interactive);
+            if (!_tall)
+            {
+                _tall = true;
+                ResizeToContent();
+            }
+        }
         _expanded = expanded;
         _view.SetExpanded(expanded);
+        UpdateClock();
         if (endsFeedback)
             _view.SetFeedback(null);
         if (expanded)
@@ -562,7 +591,19 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     {
         if (_disposed || _expanded)
             return;
+        _tall &= _view.IsMoving;
         ResizeToContent();
+    }
+
+    private void OnMovingChanged()
+    {
+        ApplyNativeInputRegion();
+        if (_disposed || _view.IsMoving)
+            return;
+        if (!_shown)
+            _anchor.Suspended = true;
+        else if (_tall && !_expanded)
+            OnShellAnimationCompleted();
     }
 
     private async void OnQueueRequested()
@@ -703,7 +744,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         return keepButtonInside ? Math.Clamp(left, rect.Left, rect.Left + Math.Max(0, rect.Width - width)) : left;
     }
 
-    private double ResizeToContent(bool animate = false)
+    private double ResizeToContent()
     {
         if (_disposed)
             return _targetHeight;
@@ -728,8 +769,9 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         }
         double width = Math.Max(_view.MinimumLayoutWidth, Math.Ceiling(desired.Width));
         double effectiveScale = Math.Clamp(Settings.Scale, 80, 150) / 100.0 * 0.95;
-        double envelopeHeight = Math.Min(Math.Ceiling(EnvelopeHeight * effectiveScale), availableHeight);
-        _view.SetEnvelopeTopAligned(_expanded || Settings.Style == MusicIslandStyle.Notch || Settings.Vertical <= 50);
+        bool growsDown = Settings.Style == MusicIslandStyle.Notch || Settings.Vertical <= 50;
+        double envelopeHeight = Math.Min(Math.Ceiling((_tall || !growsDown ? EnvelopeHeight : CompactEnvelopeHeight) * effectiveScale), availableHeight);
+        _view.SetEnvelopeTopAligned(_expanded || growsDown);
         // Not a number until it is set the first time, which no comparison is ever true for
         double windowWidth = width + _room * 2;
         double windowHeight = envelopeHeight + _room * 2;
@@ -900,8 +942,9 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     {
         _disposed = true;
         _view.Release();
+        _shown = false;
+        UpdateClock();
         _poll.Stop();
-        _clock.Stop();
         _feedbackTimer.Stop();
         _collapseTimer.Stop();
         _inputRegionTimer.Stop();
@@ -917,13 +960,14 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _view.QueueRequested -= OnQueueRequested;
         _view.ShellAnimationCompleted -= OnShellAnimationCompleted;
         _view.InputBoundsChanged -= OnInputBoundsChanged;
-        _view.MovingChanged -= ApplyNativeInputRegion;
+        _view.MovingChanged -= OnMovingChanged;
         _view.PillClicked -= OnPillClicked;
         _view.PointerOverChanged -= OnPointerOverChanged;
         PreviewMouseLeftButtonDown -= OnPreviewMouseDown;
         SpotifyNowPlaying.CurrentChanged -= OnCurrentChanged;
         SpotifyNowPlaying.Feedback -= OnServiceFeedback;
         Loaded -= OnLoaded;
+        IsVisibleChanged -= OnVisibleChanged;
         Closed -= OnClosed;
         _anchor.Dispose();
         _source?.RemoveHook(WndProc);

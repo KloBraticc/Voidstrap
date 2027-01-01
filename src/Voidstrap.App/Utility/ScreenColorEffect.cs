@@ -54,9 +54,9 @@ namespace Voidstrap.Utility
         private static bool _initialized;
         private static bool _hooked;
         private static IDisposable? _trackerLease;
-        private static bool _pushed;
-        private static bool _failed;
+        private static bool _failureLogged;
         private static float[]? _desired;
+        private static float[]? _applied;
 
         private static readonly float[] Identity =
         {
@@ -103,19 +103,25 @@ namespace Voidstrap.Utility
         private static readonly double[] P0 = Cross(LmsWhite, LmsBlue);
         private static readonly double[] P1 = Cross(LmsWhite, LmsRed);
 
+        public static bool Wanted => Voidstrap.Utility.Platform.IsWindows && BuildConfiguredMatrix() != null;
+
         public static void ApplyConfigured()
         {
-            if (!Voidstrap.Utility.Platform.IsWindows)
-                return;
+            if (Voidstrap.Utility.Platform.IsWindows)
+                Apply(BuildConfiguredMatrix());
+        }
 
-            Apply(
-                App.Settings.Prop.Saturation,
-                App.Settings.Prop.Contrast,
-                App.Settings.Prop.ColorTemperature,
-                App.Settings.Prop.ColorBlindnessEnabled,
-                (ColorBlindnessType)App.Settings.Prop.ColorBlindnessType,
-                App.Settings.Prop.ColorBlindnessSeverity / 100.0,
-                App.Settings.Prop.ColorBlindnessSimulate
+        private static float[]? BuildConfiguredMatrix()
+        {
+            AppSettings settings = App.Settings.Prop;
+            return BuildMatrix(
+                settings.Saturation,
+                settings.Contrast,
+                settings.ColorTemperature,
+                settings.ColorBlindnessEnabled,
+                (ColorBlindnessType)settings.ColorBlindnessType,
+                settings.ColorBlindnessSeverity / 100.0,
+                settings.ColorBlindnessSimulate
             );
         }
 
@@ -167,26 +173,15 @@ namespace Voidstrap.Utility
             return matrix;
         }
 
-        public static void Apply(
-            double saturation,
-            double contrast,
-            double colorTemperature,
-            bool cbEnabled = false,
-            ColorBlindnessType cbType = ColorBlindnessType.Deuteranopia,
-            double cbSeverity = 1.0,
-            bool cbSimulate = false
-        )
+        private static void Apply(float[]? matrix)
         {
-            if (!Voidstrap.Utility.Platform.IsWindows)
-                return;
-
-            float[]? matrix = BuildMatrix(saturation, contrast, colorTemperature, cbEnabled, cbType, cbSeverity, cbSimulate);
-
             OnUi(
                 delegate
                 {
                     lock (Sync)
                     {
+                        if (_hooked && matrix != null && _desired != null && matrix.AsSpan().SequenceEqual(_desired))
+                            return;
                         _desired = matrix;
                         if (matrix == null)
                         {
@@ -258,25 +253,22 @@ namespace Voidstrap.Utility
 
         private static void Push()
         {
-            if (!_initialized || _failed)
+            if (!_initialized)
                 return;
 
-            bool wanted = _desired != null && RobloxWindowTracker.Current.Valid && RobloxWindowTracker.Current.Foreground;
-            if (!wanted && !_pushed)
+            float[]? transform = RobloxWindowTracker.Current is { Valid: true, Foreground: true } ? _desired : null;
+            if (ReferenceEquals(transform, _applied))
                 return;
-
-            float[] transform = wanted ? _desired! : Identity;
-            MAGCOLOREFFECT effect = new MAGCOLOREFFECT { transform = transform };
-            if (!MagSetFullscreenColorEffect(ref effect))
+            MAGCOLOREFFECT effect = new MAGCOLOREFFECT { transform = transform ?? Identity };
+            if (MagSetFullscreenColorEffect(ref effect))
             {
-                _failed = true;
-                App.Logger?.WriteWarning(
-                    "ScreenColorEffect",
-                    "MagSetFullscreenColorEffect failed, color effects unavailable. Error: " + Marshal.GetLastWin32Error()
-                );
+                _applied = transform;
+                _failureLogged = false;
                 return;
             }
-            _pushed = wanted;
+            if (!_failureLogged)
+                App.Logger?.WriteWarning("ScreenColorEffect", "Windows refused the screen colors for now, error " + Marshal.GetLastWin32Error());
+            _failureLogged = true;
         }
 
         private static bool EnsureInitialized()

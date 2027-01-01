@@ -65,7 +65,7 @@ public partial class SessionDock
 
     private void StartPrewarm(TimeSpan delay)
     {
-        if (_closed || _opened || IsVisible || NextPrewarm() == null)
+        if (_closed || _opened || IsVisible || LowEndPc.Memory || NextPrewarm() == null)
             return;
         if (_prewarmTimer == null)
         {

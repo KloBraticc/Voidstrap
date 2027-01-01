@@ -223,7 +223,6 @@ namespace Voidstrap.Integrations.Overlays
             AppendValue(sb, "Transition", OnOff(OverlayHub.GameTransition));
             AppendValue(sb, "Worker", OnOff(OverlayHub.WorkerRunning));
             AppendValue(sb, "Compositor", OnOff(OverlayHub.CompositorLive));
-            AppendValue(sb, "CompositeCrosshair", OnOff(OverlayHub.CompositorCrosshairActive));
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
                 AppendValue(sb, "X11", OnOff(Voidstrap.Platform.Linux.LinuxWindowInterop.IsAvailable));
@@ -305,7 +304,7 @@ namespace Voidstrap.Integrations.Overlays
                 sb.AppendLine(Text("Unfocused"));
             if (Voidstrap.UI.Elements.Overlay.OverlayWindow.SurfaceRequired && statsCount == 0)
                 sb.AppendLine(Text("MissingStats"));
-            if (prop.Crosshair && crosshairCount == 0 && !OverlayHub.CompositorCrosshairActive)
+            if (prop.Crosshair && crosshairCount == 0)
                 sb.AppendLine(Text("MissingCrosshair"));
             if (OverlayHub.InGame && OverlayHub.LinuxHomepageRunning)
                 sb.AppendLine(Text("HomepageInGame"));

@@ -35,6 +35,7 @@ public partial class SessionDock : Window
     private const nint WsExToolWindow = 0x80;
     private const nint WsExNoActivate = 0x08000000;
     private const double DimmerFadeMs = 190;
+    private const string SpeedName = "Session dock";
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(30);
     private static readonly IntPtr HwndTopmost = new(-1);
     private readonly ActivityWatcher _activity;
@@ -193,6 +194,7 @@ public partial class SessionDock : Window
         _clock.Tick += OnClock;
         SourceInitialized += OnSourceInitialized;
         Loaded += OnDockLoaded;
+        IsVisibleChanged += OnDockVisibleChanged;
         Closing += OnClosing;
         Closed += OnClosed;
         if (Voidstrap.Utility.Platform.IsWindows)
@@ -535,6 +537,7 @@ public partial class SessionDock : Window
             }
         }
         _dimmer?.SetCatchesPointer(_tookPointer || _panels.Values.Any(static panel => panel.IsRequested && !panel.IsPinned));
+        MusicIslandOverlayWindow.SyncWithDock();
     }
 
     // A first person game locks the mouse, so clicks go to the game even while the dock is above it. The game only
@@ -926,6 +929,7 @@ public partial class SessionDock : Window
         _prewarmTimer?.Stop();
         _deckOpening = true;
         _opened = true;
+        UpdateSpeed();
         RefreshMusicPlayer();
         UpdateClipperVisibility();
         UpdateReadout();
@@ -959,6 +963,7 @@ public partial class SessionDock : Window
             App.Logger.WriteWarning(LOG_IDENT, "The dock could not be shown: " + ex.Message);
             _opened = false;
             _deckOpening = false;
+            UpdateSpeed();
             SetDeckVisibility(false, false);
             _popoutOnSettle = false;
             FinishDockTransition();
@@ -2943,6 +2948,8 @@ public partial class SessionDock : Window
             ActiveInstance = null;
         _closed = true;
         _opened = false;
+        UpdateSpeed();
+        IsVisibleChanged -= OnDockVisibleChanged;
         Closing -= OnClosing;
         if (Voidstrap.Utility.Platform.IsWindows)
             DpiChanged -= OnDockDpiChanged;

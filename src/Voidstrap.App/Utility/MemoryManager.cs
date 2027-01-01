@@ -75,7 +75,7 @@ namespace Voidstrap.Utility
         private static Task? _escalationTask;
         private static Task? _loopTask;
         private static int _gameplayActive;
-        private static int _overlayActive;
+        private static readonly HashSet<string> _activeOverlays = [];
         private static bool _efficiencyModeSet;
         private static bool _lowPrioritySet;
         private static bool _lowMemoryPrioritySet;
@@ -132,15 +132,30 @@ namespace Voidstrap.Utility
             _currentTier = MemoryTier.Active;
         }
 
-        public static void SetOverlayActive(bool active)
+        public static void SetOverlayActive(string overlay, bool active)
         {
-            Volatile.Write(ref _overlayActive, active ? 1 : 0);
+            lock (_speedSync)
+            {
+                if (!(active ? _activeOverlays.Add(overlay) : _activeOverlays.Remove(overlay)))
+                    return;
+            }
             if (active)
                 RestoreFullSpeed();
             else if (Volatile.Read(ref _gameplayActive) != 0 && !IsAppForeground())
-                EnterQuietMode();
-            else
-                ApplyTier(_currentTier);
+                ApplyGameplaySpeed();
+            else if (_currentTier >= MemoryTier.Medium)
+                EnterBackgroundSpeed();
+        }
+
+        private static void ApplyGameplaySpeed()
+        {
+            lock (_speedSync)
+            {
+                bool quiet = _activeOverlays.Count == 0;
+                SetLowPriority(quiet);
+                SetLowMemoryPriority(quiet);
+                SetEfficiencyMode(quiet);
+            }
         }
 
         private static void RestoreFullSpeed()
@@ -170,13 +185,7 @@ namespace Voidstrap.Utility
         private static void EnterQuietMode()
         {
             CancelEscalation();
-            lock (_speedSync)
-            {
-                bool quiet = Volatile.Read(ref _overlayActive) == 0;
-                SetLowPriority(quiet);
-                SetLowMemoryPriority(quiet);
-                SetEfficiencyMode(quiet);
-            }
+            ApplyGameplaySpeed();
             TryTrimImageCache(0L);
             if (_currentTier != MemoryTier.Deep)
             {
@@ -293,7 +302,7 @@ namespace Voidstrap.Utility
                 if (
                     Volatile.Read(ref _windowActive) != 0
                     || Volatile.Read(ref _gameplayActive) != 0
-                    || Volatile.Read(ref _overlayActive) != 0
+                    || _activeOverlays.Count > 0
                 )
                     return;
                 SetLowPriority(true);

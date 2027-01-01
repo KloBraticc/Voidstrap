@@ -16,6 +16,7 @@ namespace Voidstrap.Integrations.RiShade
     {
         private const string LOG_IDENT = "RiShade";
         private const long SizeMismatchGraceMs = 500;
+        private const int BorderAccessWaitMs = 500;
         public const int UsualBuffers = 3;
         private static readonly Guid GraphicsCaptureItemIid = new("79C3F95B-31F7-4EC2-A464-632EF5D30760");
         private static readonly Guid Texture2DIid = new("6F15AAF2-D208-4E89-9AB4-489535D34F9C");
@@ -27,6 +28,8 @@ namespace Voidstrap.Integrations.RiShade
 
         [LibraryImport("d3d11.dll")]
         private static partial int CreateDirect3D11DeviceFromDXGIDevice(IntPtr dxgiDevice, out IntPtr graphicsDevice);
+
+        private static int _borderAccessAsked;
 
         private readonly AutoResetEvent _frameReady = new(false);
         private readonly int _buffers;
@@ -110,6 +113,7 @@ namespace Voidstrap.Integrations.RiShade
             catch { }
             if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 20348))
             {
+                AskToCaptureWithoutBorder();
                 try
                 {
                     _session.IsBorderRequired = false;
@@ -119,6 +123,20 @@ namespace Voidstrap.Integrations.RiShade
             _session.StartCapture();
             App.Logger.WriteLine(LOG_IDENT, $"Window capture active at {_width}x{_height}, visible to recording software");
             return true;
+        }
+
+        private static void AskToCaptureWithoutBorder()
+        {
+            if (Interlocked.Exchange(ref _borderAccessAsked, 1) != 0)
+                return;
+            try
+            {
+                GraphicsCaptureAccess.RequestAccessAsync(GraphicsCaptureAccessKind.Borderless).AsTask().Wait(BorderAccessWaitMs);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteWarning(LOG_IDENT, "Windows did not answer the request to capture without a border: " + ex.Message);
+            }
         }
 
         private void RequestEveryFrame()

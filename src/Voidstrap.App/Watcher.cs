@@ -141,8 +141,7 @@ public partial class Watcher : IDisposable
                 ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
                 ExpectGameJoin = _watcherData.JoiningGame,
             };
-            ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
-            ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
+            FollowGames(ActivityWatcher);
             if (enableActivityTracking && App.Settings.Prop.UseDisableAppPatch)
             {
                 ActivityWatcher.OnAppClose += OnActivityAppClose;
@@ -377,6 +376,10 @@ public partial class Watcher : IDisposable
         Voidstrap.Integrations.Overlays.OverlayHub.Refresh();
         RunOnApplicationDispatcher(ReconcileRuntimeSessionWindows);
         MenuContainer.SyncClipperHotkey();
+        MenuContainer.SyncSessionDockHotkey();
+        MenuContainer.SyncCrosshairHotkey();
+        MenuContainer.SyncCatalogHotkeys();
+        MenuContainer.SyncRiShadeHotkey();
         ClipperService.ApplySettings();
     }
 
@@ -490,8 +493,7 @@ public partial class Watcher : IDisposable
                 ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
                 ExpectGameJoin = _watcherData.JoiningGame,
             };
-            ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
-            ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
+            FollowGames(ActivityWatcher);
             ActivityWatcher.Start();
         }
         SynchronizeLinuxGameState();
@@ -530,8 +532,7 @@ public partial class Watcher : IDisposable
             ActivityWatcher.OnAppClose -= OnActivityAppClose;
             if (!Voidstrap.Utility.Platform.UsesLinuxHost && !_overlayGameStateEnabled)
             {
-                ActivityWatcher.OnGameJoin -= OnRuntimeGameJoin;
-                ActivityWatcher.OnGameLeave -= OnRuntimeGameLeave;
+                UnfollowGames(ActivityWatcher);
                 ActivityWatcher.Dispose();
                 ActivityWatcher = null;
                 _notifyIcon?.Dispose();
@@ -550,6 +551,8 @@ public partial class Watcher : IDisposable
             || App.Settings.Prop.Crosshair
             || Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Wanted
             || Voidstrap.Integrations.MusicDucking.MusicDucker.Wanted
+            || (App.Settings.Prop.MusicIslandOverlay && !Voidstrap.Utility.Platform.IsMacOS)
+            || ScreenColorEffect.Wanted
             || (Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.ClassicTopBarEnabled)
             || Voidstrap.Integrations.Overlays.OverlaySettings.HomepageBackgroundEnabled
             || (!Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Integrations.Overlays.OverlaySettings.GameEffectsEnabled);
@@ -568,12 +571,25 @@ public partial class Watcher : IDisposable
                     ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
                     ExpectGameJoin = _watcherData.JoiningGame,
                 };
-                ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
-                ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
+                FollowGames(ActivityWatcher);
                 ActivityWatcher.Start();
             }
         }
         SynchronizeLinuxGameState();
+    }
+
+    private void FollowGames(ActivityWatcher activity)
+    {
+        activity.OnGameJoining += OnRuntimeGameJoining;
+        activity.OnGameJoin += OnRuntimeGameJoin;
+        activity.OnGameLeave += OnRuntimeGameLeave;
+    }
+
+    private void UnfollowGames(ActivityWatcher activity)
+    {
+        activity.OnGameJoining -= OnRuntimeGameJoining;
+        activity.OnGameJoin -= OnRuntimeGameJoin;
+        activity.OnGameLeave -= OnRuntimeGameLeave;
     }
 
     private void SynchronizeLinuxGameState()
@@ -599,6 +615,12 @@ public partial class Watcher : IDisposable
         catch { }
     }
 
+    private void OnRuntimeGameJoining(object? sender, EventArgs e)
+    {
+        if (Voidstrap.Utility.Platform.IsWindows && ActivityWatcher?.Data.IsTeleport == false)
+            RunOnApplicationDispatcher(PrepareRuntimeSessionWindows);
+    }
+
     private void OnRuntimeGameJoin(object? sender, EventArgs e)
     {
         RunRuntimeAction(() => Voidstrap.Integrations.Plugins.PluginHost.Invoke("game.join", DescribeGame()), "PluginGameJoin");
@@ -606,14 +628,14 @@ public partial class Watcher : IDisposable
         if (Voidstrap.Utility.Platform.IsMacOS)
         {
             RunRuntimeAction(() => Voidstrap.Integrations.Overlays.OverlayHub.SynchronizeLinuxGameState(true), "SyncGameJoin");
-            RunOnApplicationDispatcher(EnsureRuntimeSessionWindows);
+            RunOnApplicationDispatcher(EnsureRuntimeSessionWindows, System.Windows.Threading.DispatcherPriority.Normal);
             return;
         }
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
             RunRuntimeAction(() => Voidstrap.Integrations.Overlays.OverlayHub.SynchronizeLinuxGameState(true), "SyncGameJoin");
         RunRuntimeAction(Voidstrap.Integrations.Fullscreen.RobloxFullscreen.OnGameJoin, "FullscreenJoin");
         RunRuntimeAction(Voidstrap.Integrations.AntiAliasing.AntiAliasingManager.OnGameJoin, "AntiAliasingJoin");
-        RunOnApplicationDispatcher(EnsureRuntimeSessionWindows);
+        RunOnApplicationDispatcher(EnsureRuntimeSessionWindows, System.Windows.Threading.DispatcherPriority.Normal);
     }
 
     private System.Text.Json.Nodes.JsonObject DescribeGame()
@@ -665,14 +687,25 @@ public partial class Watcher : IDisposable
         }
     }
 
-    private static void RunOnApplicationDispatcher(Action action)
+    private static void RunOnApplicationDispatcher(
+        Action action,
+        System.Windows.Threading.DispatcherPriority priority = System.Windows.Threading.DispatcherPriority.Background
+    )
     {
         Application? application = Application.Current;
         if (application == null || application.Dispatcher.HasShutdownStarted)
         {
             return;
         }
-        application.Dispatcher.BeginInvoke(action, System.Windows.Threading.DispatcherPriority.Background);
+        application.Dispatcher.BeginInvoke(action, priority);
+    }
+
+    private void PrepareRuntimeSessionWindows()
+    {
+        if (_disposed || ActivityWatcher is not { InGame: false, Data.PlaceId: > 0 })
+            return;
+        Voidstrap.Integrations.Overlays.RobloxOverlayAnchor.HoldBack(true);
+        OpenRuntimeSessionWindows();
     }
 
     private void EnsureRuntimeSessionWindows()
@@ -681,13 +714,19 @@ public partial class Watcher : IDisposable
         {
             return;
         }
-        RunRuntimeAction(CrosshairWindow.Reconcile, "CreateCrosshair");
+        Voidstrap.Integrations.Overlays.RobloxOverlayAnchor.HoldBack(false);
+        OpenRuntimeSessionWindows();
         RunRuntimeAction(Voidstrap.UI.Elements.ClassicTopBar.ClassicTopBarOverlay.Reconcile, "CreateClassicTopBar");
-        ScreenColorEffect.ApplyConfigured();
+        RunRuntimeAction(ScreenColorEffect.ApplyConfigured, "ApplyScreenColors");
+        RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Reconcile, "StartMusicDucking");
+    }
+
+    private void OpenRuntimeSessionWindows()
+    {
+        RunRuntimeAction(CrosshairWindow.Reconcile, "CreateCrosshair");
         RunRuntimeAction(() => OverlayWindow.Reconcile(ActivityWatcher), "CreateOverlay");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Reconcile, "CreateKeystrokes");
         RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile, "CreateMusicIsland");
-        RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Reconcile, "StartMusicDucking");
     }
 
     internal void RefreshOverlayLive()
@@ -715,6 +754,7 @@ public partial class Watcher : IDisposable
         RunRuntimeAction(() => OverlayWindow.Reconcile(ActivityWatcher), "RefreshOverlay");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Reconcile, "RefreshKeystrokes");
         RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.ApplyVisualSettings, "RefreshMusicIsland");
+        RunRuntimeAction(ScreenColorEffect.ApplyConfigured, "RefreshScreenColors");
         RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Reconcile, "RefreshMusicDucking");
     }
 
@@ -726,6 +766,7 @@ public partial class Watcher : IDisposable
             return;
         }
 
+        Voidstrap.Integrations.Overlays.RobloxOverlayAnchor.HoldBack(false);
         RunRuntimeAction(CrosshairWindow.CloseAll, "CloseCrosshair");
         RunRuntimeAction(Voidstrap.UI.Elements.ClassicTopBar.ClassicTopBarOverlay.CloseAll, "CloseClassicTopBar");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.CloseAll, "CloseKeystrokes");
@@ -1613,8 +1654,7 @@ public partial class Watcher : IDisposable
         {
             if (ActivityWatcher != null)
             {
-                ActivityWatcher.OnGameJoin -= OnRuntimeGameJoin;
-                ActivityWatcher.OnGameLeave -= OnRuntimeGameLeave;
+                UnfollowGames(ActivityWatcher);
             }
             ActivityWatcher?.OnAppClose -= OnActivityAppClose;
             ActivityWatcher?.Dispose();

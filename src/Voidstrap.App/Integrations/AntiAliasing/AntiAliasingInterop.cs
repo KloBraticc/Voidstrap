@@ -184,12 +184,6 @@ namespace Voidstrap.Integrations.AntiAliasing
         [return: MarshalAs(UnmanagedType.Bool)]
         public static partial bool SetLayeredWindowAttributes(IntPtr hwnd, uint crKey, byte bAlpha, uint dwFlags);
 
-        [LibraryImport("winmm.dll")]
-        public static partial uint timeBeginPeriod(uint uPeriod);
-
-        [LibraryImport("winmm.dll")]
-        public static partial uint timeEndPeriod(uint uPeriod);
-
         public const int ENUM_CURRENT_SETTINGS = -1;
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]

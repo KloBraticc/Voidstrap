@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -187,7 +186,18 @@ internal sealed class ClassicTopBarWindow : Window
         Closed += OnClosed;
 
         _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.TopStrip);
+        RobloxWindowTracker.Changed += OnRobloxWindowChanged;
         RefreshLayout();
+    }
+
+    private double WantedScale => ClassicTopBarOverlay.Scale / Math.Max(0.01, VisualTreeHelper.GetDpi(this).DpiScaleY);
+
+    private void OnRobloxWindowChanged(object? sender, RobloxWindowRect rect)
+    {
+        if (rect.Valid && Math.Abs(WantedScale - _scale.ScaleY) > 0.001)
+        {
+            RefreshLayout();
+        }
     }
 
     private void OnSourceInitialized(object? sender, EventArgs e)
@@ -207,7 +217,7 @@ internal sealed class ClassicTopBarWindow : Window
 
     public void RefreshLayout()
     {
-        double factor = ClassicTopBarOverlay.Scale / Math.Max(0.01, VisualTreeHelper.GetDpi(this).DpiScaleY);
+        double factor = WantedScale;
         _scale.ScaleX = factor;
         _scale.ScaleY = factor;
         Height = BarHeight * factor;
@@ -217,10 +227,9 @@ internal sealed class ClassicTopBarWindow : Window
         _anchor.Refresh();
     }
 
-    public void ApplyVisibility()
-    {
-        Visibility = ClassicTopBarOverlay.TopBarVisible ? Visibility.Visible : Visibility.Hidden;
-    }
+    public void Open() => _anchor.Open();
+
+    public void ApplyVisibility() => _anchor.Suspended = !ClassicTopBarOverlay.TopBarVisible;
 
     public void RefreshIcons()
     {
@@ -271,6 +280,7 @@ internal sealed class ClassicTopBarWindow : Window
         _menuButton.Detach();
         _chatButton.Detach();
         _backpackButton.Detach();
+        RobloxWindowTracker.Changed -= OnRobloxWindowChanged;
         _anchor.Dispose();
         ClassicTopBarOverlay.ReleaseTopBar(this);
     }
@@ -380,9 +390,8 @@ internal sealed class ClassicMenuWindow : Window
         double factor = ClassicTopBarOverlay.Scale / Math.Max(0.01, VisualTreeHelper.GetDpi(this).DpiScaleY);
         _scale.ScaleX = factor;
         _scale.ScaleY = factor;
+        _anchor.Suspended = false;
         _anchor.Refresh();
-        Visibility = Visibility.Visible;
-        Opacity = 1;
         double travel = (ActualHeight + CardHeight * factor) / 2;
         DoubleAnimation slide = new DoubleAnimation(-travel, 0, TimeSpan.FromMilliseconds(150))
         {
@@ -420,9 +429,12 @@ internal sealed class ClassicMenuWindow : Window
 
     private void OnCloseCompleted(object? sender, EventArgs e)
     {
+        if (ClassicTopBarOverlay.MenuVisible)
+        {
+            return;
+        }
         _slide.Y = 0;
-        Visibility = Visibility.Hidden;
-        Hide();
+        _anchor.Suspended = true;
     }
 
     private void ShowDefaultScreen()
@@ -717,7 +729,7 @@ internal sealed class ClassicMenuWindow : Window
         CancellationToken token = RestartActions();
         bool enabled = !ClassicTopBarOverlay.ShiftLockEnabled;
         ClassicTopBarOverlay.SetShiftLock(enabled);
-        Visibility = Visibility.Hidden;
+        _anchor.Suspended = true;
         ClassicTopBarInput.FocusRoblox();
         try
         {
@@ -730,34 +742,19 @@ internal sealed class ClassicMenuWindow : Window
             await Task.Delay(60, token).ConfigureAwait(true);
             ClassicTopBarInput.Tap(ClassicTopBarInput.VkEscape);
             await Task.Delay(60, token).ConfigureAwait(true);
-            Visibility = Visibility.Visible;
-            _anchor.Refresh();
+            _anchor.Suspended = false;
             SlideBack(BuildSettingsScreen());
         }
         catch (OperationCanceledException)
         {
-            Visibility = Visibility.Visible;
+            _anchor.Suspended = !ClassicTopBarOverlay.MenuVisible;
         }
     }
 
     private void ConfirmLeave()
     {
         ClassicTopBarOverlay.HideMenu();
-        foreach (Process process in Process.GetProcessesByName("RobloxPlayerBeta"))
-        {
-            try
-            {
-                process.CloseMainWindow();
-            }
-            catch (Exception ex)
-            {
-                App.Logger?.WriteWarning("ClassicTopBar", "Roblox could not be closed: " + ex.Message);
-            }
-            finally
-            {
-                process.Dispose();
-            }
-        }
+        Watcher.Current?.CloseProcess(RobloxWindowTracker.ProcessId);
     }
 
     private void OnClosed(object? sender, EventArgs e)

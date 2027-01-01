@@ -178,7 +178,7 @@ internal static partial class RobloxCursorOverlay
         public OverlayThread()
         {
             _trackerLease = RobloxWindowTracker.Acquire();
-            new Thread(Run) { IsBackground = true, Name = "Voidstrap cursor overlay", Priority = ThreadPriority.AboveNormal }.Start();
+            new Thread(Run) { IsBackground = true, Name = "Voidstrap cursor overlay" }.Start();
         }
 
         public bool Finished => _finished;
@@ -195,6 +195,8 @@ internal static partial class RobloxCursorOverlay
         private void Run()
         {
             const string LOG_IDENT = "RobloxCursorOverlay::Run";
+            CompositorPriority.SetThread(CompositorPriority.TimeCritical);
+            CompositorPriority.LeaveEfficiencyMode();
             CancellationToken token = _cancellation.Token;
             IntPtr window = IntPtr.Zero;
             IntPtr memoryDc = IntPtr.Zero;

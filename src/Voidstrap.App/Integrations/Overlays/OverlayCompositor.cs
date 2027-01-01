@@ -36,7 +36,6 @@ namespace Voidstrap.Integrations.Overlays
         private const double CaptureRetryMs = 2000;
         private const double WindowRetryMs = 250;
         private const int SteadyFrames = 10;
-        private const double OverlayRefreshIntervalMs = 250.0;
 
         private Interop.WndProcDelegate? _wndProc;
         private IntPtr _hwnd;
@@ -94,9 +93,6 @@ namespace Voidstrap.Integrations.Overlays
         private HomepageBackgroundRenderer? _homepage;
         private volatile bool _homepageRepaintDue = true;
         private double _homepageIdleNextMs;
-
-        private readonly OverlayCrosshair _crosshair = new OverlayCrosshair();
-        private double _crosshairRefreshMs;
 
         private readonly RenderImage?[] _stages = new RenderImage?[2];
         private RenderImage? _raw;
@@ -321,6 +317,8 @@ namespace Voidstrap.Integrations.Overlays
         private const DeviceCreationFlags DeviceFlags =
             DeviceCreationFlags.BgraSupport | DeviceCreationFlags.PreventInternalThreadingOptimizations;
 
+        internal static bool Unsupported { get; private set; }
+
         private static readonly FeatureLevel[] _featureLevels = new[] { FeatureLevel.Level_11_1, FeatureLevel.Level_11_0 };
 
         private void CreateDevice()
@@ -389,30 +387,13 @@ namespace Voidstrap.Integrations.Overlays
                 chosen?.Dispose();
             }
 
-            try
+            SharpGen.Runtime.Result result = CreateD3DDevice(null, DriverType.Hardware);
+            if (result.Failure)
             {
-                CreateD3DDevice(null, DriverType.Hardware).CheckError();
-                App.Logger.WriteLine(LOG_IDENT, $"D3D11 device created on the default adapter, feature level {_device!.FeatureLevel}");
+                Unsupported = result == Vortice.DXGI.ResultCode.Unsupported;
+                throw new InvalidOperationException($"Game effects stay off because no graphics card with feature level 11 is available, error {result.Code:X8}");
             }
-            catch (Exception ex)
-            {
-                App.Logger.WriteWarning(LOG_IDENT, "Hardware device unavailable, using the software rasterizer: " + ex.Message);
-                _context?.Dispose();
-                _device?.Dispose();
-                _context = null;
-                _device = null;
-                D3D11
-                    .D3D11CreateDevice(
-                        (IDXGIAdapter?)null,
-                        DriverType.Warp,
-                        DeviceCreationFlags.BgraSupport,
-                        _featureLevels,
-                        out _device,
-                        out _context
-                    )
-                    .CheckError();
-                App.Logger.WriteLine(LOG_IDENT, $"WARP device created, feature level {_device!.FeatureLevel}");
-            }
+            App.Logger.WriteLine(LOG_IDENT, $"D3D11 device created on the default adapter, feature level {_device!.FeatureLevel}");
         }
 
         private IDXGIAdapter1? FindRobloxRenderAdapter()
@@ -643,13 +624,11 @@ namespace Voidstrap.Integrations.Overlays
         {
             _vs = _device!.CreateVertexShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, "VSMain", "vs_5_0"));
             _psPass = CompilePs("PSPass");
-            _psCropSrgb = CompilePs("PSCropSrgb");
             _psOverlay = CompilePs("PSOverlay");
 
             _hudBlend = _device.CreateBlendState(
                 new BlendDescription(Blend.SourceAlpha, Blend.InverseSourceAlpha, Blend.One, Blend.InverseSourceAlpha)
             );
-            _crosshair.Init(_device);
 
             _sampler = _device.CreateSamplerState(
                 new SamplerDescription
@@ -818,13 +797,9 @@ namespace Voidstrap.Integrations.Overlays
 
         private void ResolveRobloxHwnd()
         {
-            try
-            {
-                IntPtr handle = RobloxLightingOverlay.RobloxWindow.GetHandle();
-                if (handle != IntPtr.Zero)
-                    _robloxHwnd = handle;
-            }
-            catch { }
+            IntPtr handle = RobloxWindowFinder.Find(out _);
+            if (handle != IntPtr.Zero)
+                _robloxHwnd = handle;
         }
 
         private bool TryGetRobloxRect(out Interop.RECT rect, out Interop.RECT margins)
@@ -949,13 +924,13 @@ namespace Voidstrap.Integrations.Overlays
             _captureRestartAllowedAtMs = 0;
             _homepageRepaintDue = true;
             RestartReadout();
+            RestartStats();
             ResumeFrameGen();
             App.Logger.WriteLine(
                 LOG_IDENT,
                 $"Roblox is in the foreground again after {_lastFreshTick - _hiddenSinceMs} ms, the overlay is rendering{(_wgc != null ? " with the same window capture" : "")}"
             );
             _windowCaptureRetryAtMs = 0;
-            RobloxLightingOverlay.RobloxWindow.Forget();
             ResolveRobloxHwnd();
             RebindCaptureIfWindowChanged();
             TryRestoreWindowCapture();
@@ -1103,7 +1078,6 @@ namespace Voidstrap.Integrations.Overlays
             _freshFrames = 0;
             _deviceLost |= _device!.DeviceRemovedReason.Failure;
             CloseCapture();
-            RobloxLightingOverlay.RobloxWindow.Forget();
             ResolveRobloxHwnd();
             bool cover = _captureRestarts % CoverEvery == 2;
             if (cover)
@@ -1302,7 +1276,7 @@ namespace Voidstrap.Integrations.Overlays
                         },
                         _cbuffer!
                     );
-                    DrawBlit(_psCropSrgb!, _raw.Target, desktopSrv);
+                    DrawBlit(_psCropSrgb ??= CompilePs("PSCropSrgb"), _raw.Target, desktopSrv);
                 }
                 _captured++;
                 LogFirstCapture("desktop duplication");
@@ -1379,7 +1353,7 @@ namespace Voidstrap.Integrations.Overlays
                 _mbAttached = false;
             }
 
-            if (aaOn && !_aaAttached && Environment.TickCount64 >= _aaAttachRetryAt)
+            if (aaOn && !_aaAttached && Environment.TickCount64 >= _aaAttachRetryAt && AntiAliasingPreparation.Finished(AntiAliasingSettings.MethodIndex))
             {
                 try
                 {
@@ -1461,7 +1435,7 @@ namespace Voidstrap.Integrations.Overlays
             }
 
             bool covering = _clock.Elapsed.TotalMilliseconds < _coverUntilMs;
-            bool idle = (frameGen || warp) && !_aaAttached && !_mbAttached && !homepage && !covering && (_readout == null || _wgc != null);
+            bool idle = !_aaAttached && !_mbAttached && !homepage && !covering && (_readout == null || _wgc != null);
             if (idle)
                 ShowNative();
             bool fresh = CaptureFrame(idle);
@@ -1585,41 +1559,6 @@ namespace Voidstrap.Integrations.Overlays
             _context.PSSetShaderResources(0, _nullSrvs);
         }
 
-        private void DrawCrosshair(ID3D11RenderTargetView target)
-        {
-            if (!OverlayCrosshair.CanComposite())
-                return;
-            try
-            {
-                double nowMs = _clock.Elapsed.TotalMilliseconds;
-                if (_crosshair.Srv == null || nowMs - _crosshairRefreshMs >= OverlayRefreshIntervalMs)
-                {
-                    _crosshairRefreshMs = nowMs;
-                    _crosshair.Update(_context!);
-                }
-                if (_crosshair.Srv == null)
-                    return;
-                var layout = App.Settings.Prop.OverlayLayout;
-                int offsetX = layout?.SafeCrosshairOffsetX ?? 0;
-                int offsetY = layout?.SafeCrosshairOffsetY ?? 0;
-                float x = Math.Clamp(
-                    (_width - OverlayCrosshair.TexWidth) * 0.5f + offsetX,
-                    0f,
-                    Math.Max(0, _width - OverlayCrosshair.TexWidth)
-                );
-                float y = Math.Clamp(
-                    (_height - OverlayCrosshair.TexHeight) * 0.5f + offsetY,
-                    0f,
-                    Math.Max(0, _height - OverlayCrosshair.TexHeight)
-                );
-                DrawOverlay(target, _crosshair.Srv, x, y, OverlayCrosshair.TexWidth, OverlayCrosshair.TexHeight);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::DrawCrosshair", ex);
-            }
-        }
-
         private bool Present()
         {
             if (!FinishImage(_output!))
@@ -1645,7 +1584,6 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (image == _output || _warp == null)
                 DrawReadout(image.Target);
-            DrawCrosshair(image.Target);
             SharpGen.Runtime.Result result = image.Chain.Present(0, PresentFlags.None);
             if (result == Vortice.DXGI.ResultCode.DeviceRemoved || result == Vortice.DXGI.ResultCode.DeviceReset)
             {
@@ -1694,19 +1632,13 @@ namespace Voidstrap.Integrations.Overlays
             double window = now - _lastStatsLog;
             if (window < 30.0)
                 return;
-            _lastStatsLog = now;
             double captured = (_captured - _capturedAtLastLog) / window;
             double presented = (_presented - _presentedAtLastLog) / window;
             double generated = (_generated - _generatedAtLastLog) / window;
             double late = (_late - _lateAtLastLog) / window;
             double looks = (_looks - _looksAtLastLog) / window;
             double extra = (_extra - _extraAtLastLog) / window;
-            _capturedAtLastLog = _captured;
-            _presentedAtLastLog = _presented;
-            _generatedAtLastLog = _generated;
-            _lateAtLastLog = _late;
-            _looksAtLastLog = _looks;
-            _extraAtLastLog = _extra;
+            RestartStats();
             string made = _interpolator == null ? "" : $", {generated:0} fps generated, {late:0} fps ready too late, GPU share {_gpuShare * 100:0.0} percent";
             if (_unlimited)
                 made += $", unlimited shows {presented + extra:0} moments a second";
@@ -1718,6 +1650,17 @@ namespace Voidstrap.Integrations.Overlays
                 LOG_IDENT,
                 $"chain [{_chain}], Roblox {captured:0} fps, presented {presented:0} fps on a {_refreshHz:0}Hz display{made}"
             );
+        }
+
+        private void RestartStats()
+        {
+            _lastStatsLog = _clock.Elapsed.TotalSeconds;
+            _capturedAtLastLog = _captured;
+            _presentedAtLastLog = _presented;
+            _generatedAtLastLog = _generated;
+            _lateAtLastLog = _late;
+            _looksAtLastLog = _looks;
+            _extraAtLastLog = _extra;
         }
 
         private void Cleanup()
@@ -1738,7 +1681,6 @@ namespace Voidstrap.Integrations.Overlays
                 ReleaseHomepage();
                 _duplication?.Dispose();
                 ReleaseSizedResources();
-                _crosshair.Dispose();
                 _hudBlend?.Dispose();
                 _cbuffer?.Dispose();
                 _sampler?.Dispose();

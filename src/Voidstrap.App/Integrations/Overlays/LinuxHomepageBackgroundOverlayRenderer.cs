@@ -22,7 +22,6 @@ internal sealed class LinuxHomepageBackgroundOverlayRenderer : IDisposable
     private const int ParkedPosition = -32000;
     private const int NativeFinalizeMaxAttempts = 50;
     private const long MaxCapturePixels = 9_437_184;
-    private static readonly bool LowEndCpu = Environment.ProcessorCount <= 4;
 
     private readonly Border _surface;
     private readonly Image _image;
@@ -533,7 +532,7 @@ internal sealed class LinuxHomepageBackgroundOverlayRenderer : IDisposable
     private static async Task DelayAsync(long started, double rate, CancellationToken token)
     {
         double elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
-        double remaining = Math.Max(1000d / rate, LowEndCpu ? elapsed * 2 : elapsed) - elapsed;
+        double remaining = Math.Max(1000d / rate, LowEndPc.Processor ? elapsed * 2 : elapsed) - elapsed;
         if (remaining > 0.25d)
             await Task.Delay(TimeSpan.FromMilliseconds(remaining), token).ConfigureAwait(false);
         else

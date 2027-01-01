@@ -25,7 +25,7 @@ public class LoadingShimmer : Border
     private static readonly Duration SweepDuration = new Duration(TimeSpan.FromMilliseconds(1300));
 
     private readonly Border _sweep = new Border { IsHitTestVisible = false };
-    private TranslateTransform? _sweepTransform;
+    private AnimationClock? _sweepClock;
     private bool _running;
 
     public LoadingShimmer()
@@ -92,12 +92,12 @@ public class LoadingShimmer : Border
         Color highlight = TryFindResource("ControlFillColorTertiaryBrush") is SolidColorBrush brush ? brush.Color : Color.FromArgb(0x24, 0xFF, 0xFF, 0xFF);
         Color edge = Color.FromArgb(0, highlight.R, highlight.G, highlight.B);
         Color peak = Color.FromArgb((byte)Math.Min(255, highlight.A * 3 + 24), highlight.R, highlight.G, highlight.B);
-        _sweepTransform = new TranslateTransform(-1, 0);
+        TranslateTransform move = new TranslateTransform(-1, 0);
         LinearGradientBrush gradient = new LinearGradientBrush
         {
             StartPoint = new Point(0, 0),
             EndPoint = new Point(1, 0.35),
-            RelativeTransform = _sweepTransform,
+            RelativeTransform = move,
         };
         gradient.GradientStops.Add(new GradientStop(edge, 0.25));
         gradient.GradientStops.Add(new GradientStop(peak, 0.5));
@@ -105,7 +105,8 @@ public class LoadingShimmer : Border
         _sweep.Background = gradient;
         DoubleAnimation sweep = new DoubleAnimation(-1, 1, SweepDuration) { RepeatBehavior = RepeatBehavior.Forever };
         Timeline.SetDesiredFrameRate(sweep, 30);
-        _sweepTransform.BeginAnimation(TranslateTransform.XProperty, sweep);
+        _sweepClock = sweep.CreateClock();
+        move.ApplyAnimationClock(TranslateTransform.XProperty, _sweepClock);
     }
 
     private void Stop()
@@ -115,8 +116,8 @@ public class LoadingShimmer : Border
         _running = false;
         try
         {
-            _sweepTransform?.BeginAnimation(TranslateTransform.XProperty, null);
-            _sweepTransform = null;
+            _sweepClock?.Controller.Remove();
+            _sweepClock = null;
             _sweep.Background = null;
             BeginAnimation(OpacityProperty, null);
         }

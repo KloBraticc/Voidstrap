@@ -184,6 +184,7 @@ internal static partial class WindowAudit
         AuditMacKeyboard();
         AuditMacMods();
         AuditMacOverlayWindow();
+        AuditOverlayParts();
         try
         {
             AuditLinuxHomepageBackground();
