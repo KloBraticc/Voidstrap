@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -22,7 +23,6 @@ public partial class SessionChatWindow : Window
     private readonly DispatcherTimer _poll;
     private readonly ObservableCollection<ChatMessageItem> _messages = new();
     private readonly HashSet<string> _messageIds = new(StringComparer.Ordinal);
-    private readonly Dictionary<long, string> _avatarUrls = new();
     private List<ChatListItem> _conversations = new();
     private List<ChatListItem> _friends = new();
     private string _listSignature = string.Empty;
@@ -117,6 +117,8 @@ public partial class SessionChatWindow : Window
             return;
         }
         _selfId = self.Value;
+        if (RobloxChatMemory.Conversations(_selfId) is { } known)
+            ShowConversations(known);
         await LoadConversationsAsync();
         if (!_closed)
             _poll.Start();
@@ -141,29 +143,9 @@ public partial class SessionChatWindow : Window
                 }
                 return;
             }
-            string? activeId = _active?.Id;
-            _conversations = result
-                .Value.OrderByDescending(c => c.UpdatedUtc)
-                .Select(c => new ChatListItem(c.Id, TitleOf(c), PreviewOf(c), c.Id == activeId ? 0 : c.Unread, OtherParticipant(c), c))
-                .ToList();
+            RobloxChatMemory.Remember(_selfId, result.Value);
+            ShowConversations(result.Value);
             await LoadAvatarsAsync(_conversations.Select(c => c.UserId));
-            if (_closed)
-                return;
-            if (!_showFriends)
-                RenderList(false);
-
-            // Open the most recent chat straight away instead of waiting for a click
-            if (!_autoOpened && _active == null && _conversations.Count > 0)
-            {
-                _autoOpened = true;
-                ChatListItem first = _conversations[0];
-                SelectSilently(first);
-                await OpenConversationAsync(first.Conversation!);
-            }
-            else if (_conversations.Count == 0 && _active == null)
-            {
-                ChatStatus.Text = "No chats yet, pick a friend in the Friends tab to start one";
-            }
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
@@ -178,6 +160,29 @@ public partial class SessionChatWindow : Window
         }
     }
 
+    private void ShowConversations(List<RobloxConversation> conversations)
+    {
+        string? activeId = _active?.Id;
+        _conversations = conversations
+            .OrderByDescending(c => c.UpdatedUtc)
+            .Select(c => new ChatListItem(c.Id, TitleOf(c), PreviewOf(c), c.Id == activeId ? 0 : c.Unread, OtherParticipant(c), c))
+            .ToList();
+        if (!_showFriends)
+            RenderList(false);
+
+        if (!_autoOpened && _active == null && _conversations.Count > 0)
+        {
+            _autoOpened = true;
+            ChatListItem first = _conversations[0];
+            SelectSilently(first);
+            _ = OpenConversationAsync(first.Conversation!);
+        }
+        else if (_conversations.Count == 0 && _active == null)
+        {
+            ChatStatus.Text = "No chats yet, pick a friend in the Friends tab to start one";
+        }
+    }
+
     private async Task LoadFriendsAsync()
     {
         if (_friends.Count > 0 || _closed || _selfId <= 0)
@@ -185,9 +190,16 @@ public partial class SessionChatWindow : Window
             RenderList(true);
             return;
         }
-        ShowListStatus("Loading friends");
-        ConversationList.ItemsSource = null;
-        _listSignature = string.Empty;
+        if (RobloxChatMemory.Friends(_selfId) is { } known)
+        {
+            ShowFriends(known);
+        }
+        else
+        {
+            ShowListStatus("Loading friends");
+            ConversationList.ItemsSource = null;
+            _listSignature = string.Empty;
+        }
         try
         {
             RobloxChatResult<List<RobloxChatUser>> result = await RobloxChat.GetFriendsAsync(_selfId, _lifetimeToken);
@@ -195,21 +207,28 @@ public partial class SessionChatWindow : Window
                 return;
             if (result.Status != RobloxChatStatus.Ready || result.Value == null)
             {
-                ShowListStatus(Describe(result.Status));
+                if (_friends.Count == 0)
+                    ShowListStatus(Describe(result.Status));
                 return;
             }
-            _friends = result.Value.Select(f => new ChatListItem(null, f.Label, "@" + f.Name, 0, f.Id, null)).ToList();
+            RobloxChatMemory.Remember(_selfId, result.Value);
+            ShowFriends(result.Value);
             await LoadAvatarsAsync(_friends.Select(f => f.UserId));
-            if (!_closed && _showFriends)
-                RenderList(true);
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
             App.Logger.WriteWarning("SessionChatWindow", "Friends could not be loaded: " + ex.Message);
-            if (!_closed)
+            if (!_closed && _friends.Count == 0)
                 ShowListStatus("Friends could not be loaded");
         }
+    }
+
+    private void ShowFriends(List<RobloxChatUser> friends)
+    {
+        _friends = friends.Select(f => new ChatListItem(null, f.Label, "@" + f.Name, 0, f.Id, null)).ToList();
+        if (_showFriends)
+            RenderList(false);
     }
 
     // Rebuilding the list resets scrolling and selection, so it only happens when what it shows actually changed
@@ -298,10 +317,17 @@ public partial class SessionChatWindow : Window
         _olderCursor = null;
         HeaderTitle.Text = TitleOf(conversation);
         DynamicRenderSystem.SetLazyImageSource(HeaderAvatar, AvatarFor(OtherParticipant(conversation)));
-        ChatStatus.Text = "Loading messages";
         InputBox.IsEnabled = true;
         SendButton.IsEnabled = true;
         ClearUnread(conversation.Id);
+        RobloxChatPage? known = RobloxChatMemory.Messages(_selfId, conversation.Id);
+        ChatStatus.Text = known == null ? "Loading messages" : string.Empty;
+        if (known != null)
+        {
+            _olderCursor = known.Cursor;
+            AppendMessages(known.Messages, true);
+            InputBox.Focus();
+        }
         try
         {
             RobloxChatResult<List<RobloxChatMessage>> result = await RobloxChat.GetMessagesAsync(conversation.Id, null, _lifetimeToken);
@@ -309,22 +335,34 @@ public partial class SessionChatWindow : Window
                 return;
             if (result.Status != RobloxChatStatus.Ready || result.Value == null)
             {
+                if (_messages.Count > 0)
+                    return;
                 ChatStatus.Text =
                     result.Status == RobloxChatStatus.Unavailable
                         ? "Messages could not be loaded, trying again shortly"
                         : Describe(result.Status);
                 return;
             }
-            _olderCursor = result.Cursor;
-            AppendMessages(result.Value, true);
+            RobloxChatMemory.Remember(_selfId, conversation.Id, new RobloxChatPage(result.Value, result.Cursor));
+            if (!result.Value.Any(message => _messageIds.Contains(message.Id)))
+            {
+                foreach (ChatMessageItem old in _messages.Where(static message => !message.IsEcho).ToList())
+                {
+                    _messages.Remove(old);
+                    _messageIds.Remove(old.Id);
+                }
+                _olderCursor = result.Cursor;
+            }
+            AppendMessages(result.Value, known == null);
             ChatStatus.Text = _messages.Count == 0 ? "No messages yet, say hi" : string.Empty;
-            InputBox.Focus();
+            if (known == null)
+                InputBox.Focus();
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
             App.Logger.WriteWarning("SessionChatWindow", "Messages could not be loaded: " + ex.Message);
-            if (!_closed && generation == _messageGeneration)
+            if (!_closed && generation == _messageGeneration && _messages.Count == 0)
                 ChatStatus.Text = "Messages could not be loaded, trying again shortly";
         }
     }
@@ -490,7 +528,9 @@ public partial class SessionChatWindow : Window
                     return;
                 if (result.Status == RobloxChatStatus.Ready && result.Value != null)
                 {
-                    _olderCursor ??= result.Cursor;
+                    RobloxChatMemory.Remember(_selfId, active.Id, new RobloxChatPage(result.Value, result.Cursor));
+                    if (_messages.Count == 0)
+                        _olderCursor = result.Cursor;
                     AppendMessages(result.Value, false);
                     if (_messages.Count == 0)
                         ChatStatus.Text = "No messages yet, say hi";
@@ -716,17 +756,15 @@ public partial class SessionChatWindow : Window
 
     private async Task LoadAvatarsAsync(IEnumerable<long> userIds)
     {
-        List<long> missing = userIds.Where(id => id > 0 && !_avatarUrls.ContainsKey(id)).Distinct().ToList();
-        if (missing.Count == 0)
-            return;
+        List<long> wanted = userIds.Where(static id => RobloxChatMemory.AvatarOf(id) == null).ToList();
         try
         {
-            Dictionary<long, string> urls = await Task.Run(() => RobloxChat.GetHeadshotUrlsAsync(missing, _lifetimeToken), _lifetimeToken);
-            if (_closed || urls.Count == 0)
+            if (wanted.Count > 0)
+                await Task.Run(() => RobloxChatMemory.LoadAvatarsAsync(wanted, _lifetimeToken), _lifetimeToken);
+            if (_closed)
                 return;
-            foreach (KeyValuePair<long, string> pair in urls)
-                _avatarUrls[pair.Key] = pair.Value;
-            RenderList(true);
+            foreach (ChatListItem item in ConversationList.Items.OfType<ChatListItem>())
+                item.Avatar = AvatarFor(item.UserId);
             if (_active != null)
                 DynamicRenderSystem.SetLazyImageSource(HeaderAvatar, AvatarFor(OtherParticipant(_active)));
         }
@@ -737,7 +775,7 @@ public partial class SessionChatWindow : Window
         }
     }
 
-    private string? AvatarFor(long userId) => userId > 0 ? _avatarUrls.GetValueOrDefault(userId) : null;
+    private static string? AvatarFor(long userId) => userId > 0 ? RobloxChatMemory.AvatarOf(userId) : null;
 
     private long OtherParticipant(RobloxConversation conversation) => conversation.ParticipantIds.FirstOrDefault(id => id != _selfId);
 
@@ -786,19 +824,33 @@ public partial class SessionChatWindow : Window
     }
 }
 
-public sealed class ChatListItem
+public sealed class ChatListItem : INotifyPropertyChanged
 {
+    private string? _avatar;
+
     public string? ConversationId { get; }
     public string Title { get; }
     public string Preview { get; }
     public int Unread { get; }
     public long UserId { get; }
     public RobloxConversation? Conversation { get; }
-    public string? Avatar { get; set; }
+    public string? Avatar
+    {
+        get => _avatar;
+        set
+        {
+            if (_avatar == value)
+                return;
+            _avatar = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Avatar)));
+        }
+    }
     public bool HasUnread => Unread > 0;
     public string UnreadText => Unread > 99 ? "99+" : Unread.ToString(CultureInfo.CurrentCulture);
     public string Signature =>
         (ConversationId ?? UserId.ToString(CultureInfo.InvariantCulture)) + ":" + Title + ":" + Preview + ":" + Unread;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
 
     public ChatListItem(string? conversationId, string title, string preview, int unread, long userId, RobloxConversation? conversation)
     {
