@@ -531,7 +531,7 @@ namespace Voidstrap.Integrations.Overlays
             if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
             {
                 if (!_oldWindowsLogged)
-                    App.Logger.WriteWarning("Overlays", "Game effects need Windows 10 version 2004 or newer, they stay off because an older Windows would cover Roblox with a black picture");
+                    App.Logger.WriteWarning("Overlays", "Homepage backgrounds and game effects need Windows 10 version 2004 or newer because older versions can cover Roblox with a black picture");
                 _oldWindowsLogged = true;
                 return false;
             }
