@@ -136,16 +136,26 @@ namespace Voidstrap.Utility
         {
             lock (_speedSync)
             {
-                bool changed = active ? _activeOverlays.Add(overlay) : _activeOverlays.Remove(overlay);
-                if (!changed || !active && _activeOverlays.Count > 0)
+                if (!(active ? _activeOverlays.Add(overlay) : _activeOverlays.Remove(overlay)))
                     return;
             }
             if (active)
                 RestoreFullSpeed();
             else if (Volatile.Read(ref _gameplayActive) != 0 && !IsAppForeground())
-                EnterQuietMode();
-            else
-                ApplyTier(_currentTier);
+                ApplyGameplaySpeed();
+            else if (_currentTier >= MemoryTier.Medium)
+                EnterBackgroundSpeed();
+        }
+
+        private static void ApplyGameplaySpeed()
+        {
+            lock (_speedSync)
+            {
+                bool quiet = _activeOverlays.Count == 0;
+                SetLowPriority(quiet);
+                SetLowMemoryPriority(quiet);
+                SetEfficiencyMode(quiet);
+            }
         }
 
         private static void RestoreFullSpeed()
@@ -175,13 +185,7 @@ namespace Voidstrap.Utility
         private static void EnterQuietMode()
         {
             CancelEscalation();
-            lock (_speedSync)
-            {
-                bool quiet = _activeOverlays.Count == 0;
-                SetLowPriority(quiet);
-                SetLowMemoryPriority(quiet);
-                SetEfficiencyMode(quiet);
-            }
+            ApplyGameplaySpeed();
             TryTrimImageCache(0L);
             if (_currentTier != MemoryTier.Deep)
             {
