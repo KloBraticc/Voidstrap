@@ -643,7 +643,6 @@ namespace Voidstrap.Integrations.Overlays
         {
             _vs = _device!.CreateVertexShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, "VSMain", "vs_5_0"));
             _psPass = CompilePs("PSPass");
-            _psCropSrgb = CompilePs("PSCropSrgb");
             _psOverlay = CompilePs("PSOverlay");
 
             _hudBlend = _device.CreateBlendState(
@@ -1296,7 +1295,7 @@ namespace Voidstrap.Integrations.Overlays
                         },
                         _cbuffer!
                     );
-                    DrawBlit(_psCropSrgb!, _raw.Target, desktopSrv);
+                    DrawBlit(_psCropSrgb ??= CompilePs("PSCropSrgb"), _raw.Target, desktopSrv);
                 }
                 _captured++;
                 LogFirstCapture("desktop duplication");
@@ -1373,7 +1372,7 @@ namespace Voidstrap.Integrations.Overlays
                 _mbAttached = false;
             }
 
-            if (aaOn && !_aaAttached && Environment.TickCount64 >= _aaAttachRetryAt)
+            if (aaOn && !_aaAttached && Environment.TickCount64 >= _aaAttachRetryAt && AntiAliasingPreparation.Finished(AntiAliasingSettings.MethodIndex))
             {
                 try
                 {
