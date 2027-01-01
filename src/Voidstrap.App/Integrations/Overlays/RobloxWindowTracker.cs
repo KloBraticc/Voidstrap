@@ -804,14 +804,20 @@ namespace Voidstrap.Integrations.Overlays
 
     internal sealed partial class RobloxOverlayAnchor : IDisposable
     {
-        private const int SWP_NOACTIVATE = 0x0010;
-        private const int SWP_NOZORDER = 0x0004;
-        private const int SWP_SHOWWINDOW = 0x0040;
+        private const uint SWP_NOSIZE = 0x0001;
+        private const uint SWP_NOACTIVATE = 0x0010;
+        private const uint SWP_NOZORDER = 0x0004;
+        private const uint SWP_SHOWWINDOW = 0x0040;
+        private const int ExtendedStyle = -20;
+        private const int PassiveStyle = 0x20 | 0x80 | 0x08000000;
         private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
+
+        private static bool _heldBack;
 
         private readonly Window _window;
         private readonly bool _hideWhenUnfocused;
         private readonly bool _keepZOrder;
+        private readonly bool _clickThrough;
         private readonly RobloxOverlayPlacement _placement;
         private readonly Func<RobloxWindowRect, double, double, int, int, (int Left, int Top)>? _customPosition;
         private readonly Func<RobloxWindowRect, RobloxWindowRect>? _area;
@@ -820,6 +826,7 @@ namespace Voidstrap.Integrations.Overlays
         private IntPtr _hwnd;
         private bool _disposed;
         private bool _sourceReady;
+        private bool _suspended;
         private RobloxWindowRect _pendingRect;
         private int _applyPending;
 
@@ -829,10 +836,12 @@ namespace Voidstrap.Integrations.Overlays
             RobloxOverlayPlacement placement = RobloxOverlayPlacement.Fill,
             bool keepZOrder = false,
             Func<RobloxWindowRect, double, double, int, int, (int Left, int Top)>? customPosition = null,
-            Func<RobloxWindowRect, RobloxWindowRect>? area = null
+            Func<RobloxWindowRect, RobloxWindowRect>? area = null,
+            bool clickThrough = false
         )
         {
             _window = window;
+            _clickThrough = clickThrough;
             _hideWhenUnfocused = hideWhenUnfocused;
             _keepZOrder = keepZOrder;
             _placement = placement;
@@ -860,30 +869,39 @@ namespace Voidstrap.Integrations.Overlays
             _window.SourceInitialized += OnSourceInitialized;
             _window.Loaded += OnWindowLoaded;
             _window.Closed += OnWindowClosed;
+            if (Voidstrap.Utility.Platform.IsWindows)
+                _window.DpiChanged += OnWindowDpiChanged;
 
             RobloxWindowTracker.Changed += OnTrackerChanged;
             _trackerLease = RobloxWindowTracker.Acquire();
-            _hwnd = Voidstrap.UI.PortableOverlay.Active
-                ? Voidstrap.UI.PortableOverlay.Handle(_window)
-                : new WindowInteropHelper(_window).Handle;
-            _sourceReady = _hwnd != IntPtr.Zero;
-            if (_sourceReady)
-                OverlayDiagnostics.RegisterOverlayHandle(_hwnd);
+            AttachSource();
         }
 
         private void OnSourceInitialized(object? sender, EventArgs e)
         {
+            AttachSource();
             _sourceReady = true;
+            Apply(RobloxWindowTracker.Current);
+        }
+
+        private void AttachSource()
+        {
             _hwnd = Voidstrap.UI.PortableOverlay.Active
                 ? Voidstrap.UI.PortableOverlay.Handle(_window)
                 : new WindowInteropHelper(_window).Handle;
+            _sourceReady = _hwnd != IntPtr.Zero;
+            if (!_sourceReady)
+                return;
             OverlayDiagnostics.RegisterOverlayHandle(_hwnd);
-            Apply(RobloxWindowTracker.Current);
+            if (_clickThrough && Voidstrap.Utility.Platform.IsWindows)
+                _ = SetWindowLong(_hwnd, ExtendedStyle, GetWindowLong(_hwnd, ExtendedStyle) | PassiveStyle);
         }
 
         private void OnWindowClosed(object? sender, EventArgs e) => Dispose();
 
         private void OnWindowLoaded(object? sender, RoutedEventArgs e) => Refresh();
+
+        private void OnWindowDpiChanged(object? sender, DpiChangedEventArgs e) => _window.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, Refresh);
 
         private void OnTrackerChanged(object? sender, RobloxWindowRect rect)
         {
@@ -916,6 +934,28 @@ namespace Voidstrap.Integrations.Overlays
             lock (_applySync)
                 rect = _pendingRect;
             Apply(rect);
+        }
+
+        public bool Suspended
+        {
+            get => _suspended;
+            set
+            {
+                if (_suspended == value)
+                    return;
+                _suspended = value;
+                Refresh();
+            }
+        }
+
+        public static void HoldBack(bool held) => _heldBack = held;
+
+        public void Open()
+        {
+            if (Voidstrap.Utility.Platform.IsWindows)
+                new WindowInteropHelper(_window).EnsureHandle();
+            else
+                _window.Show();
         }
 
         public void Refresh()
@@ -980,11 +1020,11 @@ namespace Voidstrap.Integrations.Overlays
 
             try
             {
-                if (!rect.Valid || (_hideWhenUnfocused && !rect.Foreground))
+                if (_suspended || !rect.Valid || (_hideWhenUnfocused && (_heldBack || !rect.Foreground)))
                 {
                     if (Voidstrap.Utility.Platform.UsesLinuxHost)
                     {
-                        if (!rect.Valid && TryApplyLinuxCenterFallback())
+                        if (!_suspended && !rect.Valid && TryApplyLinuxCenterFallback())
                             return;
                         ParkLinuxOverlay();
                         return;
@@ -995,54 +1035,46 @@ namespace Voidstrap.Integrations.Overlays
                     return;
                 }
 
-                if (!_window.IsVisible)
-                    _window.Show();
-
-                int width = rect.Width;
-                int height = rect.Height;
-                int left = rect.Left;
-                int top = rect.Top;
-                if (_placement != RobloxOverlayPlacement.Fill)
-                {
-                    DpiScale dpi = VisualTreeHelper.GetDpi(_window);
-                    double logicalWidth = ResolveLogicalLength(
-                        _window.Width,
-                        _window.ActualWidth,
-                        _window.DesiredSize.Width,
-                        _window.MinWidth
-                    );
-                    double logicalHeight = ResolveLogicalLength(
-                        _window.Height,
-                        _window.ActualHeight,
-                        _window.DesiredSize.Height,
-                        _window.MinHeight
-                    );
-                    double scaleX = Voidstrap.Utility.Platform.UsesLinuxHost ? 1d : dpi.DpiScaleX;
-                    double scaleY = Voidstrap.Utility.Platform.UsesLinuxHost ? 1d : dpi.DpiScaleY;
-                    (left, top, width, height) = Arrange(
-                        rect,
-                        scaleX,
-                        scaleY,
-                        Math.Max(1, (int)Math.Ceiling(logicalWidth * scaleX - 0.01)),
-                        Math.Max(1, (int)Math.Ceiling(logicalHeight * scaleY - 0.01))
-                    );
-                }
                 if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 {
-                    ApplyLinuxGeometry(left, top, Math.Max(1, width), Math.Max(1, height));
+                    if (!_window.IsVisible)
+                        _window.Show();
+                    (int linuxLeft, int linuxTop, int linuxWidth, int linuxHeight) = Measure(rect, 1d, 1d);
+                    ApplyLinuxGeometry(linuxLeft, linuxTop, Math.Max(1, linuxWidth), Math.Max(1, linuxHeight));
                     return;
                 }
-                SetWindowPos(
-                    _hwnd,
-                    HWND_TOPMOST,
-                    left,
-                    top,
-                    width,
-                    height,
-                    (uint)(SWP_NOACTIVATE | SWP_SHOWWINDOW | (_keepZOrder ? SWP_NOZORDER : 0))
-                );
+
+                if (!_window.IsVisible)
+                {
+                    if (_window.ActualWidth > 0)
+                        Move(rect, SWP_NOZORDER | (FollowsSize ? 0 : SWP_NOSIZE));
+                    _window.Show();
+                }
+                Move(rect, SWP_SHOWWINDOW | (_keepZOrder ? SWP_NOZORDER : 0));
             }
             catch (InvalidOperationException) { }
+        }
+
+        private void Move(RobloxWindowRect rect, uint flags)
+        {
+            DpiScale dpi = VisualTreeHelper.GetDpi(_window);
+            (int left, int top, int width, int height) = Measure(rect, dpi.DpiScaleX, dpi.DpiScaleY);
+            SetWindowPos(_hwnd, HWND_TOPMOST, left, top, width, height, SWP_NOACTIVATE | flags);
+        }
+
+        private (int Left, int Top, int Width, int Height) Measure(RobloxWindowRect rect, double scaleX, double scaleY)
+        {
+            if (_placement == RobloxOverlayPlacement.Fill)
+                return (rect.Left, rect.Top, rect.Width, rect.Height);
+            double logicalWidth = ResolveLogicalLength(_window.Width, _window.ActualWidth, _window.DesiredSize.Width, _window.MinWidth);
+            double logicalHeight = ResolveLogicalLength(_window.Height, _window.ActualHeight, _window.DesiredSize.Height, _window.MinHeight);
+            return Arrange(
+                rect,
+                scaleX,
+                scaleY,
+                Math.Max(1, (int)Math.Ceiling(logicalWidth * scaleX - 0.01)),
+                Math.Max(1, (int)Math.Ceiling(logicalHeight * scaleY - 0.01))
+            );
         }
 
         private bool FollowsSize =>
@@ -1467,10 +1499,17 @@ namespace Voidstrap.Integrations.Overlays
             _window.SourceInitialized -= OnSourceInitialized;
             _window.Loaded -= OnWindowLoaded;
             _window.Closed -= OnWindowClosed;
+            _window.DpiChanged -= OnWindowDpiChanged;
         }
 
         [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static partial bool SetWindowPos(IntPtr hwnd, IntPtr insertAfter, int x, int y, int cx, int cy, uint flags);
+
+        [LibraryImport("user32.dll", EntryPoint = "GetWindowLongW")]
+        private static partial int GetWindowLong(IntPtr hwnd, int index);
+
+        [LibraryImport("user32.dll", EntryPoint = "SetWindowLongW")]
+        private static partial int SetWindowLong(IntPtr hwnd, int index, int value);
     }
 }

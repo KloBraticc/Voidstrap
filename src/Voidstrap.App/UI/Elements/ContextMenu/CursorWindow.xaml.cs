@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -186,10 +185,10 @@ namespace Voidstrap.UI.Elements.Crosshair
                 Loaded += OnCrosshairLoaded;
                 Closed += OnCrosshairClosed;
 
-                _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputeCrosshairPosition);
+                _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputeCrosshairPosition, clickThrough: true);
 
                 RefreshCrosshair();
-                Show();
+                _anchor.Open();
             }
             catch
             {
@@ -222,7 +221,7 @@ namespace Voidstrap.UI.Elements.Crosshair
 
         private void OnCrosshairLoaded(object? sender, RoutedEventArgs e)
         {
-            MakeWindowClickThrough();
+            Voidstrap.Integrations.Overlays.LinuxOverlaySurface.MakeClickThrough(this);
             RefreshCrosshair();
         }
 
@@ -413,19 +412,6 @@ namespace Voidstrap.UI.Elements.Crosshair
                 Application.Current.Resources.Remove(ResourceKey);
         }
 
-        private void MakeWindowClickThrough()
-        {
-            if (!Voidstrap.Utility.Platform.IsWindows)
-            {
-                Voidstrap.Integrations.Overlays.LinuxOverlaySurface.MakeClickThrough(this);
-                return;
-            }
-
-            var hwnd = new WindowInteropHelper(this).Handle;
-            int exStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
-            _ = SetWindowLong(hwnd, GWL_EXSTYLE, exStyle | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
-        }
-
         internal void RefreshSettings() => RefreshCrosshair();
 
         private void RefreshCrosshair()
@@ -435,6 +421,7 @@ namespace Voidstrap.UI.Elements.Crosshair
             try
             {
                 UpdateCrosshair();
+                _anchor.Suspended = CrosshairCanvas.Children.Count == 0;
                 _anchor.Refresh();
             }
             catch (Exception ex)
@@ -443,6 +430,7 @@ namespace Voidstrap.UI.Elements.Crosshair
                 ReleaseImageCrosshair();
                 ReleaseShapeCrosshair();
                 CrosshairCanvas.Children.Clear();
+                _anchor.Suspended = true;
             }
         }
 
@@ -705,16 +693,5 @@ namespace Voidstrap.UI.Elements.Crosshair
                 return uri.AbsolutePath.EndsWith(".gif", StringComparison.OrdinalIgnoreCase);
             return path.EndsWith(".gif", StringComparison.OrdinalIgnoreCase);
         }
-
-        private const int GWL_EXSTYLE = -20;
-        private const int WS_EX_TRANSPARENT = 0x20;
-        private const int WS_EX_TOOLWINDOW = 0x80;
-        private const int WS_EX_NOACTIVATE = 0x08000000;
-
-        [LibraryImport("user32.dll", EntryPoint = "GetWindowLongA")]
-        private static partial int GetWindowLong(IntPtr hwnd, int index);
-
-        [LibraryImport("user32.dll", EntryPoint = "SetWindowLongA")]
-        private static partial int SetWindowLong(IntPtr hwnd, int index, int newStyle);
     }
 }
