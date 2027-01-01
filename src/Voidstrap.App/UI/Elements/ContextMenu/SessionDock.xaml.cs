@@ -2268,16 +2268,8 @@ public partial class SessionDock : Window
 
     private void OpenProfile_Click(object sender, RoutedEventArgs e)
     {
-        if (ProfileLink is not { } link || TaskbarJumpList.TryShowProfileInOpenWindow(_profileInfo?.UserId ?? 0))
-            return;
-        try
-        {
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(link) { UseShellExecute = true })?.Dispose();
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteWarning("SessionDock", "Your profile could not be opened: " + ex.Message);
-        }
+        if (ProfileLink is { } link && !TaskbarJumpList.TryShowProfileInOpenWindow(_profileInfo?.UserId ?? 0))
+            Utilities.OpenWebLink(link);
     }
 
     private void CopyProfile_Click(object sender, RoutedEventArgs e) => _ = PortableOverlay.RunAsync(this, () => CopyProfileAsync());

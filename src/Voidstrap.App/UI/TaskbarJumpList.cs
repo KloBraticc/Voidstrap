@@ -385,7 +385,7 @@ internal static partial class TaskbarJumpList
             return false;
         try
         {
-            using MemoryMappedFile map = MemoryMappedFile.OpenExisting(WindowMapName, MemoryMappedFileRights.Read);
+            using MemoryMappedFile map = MemoryMappedFile.CreateOrOpen(WindowMapName, 16, MemoryMappedFileAccess.ReadWrite);
             using MemoryMappedViewAccessor accessor = map.CreateViewAccessor(0, 16, MemoryMappedFileAccess.Read);
             nint window = (nint)accessor.ReadInt64(0);
             long processId = accessor.ReadInt64(8);
@@ -397,10 +397,6 @@ internal static partial class TaskbarJumpList
                 ShowWindow(window, SwRestore);
             SetForegroundWindow(window);
             return PostMessageW(window, OpenViewMessage, id, argument) != 0;
-        }
-        catch (FileNotFoundException)
-        {
-            return false;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DllNotFoundException or EntryPointNotFoundException)
         {
