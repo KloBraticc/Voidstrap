@@ -11,7 +11,7 @@ namespace Voidstrap.Integrations.Overlays
                 return null;
             IntPtr hwnd = RobloxWindowTracker.Current.Hwnd;
             if (hwnd == IntPtr.Zero)
-                hwnd = FindRobloxWindow();
+                hwnd = RobloxWindowFinder.Find(out _);
             if (hwnd == IntPtr.Zero)
                 return null;
             var info = new Interop.MONITORINFOEXW { cbSize = (uint)Marshal.SizeOf<Interop.MONITORINFOEXW>() };
@@ -30,48 +30,6 @@ namespace Voidstrap.Integrations.Overlays
                 return default;
             Interop.RECT bounds = info.rcMonitor;
             return new RobloxWindowRect(window, bounds.Left, bounds.Top, bounds.Right - bounds.Left, bounds.Bottom - bounds.Top, true, true);
-        }
-
-        private static IntPtr FindRobloxWindow()
-        {
-            Process[] processes;
-            try
-            {
-                processes = Process.GetProcessesByName("RobloxPlayerBeta");
-            }
-            catch
-            {
-                return IntPtr.Zero;
-            }
-            try
-            {
-                foreach (Process process in processes)
-                {
-                    try
-                    {
-                        IntPtr hwnd = process.MainWindowHandle;
-                        if (hwnd != IntPtr.Zero)
-                            return hwnd;
-                    }
-                    catch
-                    {
-                    }
-                }
-                return IntPtr.Zero;
-            }
-            finally
-            {
-                foreach (Process process in processes)
-                {
-                    try
-                    {
-                        process.Dispose();
-                    }
-                    catch
-                    {
-                    }
-                }
-            }
         }
     }
 }

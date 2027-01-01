@@ -818,13 +818,9 @@ namespace Voidstrap.Integrations.Overlays
 
         private void ResolveRobloxHwnd()
         {
-            try
-            {
-                IntPtr handle = RobloxLightingOverlay.RobloxWindow.GetHandle();
-                if (handle != IntPtr.Zero)
-                    _robloxHwnd = handle;
-            }
-            catch { }
+            IntPtr handle = RobloxWindowFinder.Find(out _);
+            if (handle != IntPtr.Zero)
+                _robloxHwnd = handle;
         }
 
         private bool TryGetRobloxRect(out Interop.RECT rect, out Interop.RECT margins)
@@ -955,7 +951,6 @@ namespace Voidstrap.Integrations.Overlays
                 $"Roblox is in the foreground again after {_lastFreshTick - _hiddenSinceMs} ms, the overlay is rendering{(_wgc != null ? " with the same window capture" : "")}"
             );
             _windowCaptureRetryAtMs = 0;
-            RobloxLightingOverlay.RobloxWindow.Forget();
             ResolveRobloxHwnd();
             RebindCaptureIfWindowChanged();
             TryRestoreWindowCapture();
@@ -1103,7 +1098,6 @@ namespace Voidstrap.Integrations.Overlays
             _freshFrames = 0;
             _deviceLost |= _device!.DeviceRemovedReason.Failure;
             CloseCapture();
-            RobloxLightingOverlay.RobloxWindow.Forget();
             ResolveRobloxHwnd();
             bool cover = _captureRestarts % CoverEvery == 2;
             if (cover)

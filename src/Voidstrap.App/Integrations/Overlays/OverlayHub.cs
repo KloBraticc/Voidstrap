@@ -959,7 +959,8 @@ namespace Voidstrap.Integrations.Overlays
                         continue;
                     }
 
-                    if (!RobloxLightingOverlay.RobloxWindow.TryGet(out _))
+                    IntPtr sessionHwnd = RobloxWindowFinder.Find(out _);
+                    if (sessionHwnd == IntPtr.Zero)
                     {
                         if (!loggedWaitRoblox)
                         {
@@ -972,7 +973,6 @@ namespace Voidstrap.Integrations.Overlays
                     }
                     loggedWaitRoblox = false;
 
-                    IntPtr sessionHwnd = RobloxLightingOverlay.RobloxWindow.GetHandle();
                     long sessionStartedMs = Environment.TickCount64;
                     using (var runCts = CancellationTokenSource.CreateLinkedTokenSource(token))
                     {
@@ -1003,8 +1003,7 @@ namespace Voidstrap.Integrations.Overlays
                         fastFailures = 0;
                         continue;
                     }
-                    IntPtr currentHwnd = RobloxLightingOverlay.RobloxWindow.GetHandle();
-                    if (Environment.TickCount64 - sessionStartedMs < 3000 && sessionHwnd != IntPtr.Zero && currentHwnd == sessionHwnd)
+                    if (Environment.TickCount64 - sessionStartedMs < 3000 && RobloxWindowFinder.Find(out _) == sessionHwnd)
                         fastFailures++;
                     else
                         fastFailures = 0;
@@ -1086,7 +1085,7 @@ namespace Voidstrap.Integrations.Overlays
             {
                 while (!runCts.IsCancellationRequested)
                 {
-                    missing = RobloxLightingOverlay.RobloxWindow.TryGet(out _) ? 0 : missing + 1;
+                    missing = RobloxWindowFinder.Find(out _) != IntPtr.Zero ? 0 : missing + 1;
                     if (missing >= MostMissingChecks)
                     {
                         runCts.Cancel();

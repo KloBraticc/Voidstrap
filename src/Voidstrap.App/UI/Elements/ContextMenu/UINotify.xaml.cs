@@ -1046,12 +1046,7 @@ namespace Voidstrap.UI.Elements.Overlay
         private static bool TryGetTargetWorkArea(IntPtr self, out Interop.RECT work)
         {
             work = default;
-            IntPtr anchor = IntPtr.Zero;
-            try
-            {
-                anchor = RobloxLightingOverlay.RobloxWindow.GetHandle();
-            }
-            catch { }
+            IntPtr anchor = Voidstrap.Integrations.Overlays.RobloxWindowFinder.Find(out _);
             if (anchor == IntPtr.Zero)
                 anchor = Interop.GetForegroundWindow();
             if (anchor == IntPtr.Zero)
