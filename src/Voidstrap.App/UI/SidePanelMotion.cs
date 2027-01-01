@@ -5,9 +5,9 @@ namespace Voidstrap.UI;
 
 internal sealed class SidePanelMotion
 {
-    private const double OpenSpeed = 18;
+    private const double OpenSpeed = 23;
 
-    private const double CloseSpeed = 20;
+    private const double CloseSpeed = 25;
 
     private const double CloseTarget = 1.12;
 
