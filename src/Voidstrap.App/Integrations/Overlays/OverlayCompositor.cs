@@ -1086,7 +1086,7 @@ namespace Voidstrap.Integrations.Overlays
                 OpenCapture();
             if (_wgc == null)
             {
-                App.Logger.WriteLine(
+                App.Logger.WriteWarning(
                     LOG_IDENT,
                     cover
                         ? "Window capture still delivers nothing, screen capture covers Roblox for a moment so Windows hands out its frames again"
@@ -1494,9 +1494,9 @@ namespace Voidstrap.Integrations.Overlays
             if (!_stallHidden)
             {
                 _stallHidden = true;
-                App.Logger.WriteWarning(
+                App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Window capture delivered no frame for {now - _lastFreshTick} ms, hiding the overlay so Roblox stays visible and rebuilding capture"
+                    $"Roblox showed no new picture for {now - _lastFreshTick} ms, hiding the overlay while the window capture is checked"
                 );
                 HideOutput();
             }
