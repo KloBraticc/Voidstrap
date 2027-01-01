@@ -154,15 +154,23 @@ internal static class GameOfTheMonth
         if (JsonSerializer.Deserialize<GameOfTheMonthState>(json) is not { ResetsAt: > 0, Month.Length: > 0 } state)
             throw new JsonException("The response is incomplete");
         Dictionary<long, GameOfTheMonthGame> known = Current?.Games.ToDictionary(static game => game.UniverseId) ?? [];
-        state.Games = (state.Games ?? [])
+        if (!Clean(state.Winner))
+            state.Winner = null;
+        GameOfTheMonthGame? resting = state.Locked ? null : state.Winner;
+        IEnumerable<GameOfTheMonthGame> games = state.Games ?? [];
+        if (resting != null)
+        {
+            resting.IsResting = true;
+            games = games.Prepend(resting);
+        }
+        state.Games = games
             .Where(Clean)
             .DistinctBy(static game => game.UniverseId)
             .Select(game => known.TryGetValue(game.UniverseId, out GameOfTheMonthGame? shown) ? shown.Update(game) : game)
             .ToList();
-        if (!Clean(state.Winner))
-            state.Winner = null;
-        if (App.State.Prop.GameOfTheMonthVoteMonth == state.Month && App.State.Prop.GameOfTheMonthVoteId > 0)
-            state.Mine = App.State.Prop.GameOfTheMonthVoteId;
+        long voted = App.State.Prop.GameOfTheMonthVoteId;
+        if (App.State.Prop.GameOfTheMonthVoteMonth == state.Month && voted > 0 && voted != resting?.UniverseId)
+            state.Mine = voted;
         return state;
     }
 

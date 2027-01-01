@@ -10971,6 +10971,9 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>मागील विजेता: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>मागील महिन्यात जिंकला, पुढील महिन्यात परत येईल</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>या महिन्यात कोणीही मत दिले नाही.</value>
   </data>

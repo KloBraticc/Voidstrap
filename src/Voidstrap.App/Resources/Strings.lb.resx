@@ -10971,6 +10971,9 @@ RiShade aktivéieren?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Leschte Gewënner: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Leschte Mount gewonnen, nächste Mount erëm dobäi</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Dëse Mount huet kee gestëmmt.</value>
   </data>

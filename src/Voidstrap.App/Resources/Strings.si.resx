@@ -10971,6 +10971,9 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>අවසන් ජයග්‍රාහකයා: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>පසුගිය මාසයේ දිනුවා, ලබන මාසයේ නැවත එයි</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>මේ මාසයේ කිසිවෙකු ඡන්දය දුන්නේ නැත.</value>
   </data>

@@ -10971,6 +10971,9 @@ Uptime: {1}
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ბოლო გამარჯვებული: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>გასულ თვეს გაიმარჯვა, შემდეგ თვეს დაბრუნდება</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>ამ თვეში ხმა არავის მიუცია.</value>
   </data>

@@ -10971,6 +10971,9 @@ Tixgħel RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>L-aħħar rebbieħ: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Rebħet ix-xahar li għadda, lura x-xahar id-dieħel</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Ħadd ma vvota dan ix-xahar.</value>
   </data>

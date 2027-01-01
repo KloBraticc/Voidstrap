@@ -10971,6 +10971,9 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ਪਿਛਲਾ ਜੇਤੂ: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ਪਿਛਲੇ ਮਹੀਨੇ ਜਿੱਤੀ, ਅਗਲੇ ਮਹੀਨੇ ਵਾਪਸ ਆਵੇਗੀ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>ਇਸ ਮਹੀਨੇ ਕਿਸੇ ਨੇ ਵੋਟ ਨਹੀਂ ਦਿੱਤੀ।</value>
   </data>

@@ -10964,6 +10964,9 @@ Washa RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Mshindi wa mwisho: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Ilishinda mwezi uliopita, itarudi mwezi ujao</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Hakuna aliyepiga kura mwezi huu.</value>
   </data>

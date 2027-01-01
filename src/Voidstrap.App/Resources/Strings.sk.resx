@@ -10971,6 +10971,9 @@ Zapnúť RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Posledný víťaz: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Vyhrala minulý mesiac, vráti sa budúci mesiac</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Tento mesiac nikto nehlasoval.</value>
   </data>

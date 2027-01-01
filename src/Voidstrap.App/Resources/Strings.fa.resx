@@ -11276,6 +11276,9 @@ RiShade فعال شود؟</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>آخرین برنده: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ماه گذشته برنده شد، ماه آینده برمی‌گردد</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>این ماه کسی رأی نداد.</value>
   </data>

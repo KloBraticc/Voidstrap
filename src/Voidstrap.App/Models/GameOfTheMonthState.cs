@@ -56,6 +56,9 @@ public sealed class GameOfTheMonthGame : INotifyPropertyChanged
     public string? Month { get; set; }
 
     [JsonIgnore]
+    public bool IsResting { get; set; }
+
+    [JsonIgnore]
     public bool IsSelected
     {
         get;
@@ -73,7 +76,8 @@ public sealed class GameOfTheMonthGame : INotifyPropertyChanged
 
     [JsonIgnore]
     public string Status =>
-        Visits > 0
+        IsResting ? Strings.Ui_GameOfTheMonth_Resting
+        : Visits > 0
             ? VotesText + "   " + Strings.Ui_Pages_Visits + ": " + UI.ViewModels.Settings.LibraryViewModel.FormatCount(Visits)
             : VotesText;
 
@@ -83,12 +87,13 @@ public sealed class GameOfTheMonthGame : INotifyPropertyChanged
     {
         if (latest.Visits <= 0)
             latest.Visits = Visits;
-        if (Name == latest.Name && Visits == latest.Visits && Votes == latest.Votes && Icon == latest.Icon)
+        if (Name == latest.Name && Visits == latest.Visits && Votes == latest.Votes && Icon == latest.Icon && IsResting == latest.IsResting)
             return this;
         Name = latest.Name;
         Visits = latest.Visits;
         Votes = latest.Votes;
         Icon = latest.Icon;
+        IsResting = latest.IsResting;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
         return this;
     }

@@ -11277,6 +11277,9 @@ RiShade を有効にしますか?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>前回の受賞: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>先月受賞、来月から再び投票できます</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>今月は投票がありませんでした。</value>
   </data>

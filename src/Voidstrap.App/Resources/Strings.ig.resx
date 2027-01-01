@@ -10965,6 +10965,9 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Onye mmeri ikpeazụ: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Meriri n'ọnwa gara aga, ọ ga-alọta n'ọnwa na-abịa</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Ọ dịghị onye tuuru votu n'ọnwa a.</value>
   </data>

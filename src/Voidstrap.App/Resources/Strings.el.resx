@@ -10970,6 +10970,9 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Τελευταίος νικητής: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Κέρδισε τον προηγούμενο μήνα, επιστρέφει τον επόμενο</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Κανείς δεν ψήφισε αυτόν τον μήνα.</value>
   </data>

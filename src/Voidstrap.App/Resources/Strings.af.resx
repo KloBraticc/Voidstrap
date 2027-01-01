@@ -10970,6 +10970,9 @@ Aktiveer RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Vorige wenner: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Het verlede maand gewen, terug volgende maand</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Niemand het hierdie maand gestem nie.</value>
   </data>

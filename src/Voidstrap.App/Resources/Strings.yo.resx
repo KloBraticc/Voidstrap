@@ -10964,6 +10964,9 @@ Apeere:
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Olùborí tó kẹ́yìn: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Ó borí ní oṣù tó kọjá, yóò padà ní oṣù tó ń bọ̀</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Kò sí ẹni tó dìbò ní oṣù yìí.</value>
   </data>

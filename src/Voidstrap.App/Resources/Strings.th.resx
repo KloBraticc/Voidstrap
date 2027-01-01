@@ -11276,6 +11276,9 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ผู้ชนะล่าสุด: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ชนะเมื่อเดือนที่แล้ว กลับมาอีกครั้งเดือนหน้า</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>เดือนนี้ไม่มีใครโหวต</value>
   </data>

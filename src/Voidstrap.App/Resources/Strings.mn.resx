@@ -10971,6 +10971,9 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Сүүлийн ялагч: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Өнгөрсөн сард ялсан, дараа сард эргэн ирнэ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Энэ сард хэн ч санал өгөөгүй.</value>
   </data>

@@ -10965,6 +10965,9 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>הזוכה האחרון: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ניצח בחודש שעבר, חוזר בחודש הבא</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>אף אחד לא הצביע החודש.</value>
   </data>

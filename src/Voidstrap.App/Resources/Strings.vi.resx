@@ -11276,6 +11276,9 @@ Bật RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Trò chơi thắng gần nhất: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Đã thắng tháng trước, trở lại vào tháng sau</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Không ai bình chọn trong tháng này.</value>
   </data>

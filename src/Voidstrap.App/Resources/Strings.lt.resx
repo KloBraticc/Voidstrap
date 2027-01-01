@@ -11277,6 +11277,9 @@ Pavyzdys:
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Paskutinis nugalėtojas: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Laimėjo praėjusį mėnesį, grįš kitą mėnesį</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Šį mėnesį niekas nebalsavo.</value>
   </data>

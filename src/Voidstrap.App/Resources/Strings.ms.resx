@@ -11277,6 +11277,9 @@ Dayakan RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Pemenang terakhir: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Menang bulan lalu, kembali bulan depan</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Tiada sesiapa mengundi bulan ini.</value>
   </data>

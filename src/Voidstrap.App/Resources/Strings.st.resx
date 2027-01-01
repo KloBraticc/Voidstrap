@@ -10964,6 +10964,9 @@ Bulela RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Mohlodi wa ho qetela: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>E hapile kgweding e fetileng, e tla kgutla kgweding e tlang</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Ha ho motho ya voutileng kgweding ena.</value>
   </data>

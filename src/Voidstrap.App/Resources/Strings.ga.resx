@@ -10971,6 +10971,9 @@ Cumasaigh RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Buaiteoir deireanach: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Bhuaigh an mhí seo caite, ar ais an mhí seo chugainn</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Níor vótáil aon duine an mhí seo.</value>
   </data>

@@ -10970,6 +10970,9 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Son qalib: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Keçən ay qalib oldu, gələn ay qayıdır</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Bu ay heç kim səs vermədi.</value>
   </data>

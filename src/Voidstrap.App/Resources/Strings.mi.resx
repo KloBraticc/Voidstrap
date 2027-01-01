@@ -10970,6 +10970,9 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Toa o mua: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>I toa i te marama kua hori, ka hoki mai ā te marama e heke mai nei</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Kāore he tangata i pōti i tēnei marama.</value>
   </data>

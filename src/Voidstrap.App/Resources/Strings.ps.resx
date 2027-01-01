@@ -10971,6 +10971,9 @@ RiShade فعال شي؟</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>وروستی ګټونکی: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>تېره میاشت یې وګټله، راتلونکې میاشت بېرته راځي</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>په دې میاشت کې هیچا رایه ورنه کړه.</value>
   </data>

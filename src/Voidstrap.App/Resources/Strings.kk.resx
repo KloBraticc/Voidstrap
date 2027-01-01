@@ -10971,6 +10971,9 @@ RiShade қосылсын ба?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Соңғы жеңімпаз: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Өткен айда жеңді, келесі айда қайта қосылады</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Бұл айда ешкім дауыс бермеді.</value>
   </data>

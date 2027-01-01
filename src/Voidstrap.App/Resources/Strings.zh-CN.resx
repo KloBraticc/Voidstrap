@@ -11276,6 +11276,9 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>上次获胜：{0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>上月已获胜，下月可再次参选</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>本月无人投票。</value>
   </data>

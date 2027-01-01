@@ -11277,6 +11277,9 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Прошлый победитель: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Победила в прошлом месяце, вернётся в следующем</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>В этом месяце никто не голосовал.</value>
   </data>

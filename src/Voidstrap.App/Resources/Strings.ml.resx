@@ -10971,6 +10971,9 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>കഴിഞ്ഞ വിജയി: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>കഴിഞ്ഞ മാസം വിജയിച്ചു, അടുത്ത മാസം തിരികെ വരും</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>ഈ മാസം ആരും വോട്ട് ചെയ്തില്ല.</value>
   </data>

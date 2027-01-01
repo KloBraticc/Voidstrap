@@ -10965,6 +10965,9 @@ A kunna RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Wanda ya ci na ƙarshe: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Ya ci nasara watan da ya gabata, zai dawo wata mai zuwa</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Babu wanda ya yi zaɓe a wannan watan.</value>
   </data>

@@ -10971,6 +10971,9 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>អ្នកឈ្នះចុងក្រោយ៖ {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>បានឈ្នះខែមុន នឹងត្រឡប់មកវិញខែក្រោយ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>គ្មាននរណាម្នាក់បោះឆ្នោតខែនេះទេ។</value>
   </data>

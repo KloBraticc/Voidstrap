@@ -10971,6 +10971,9 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ಕಳೆದ ವಿಜೇತ: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ಕಳೆದ ತಿಂಗಳು ಗೆದ್ದಿದೆ, ಮುಂದಿನ ತಿಂಗಳು ಮರಳುತ್ತದೆ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>ಈ ತಿಂಗಳು ಯಾರೂ ಮತ ನೀಡಿಲ್ಲ.</value>
   </data>

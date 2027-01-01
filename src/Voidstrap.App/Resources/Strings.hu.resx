@@ -11277,6 +11277,9 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Legutóbbi győztes: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Múlt hónapban nyert, jövő hónapban visszatér</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Ebben a hónapban senki sem szavazott.</value>
   </data>

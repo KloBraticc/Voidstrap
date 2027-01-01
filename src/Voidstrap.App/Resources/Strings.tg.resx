@@ -10970,6 +10970,9 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Ғолиби охирин: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Моҳи гузашта ғолиб шуд, моҳи оянда бармегардад</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Дар ин моҳ ҳеҷ кас овоз надод.</value>
   </data>

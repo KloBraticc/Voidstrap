@@ -10970,6 +10970,9 @@ RiShade ይንቃ?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ያለፈው አሸናፊ፦ {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ባለፈው ወር አሸንፏል፣ በሚቀጥለው ወር ይመለሳል</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>በዚህ ወር ማንም ድምጽ አልሰጠም።</value>
   </data>

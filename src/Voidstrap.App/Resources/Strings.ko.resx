@@ -11277,6 +11277,9 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>지난 우승: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>지난달 우승, 다음 달에 다시 참여합니다</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>이번 달에는 투표가 없었습니다.</value>
   </data>

@@ -10971,6 +10971,9 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Վերջին հաղթողը՝ {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Հաղթել է անցյալ ամիս, կվերադառնա հաջորդ ամիս</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Այս ամիս ոչ ոք չի քվեարկել։</value>
   </data>

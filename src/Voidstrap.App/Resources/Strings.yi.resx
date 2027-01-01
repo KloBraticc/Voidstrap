@@ -10970,6 +10970,9 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>לעצטער געווינער: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>געוווּנען לעצטן חודש, צוריק קומענדיקן חודש</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>קיינער האָט נישט געשטימט דעם חודש.</value>
   </data>

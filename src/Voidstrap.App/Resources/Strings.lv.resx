@@ -10971,6 +10971,9 @@ Iespējot RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Pēdējais uzvarētājs: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Uzvarēja pagājušajā mēnesī, atgriezīsies nākamajā</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Šomēnes neviens nebalsoja.</value>
   </data>

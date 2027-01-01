@@ -10970,6 +10970,9 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ئالدىنقى غالىب: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ئالدىنقى ئايدا غالىب كەلدى، كېلەر ئايدا قايتىدۇ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>بۇ ئاي ھېچكىم بېلەت تاشلىمىدى.</value>
   </data>

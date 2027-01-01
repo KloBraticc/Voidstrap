@@ -10971,6 +10971,9 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ଶେଷ ବିଜେତା: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ଗତ ମାସରେ ଜିତିଥିଲା, ଆସନ୍ତା ମାସରେ ଫେରିବ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>ଏହି ମାସରେ କେହି ଭୋଟ ଦେଇନାହାଁନ୍ତି।</value>
   </data>

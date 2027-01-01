@@ -10971,6 +10971,9 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Последњи победник: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Победила прошлог месеца, враћа се следећег</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Нико није гласао овог месеца.</value>
   </data>

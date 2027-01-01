@@ -15,12 +15,20 @@
       <Setter Property="TextTrimming" Value="CharacterEllipsis" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsResting}" Value="True">
+          <Setter Property="TextWrapping" Value="Wrap" />
+        </DataTrigger>
+      </Style.Triggers>
     </Style>
     <Style x:Key="GameCard" TargetType="{x:Type ui:CardAction}" BasedOn="{StaticResource {x:Type ui:CardAction}}">
       <Style.Triggers>
         <DataTrigger Binding="{Binding IsSelected}" Value="True">
           <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColorSecondaryBrush}" />
           <Setter Property="BorderThickness" Value="2" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding IsResting}" Value="True">
+          <Setter Property="IsEnabled" Value="False" />
         </DataTrigger>
       </Style.Triggers>
     </Style>

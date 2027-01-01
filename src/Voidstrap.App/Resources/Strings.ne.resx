@@ -10971,6 +10971,9 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>अघिल्लो विजेता: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>गत महिना जित्यो, अर्को महिना फर्किन्छ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>यो महिना कसैले मत दिएन।</value>
   </data>

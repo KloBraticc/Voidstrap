@@ -10971,6 +10971,9 @@ Omogočim RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Zadnji zmagovalec: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Zmagala prejšnji mesec, vrne se naslednji mesec</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Ta mesec ni glasoval nihče.</value>
   </data>

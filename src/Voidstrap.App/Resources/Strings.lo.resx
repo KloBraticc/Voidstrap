@@ -10971,6 +10971,9 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>ຜູ້ຊະນະຫຼ້າສຸດ: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>ຊະນະເດືອນແລ້ວ, ກັບມາເດືອນໜ້າ</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>ບໍ່ມີໃຜໂຫວດໃນເດືອນນີ້.</value>
   </data>

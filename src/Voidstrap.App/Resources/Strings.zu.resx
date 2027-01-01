@@ -10966,6 +10966,9 @@ Vula i-RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Onqobe kamuva: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Uwine ngenyanga edlule, uzobuya ngenyanga ezayo</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Akekho ovotile kule nyanga.</value>
   </data>

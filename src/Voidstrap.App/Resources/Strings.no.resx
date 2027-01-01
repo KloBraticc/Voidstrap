@@ -10971,6 +10971,9 @@ Aktivere RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Forrige vinner: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Vant forrige måned, tilbake neste måned</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Ingen stemte denne måneden.</value>
   </data>

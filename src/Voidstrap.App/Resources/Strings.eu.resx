@@ -10970,6 +10970,9 @@ RiShade gaitu?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Azken irabazlea: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Joan den hilabetean irabazi zuen, datorrenean itzuliko da</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Inork ez du bozkatu hilabete honetan.</value>
   </data>

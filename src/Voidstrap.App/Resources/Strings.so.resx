@@ -10965,6 +10965,9 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
     <value>Guulaystihii u dambeeyay: {0}</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Resting" xml:space="preserve">
+    <value>Way guulaysatay bishii hore, waxay soo noqonaysaa bisha dambe</value>
+  </data>
   <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
     <value>Cidna ma codayn bishan.</value>
   </data>
