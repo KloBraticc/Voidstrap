@@ -582,8 +582,14 @@ public partial class SessionDock
 
     private void OnDeckWindowVisibilityChanged(object sender, DependencyPropertyChangedEventArgs e) => RefreshDeckVisibility();
 
+    private void UpdateSpeed() =>
+        MemoryManager.SetOverlayActive(SpeedName, !_closed && (_opened || IsVisible || _panels.Values.Any(static panel => panel.IsVisible)));
+
+    private void OnDockVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => UpdateSpeed();
+
     private void RefreshDeckVisibility()
     {
+        UpdateSpeed();
         if (_closed)
             return;
         bool covered = _screenDragDimOverride || _launchingDeckGame || PopoutOpen

@@ -13,7 +13,6 @@ internal sealed class HomepageBackgroundMedia : IDisposable
     private const int MaxImageEdge = 8192;
     private const double MaxFrameRate = 30;
     private const double ResyncLateMs = 250;
-    private static readonly bool LowEndCpu = Environment.ProcessorCount <= 4;
 
     private readonly string _path;
     private readonly int _targetWidth;
@@ -41,8 +40,8 @@ internal sealed class HomepageBackgroundMedia : IDisposable
         _path = path;
         _targetWidth = targetWidth;
         _targetHeight = targetHeight;
-        _videoWidth = Math.Min(targetWidth, LowEndCpu ? 960 : 1280);
-        _videoHeight = Math.Min(targetHeight, LowEndCpu ? 540 : 720);
+        _videoWidth = Math.Min(targetWidth, LowEndPc.Processor ? 960 : 1280);
+        _videoHeight = Math.Min(targetHeight, LowEndPc.Processor ? 540 : 720);
         new Thread(Run)
         {
             IsBackground = true,
