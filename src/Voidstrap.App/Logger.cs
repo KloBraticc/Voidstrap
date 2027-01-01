@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Windows;
 
@@ -35,8 +36,6 @@ public sealed class Logger : IDisposable
 
     private readonly Lock _entriesLock = new();
 
-    private readonly Lock _fileLock = new();
-
     private readonly Queue<Entry> _history = new(MaxHistoryEntries);
 
     private readonly StringBuilder _buffer = new();
@@ -47,7 +46,7 @@ public sealed class Logger : IDisposable
 
     private int _skippedEntries;
 
-    private bool _writeScheduled;
+    private int _writingThreadId;
 
     private StreamWriter? _writer;
 
@@ -172,31 +171,22 @@ public sealed class Logger : IDisposable
             AppNotifications.Flush();
         }
         catch { }
-        WritePending(FlushTimeout);
+        WaitUntilWritten();
     }
 
     public void Dispose()
     {
         lock (_entriesLock)
             _disposed = true;
-
-        if (!_fileLock.TryEnter(FlushTimeout))
-            return;
-        try
-        {
-            WritePending(FlushTimeout);
+        if (WaitUntilWritten())
             CloseFile();
-        }
-        finally
-        {
-            _fileLock.Exit();
-        }
     }
 
     private void AddEntry(LogSeverity severity, string identifier, string message, string sourceFile, int sourceLine)
     {
         int threadId = Environment.CurrentManagedThreadId;
         Entry entry;
+        bool writesNow;
         lock (_entriesLock)
         {
             if (_disposed)
@@ -205,47 +195,63 @@ public sealed class Logger : IDisposable
             if (_history.Count == MaxHistoryEntries)
                 _history.Dequeue();
             _history.Enqueue(entry);
-
-            if (_writer != null)
-                QueueEntry(entry);
+            writesNow = _writer != null && QueueEntry(entry);
         }
+        if (writesNow)
+            WritePending();
         if (EchoToStandardError)
             Echo(entry);
     }
 
-    private void QueueEntry(in Entry entry)
+    private bool QueueEntry(in Entry entry)
     {
-        if (_pending.Count >= MaxPendingEntries)
-        {
+        if (_pending.Count < MaxPendingEntries)
+            _pending.Add(entry);
+        else
             _skippedEntries++;
-            return;
-        }
-        _pending.Add(entry);
-        if (_writeScheduled)
-            return;
-        _writeScheduled = true;
-        ThreadPool.UnsafeQueueUserWorkItem(static logger => logger.WritePending(Timeout.InfiniteTimeSpan), this, preferLocal: false);
+        if (_writingThreadId != 0)
+            return false;
+        _writingThreadId = entry.ThreadId;
+        return true;
     }
 
-    private void WritePending(TimeSpan timeout)
+    private void WritePending()
     {
-        if (!_fileLock.TryEnter(timeout))
-            return;
         try
         {
-            StreamWriter? writer;
-            int skipped;
-            lock (_entriesLock)
-            {
-                _writeScheduled = false;
-                writer = _writer;
-                if (writer == null || _pending.Count == 0)
-                    return;
-                (_pending, _writing) = (_writing, _pending);
-                skipped = _skippedEntries;
-                _skippedEntries = 0;
-            }
+            while (TakePending(out StreamWriter? writer, out int skipped))
+                WriteBatch(writer, skipped);
+        }
+        catch (Exception ex)
+        {
+            CloseFile();
+            NoWriteMode = true;
+            Volatile.Write(ref _writingThreadId, 0);
+            WriteWarning("Logger::WritePending", "The log file can no longer be written: " + ex.Message);
+        }
+    }
 
+    private bool TakePending([NotNullWhen(true)] out StreamWriter? writer, out int skipped)
+    {
+        lock (_entriesLock)
+        {
+            writer = _writer;
+            skipped = _skippedEntries;
+            if (writer == null || _pending.Count == 0)
+            {
+                _writingThreadId = 0;
+                return false;
+            }
+            _skippedEntries = 0;
+            (_pending, _writing) = (_writing, _pending);
+            return true;
+        }
+    }
+
+    private void WriteBatch(StreamWriter writer, int skipped)
+    {
+        try
+        {
             foreach (Entry entry in _writing)
             {
                 AppendEntry(_buffer, entry);
@@ -256,12 +262,6 @@ public sealed class Logger : IDisposable
             writer.Write(_buffer);
             writer.Flush();
         }
-        catch (Exception ex)
-        {
-            CloseFile();
-            NoWriteMode = true;
-            WriteWarning("Logger::WritePending", "The log file can no longer be written: " + ex.Message);
-        }
         finally
         {
             _writing.Clear();
@@ -270,8 +270,20 @@ public sealed class Logger : IDisposable
             _buffer.Clear();
             if (_buffer.Capacity > MaxIdleBufferCharacters)
                 _buffer.Capacity = MaxIdleBufferCharacters;
-            _fileLock.Exit();
         }
+    }
+
+    private bool WaitUntilWritten()
+    {
+        int threadId = Environment.CurrentManagedThreadId;
+        return SpinWait.SpinUntil(
+            () =>
+            {
+                int writingThreadId = Volatile.Read(ref _writingThreadId);
+                return writingThreadId == 0 || writingThreadId == threadId;
+            },
+            FlushTimeout
+        );
     }
 
     private void CloseFile()
