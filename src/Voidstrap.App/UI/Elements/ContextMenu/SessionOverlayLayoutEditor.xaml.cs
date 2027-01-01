@@ -290,13 +290,11 @@ public partial class SessionOverlayLayoutEditor : Window, IDockPanelView
         return wrapper;
     }
 
-    public void Preload() => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(LayOutNextInspector));
-
-    private void LayOutNextInspector()
+    public bool PreloadNext()
     {
         FrameworkElement[] inspectors = [NotificationsInspector, DockInspector, CrosshairInspector, KeystrokesInspector, PanelsInspector, MusicInspector];
-        if (_closed || _panelVisible || _inspectorsReady >= inspectors.Length)
-            return;
+        if (_closed || _inspectorsReady >= inspectors.Length)
+            return false;
         FrameworkElement inspector = inspectors[_inspectorsReady++];
         if (inspector.Visibility == Visibility.Collapsed)
         {
@@ -306,7 +304,7 @@ public partial class SessionOverlayLayoutEditor : Window, IDockPanelView
             inspector.UpdateLayout();
             inspector.Visibility = Visibility.Collapsed;
         }
-        Preload();
+        return _inspectorsReady < inspectors.Length;
     }
 
     public void SetPanelVisible(bool visible)

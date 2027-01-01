@@ -6,6 +6,8 @@ internal interface IDockPanelView
 
     void Preload() { }
 
+    bool PreloadNext() => false;
+
     void SetPanelVisible(bool visible) { }
 
     void Unload() { }

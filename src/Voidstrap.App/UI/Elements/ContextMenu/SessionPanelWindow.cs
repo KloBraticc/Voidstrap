@@ -58,6 +58,7 @@ public sealed partial class SessionPanelWindow : Window
     private bool _laidOut;
     private bool _drawn;
     private bool _drawingAhead;
+    private bool _preloaded;
     private bool _creatingHandle;
     private bool _revealPending;
     private int _revealTicket;
@@ -79,6 +80,8 @@ public sealed partial class SessionPanelWindow : Window
     public bool NeedsLayout => !_laidOut && !_closed && !IsVisible;
 
     public bool NeedsDrawing => _laidOut && !_drawn && !_closed && !IsVisible && Voidstrap.Utility.Platform.IsWindows;
+
+    public bool NeedsPreload => _laidOut && !_preloaded && !_viewVisible && !_closed && !IsVisible;
 
     // Asked to be on screen whenever the dock is open, as opposed to only built ahead of time
     public bool IsRequested => _requested && !_closed;
@@ -546,6 +549,8 @@ public sealed partial class SessionPanelWindow : Window
         if (!_closed && !_viewVisible)
             (_view as IDockPanelView)?.Preload();
     }
+
+    public void PreloadNext() => _preloaded = _view is not IDockPanelView view || !view.PreloadNext();
 
     public void SetInteractive(bool interactive)
     {

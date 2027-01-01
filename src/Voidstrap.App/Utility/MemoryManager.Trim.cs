@@ -51,12 +51,19 @@ namespace Voidstrap.Utility
         private const int TrimBackgroundMs = 5000;
         private const int TrimMinIntervalMs = 2000;
         private const long TrimThresholdBytes = 16L * 1024 * 1024;
+        private const long KeptWorkingSetBytes = 64L * 1024 * 1024;
+        private const nint MinimumWorkingSetBytes = 1024 * 1024;
+        private const uint HardMinimumOn = 0x1;
+        private const uint HardMinimumOff = 0x2;
+        private const uint HardMaximumOff = 0x8;
 
         private static CancellationTokenSource? _trimCts;
         private static Task? _trimTask;
         private static long _lastTrimTicks;
         private static long _lastForegroundTicks;
         private static bool _trimmedForGameplay;
+
+        public static event Action? TrimmedForGameplay;
 
         private static void StartTrimLoop()
         {
@@ -137,7 +144,19 @@ namespace Voidstrap.Utility
             if (!GetProcessMemoryInfo(CurrentProcess, ref counters, counters.Size) || (long)counters.PrivateWorkingSetSize < TrimThresholdBytes)
                 return false;
             _lastTrimTicks = Environment.TickCount64;
+            SetProcessWorkingSetSizeEx(CurrentProcess, MinimumWorkingSetBytes, MinimumWorkingSetBytes * 2, HardMinimumOff | HardMaximumOff);
             return SetProcessWorkingSetSizeEx(CurrentProcess, -1, -1, 0);
+        }
+
+        public static void KeepWorkingSet()
+        {
+            if (!_trimmedForGameplay)
+                return;
+            ProcessMemoryCounters counters = new ProcessMemoryCounters { Size = (uint)Marshal.SizeOf<ProcessMemoryCounters>() };
+            if (!GetProcessMemoryInfo(CurrentProcess, ref counters, counters.Size))
+                return;
+            long kept = Math.Min((long)counters.WorkingSetSize, KeptWorkingSetBytes);
+            SetProcessWorkingSetSizeEx(CurrentProcess, (nint)kept, (nint)(kept * 2), HardMinimumOn | HardMaximumOff);
         }
 
         private static bool HasNoInputFor(int milliseconds)
@@ -161,8 +180,11 @@ namespace Voidstrap.Utility
             if (_trimmedForGameplay || now - _lastTrimTicks < TrimMinIntervalMs)
                 return;
             bool unused = foreground ? HasNoInputFor(TrimIdleMs) : now - _lastForegroundTicks >= TrimBackgroundMs;
-            if (unused && TrimWorkingSet())
-                _trimmedForGameplay = gameplay;
+            if (!unused || !TrimWorkingSet())
+                return;
+            _trimmedForGameplay = gameplay;
+            if (gameplay)
+                TrimmedForGameplay?.Invoke();
         }
     }
 }

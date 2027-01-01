@@ -13,12 +13,6 @@ internal sealed class SidePanelMotion
 
     private const double SettledDistance = 0.5;
 
-    private const double UsualFrameMs = 10;
-
-    private const double LateFrameShare = 1.5;
-
-    private const double MaxSlowdownMs = 900;
-
     private const double SlowRendererDimSteps = 4;
 
     private readonly FrameworkElement _overlay;
@@ -35,7 +29,7 @@ internal sealed class SidePanelMotion
 
     private TaskCompletionSource<bool>? _settled;
 
-    private TimeSpan? _lastFrame;
+    private MotionClock _clock;
 
     private double _scale = 1;
 
@@ -44,10 +38,6 @@ internal sealed class SidePanelMotion
     private double _offset;
 
     private double _velocity;
-
-    private double _elapsed;
-
-    private double _usualFrame;
 
     private bool _running;
 
@@ -114,19 +104,17 @@ internal sealed class SidePanelMotion
         Settle(false);
         _settled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         Task<bool> settled = _settled.Task;
-        _elapsed = 0;
         if (!SystemParameters.ClientAreaAnimation)
         {
             Finish();
             return settled;
         }
+        _clock.Restart(_running);
         if (!_running)
         {
             _slowRenderer = LinuxUiPerformance.ReducedMotion || RenderCapability.Tier >> 16 == 0;
             if (Voidstrap.Utility.Platform.IsWindows && !_slowRenderer)
                 _panel.CacheMode = new BitmapCache { SnapsToDevicePixels = true, EnableClearType = true };
-            _lastFrame = null;
-            _usualFrame = UsualFrameMs;
             _running = true;
             CompositionTarget.Rendering += OnFrame;
         }
@@ -135,23 +123,10 @@ internal sealed class SidePanelMotion
 
     private void OnFrame(object? sender, EventArgs e)
     {
-        TimeSpan frame = e is RenderingEventArgs rendering ? rendering.RenderingTime : Stopwatch.GetElapsedTime(0);
-        if (frame == _lastFrame)
+        double seconds = _clock.Next(e);
+        if (seconds <= 0)
             return;
-        double passed = _lastFrame is { } last ? Math.Max(0, (frame - last).TotalMilliseconds) : 0;
-        _lastFrame = frame;
-        if (passed == 0)
-            return;
-        _elapsed += passed;
-        double step = (_elapsed < MaxSlowdownMs ? Math.Min(passed, _usualFrame * LateFrameShare) : passed) / 1000;
-        _usualFrame += (passed - _usualFrame) / 4;
-        double speed = IsOpen ? OpenSpeed : CloseSpeed;
-        double target = IsOpen ? 0 : _width * CloseTarget;
-        double distance = _offset - target;
-        double pull = _velocity + speed * distance;
-        double decay = Math.Exp(-speed * step);
-        _velocity = (_velocity - speed * pull * step) * decay;
-        double next = target + (distance + pull * step) * decay;
+        double next = Spring.Step(_offset, ref _velocity, IsOpen ? 0 : _width * CloseTarget, IsOpen ? OpenSpeed : CloseSpeed, seconds);
         if (IsOpen ? next <= SettledDistance : next >= _width)
             Finish();
         else

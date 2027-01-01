@@ -5,7 +5,6 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Voidstrap.Integrations;
@@ -18,8 +17,8 @@ public partial class SessionDock
 {
     private const int DeckCardLimit = 8;
     private const double DockSizeMultiplier = 1.32;
-    private const int CardStaggerMilliseconds = 36;
-    private const double ExperienceCardRadius = 14;
+    private const double CardPictureRadius = 13;
+    private const double TwoLines = 2.7;
     private readonly List<ExperienceCard> _experienceCards = new();
     private readonly ServerMatchmaker? _gameMatchmaker;
     private CancellationTokenSource? _deckRequest;
@@ -29,23 +28,21 @@ public partial class SessionDock
     private bool _launchingDeckGame;
     private bool _deckOpening;
     private bool _deckShown;
-    private long _nextCardEntrance;
+    private bool _threadAlert;
     private DispatcherTimer? _cardTimer;
     private long _transitionStart;
     private Button? _deckHighlight;
     private Point? _deckPointer;
     private FluentMessageBox? _deckJoinDialog;
-    private static readonly TimeSpan DeckRetreatLength = TimeSpan.FromMilliseconds(190);
-    private static readonly TimeSpan CardEntranceLength = TimeSpan.FromMilliseconds(200);
-    private static readonly TimeSpan CardHoverLength = TimeSpan.FromMilliseconds(150);
-    private const double DeckSlideDistance = 26;
 
-    private sealed class ExperienceCard(Button button, Border artwork, Image artworkImage, Image icon, StackPanel labels, TextBlock caption, TextBlock title, bool isCurrent)
+    private readonly record struct CardChange(double Width, double Height, double X, double Y);
+
+    private sealed class ExperienceCard(Button button, Border artwork, StackPanel labels, TextBlock caption, TextBlock title, bool isCurrent)
     {
         public Button Button { get; } = button;
         public Border Artwork { get; } = artwork;
-        public Image ArtworkImage { get; set; } = artworkImage;
-        public Image Icon { get; } = icon;
+        public Image? ArtworkImage { get; set; }
+        public ImageSource? Picture { get; set; }
         public StackPanel Labels { get; } = labels;
         public TextBlock Caption { get; } = caption;
         public TextBlock Title { get; } = title;
@@ -53,21 +50,12 @@ public partial class SessionDock
         public ScaleTransform Scale { get; } = new();
         public TranslateTransform Offset { get; } = new();
         public TranslateTransform Entrance { get; } = new();
+        public Spring Away { get; } = new(1);
+        public CardChange Change { get; set; }
         public double StartWeight { get; set; }
         public double Weight { get; set; }
         public bool HasCover { get; set; }
     }
-
-    private static bool DockReducedMotion =>
-        Wpf.Ui.Animations.RenderReady.ReducedMotion
-        || Voidstrap.Utility.Platform.IsWindows && !SystemParameters.ClientAreaAnimation;
-
-    private Vector DockEdgeDirection => VisualSide switch
-    {
-        OverlayDockSide.Left => new Vector(-1, 0),
-        OverlayDockSide.Right => new Vector(1, 0),
-        _ => new Vector(0, _appliedTopEdge ? -1 : 1)
-    };
 
     internal static double PanelReserve => ActiveInstance is { _commandDepth: > 0 } dock ? dock._commandDepth + PopoutGap : 104;
 
@@ -158,11 +146,9 @@ public partial class SessionDock
         if (resizeCards)
         {
             FinishCardTransition();
+            EndHover();
             foreach (ExperienceCard card in _experienceCards)
-            {
-                ClearCardMotion(card);
                 SizeExperienceCard(card, sideways);
-            }
         }
         double deckDepth = App.Settings.Prop.SessionDockGameCards ? cardDepth * deckScale + cardClearance : 0;
         double depth = Math.Min(across, Math.Ceiling(DockHeight * scale + inset + deckDepth));
@@ -183,7 +169,7 @@ public partial class SessionDock
             ExperienceCard current = _experienceCards[0];
             SetText(current.Title, name);
             AutomationProperties.SetName(current.Button, name);
-            if (icon != null && !ReferenceEquals(current.Icon.Source, icon))
+            if (icon != null && !current.HasCover && !ReferenceEquals(current.Picture, icon))
                 UpdateExperienceCardImage(current, icon, false);
             return;
         }
@@ -225,7 +211,6 @@ public partial class SessionDock
         _cardTimer?.Stop();
         _deckHighlight = null;
         _deckPointer = null;
-        _nextCardEntrance = 0;
         foreach (ExperienceCard card in _experienceCards)
         {
             card.Button.Click -= ExperienceCard_Click;
@@ -265,7 +250,8 @@ public partial class SessionDock
                 cards.Add((game, AddExperienceCard(game.GameName, placeId, false)));
             }
 
-            await Task.WhenAll(LoadExperienceCardIconsAsync(cards, token), LoadExperienceCardCoversAsync(cards, token));
+            await LoadExperienceCardCoversAsync(cards, token);
+            await LoadExperienceCardIconsAsync(cards.Where(static item => !item.Card.HasCover).ToList(), token);
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested)
         {
@@ -294,29 +280,11 @@ public partial class SessionDock
 
     private ExperienceCard AddExperienceCard(string name, long placeId, bool featured)
     {
-        CornerRadius radius = new(ExperienceCardRadius);
-        Image artworkImage = CreateArtworkImage();
-        Border artwork = new() { CornerRadius = radius, ClipToBounds = true, Child = artworkImage };
-        artwork.SizeChanged += (_, e) => UpdateArtworkImage(artwork, e.NewSize);
-        Grid content = new();
-        if (Voidstrap.Utility.Platform.IsWindows)
-            content.SizeChanged += ExperienceCardContent_SizeChanged;
-        content.Children.Add(new Border { Background = new SolidColorBrush(Color.FromRgb(26, 31, 44)), CornerRadius = radius });
-        content.Children.Add(artwork);
-        content.Children.Add(new Border { Background = (Brush)FindResource("GameCardShade"), CornerRadius = radius });
-        Image icon = new()
-        {
-            Width = 30,
-            Height = 30,
-            Stretch = Stretch.UniformToFill,
-            HorizontalAlignment = HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Top,
-            Margin = new Thickness(12, 12, 0, 0),
-            Clip = new RectangleGeometry(new Rect(0, 0, 30, 30), 6, 6)
-        };
-        content.Children.Add(icon);
-
-        StackPanel labels = new() { Margin = new Thickness(12, 0, 12, 12), VerticalAlignment = VerticalAlignment.Bottom };
+        Thickness inset = new(1);
+        CornerRadius radius = new(CardPictureRadius);
+        Border artwork = new() { Margin = inset, CornerRadius = radius, Background = (Brush)FindResource("GameCardBase") };
+        Border shade = new() { Margin = inset, CornerRadius = radius, Background = (Brush)FindResource("GameCardShade") };
+        StackPanel labels = new() { VerticalAlignment = VerticalAlignment.Bottom };
         TextBlock caption = new()
         {
             Foreground = new SolidColorBrush(Color.FromRgb(218, 226, 244)),
@@ -330,13 +298,14 @@ public partial class SessionDock
         {
             Text = name,
             Foreground = Brushes.White,
-            FontSize = featured ? 22 : 16,
             FontWeight = FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            MaxHeight = featured ? 57 : 42
+            TextTrimming = TextTrimming.CharacterEllipsis
         };
         labels.Children.Add(title);
+        Grid content = new();
+        content.Children.Add(artwork);
+        content.Children.Add(shade);
         content.Children.Add(labels);
 
         Button button = new()
@@ -361,13 +330,23 @@ public partial class SessionDock
             button.MouseLeave += ExperienceCard_MouseLeave;
         }
         button.IsKeyboardFocusWithinChanged += ExperienceCardFocusChanged;
-        ExperienceCard card = new(button, artwork, artworkImage, icon, labels, caption, title, featured);
+        ExperienceCard card = new(button, artwork, labels, caption, title, featured);
+        if (Voidstrap.Utility.Platform.UsesPortableUi)
+            artwork.SizeChanged += (_, e) => UpdateArtworkImage(artwork, e.NewSize);
         button.RenderTransform = new TransformGroup { Children = { card.Scale, card.Offset, card.Entrance } };
         _experienceCards.Add(card);
         SizeExperienceCard(card, VisualSide != OverlayDockSide.None);
         DeckCards.Children.Add(button);
         if (_deckShown && !DockReducedMotion && !Voidstrap.Utility.Platform.UsesLinuxHost)
-            Wpf.Ui.Animations.RenderReady.Hold(this, StartCardEntrance(card, replay: true));
+        {
+            SendCard(card, true, _experienceCards.Count(static other => other.Away.IsMoving) * CardDelay);
+            RunMotion();
+        }
+        else
+        {
+            card.Away.Jump(_deckShown ? 0 : 1);
+            PlaceCard(card);
+        }
         return card;
     }
 
@@ -378,7 +357,7 @@ public partial class SessionDock
     {
         const string LOG_IDENT = "SessionDock::LoadExperienceCardIconsAsync";
         await Task.WhenAll(cards.Select(item => LoadExperienceCardImageAsync(item.Card, item.Game.UniverseDetails?.Thumbnail?.ImageUrl, false, token)));
-        var missing = cards.Where(item => item.Card.Icon.Source == null && GetUniverseId(item.Game) > 0).ToList();
+        var missing = cards.Where(static item => item.Card.Picture == null && GetUniverseId(item.Game) > 0).ToList();
         if (missing.Count == 0)
             return;
         try
@@ -408,11 +387,11 @@ public partial class SessionDock
 
     private static async Task LoadExperienceCardImageAsync(ExperienceCard card, string? url, bool cover, CancellationToken token)
     {
-        if (!cover && card.Icon.Source != null)
+        if (!cover && card.Picture != null)
             return;
         BitmapSource? image = await LoadDockArtworkAsync(url, cover ? 600 : 128, token);
         token.ThrowIfCancellationRequested();
-        if (image != null && (cover || card.Icon.Source == null))
+        if (image != null)
             UpdateExperienceCardImage(card, image, cover);
     }
 
@@ -423,26 +402,24 @@ public partial class SessionDock
 
     private static void UpdateExperienceCardImage(ExperienceCard card, ImageSource image, bool cover)
     {
-        if (!cover)
-            card.Icon.Source = image;
-        if (cover || !card.HasCover)
+        if (!cover && card.HasCover)
+            return;
+        card.HasCover = cover;
+        card.Picture = image;
+        if (!Voidstrap.Utility.Platform.UsesPortableUi)
         {
-            card.Artwork.Tag = image;
-            card.ArtworkImage = CreateArtworkImage(
-                PrepareArtworkImage(image, card.Artwork.ActualWidth, card.Artwork.ActualHeight),
-                card.Artwork.ActualWidth,
-                card.Artwork.ActualHeight);
-            if (Voidstrap.Utility.Platform.IsWindows && card.Artwork.ActualWidth > 0 && card.Artwork.ActualHeight > 0)
-                card.ArtworkImage.Clip = new RectangleGeometry(
-                    new Rect(new Point(), new Size(card.Artwork.ActualWidth, card.Artwork.ActualHeight)),
-                    ExperienceCardRadius,
-                    ExperienceCardRadius);
-            card.Artwork.Child = card.ArtworkImage;
-            card.HasCover = cover;
+            card.Artwork.Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill };
+            return;
         }
+        card.Artwork.Tag = image;
+        card.ArtworkImage = CreateArtworkImage(
+            PrepareArtworkImage(image, card.Artwork.ActualWidth, card.Artwork.ActualHeight),
+            card.Artwork.ActualWidth,
+            card.Artwork.ActualHeight);
+        card.Artwork.Child = card.ArtworkImage;
     }
 
-    private static Image CreateArtworkImage(ImageSource? source = null, double width = double.NaN, double height = double.NaN)
+    private static Image CreateArtworkImage(ImageSource source, double width, double height)
     {
         return new Image
         {
@@ -456,33 +433,19 @@ public partial class SessionDock
         };
     }
 
-    private static void ExperienceCardContent_SizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        if (sender is not Grid content || e.NewSize.Width <= 2 || e.NewSize.Height <= 2)
-            return;
-        content.Clip = new RectangleGeometry(
-            new Rect(1, 1, e.NewSize.Width - 2, e.NewSize.Height - 2),
-            ExperienceCardRadius - 1,
-            ExperienceCardRadius - 1
-        );
-    }
-
     private static void UpdateArtworkImage(Border artwork, Size size)
     {
-        if (artwork.Child is Image image)
-        {
-            image.Width = size.Width;
-            image.Height = size.Height;
-            if (Voidstrap.Utility.Platform.UsesPortableUi && artwork.Tag is ImageSource source)
-                image.Source = PrepareArtworkImage(source, size.Width, size.Height);
-            else if (Voidstrap.Utility.Platform.IsWindows)
-                image.Clip = new RectangleGeometry(new Rect(new Point(), size), ExperienceCardRadius, ExperienceCardRadius);
-        }
+        if (artwork.Child is not Image image)
+            return;
+        image.Width = size.Width;
+        image.Height = size.Height;
+        if (artwork.Tag is ImageSource source)
+            image.Source = PrepareArtworkImage(source, size.Width, size.Height);
     }
 
     private static ImageSource PrepareArtworkImage(ImageSource source, double width, double height)
     {
-        if (Voidstrap.Utility.Platform.IsWindows || source is not BitmapSource bitmap || bitmap.Format != PixelFormats.Bgra32
+        if (source is not BitmapSource bitmap || bitmap.Format != PixelFormats.Bgra32
             || bitmap.PixelWidth <= 0 || bitmap.PixelHeight <= 0 || width <= 0 || height <= 0)
             return source;
 
@@ -496,7 +459,7 @@ public partial class SessionDock
         double scale = Math.Max((double)targetWidth / sourceWidth, (double)targetHeight / sourceHeight);
         double cropX = (sourceWidth - targetWidth / scale) / 2;
         double cropY = (sourceHeight - targetHeight / scale) / 2;
-        double radius = Math.Min(ExperienceCardRadius, Math.Min(targetWidth, targetHeight) / 2d);
+        double radius = Math.Min(CardPictureRadius, Math.Min(targetWidth, targetHeight) / 2d);
         for (int y = 0; y < targetHeight; y++)
         {
             double sourceY = Math.Clamp(cropY + (y + 0.5) / scale - 0.5, 0, sourceHeight - 1);
@@ -546,17 +509,15 @@ public partial class SessionDock
         bool expanded = IsExpanded(card, _deckHighlight);
         Size size = CardSize(sideways, expanded ? 1 : 0);
         double fontSize = Math.Max(9, _deckScale * (expanded ? 22 : 16));
-        card.Title.MaxHeight = fontSize * 2.6;
+        card.Title.MaxHeight = Math.Ceiling(fontSize * TwoLines);
         card.Button.Width = size.Width;
         card.Button.Height = size.Height;
         card.Title.FontSize = fontSize;
         double contentScale = Math.Min(1, _deckScale);
         double padding = 12 * contentScale;
         card.Caption.FontSize = Math.Max(8, padding);
+        card.Caption.Visibility = expanded || card.IsCurrent ? Visibility.Visible : Visibility.Collapsed;
         card.Labels.Margin = new Thickness(padding, 0, padding, padding);
-        card.Icon.Margin = new Thickness(padding, padding, 0, 0);
-        if (card.Icon.LayoutTransform is not ScaleTransform iconScale || iconScale.ScaleX != contentScale)
-            card.Icon.LayoutTransform = new ScaleTransform(contentScale, contentScale);
         card.Button.Margin = sideways
             ? new Thickness(3, 5 * contentScale, 3, 5 * contentScale)
             : new Thickness(6 * contentScale, 0, 6 * contentScale, 0);
@@ -582,8 +543,21 @@ public partial class SessionDock
 
     private void OnDeckWindowVisibilityChanged(object sender, DependencyPropertyChangedEventArgs e) => RefreshDeckVisibility();
 
-    private void UpdateSpeed() =>
-        MemoryManager.SetOverlayActive(SpeedName, !_closed && (_opened || IsVisible || _panels.Values.Any(static panel => panel.IsRequested && panel.IsVisible)));
+    private void UpdateSpeed()
+    {
+        bool active = !_closed
+            && (_opened || _drawingAhead || IsVisible || _panels.Values.Any(static panel => panel.IsRequested && panel.IsVisible));
+        MemoryManager.SetOverlayActive(SpeedName, active);
+        SetThreadAlert(!active && !_closed);
+    }
+
+    private void SetThreadAlert(bool alert)
+    {
+        if (_threadAlert == alert || !Voidstrap.Utility.Platform.IsWindows)
+            return;
+        _threadAlert = alert;
+        CompositorPriority.SetThread(alert ? CompositorPriority.Highest : CompositorPriority.Normal);
+    }
 
     private void OnDockVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => UpdateSpeed();
 
@@ -610,117 +584,38 @@ public partial class SessionDock
             GameLaunchStatus.Visibility = Visibility.Collapsed;
             _deckPointer = null;
         }
-        bool replay = visible && DeckCards.Opacity <= 0.001;
-        if (replay)
-            SelectDeckHighlight(null, false);
-        if (visible)
+        else
+        {
+            if (_experienceCards.TrueForAll(static card => card.Away.Value >= 1))
+                SelectDeckHighlight(null, false);
             DeckScroll.Visibility = Visibility.Visible;
+        }
         DeckScroll.IsHitTestVisible = visible;
-        DeckScroll.IsEnabled = visible;
-
-        Vector edge = DockEdgeDirection * DeckSlideDistance;
-        Vector target = visible ? default : edge;
-        double targetOpacity = visible ? 1 : 0;
-        _nextCardEntrance = 0;
         if (!animate || DockReducedMotion || Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            SetDeckPose(targetOpacity, target);
             foreach (ExperienceCard card in _experienceCards)
-                SetCardEntrancePose(card, 1, default);
+            {
+                card.Away.Jump(visible ? 0 : 1);
+                PlaceCard(card);
+            }
             if (!visible)
                 DeckScroll.Visibility = Visibility.Collapsed;
             return;
         }
-
-        TimeSpan duration = visible ? EntranceLength : DeckRetreatLength;
-        if (replay)
-            SetDeckPose(1, default);
-        else
-        {
-            EasingMode easing = visible ? EasingMode.EaseOut : EasingMode.EaseInOut;
-            DoubleAnimation fade = DeckAnimation(DeckCards.Opacity, targetOpacity, duration, easing);
-            if (!visible)
-                fade.Completed += OnDeckRetreatFinished;
-            DeckCards.BeginAnimation(OpacityProperty, fade);
-            DeckMotion.BeginAnimation(TranslateTransform.XProperty, DeckAnimation(DeckMotion.X, target.X, duration, easing));
-            DeckMotion.BeginAnimation(TranslateTransform.YProperty, DeckAnimation(DeckMotion.Y, target.Y, duration, easing));
-        }
-        foreach (ExperienceCard card in _experienceCards)
-        {
-            if (!visible)
-                SetCardEntrancePose(card, card.Button.Opacity, new Vector(card.Entrance.X, card.Entrance.Y));
-            else
-            {
-                TimeSpan cardDuration = StartCardEntrance(card, replay);
-                if (cardDuration > duration)
-                    duration = cardDuration;
-            }
-        }
-        Wpf.Ui.Animations.RenderReady.Hold(this, duration);
+        CheckRenderer();
+        double delay = visible && !_slowRenderer ? CardDelay : 0;
+        for (int index = 0; index < _experienceCards.Count; index++)
+            SendCard(_experienceCards[index], visible, index * delay);
+        RunMotion();
     }
 
-    private void SetDeckPose(double opacity, Vector offset)
+    private void SendCard(ExperienceCard card, bool visible, double delay)
     {
-        SetEntranceValue(DeckCards, OpacityProperty, opacity);
-        SetEntranceValue(DeckMotion, TranslateTransform.XProperty, offset.X);
-        SetEntranceValue(DeckMotion, TranslateTransform.YProperty, offset.Y);
+        if (visible && card.Away.Value > AlmostHidden)
+            card.Away.Jump(AlmostHidden);
+        card.Away.Move(visible ? 0 : 1, visible ? OpenSpeed : CloseSpeed, Overshoot, delay);
+        PlaceCard(card);
     }
-
-    private void OnDeckRetreatFinished(object? sender, EventArgs e)
-    {
-        if (sender is Clock clock)
-            clock.Completed -= OnDeckRetreatFinished;
-        if (!_deckShown && DeckCards.Opacity <= 0.001)
-            DeckScroll.Visibility = Visibility.Collapsed;
-    }
-
-    private TimeSpan StartCardEntrance(ExperienceCard card, bool replay)
-    {
-        double opacity = replay ? 0 : card.Button.Opacity;
-        Vector offset = replay ? DockEdgeDirection * DeckSlideDistance : new Vector(card.Entrance.X, card.Entrance.Y);
-        if (opacity == 1 && offset == default)
-            return TimeSpan.Zero;
-
-        TimeSpan delay = TimeSpan.Zero;
-        if (opacity <= 0.001)
-        {
-            long now = Environment.TickCount64;
-            long start = Math.Max(now, _nextCardEntrance);
-            _nextCardEntrance = start + CardStaggerMilliseconds;
-            delay = TimeSpan.FromMilliseconds(start - now);
-        }
-
-        SetCardEntrancePose(card, opacity, offset);
-        AnimateEntranceValue(card.Button, OpacityProperty, opacity, 1, delay);
-        if (offset.X != 0)
-            AnimateEntranceValue(card.Entrance, TranslateTransform.XProperty, offset.X, 0, delay);
-        if (offset.Y != 0)
-            AnimateEntranceValue(card.Entrance, TranslateTransform.YProperty, offset.Y, 0, delay);
-        return delay + CardEntranceLength;
-    }
-
-    private static void SetCardEntrancePose(ExperienceCard card, double opacity, Vector offset)
-    {
-        SetEntranceValue(card.Button, OpacityProperty, opacity);
-        SetEntranceValue(card.Entrance, TranslateTransform.XProperty, offset.X);
-        SetEntranceValue(card.Entrance, TranslateTransform.YProperty, offset.Y);
-    }
-
-    private static void SetEntranceValue(DependencyObject element, DependencyProperty property, double value)
-    {
-        ((IAnimatable)element).BeginAnimation(property, null);
-        element.SetValue(property, value);
-    }
-
-    private static void AnimateEntranceValue(IAnimatable element, DependencyProperty property, double from, double to, TimeSpan delay)
-    {
-        DoubleAnimation animation = DeckAnimation(from, to, CardEntranceLength, EasingMode.EaseOut);
-        animation.BeginTime = delay;
-        element.BeginAnimation(property, animation);
-    }
-
-    private static DoubleAnimation DeckAnimation(double from, double to, TimeSpan duration, EasingMode easing) =>
-        new(from, to, duration) { EasingFunction = new CubicEase { EasingMode = easing } };
 
     private void DeckScroll_MouseMove(object sender, MouseEventArgs e)
     {
@@ -842,22 +737,29 @@ public partial class SessionDock
             return;
         }
 
-        Rect[]? oldBounds = animate && !DockReducedMotion && DeckScroll.IsVisible
+        Rect[]? before = animate && !DockReducedMotion && DeckScroll.IsVisible
             ? _experienceCards.Select(DeckCardBounds).ToArray()
             : null;
+        EndHover();
         foreach (ExperienceCard card in _experienceCards)
-        {
-            ClearCardMotion(card);
             if (ReferenceEquals(card.Button, previous) || ReferenceEquals(card.Button, next))
                 SizeExperienceCard(card, VisualSide != OverlayDockSide.None);
-        }
-        if (oldBounds == null)
+        if (before == null)
             return;
 
         DeckCards.UpdateLayout();
         for (int index = 0; index < _experienceCards.Count; index++)
-            AnimateCardMotion(_experienceCards[index], oldBounds[index], DeckCardBounds(_experienceCards[index]));
-        Wpf.Ui.Animations.RenderReady.Hold(this, CardHoverLength);
+            _experienceCards[index].Change = MeasureChange(before[index], DeckCardBounds(_experienceCards[index]));
+        _hoverLeft.Jump(1);
+        _hoverLeft.Move(0, HoverSpeed, Overshoot);
+        PlaceHover();
+        RunMotion();
+    }
+
+    private void EndHover()
+    {
+        _hoverLeft.Jump(0);
+        PlaceHover();
     }
 
     private void OnCardFrame(object? sender, EventArgs e)
@@ -915,32 +817,10 @@ public partial class SessionDock
         return bounds;
     }
 
-    private static void ClearCardMotion(ExperienceCard card)
-    {
-        card.Scale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
-        card.Scale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
-        card.Offset.BeginAnimation(TranslateTransform.XProperty, null);
-        card.Offset.BeginAnimation(TranslateTransform.YProperty, null);
-    }
-
-    private static void AnimateCardMotion(ExperienceCard card, Rect from, Rect to)
-    {
-        if (from.IsEmpty || to.IsEmpty || from.Width <= 0 || from.Height <= 0 || to.Width <= 0 || to.Height <= 0)
-            return;
-        AnimateCardTransform(card.Scale, ScaleTransform.ScaleXProperty, from.Width / to.Width, 1);
-        AnimateCardTransform(card.Scale, ScaleTransform.ScaleYProperty, from.Height / to.Height, 1);
-        AnimateCardTransform(card.Offset, TranslateTransform.XProperty, from.X - to.X, 0);
-        AnimateCardTransform(card.Offset, TranslateTransform.YProperty, from.Y - to.Y, 0);
-    }
-
-    private static void AnimateCardTransform(Animatable transform, DependencyProperty property, double from, double to)
-    {
-        if (Math.Abs(from - to) < 0.001)
-            return;
-        DoubleAnimation animation = DeckAnimation(from, to, CardHoverLength, EasingMode.EaseOut);
-        animation.FillBehavior = FillBehavior.Stop;
-        transform.BeginAnimation(property, animation);
-    }
+    private static CardChange MeasureChange(Rect before, Rect after) =>
+        before.Width <= 0 || before.Height <= 0 || after.Width <= 0 || after.Height <= 0
+            ? default
+            : new CardChange(before.Width / after.Width - 1, before.Height / after.Height - 1, before.X - after.X, before.Y - after.Y);
 
     private void DeckScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {

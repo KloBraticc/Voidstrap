@@ -5,6 +5,7 @@ namespace Voidstrap.Integrations.Overlays
     internal static partial class CompositorPriority
     {
         public const int BelowNormal = -1;
+        public const int Normal = 0;
         public const int Highest = 2;
         public const int TimeCritical = 15;
 

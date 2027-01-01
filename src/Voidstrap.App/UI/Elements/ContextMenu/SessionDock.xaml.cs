@@ -38,7 +38,6 @@ public partial class SessionDock : Window
     private const uint SwpNoZOrder = 0x0004;
     private const uint GwHwndNext = 2;
     private HwndSource? _surface;
-    private const double DimmerFadeMs = 190;
     private const string SpeedName = "Session dock";
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(30);
     private static readonly IntPtr HwndTopmost = new(-1);
@@ -50,13 +49,6 @@ public partial class SessionDock : Window
     private readonly CancellationToken _lifetimeToken;
     private readonly IDisposable _trackerLease;
     private RobloxOverlayAnchor? _anchor;
-    private DispatcherTimer? _dimmerFade;
-    private SessionDimmer? _dimmer;
-    private double _dimmerAlpha;
-    private double _dimmerFrom;
-    private long _dimmerFadeStarted;
-    private readonly TranslateTransform _linuxDimmerFade = new();
-    private int _linuxDimmerGeneration;
     private ActivityData? _data;
     private DateTimeOffset? _serverStarted;
     private DateTime _lastRefreshUtc = DateTime.MinValue;
@@ -67,7 +59,6 @@ public partial class SessionDock : Window
     private bool _closed;
     private bool _fitWidthQueued;
     private bool _disposed;
-    private double _dimmerTarget;
     private static readonly TimeSpan FriendsInterval = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan HeartbeatInterval = TimeSpan.FromMilliseconds(2400);
     private static readonly AnimationTimeline RingGrow = Frozen(
@@ -85,17 +76,12 @@ public partial class SessionDock : Window
     private static readonly AnimationTimeline DotBeat = Frozen(CreateDotBeat());
     private DispatcherTimer? _heartbeat;
 
-    private static readonly TimeSpan EntranceLength = TimeSpan.FromMilliseconds(300);
-    private static readonly TimeSpan ExitLength = TimeSpan.FromMilliseconds(220);
-
     private const double MaxDockWidth = 1180;
     private int _availableWidth;
     private int _availableDepth;
     private OverlayDockSide? _appliedSide;
     private bool _appliedTopEdge;
     private const double SidePopoutWidth = 900;
-    private DoubleAnimation? _dockTransition;
-    private AnimationClock? _dockTransitionClock;
     private static readonly TimeSpan FocusLossGrace = TimeSpan.FromMilliseconds(160);
     private DispatcherTimer? _focusLoss;
     private bool _pickerSuspended;
@@ -213,6 +199,7 @@ public partial class SessionDock : Window
         ActionButtons.SizeChanged += OnPillSizeChanged;
         TrailingButtons.SizeChanged += OnPillSizeChanged;
         RobloxPurchases.Updated += OnPurchasesUpdated;
+        MemoryManager.TrimmedForGameplay += OnMemoryTrimmed;
         RobloxWindowTracker.Changed += OnTrackerChanged;
         _trackerLease = RobloxWindowTracker.Acquire();
     }
@@ -803,7 +790,7 @@ public partial class SessionDock : Window
         bool popout = PopoutOpen;
         bool pointer = _tookPointer;
         HideDock(false, true);
-        HideDimmerNow();
+        SetDimmer(0);
         _resumeOnFocus = true;
         _resumePopout = popout;
         _resumePointer = pointer;
@@ -928,10 +915,10 @@ public partial class SessionDock : Window
         _resumeOnFocus = false;
         _resumePopout = false;
         _focusLoss?.Stop();
+        EndDrawAhead();
         RefreshActionTooltips();
         RobloxWindowTracker.Refresh();
         bool fresh = !IsVisible;
-        DetachDockTransition();
         _popoutOnSettle = restorePopout;
         if (fresh)
             SetDeckVisibility(false, false);
@@ -1011,20 +998,14 @@ public partial class SessionDock : Window
         return (left, top);
     }
 
-    private static double ResolveConfiguredDimmerOpacity()
-    {
-        OverlayLayoutSettings layout = App.Settings.Prop.OverlayLayout ?? new OverlayLayoutSettings();
-        return layout.ResolveDockBackdropOpacity(DimmerOpacity);
-    }
-
     public void SetScreenDragDimOverride(bool active)
     {
         _screenDragDimOverride = active;
         DockSurface.Visibility = active ? Visibility.Hidden : Visibility.Visible;
-        CloakGlassSurface(active);
+        CloakSurface(active);
         RefreshDeckVisibility();
-        if (_opened && _dimmer != null)
-            FadeDimmer(active ? Math.Min(0.10, ResolveConfiguredDimmerOpacity()) : ResolveConfiguredDimmerOpacity());
+        if (_opened)
+            FadeDimmer(DimmerTarget());
     }
 
     internal (
@@ -1055,13 +1036,7 @@ public partial class SessionDock : Window
         {
             ApplyLinuxDockShape();
             PlaceAttachedWindows();
-            if (_dimmer != null)
-            {
-                double target = _screenDragDimOverride
-                    ? Math.Min(0.10, ResolveConfiguredDimmerOpacity())
-                    : ResolveConfiguredDimmerOpacity();
-                SetDimmerAlpha(target);
-            }
+            SetDimmer(DimmerTarget());
             foreach (SessionPanelWindow panel in _panels.Values.ToArray())
             {
                 if (!panel.IsClosed)
@@ -1177,7 +1152,6 @@ public partial class SessionDock : Window
         _deckOpening = false;
         RefreshDeckVisibility();
         RaiseAboveDimmer();
-        StartPrewarm(PrewarmDelay);
     }
 
     private void RestorePinnedPanels()
@@ -1220,91 +1194,6 @@ public partial class SessionDock : Window
             _restoringPinned = false;
         }
         App.Logger.WriteLine("SessionDock", $"Restored {pinned.Length} pinned panel(s)");
-    }
-
-    private void StartDockTransition(bool opening, bool animate, bool playSound)
-    {
-        DetachDockTransition();
-        DockSurface.IsHitTestVisible = opening;
-        if (!animate || DockReducedMotion || !IsVisible || (!opening && DockBackdrop.Opacity <= 0.001))
-        {
-            StartDockFeedback(opening, playSound);
-            FinishDockTransition();
-            return;
-        }
-
-        double opacity = DockBackdrop.Opacity;
-        Vector edge = DockEdgeDirection * 28;
-        Vector from = opening && opacity <= 0.001 ? edge : new Vector(DockCommandMotion.X, DockCommandMotion.Y);
-        Vector to = opening ? default : edge;
-        TimeSpan duration = opening ? EntranceLength : ExitLength;
-        EasingMode easing = opening ? EasingMode.EaseOut : EasingMode.EaseInOut;
-        DoubleAnimation fade = DeckAnimation(opacity, opening ? 1 : 0, duration, easing);
-        _dockTransition = fade;
-
-        Wpf.Ui.Animations.RenderReady.Run(this, () =>
-        {
-            if (_closed || !ReferenceEquals(_dockTransition, fade))
-                return;
-            _dockTransitionClock = fade.CreateClock();
-            _dockTransitionClock.Completed += OnDockTransitionCompleted;
-            DockBackdrop.ApplyAnimationClock(OpacityProperty, _dockTransitionClock);
-            DockCommands.ApplyAnimationClock(OpacityProperty, _dockTransitionClock);
-            DockCommandMotion.BeginAnimation(TranslateTransform.XProperty, DeckAnimation(from.X, to.X, duration, easing));
-            DockCommandMotion.BeginAnimation(TranslateTransform.YProperty, DeckAnimation(from.Y, to.Y, duration, easing));
-            StartDockFeedback(opening, playSound);
-            Wpf.Ui.Animations.RenderReady.Hold(this, duration);
-        });
-    }
-
-    private void StartDockFeedback(bool opening, bool playSound)
-    {
-        if (playSound)
-            _ = KeystrokeAudioService.PlayDockTransitionAsync(opening);
-        if (opening)
-            IntroduceGameCards();
-    }
-
-    private void OnDockTransitionCompleted(object? sender, EventArgs e)
-    {
-        if (ReferenceEquals(_dockTransitionClock, sender))
-            FinishDockTransition();
-    }
-
-    private void DetachDockTransition()
-    {
-        _dockTransition = null;
-        if (_dockTransitionClock != null)
-        {
-            _dockTransitionClock.Completed -= OnDockTransitionCompleted;
-            _dockTransitionClock = null;
-        }
-    }
-
-    private void FinishDockTransition()
-    {
-        DetachDockTransition();
-        double opacity = _opened ? 1 : 0;
-        DockBackdrop.Opacity = opacity;
-        DockCommands.Opacity = opacity;
-        DockBackdrop.BeginAnimation(OpacityProperty, null);
-        DockCommands.BeginAnimation(OpacityProperty, null);
-        DockCommandMotion.BeginAnimation(TranslateTransform.XProperty, null);
-        DockCommandMotion.BeginAnimation(TranslateTransform.YProperty, null);
-        if (_closed)
-            return;
-        if (_opened)
-        {
-            Settle();
-            return;
-        }
-        _anchor?.Dispose();
-        _anchor = null;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            Voidstrap.Platform.Linux.LinuxWindowInterop.ReleaseFocusAnchor();
-        if (IsVisible)
-            Hide();
-        StartPrewarm(RebuildDelay);
     }
 
     private static OverlayDockSide CurrentSide =>
@@ -1352,33 +1241,23 @@ public partial class SessionDock : Window
         DockScroll.HorizontalScrollBarVisibility = vertical ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Hidden;
         DockScroll.VerticalScrollBarVisibility = vertical ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Disabled;
         DockScroll.ScrollToHome();
-        foreach (FrameworkElement divider in new FrameworkElement[] { ProfileDivider, RobuxDivider, GameDivider, ActionsDivider })
-        {
-            divider.Width = vertical ? 30 : 1;
-            divider.Height = vertical ? 1 : 30;
-            divider.Margin = vertical ? new Thickness(0, 10, 0, 10) : new Thickness(10, 0, 10, 0);
-            divider.HorizontalAlignment = vertical ? HorizontalAlignment.Center : ReferenceEquals(divider, GameDivider) ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
-            divider.VerticalAlignment = vertical && ReferenceEquals(divider, GameDivider) ? VerticalAlignment.Top : VerticalAlignment.Center;
-        }
         Visibility text = vertical ? Visibility.Collapsed : Visibility.Visible;
         ProfileText.Visibility = text;
-        ProfileChevron.Visibility = text;
         RobuxText.Visibility = text;
-        RobuxChevron.Visibility = text;
         GameText.Visibility = text;
-        GameChevron.Visibility = text;
         ProfileAvatarHost.Margin = vertical ? new Thickness(0) : new Thickness(0, 0, 12, 0);
-        RobuxGlyph.Margin = vertical ? new Thickness(0) : new Thickness(0, 0, 6, 0);
+        RobuxGlyph.Margin = vertical ? new Thickness(0) : new Thickness(0, 0, 8, 0);
         GamePicture.Margin = vertical ? new Thickness(0) : new Thickness(0, 0, 12, 0);
-        ProfileCard.HorizontalAlignment = HorizontalAlignment.Center;
-        RobuxCard.HorizontalAlignment = HorizontalAlignment.Center;
-        GameCard.HorizontalAlignment = HorizontalAlignment.Center;
+        foreach (Border card in new[] { RobuxCard, ProfileCard, GameCard })
+        {
+            card.HorizontalAlignment = HorizontalAlignment.Center;
+            card.Margin = vertical ? new Thickness(0, 0, 0, 8) : new Thickness(0, 0, 10, 0);
+        }
         ActionButtons.Orientation = flow;
-        ActionButtons.Margin = vertical ? new Thickness(0, 6, 0, 6) : new Thickness(6, 0, 6, 0);
+        ActionButtons.Margin = vertical ? new Thickness(0, 12, 0, 0) : new Thickness(14, 0, 0, 0);
         ActionButtons.HorizontalAlignment = HorizontalAlignment.Center;
-        foreach (object child in ActionButtons.Children)
-            if (child is FrameworkElement button)
-                button.Margin = vertical ? new Thickness(0, 2, 0, 2) : new Thickness(2, 0, 2, 0);
+        foreach (FrameworkElement button in ActionButtons.Children.OfType<FrameworkElement>().Append(InviteButton))
+            button.Margin = vertical ? new Thickness(0, 2, 0, 2) : new Thickness(2, 0, 2, 0);
         TrailingButtons.Orientation = flow;
         TrailingButtons.HorizontalAlignment = HorizontalAlignment.Center;
         CloseButton.Margin = vertical ? new Thickness(0, 8, 0, 0) : new Thickness(8, 0, 0, 0);
@@ -1496,23 +1375,6 @@ public partial class SessionDock : Window
             Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(PlaceAttachedWindows));
     }
 
-    private bool _dimmerFrameHooked;
-
-    private void ShowDimmer()
-    {
-        if (_dimmer == null)
-        {
-            _dimmer = new SessionDimmer();
-            _dimmer.Clicked += OnDimmerClicked;
-            _dimmerFade = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(16) };
-            _dimmerFade.Tick += DimmerFade_Tick;
-        }
-        if (!_dimmer.IsVisible)
-            _dimmer.Show(RobloxWindowTracker.Current);
-        double target = _screenDragDimOverride ? Math.Min(0.10, ResolveConfiguredDimmerOpacity()) : ResolveConfiguredDimmerOpacity();
-        FadeDimmer(target);
-    }
-
     private void RaiseAboveDimmer(Window? active = null)
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
@@ -1574,149 +1436,6 @@ public partial class SessionDock : Window
             if (handle != IntPtr.Zero)
                 SetWindowPos(handle, HwndTopmost, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010);
         }
-    }
-
-    private void FadeDimmer(double target)
-    {
-        if (_dimmer == null || _dimmerFade == null)
-            return;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            CompositionTarget.Rendering -= OnLinuxDimmerFrame;
-            _linuxDimmerFade.BeginAnimation(TranslateTransform.YProperty, null);
-            _linuxDimmerGeneration++;
-        }
-        _dimmerFrom = _dimmerAlpha;
-        _dimmerTarget = target;
-        if (Math.Abs(_dimmerFrom - target) < 0.005)
-        {
-            UnhookDimmerFrame();
-            _dimmerFade.Stop();
-            SetDimmerAlpha(target);
-            if (target == 0)
-                ParkDimmer();
-            return;
-        }
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            int generation = _linuxDimmerGeneration;
-            TimeSpan duration = TimeSpan.FromMilliseconds(DimmerFadeMs);
-            _dimmerFade.Stop();
-            Wpf.Ui.Animations.RenderReady.Run(
-                this,
-                () =>
-                {
-                    if (_closed || _dimmerFade == null || generation != _linuxDimmerGeneration)
-                        return;
-                    _linuxDimmerFade.Y = target;
-                    DoubleAnimation fade = new(_dimmerFrom, target, duration)
-                    {
-                        EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseInOut },
-                        FillBehavior = FillBehavior.Stop,
-                    };
-                    fade.Completed += (_, _) => FinishLinuxDimmerFade(generation);
-                    CompositionTarget.Rendering += OnLinuxDimmerFrame;
-                    Wpf.Ui.Animations.RenderReady.Hold(this, duration);
-                    _linuxDimmerFade.BeginAnimation(TranslateTransform.YProperty, fade);
-                    _dimmerFade.Stop();
-                    _dimmerFade.Interval = duration + TimeSpan.FromMilliseconds(1500);
-                    _dimmerFade.Start();
-                }
-            );
-            return;
-        }
-        _dimmerFadeStarted = System.Diagnostics.Stopwatch.GetTimestamp();
-        if (!_dimmerFrameHooked)
-        {
-            CompositionTarget.Rendering += OnDimmerFrame;
-            _dimmerFrameHooked = true;
-        }
-    }
-
-    private void OnDimmerFrame(object? sender, EventArgs e)
-    {
-        double progress = Math.Clamp(System.Diagnostics.Stopwatch.GetElapsedTime(_dimmerFadeStarted).TotalMilliseconds / DimmerFadeMs, 0, 1);
-        double eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.Pow(-2 * progress + 2, 2) / 2;
-        SetDimmerAlpha(_dimmerFrom + (_dimmerTarget - _dimmerFrom) * eased);
-        if (progress < 1)
-            return;
-        UnhookDimmerFrame();
-        if (_dimmerTarget == 0)
-            ParkDimmer();
-    }
-
-    private void UnhookDimmerFrame()
-    {
-        if (!_dimmerFrameHooked)
-            return;
-        CompositionTarget.Rendering -= OnDimmerFrame;
-        _dimmerFrameHooked = false;
-    }
-
-    private void OnLinuxDimmerFrame(object? sender, EventArgs e) => SetDimmerAlpha(_linuxDimmerFade.Y);
-
-    private void FinishLinuxDimmerFade(int generation)
-    {
-        if (generation != _linuxDimmerGeneration)
-            return;
-        _linuxDimmerGeneration++;
-        CompositionTarget.Rendering -= OnLinuxDimmerFrame;
-        _linuxDimmerFade.BeginAnimation(TranslateTransform.YProperty, null);
-        _dimmerFade?.Stop();
-        SetDimmerAlpha(_dimmerTarget);
-        if (_dimmerTarget == 0)
-            ParkDimmer();
-    }
-
-    private void DimmerFade_Tick(object? sender, EventArgs e) => FinishLinuxDimmerFade(_linuxDimmerGeneration);
-
-    private void SetDimmerAlpha(double opacity)
-    {
-        _dimmerAlpha = Math.Clamp(opacity, 0, 1);
-        _dimmer?.SetOpacity(_dimmerAlpha);
-    }
-
-    private void ParkDimmer()
-    {
-        if (_dimmer == null || _opened)
-            return;
-        _dimmer.Hide();
-    }
-
-    private void HideDimmerNow()
-    {
-        if (_dimmer == null || _dimmerFade == null)
-            return;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            CompositionTarget.Rendering -= OnLinuxDimmerFrame;
-            _linuxDimmerFade.BeginAnimation(TranslateTransform.YProperty, null);
-            _linuxDimmerGeneration++;
-        }
-        UnhookDimmerFrame();
-        _dimmerFade.Stop();
-        _dimmerTarget = 0;
-        SetDimmerAlpha(0);
-        ParkDimmer();
-    }
-
-    private void DestroyDimmer()
-    {
-        UnhookDimmerFrame();
-        _linuxDimmerGeneration++;
-        CompositionTarget.Rendering -= OnLinuxDimmerFrame;
-        _linuxDimmerFade.BeginAnimation(TranslateTransform.YProperty, null);
-        if (_dimmerFade != null)
-        {
-            _dimmerFade.Stop();
-            _dimmerFade.Tick -= DimmerFade_Tick;
-            _dimmerFade = null;
-        }
-        if (_dimmer != null)
-            _dimmer.Clicked -= OnDimmerClicked;
-        _dimmer?.Dispose();
-        _dimmer = null;
-        _dimmerAlpha = 0;
     }
 
     private void StartRefresh()
@@ -1973,13 +1692,6 @@ public partial class SessionDock : Window
         return beat;
     }
 
-    private static AnimationTimeline Smooth(AnimationTimeline timeline)
-    {
-        Timeline.SetDesiredFrameRate(timeline, 60);
-        timeline.Freeze();
-        return timeline;
-    }
-
     private static AnimationTimeline Frozen(AnimationTimeline timeline)
     {
         // A low frame rate is plenty for a 10 pixel dot and keeps the cost of each beat tiny
@@ -2115,9 +1827,6 @@ public partial class SessionDock : Window
         };
         if (!ReferenceEquals(popout.Content, view))
             popout.Content = view;
-        GameChevron.Text = _popoutView == PopoutView.Server ? "\uE70D" : "\uE70E";
-        ProfileChevron.Text = _popoutView == PopoutView.Profile ? "\uE70D" : "\uE70E";
-        RobuxChevron.Text = _popoutView == PopoutView.Robux ? "\uE70D" : "\uE70E";
         MarkOpenCard(_popoutView switch
         {
             PopoutView.Profile => ProfileCard,
@@ -2388,7 +2097,6 @@ public partial class SessionDock : Window
                         return;
                     RobuxText.Text = value.ToString("N0", CultureInfo.CurrentCulture);
                     RobuxCard.Visibility = Visibility.Visible;
-                    RobuxDivider.Visibility = Visibility.Visible;
                     QueueFitWidth();
                 }
                 catch (Exception ex)
@@ -2608,9 +2316,6 @@ public partial class SessionDock : Window
     private void HidePopout()
     {
         MarkOpenCard(null);
-        GameChevron.Text = "\uE70E";
-        ProfileChevron.Text = "\uE70E";
-        RobuxChevron.Text = "\uE70E";
         if (_popout is { IsVisible: true } popout)
             popout.Hide();
     }
@@ -2843,7 +2548,7 @@ public partial class SessionDock : Window
         }
         if (universeId <= 0 || universeId == _bannerUniverse || _closed || !ReferenceEquals(_data, data))
             return;
-        BitmapSource? banner = _experienceCards.FirstOrDefault() is { HasCover: true, Artwork.Background: ImageBrush { ImageSource: BitmapSource currentCover } }
+        BitmapSource? banner = _experienceCards.FirstOrDefault() is { HasCover: true, Picture: BitmapSource currentCover }
             && _deckPlaceId == data.PlaceId ? currentCover : null;
         if (banner == null)
         {
@@ -3001,6 +2706,7 @@ public partial class SessionDock : Window
         CloseMusicPlayer();
         ClipperService.StateChanged -= OnClipperStateChanged;
         RobloxPurchases.Updated -= OnPurchasesUpdated;
+        MemoryManager.TrimmedForGameplay -= OnMemoryTrimmed;
         RobloxWindowTracker.Changed -= OnTrackerChanged;
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
         {
@@ -3013,7 +2719,8 @@ public partial class SessionDock : Window
         _panels.Clear();
         _clock.Stop();
         _clock.Tick -= OnClock;
-        DetachDockTransition();
+        EndDrawAhead();
+        CloseMotion();
         StopHeartbeat();
         StopPrewarm();
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
