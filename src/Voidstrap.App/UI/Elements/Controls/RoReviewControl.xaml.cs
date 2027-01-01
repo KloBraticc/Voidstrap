@@ -199,15 +199,19 @@ public partial class RoReviewControl : UserControl
         _ = RefreshLoopAsync(_refreshCts.Token);
     }
 
-    private static async Task PrefetchAsync(long universeId, long placeId, CancellationToken token)
+    internal static async Task<IReadOnlyList<string>> PrefetchAsync(long universeId, long placeId, CancellationToken token)
     {
         try
         {
             (long startPlaceId, _) = await ResolvePlaceAsync(universeId, placeId, token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
             await RoReviewService.PrefetchAsync(startPlaceId).ConfigureAwait(false);
+            return RoReviewService.GetRecent(startPlaceId)?.Reviews.Take(PageSize).Select(static review => review.AvatarUrl).OfType<string>().ToList() ?? [];
         }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException)
+        {
+            return [];
+        }
     }
 
     private void StopRefresh()
@@ -344,7 +348,7 @@ public partial class RoReviewControl : UserControl
         if (Reviews.Count == 0 && _reviews.Count > FirstReviews)
         {
             _pageLimit = FirstReviews;
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowFullPage);
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, FillPage);
         }
         ShowPage();
         HasData = true;
@@ -352,12 +356,14 @@ public partial class RoReviewControl : UserControl
         RefreshAccount();
     }
 
-    private void ShowFullPage()
+    private void FillPage()
     {
         if (_pageLimit >= PageSize)
             return;
-        _pageLimit = PageSize;
+        _pageLimit = Math.Min(PageSize, _pageLimit + FirstReviews);
         ShowPage();
+        if (HasMore)
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, FillPage);
     }
 
     private void MergeReviews(List<RoReviewEntry> snapshot)

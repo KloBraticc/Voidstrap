@@ -3,22 +3,25 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Voidstrap.Integrations;
 using Voidstrap.Integrations.Clipper;
 using Voidstrap.Integrations.Keystrokes;
+using Voidstrap.UI.Elements.Controls;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
 public partial class SessionDock
 {
-    private static readonly TimeSpan PrewarmDelay = TimeSpan.FromSeconds(8);
+    private static readonly TimeSpan PrewarmDelay = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan RebuildDelay = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan PrewarmSpacing = TimeSpan.FromMilliseconds(500);
     private static readonly string[] PrewarmActions =
     [
-        SearchKey,
         "browser",
-        "games",
         "chat",
+        "reviews",
+        SearchKey,
+        "games",
         "layout",
         "adjustments",
         "details",
@@ -51,6 +54,62 @@ public partial class SessionDock
             }
         }
         StartPrewarm(PrewarmDelay);
+        if (_data is { } data)
+            _ = PortableOverlay.RunAsync(this, () => PreloadDataAsync(data));
+    }
+
+    private async Task PreloadDataAsync(ActivityData data)
+    {
+        const string LOG_IDENT = "SessionDock::PreloadDataAsync";
+        long started = Stopwatch.GetTimestamp();
+        try
+        {
+            (long universeId, long placeId) = GameIds(data);
+            CancellationToken token = _lifetimeToken;
+            Task<IReadOnlyList<string>> servers = Prepare("server list", () => ServerListMemory.PrepareAsync(placeId, token));
+            Task<IReadOnlyList<string>> reviews = Prepare("reviews", () => RoReviewControl.PrefetchAsync(universeId, placeId, token));
+            RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(token);
+            if (_closed || !ReferenceEquals(_data, data))
+                return;
+            long userId = self.Status == RobloxChatStatus.Ready ? self.Value : 0;
+            _ = LoadProfileAsync();
+            Task<IReadOnlyList<string>> chats = userId > 0
+                ? Prepare("chats", () => RobloxChatMemory.PrepareAsync(userId, token))
+                : Task.FromResult<IReadOnlyList<string>>([]);
+            Task<bool> purchases = RobloxPurchases.RefreshAsync(userId, universeId, placeId);
+            await Task.WhenAll(servers, reviews, chats, purchases);
+            if (_closed || LowEndPc.Memory)
+                return;
+            double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            foreach (string face in servers.Result)
+                DynamicRenderSystem.PrefetchFor(face, 56, 56, scale);
+            foreach (string face in reviews.Result.Concat(chats.Result))
+                DynamicRenderSystem.PrefetchFor(face, 36, 36, scale);
+            App.Logger.WriteLine(LOG_IDENT, $"The dock panels were filled ahead of time in {Stopwatch.GetElapsedTime(started).TotalMilliseconds:0} ms");
+        }
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, "The dock panels could not be filled ahead of time: " + ex.Message);
+        }
+    }
+
+    private static async Task<IReadOnlyList<string>> Prepare(string name, Func<Task<IReadOnlyList<string>>> load)
+    {
+        const string LOG_IDENT = "SessionDock::Prepare";
+        try
+        {
+            return await Task.Run(load).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            return [];
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, $"The {name} could not be prepared: " + ex.Message);
+            return [];
+        }
     }
 
     private void WarmSurface()
@@ -61,6 +120,7 @@ public partial class SessionDock
         FitWidth();
         DockSurface.Measure(new Size(Width, Height));
         DockSurface.Arrange(new Rect(0, 0, Width, Height));
+        new WindowInteropHelper(EnsurePopout()).EnsureHandle();
     }
 
     private void StartPrewarm(TimeSpan delay)
@@ -105,7 +165,7 @@ public partial class SessionDock
             _prewarmTimer.Interval = PrewarmSpacing;
         if (NotificationWindow.AnyPresenting)
             return;
-        long started = System.Diagnostics.Stopwatch.GetTimestamp();
+        long started = Stopwatch.GetTimestamp();
         _prewarming = true;
         try
         {
@@ -114,7 +174,7 @@ public partial class SessionDock
                 _failedPrewarms.Add(action);
             App.Logger.WriteLine(
                 LOG_IDENT,
-                $"Built the {action} panel ahead of time in {System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds:0} ms"
+                $"Built the {action} panel ahead of time in {Stopwatch.GetElapsedTime(started).TotalMilliseconds:0} ms"
             );
         }
         catch (Exception ex)
