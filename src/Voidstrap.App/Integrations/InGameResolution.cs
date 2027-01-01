@@ -42,7 +42,7 @@ internal static class InGameResolution
                 return;
             }
 
-            int code = DisplaySystem.ApplyTemporaryMode(device, target);
+            int code = ChangeMode(device, () => DisplaySystem.ApplyTemporaryMode(device, target));
             if (code != DisplaySystem.Success)
             {
                 App.Logger.WriteWarning(LOG_IDENT, $"Could not switch to {target.DisplayName}: {DisplaySystem.DescribeError(code)}");
@@ -67,7 +67,7 @@ internal static class InGameResolution
                 App.Logger.WriteLine(LOG_IDENT, "The resolution was changed during the game, leaving it as it is");
                 return;
             }
-            int code = DisplaySystem.RestoreMode(applied.Device, applied.Original);
+            int code = ChangeMode(applied.Device, () => DisplaySystem.RestoreMode(applied.Device, applied.Original));
             App.Logger.Write(
                 code == DisplaySystem.Success ? LogSeverity.Info : LogSeverity.Warning,
                 LOG_IDENT,
@@ -76,6 +76,22 @@ internal static class InGameResolution
                     : "Could not restore " + applied.Original.DisplayName + ": " + DisplaySystem.DescribeError(code)
             );
         }
+    }
+
+    private static int ChangeMode(string? device, Func<int> change)
+    {
+        const string LOG_IDENT = "InGameResolution::ChangeMode";
+        IntPtr game = OverlayDisplay.RobloxWindow();
+        bool fullscreen = game != IntPtr.Zero && WindowController.FillsScreen(game);
+        int code = change();
+        if (code != DisplaySystem.Success || !fullscreen)
+            return code;
+        DisplayInfo? screen = DisplaySystem.GetDisplays().Find(display => string.Equals(display.DeviceName, device, StringComparison.OrdinalIgnoreCase));
+        if (screen != null)
+            WindowController.FillScreen(game, screen);
+        else
+            App.Logger.WriteWarning(LOG_IDENT, "The Roblox window could not be fitted to the new resolution");
+        return code;
     }
 
     private static bool Matches(AppSettings settings, long placeId, long universeId)

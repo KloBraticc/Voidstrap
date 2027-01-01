@@ -19,10 +19,12 @@ public sealed partial class WindowController
     private const uint SWP_FRAMECHANGED = 0x0020;
     private const uint SWP_NOOWNERZORDER = 0x0200;
     private const uint SWP_NOSENDCHANGING = 0x0400;
+    private const uint SWP_ASYNCWINDOWPOS = 0x4000;
     private const uint SWP_KEEP = SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER;
     private const uint MONITOR_DEFAULTTONULL = 0;
     private const uint MONITOR_DEFAULTTONEAREST = 2;
     private const uint WPF_RESTORETOMAXIMIZED = 2;
+    private const uint WPF_ASYNCWINDOWPLACEMENT = 4;
     private const uint SW_SHOWMAXIMIZED = 3;
     private const uint SW_SHOWNOACTIVATE = 4;
     private const uint SW_SHOWMINNOACTIVE = 7;
@@ -193,7 +195,7 @@ public sealed partial class WindowController
         if (!_boundsTaken)
         {
             RobloxFullscreen.Yield(true);
-            (_originalBounds, _originalMaximized) = ReadBounds();
+            (_originalBounds, _originalMaximized) = ReadBounds(_hwnd);
             _monitor = MonitorFromWindow(_hwnd, MONITOR_DEFAULTTONEAREST);
             _boundsTaken = true;
         }
@@ -203,7 +205,7 @@ public sealed partial class WindowController
             if (!TryGetMonitor(_monitor, out monitor))
                 return false;
         }
-        Rect current = ReadBounds().Bounds;
+        Rect current = ReadBounds(_hwnd).Bounds;
         Rect screen = monitor.Bounds;
         double scaleX = wanted.ScaleWidth is double scaleWidth ? screen.Width / scaleWidth : 1;
         double scaleY = wanted.ScaleHeight is double scaleHeight ? screen.Height / scaleHeight : 1;
@@ -212,7 +214,7 @@ public sealed partial class WindowController
         int left = Fit(screen.Left + wanted.X * scaleX ?? current.Left, screen.Left + MinWidth - width, screen.Right - MinWidth);
         int top = Fit(screen.Top + wanted.Y * scaleY ?? current.Top, screen.Top + MinHeight - height, screen.Bottom - MinHeight);
         _target = new Rect { Left = left, Top = top, Right = left + width, Bottom = top + height };
-        Place(_target, false);
+        Place(_hwnd, _target, false);
         return true;
     }
 
@@ -230,41 +232,59 @@ public sealed partial class WindowController
         Rect bounds = _originalBounds;
         if (MonitorFromRect(bounds, MONITOR_DEFAULTTONULL) == IntPtr.Zero && TryGetMonitor(MonitorFromWindow(_hwnd, MONITOR_DEFAULTTONEAREST), out MonitorInfo monitor))
             bounds = bounds.Offset(monitor.WorkArea.Left - bounds.Left, monitor.WorkArea.Top - bounds.Top);
-        Place(bounds, _originalMaximized || IsZoomed(_hwnd));
+        Place(_hwnd, bounds, _originalMaximized || IsZoomed(_hwnd));
         _boundsTaken = false;
         RobloxFullscreen.Yield(false);
         return true;
     }
 
-    private void Place(in Rect bounds, bool maximized)
+    internal static bool FillsScreen(IntPtr hwnd)
     {
-        bool minimized = IsIconic(_hwnd);
-        if (minimized || maximized || IsZoomed(_hwnd))
+        if ((GetWindowLongPtrW(hwnd, GWL_STYLE) & WS_CAPTION) == WS_CAPTION)
+            return false;
+        Rect bounds = ReadBounds(hwnd).Bounds;
+        return TryGetMonitor(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), out MonitorInfo monitor)
+            && bounds.Left <= monitor.Bounds.Left
+            && bounds.Top <= monitor.Bounds.Top
+            && bounds.Right >= monitor.Bounds.Right
+            && bounds.Bottom >= monitor.Bounds.Bottom;
+    }
+
+    internal static void FillScreen(IntPtr hwnd, DisplayInfo screen)
+    {
+        Rect bounds = new() { Right = screen.Width, Bottom = screen.Height };
+        Place(hwnd, bounds.Offset(screen.X, screen.Y), false, SWP_ASYNCWINDOWPOS, WPF_ASYNCWINDOWPLACEMENT);
+    }
+
+    private static void Place(IntPtr hwnd, in Rect bounds, bool maximized, uint moveFlags = 0, uint placementFlags = 0)
+    {
+        bool minimized = IsIconic(hwnd);
+        if (minimized || maximized || IsZoomed(hwnd))
         {
             WindowPlacement placement = new() { Size = Marshal.SizeOf<WindowPlacement>() };
-            GetWindowPlacement(_hwnd, ref placement);
+            GetWindowPlacement(hwnd, ref placement);
             (int x, int y) = WorkspaceOffset(MonitorFromRect(bounds, MONITOR_DEFAULTTONEAREST));
             placement.Normal = bounds.Offset(-x, -y);
-            placement.Flags = minimized && maximized ? WPF_RESTORETOMAXIMIZED : 0;
+            placement.Flags = placementFlags | (minimized && maximized ? WPF_RESTORETOMAXIMIZED : 0);
             placement.ShowCommand =
                 minimized ? SW_SHOWMINNOACTIVE
                 : maximized ? SW_SHOWMAXIMIZED
                 : SW_SHOWNOACTIVATE;
-            SetWindowPlacement(_hwnd, placement);
+            SetWindowPlacement(hwnd, placement);
         }
-        if (minimized || maximized || (GetWindowRect(_hwnd, out Rect current) && current == bounds))
+        if (minimized || maximized || (GetWindowRect(hwnd, out Rect current) && current == bounds))
             return;
-        SetWindowPos(_hwnd, IntPtr.Zero, bounds.Left, bounds.Top, bounds.Width, bounds.Height, SWP_KEEP | SWP_NOSENDCHANGING);
+        SetWindowPos(hwnd, IntPtr.Zero, bounds.Left, bounds.Top, bounds.Width, bounds.Height, SWP_KEEP | SWP_NOSENDCHANGING | moveFlags);
     }
 
-    private (Rect Bounds, bool Maximized) ReadBounds()
+    private static (Rect Bounds, bool Maximized) ReadBounds(IntPtr hwnd)
     {
-        bool minimized = IsIconic(_hwnd);
-        bool maximized = IsZoomed(_hwnd);
-        if (!minimized && !maximized && GetWindowRect(_hwnd, out Rect bounds))
+        bool minimized = IsIconic(hwnd);
+        bool maximized = IsZoomed(hwnd);
+        if (!minimized && !maximized && GetWindowRect(hwnd, out Rect bounds))
             return (bounds, false);
         WindowPlacement placement = new() { Size = Marshal.SizeOf<WindowPlacement>() };
-        GetWindowPlacement(_hwnd, ref placement);
+        GetWindowPlacement(hwnd, ref placement);
         (int x, int y) = WorkspaceOffset(MonitorFromRect(placement.Normal, MONITOR_DEFAULTTONEAREST));
         return (placement.Normal.Offset(x, y), maximized || (placement.Flags & WPF_RESTORETOMAXIMIZED) != 0);
     }

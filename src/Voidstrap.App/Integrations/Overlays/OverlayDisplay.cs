@@ -9,15 +9,19 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (!OperatingSystem.IsWindows())
                 return null;
-            IntPtr hwnd = RobloxWindowTracker.Current.Hwnd;
-            if (hwnd == IntPtr.Zero)
-                hwnd = RobloxWindowFinder.Find(out _);
+            IntPtr hwnd = RobloxWindow();
             if (hwnd == IntPtr.Zero)
                 return null;
             var info = new Interop.MONITORINFOEXW { cbSize = (uint)Marshal.SizeOf<Interop.MONITORINFOEXW>() };
             return Interop.GetMonitorInfoW(Interop.MonitorFromWindow(hwnd, Interop.MONITOR_DEFAULTTONEAREST), ref info)
                 ? info.szDevice
                 : null;
+        }
+
+        internal static IntPtr RobloxWindow()
+        {
+            IntPtr hwnd = RobloxWindowTracker.Current.Hwnd;
+            return hwnd != IntPtr.Zero ? hwnd : RobloxWindowFinder.Find(out _);
         }
 
         internal static RobloxWindowRect MonitorArea(IntPtr window)
