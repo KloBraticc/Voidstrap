@@ -38,6 +38,7 @@ internal sealed partial class MusicIslandView : UserControl
     private const double CompactTextInset = 92;
     private const double ExpandedTextInset = 110;
     private const double SilentVolume = 0.001;
+    private const double RestingBar = 0.55;
 
     private static readonly TimeSpan CommandHold = TimeSpan.FromMilliseconds(1500);
 
@@ -553,7 +554,7 @@ internal sealed partial class MusicIslandView : UserControl
                 Margin = new Thickness(i == 0 ? 0 : 1.5, 0, 0, 0),
                 Fill = brush,
                 RenderTransformOrigin = new Point(0.5, 0.5),
-                RenderTransform = new ScaleTransform(1, 1),
+                RenderTransform = new ScaleTransform(1, MeterEnvelope[i] * RestingBar),
             };
             _meter.Children.Add(bar);
             _meterBars[i] = bar;
@@ -1532,7 +1533,7 @@ internal sealed partial class MusicIslandView : UserControl
                 _meterClocks[i] = bounce.CreateClock();
             }
             scale.ApplyAnimationClock(ScaleTransform.ScaleYProperty, _meterClocks[i]);
-            scale.ScaleY = MeterEnvelope[i] * 0.55;
+            scale.ScaleY = MeterEnvelope[i] * RestingBar;
         }
     }
 
