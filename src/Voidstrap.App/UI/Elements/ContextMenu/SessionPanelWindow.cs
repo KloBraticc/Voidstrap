@@ -717,8 +717,8 @@ public sealed partial class SessionPanelWindow : Window
             return;
         if (_drawingAhead)
         {
-            StopDrawingAhead();
             Hide();
+            StopDrawingAhead();
         }
         SetCloak(_screenDragHidden);
         if (_requested && !IsVisible)
