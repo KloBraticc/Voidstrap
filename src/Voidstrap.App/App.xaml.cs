@@ -535,9 +535,22 @@ public partial class App : Application
         }
     }
 
+    private static bool HasFreeMemory()
+    {
+        try
+        {
+            using System.Runtime.MemoryFailPoint reserve = new(64);
+            return true;
+        }
+        catch (InsufficientMemoryException)
+        {
+            return false;
+        }
+    }
+
     private static bool IsFatalException(Exception ex)
     {
-        return ex is OutOfMemoryException
+        return (ex is OutOfMemoryException && !HasFreeMemory())
             || ex is AccessViolationException
             || ex is System.Runtime.InteropServices.SEHException
             || ex is BadImageFormatException
