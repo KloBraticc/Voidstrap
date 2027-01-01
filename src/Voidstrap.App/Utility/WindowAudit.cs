@@ -175,6 +175,7 @@ internal static partial class WindowAudit
         AuditManagerPage();
         AuditManagerOperations();
         AuditManagerFolders();
+        AuditLaunchTargetChoice();
         AuditLogRegressions();
         AuditAutoTranslate();
         AuditModReload();

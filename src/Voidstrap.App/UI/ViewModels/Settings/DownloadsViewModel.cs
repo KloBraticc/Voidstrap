@@ -48,7 +48,26 @@ public sealed class DownloadsViewModel : NotifyPropertyChangedViewModel
 
     public RobloxInstall? Vng => Clients.OfType<RobloxInstall>().FirstOrDefault(static client => client.IsVng);
 
-    public ManagedClient? FindLinuxRuntime(LaunchMode mode)
+    public ManagedClient? FindLaunchTarget(string clientCode, LaunchMode mode)
+    {
+        if (SteamVr is { } steamVr && string.Equals(clientCode, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
+            return steamVr;
+        if (mode == LaunchMode.Player && Vng is { UseVng: true } vng)
+            return vng;
+        return FindLinuxRuntime(mode) ?? Clients.FirstOrDefault(client => client.LaunchMode == mode);
+    }
+
+    public bool TryUseForLaunches(ManagedClient client)
+    {
+        if (client is LinuxRuntimeClient runtime)
+            LinuxRuntimeChoice.Select(runtime.LaunchMode, runtime.RuntimeKey);
+        if (client is not RobloxInstall { LaunchMode: LaunchMode.Player } player || Vng is not { } vng)
+            return true;
+        vng.UseVng = player.IsVng;
+        return vng.UseVng == player.IsVng;
+    }
+
+    private ManagedClient? FindLinuxRuntime(LaunchMode mode)
     {
         string runtime =
             LinuxRuntimeChoice.UsesMocktail(mode) ? LinuxRuntimeChoice.Mocktail

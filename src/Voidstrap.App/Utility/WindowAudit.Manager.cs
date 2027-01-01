@@ -173,6 +173,33 @@ internal static partial class WindowAudit
         );
     }
 
+    private static void AuditLaunchTargetChoice()
+    {
+        DownloadsViewModel manager = new();
+        if (manager.Vng is not { } vng)
+            return;
+        bool previous = App.Settings.Prop.UseVng;
+        try
+        {
+            ManagedClient player = manager.Clients[0];
+            App.Settings.Prop.UseVng = true;
+            bool showsVng = manager.FindLaunchTarget("", LaunchMode.Player) == vng;
+            bool keepsStudio = manager.FindLaunchTarget("", LaunchMode.Studio) is { LaunchMode: LaunchMode.Studio };
+            bool switchedBack = manager.TryUseForLaunches(player) && !App.Settings.Prop.UseVng && manager.FindLaunchTarget("", LaunchMode.Player) == player;
+            bool asksFirst = vng.NeedsConsent && !manager.TryUseForLaunches(vng) && !App.Settings.Prop.UseVng;
+            Emit(
+                showsVng && keepsStudio && switchedBack && asksFirst
+                    ? "launch target audit: PASS, VNG follows the picker and never turns on without consent"
+                    : $"launch target audit: FAIL, shows VNG {showsVng}, keeps Studio {keepsStudio}, switched back {switchedBack}, asks first {asksFirst}"
+            );
+        }
+        finally
+        {
+            App.Settings.Prop.UseVng = previous;
+            App.Settings.Save();
+        }
+    }
+
     private static void AuditManagerFolders()
     {
         const string version = "version-0123456789abcdef";

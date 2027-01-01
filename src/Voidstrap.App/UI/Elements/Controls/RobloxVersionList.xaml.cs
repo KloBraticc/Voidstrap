@@ -183,7 +183,7 @@ public partial class RobloxVersionList : UserControl
             index = direction > 0 ? -1 : VersionsListBox.Items.Count;
         for (int i = index + direction; i >= 0 && i < VersionsListBox.Items.Count; i += direction)
         {
-            if (VersionsListBox.Items[i] is not ManagedClient { CanLaunch: true } client)
+            if (VersionsListBox.Items[i] is not ManagedClient { CanLaunch: true, NeedsConsent: false } client)
                 continue;
             VersionsListBox.SelectedItem = client;
             VersionsListBox.ScrollIntoView(client);

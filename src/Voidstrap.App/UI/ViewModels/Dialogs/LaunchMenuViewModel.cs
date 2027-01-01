@@ -289,19 +289,8 @@ namespace Voidstrap.UI.ViewModels.Installer
                     .OrderBy(static client => client is SteamVrClient ? 2 : client.LaunchMode == LaunchMode.Studio ? 1 : 0),
             ];
 
-        public ManagedClient? CurrentTarget()
-        {
-            DownloadsViewModel downloads = DownloadsViewModel.Shared;
-            string code = SettingsViewModel.StoredLaunchClient;
-            if (downloads.SteamVr is { } steamVr && string.Equals(code, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
-                return steamVr;
-            LaunchMode mode = StudioSelected ? LaunchMode.Studio : LaunchMode.Player;
-            if (downloads.FindLinuxRuntime(mode) is { } runtime)
-                return runtime;
-            if (mode == LaunchMode.Player && App.Settings.Prop.UseVng && downloads.Vng is { } vng)
-                return vng;
-            return downloads.Clients.FirstOrDefault(client => client.LaunchMode == mode);
-        }
+        public ManagedClient? CurrentTarget() =>
+            DownloadsViewModel.Shared.FindLaunchTarget(SettingsViewModel.StoredLaunchClient, StudioSelected ? LaunchMode.Studio : LaunchMode.Player);
 
         public static bool StudioSelected => App.Settings.Prop.LaunchSelectionIndex == 1;
 
@@ -333,13 +322,11 @@ namespace Voidstrap.UI.ViewModels.Installer
 
         public void SelectTarget(ManagedClient target)
         {
+            if (!DownloadsViewModel.Shared.TryUseForLaunches(target))
+                return;
             bool accountSwitchingWasSupported = SavedAccounts.SwitchingSupported;
             App.Settings.Prop.LaunchSelectedClient = target is SteamVrClient ? App.SteamVrLaunchClientCode : "";
             App.Settings.Prop.LaunchSelectionIndex = target.LaunchMode == LaunchMode.Studio ? 1 : 0;
-            if (target is LinuxRuntimeClient runtime)
-                LinuxRuntimeChoice.Select(runtime.LaunchMode, runtime.RuntimeKey);
-            if (target is RobloxInstall { LaunchMode: LaunchMode.Player } player && DownloadsViewModel.Shared.Vng is { } vng)
-                vng.UseVng = player.IsVng;
             App.Settings.SaveDeferred();
             OnPropertyChanged(nameof(SelectedTargetName));
             if (accountSwitchingWasSupported != SavedAccounts.SwitchingSupported)

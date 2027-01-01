@@ -6224,16 +6224,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         DownloadsViewModel downloads = DownloadsViewModel.Shared;
 
         LaunchTargetList.ItemsSource = downloads.Clients;
-        ManagedClient? current = null;
-        if (base.DataContext is MainWindowViewModel vm)
-        {
-            string code = vm.SelectedLaunchClient;
-            if (string.Equals(code, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
-                current = downloads.SteamVr;
-            Voidstrap.Enums.LaunchMode mode =
-                vm.SelectedLaunchModeIndex == 1 ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player;
-            current ??= downloads.FindLinuxRuntime(mode) ?? downloads.Clients.FirstOrDefault(client => client.LaunchMode == mode);
-        }
+        ManagedClient? current = base.DataContext is MainWindowViewModel vm
+            ? downloads.FindLaunchTarget(vm.SelectedLaunchClient, vm.SelectedLaunchModeIndex == 1 ? LaunchMode.Studio : LaunchMode.Player)
+            : null;
         if (!ReferenceEquals(LaunchTargetList.SelectedItem, current))
             LaunchTargetList.SelectedItem = current;
     }
@@ -6248,19 +6241,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void LaunchTargetList_ItemChosen(object? sender, ManagedClient item)
     {
-        ApplyLaunchTarget(item);
-        CloseLaunchTargetOverlay();
+        if (TryApplyLaunchTarget(item))
+            CloseLaunchTargetOverlay();
     }
 
     private void LaunchTargetList_ItemPlayed(object? sender, ManagedClient item)
     {
-        ApplyLaunchTarget(item);
+        if (!TryApplyLaunchTarget(item))
+            return;
         CloseLaunchTargetOverlay();
         if (base.DataContext is MainWindowViewModel viewModel && viewModel.SaveAndLaunchSettingsCommand.CanExecute(null))
             viewModel.SaveAndLaunchSettingsCommand.Execute(null);
     }
 
-    private void LaunchTargetList_ItemScrolled(object? sender, ManagedClient item) => ApplyLaunchTarget(item);
+    private void LaunchTargetList_ItemScrolled(object? sender, ManagedClient item) => TryApplyLaunchTarget(item);
 
     private ManagedClient? _launchTargetInstallItem;
     private bool _closeAfterLaunchTargetInstall;
@@ -6310,18 +6304,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         UpdateButtonContent();
     }
 
-    private void ApplyLaunchTarget(ManagedClient item)
+    private bool TryApplyLaunchTarget(ManagedClient item)
     {
         if (!item.CanLaunch)
-            return;
-        if (base.DataContext is MainWindowViewModel mainWindowViewModel)
+            return false;
+        bool applied = DownloadsViewModel.Shared.TryUseForLaunches(item);
+        if (applied && base.DataContext is MainWindowViewModel mainWindowViewModel)
         {
             mainWindowViewModel.SelectedLaunchClient = item is SteamVrClient ? App.SteamVrLaunchClientCode : "";
-            if (item is LinuxRuntimeClient runtime)
-                Voidstrap.Utility.LinuxRuntimeChoice.Select(runtime.LaunchMode, runtime.RuntimeKey);
-            mainWindowViewModel.SelectedLaunchModeIndex = item.LaunchMode == Voidstrap.Enums.LaunchMode.Studio ? 1 : 0;
+            mainWindowViewModel.SelectedLaunchModeIndex = item.LaunchMode == LaunchMode.Studio ? 1 : 0;
+            mainWindowViewModel.RefreshLaunchTargetName();
         }
+        PopulateLaunchTargets();
         UpdateButtonContent();
+        return applied;
     }
 
     private void LaunchTargetClose_Click(object sender, RoutedEventArgs e)

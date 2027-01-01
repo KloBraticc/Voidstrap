@@ -52,6 +52,8 @@ public sealed class RobloxInstall : ManagedClient
 
     public override bool CanChangeLocation => IsIdle;
 
+    public override bool NeedsConsent => IsVng && !UseVng;
+
     public bool UseVng
     {
         get => App.Settings.Prop.UseVng;

@@ -102,6 +102,8 @@ public abstract class ManagedClient : NotifyPropertyChangedViewModel
 
     public virtual bool CanLaunch => true;
 
+    public virtual bool NeedsConsent => false;
+
     public virtual bool CanManage => true;
 
     public virtual bool CanVerify => false;
