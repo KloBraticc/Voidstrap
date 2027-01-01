@@ -132,11 +132,8 @@ internal static class LinuxOverlayCutout
         if (now < _checkAt)
             return;
         _checkAt = now + DesktopCheckMilliseconds;
-        _shapesWork =
-            LinuxWindowInterop.IsAvailable
-            && !LinuxX11CompositorController.IsWaylandSession()
-            && !LinuxSteamOS.Current.IsGamescopeSession;
-        _blended = _shapesWork && LinuxWindowInterop.HasActiveX11Compositor;
+        _shapesWork = LinuxWindowInterop.IsAvailable && !LinuxSteamOS.Current.IsGamescopeSession;
+        _blended = _shapesWork && (LinuxX11CompositorController.IsWaylandSession() || LinuxWindowInterop.HasActiveX11Compositor);
     }
 
     private sealed class Cutout(ProGpuWpfWindowHost host, Visual content)

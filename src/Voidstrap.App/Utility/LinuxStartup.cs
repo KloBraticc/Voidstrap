@@ -109,7 +109,9 @@ internal static partial class LinuxStartup
     internal static bool UsesOpenGl => _activeStage == HardwareGlStage || (_activeStage == SoftwareStage && LavapipeDrivers().Length == 0);
 
     public static bool OpaqueWindows =>
-        _activeStage is OpaqueStage or SoftwareStage || Environment.GetEnvironmentVariable(OpaqueWindowsFlag) == "1";
+        _activeStage == OpaqueStage
+        || (_activeStage == SoftwareStage && !LinuxX11CompositorController.IsWaylandSession())
+        || Environment.GetEnvironmentVariable(OpaqueWindowsFlag) == "1";
 
     [ModuleInitializer]
     internal static void Initialize()
