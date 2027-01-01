@@ -278,6 +278,7 @@ public partial class Bootstrapper
         long placeId = LaunchInterceptor.ExtractPlaceId(_launchCommandLine);
         if (placeId <= 0)
             return;
+        UpdateStatus(() => _findingGame = true);
         try
         {
             using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -307,6 +308,10 @@ public partial class Bootstrapper
         catch (Exception ex)
         {
             App.Logger.WriteWarning(LOG_IDENT, "Game details could not be loaded: " + ex.Message);
+        }
+        finally
+        {
+            SetJoiningGame(null);
         }
     }
 

@@ -163,6 +163,8 @@ public partial class Bootstrapper
 
     private string? _serverStatus;
 
+    private bool _findingGame;
+
     private bool _cancelAllowed;
 
     private ImageSource? _gameIcon;
@@ -419,7 +421,12 @@ public partial class Bootstrapper
 
     private void SetServerStatus(string? details) => UpdateStatus(() => _serverStatus = details);
 
-    private void SetJoiningGame(string name) => UpdateStatus(() => _joiningGame = name);
+    private void SetJoiningGame(string? name) =>
+        UpdateStatus(() =>
+        {
+            _joiningGame = name ?? _joiningGame;
+            _findingGame = false;
+        });
 
     private void UpdateStatus(Action change)
     {
@@ -431,7 +438,7 @@ public partial class Bootstrapper
             joining = !string.IsNullOrEmpty(_joiningGame) && !_step.Contains('\n');
             string title = joining ? LaunchServerStatus.Joining(_joiningGame) : _step;
             string? details =
-                _step.Contains('\n') || (_stepMatters && !joining) ? null
+                _step.Contains('\n') || (!joining && (_stepMatters || _findingGame)) ? null
                 : _stepMatters || _serverStatus == null ? (joining ? _step : null)
                 : _serverStatus;
             message = string.IsNullOrEmpty(details) ? title : title + "\n" + details;
@@ -675,7 +682,6 @@ public partial class Bootstrapper
             _cancelAllowed = true;
         Dialog?.CancelEnabled = true;
         SetStatus(Strings.Bootstrapper_Status_Connecting);
-        SetServerStatus(LaunchServerStatus.DescribeMove());
         if (
             _launchMode == LaunchMode.Player
             && Voidstrap.Utility.Platform.SupportsWindowsClient
@@ -686,6 +692,7 @@ public partial class Bootstrapper
             _ = ShowLaunchGameAsync(_cancelTokenSource.Token);
             _savedOutfit = RobloxOutfits.ApplySavedForLaunchAsync(_launchCommandLine, _cancelTokenSource.Token);
         }
+        SetServerStatus(LaunchServerStatus.DescribeMove());
         ApplyForcedReinstall();
         bool mutexExists = IsAnotherLaunchRunning();
         if (mutexExists)

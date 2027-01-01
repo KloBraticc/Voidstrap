@@ -217,18 +217,25 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
     private void OnDetailVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         if (e.NewValue is true)
-            FadeUp(DetailText);
+            FadeUp(DetailText, _titleShownAt - Environment.TickCount64);
     }
+
+    private const int FadeUpMs = 300;
+
+    private long _titleShownAt;
 
     internal void ShowJoining(string message)
     {
         (string oldTitle, string oldDetails) = SplitStatus(Message);
         (string title, string details) = SplitStatus(message);
-        Message = message;
         if (title != oldTitle)
+        {
+            _titleShownAt = Environment.TickCount64 + FadeUpMs;
             FadeUp(StatusText);
+        }
+        Message = message;
         if (details.Length > 0 && oldDetails.Length > 0 && details != oldDetails)
-            FadeUp(DetailText);
+            FadeUp(DetailText, _titleShownAt - Environment.TickCount64);
     }
 
     private static (string Title, string Details) SplitStatus(string? message)
@@ -237,14 +244,24 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
         return (lines[0], lines.Length > 1 ? lines[1] : "");
     }
 
-    private static void FadeUp(TextBlock text)
+    private static void FadeUp(TextBlock text, long delayMs = 0)
     {
+        TimeSpan delay = TimeSpan.FromMilliseconds(Math.Max(0, delayMs));
         TranslateTransform shift = new(0, 8);
         text.RenderTransform = shift;
-        Duration duration = new(TimeSpan.FromMilliseconds(450));
-        CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
-        text.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease });
-        shift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(8, 0, duration) { EasingFunction = ease });
+        text.BeginAnimation(OpacityProperty, CreateFade(0, 1, delay));
+        shift.BeginAnimation(TranslateTransform.YProperty, CreateFade(8, 0, delay));
+    }
+
+    private static DoubleAnimationUsingKeyFrames CreateFade(double from, double to, TimeSpan delay)
+    {
+        DoubleAnimationUsingKeyFrames fade = new();
+        fade.KeyFrames.Add(new DiscreteDoubleKeyFrame(from, KeyTime.FromTimeSpan(TimeSpan.Zero)));
+        fade.KeyFrames.Add(new DiscreteDoubleKeyFrame(from, KeyTime.FromTimeSpan(delay)));
+        fade.KeyFrames.Add(
+            new EasingDoubleKeyFrame(to, KeyTime.FromTimeSpan(delay + TimeSpan.FromMilliseconds(FadeUpMs)), new CubicEase { EasingMode = EasingMode.EaseOut })
+        );
+        return fade;
     }
 
     private void OnBackgroundEventsChanged(string? path)
