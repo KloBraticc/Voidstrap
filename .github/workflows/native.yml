@@ -40,7 +40,7 @@ jobs:
           CARGO_TARGET_DIR: ${{ runner.temp }}/rust
         run: |
           rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin
-          for crate in voidclip voidimage voidlog voidmouse voidpkg voidrpc voidstate; do
+          for crate in voidcache voidclip voidimage voidlog voidmouse voidpkg voidrpc voidstate; do
             for target in x86_64-pc-windows-msvc x86_64-unknown-linux-gnu aarch64-apple-darwin; do
               echo "Checking $crate for $target"
               cargo check --quiet --locked --manifest-path "native/$crate/Cargo.toml" --target "$target"
@@ -50,7 +50,7 @@ jobs:
         env:
           CARGO_TARGET_DIR: ${{ runner.temp }}/rust
         run: |
-          for crate in voidclip voidlog voidpkg voidrpc voidstate; do
+          for crate in voidcache voidclip voidlog voidpkg voidrpc voidstate; do
             cargo test --quiet --locked --manifest-path "native/$crate/Cargo.toml"
           done
       - name: Compare the prebuilt macOS display helper with its sources

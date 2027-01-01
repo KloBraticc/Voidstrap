@@ -34,7 +34,7 @@ jobs:
       - name: Test the Rust helpers
         shell: bash
         run: |
-          for crate in voidclip voidlog voidpkg voidrpc voidstate; do
+          for crate in voidcache voidclip voidlog voidpkg voidrpc voidstate; do
             (cd "native/$crate" && cargo test --quiet --locked --target x86_64-pc-windows-msvc)
           done
       - name: Build the launcher
@@ -81,7 +81,7 @@ jobs:
         run: |
           bash build/Packaging/Linux/package.sh ${{ matrix.rid }} "" tar packages
           tar --extract --gzip --file packages/*.tar.gz --directory "$RUNNER_TEMP"
-          for library in libvoidimage libvoidclip libvoidrpc libvoidlog libvoidstate; do
+          for library in libvoidimage libvoidclip libvoidrpc libvoidlog libvoidstate libvoidcache; do
             grep --quiet --text "$library.so" "$RUNNER_TEMP/Voidstrap/Voidstrap" || { echo "$library.so is missing from the app"; exit 1; }
           done
       - name: Build the packages

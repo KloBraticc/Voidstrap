@@ -365,7 +365,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<VoidCrate Include="voidimage;voidclip;voidrpc;voidlog;voidstate;voidmouse" Crate="%(Identity)" Optional="true" />
+		<VoidCrate Include="voidimage;voidclip;voidrpc;voidlog;voidstate;voidmouse;voidcache" Crate="%(Identity)" Optional="true" />
 		<VoidCrate Include="voidpkg" Crate="%(Identity)" Optional="$(RustOptional)" />
 		<VoidCrateBuild Include="@(VoidCrate->'$(MSBuildThisFileDirectory)../../native/crate.proj')" AdditionalProperties="Crate=%(Crate);CrateOptional=%(Optional);CrateTargetDirectory=$(MSBuildThisFileDirectory)obj/%(Crate)" />
 	</ItemGroup>

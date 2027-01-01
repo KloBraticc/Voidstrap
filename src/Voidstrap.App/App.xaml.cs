@@ -1247,6 +1247,7 @@ public partial class App : Application
                 TryStartup("Portable popup animations", PortablePopupAnimations.Install);
             }
             InitializeWatcherServices();
+            _ = CacheCompression.RunAsync(CacheCompression.DelayInGame, _lifetimeCancellation.SafeToken());
             InitializeLanguage();
             _macOSStartupReady.TrySetResult(true);
             TryStartup("Plugins", Voidstrap.Integrations.Plugins.PluginHost.Start);
@@ -2493,6 +2494,7 @@ public partial class App : Application
             Installer.CleanupUpdateBackups();
             Installer.CleanupOldHelpers();
             RobloxCacheCleaner.RemoveLeftovers();
+            await CacheCompression.RunAsync(TimeSpan.Zero, cancellationToken).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
         catch (Exception ex)

@@ -287,6 +287,36 @@
 		</ItemGroup>
 	</Target>
 
+	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
+		<VoidCacheFileName>libvoidcache.so</VoidCacheFileName>
+		<VoidCacheLibrary>$(BaseIntermediateOutputPath)voidcache/$(RuntimeIdentifier)/$(VoidCacheFileName)</VoidCacheLibrary>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<VoidCacheSources Include="$(MSBuildProjectDirectory)/../../native/voidcache/src/**/*.rs" />
+	</ItemGroup>
+
+	<Target Name="BuildVoidCache" BeforeTargets="AssignTargetPaths" Condition="'$(VoidCacheLibrary)' != '' And '$(BuildNativeLibraries)' == 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="$(MSBuildProjectDirectory)/../../native/voidcache/Cargo.toml;$(MSBuildProjectDirectory)/../../native/voidcache/Cargo.lock;@(VoidCacheSources);$(MSBuildProjectDirectory)/../../build/Packaging/build-voidcache.sh" Outputs="$(VoidCacheLibrary)">
+		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-voidcache.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(VoidCacheLibrary)&quot; &quot;$(BaseIntermediateOutputPath)voidcache/target&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
+	</Target>
+
+	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux')) And $([MSBuild]::IsOSPlatform('Windows'))">
+		<_VoidCacheLibraryWin>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(VoidCacheLibrary)'))))</_VoidCacheLibraryWin>
+		<_VoidCacheTargetWin>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)voidcache/target'))))</_VoidCacheTargetWin>
+		<_VoidCacheLibraryWsl>/mnt/$(_VoidCacheLibraryWin.Substring(0, 1).ToLowerInvariant())$(_VoidCacheLibraryWin.Substring(2).Replace('%5C', '/'))</_VoidCacheLibraryWsl>
+		<_VoidCacheTargetWsl>/mnt/$(_VoidCacheTargetWin.Substring(0, 1).ToLowerInvariant())$(_VoidCacheTargetWin.Substring(2).Replace('%5C', '/'))</_VoidCacheTargetWsl>
+	</PropertyGroup>
+
+	<Target Name="BuildVoidCacheThroughWsl" BeforeTargets="AssignTargetPaths" Condition="$(RuntimeIdentifier.StartsWith('linux')) And '$(BuildNativeLibraries)' == 'true' And $([MSBuild]::IsOSPlatform('Windows'))" Inputs="$(MSBuildProjectDirectory)/../../native/voidcache/Cargo.toml;$(MSBuildProjectDirectory)/../../native/voidcache/Cargo.lock;@(VoidCacheSources);$(MSBuildProjectDirectory)/../../build/Packaging/build-voidcache.sh" Outputs="$(VoidCacheLibrary)">
+		<Exec Command="wsl.exe -d $(VoidstrapWslDistro) -e bash &quot;$(_VoidImageRootWsl)build/Packaging/build-voidcache.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(_VoidCacheLibraryWsl)&quot; &quot;$(_VoidCacheTargetWsl)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
+	</Target>
+
+	<Target Name="IncludeVoidCache" DependsOnTargets="BuildVoidCache;BuildVoidCacheThroughWsl" BeforeTargets="AssignTargetPaths" Condition="'$(VoidCacheLibrary)' != ''">
+		<ItemGroup>
+			<None Condition="Exists('$(VoidCacheLibrary)')" Include="$(VoidCacheLibrary)" Link="$(VoidCacheFileName)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		</ItemGroup>
+	</Target>
+
 	<ItemGroup Condition="'$(VoidstrapElfRid)' == 'true'">
 		<None Include="$(MSBuildProjectDirectory)\..\..\external\LibreWPF\GLFW-LICENSE.txt" Condition="Exists('$(LinuxGlfwLibrary)')">
 			<Link>GLFW-LICENSE.txt</Link>
