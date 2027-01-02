@@ -16,6 +16,8 @@ internal static partial class WindowReveal
 
     private const int SwpShowWindow = 0x0040;
 
+    private const int SwShowNoActivate = 8;
+
     private const BindingFlags AnyMethod = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
     private static readonly int WindowPosFlagsOffset = (2 * IntPtr.Size) + (4 * sizeof(int));
@@ -23,6 +25,10 @@ internal static partial class WindowReveal
     private static readonly ConditionalWeakTable<Window, OpeningWindow?> SeenWindows = new();
 
     private static readonly ConditionalWeakTable<Window, SkipRevealMarker> SkippedWindows = new();
+
+    private static readonly ConditionalWeakTable<Window, FirstPageMarker> WindowsWithFirstPage = new();
+
+    private static readonly TimeSpan FirstPageLimit = TimeSpan.FromSeconds(1);
 
     private static readonly Type? RenderContextType = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext");
 
@@ -36,12 +42,18 @@ internal static partial class WindowReveal
 
     private sealed class SkipRevealMarker { }
 
+    private sealed class FirstPageMarker { }
+
     [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
     private static partial IntPtr SendMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam);
 
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool IsWindowVisible(IntPtr hwnd);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool ShowWindowAsync(IntPtr hwnd, int command);
 
     internal static void Install()
     {
@@ -59,6 +71,8 @@ internal static partial class WindowReveal
 
     internal static void Skip(Window window) => SkippedWindows.GetValue(window, _ => new SkipRevealMarker());
 
+    internal static void IncludeFirstPage(Window window) => WindowsWithFirstPage.GetValue(window, _ => new FirstPageMarker());
+
     private static void OnWindowSized(object sender, SizeChangedEventArgs e)
     {
         if (sender is Window window && !SeenWindows.TryGetValue(window, out _))
@@ -73,12 +87,12 @@ internal static partial class WindowReveal
             return null;
         if (PresentationSource.FromVisual(window) is not HwndSource source || IsWindowVisible(source.Handle))
             return null;
-        OpeningWindow opening = new(source, window.GetType().Name);
+        OpeningWindow opening = new(source, window.GetType().Name, WindowsWithFirstPage.TryGetValue(window, out _));
         source.AddHook(opening.OnMessage);
         return opening;
     }
 
-    private sealed class OpeningWindow(HwndSource source, string name)
+    private sealed class OpeningWindow(HwndSource source, string name, bool includesFirstPage)
     {
         private readonly long _started = Stopwatch.GetTimestamp();
 
@@ -103,6 +117,12 @@ internal static partial class WindowReveal
             else if (!_drawnHidden && IsBeingShown(message, wParam, lParam))
             {
                 _drawnHidden = true;
+                if (includesFirstPage)
+                {
+                    if (source.RootVisual is Window { IsLoaded: false })
+                        Draw(hwnd);
+                    AttachFirstPage(hwnd);
+                }
                 Draw(hwnd);
             }
             return IntPtr.Zero;
@@ -112,6 +132,20 @@ internal static partial class WindowReveal
             message == WmShowWindow
                 ? wParam != IntPtr.Zero
                 : message == WmWindowPosChanging && (Marshal.ReadInt32(lParam, WindowPosFlagsOffset) & SwpShowWindow) != 0;
+
+        private void AttachFirstPage(IntPtr hwnd)
+        {
+            _drawing = true;
+            using Timer limit = new(_ => ShowWindowAsync(hwnd, SwShowNoActivate), null, FirstPageLimit, Timeout.InfiniteTimeSpan);
+            try
+            {
+                source.Dispatcher.Invoke(DispatcherPriority.Normal, FirstPageLimit, new Action(static () => { }));
+            }
+            finally
+            {
+                _drawing = false;
+            }
+        }
 
         private void Draw(IntPtr hwnd)
         {

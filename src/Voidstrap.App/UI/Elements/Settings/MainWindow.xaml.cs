@@ -606,6 +606,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             RootNavigation.TransitionDuration = 0;
         }
+        Voidstrap.UI.WindowReveal.IncludeFirstPage(this);
+        _pageTransitionDuration = RootNavigation.TransitionDuration;
+        RootNavigation.TransitionDuration = 0;
         PrepareLinuxRestartNotificationInput();
         UpdateLinuxRuntimeTitleButton();
         Voidstrap.Utility.LinuxRuntimeChoice.Changed += OnLinuxRuntimeChanged;
@@ -909,8 +912,19 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         );
     }
 
+    private int _pageTransitionDuration;
+
+    private void RestorePageTransition()
+    {
+        if (!Voidstrap.UI.LinuxUiPerformance.ReducedMotion)
+            RootNavigation.TransitionDuration = _pageTransitionDuration;
+        _pageTransitionDuration = 0;
+    }
+
     private void RootFrame_Navigated(object sender, NavigationEventArgs e)
     {
+        if (_pageTransitionDuration > 0)
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(RestorePageTransition));
         UpdateSidebarToggleIcon();
         Voidstrap.Utility.MemoryManager.TrimAfterNavigation();
         if (!Voidstrap.Utility.Platform.IsWindows && (e.Content is DownloadsPage || (e.Content is ExtensionPage && !Voidstrap.Utility.Platform.UsesLinuxHost)))
