@@ -1,6 +1,7 @@
 <Project DefaultTargets="Build">
 	<PropertyGroup>
 		<CrateRid Condition="'$(CrateRid)' == ''">win-x64</CrateRid>
+		<CrateProfile Condition="'$(CrateProfile)' == ''">release</CrateProfile>
 		<CrateDirectory>$(MSBuildThisFileDirectory)$(Crate)/</CrateDirectory>
 		<CrateFile>lib$(Crate).so</CrateFile>
 		<CrateFile Condition="$(CrateRid.StartsWith('osx'))">lib$(Crate).dylib</CrateFile>
@@ -20,9 +21,10 @@
 		<CrateFlags Condition="$(CrateRid.StartsWith('osx'))">$(CrateFlags),'-Clink-arg=-install_name','-Clink-arg=@rpath/$(CrateFile)'</CrateFlags>
 		<CrateMacSdk Condition="$(CrateRid.StartsWith('osx'))">$(MSBuildThisFileDirectory)macos-sdk/cargo.toml</CrateMacSdk>
 		<CrateArguments Condition="'$(CrateMacSdk)' != ''">--config &quot;$(CrateMacSdk)&quot;</CrateArguments>
-		<CrateArguments>$(CrateArguments) --config &quot;target.$(CrateTarget).rustflags=[$(CrateFlags)]&quot; --release --locked --quiet --target $(CrateTarget) --target-dir &quot;$(CrateTargetDirectory)&quot;</CrateArguments>
-		<CrateBuilt>$(CrateTargetDirectory)/$(CrateTarget)/release/$(CrateFile)</CrateBuilt>
+		<CrateArguments>$(CrateArguments) --config &quot;target.$(CrateTarget).rustflags=[$(CrateFlags)]&quot; --profile $(CrateProfile) --locked --quiet --target $(CrateTarget) --target-dir &quot;$(CrateTargetDirectory)&quot;</CrateArguments>
+		<CrateBuilt>$(CrateTargetDirectory)/$(CrateTarget)/$(CrateProfile)/$(CrateFile)</CrateBuilt>
 		<CrateLibrary Condition="'$(CrateLibrary)' == ''">$(CrateBuilt)</CrateLibrary>
+		<CrateCache>$(LOCALAPPDATA)/voidstrap-build/$(CrateRid)/$(CrateProfile)/$(Crate)</CrateCache>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -39,13 +41,39 @@
 	</Target>
 
 	<Target Name="BuildWithScript" Condition="'$(CrateShell)' != ''" Inputs="@(CrateSource)" Outputs="$(CrateLibrary)">
-		<MSBuild Projects="$(MSBuildThisFileFullPath)" Targets="Prepare" Properties="CrateRid=$(CrateRid)" RemoveProperties="Crate;CrateLibrary;CrateOptional;CrateTargetDirectory" />
+		<MSBuild Projects="$(MSBuildThisFileFullPath)" Targets="Prepare" Properties="CrateRid=$(CrateRid)" RemoveProperties="Crate;CrateLibrary;CrateOptional;CrateProfile;CrateTargetDirectory" />
 		<Exec Command="$(CrateShell) $(CrateScript) $(Crate) $(CrateRid) &quot;$(CrateLibrary)&quot; &quot;$(CrateTargetDirectory)&quot;" WorkingDirectory="$(MSBuildThisFileDirectory).." IgnoreExitCode="$(CrateOptional)" IgnoreStandardErrorWarningFormat="true" />
 	</Target>
 
 	<Target Name="BuildWithCargo" Condition="'$(CrateShell)' == '' And Exists('$(CrateDirectory)Cargo.toml')" Inputs="@(CrateSource)" Outputs="$(CrateLibrary)">
-		<MSBuild Projects="$(MSBuildThisFileFullPath)" Targets="Prepare" Properties="CrateRid=$(CrateRid)" RemoveProperties="Crate;CrateLibrary;CrateOptional;CrateTargetDirectory" />
-		<Exec Command="&quot;$(CargoFolder)cargo&quot; build $(CrateArguments)" WorkingDirectory="$(CrateDirectory)" IgnoreExitCode="$(CrateOptional)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-		<Copy Condition="'$(CrateLibrary)' != '$(CrateBuilt)' And Exists('$(CrateBuilt)')" SourceFiles="$(CrateBuilt)" DestinationFiles="$(CrateLibrary)" />
+		<Exec Command="&quot;$(CargoFolder)cargo&quot; --version --verbose" ConsoleToMsBuild="true" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low">
+			<Output TaskParameter="ConsoleOutput" PropertyName="CrateToolchain" />
+		</Exec>
+		<GetFileHash Files="@(CrateSource)">
+			<Output TaskParameter="Items" ItemName="CrateSourceHash" />
+		</GetFileHash>
+		<PropertyGroup>
+			<CrateContents>$(CrateToolchain);@(CrateSourceHash->'%(Filename)%(Extension)=%(FileHash)')</CrateContents>
+			<CrateSaved>$(CrateCache)/$([MSBuild]::StableStringHash($(CrateContents), Sha256))</CrateSaved>
+			<CrateIsSaved Condition="Exists('$(CrateSaved)/$(CrateFile)')">true</CrateIsSaved>
+			<CrateFresh>$(CrateSaved)/$([System.Guid]::NewGuid())</CrateFresh>
+		</PropertyGroup>
+
+		<Copy Condition="'$(CrateIsSaved)' == 'true'" SourceFiles="$(CrateSaved)/$(CrateFile)" DestinationFiles="$(CrateLibrary)" />
+		<Touch Condition="'$(CrateIsSaved)' == 'true'" Files="$(CrateLibrary);$(CrateSaved)/$(CrateFile)" />
+
+		<MSBuild Condition="'$(CrateIsSaved)' != 'true'" Projects="$(MSBuildThisFileFullPath)" Targets="Prepare" Properties="CrateRid=$(CrateRid)" RemoveProperties="Crate;CrateLibrary;CrateOptional;CrateProfile;CrateTargetDirectory" />
+		<Exec Condition="'$(CrateIsSaved)' != 'true'" Command="&quot;$(CargoFolder)cargo&quot; build $(CrateArguments)" WorkingDirectory="$(CrateDirectory)" IgnoreExitCode="$(CrateOptional)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low">
+			<Output TaskParameter="ExitCode" PropertyName="CrateExitCode" />
+		</Exec>
+		<Copy Condition="'$(CrateExitCode)' == '0' And '$(CrateLibrary)' != '$(CrateBuilt)'" SourceFiles="$(CrateBuilt)" DestinationFiles="$(CrateLibrary)" />
+		<Copy Condition="'$(CrateExitCode)' == '0'" SourceFiles="$(CrateBuilt)" DestinationFiles="$(CrateFresh)" ContinueOnError="true" />
+		<Move Condition="Exists('$(CrateFresh)') And !Exists('$(CrateSaved)/$(CrateFile)')" SourceFiles="$(CrateFresh)" DestinationFiles="$(CrateSaved)/$(CrateFile)" ContinueOnError="true" />
+
+		<ItemGroup Condition="'$(CrateExitCode)' == '0'">
+			<CrateStored Include="$(CrateCache)/*/$(CrateFile)" />
+			<CrateOld Include="@(CrateStored)" Condition="$([System.String]::Copy('%(ModifiedTime)').Substring(0, 10).Replace('-', '')) &lt; $([System.DateTime]::Now.AddDays(-30).ToString('yyyyMMdd'))" />
+		</ItemGroup>
+		<RemoveDir Condition="'@(CrateOld)' != ''" Directories="@(CrateOld->'%(RootDir)%(Directory)')" ContinueOnError="true" />
 	</Target>
 </Project>

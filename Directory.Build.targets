@@ -231,10 +231,16 @@
 		<EmbeddedResource Include="$(MSBuildThisFileDirectory)legal/sources/*.tar.gz" LogicalName="Voidstrap.Licenses.%(Filename)%(Extension)" />
 	</ItemGroup>
 
+	<PropertyGroup>
+		<BrotliLevel Condition="'$(Configuration)' == 'Debug'">0</BrotliLevel>
+		<BrotliLevel Condition="'$(Configuration)' != 'Debug'">3</BrotliLevel>
+	</PropertyGroup>
+
 	<UsingTask TaskName="CompressVoidstrapLicenseNotices" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
 		<ParameterGroup>
 			<Source ParameterType="System.String" Required="true" />
 			<Destination ParameterType="System.String" Required="true" />
+			<Level ParameterType="System.Int32" Required="true" />
 		</ParameterGroup>
 		<Task>
 			<Using Namespace="System" />
@@ -244,14 +250,14 @@
 				Directory.CreateDirectory(Path.GetDirectoryName(Destination));
 				using (FileStream input = File.OpenRead(Source))
 				using (FileStream output = File.Create(Destination))
-				using (Stream compressed = (Stream)Activator.CreateInstance(Type.GetType("System.IO.Compression.BrotliStream, System.IO.Compression.Brotli", true), output, (CompressionLevel)3))
+				using (Stream compressed = (Stream)Activator.CreateInstance(Type.GetType("System.IO.Compression.BrotliStream, System.IO.Compression.Brotli", true), output, (CompressionLevel)Level))
 					input.CopyTo(compressed);
 			]]></Code>
 		</Task>
 	</UsingTask>
 
 	<Target Name="BuildCompressedLicenseNotices" BeforeTargets="AssignTargetPaths" Condition="'$(MSBuildProjectName)' == 'Voidstrap'" Inputs="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.txt;$(MSBuildThisFileFullPath)" Outputs="$(IntermediateOutputPath)license-notices/THIRD-PARTY-NOTICES.txt.br">
-		<CompressVoidstrapLicenseNotices Source="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.txt" Destination="$(IntermediateOutputPath)license-notices/THIRD-PARTY-NOTICES.txt.br" />
+		<CompressVoidstrapLicenseNotices Source="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.txt" Destination="$(IntermediateOutputPath)license-notices/THIRD-PARTY-NOTICES.txt.br" Level="$(BrotliLevel)" />
 		<ItemGroup>
 			<FileWrites Include="$(IntermediateOutputPath)license-notices/THIRD-PARTY-NOTICES.txt.br" />
 		</ItemGroup>
@@ -336,11 +342,7 @@
 	<Target Name="PackVoidstrapAppSourceArchive" BeforeTargets="AssignTargetPaths" Condition="('$(MSBuildProjectName)' == 'Voidstrap' Or '$(MSBuildProjectName)' == 'Voidstrap.Cross') And '$(IncludeAppSource)' == 'true'"
 		Inputs="@(AppSourceInputs);$(MSBuildThisFileFullPath)"
 		Outputs="$(IntermediateOutputPath)app-source/Voidstrap.AppSource.br">
-		<PropertyGroup>
-			<AppSourceBrotliLevel Condition="'$(Configuration)' == 'Debug'">0</AppSourceBrotliLevel>
-			<AppSourceBrotliLevel Condition="'$(Configuration)' != 'Debug'">3</AppSourceBrotliLevel>
-		</PropertyGroup>
-		<PackVoidstrapAppSource SourceRoot="$(MSBuildThisFileDirectory)src" OutputFile="$(IntermediateOutputPath)app-source/Voidstrap.AppSource.br" Level="$(AppSourceBrotliLevel)" />
+		<PackVoidstrapAppSource SourceRoot="$(MSBuildThisFileDirectory)src" OutputFile="$(IntermediateOutputPath)app-source/Voidstrap.AppSource.br" Level="$(BrotliLevel)" />
 		<ItemGroup>
 			<FileWrites Include="$(IntermediateOutputPath)app-source/Voidstrap.AppSource.br" />
 		</ItemGroup>

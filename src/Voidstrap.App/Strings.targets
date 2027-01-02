@@ -3,6 +3,7 @@
 		<ParameterGroup>
 			<English ParameterType="System.String" Required="true" />
 			<Brotli ParameterType="System.Boolean" />
+			<Level ParameterType="System.Int32" />
 			<ClassFile ParameterType="System.String" />
 			<KeysFile ParameterType="System.String" />
 			<Pages ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
@@ -33,7 +34,7 @@ Action<string, string> pack = (path, text) =>
 			output.Write(bytes, 0, bytes.Length);
 			return;
 		}
-		using (Stream brotli = (Stream)Activator.CreateInstance(Type.GetType("System.IO.Compression.BrotliStream, System.IO.Compression.Brotli", true), output, (CompressionLevel)3))
+		using (Stream brotli = (Stream)Activator.CreateInstance(Type.GetType("System.IO.Compression.BrotliStream, System.IO.Compression.Brotli", true), output, (CompressionLevel)Level))
 			brotli.Write(bytes, 0, bytes.Length);
 	}
 };
@@ -137,7 +138,7 @@ Success = !Log.HasLoggedErrors;
 	</Target>
 
 	<Target Name="GenerateStringsClass" DependsOnTargets="FindStringsFolder" Inputs="$(EnglishStrings);$(MSBuildThisFileFullPath)" Outputs="$(StringsFolder)Strings.g.cs;$(StringsFolder)Strings.keys">
-		<BuildStrings English="$(EnglishStrings)" Brotli="$(BrotliTranslatedStrings)" ClassFile="$(StringsFolder)Strings.g.cs" KeysFile="$(StringsFolder)Strings.keys" />
+		<BuildStrings English="$(EnglishStrings)" Brotli="$(BrotliTranslatedStrings)" Level="$(BrotliLevel)" ClassFile="$(StringsFolder)Strings.g.cs" KeysFile="$(StringsFolder)Strings.keys" />
 	</Target>
 
 	<Target Name="IncludeStringsClass" BeforeTargets="MarkupCompilePass1;CoreCompile" DependsOnTargets="GenerateStringsClass">
@@ -158,7 +159,7 @@ Success = !Log.HasLoggedErrors;
 	</Target>
 
 	<Target Name="PackTranslations" DependsOnTargets="GenerateStringsClass" Inputs="@(TranslatedStrings);$(EnglishStrings);$(MSBuildThisFileFullPath)" Outputs="@(TranslatedStrings->'$(StringsFolder)%(Filename).strings')">
-		<BuildStrings English="$(EnglishStrings)" Brotli="$(BrotliTranslatedStrings)" Translations="@(TranslatedStrings)" Destinations="@(TranslatedStrings->'$(StringsFolder)%(Filename).strings')" />
+		<BuildStrings English="$(EnglishStrings)" Brotli="$(BrotliTranslatedStrings)" Level="$(BrotliLevel)" Translations="@(TranslatedStrings)" Destinations="@(TranslatedStrings->'$(StringsFolder)%(Filename).strings')" />
 	</Target>
 
 	<Target Name="EmbedTranslations" BeforeTargets="PrepareResourceNames" DependsOnTargets="PackTranslations">
