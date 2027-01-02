@@ -22,7 +22,7 @@ cp "$NATIVE/libwgpu_native.so" "$NATIVE/libglfw.so.3" "$OUTPUT/native/"
 [ ! -f "$NATIVE/GLFW-LICENSE.txt" ] || cp "$NATIVE/GLFW-LICENSE.txt" "$OUTPUT/native/"
 
 for library in voidimage voidclip voidrpc voidlog voidstate; do
-  bash "$ROOT/build/Packaging/build-$library.sh" "$RID" "$OUTPUT/native/lib$library.so"
+  bash "$ROOT/build/Packaging/build-crate.sh" "$library" "$RID" "$OUTPUT/native/lib$library.so"
   test -s "$OUTPUT/native/lib$library.so" || { echo "lib$library.so was not built"; exit 1; }
 done
 bash "$ROOT/build/Packaging/Linux/build-native-compat.sh" "$RID" "$OUTPUT/native/libvoidstrapeditorcompat.so"

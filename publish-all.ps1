@@ -1561,11 +1561,7 @@ function Get-FreeBSDKitInputs {
         'build/Packaging/Linux/build-glfw-native.sh',
         'build/Packaging/Linux/build-native-compat.sh',
         'build/Packaging/Linux/editor-compat.c',
-        'build/Packaging/build-voidimage.sh',
-        'build/Packaging/build-voidclip.sh',
-        'build/Packaging/build-voidrpc.sh',
-        'build/Packaging/build-voidlog.sh',
-        'build/Packaging/build-voidstate.sh'
+        'build/Packaging/build-crate.sh'
     )
 }
 

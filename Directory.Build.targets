@@ -207,7 +207,8 @@
 
 	<Target Name="BuildNativeLibrariesEarly" BeforeTargets="ResolveProjectReferences" DependsOnTargets="PrepareProjectReferences" Condition="'$(MSBuildProjectName)' == 'Voidstrap.Cross' And '$(BuildProjectReferences)' == 'true' And '$(BuildNativeLibraries)' == 'true' And !$([MSBuild]::IsOSPlatform('Windows'))">
 		<ItemGroup>
-			<_VoidstrapNativeLane Include="crates" Lane="BuildVoidImage;BuildVoidClip;BuildVoidRpc;BuildVoidLog;BuildVoidState" Condition="'$(VoidImageLibrary)' != '' And !Exists('$(VoidImageLibrary)')" />
+			<_VoidstrapMissingCrate Include="@(RustCrate)" Condition="!Exists('%(Library)')" />
+			<_VoidstrapNativeLane Include="crates" Lane="BuildRustCrates" Condition="'@(_VoidstrapMissingCrate)' != '' And '$(VoidstrapFreeBSDNativeDirectory)' == ''" />
 			<_VoidstrapNativeLane Include="rishade" Lane="BuildVoidLayer;BuildRiShadeLayer" Condition="'$(RiShadeLayerLibrary)' != '' And !Exists('$(RiShadeLayerLibrary)')" />
 			<_VoidstrapNativeLane Include="reshade" Lane="BuildReShadeOverlay" Condition="'$(ReShadeOverlayLibrary)' != '' And !Exists('$(ReShadeOverlayLibrary)')" />
 			<_VoidstrapEarlyBuild Include="$(MSBuildThisFileDirectory)native/lane.proj" Condition="'@(_VoidstrapNativeLane)' != ''" AdditionalProperties="LaneProject=$(MSBuildProjectFullPath);LaneTargets=$([MSBuild]::Escape('%(_VoidstrapNativeLane.Lane)'))" />
