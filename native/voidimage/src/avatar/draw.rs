@@ -1,3 +1,4 @@
+use super::animation::Act;
 use super::crew::Crew;
 use super::lanes::{dot, minus, turn_rows, with_lanes, Floats, Lanes, LANES};
 use super::math::Matrix;
@@ -135,7 +136,7 @@ struct VertexJob {
 pub struct Renderer {
     scene: Arc<Scene>,
     particles: Particles,
-    contact_time: f64,
+    contact_wait: f64,
     vertex_jobs: Vec<VertexJob>,
     vertices: Vec<Placed>,
     lit: [Vec<f32>; 3],
@@ -152,6 +153,12 @@ pub struct Target<'a> {
     pub height: usize,
 }
 
+#[derive(Default)]
+pub struct Moment<'a> {
+    pub time: f64,
+    pub act: Option<Act<'a>>,
+}
+
 impl Renderer {
     pub fn new(scene: Arc<Scene>) -> Renderer {
         let count = scene.vertices.len();
@@ -164,7 +171,7 @@ impl Renderer {
         let triangles = scene.triangles.len();
         Renderer {
             particles: Particles::new(&scene.effects),
-            contact_time: f64::MIN,
+            contact_wait: 0.0,
             vertex_jobs,
             vertices: vec![Placed([0.0; LANES]); count.next_multiple_of(LANES)],
             lit: std::array::from_fn(|_| vec![0.0; count.next_multiple_of(LANES)]),
@@ -177,14 +184,14 @@ impl Renderer {
         }
     }
 
-    pub fn render(&mut self, target: Target, camera: &Camera, time: f64, elapsed: f32, backdrop: Option<&Texture>, crew: &mut Crew) {
+    pub fn render(&mut self, target: Target, camera: &Camera, moment: Moment, elapsed: f64, backdrop: Option<&Texture>, crew: &mut Crew) {
         let Target { pixels, width, height } = target;
         assert!(width > 0 && height > 0 && width <= u16::MAX as usize && height <= u16::MAX as usize && pixels.len() >= width * height);
         let scene = self.scene.clone();
         let size = if width.max(height) > LARGE_PICTURE { LARGE_SHADOW } else { SMALL_SHADOW };
         self.shadow.resize(size);
         let view = View::new(camera, width, height, size, &scene);
-        let pose = scene.pose(time);
+        let pose = scene.pose(moment.time, moment.act.as_ref());
         self.place(&scene, &view, &pose, crew);
         let columns = width.div_ceil(TILE);
         let rows = height.div_ceil(TILE);
@@ -195,9 +202,10 @@ impl Renderer {
         let bands = size.div_ceil(SHADOW_ROWS);
         let grid = Grid { columns, tiles: columns * rows, bands };
         self.set_up(&scene, &view, &grid, crew);
-        let touches = (time - self.contact_time).abs() >= CONTACT_PAUSE;
+        self.contact_wait -= elapsed;
+        let touches = self.contact_wait <= 0.0;
         if touches {
-            self.contact_time = time;
+            self.contact_wait = CONTACT_PAUSE;
         }
         self.rasterize(&scene, &view, &grid, touches, crew);
         if touches {
@@ -208,7 +216,7 @@ impl Renderer {
         let tiles = &self.tiles;
         crew.run(tiles.len(), &|index| unsafe { shade::shade_tile(&shading, &tiles[index], &output) });
         if !self.particles.is_empty() {
-            self.particles.advance(elapsed, &pose);
+            self.particles.advance(elapsed as f32, &pose);
             self.particles.draw(pixels, &self.distance, &view);
         }
     }
@@ -557,7 +565,7 @@ mod tests {
         let scene = Arc::new(sample());
         let camera = motion::resting_camera(&scene, height as f64 / width as f64);
         let mut pixels = vec![1; width * height];
-        Renderer::new(scene).render(Target { pixels: &mut pixels, width, height }, &camera, 0.0, 0.0, None, &mut Crew::new(helpers));
+        Renderer::new(scene).render(Target { pixels: &mut pixels, width, height }, &camera, Moment::default(), 0.0, None, &mut Crew::new(helpers));
         pixels
     }
 

@@ -27,7 +27,8 @@ internal sealed class AvatarSceneBuilder
         string installRoot,
         Func<long, CancellationToken, Task<byte[]?>> fetch,
         Action<string> log,
-        CancellationToken token
+        CancellationToken token,
+        int detail = 0
     )
     {
         if (!NativeImaging.IsAvailable)
@@ -36,7 +37,7 @@ internal sealed class AvatarSceneBuilder
         GCHandle self = GCHandle.Alloc(builder);
         try
         {
-            builder.Start(self, Describe(state), Path.Combine(installRoot, "content"));
+            builder.Start(self, Describe(state, detail), Path.Combine(installRoot, "content"));
             using CancellationTokenRegistration stop = token.Register(builder.Stop);
             AvatarScene? scene = await builder._done.Task;
             token.ThrowIfCancellationRequested();
@@ -91,9 +92,11 @@ internal sealed class AvatarSceneBuilder
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     private static void OnDone(nint context, nint scene) => Find(context)._done.TrySetResult(AvatarScene.From(scene));
 
-    private static string Describe(AvatarState state)
+    private static string Describe(AvatarState state, int detail)
     {
         StringBuilder lines = new();
+        if (detail > 0)
+            lines.Append(CultureInfo.InvariantCulture, $"detail\t{detail}\n");
         if (state.AvatarType == "R6")
             lines.Append("classic\n");
         foreach ((string name, double value) in state.Scales)

@@ -28,8 +28,9 @@ mod view;
 mod work;
 mod xml;
 
+use animation::Animation;
 use crew::Crew;
-use draw::{Renderer, Target};
+use draw::{Moment, Renderer, Target};
 use loader::{Build, Host};
 use math::{vec3, Bounds};
 use outfit::Outfit;
@@ -227,6 +228,37 @@ pub unsafe extern "C" fn vi_avatar_stage_rotate(stage: *const Stage, turning: i3
 }
 
 #[no_mangle]
+pub unsafe extern "C" fn vi_avatar_stage_stand(stage: *const Stage, turned: f64) {
+    guard((), || (*stage).steer(|motion, _| motion.stand(turned)));
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_avatar_stage_still(stage: *const Stage, still: i32) {
+    guard((), || (*stage).set_still(still != 0));
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_avatar_stage_play(stage: *const Stage, animation: *const Animation, seconds: f64) {
+    guard((), || {
+        if let Some(animation) = shared(animation) {
+            (*stage).play(animation, seconds);
+        }
+    });
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_avatar_animation(data: *const u8, length: usize) -> *const Animation {
+    guard(std::ptr::null(), || Animation::read(bytes(data, length)).map_or(std::ptr::null(), |animation| Arc::into_raw(Arc::new(animation))))
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_avatar_animation_free(animation: *const Animation) {
+    if !animation.is_null() {
+        guard((), || drop(Arc::from_raw(animation)));
+    }
+}
+
+#[no_mangle]
 pub unsafe extern "C" fn vi_avatar_stage_recenter(stage: *const Stage) {
     guard((), || {
         (*stage).steer(|motion, scene| {
@@ -263,7 +295,7 @@ pub unsafe extern "C" fn vi_avatar_snapshot_write(scene: *const Scene, backdrop:
         let mut pixels = vec![0; (width * height) as usize];
         let camera = motion::resting_camera(&scene, height as f64 / width as f64);
         let target = Target { pixels: &mut pixels, width: width as usize, height: height as usize };
-        Renderer::new(scene).render(target, &camera, 0.0, 0.0, backdrop.as_deref(), &mut Crew::new(0));
+        Renderer::new(scene).render(target, &camera, Moment::default(), 0.0, backdrop.as_deref(), &mut Crew::new(0));
         let path = PathBuf::from(text(path, path_length).into_owned());
         Snapshot { pixels, width, height }.write(&path).is_ok() as i32
     })

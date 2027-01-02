@@ -13,6 +13,10 @@ const FLING_FLOOR: f64 = 25.0;
 const FLING_LIMIT: f64 = 720.0;
 const REST: f64 = 2.5;
 const PAN_LIMIT: f32 = 1.4;
+const STAND_PITCH: f64 = 4.0;
+const STAND_HEIGHT: f32 = 6.6;
+const STAND_MARGIN: f32 = 1.13;
+const STAND_FLOOR: f32 = 0.06;
 
 #[derive(Clone, Copy)]
 struct Place {
@@ -37,16 +41,22 @@ pub struct Motion {
     rest: f64,
     held: bool,
     turning: bool,
+    stance: Option<f64>,
 }
 
 impl Motion {
     pub fn new() -> Motion {
-        Motion { now: Place::at(180.0), target: Place::at(180.0), velocity: 0.0, fling: 0.0, spin: 0.0, rest: REST, held: false, turning: true }
+        Motion { now: Place::at(180.0), target: Place::at(180.0), velocity: 0.0, fling: 0.0, spin: 0.0, rest: REST, held: false, turning: true, stance: None }
     }
 
     pub fn set_turning(&mut self, turning: bool) {
         self.turning = turning;
         self.rest = REST;
+    }
+
+    pub fn stand(&mut self, turned: f64) {
+        self.stance = Some(turned);
+        self.turning = false;
     }
 
     pub fn is_held(&self) -> bool {
@@ -67,7 +77,10 @@ impl Motion {
     }
 
     pub fn place(&mut self, yaw: f64) {
-        self.target = Place::at(yaw);
+        self.target = match self.stance {
+            Some(turned) => Place { pitch: STAND_PITCH, ..Place::at(yaw + turned) },
+            None => Place::at(yaw),
+        };
         self.now = self.target;
         self.fling = 0.0;
         self.spin = 0.0;
@@ -145,7 +158,11 @@ impl Motion {
         let whole = (self.now.yaw / 360.0).floor() * 360.0;
         self.now.yaw -= whole;
         self.target.yaw -= whole;
-        camera(scene, aspect, &self.now)
+        if self.stance.is_some() {
+            standing_camera(scene, aspect, &self.now)
+        } else {
+            camera(scene, aspect, &self.now)
+        }
     }
 }
 
@@ -163,16 +180,44 @@ fn camera(scene: &Scene, aspect: f64, place: &Place) -> Camera {
     let half_width = (0.5 * size.x.hypot(size.z) as f64).max(0.01);
     let half_height = (0.5 * size.y as f64).max(0.01);
     let distance = ((half_height / (wide * aspect)).max(half_width / wide) * 1.12 + half_width) * place.zoom;
+    look_at(scene.bounds.center() + place.pan, distance, place)
+}
+
+fn standing_camera(scene: &Scene, aspect: f64, place: &Place) -> Camera {
+    let shown = ((scene.bounds.high.y - scene.ground) * STAND_MARGIN).max(STAND_HEIGHT);
+    let distance = 0.5 * shown as f64 / ((FIELD.to_radians() * 0.5).tan() * aspect) * place.zoom;
+    look_at(vec3(0.0, scene.ground + shown * (0.5 - STAND_FLOOR), 0.0) + place.pan, distance, place)
+}
+
+fn look_at(point: Vec3, distance: f64, place: &Place) -> Camera {
     let (yaw_sin, yaw_cos) = place.yaw.to_radians().sin_cos();
     let (pitch_sin, pitch_cos) = place.pitch.to_radians().sin_cos();
     let offset = vec3((yaw_sin * pitch_cos * distance) as f32, (pitch_sin * distance) as f32, (yaw_cos * pitch_cos * distance) as f32);
-    Camera { position: scene.bounds.center() + place.pan + offset, look: -offset, field: FIELD as f32 }
+    Camera { position: point + offset, look: -offset, field: FIELD as f32 }
 }
 
 #[cfg(test)]
 mod tests {
     use super::super::scene::sample;
+    use super::super::view::View;
     use super::*;
+
+    #[test]
+    fn a_standing_avatar_fits_from_feet_to_hat() {
+        let mut scene = sample();
+        for height in [2.0, 9.0] {
+            scene.bounds.high.y = height;
+            let mut motion = Motion::new();
+            motion.stand(24.0);
+            motion.place(scene.yaw);
+            let camera = motion.advance(0.0, &scene, 0.9, false);
+            let view = View::new(&camera, 260, 232, 64, &scene);
+            for y in [scene.ground, height] {
+                let (_, row, _) = view.project(vec3(0.0, y, 0.0)).unwrap();
+                assert!((4.0..228.0).contains(&row), "{height} {y} {row}");
+            }
+        }
+    }
 
     #[test]
     fn a_fling_ends_and_the_slow_turn_returns() {

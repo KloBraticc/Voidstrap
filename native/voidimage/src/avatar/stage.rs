@@ -1,6 +1,7 @@
+use super::animation::{Act, Animation};
 use super::clock::Clock;
 use super::crew::Crew;
-use super::draw::{Renderer, Target};
+use super::draw::{Moment, Renderer, Target};
 use super::motion::Motion;
 use super::scene::Scene;
 use super::texture::Texture;
@@ -25,6 +26,7 @@ const LONGEST_STEP: f64 = 0.1;
 const PHASE_GAIN: f64 = 0.1;
 const COST_WINDOW: usize = 15;
 const DETAIL_WINDOW: u32 = 3;
+const ACT_EASE: f64 = 0.2;
 
 #[derive(Clone, Copy)]
 #[repr(C)]
@@ -61,6 +63,9 @@ struct Controls {
     height: u32,
     active: bool,
     calm: bool,
+    still: bool,
+    act: Option<(Arc<Animation>, f64)>,
+    acts: u32,
     stopped: bool,
     motion: Motion,
     drawn: usize,
@@ -82,7 +87,7 @@ pub struct Stage(Arc<Shared>);
 impl Stage {
     pub fn start(listener: Listener, every_frame: bool) -> Option<Stage> {
         let frame = || UnsafeCell::new(Frame { pixels: Vec::new(), width: 0, height: 0, scene: 0 });
-        let controls = Controls { scene: None, version: 0, backdrop: None, width: 0, height: 0, active: false, calm: false, stopped: false, motion: Motion::new(), drawn: 0, taken: 0 };
+        let controls = Controls { scene: None, version: 0, backdrop: None, width: 0, height: 0, active: false, calm: false, still: false, act: None, acts: 0, stopped: false, motion: Motion::new(), drawn: 0, taken: 0 };
         let shared = Arc::new(Shared { listener, controls: Mutex::new(controls), bell: Condvar::new(), frames: [frame(), frame()] });
         let drawing = shared.clone();
         let run = move || {
@@ -134,6 +139,17 @@ impl Stage {
         });
     }
 
+    pub fn set_still(&self, still: bool) {
+        self.change(|controls| controls.still = still);
+    }
+
+    pub fn play(&self, animation: Arc<Animation>, seconds: f64) {
+        self.change(|controls| {
+            controls.act = Some((animation, seconds));
+            controls.acts += 1;
+        });
+    }
+
     pub fn steer(&self, steer: impl FnOnce(&mut Motion, Option<&Scene>)) {
         self.change(|controls| {
             let scene = controls.scene.clone();
@@ -180,6 +196,19 @@ struct Job {
     slot: usize,
 }
 
+struct Playing {
+    animation: Arc<Animation>,
+    seconds: f64,
+    time: f64,
+}
+
+impl Playing {
+    fn act(&self) -> Act<'_> {
+        let weight = (self.time.min(self.seconds - self.time) / ACT_EASE).clamp(0.0, 1.0);
+        Act { animation: &self.animation, time: self.time, weight: weight * weight * (3.0 - 2.0 * weight) }
+    }
+}
+
 struct Painter<'a> {
     shared: &'a Shared,
     every_frame: bool,
@@ -189,6 +218,8 @@ struct Painter<'a> {
     last: Option<(u32, Option<*const Texture>, (u32, u32))>,
     time: f64,
     animation_time: f64,
+    playing: Option<Playing>,
+    acts: u32,
     cadence: u32,
     detail: f64,
     vote: f64,
@@ -207,6 +238,8 @@ impl<'a> Painter<'a> {
             last: None,
             time: 0.0,
             animation_time: 0.0,
+            playing: None,
+            acts: 0,
             cadence: 1,
             detail: 1.0,
             vote: 1.0,
@@ -249,7 +282,12 @@ impl<'a> Painter<'a> {
         let backdrop = controls.backdrop.clone();
         let size = (controls.width, controls.height);
         let look = Some((controls.version, backdrop.as_ref().map(Arc::as_ptr), size));
-        if !controls.motion.is_moving() && !scene.is_animated() && self.last == look {
+        if self.acts != controls.acts {
+            self.acts = controls.acts;
+            self.playing = controls.act.take().map(|(animation, seconds)| Playing { animation, seconds, time: 0.0 });
+        }
+        let lively = self.playing.is_some() || scene.is_animated() && !controls.still;
+        if !controls.motion.is_moving() && !lively && self.last == look {
             return None;
         }
         self.last = look;
@@ -261,6 +299,8 @@ impl<'a> Painter<'a> {
         }
         let interval = if controls.motion.is_held() {
             HELD_INTERVAL
+        } else if self.playing.is_some() && self.every_frame {
+            SMOOTH_INTERVAL
         } else if controls.calm || !self.every_frame && !controls.motion.is_steered() {
             CALM_INTERVAL
         } else if controls.motion.is_steered() {
@@ -273,7 +313,13 @@ impl<'a> Painter<'a> {
             due += ((now - due) / period).ceil() * period;
         }
         let elapsed = (due - self.time).min(LONGEST_STEP);
-        self.animation_time += elapsed;
+        if !controls.still {
+            self.animation_time += elapsed;
+        }
+        if let Some(playing) = &mut self.playing {
+            playing.time += elapsed;
+        }
+        self.playing.take_if(|playing| playing.time >= playing.seconds);
         let camera = controls.motion.advance(elapsed, &scene, size.1 as f64 / size.0 as f64, backdrop.is_some());
         let side = |length: u32| ((length as f64 * self.detail).round() as usize).max(1);
         Some(Job { scene, version: controls.version, backdrop, camera, size, width: side(size.0), height: side(size.1), elapsed, due, slot: controls.drawn % FRAMES })
@@ -292,7 +338,8 @@ impl<'a> Painter<'a> {
         frame.pixels.resize(job.width * job.height, 0);
         (frame.width, frame.height, frame.scene) = (job.width, job.height, job.version);
         let target = Target { pixels: &mut frame.pixels, width: job.width, height: job.height };
-        renderer.render(target, &job.camera, self.animation_time, job.elapsed as f32, job.backdrop.as_deref(), &mut self.crew.1);
+        let moment = Moment { time: self.animation_time, act: self.playing.as_ref().map(Playing::act) };
+        renderer.render(target, &job.camera, moment, job.elapsed, job.backdrop.as_deref(), &mut self.crew.1);
     }
 
     fn adapt(&mut self, cost: f64) {
@@ -355,6 +402,31 @@ mod tests {
     unsafe extern "C" fn closed(context: *mut c_void) {
         let sender = Box::from_raw(context as *mut Sender<Event>);
         let _ = sender.send(Event::Closed);
+    }
+
+    #[test]
+    fn plays_an_emote_once_and_then_stands_still() {
+        let (sender, events) = channel::<Event>();
+        let context = Box::into_raw(Box::new(sender)) as *mut c_void;
+        let stage = Stage::start(Listener { context, ready, failed, closed }, true).unwrap();
+        stage.steer(|motion, _| motion.stand(20.0));
+        stage.set_still(true);
+        stage.show(Arc::new(sample()), true);
+        stage.resize(120, 120);
+        stage.set_active(true, true);
+        let frames = || {
+            let mut count = 0;
+            while events.recv_timeout(Duration::from_millis(400)).is_ok() {
+                count += 1;
+                stage.take().unwrap();
+                stage.give_back();
+            }
+            count
+        };
+        assert_eq!(frames(), 1);
+        let emote = Animation { length: 1.0, times: vec![0.0, 1.0], tracks: Default::default() };
+        stage.play(Arc::new(emote), 0.5);
+        assert!((4..200).contains(&frames()));
     }
 
     #[test]

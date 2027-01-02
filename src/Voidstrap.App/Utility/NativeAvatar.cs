@@ -46,6 +46,15 @@ internal sealed class AvatarBackdropHandle : NativeAvatarHandle
     }
 }
 
+internal sealed class AvatarAnimationHandle : NativeAvatarHandle
+{
+    protected override bool ReleaseHandle()
+    {
+        NativeAvatar.FreeAnimation(handle);
+        return true;
+    }
+}
+
 internal sealed class AvatarStageHandle : NativeAvatarHandle
 {
     protected override bool ReleaseHandle()
@@ -161,6 +170,21 @@ internal static unsafe partial class NativeAvatar
     [LibraryImport(Library, EntryPoint = "vi_avatar_stage_rotate")]
     public static partial void Rotate(AvatarStageHandle stage, [MarshalAs(UnmanagedType.Bool)] bool turning);
 
+    [LibraryImport(Library, EntryPoint = "vi_avatar_stage_stand")]
+    public static partial void Stand(AvatarStageHandle stage, double turned);
+
+    [LibraryImport(Library, EntryPoint = "vi_avatar_stage_still")]
+    public static partial void SetStill(AvatarStageHandle stage, [MarshalAs(UnmanagedType.Bool)] bool still);
+
+    [LibraryImport(Library, EntryPoint = "vi_avatar_stage_play")]
+    public static partial void Play(AvatarStageHandle stage, AvatarAnimationHandle animation, double seconds);
+
+    [LibraryImport(Library, EntryPoint = "vi_avatar_animation")]
+    private static partial AvatarAnimationHandle ReadAnimation(byte* data, nuint length);
+
+    [LibraryImport(Library, EntryPoint = "vi_avatar_animation_free")]
+    public static partial void FreeAnimation(nint animation);
+
     [LibraryImport(Library, EntryPoint = "vi_avatar_stage_recenter")]
     public static partial void Recenter(AvatarStageHandle stage);
 
@@ -196,6 +220,12 @@ internal static unsafe partial class NativeAvatar
     {
         fixed (byte* data = bytes)
             Supply(build, id, data, (nuint)(bytes?.Length ?? 0));
+    }
+
+    public static AvatarAnimationHandle ReadAnimation(byte[] bytes)
+    {
+        fixed (byte* data = bytes)
+            return ReadAnimation(data, (nuint)bytes.Length);
     }
 
     public static void Forget()

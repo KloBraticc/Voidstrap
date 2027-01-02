@@ -1,4 +1,4 @@
-use super::animation::Animation;
+use super::animation::{Act, Animation};
 use super::cage::Owner;
 use super::math::{Bounds, Frame, Matrix, Vec3};
 use super::mesh::Mesh;
@@ -162,13 +162,15 @@ impl Scene {
         !self.effects.is_empty() || self.rig.as_ref().is_some_and(|rig| rig.animation.is_some())
     }
 
-    pub fn pose(&self, time: f64) -> Vec<Matrix> {
+    pub fn pose(&self, time: f64, act: Option<&Act>) -> Vec<Matrix> {
         let Some(rig) = &self.rig else { return vec![Matrix::IDENTITY] };
         let moment = rig.animation.as_ref().map(|animation| (animation, animation.moment(time)));
+        let act = act.map(|act| (act, act.animation.moment(act.time)));
         let moved = |bone: usize| {
-            let (animation, (from, to, amount)) = moment.as_ref()?;
-            let track = animation.tracks.get(&rig.bones[bone])?;
-            Some(if from == to { track[*from] } else { track[*from].lerp(&track[*to], *amount) })
+            let name = &rig.bones[bone];
+            let idle = moment.and_then(|(animation, moment)| animation.frame(name, moment));
+            let acted = act.and_then(|(act, moment)| act.animation.frame(name, moment).map(|frame| (frame, act.weight)));
+            acted.map(|(frame, weight)| idle.unwrap_or(Frame::IDENTITY).lerp(&frame, weight)).or(idle)
         };
         let mut world = vec![Frame::IDENTITY; rig.bones.len()];
         world[0] = moved(0).unwrap_or(Frame::IDENTITY);

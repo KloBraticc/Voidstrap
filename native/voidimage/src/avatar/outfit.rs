@@ -59,6 +59,7 @@ impl Item {
 #[derive(Default, Debug)]
 pub struct Outfit {
     pub classic: bool,
+    pub detail: Option<u32>,
     scales: HashMap<String, f32>,
     colors: HashMap<String, Rgb>,
     pub items: Vec<Item>,
@@ -71,6 +72,7 @@ impl Outfit {
             let fields: Vec<&str> = line.split('\t').collect();
             match fields[..] {
                 ["classic"] => outfit.classic = true,
+                ["detail", side] => outfit.detail = side.parse().ok(),
                 ["scale", name, value] => {
                     if let Some(value) = value.parse().ok().filter(|value| (0.1..10.0).contains(value)) {
                         outfit.scales.insert(name.to_owned(), value);

@@ -59,11 +59,23 @@ pub fn scene(found: &Found) -> Option<Scene> {
         let inverse: Vec<Matrix> = frames.iter().map(|frame| frame.inverse().matrix()).collect();
         tuck::tuck(&mut shop.pieces, count, &matrices, &inverse, shop.body.head);
     }
+    if let Some(side) = outfit.detail {
+        shrink(&mut shop.pieces, side);
+    }
     let mut scene = Scene::new(shop.pieces, &matrices, shop.bounds, FRONT);
     scene.ground = ground;
     scene.effects = shop.effects;
     scene.rig = Some(Rig { bones: shop.body.bones, joints: shop.body.joints, animation: found.animation() });
     Some(scene)
+}
+
+fn shrink(pieces: &mut [Piece], side: u32) {
+    let mut shrunk: HashMap<*const Texture, Option<Arc<Texture>>> = HashMap::new();
+    for texture in pieces.iter_mut().filter_map(|piece| piece.texture.as_mut()) {
+        if let Some(smaller) = shrunk.entry(Arc::as_ptr(texture)).or_insert_with(|| texture.shrunk(side).map(Arc::new)) {
+            *texture = smaller.clone();
+        }
+    }
 }
 
 impl Body {

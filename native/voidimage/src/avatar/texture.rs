@@ -64,6 +64,13 @@ impl Texture {
         Texture { pixels, levels, transparent }
     }
 
+    pub fn shrunk(&self, side: u32) -> Option<Texture> {
+        let first = self.levels.iter().position(|level| level.width.max(level.height) <= side).filter(|first| *first > 0)?;
+        let start = self.levels[first].start;
+        let levels = self.levels[first..].iter().map(|level| Level { start: level.start - start, ..*level }).collect();
+        Some(Texture { pixels: self.pixels[start as usize..].to_vec(), levels, transparent: self.transparent })
+    }
+
     pub fn over(&self, color: Rgb) -> Texture {
         let top = self.levels[0];
         let mut pixels = self.pixels[..(top.width * top.height) as usize].to_vec();
@@ -184,6 +191,15 @@ fn average(pixels: [u32; 4]) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_shrunk_texture_keeps_its_smaller_levels() {
+        let texture = Texture::new((0..64 * 32).map(|index| 0xFF00_0000 | index).collect(), 64, 32);
+        let small = texture.shrunk(16).unwrap();
+        assert_eq!((small.levels[0].start, small.levels[0].width, small.levels[0].height), (0, 16, 8));
+        assert_eq!(small.pixels[..], texture.pixels[texture.levels[2].start as usize..]);
+        assert!(small.shrunk(16).is_none());
+    }
 
     #[test]
     fn both_ways_to_halve_agree() {

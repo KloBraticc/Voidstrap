@@ -819,13 +819,13 @@ internal static partial class RobloxAvatar
         return preparing == null ? null : await preparing.WaitAsync(token);
     }
 
-    public static async Task<AvatarScene?> BuildLiveSceneAsync(AvatarState state, string? cookie, CancellationToken token, bool reuse = true, bool requireEveryItem = false)
+    public static async Task<AvatarScene?> BuildLiveSceneAsync(AvatarState state, string? cookie, CancellationToken token, bool reuse = true, bool requireEveryItem = false, int detail = 0)
     {
         const string LOG_IDENT = "RobloxAvatar::BuildLiveSceneAsync";
         string signature = Signature(state);
         try
         {
-            if (reuse && await FindSceneAsync(signature, token) is AvatarScene ready)
+            if (reuse && detail == 0 && await FindSceneAsync(signature, token) is AvatarScene ready)
                 return ready;
             bool complete = true;
             bool itemMissing = false;
@@ -848,7 +848,7 @@ internal static partial class RobloxAvatar
                 return null;
             }
             Task<AvatarScene?> Build() =>
-                AvatarSceneBuilder.BuildAsync(state, root, Fetch, message => App.Logger?.WriteLine(LOG_IDENT, message), token);
+                AvatarSceneBuilder.BuildAsync(state, root, Fetch, message => App.Logger?.WriteLine(LOG_IDENT, message), token, detail);
             AvatarScene? scene = await Task.Run(Build, token);
             if (requireEveryItem && itemMissing)
             {
@@ -857,9 +857,9 @@ internal static partial class RobloxAvatar
             }
             if (scene == null)
                 App.Logger?.WriteWarning(LOG_IDENT, "The live preview could not be built, so the Roblox render is shown");
-            else if (complete)
+            else if (complete && detail == 0)
                 KeepScene(signature, scene);
-            else
+            else if (!complete)
                 scene = scene.AsIncomplete();
             return scene;
         }

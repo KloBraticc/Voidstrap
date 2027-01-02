@@ -42,6 +42,19 @@ impl Animation {
     }
 }
 
+impl Animation {
+    pub fn frame(&self, bone: &str, (from, to, amount): (usize, usize, f64)) -> Option<Frame> {
+        let track = self.tracks.get(bone)?;
+        Some(if from == to { track[from] } else { track[from].lerp(&track[to], amount) })
+    }
+}
+
+pub struct Act<'a> {
+    pub animation: &'a Animation,
+    pub time: f64,
+    pub weight: f64,
+}
+
 fn read_keyframes(model: &Model) -> Option<Animation> {
     let mut moments: Vec<(f64, Vec<(&str, Frame)>)> = Vec::new();
     for (index, node) in model.nodes.iter().enumerate().filter(|(_, node)| &*node.class == "Keyframe") {

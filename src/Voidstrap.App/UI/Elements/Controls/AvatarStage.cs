@@ -30,6 +30,10 @@ internal sealed class AvatarStage : FrameworkElement
 
     private bool _turning = true;
 
+    private bool _still;
+
+    private double? _stance;
+
     public event EventHandler? Shown;
 
     public event EventHandler<string>? Failed;
@@ -42,6 +46,28 @@ internal sealed class AvatarStage : FrameworkElement
             _turning = value;
             if (_screen != null)
                 NativeAvatar.Rotate(_screen.Stage, value);
+        }
+    }
+
+    public bool Still
+    {
+        get => _still;
+        set
+        {
+            _still = value;
+            if (_screen != null)
+                NativeAvatar.SetStill(_screen.Stage, value);
+        }
+    }
+
+    public double? Stance
+    {
+        get => _stance;
+        set
+        {
+            _stance = value;
+            if (_screen != null && value is { } turned)
+                NativeAvatar.Stand(_screen.Stage, turned);
         }
     }
 
@@ -109,6 +135,12 @@ internal sealed class AvatarStage : FrameworkElement
     {
         if (_screen != null)
             NativeAvatar.Zoom(_screen.Stage, factor);
+    }
+
+    public void Play(AvatarAnimationHandle animation, double seconds)
+    {
+        if (_screen != null)
+            NativeAvatar.Play(_screen.Stage, animation, seconds);
     }
 
     public void Recenter()
@@ -199,6 +231,9 @@ internal sealed class AvatarStage : FrameworkElement
         }
         AddVisualChild(_child);
         NativeAvatar.Rotate(_screen.Stage, _turning);
+        NativeAvatar.SetStill(_screen.Stage, _still);
+        if (_stance is { } turned)
+            NativeAvatar.Stand(_screen.Stage, turned);
         NativeAvatar.SetBackdrop(_screen.Stage, _backdrop);
         NativeAvatar.SetActive(_screen.Stage, _active, _calm);
         Resize();
