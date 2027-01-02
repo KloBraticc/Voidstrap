@@ -27,8 +27,6 @@ namespace Voidstrap.Integrations.Overlays
 
         internal static bool ShuttingDown => _shutdown;
 
-        internal static bool GameTransition => _gameTransition;
-        internal static bool CompositorLive => _compositorLive;
         private static IntPtr _compositorWindow;
         internal static IntPtr CompositorWindow => Volatile.Read(ref _compositorWindow);
 
@@ -40,15 +38,6 @@ namespace Voidstrap.Integrations.Overlays
         internal static void CompositorHeartbeat() => Volatile.Write(ref _compositorHeartbeat, Environment.TickCount64);
 
         internal static bool TakeCompositorStallHidden() => Interlocked.Exchange(ref _compositorStallHidden, 0) != 0;
-
-        internal static bool WorkerRunning
-        {
-            get
-            {
-                lock (_lock)
-                    return _thread is { IsAlive: true };
-            }
-        }
 
         public static void MarkHostProcess()
         {

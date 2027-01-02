@@ -250,11 +250,6 @@
           <ui:SymbolIcon Symbol="DocumentText24" FontSize="18" />
         </MenuItem.Icon>
       </MenuItem>
-      <MenuItem Name="CantSeeOverlaysMenuItem" Header="{resources:Loc Ui_Misc2_CanTSeeOverlays}" Click="CantSeeOverlaysMenuItem_Click">
-        <MenuItem.Icon>
-          <ui:SymbolIcon Symbol="EyeOff24" FontSize="18" />
-        </MenuItem.Icon>
-      </MenuItem>
       <Separator />
       <MenuItem Name="SettingsMenuItem" Header="{resources:Loc Menu_Title}" Visibility="Collapsed" Click="SettingsMenuItem_Click">
         <MenuItem.Icon>

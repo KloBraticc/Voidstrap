@@ -73,8 +73,6 @@ public partial class MenuContainer : WpfUiWindow
 
     private OutputConsole? _outputConsole;
 
-    private DiagnosticsWindow? _diagnosticsWindow;
-
     private CancellationTokenSource? _sessionCts;
 
     private bool _closed;
@@ -1014,14 +1012,6 @@ public partial class MenuContainer : WpfUiWindow
 #endif
     }
 
-    private static bool OverlayHelpAvailable()
-    {
-        if (!PlatformFeatureVisibility.IsSupported(Voidstrap.Platform.FeatureId.Overlay))
-            return false;
-        var prop = App.Settings.Prop;
-        return OverlayWindow.SurfaceRequired || prop.Crosshair || Voidstrap.Integrations.Overlays.OverlaySettings.AnyEnabled;
-    }
-
     private void SyncFrameGenItems()
     {
         bool enabled = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled;
@@ -1052,7 +1042,6 @@ public partial class MenuContainer : WpfUiWindow
         MusicMenuItem.Visibility = _activityWatcher != null ? Visibility.Visible : Visibility.Collapsed;
         SyncFrameGenItems();
         SyncSpotifyItems();
-        CantSeeOverlaysMenuItem.Visibility = OverlayHelpAvailable() ? Visibility.Visible : Visibility.Collapsed;
         LogTracerMenuItem.Visibility = !string.IsNullOrEmpty(_activityWatcher?.LogLocation) ? Visibility.Visible : Visibility.Collapsed;
         OutputConsoleMenuItem.Visibility = inGame && ActivityWatcher.PlayerLoggingEnabled ? Visibility.Visible : Visibility.Collapsed;
         if (inGame)
@@ -2318,7 +2307,6 @@ public partial class MenuContainer : WpfUiWindow
             _gameHistoryWindow,
             _musicPlayerWindow,
             _gamePassWindow,
-            _diagnosticsWindow,
             _outputConsole,
         }
             .OfType<Window>()
@@ -2337,7 +2325,6 @@ public partial class MenuContainer : WpfUiWindow
         _musicPlayerWindow = null;
         _gamePassWindow = null;
         _outputConsole = null;
-        _diagnosticsWindow = null;
     }
 
     private void ChildWindow_Closed(object? sender, EventArgs e)
@@ -2357,8 +2344,6 @@ public partial class MenuContainer : WpfUiWindow
             _gamePassWindow = null;
         else if (ReferenceEquals(sender, _outputConsole))
             _outputConsole = null;
-        else if (ReferenceEquals(sender, _diagnosticsWindow))
-            _diagnosticsWindow = null;
     }
 
     private void RichPresenceMenuItem_Click(object sender, RoutedEventArgs e)
@@ -2416,26 +2401,6 @@ public partial class MenuContainer : WpfUiWindow
     private void ServerDetailsMenuItem_Click(object sender, RoutedEventArgs e)
     {
         ShowServerInformationWindow();
-    }
-
-    private void CantSeeOverlaysMenuItem_Click(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            if (_closed)
-                return;
-            if (_diagnosticsWindow == null)
-            {
-                _diagnosticsWindow = new DiagnosticsWindow(_activityWatcher);
-                _diagnosticsWindow.Closed += ChildWindow_Closed;
-            }
-            _diagnosticsWindow.Show();
-            _diagnosticsWindow.Activate();
-        }
-        catch (Exception ex)
-        {
-            Frontend.ShowMessageBox("Could not build the overlay diagnostics: " + ex.Message, MessageBoxImage.Error);
-        }
     }
 
     private void SettingsMenuItem_Click(object sender, RoutedEventArgs e) => App.StartApplication(["-settings"]);

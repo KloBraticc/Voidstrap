@@ -1483,164 +1483,8 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Menu.LaunchDropdownOnRight" xml:space="preserve">
     <value>Ilagay ang version picker sa kanan</value>
   </data>
-  <data name="OverlayDiagnostics.Bounds" xml:space="preserve">
-    <value>Laki at posisyon sa screen</value>
-  </data>
-  <data name="OverlayDiagnostics.CollectionError" xml:space="preserve">
-    <value>Hindi makolekta ang kasalukuyang sample: {0}</value>
-  </data>
-  <data name="OverlayDiagnostics.CompositeCrosshair" xml:space="preserve">
-    <value>Aktibo ang compositing crosshair</value>
-  </data>
-  <data name="OverlayDiagnostics.Compositor" xml:space="preserve">
-    <value>Nasimulan ang compositing</value>
-  </data>
-  <data name="OverlayDiagnostics.Configuration" xml:space="preserve">
-    <value>Mga naka-configure na feature, hindi patunay ng rendering ang mga switch na ito</value>
-  </data>
-  <data name="OverlayDiagnostics.Disabled" xml:space="preserve">
-    <value>Naka-disable sa mga setting ang lahat ng sinuring overlay feature.</value>
-  </data>
-  <data name="OverlayDiagnostics.DispatcherRequired" xml:space="preserve">
-    <value>Dapat tumakbo ang overlay diagnostics sa dispatcher ng window.</value>
-  </data>
-  <data name="OverlayDiagnostics.FakeBorderless" xml:space="preserve">
-    <value>Pekeng borderless fullscreen</value>
-  </data>
-  <data name="OverlayDiagnostics.FakeExclusive" xml:space="preserve">
-    <value>Pekeng exclusive fullscreen</value>
-  </data>
-  <data name="OverlayDiagnostics.Findings" xml:space="preserve">
-    <value>Mga pagsusuri at limitasyon</value>
-  </data>
-  <data name="OverlayDiagnostics.Foreground" xml:space="preserve">
-    <value>Naka-focus ang Roblox o ang overlay nito</value>
-  </data>
-  <data name="OverlayDiagnostics.FullscreenUnknown" xml:space="preserve">
-    <value>Hindi na-verify ang exclusive fullscreen. Hindi matutukoy ng laki ng window at estilo ng border ang presentation mode.</value>
-  </data>
-  <data name="OverlayDiagnostics.GameEffects" xml:space="preserve">
-    <value>Mga epekto sa laro</value>
-  </data>
-  <data name="OverlayDiagnostics.GameLease" xml:space="preserve">
-    <value>Kumpirmado ang game lease sa Linux</value>
-  </data>
-  <data name="OverlayDiagnostics.GameSession" xml:space="preserve">
-    <value>Game session ng activity watcher</value>
-  </data>
-  <data name="OverlayDiagnostics.GameSignal" xml:space="preserve">
-    <value>Signal ng laro mula sa overlay hub</value>
-  </data>
-  <data name="OverlayDiagnostics.Handle" xml:space="preserve">
-    <value>Handle ng window</value>
-  </data>
-  <data name="OverlayDiagnostics.Homepage" xml:space="preserve">
-    <value>Background ng home page</value>
-  </data>
-  <data name="OverlayDiagnostics.HomepageInGame" xml:space="preserve">
-    <value>Nag-uulat ang overlay hub ng game session habang tumatakbo pa ang proseso ng home page sa Linux. Maaaring tumatakbo ang proseso nang hindi nagdo-drawing.</value>
-  </data>
-  <data name="OverlayDiagnostics.HomepageWorker" xml:space="preserve">
-    <value>Tumatakbo ang proseso ng home page sa Linux</value>
-  </data>
-  <data name="OverlayDiagnostics.Intersects" xml:space="preserve">
-    <value>Nag-i-intersect ang rectangle sa Roblox</value>
-  </data>
-  <data name="OverlayDiagnostics.Minimized" xml:space="preserve">
-    <value>Naka-minimize ang native window</value>
-  </data>
-  <data name="OverlayDiagnostics.MissingCrosshair" xml:space="preserve">
-    <value>Naka-configure ang crosshair, pero walang nahanap na crosshair window o aktibong compositing crosshair sa prosesong ito.</value>
-  </data>
-  <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Naka-configure ang stats, pero walang nahanap na stats window sa prosesong ito. Hindi nito pinapatunayang nabigo ang paggawa at hindi nito isinasantabi ang ibang proseso ng Voidstrap.</value>
-  </data>
-  <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
-    <value>Sakop ng borderless client ang monitor nito</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeLive" xml:space="preserve">
-    <value>Wasto ang native handle</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeTopmost" xml:space="preserve">
-    <value>Native na topmost marker</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeVisible" xml:space="preserve">
-    <value>Nakikita ang native window</value>
-  </data>
-  <data name="OverlayDiagnostics.No" xml:space="preserve">
-    <value>Hindi</value>
-  </data>
-  <data name="OverlayDiagnostics.NoUsableWindow" xml:space="preserve">
-    <value>Walang nasukat na magagamit na client rectangle ng Roblox. Maaaring sarado, naka-minimize, nakatago, nagsisimula pa o hindi ma-access ang Roblox.</value>
-  </data>
-  <data name="OverlayDiagnostics.NoWindows" xml:space="preserve">
-    <value>Walang nahanap na overlay window sa prosesong ito.</value>
-  </data>
-  <data name="OverlayDiagnostics.Opacity" xml:space="preserve">
-    <value>Opacity ng WPF</value>
-  </data>
-  <data name="OverlayDiagnostics.PixelsUnknown" xml:space="preserve">
-    <value>Hindi pinapatunayan ng visibility, opacity at topmost marker na may pixel na nai-render, hindi natatakpan o nakikita ng user. Hindi kinukumpirma ng ulat na ito ang paghahatid ng GPU frame at occlusion.</value>
-  </data>
-  <data name="OverlayDiagnostics.Place" xml:space="preserve">
-    <value>Place ID ng activity watcher</value>
-  </data>
-  <data name="OverlayDiagnostics.RegisteredWindow" xml:space="preserve">
-    <value>Nakarehistrong native overlay</value>
-  </data>
-  <data name="OverlayDiagnostics.RobloxWindow" xml:space="preserve">
-    <value>Napansing Roblox window</value>
-  </data>
-  <data name="OverlayDiagnostics.Runtime" xml:space="preserve">
-    <value>Napansing estado ng runtime</value>
-  </data>
-  <data name="OverlayDiagnostics.Sample" xml:space="preserve">
-    <value>Na-sample {0:HH:mm:ss.fff zzz}, nire-refresh bawat segundo at kapag nagbago ang window</value>
-  </data>
-  <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Inilalarawan ng mga reading na ito ang prosesong ito ng Voidstrap. Maaaring hindi nakalista ang mga window na pag-aari ng ibang proseso.</value>
-  </data>
-  <data name="OverlayDiagnostics.Teleporting" xml:space="preserve">
-    <value>May teleport na isinasagawa sa activity watcher</value>
-  </data>
-  <data name="OverlayDiagnostics.Transition" xml:space="preserve">
-    <value>Paglipat ng laro</value>
-  </data>
   <data name="OverlayDiagnostics.Unavailable" xml:space="preserve">
     <value>Hindi available</value>
-  </data>
-  <data name="OverlayDiagnostics.Unfocused" xml:space="preserve">
-    <value>Hindi naka-focus ang Roblox ngayon. Maaaring sadyang nakatago ang mga overlay habang aktibo ang ibang window, kasama ang diagnostics window na ito.</value>
-  </data>
-  <data name="OverlayDiagnostics.UsableRect" xml:space="preserve">
-    <value>Na-track na magagamit na client rectangle</value>
-  </data>
-  <data name="OverlayDiagnostics.Visible" xml:space="preserve">
-    <value>Nakikita sa WPF</value>
-  </data>
-  <data name="OverlayDiagnostics.Windows" xml:space="preserve">
-    <value>Napansing overlay window</value>
-  </data>
-  <data name="OverlayDiagnostics.Worker" xml:space="preserve">
-    <value>Tumatakbo ang compositing worker thread</value>
-  </data>
-  <data name="OverlayDiagnostics.WpfTopmost" xml:space="preserve">
-    <value>Hiniling ang WPF topmost</value>
-  </data>
-  <data name="OverlayDiagnostics.X11" xml:space="preserve">
-    <value>Available ang X11 connection</value>
-  </data>
-  <data name="OverlayDiagnostics.X11Compositor" xml:space="preserve">
-    <value>Na-detect ang X11 compositing</value>
-  </data>
-  <data name="OverlayDiagnostics.X11Unavailable" xml:space="preserve">
-    <value>Walang available na X11 connection. Hindi magagamit ang pagsusuri sa native window; maaaring dahil sa limitasyon ng Wayland o mga pahintulot ng sandbox.</value>
-  </data>
-  <data name="OverlayDiagnostics.Yes" xml:space="preserve">
-    <value>Oo</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeCompositor" xml:space="preserve">
-    <value>Native window na may GPU compositing</value>
   </data>
   <data name="FlagSearch.Loading" xml:space="preserve">
     <value>Nilo-load ang mga source…</value>
@@ -5073,9 +4917,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Misc2.ModGeneratorDescription" xml:space="preserve">
     <value>Mod Generator para sa Voidstrap, nilikha ni Meddsam at SquireDot.</value>
   </data>
-  <data name="Ui.Misc2.CanTSeeOverlays" xml:space="preserve">
-    <value>Hindi makita ang mga overlay?</value>
-  </data>
   <data name="Ui.Misc2.Info" xml:space="preserve">
     <value>Impormasyon</value>
   </data>
@@ -6475,15 +6316,6 @@ Error: {0}</value>
   </data>
   <data name="Menu.Appearance.Accent.Title" xml:space="preserve">
     <value>Kulay ng accent</value>
-  </data>
-  <data name="OverlayDiagnostics.Crosshair" xml:space="preserve">
-    <value>Crosshair</value>
-  </data>
-  <data name="OverlayDiagnostics.Stats" xml:space="preserve">
-    <value>Overlay ng istatistika</value>
-  </data>
-  <data name="OverlayDiagnostics.Title" xml:space="preserve">
-    <value>Mga diagnostic ng overlay</value>
   </data>
   <data name="FlagSearch.Label17" xml:space="preserve">
     <value>Pinagmulan</value>

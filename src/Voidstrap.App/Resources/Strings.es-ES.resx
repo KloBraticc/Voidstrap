@@ -1610,170 +1610,8 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   <data name="Menu.LaunchDropdownOnRight" xml:space="preserve">
     <value>Colocar el selector de versión a la derecha</value>
   </data>
-  <data name="OverlayDiagnostics.Bounds" xml:space="preserve">
-    <value>Tamaño y posición en pantalla</value>
-  </data>
-  <data name="OverlayDiagnostics.CollectionError" xml:space="preserve">
-    <value>No se pudo recopilar la muestra actual: {0}</value>
-  </data>
-  <data name="OverlayDiagnostics.CompositeCrosshair" xml:space="preserve">
-    <value>Retícula del compositor activa</value>
-  </data>
-  <data name="OverlayDiagnostics.Compositor" xml:space="preserve">
-    <value>Compositor inicializado</value>
-  </data>
-  <data name="OverlayDiagnostics.Configuration" xml:space="preserve">
-    <value>Funciones configuradas, estos interruptores no demuestran que se esté renderizando</value>
-  </data>
-  <data name="OverlayDiagnostics.Crosshair" xml:space="preserve">
-    <value>Retícula</value>
-  </data>
-  <data name="OverlayDiagnostics.Disabled" xml:space="preserve">
-    <value>Todas las funciones de superposición comprobadas están desactivadas en los ajustes.</value>
-  </data>
-  <data name="OverlayDiagnostics.DispatcherRequired" xml:space="preserve">
-    <value>El diagnóstico de superposición debe ejecutarse en el dispatcher de la ventana.</value>
-  </data>
-  <data name="OverlayDiagnostics.FakeBorderless" xml:space="preserve">
-    <value>Pantalla completa sin bordes falsa</value>
-  </data>
-  <data name="OverlayDiagnostics.FakeExclusive" xml:space="preserve">
-    <value>Pantalla completa exclusiva falsa</value>
-  </data>
-  <data name="OverlayDiagnostics.Findings" xml:space="preserve">
-    <value>Comprobaciones y limitaciones</value>
-  </data>
-  <data name="OverlayDiagnostics.Foreground" xml:space="preserve">
-    <value>Roblox o su superposición tiene el foco</value>
-  </data>
-  <data name="OverlayDiagnostics.FullscreenUnknown" xml:space="preserve">
-    <value>La pantalla completa exclusiva no está verificada. El tamaño de la ventana y el estilo del borde no pueden determinar el modo de presentación.</value>
-  </data>
-  <data name="OverlayDiagnostics.GameEffects" xml:space="preserve">
-    <value>Efectos del juego</value>
-  </data>
-  <data name="OverlayDiagnostics.GameLease" xml:space="preserve">
-    <value>Concesión de juego de Linux confirmada</value>
-  </data>
-  <data name="OverlayDiagnostics.GameSession" xml:space="preserve">
-    <value>Sesión de juego del observador de actividad</value>
-  </data>
-  <data name="OverlayDiagnostics.GameSignal" xml:space="preserve">
-    <value>Señal de juego del hub de superposición</value>
-  </data>
-  <data name="OverlayDiagnostics.Handle" xml:space="preserve">
-    <value>Identificador de ventana</value>
-  </data>
-  <data name="OverlayDiagnostics.Homepage" xml:space="preserve">
-    <value>Fondo de la página de inicio</value>
-  </data>
-  <data name="OverlayDiagnostics.HomepageInGame" xml:space="preserve">
-    <value>El hub de superposición informa de una sesión de juego mientras el proceso de la página de inicio de Linux sigue activo. Un proceso puede estar activo sin dibujar.</value>
-  </data>
-  <data name="OverlayDiagnostics.HomepageWorker" xml:space="preserve">
-    <value>Proceso de la página de inicio de Linux activo</value>
-  </data>
-  <data name="OverlayDiagnostics.Intersects" xml:space="preserve">
-    <value>El rectángulo se superpone con Roblox</value>
-  </data>
-  <data name="OverlayDiagnostics.Minimized" xml:space="preserve">
-    <value>Ventana nativa minimizada</value>
-  </data>
-  <data name="OverlayDiagnostics.MissingCrosshair" xml:space="preserve">
-    <value>La retícula está configurada, pero no se encontró en este proceso ni una ventana de retícula ni una retícula del compositor activa.</value>
-  </data>
-  <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Las estadísticas están configuradas, pero no se encontró ninguna ventana de estadísticas en este proceso. Esto no demuestra un fallo de creación ni descarta otro proceso de Voidstrap.</value>
-  </data>
-  <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
-    <value>El cliente sin bordes cubre su monitor</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeLive" xml:space="preserve">
-    <value>Identificador nativo válido</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeTopmost" xml:space="preserve">
-    <value>Indicador nativo de siempre visible</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeVisible" xml:space="preserve">
-    <value>Ventana nativa visible</value>
-  </data>
-  <data name="OverlayDiagnostics.NoUsableWindow" xml:space="preserve">
-    <value>No se midió ningún rectángulo de cliente de Roblox utilizable. Puede que Roblox esté cerrado, minimizado, oculto, iniciándose o inaccesible.</value>
-  </data>
-  <data name="OverlayDiagnostics.NoWindows" xml:space="preserve">
-    <value>No se encontraron ventanas de superposición en este proceso.</value>
-  </data>
-  <data name="OverlayDiagnostics.Opacity" xml:space="preserve">
-    <value>Opacidad de WPF</value>
-  </data>
-  <data name="OverlayDiagnostics.PixelsUnknown" xml:space="preserve">
-    <value>Los indicadores de visibilidad, opacidad y siempre visible no demuestran que los píxeles se estén presentando, sin obstáculos o visibles para el usuario. Este informe no verifica la entrega de fotogramas de la GPU ni la oclusión.</value>
-  </data>
-  <data name="OverlayDiagnostics.Place" xml:space="preserve">
-    <value>ID de lugar del observador de actividad</value>
-  </data>
-  <data name="OverlayDiagnostics.RegisteredWindow" xml:space="preserve">
-    <value>Superposición nativa registrada</value>
-  </data>
-  <data name="OverlayDiagnostics.RobloxWindow" xml:space="preserve">
-    <value>Ventana de Roblox observada</value>
-  </data>
-  <data name="OverlayDiagnostics.Runtime" xml:space="preserve">
-    <value>Estado de ejecución observado</value>
-  </data>
-  <data name="OverlayDiagnostics.Sample" xml:space="preserve">
-    <value>Muestreado {0:HH:mm:ss.fff zzz}, se actualiza cada segundo y con los cambios de ventana</value>
-  </data>
-  <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Estas lecturas describen este proceso de Voidstrap. Es posible que no se muestren las ventanas de otro proceso.</value>
-  </data>
-  <data name="OverlayDiagnostics.Stats" xml:space="preserve">
-    <value>Superposición de estadísticas</value>
-  </data>
-  <data name="OverlayDiagnostics.Teleporting" xml:space="preserve">
-    <value>Teletransporte del observador de actividad en curso</value>
-  </data>
-  <data name="OverlayDiagnostics.Title" xml:space="preserve">
-    <value>Diagnóstico de superposición</value>
-  </data>
-  <data name="OverlayDiagnostics.Transition" xml:space="preserve">
-    <value>Transición de juego</value>
-  </data>
   <data name="OverlayDiagnostics.Unavailable" xml:space="preserve">
     <value>No disponible</value>
-  </data>
-  <data name="OverlayDiagnostics.Unfocused" xml:space="preserve">
-    <value>Roblox no tiene el foco ahora mismo. Las superposiciones pueden ocultarse a propósito mientras otra ventana está activa, incluida esta ventana de diagnóstico.</value>
-  </data>
-  <data name="OverlayDiagnostics.UsableRect" xml:space="preserve">
-    <value>Rectángulo de cliente seguido utilizable</value>
-  </data>
-  <data name="OverlayDiagnostics.Visible" xml:space="preserve">
-    <value>Visible en WPF</value>
-  </data>
-  <data name="OverlayDiagnostics.Windows" xml:space="preserve">
-    <value>Ventanas de superposición observadas</value>
-  </data>
-  <data name="OverlayDiagnostics.Worker" xml:space="preserve">
-    <value>Hilo de trabajo del compositor activo</value>
-  </data>
-  <data name="OverlayDiagnostics.WpfTopmost" xml:space="preserve">
-    <value>Siempre visible de WPF solicitado</value>
-  </data>
-  <data name="OverlayDiagnostics.X11" xml:space="preserve">
-    <value>Conexión X11 disponible</value>
-  </data>
-  <data name="OverlayDiagnostics.X11Compositor" xml:space="preserve">
-    <value>Compositor X11 detectado</value>
-  </data>
-  <data name="OverlayDiagnostics.X11Unavailable" xml:space="preserve">
-    <value>No hay ninguna conexión X11 disponible. No se pueden inspeccionar las ventanas nativas; pueden influir restricciones de Wayland o permisos del sandbox.</value>
-  </data>
-  <data name="OverlayDiagnostics.Yes" xml:space="preserve">
-    <value>Sí</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeCompositor" xml:space="preserve">
-    <value>Ventana nativa del compositor de GPU</value>
   </data>
   <data name="FlagSearch.Loading" xml:space="preserve">
     <value>Cargando fuentes…</value>
@@ -5236,9 +5074,6 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   <data name="Ui.Misc2.ModGeneratorDescription" xml:space="preserve">
     <value>Generador de mods para Voidstrap, creado por Meddsam y SquireDot.</value>
   </data>
-  <data name="Ui.Misc2.CanTSeeOverlays" xml:space="preserve">
-    <value>¿No ves las superposiciones?</value>
-  </data>
   <data name="Ui.Misc2.Info" xml:space="preserve">
     <value>Información</value>
   </data>
@@ -6512,9 +6347,6 @@ Error: {0}</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
     <value>MTU</value>
-  </data>
-  <data name="OverlayDiagnostics.No" xml:space="preserve">
-    <value>No</value>
   </data>
   <data name="FlagSearch.Label27" xml:space="preserve">
     <value>Ctrl+V</value>

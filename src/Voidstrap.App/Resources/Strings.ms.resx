@@ -1598,170 +1598,8 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Menu.LaunchDropdownOnRight" xml:space="preserve">
     <value>Letakkan pemilih versi di sebelah kanan</value>
   </data>
-  <data name="OverlayDiagnostics.Bounds" xml:space="preserve">
-    <value>Saiz dan kedudukan skrin</value>
-  </data>
-  <data name="OverlayDiagnostics.CollectionError" xml:space="preserve">
-    <value>Sampel semasa tidak dapat dikumpulkan: {0}</value>
-  </data>
-  <data name="OverlayDiagnostics.CompositeCrosshair" xml:space="preserve">
-    <value>Crosshair pengkompositan aktif</value>
-  </data>
-  <data name="OverlayDiagnostics.Compositor" xml:space="preserve">
-    <value>Pengkompositan dimulakan</value>
-  </data>
-  <data name="OverlayDiagnostics.Configuration" xml:space="preserve">
-    <value>Ciri yang dikonfigurasikan, suis ini tidak membuktikan pemaparan</value>
-  </data>
-  <data name="OverlayDiagnostics.Disabled" xml:space="preserve">
-    <value>Semua ciri tindanan yang disemak dilumpuhkan dalam tetapan.</value>
-  </data>
-  <data name="OverlayDiagnostics.DispatcherRequired" xml:space="preserve">
-    <value>Diagnostik tindanan mesti berjalan pada dispatcher tetingkap.</value>
-  </data>
-  <data name="OverlayDiagnostics.FakeBorderless" xml:space="preserve">
-    <value>Skrin penuh tanpa sempadan palsu</value>
-  </data>
-  <data name="OverlayDiagnostics.FakeExclusive" xml:space="preserve">
-    <value>Skrin penuh eksklusif palsu</value>
-  </data>
-  <data name="OverlayDiagnostics.Findings" xml:space="preserve">
-    <value>Semakan dan had</value>
-  </data>
-  <data name="OverlayDiagnostics.Foreground" xml:space="preserve">
-    <value>Roblox atau tindanannya mempunyai fokus</value>
-  </data>
-  <data name="OverlayDiagnostics.FullscreenUnknown" xml:space="preserve">
-    <value>Skrin penuh eksklusif tidak disahkan. Saiz tetingkap dan gaya sempadan tidak dapat menentukan mod persembahan.</value>
-  </data>
-  <data name="OverlayDiagnostics.GameEffects" xml:space="preserve">
-    <value>Kesan permainan</value>
-  </data>
-  <data name="OverlayDiagnostics.GameLease" xml:space="preserve">
-    <value>Pajakan permainan Linux disahkan</value>
-  </data>
-  <data name="OverlayDiagnostics.GameSession" xml:space="preserve">
-    <value>Sesi permainan pemerhati aktiviti</value>
-  </data>
-  <data name="OverlayDiagnostics.GameSignal" xml:space="preserve">
-    <value>Isyarat permainan hab tindanan</value>
-  </data>
-  <data name="OverlayDiagnostics.Handle" xml:space="preserve">
-    <value>Pemegang tetingkap</value>
-  </data>
-  <data name="OverlayDiagnostics.Homepage" xml:space="preserve">
-    <value>Latar belakang halaman utama</value>
-  </data>
-  <data name="OverlayDiagnostics.HomepageInGame" xml:space="preserve">
-    <value>Hab tindanan melaporkan sesi permainan sedangkan proses halaman utama Linux masih berjalan. Proses boleh berjalan tanpa melukis.</value>
-  </data>
-  <data name="OverlayDiagnostics.HomepageWorker" xml:space="preserve">
-    <value>Proses halaman utama Linux berjalan</value>
-  </data>
-  <data name="OverlayDiagnostics.Intersects" xml:space="preserve">
-    <value>Segi empat bersilang dengan Roblox</value>
-  </data>
-  <data name="OverlayDiagnostics.Minimized" xml:space="preserve">
-    <value>Tetingkap asli diminimumkan</value>
-  </data>
-  <data name="OverlayDiagnostics.MissingCrosshair" xml:space="preserve">
-    <value>Crosshair dikonfigurasikan, tetapi tiada tetingkap crosshair atau crosshair pengkompositan aktif ditemui dalam proses ini.</value>
-  </data>
-  <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Statistik dikonfigurasikan, tetapi tiada tetingkap statistik ditemui dalam proses ini. Ini tidak membuktikan kegagalan penciptaan dan tidak menolak proses Voidstrap lain.</value>
-  </data>
-  <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
-    <value>Klien tanpa sempadan meliputi monitornya</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeLive" xml:space="preserve">
-    <value>Pemegang asli sah</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeTopmost" xml:space="preserve">
-    <value>Penanda asli sentiasa di atas</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeVisible" xml:space="preserve">
-    <value>Tetingkap asli kelihatan</value>
-  </data>
-  <data name="OverlayDiagnostics.No" xml:space="preserve">
-    <value>Tidak</value>
-  </data>
-  <data name="OverlayDiagnostics.NoUsableWindow" xml:space="preserve">
-    <value>Tiada segi empat klien Roblox yang boleh digunakan diukur. Roblox mungkin ditutup, diminimumkan, tersembunyi, sedang bermula atau tidak boleh diakses.</value>
-  </data>
-  <data name="OverlayDiagnostics.NoWindows" xml:space="preserve">
-    <value>Tiada tetingkap tindanan ditemui dalam proses ini.</value>
-  </data>
-  <data name="OverlayDiagnostics.Opacity" xml:space="preserve">
-    <value>Kelegapan WPF</value>
-  </data>
-  <data name="OverlayDiagnostics.PixelsUnknown" xml:space="preserve">
-    <value>Penanda keterlihatan, kelegapan dan sentiasa di atas tidak membuktikan piksel sedang dipaparkan, tidak terlindung atau kelihatan kepada pengguna. Penghantaran bingkai GPU dan oklusi tidak disahkan oleh laporan ini.</value>
-  </data>
-  <data name="OverlayDiagnostics.Place" xml:space="preserve">
-    <value>ID tempat pemerhati aktiviti</value>
-  </data>
-  <data name="OverlayDiagnostics.RegisteredWindow" xml:space="preserve">
-    <value>Tindanan asli berdaftar</value>
-  </data>
-  <data name="OverlayDiagnostics.RobloxWindow" xml:space="preserve">
-    <value>Tetingkap Roblox yang diperhatikan</value>
-  </data>
-  <data name="OverlayDiagnostics.Runtime" xml:space="preserve">
-    <value>Keadaan masa jalan yang diperhatikan</value>
-  </data>
-  <data name="OverlayDiagnostics.Sample" xml:space="preserve">
-    <value>Disampel {0:HH:mm:ss.fff zzz}, dimuat semula setiap saat dan apabila tetingkap berubah</value>
-  </data>
-  <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Bacaan ini menerangkan proses Voidstrap ini. Tetingkap milik proses lain mungkin tidak disenaraikan.</value>
-  </data>
-  <data name="OverlayDiagnostics.Stats" xml:space="preserve">
-    <value>Tindanan statistik</value>
-  </data>
-  <data name="OverlayDiagnostics.Teleporting" xml:space="preserve">
-    <value>Teleport pemerhati aktiviti sedang berjalan</value>
-  </data>
-  <data name="OverlayDiagnostics.Title" xml:space="preserve">
-    <value>Diagnostik tindanan</value>
-  </data>
-  <data name="OverlayDiagnostics.Transition" xml:space="preserve">
-    <value>Peralihan permainan</value>
-  </data>
   <data name="OverlayDiagnostics.Unavailable" xml:space="preserve">
     <value>Tidak tersedia</value>
-  </data>
-  <data name="OverlayDiagnostics.Unfocused" xml:space="preserve">
-    <value>Roblox tidak mempunyai fokus sekarang. Tindanan mungkin sengaja disembunyikan semasa tetingkap lain aktif, termasuk tetingkap diagnostik ini.</value>
-  </data>
-  <data name="OverlayDiagnostics.UsableRect" xml:space="preserve">
-    <value>Segi empat klien yang dijejak dan boleh digunakan</value>
-  </data>
-  <data name="OverlayDiagnostics.Visible" xml:space="preserve">
-    <value>Kelihatan dalam WPF</value>
-  </data>
-  <data name="OverlayDiagnostics.Windows" xml:space="preserve">
-    <value>Tetingkap tindanan yang diperhatikan</value>
-  </data>
-  <data name="OverlayDiagnostics.Worker" xml:space="preserve">
-    <value>Bebenang pekerja pengkompositan berjalan</value>
-  </data>
-  <data name="OverlayDiagnostics.WpfTopmost" xml:space="preserve">
-    <value>WPF sentiasa di atas diminta</value>
-  </data>
-  <data name="OverlayDiagnostics.X11" xml:space="preserve">
-    <value>Sambungan X11 tersedia</value>
-  </data>
-  <data name="OverlayDiagnostics.X11Compositor" xml:space="preserve">
-    <value>Pengkompositan X11 dikesan</value>
-  </data>
-  <data name="OverlayDiagnostics.X11Unavailable" xml:space="preserve">
-    <value>Tiada sambungan X11 tersedia. Pemeriksaan tetingkap asli tidak tersedia; sekatan Wayland atau kebenaran kotak pasir mungkin terlibat.</value>
-  </data>
-  <data name="OverlayDiagnostics.Yes" xml:space="preserve">
-    <value>Ya</value>
-  </data>
-  <data name="OverlayDiagnostics.NativeCompositor" xml:space="preserve">
-    <value>Tetingkap asli pengkompositan GPU</value>
   </data>
   <data name="FlagSearch.Loading" xml:space="preserve">
     <value>Memuatkan sumber…</value>
@@ -5218,9 +5056,6 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Misc2.ModGeneratorDescription" xml:space="preserve">
     <value>Generator Mod untuk Voidstrap, dicipta oleh Meddsam dan SquireDot.</value>
   </data>
-  <data name="Ui.Misc2.CanTSeeOverlays" xml:space="preserve">
-    <value>Tidak nampak tindanan?</value>
-  </data>
   <data name="Ui.Misc2.Info" xml:space="preserve">
     <value>Maklumat</value>
   </data>
@@ -6506,9 +6341,6 @@ Ralat: {0}</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
     <value>MTU</value>
-  </data>
-  <data name="OverlayDiagnostics.Crosshair" xml:space="preserve">
-    <value>Silang sasaran</value>
   </data>
   <data name="FlagSearch.Label27" xml:space="preserve">
     <value>Ctrl+V</value>
