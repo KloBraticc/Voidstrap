@@ -15,6 +15,7 @@ namespace Voidstrap.Integrations.AntiAliasing
         public const int SW_SHOWNOACTIVATE = 4;
         public const int SW_HIDE = 0;
         public const int GWL_EXSTYLE = -20;
+        public const uint GW_HWNDPREV = 3;
         public const uint SWP_NOSIZE = 0x0001;
         public const uint SWP_NOMOVE = 0x0002;
         public const uint SWP_FRAMECHANGED = 0x0020;
@@ -148,6 +149,9 @@ namespace Voidstrap.Integrations.AntiAliasing
 
         [LibraryImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
         public static partial nint SetWindowLongPtrW(IntPtr hWnd, int nIndex, nint dwNewLong);
+
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetWindow(IntPtr hWnd, uint uCmd);
 
         [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]

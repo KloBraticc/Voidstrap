@@ -37,6 +37,7 @@ namespace Voidstrap.Integrations.Overlays
         private const double WindowRetryMs = 250;
         private const int SteadyFrames = 10;
         private const long EffectsRetryMs = 10000;
+        private const int MostWindowsAbove = 1000;
 
         private Interop.WndProcDelegate? _wndProc;
         private IntPtr _hwnd;
@@ -845,7 +846,7 @@ namespace Voidstrap.Integrations.Overlays
                 return false;
             if (GetWindowThreadProcessId(fg, out uint pid) == 0 || pid != OwnProcessId)
                 return false;
-            if ((Interop.GetWindowLongPtrW(fg, Interop.GWL_EXSTYLE) & Interop.WS_EX_TOPMOST) == 0)
+            if (!IsTopmost(fg))
                 return false;
             if (!Interop.GetWindowRect(fg, out var own) || !Interop.GetWindowRect(_robloxHwnd, out var game))
                 return false;
@@ -946,6 +947,7 @@ namespace Voidstrap.Integrations.Overlays
             if (tick < _nextFollowMs)
                 return;
             _nextFollowMs = tick + 250;
+            StayBelowOverlays();
             if (_displayChanged)
             {
                 _displayChanged = false;
@@ -1028,7 +1030,30 @@ namespace Voidstrap.Integrations.Overlays
         private void AssertZOrder()
         {
             Interop.SetWindowPos(_hwnd, IntPtr.Zero, _rectLeft, _rectTop, _width, _height, Interop.SWP_NOACTIVATE | Interop.SWP_NOZORDER);
+            StayBelowOverlays();
         }
+
+        private void StayBelowOverlays()
+        {
+            if (_robloxHwnd == IntPtr.Zero)
+                return;
+            IntPtr overlay = Interop.GetWindow(_robloxHwnd, Interop.GW_HWNDPREV);
+            for (int i = 0; i < MostWindowsAbove && overlay != IntPtr.Zero && !IsTopmost(overlay); i++)
+                overlay = Interop.GetWindow(overlay, Interop.GW_HWNDPREV);
+            if (overlay == _hwnd)
+                return;
+            Interop.SetWindowPos(
+                _hwnd,
+                overlay == IntPtr.Zero ? Interop.HWND_TOPMOST : overlay,
+                0,
+                0,
+                0,
+                0,
+                Interop.SWP_NOMOVE | Interop.SWP_NOSIZE | Interop.SWP_NOACTIVATE
+            );
+        }
+
+        private static bool IsTopmost(IntPtr window) => (Interop.GetWindowLongPtrW(window, Interop.GWL_EXSTYLE) & Interop.WS_EX_TOPMOST) != 0;
 
         private void RefreshDisplayRate()
         {
