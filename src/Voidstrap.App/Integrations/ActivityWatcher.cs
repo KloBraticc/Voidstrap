@@ -311,23 +311,27 @@ public partial class ActivityWatcher : IDisposable
         catch { }
     }
 
-    public async Task<int> GetMaxPlayers()
+    private static async Task<int> GetMaxPlayersAsync(ActivityData data)
     {
-        UniverseDetails? details = Data.UniverseDetails;
-        if ((details?.Data?.MaxPlayers).GetValueOrDefault() <= 0 && Data.UniverseId > 0)
+        const string LOG_IDENT = "ActivityWatcher::GetMaxPlayersAsync";
+        UniverseDetails? details = data.UniverseDetails;
+        if ((details?.Data?.MaxPlayers).GetValueOrDefault() <= 0 && data.UniverseId > 0)
         {
             try
             {
-                await UniverseDetails.FetchSingle(Data.UniverseId).ConfigureAwait(continueOnCapturedContext: false);
-                details = UniverseDetails.LoadFromCache(Data.UniverseId);
+                await UniverseDetails.FetchSingle(data.UniverseId).ConfigureAwait(continueOnCapturedContext: false);
+                details = UniverseDetails.LoadFromCache(data.UniverseId);
                 if (details != null)
                 {
-                    Data.UniverseDetails = details;
+                    data.UniverseDetails = details;
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                App.Logger.WriteWarning(LOG_IDENT, "The player limit could not be loaded: " + ex.Message);
+            }
         }
-        return (details?.Data?.MaxPlayers).GetValueOrDefault();
+        return details?.Data is { } game && game.RootPlaceId == data.PlaceId ? game.MaxPlayers : 0;
     }
 
     public async Task<(int Current, int Max)> GetServerPlayerCountAsync()
@@ -530,10 +534,11 @@ public partial class ActivityWatcher : IDisposable
         ServerInfo? server = null;
         try
         {
-            Task<int> maxTask = GetMaxPlayers();
             Task<int> totalTask = GetGameTotalPlayingAsync();
+            max = await GetMaxPlayersAsync(data).ConfigureAwait(false);
             (outcome, server) = data.ServerType switch
             {
+                _ when max == 1 => (ServerLookupOutcome.Full, null),
                 ServerType.Public => await FindPublicServerAsync(
                         data.PlaceId,
                         jobId,
@@ -545,7 +550,6 @@ public partial class ActivityWatcher : IDisposable
                 ServerType.Private => await FindPrivateServerAsync(data.PlaceId, jobId).ConfigureAwait(false),
                 _ => (ServerLookupOutcome.Reserved, null),
             };
-            max = await maxTask.ConfigureAwait(false);
             gameTotal = await totalTask.ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (_playerLifetimeCts.IsCancellationRequested)
