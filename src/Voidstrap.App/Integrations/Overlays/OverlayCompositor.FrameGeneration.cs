@@ -1,6 +1,7 @@
 using Voidstrap.Integrations.FrameGeneration;
 using Voidstrap.Integrations.FrameWarp;
 using Voidstrap.Integrations.RiShade;
+using Vortice.Direct3D;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 using Vortice.Mathematics;
@@ -78,10 +79,10 @@ namespace Voidstrap.Integrations.Overlays
             }
             if (_frameGenFailures >= MostFailures || Environment.TickCount64 < _frameGenRetryAt || !MotionPreparation.Finished)
                 return;
-            if (RendersInSoftware())
+            if (LacksCompute())
             {
                 _frameGenFailures = MostFailures;
-                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off, Windows has no graphics card driver it can use");
+                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off, it needs a graphics card and driver with feature level 11");
                 return;
             }
             try
@@ -132,6 +133,8 @@ namespace Voidstrap.Integrations.Overlays
 
         private string DescribeMode() =>
             (_unlimited ? "unlimited, " : "") + "it starts once Roblox runs below the display rate";
+
+        private bool LacksCompute() => _device!.FeatureLevel < FeatureLevel.Level_11_0 || RendersInSoftware();
 
         private bool RendersInSoftware()
         {

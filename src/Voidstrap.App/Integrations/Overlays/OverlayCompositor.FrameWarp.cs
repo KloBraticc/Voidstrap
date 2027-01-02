@@ -90,10 +90,10 @@ namespace Voidstrap.Integrations.Overlays
         private void AttachWarp()
         {
             const string LOG_IDENT = "OverlayCompositor::AttachWarp";
-            if (RendersInSoftware())
+            if (LacksCompute())
             {
                 _warpFailed = true;
-                App.Logger.WriteLine(LOG_IDENT, "Frame Warp stays off, Windows has no graphics card driver it can use");
+                App.Logger.WriteLine(LOG_IDENT, "Frame Warp stays off, it needs a graphics card and driver with feature level 11");
                 return;
             }
             try

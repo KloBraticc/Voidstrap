@@ -315,7 +315,13 @@ namespace Voidstrap.Integrations.Overlays
 
         internal static bool Unsupported { get; private set; }
 
-        private static readonly FeatureLevel[] _featureLevels = new[] { FeatureLevel.Level_11_1, FeatureLevel.Level_11_0 };
+        private static readonly FeatureLevel[] _featureLevels =
+        [
+            FeatureLevel.Level_11_1,
+            FeatureLevel.Level_11_0,
+            FeatureLevel.Level_10_1,
+            FeatureLevel.Level_10_0,
+        ];
 
         private void CreateDevice()
         {
@@ -387,7 +393,7 @@ namespace Voidstrap.Integrations.Overlays
             if (result.Failure)
             {
                 Unsupported = result == Vortice.DXGI.ResultCode.Unsupported;
-                throw new InvalidOperationException($"Game effects stay off because no graphics card with feature level 11 is available, error {result.Code:X8}");
+                throw new InvalidOperationException($"Game effects stay off because no graphics card with feature level 10 is available, error {result.Code:X8}");
             }
             App.Logger.WriteLine(LOG_IDENT, $"D3D11 device created on the default adapter, feature level {_device!.FeatureLevel}");
         }
@@ -614,11 +620,11 @@ namespace Voidstrap.Integrations.Overlays
         }
 
         private ID3D11PixelShader CompilePs(string entry) =>
-            _device!.CreatePixelShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, entry, "ps_5_0"));
+            _device!.CreatePixelShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, entry, "ps_4_0"));
 
         private void CreatePipeline()
         {
-            _vs = _device!.CreateVertexShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, "VSMain", "vs_5_0"));
+            _vs = _device!.CreateVertexShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, "VSMain", "vs_4_0"));
             _psPass = CompilePs("PSPass");
             _psOverlay = CompilePs("PSOverlay");
 

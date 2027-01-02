@@ -55,15 +55,15 @@ internal sealed class HomepageBackgroundRenderer : IDisposable
     {
         _device = device;
         _context = context;
-        _vertexShader = device.CreateVertexShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, "VSMain", "vs_5_0"));
-        _shaders = [.. Passes.Select(pass => device.CreatePixelShader(OverlayShaderCompiler.Compile(HomepageShader.Direct3D, pass, "ps_5_0")))];
+        _vertexShader = device.CreateVertexShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, "VSMain", "vs_4_0"));
+        _shaders = [.. Passes.Select(pass => device.CreatePixelShader(OverlayShaderCompiler.Compile(HomepageShader.Direct3D, pass, "ps_4_0")))];
         _sampler = device.CreateSamplerState(SamplerDescription.LinearClamp);
         _parameters = device.CreateBuffer(new BufferDescription((uint)Marshal.SizeOf<Parameters>(), BindFlags.ConstantBuffer));
         _votes = new RenderImage(device, HomepageShader.VoteColumns, HomepageShader.VoteRows, Format.R8G8B8A8_UNorm);
         _pages = new RenderImage(device, 2, 1, Format.R8G8B8A8_UNorm);
     }
 
-    public static void Prepare() => Parallel.ForEach(Passes, pass => OverlayShaderCompiler.Compile(HomepageShader.Direct3D, pass, "ps_5_0"));
+    public static void Prepare() => Parallel.ForEach(Passes, pass => OverlayShaderCompiler.Compile(HomepageShader.Direct3D, pass, "ps_4_0"));
 
     public bool IsAnimated => _video != null || _media?.IsAnimated == true;
 

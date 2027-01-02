@@ -7,12 +7,12 @@ namespace Voidstrap.Integrations.Overlays
 {
     internal static class OverlayShaderCompiler
     {
-        private static readonly ConcurrentDictionary<(string Source, string Entry), byte[]> _compiled = new();
+        private static readonly ConcurrentDictionary<(string Source, string Entry, string Profile), byte[]> _compiled = new();
 
         private static string Folder => Path.Combine(Paths.Cache, "Shaders");
 
         public static byte[] Compile(string source, string entry, string profile) =>
-            _compiled.GetOrAdd((source, entry), static (key, profile) => Load(key.Source, key.Entry, profile), profile);
+            _compiled.GetOrAdd((source, entry, profile), static key => Load(key.Source, key.Entry, key.Profile));
 
         private static byte[] Load(string source, string entry, string profile)
         {
