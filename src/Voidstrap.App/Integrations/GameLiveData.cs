@@ -234,7 +234,8 @@ public static class GameLiveData
         const string LOG_IDENT = "GameLiveData::FetchPurchasedAsync";
 
         Dictionary<long, bool> result = new();
-        if (string.IsNullOrEmpty(GetActiveCookieKey()))
+        string cookie = GetActiveCookieKey();
+        if (string.IsNullOrEmpty(cookie))
             return result;
         List<long> missing = new();
         foreach (long id in paidUniverseIds.Where(static id => id > 0).Distinct())
@@ -250,8 +251,8 @@ public static class GameLiveData
         await PurchaseFetchGate.WaitAsync(token).ConfigureAwait(false);
         try
         {
-            if (string.IsNullOrEmpty(GetActiveCookieKey()))
-                return result;
+            if (GetActiveCookieKey() != cookie)
+                return [];
             List<long> remaining = new();
             foreach (long id in missing)
             {
@@ -282,6 +283,8 @@ public static class GameLiveData
                             Backoff(response.RetryAfter ?? TimeSpan.FromSeconds(60));
                         break;
                     }
+                    if (GetActiveCookieKey() != cookie)
+                        return [];
                     using JsonDocument doc = JsonDocument.Parse(response.Body);
                     if (doc.RootElement.ValueKind != JsonValueKind.Array)
                         continue;
