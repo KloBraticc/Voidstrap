@@ -27,6 +27,8 @@ public class UserDetails
         return _cache.ContainsKey(id);
     }
 
+    public static UserDetails? LoadFromCache(long id) => _cache.GetValueOrDefault(id);
+
     public static async Task<UserDetails> Fetch(long id, CancellationToken token = default(CancellationToken))
     {
         if (_cache.TryGetValue(id, out UserDetails? value))

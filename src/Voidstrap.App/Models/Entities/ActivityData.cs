@@ -203,10 +203,8 @@ public class ActivityData
             }
             if (string.IsNullOrWhiteSpace(address) || VoidstrapMatchmaker.IsPrivateIp(address))
                 return null;
-            if (GlobalCache.TryGetServerLocation(address, out string? value))
-            {
-                return UnpackCachedLocation(value);
-            }
+            if (GetKnownServerLocation() is { } known)
+                return known;
             RobloxDatacenter? dc = await VoidstrapMatchmaker.LookupUnknownIpAsync(address, timeout.Token).ConfigureAwait(false);
             if (dc == null || string.IsNullOrEmpty(dc.Country))
             {
@@ -241,6 +239,9 @@ public class ActivityData
             serverQuerySemaphore.Release();
         }
     }
+
+    public string? GetKnownServerLocation() =>
+        MachineAddressValid && GlobalCache.TryGetServerLocation(MachineAddress, out string? cached) ? UnpackCachedLocation(cached) : null;
 
     private const char LocationCacheSeparator = '\u001F';
 

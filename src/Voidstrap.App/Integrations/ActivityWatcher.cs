@@ -505,10 +505,18 @@ public partial class ActivityWatcher : IDisposable
                 return pending;
             if (_serverSnapshot is { } cached && DateTime.UtcNow < _serverNextLookupUtc)
                 return Task.FromResult(WithLogCount(cached));
-            Task<ServerPlayerSnapshot> lookup = RefreshServerSnapshotAsync(data, jobId);
+            Task<ServerPlayerSnapshot> lookup = Task.Run(() => RefreshServerSnapshotAsync(data, jobId));
             _serverLookupTask = lookup;
             return lookup;
         }
+    }
+
+    public ServerPlayerSnapshot? GetKnownServerPlayers()
+    {
+        lock (_serverLookupLock)
+            return InGame && _serverSnapshot is { } known && string.Equals(_serverLookupJobId, Data.JobId, StringComparison.Ordinal)
+                ? WithLogCount(known)
+                : null;
     }
 
     private ServerPlayerSnapshot WithLogCount(ServerPlayerSnapshot snapshot)

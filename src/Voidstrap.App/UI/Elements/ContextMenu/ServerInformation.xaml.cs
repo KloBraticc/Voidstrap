@@ -1,59 +1,37 @@
-using System;
-using System.CodeDom.Compiler;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
-using System.Windows.Markup;
+using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.ViewModels.ContextMenu;
-using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.ContextMenu;
 
 public partial class ServerInformation : WpfUiWindow
 {
     private readonly ServerInformationViewModel _viewModel;
+    private readonly FrameworkElement _body;
 
-    public ServerInformation(Watcher watcher)
+    public ServerInformation(ActivityWatcher activity)
     {
-        _viewModel = new ServerInformationViewModel(watcher);
-        base.DataContext = _viewModel;
         InitializeComponent();
-        _body = base.Content as FrameworkElement;
-        if (_body != null)
-        {
-            _body.IsVisibleChanged += OnBodyVisibleChanged;
-            _viewModel.SetActive(_body.IsVisible);
-        }
-        base.Closed += ServerInformation_Closed;
+        _body = (FrameworkElement)Content;
+        _viewModel = new ServerInformationViewModel(activity);
+        DataContext = _viewModel;
+        _body.IsVisibleChanged += OnBodyVisibleChanged;
     }
 
-    private readonly FrameworkElement? _body;
-
-    private void OnBodyVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-    {
-        _viewModel.SetActive(e.NewValue is true);
-    }
+    private void OnBodyVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => _viewModel.SetActive(e.NewValue is true);
 
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
-        if (!IsVisible)
-            return;
-        try
-        {
+        if (IsVisible)
             Close();
-        }
-        catch (InvalidOperationException)
-        {
-        }
     }
 
-    private void ServerInformation_Closed(object? sender, EventArgs e)
+    protected override void OnClosed(EventArgs e)
     {
-        base.Closed -= ServerInformation_Closed;
-        if (_body != null)
-            _body.IsVisibleChanged -= OnBodyVisibleChanged;
+        _body.IsVisibleChanged -= OnBodyVisibleChanged;
         _viewModel.Dispose();
-        base.DataContext = null;
+        DataContext = null;
+        base.OnClosed(e);
     }
 }

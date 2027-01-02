@@ -1,450 +1,230 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
-using Voidstrap.Extensions;
 using Voidstrap.Integrations;
-using Voidstrap.Models.Entities;
 
 namespace Voidstrap.UI.ViewModels.ContextMenu;
 
-public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDisposable
+internal sealed class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDisposable
 {
-    private readonly ActivityWatcher _activityWatcher;
+    private sealed class Row(string name, Func<ActivityData, CancellationToken, Task<TimeSpan>> load)
+    {
+        private bool _loading;
+        private DateTime _nextUtc = DateTime.MinValue;
 
-    private readonly CancellationTokenSource _cts = new CancellationTokenSource();
-
-    private readonly EventHandler _onGameJoin;
-
-    private readonly EventHandler _onGameLeave;
-
-    private readonly Dispatcher? _dispatcher;
-
-    private bool _disposed;
-
-    private bool _active = true;
-
-    private bool _refreshPending;
-
-    private DateTime _lastFriendsFetch = DateTime.MinValue;
-
-    private string _gameName = Strings.Common_Loading;
-
-    private ImageSource? _gameIcon;
-
-    private string _username = Strings.Common_Loading;
-
-    private string _playerCount = Strings.Common_Loading;
+        public async Task RefreshAsync(ActivityData data, CancellationToken token)
+        {
+            if (_loading || DateTime.UtcNow < _nextUtc)
+                return;
+            _loading = true;
+            TimeSpan wait = RetryInterval;
+            try
+            {
+                wait = await load(data, token);
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (Exception ex)
+            {
+                App.Logger.WriteWarning("ServerInformationViewModel::" + name, "This part could not be refreshed: " + ex.Message);
+            }
+            finally
+            {
+                _nextUtc = DateTime.UtcNow + wait;
+                _loading = false;
+            }
+        }
+    }
 
     private const int MaxVisibleFriends = 5;
+    private const int IconDecodeWidth = 128;
+    private const double FriendPictureSize = 40;
 
+    private static readonly TimeSpan Finished = TimeSpan.FromDays(1);
+    private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan FriendsInterval = TimeSpan.FromSeconds(25);
+    private static readonly TimeSpan FriendsRetryInterval = TimeSpan.FromSeconds(15);
+    private static readonly TimeSpan LocationRetryInterval = TimeSpan.FromMinutes(1);
+    private static readonly TimeSpan UptimeRetryInterval = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan WarmDelay = TimeSpan.FromSeconds(3);
+
+    private readonly ActivityWatcher _activity;
+    private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
+    private readonly DispatcherTimer _timer;
+    private ActivityData _data = null!;
+    private CancellationTokenSource _session = new();
+    private Row[] _rows = [];
+    private bool _active;
+    private bool _disposed;
+    private bool _friendsKnown;
+
+    private string _instanceId = string.Empty;
+    private string _serverType = string.Empty;
+    private string _gameName = string.Empty;
+    private ImageSource? _gameIcon;
+    private string _username = string.Empty;
+    private string _playerCount = string.Empty;
+    private string _playerCountHint = string.Empty;
+    private string _serverLocation = string.Empty;
+    private string _uptime = string.Empty;
     private IReadOnlyList<ServerFriend> _friends = [];
-
-    private string _friendsHeader = "Friends in this server";
-
+    private string _friendsHeader = string.Empty;
     private string _friendsStatus = string.Empty;
-
     private Visibility _friendsVisibility = Visibility.Collapsed;
 
-    private string _playerCountHint = string.Empty;
-
-    private int _friendsRefreshActive;
-
-    private string _serverLocation = Strings.Common_Loading;
-
-    private readonly DispatcherTimer? _uptimeTimer;
-
-    private DateTimeOffset? _serverStartedUtc;
-
-    private string? _uptimeJobId;
-
-    private DateTime _nextUptimeFetch = DateTime.MinValue;
-
-    private int _uptimeFetchActive;
-
-    private string _uptime = string.Empty;
-
-    public string InstanceId => _activityWatcher?.Data?.JobId ?? Strings.Common_NotAvailable;
-
-    public string ServerType => _activityWatcher?.Data?.ServerType.ToTranslatedString() ?? Strings.Common_NotAvailable;
-
-    public Visibility ServerLocationVisibility
+    public string InstanceId
     {
-        get
-        {
-            if (!App.Settings.Prop.ShowServerDetails)
-            {
-                return Visibility.Collapsed;
-            }
-            return Visibility.Visible;
-        }
+        get => _instanceId;
+        private set => SetProperty(ref _instanceId, value);
+    }
+
+    public string ServerType
+    {
+        get => _serverType;
+        private set => SetProperty(ref _serverType, value);
     }
 
     public string GameName
     {
-        get { return _gameName; }
-        private set
-        {
-            if (_gameName != value)
-            {
-                _gameName = value;
-                OnPropertyChanged(nameof(GameName));
-            }
-        }
+        get => _gameName;
+        private set => SetProperty(ref _gameName, value);
     }
 
     public ImageSource? GameIcon
     {
-        get { return _gameIcon; }
-        private set
-        {
-            _gameIcon = value;
-            OnPropertyChanged(nameof(GameIcon));
-        }
+        get => _gameIcon;
+        private set => SetProperty(ref _gameIcon, value);
     }
 
     public string Username
     {
-        get { return _username; }
-        private set
-        {
-            if (_username != value)
-            {
-                _username = value;
-                OnPropertyChanged(nameof(Username));
-            }
-        }
+        get => _username;
+        private set => SetProperty(ref _username, value);
     }
 
     public string PlayerCount
     {
-        get { return _playerCount; }
-        private set
-        {
-            if (_playerCount != value)
-            {
-                _playerCount = value;
-                OnPropertyChanged(nameof(PlayerCount));
-            }
-        }
+        get => _playerCount;
+        private set => SetProperty(ref _playerCount, value);
     }
 
-    public IReadOnlyList<ServerFriend> Friends
+    public string PlayerCountHint
     {
-        get { return _friends; }
+        get => _playerCountHint;
         private set
         {
-            _friends = value ?? [];
-            OnPropertyChanged(nameof(Friends));
-            OnPropertyChanged(nameof(VisibleFriends));
-            OnPropertyChanged(nameof(FriendsListVisibility));
-            OnPropertyChanged(nameof(MoreFriendsText));
-            OnPropertyChanged(nameof(MoreFriendsToolTip));
-            OnPropertyChanged(nameof(MoreFriendsVisibility));
+            if (SetProperty(ref _playerCountHint, value))
+                OnPropertyChanged(nameof(PlayerCountHintVisibility));
         }
     }
 
-    public IReadOnlyList<ServerFriend> VisibleFriends =>
-        _friends.Count > MaxVisibleFriends ? _friends.Take(MaxVisibleFriends).ToList() : _friends;
+    public Visibility PlayerCountHintVisibility => VisibleWhen(_playerCountHint.Length > 0);
 
-    public Visibility FriendsListVisibility => _friends.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    public string ServerLocation
+    {
+        get => _serverLocation;
+        private set => SetProperty(ref _serverLocation, value);
+    }
+
+    public Visibility ServerLocationVisibility => VisibleWhen(App.Settings.Prop.ShowServerDetails);
+
+    public string Uptime
+    {
+        get => _uptime;
+        private set
+        {
+            bool shown = _uptime.Length > 0;
+            if (SetProperty(ref _uptime, value) && shown != value.Length > 0)
+                OnPropertyChanged(nameof(UptimeVisibility));
+        }
+    }
+
+    public Visibility UptimeVisibility => VisibleWhen(_uptime.Length > 0);
+
+    public IReadOnlyList<ServerFriend> VisibleFriends => _friends.Count > MaxVisibleFriends ? _friends.Take(MaxVisibleFriends).ToArray() : _friends;
+
+    public Visibility FriendsListVisibility => VisibleWhen(_friends.Count > 0);
 
     public string MoreFriendsText => _friends.Count > MaxVisibleFriends ? "+" + (_friends.Count - MaxVisibleFriends) : string.Empty;
 
-    public string MoreFriendsToolTip =>
-        _friends.Count > MaxVisibleFriends
-            ? string.Join(", ", _friends.Skip(MaxVisibleFriends).Select(friend => friend.ToolTipText))
-            : string.Empty;
+    public string MoreFriendsToolTip => string.Join(", ", _friends.Skip(MaxVisibleFriends).Select(static friend => friend.ToolTipText));
 
-    public Visibility MoreFriendsVisibility => _friends.Count > MaxVisibleFriends ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility MoreFriendsVisibility => VisibleWhen(_friends.Count > MaxVisibleFriends);
 
     public string FriendsHeader
     {
-        get { return _friendsHeader; }
-        private set
-        {
-            if (_friendsHeader != value)
-            {
-                _friendsHeader = value;
-                OnPropertyChanged(nameof(FriendsHeader));
-            }
-        }
+        get => _friendsHeader;
+        private set => SetProperty(ref _friendsHeader, value);
     }
 
     public string FriendsStatus
     {
-        get { return _friendsStatus; }
+        get => _friendsStatus;
         private set
         {
-            if (_friendsStatus != value)
-            {
-                _friendsStatus = value;
-                OnPropertyChanged(nameof(FriendsStatus));
+            if (SetProperty(ref _friendsStatus, value))
                 OnPropertyChanged(nameof(FriendsStatusVisibility));
-            }
         }
     }
 
-    public Visibility FriendsStatusVisibility => string.IsNullOrEmpty(_friendsStatus) ? Visibility.Collapsed : Visibility.Visible;
-
-    public string PlayerCountHint
-    {
-        get { return _playerCountHint; }
-        private set
-        {
-            if (_playerCountHint != value)
-            {
-                _playerCountHint = value;
-                OnPropertyChanged(nameof(PlayerCountHint));
-                OnPropertyChanged(nameof(PlayerCountHintVisibility));
-            }
-        }
-    }
-
-    public Visibility PlayerCountHintVisibility => string.IsNullOrEmpty(_playerCountHint) ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility FriendsStatusVisibility => VisibleWhen(_friendsStatus.Length > 0);
 
     public Visibility FriendsVisibility
     {
-        get { return _friendsVisibility; }
-        private set
-        {
-            if (_friendsVisibility != value)
-            {
-                _friendsVisibility = value;
-                OnPropertyChanged(nameof(FriendsVisibility));
-            }
-        }
+        get => _friendsVisibility;
+        private set => SetProperty(ref _friendsVisibility, value);
     }
 
-    public string ServerLocation
+    public IRelayCommand CopyInstanceIdCommand { get; }
+
+    private bool InServer => _activity.InGame && _data.PlaceId > 0 && !string.IsNullOrEmpty(_data.JobId);
+
+    public ServerInformationViewModel(ActivityWatcher activity)
     {
-        get { return _serverLocation; }
-        private set
-        {
-            if (_serverLocation != value)
-            {
-                _serverLocation = value;
-                OnPropertyChanged(nameof(ServerLocation));
-            }
-        }
+        _activity = activity;
+        CopyInstanceIdCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(CopyInstanceId, () => InServer);
+        _timer = new DispatcherTimer(DispatcherPriority.Background, _dispatcher) { Interval = TimeSpan.FromSeconds(1) };
+        _timer.Tick += OnTick;
+        _activity.OnGameJoin += OnSessionChanged;
+        _activity.OnGameLeave += OnSessionChanged;
+        BeginSession();
     }
 
-    public string Uptime
+    public static async Task WarmAsync(ActivityWatcher activity, ActivityData data, CancellationToken token)
     {
-        get { return _uptime; }
-        private set
-        {
-            if (_uptime != value)
-            {
-                _uptime = value;
-                OnPropertyChanged(nameof(Uptime));
-            }
-        }
-    }
-
-    public Visibility UptimeVisibility => _serverStartedUtc.HasValue ? Visibility.Visible : Visibility.Collapsed;
-
-    public ICommand CopyInstanceIdCommand { get; }
-
-    public ICommand RefreshServerLocationCommand { get; }
-
-    public ServerInformationViewModel(Watcher watcher)
-    {
-        _activityWatcher = watcher?.ActivityWatcher ?? throw new ArgumentNullException(nameof(watcher));
-        _dispatcher = Application.Current?.Dispatcher;
-        CopyInstanceIdCommand = new RelayCommand(CopyInstanceId);
-        RefreshServerLocationCommand = new AsyncRelayCommand(QueryServerLocationAsync);
-        _onGameJoin = delegate
-        {
-            RunOnDispatcher(
-                delegate
-                {
-                    _ = RefreshAllAsync();
-                }
-            );
-        };
-        _onGameLeave = delegate
-        {
-            RunOnDispatcher(ResetForNoGame);
-        };
-        _activityWatcher.OnGameJoin += _onGameJoin;
-        _activityWatcher.OnGameLeave += _onGameLeave;
-        if (_dispatcher != null)
-        {
-            _uptimeTimer = new DispatcherTimer(DispatcherPriority.Background, _dispatcher) { Interval = TimeSpan.FromSeconds(1.0) };
-            _uptimeTimer.Tick += OnUptimeTick;
-        }
-        _ = InitializeAsync();
-    }
-
-    private void RunOnDispatcher(Action action)
-    {
-        if (_disposed)
-            return;
-        Dispatcher? dispatcher = _dispatcher;
-        if (dispatcher == null || dispatcher.CheckAccess())
-        {
-            action();
-            return;
-        }
-        if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
-            return;
+        const string LOG_IDENT = "ServerInformationViewModel::WarmAsync";
         try
         {
-            dispatcher.BeginInvoke(
-                new Action(
-                    delegate
-                    {
-                        if (!_disposed)
-                            action();
-                    }
-                )
-            );
-        }
-        catch (InvalidOperationException) { }
-    }
-
-    private async Task InitializeAsync()
-    {
-        await RefreshAllAsync();
-        _ = RefreshLoopAsync(_cts.SafeToken());
-    }
-
-    private async Task RefreshLoopAsync(CancellationToken token)
-    {
-        _ = 2;
-        try
-        {
-            while (!token.IsCancellationRequested && !_activityWatcher.IsDisposed)
+            await Task.Delay(WarmDelay, token).ConfigureAwait(false);
+            List<Task> loads = [activity.GetServerPlayerSnapshotAsync()];
+            if (App.Settings.Prop.ShowServerDetails)
+                loads.Add(data.QueryServerLocationWithRetry(token));
+            if (data.UserId > 0)
             {
-                await Task.Delay(5000, token);
-                if (!_active)
-                {
-                    _refreshPending = true;
-                    continue;
-                }
-                await RefreshPlayerCountAsync();
-                await RefreshFriendsInServerAsync();
-                await RefreshServerUptimeAsync();
+                loads.Add(UserDetails.Fetch(data.UserId, token));
+                loads.Add(WarmFriendsAsync(data, token));
             }
+            await Task.WhenAll(loads).ConfigureAwait(false);
         }
-        catch (OperationCanceledException) { }
-        catch { }
-    }
-
-    private async Task RefreshAllAsync()
-    {
-        _lastFriendsFetch = DateTime.MinValue;
-        Friends = [];
-        FriendsHeader = "Friends in this server";
-        FriendsStatus = "Checking your friends";
-        FriendsVisibility = Visibility.Visible;
-        PlayerCount = Strings.Common_Loading;
-        PlayerCountHint = string.Empty;
-        OnPropertyChanged(nameof(InstanceId));
-        OnPropertyChanged(nameof(ServerType));
-        OnPropertyChanged(nameof(ServerLocationVisibility));
-        if (ServerLocationVisibility == Visibility.Visible)
-        {
-            _ = QueryServerLocationAsync();
-        }
-        else
-        {
-            ServerLocation = Strings.Common_NotAvailable;
-        }
-        ResetUptime();
-        await Task.WhenAll(
-            FetchUsernameAsync(),
-            FetchGameInfoAsync(),
-            RefreshPlayerCountAsync(),
-            RefreshFriendsInServerAsync(),
-            RefreshServerUptimeAsync()
-        );
-    }
-
-    private void ResetForNoGame()
-    {
-        _lastFriendsFetch = DateTime.MinValue;
-        Friends = [];
-        FriendsStatus = string.Empty;
-        FriendsVisibility = Visibility.Collapsed;
-        PlayerCountHint = string.Empty;
-        GameName = Strings.Common_NotAvailable;
-        GameIcon = null;
-        Username = Strings.Common_NotAvailable;
-        PlayerCount = Strings.Common_NotAvailable;
-        ServerLocation = Strings.Common_NotAvailable;
-        ResetUptime();
-        OnPropertyChanged(nameof(InstanceId));
-        OnPropertyChanged(nameof(ServerType));
-    }
-
-    private void ResetUptime()
-    {
-        _uptimeTimer?.Stop();
-        _serverStartedUtc = null;
-        _uptimeJobId = null;
-        _nextUptimeFetch = DateTime.MinValue;
-        Uptime = string.Empty;
-        OnPropertyChanged(nameof(UptimeVisibility));
-    }
-
-    private async Task RefreshServerUptimeAsync()
-    {
-        ActivityData? data = _activityWatcher.Data;
-        if (data == null || data.PlaceId <= 0 || string.IsNullOrEmpty(data.JobId) || !_activityWatcher.InGame)
-            return;
-        string jobId = data.JobId;
-        if (_serverStartedUtc.HasValue && string.Equals(_uptimeJobId, jobId, StringComparison.Ordinal))
-            return;
-        if (data.ServerStartedUtc is DateTimeOffset fromServerLog)
-        {
-            ApplyServerStart(jobId, fromServerLog);
-            return;
-        }
-        if (DateTime.UtcNow < _nextUptimeFetch || Interlocked.Exchange(ref _uptimeFetchActive, 1) != 0)
-            return;
-        _nextUptimeFetch = DateTime.UtcNow.AddMinutes(2.0);
-        try
-        {
-            ServerStartLookup lookup = await VoidstrapMatchmaker.GetServerStartAsync(data.PlaceId, jobId, _cts.SafeToken());
-            if (_disposed || !string.Equals(_activityWatcher.Data?.JobId, jobId, StringComparison.Ordinal))
-            {
-                _nextUptimeFetch = DateTime.MinValue;
-                return;
-            }
-            if (lookup.Status != ServerStartStatus.Found || _serverStartedUtc.HasValue)
-                return;
-            ApplyServerStart(jobId, lookup.StartedUtc);
-        }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            App.Logger.WriteWarning("ServerInformationViewModel", "Server uptime could not be refreshed: " + ex.Message);
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _uptimeFetchActive, 0);
+            App.Logger.WriteWarning(LOG_IDENT, "The server information could not be loaded ahead of time: " + ex.Message);
         }
     }
 
-    private void ApplyServerStart(string jobId, DateTimeOffset started)
+    private static async Task WarmFriendsAsync(ActivityData data, CancellationToken token)
     {
-        _serverStartedUtc = started;
-        _uptimeJobId = jobId;
-        UpdateUptimeText();
-        OnPropertyChanged(nameof(UptimeVisibility));
-        if (_active)
-            _uptimeTimer?.Start();
+        FriendsInServerResult result = await RobloxPresence.GetFriendsInServerAsync(data.UserId, data.JobId, token).ConfigureAwait(false);
+        await DynamicRenderSystem
+            .PrefetchAllAsync(
+                result.Friends.Take(MaxVisibleFriends).Select(static friend => friend.HeadshotUrl).Where(static url => url.Length > 0),
+                FriendPictureSize,
+                FriendPictureSize,
+                1
+            )
+            .ConfigureAwait(false);
     }
 
     public void SetActive(bool active)
@@ -454,188 +234,181 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
         _active = active;
         if (!active)
         {
-            _uptimeTimer?.Stop();
+            _timer.Stop();
             return;
         }
-        if (_serverStartedUtc != null)
-        {
-            UpdateUptimeText();
-            _uptimeTimer?.Start();
-        }
-        if (_refreshPending)
-        {
-            _refreshPending = false;
-            _ = RefreshWhileActiveAsync();
-        }
+        if (ReferenceEquals(_data, _activity.Data))
+            ShowKnown();
+        else
+            BeginSession();
+        Refresh();
+        _timer.Start();
     }
 
-    private async Task RefreshWhileActiveAsync()
-    {
-        try
-        {
-            await RefreshPlayerCountAsync();
-            await RefreshFriendsInServerAsync();
-            await RefreshServerUptimeAsync();
-        }
-        catch { }
-    }
+    private void OnSessionChanged(object? sender, EventArgs e) => _dispatcher.BeginInvoke(RestartSession);
 
-    private void OnUptimeTick(object? sender, EventArgs e)
+    private void RestartSession()
     {
-        UpdateUptimeText();
-    }
-
-    private void UpdateUptimeText()
-    {
-        if (_serverStartedUtc is not DateTimeOffset started)
+        if (_disposed)
             return;
-        Uptime = FormatUptime(DateTimeOffset.UtcNow - started);
+        BeginSession();
+        if (_active)
+            Refresh();
     }
 
-    internal static string FormatUptime(TimeSpan elapsed)
+    private void OnTick(object? sender, EventArgs e)
     {
-        if (elapsed < TimeSpan.Zero)
-            elapsed = TimeSpan.Zero;
-        if (elapsed.TotalDays >= 1.0)
-            return $"{(int)elapsed.TotalDays}d {elapsed.Hours}h {elapsed.Minutes:00}m {elapsed.Seconds:00}s";
-        if (elapsed.TotalHours >= 1.0)
-            return $"{elapsed.Hours}h {elapsed.Minutes:00}m {elapsed.Seconds:00}s";
-        return $"{elapsed.Minutes}m {elapsed.Seconds:00}s";
+        ShowUptime();
+        Refresh();
     }
 
-    private async Task FetchUsernameAsync()
+    private void BeginSession()
     {
-        try
-        {
-            long num = _activityWatcher.Data?.UserId ?? 0;
-            if (num <= 0)
-            {
-                Username = UsernameFromLogs() ?? Strings.Common_NotAvailable;
-                return;
-            }
-            using JsonDocument jsonDocument = JsonDocument.Parse(
-                await Voidstrap.Utility.Http.GetString($"https://users.roblox.com/v1/users/{num}")
-            );
-            JsonElement rootElement = jsonDocument.RootElement;
-            JsonElement value;
-            string? text = (rootElement.TryGetProperty("name", out value) ? value.GetString() : null);
-            JsonElement value2;
-            string? text2 = (rootElement.TryGetProperty("displayName", out value2) ? value2.GetString() : null);
-            string text3 = (
-                (
-                    string.IsNullOrWhiteSpace(text)
-                    || string.IsNullOrWhiteSpace(text2)
-                    || string.Equals(text, text2, StringComparison.Ordinal)
-                )
-                    ? (text ?? text2 ?? string.Empty)
-                    : (text2 + " (@" + text + ")")
-            );
-            Username = (string.IsNullOrWhiteSpace(text3) ? (UsernameFromLogs() ?? Strings.Common_NotAvailable) : text3);
-        }
-        catch
-        {
-            Username = UsernameFromLogs() ?? Strings.Common_NotAvailable;
-        }
+        _session.Cancel();
+        _session.Dispose();
+        _session = new CancellationTokenSource();
+        _data = _activity.Data;
+        _rows =
+        [
+            new(nameof(LoadGameAsync), LoadGameAsync),
+            new(nameof(LoadAccountAsync), LoadAccountAsync),
+            new(nameof(LoadPlayersAsync), LoadPlayersAsync),
+            new(nameof(LoadLocationAsync), LoadLocationAsync),
+            new(nameof(LoadUptimeAsync), LoadUptimeAsync),
+            new(nameof(LoadFriendsAsync), LoadFriendsAsync),
+        ];
+        bool inServer = InServer;
+        string waiting = inServer ? Strings.Common_Loading : Strings.Common_NotAvailable;
+        InstanceId = inServer ? _data.JobId : waiting;
+        ServerType = inServer ? _data.ServerType.ToTranslatedString() : waiting;
+        GameName = waiting;
+        GameIcon = null;
+        Username = waiting;
+        PlayerCount = waiting;
+        PlayerCountHint = string.Empty;
+        ServerLocation = waiting;
+        _friendsKnown = false;
+        SetFriends([]);
+        FriendsHeader = Strings.Ui_Session_FriendsInThisServer;
+        FriendsStatus = Strings.Ui_Session_LookingForFriends;
+        FriendsVisibility = VisibleWhen(inServer);
+        CopyInstanceIdCommand.NotifyCanExecuteChanged();
+        ShowKnown();
     }
 
-    private string? UsernameFromLogs()
+    private void ShowKnown()
     {
-        try
-        {
-            ActivityData? data = _activityWatcher.Data;
-            Dictionary<int, ActivityData.UserLog>.ValueCollection? valueCollection = data?.PlayerLogs?.Values;
-            if (valueCollection == null)
-            {
-                return null;
-            }
-            string targetId = data!.UserId.ToString();
-            return (from u in valueCollection where u != null && (u.UserId?.Trim() ?? "") == targetId orderby u.Time descending select u)
-                .FirstOrDefault()
-                ?.Username;
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
-    private async Task FetchGameInfoAsync()
-    {
-        try
-        {
-            ActivityData? data = _activityWatcher.Data;
-            if (data == null || data.PlaceId == 0L)
-            {
-                GameName = Strings.Common_NotAvailable;
-                return;
-            }
-            UniverseDetails? details = data.UniverseDetails;
-            if (details == null && data.UniverseId > 0)
-            {
-                try
-                {
-                    await UniverseDetails.FetchSingle(data.UniverseId);
-                    details = (data.UniverseDetails = UniverseDetails.LoadFromCache(data.UniverseId));
-                }
-                catch { }
-            }
-            GameName = details?.Data?.Name ?? $"Place {data.PlaceId}";
-            await SetGameIcon(details?.Thumbnail?.ImageUrl);
-        }
-        catch
-        {
-            GameName = Strings.Common_NotAvailable;
-        }
-    }
-
-    private async Task SetGameIcon(string? url)
-    {
-        if (string.IsNullOrWhiteSpace(url))
-        {
+        OnPropertyChanged(nameof(ServerLocationVisibility));
+        ShowUptime();
+        if (!InServer)
             return;
-        }
-        try
-        {
-            BitmapSource? icon = await Voidstrap.Utility.AppImage.LoadAsync(url, 512, _cts.Token);
-            if (icon != null && !_disposed)
-            {
-                GameIcon = icon;
-            }
-        }
-        catch { }
+        ShowGame();
+        if (UserDetails.LoadFromCache(_data.UserId) is { } account)
+            ShowAccount(account);
+        if (_activity.GetKnownServerPlayers() is { } players)
+            ShowPlayers(players);
+        if (_data.GetKnownServerLocation() is { Length: > 0 } location)
+            ServerLocation = location;
+        if (RobloxPresence.GetKnownFriendsInServer(_data.UserId, _data.JobId) is { } friends)
+            ShowFriends(friends);
     }
 
-    private async Task RefreshPlayerCountAsync()
+    private void Refresh()
+    {
+        if (!InServer)
+            return;
+        ActivityData data = _data;
+        CancellationToken token = _session.Token;
+        foreach (Row row in _rows)
+            _ = PortableOverlay.RunAsync(Application.Current, () => row.RefreshAsync(data, token));
+    }
+
+    private async Task<TimeSpan> LoadGameAsync(ActivityData data, CancellationToken token)
     {
         try
         {
-            ServerPlayerSnapshot snapshot = await _activityWatcher.GetServerPlayerSnapshotAsync();
-            if (_disposed)
-                return;
-            if (snapshot.State == ServerPlayerCountState.NotInGame)
-            {
-                PlayerCount = Strings.Common_NotAvailable;
-                PlayerCountHint = string.Empty;
-                return;
-            }
-            string count =
-                snapshot.Playing > 0
-                    ? (snapshot.MaxPlayers > 0 ? $"{snapshot.Playing}/{snapshot.MaxPlayers}" : snapshot.Playing.ToString())
-                    : (
-                        snapshot.MaxPlayers > 0
-                            ? string.Format(Strings.ServerInfo_PlayerCount_MaxOnly, snapshot.MaxPlayers)
-                            : Strings.ServerInfo_PlayerCount_Unknown
-                    );
-            PlayerCount =
-                snapshot.GameTotal > 0 ? count + "  •  " + string.Format(Strings.ServerInfo_PlayerCount_InGame, snapshot.GameTotal) : count;
-            PlayerCountHint = BuildPlayerCountHint(snapshot);
+            await UniverseDetails.FetchForEntriesAsync([data], token);
         }
-        catch (Exception ex)
+        finally
         {
-            App.Logger.WriteWarning("ServerInformationViewModel::RefreshPlayerCount", "The player count could not be shown: " + ex.Message);
-            PlayerCount = Strings.ServerInfo_PlayerCount_Unknown;
-            PlayerCountHint = string.Empty;
+            if (!token.IsCancellationRequested)
+            {
+                ShowGame();
+                if (data.UniverseDetails?.Data == null)
+                    GameName = string.Format(Strings.ContextMenu_ServerBrowser_Place, data.PlaceId);
+            }
         }
+        token.ThrowIfCancellationRequested();
+        if (GameIcon == null && data.UniverseDetails?.Thumbnail?.ImageUrl is { Length: > 0 } url)
+        {
+            ImageSource? icon = await AppImage.LoadAsync(url, IconDecodeWidth, token);
+            token.ThrowIfCancellationRequested();
+            GameIcon = icon;
+        }
+        return GameIcon == null ? RetryInterval : Finished;
+    }
+
+    private void ShowGame()
+    {
+        if (_data.UniverseDetails is not { Data: { } game } details)
+            return;
+        GameName = game.Name;
+        if (GameIcon == null && details.Thumbnail?.ImageUrl is { Length: > 0 } url)
+            GameIcon = AppImage.LoadCachedBitmap(url, IconDecodeWidth);
+    }
+
+    private async Task<TimeSpan> LoadAccountAsync(ActivityData data, CancellationToken token)
+    {
+        if (data.UserId <= 0)
+        {
+            Username = Strings.Common_NotAvailable;
+            return PollInterval;
+        }
+        try
+        {
+            UserDetails account = await UserDetails.Fetch(data.UserId, token);
+            token.ThrowIfCancellationRequested();
+            ShowAccount(account);
+            return Finished;
+        }
+        catch (Exception) when (!token.IsCancellationRequested)
+        {
+            string id = data.UserId.ToString(CultureInfo.InvariantCulture);
+            Username =
+                _activity.GetPlayerLogSnapshot().LastOrDefault(player => player.UserId.Trim() == id)?.Username ?? Strings.Common_NotAvailable;
+            return RetryInterval;
+        }
+    }
+
+    private void ShowAccount(UserDetails account)
+    {
+        string name = account.Data.Name;
+        string displayName = account.Data.DisplayName;
+        Username =
+            string.IsNullOrWhiteSpace(displayName) || string.Equals(name, displayName, StringComparison.Ordinal)
+                ? name
+                : $"{displayName} (@{name})";
+    }
+
+    private async Task<TimeSpan> LoadPlayersAsync(ActivityData data, CancellationToken token)
+    {
+        ServerPlayerSnapshot snapshot = await _activity.GetServerPlayerSnapshotAsync();
+        token.ThrowIfCancellationRequested();
+        ShowPlayers(snapshot);
+        return PollInterval;
+    }
+
+    private void ShowPlayers(ServerPlayerSnapshot snapshot)
+    {
+        if (snapshot.State == ServerPlayerCountState.NotInGame)
+            return;
+        string count =
+            snapshot.Playing > 0 ? (snapshot.MaxPlayers > 0 ? $"{snapshot.Playing}/{snapshot.MaxPlayers}" : snapshot.Playing.ToString(Locale.CurrentCulture))
+            : snapshot.MaxPlayers > 0 ? string.Format(Strings.ServerInfo_PlayerCount_MaxOnly, snapshot.MaxPlayers)
+            : Strings.ServerInfo_PlayerCount_Unknown;
+        PlayerCount =
+            snapshot.GameTotal > 0 ? count + "  •  " + string.Format(Strings.ServerInfo_PlayerCount_InGame, snapshot.GameTotal) : count;
+        PlayerCountHint = BuildPlayerCountHint(snapshot);
     }
 
     private static string BuildPlayerCountHint(ServerPlayerSnapshot snapshot)
@@ -676,152 +449,99 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
         return rest == 0 || minutes >= 10 ? minutes + "m" : minutes + "m " + rest + "s";
     }
 
-    private async Task RefreshFriendsInServerAsync()
+    private async Task<TimeSpan> LoadLocationAsync(ActivityData data, CancellationToken token)
     {
-        if ((DateTime.UtcNow - _lastFriendsFetch).TotalSeconds < 25.0 || Interlocked.Exchange(ref _friendsRefreshActive, 1) != 0)
-        {
-            return;
-        }
-        _lastFriendsFetch = DateTime.UtcNow;
-        try
-        {
-            ActivityData? data = _activityWatcher.Data;
-            if (data == null || string.IsNullOrEmpty(data.JobId) || !_activityWatcher.InGame)
-            {
-                Friends = [];
-                FriendsStatus = string.Empty;
-                FriendsVisibility = Visibility.Collapsed;
-                return;
-            }
-            FriendsVisibility = Visibility.Visible;
-            if (data.UserId <= 0)
-            {
-                Friends = [];
-                FriendsHeader = "Friends in this server";
-                FriendsStatus = "Waiting for Roblox to report your account";
-                _lastFriendsFetch = DateTime.UtcNow - TimeSpan.FromSeconds(20.0);
-                return;
-            }
-            string jobId = data.JobId;
-            FriendsInServerResult result = await RobloxPresence.GetFriendsInServerAsync(data.UserId, jobId, _cts.SafeToken());
-            if (_disposed || !string.Equals(_activityWatcher.Data?.JobId, jobId, StringComparison.Ordinal))
-            {
-                _lastFriendsFetch = DateTime.MinValue;
-                return;
-            }
-            switch (result.Status)
-            {
-                case FriendsInServerStatus.NotSignedIn:
-                    Friends = [];
-                    FriendsHeader = "Friends in this server";
-                    FriendsStatus = "Sign in to your Roblox account in Voidstrap to see which friends are here.";
-                    break;
-                case FriendsInServerStatus.SignInExpired:
-                    Friends = [];
-                    FriendsHeader = "Friends in this server";
-                    FriendsStatus = "Your saved Roblox sign in has expired. Sign in again in Voidstrap to see which friends are here.";
-                    break;
-                case FriendsInServerStatus.NoFriends:
-                    Friends = [];
-                    FriendsHeader = "Friends in this server";
-                    FriendsStatus = "Your Roblox account has no friends to look for yet.";
-                    break;
-                case FriendsInServerStatus.Unavailable:
-                    if (_friends.Count == 0)
-                    {
-                        FriendsHeader = "Friends in this server";
-                        FriendsStatus = "Roblox did not answer, checking again shortly.";
-                    }
-                    _lastFriendsFetch = DateTime.UtcNow - TimeSpan.FromSeconds(10.0);
-                    break;
-                default:
-                    Friends = result.Friends;
-                    FriendsHeader =
-                        result.Friends.Count > 0 ? $"Friends in this server ({result.Friends.Count})" : "Friends in this server";
-                    FriendsStatus =
-                        result.Friends.Count > 0 ? string.Empty : $"None of your {result.FriendCount:N0} friends are in this server.";
-                    break;
-            }
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            App.Logger.WriteWarning("ServerInformationViewModel", "Friends in this server could not be refreshed: " + ex.Message);
-            if (_friends.Count == 0)
-            {
-                FriendsStatus = "Roblox did not answer, checking again shortly.";
-            }
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _friendsRefreshActive, 0);
-        }
+        if (!App.Settings.Prop.ShowServerDetails)
+            return PollInterval;
+        string? location = await Task.Run(() => data.QueryServerLocationWithRetry(token), token);
+        token.ThrowIfCancellationRequested();
+        bool found = !string.IsNullOrWhiteSpace(location);
+        ServerLocation = found ? location! : Strings.ContextMenu_ServerBrowser_UnknownLocation;
+        return found ? Finished : LocationRetryInterval;
     }
 
-    private async Task QueryServerLocationAsync(CancellationToken cancellationToken = default(CancellationToken))
+    private async Task<TimeSpan> LoadUptimeAsync(ActivityData data, CancellationToken token)
     {
-        ServerLocation = Strings.Common_Loading;
-        try
+        if (data.ServerStartedUtc == null)
         {
-            if (_activityWatcher.Data == null)
-            {
-                ServerLocation = Strings.Common_NotAvailable;
-                return;
-            }
-            string? text = await _activityWatcher.Data.QueryServerLocation(cancellationToken);
-            ServerLocation = ((!string.IsNullOrWhiteSpace(text)) ? text : "Location not available");
+            ServerStartLookup lookup = await Task.Run(() => VoidstrapMatchmaker.GetServerStartAsync(data.PlaceId, data.JobId, token), token);
+            token.ThrowIfCancellationRequested();
+            if (lookup.Status == ServerStartStatus.Found)
+                data.ServerStartedUtc ??= lookup.StartedUtc;
+            ShowUptime();
         }
-        catch (Exception ex)
-        {
-            ServerLocation = "Error fetching location: " + ex.Message;
-        }
+        return data.ServerStartedUtc.HasValue ? Finished : UptimeRetryInterval;
     }
+
+    private void ShowUptime()
+    {
+        DateTimeOffset? started = InServer ? _data.ServerStartedUtc ?? VoidstrapMatchmaker.KnownServerStart(_data.JobId) : null;
+        Uptime = started.HasValue ? FormatUptime(DateTimeOffset.UtcNow - started.Value) : string.Empty;
+    }
+
+    internal static string FormatUptime(TimeSpan elapsed)
+    {
+        if (elapsed < TimeSpan.Zero)
+            elapsed = TimeSpan.Zero;
+        if (elapsed.TotalDays >= 1.0)
+            return $"{(int)elapsed.TotalDays}d {elapsed.Hours}h {elapsed.Minutes:00}m {elapsed.Seconds:00}s";
+        if (elapsed.TotalHours >= 1.0)
+            return $"{elapsed.Hours}h {elapsed.Minutes:00}m {elapsed.Seconds:00}s";
+        return $"{elapsed.Minutes}m {elapsed.Seconds:00}s";
+    }
+
+    private async Task<TimeSpan> LoadFriendsAsync(ActivityData data, CancellationToken token)
+    {
+        if (data.UserId <= 0)
+            return PollInterval;
+        FriendsInServerResult result = await Task.Run(() => RobloxPresence.GetFriendsInServerAsync(data.UserId, data.JobId, token), token);
+        token.ThrowIfCancellationRequested();
+        ShowFriends(result);
+        return result.Status == FriendsInServerStatus.Unavailable ? FriendsRetryInterval : FriendsInterval;
+    }
+
+    private void ShowFriends(FriendsInServerResult result)
+    {
+        bool answered = result.Status != FriendsInServerStatus.Unavailable;
+        if (!answered && _friendsKnown)
+            return;
+        _friendsKnown = answered;
+        SetFriends(result.Friends);
+        FriendsHeader = result.HeaderText;
+        FriendsStatus = result.StatusText;
+    }
+
+    private void SetFriends(IReadOnlyList<ServerFriend> friends)
+    {
+        if (_friends.SequenceEqual(friends))
+            return;
+        _friends = friends;
+        OnPropertyChanged(nameof(VisibleFriends));
+        OnPropertyChanged(nameof(FriendsListVisibility));
+        OnPropertyChanged(nameof(MoreFriendsText));
+        OnPropertyChanged(nameof(MoreFriendsToolTip));
+        OnPropertyChanged(nameof(MoreFriendsVisibility));
+    }
+
+    private static Visibility VisibleWhen(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
 
     private void CopyInstanceId()
     {
-        try
-        {
-            Voidstrap.Utility.ClipboardService.SetDataObject(InstanceId);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(
-                "Error copying instance ID: " + ex.Message,
-                "Clipboard Error",
-                MessageBoxButton.OK,
-                MessageBoxImage.Exclamation
-            );
-        }
+        if (!ClipboardService.SetText(InstanceId))
+            Frontend.ShowMessageBox(Strings.Ui_Mcp_CopyFailed, MessageBoxImage.Warning);
     }
 
     public void Dispose()
     {
         if (_disposed)
-        {
             return;
-        }
         _disposed = true;
-        if (_uptimeTimer != null)
-        {
-            _uptimeTimer.Stop();
-            _uptimeTimer.Tick -= OnUptimeTick;
-        }
-        try
-        {
-            _cts.Cancel();
-        }
-        catch { }
-        try
-        {
-            _activityWatcher.OnGameJoin -= _onGameJoin;
-            _activityWatcher.OnGameLeave -= _onGameLeave;
-        }
-        catch { }
-        try
-        {
-            _cts.Dispose();
-        }
-        catch { }
+        _timer.Stop();
+        _timer.Tick -= OnTick;
+        _activity.OnGameJoin -= OnSessionChanged;
+        _activity.OnGameLeave -= OnSessionChanged;
+        _session.Cancel();
+        _session.Dispose();
         GC.SuppressFinalize(this);
     }
 }

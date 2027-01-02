@@ -28,6 +28,7 @@ using Voidstrap.UI.Chat;
 using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.Elements.Crosshair;
 using Voidstrap.UI.Elements.Overlay;
+using Voidstrap.UI.ViewModels.ContextMenu;
 using Voidstrap.UI.ViewModels.Settings;
 using Windows.Win32;
 using Windows.Win32.Foundation;
@@ -903,7 +904,8 @@ public partial class MenuContainer : WpfUiWindow
                     searchDock.ShowTool(action, Strings.ContextMenu_GameBrowser_Search, () => new SessionSearchPanel(searchDock, searchActivityWatcher));
                 break;
             case "details":
-                _sessionDock?.ShowTool("server", Strings.ContextMenu_ServerInformation_Title, () => new ServerInformation(_watcher));
+                if (_activityWatcher is { } detailsActivityWatcher)
+                    _sessionDock?.ShowTool("server", Strings.ContextMenu_ServerInformation_Title, () => new ServerInformation(detailsActivityWatcher));
                 break;
             case "history":
                 if (_activityWatcher != null)
@@ -1200,7 +1202,8 @@ public partial class MenuContainer : WpfUiWindow
 
     public void ShowServerInformationWindow()
     {
-        ShowChildWindow(ref _serverInformationWindow, () => new ServerInformation(_watcher));
+        if (_activityWatcher is { } activity)
+            ShowChildWindow(ref _serverInformationWindow, () => new ServerInformation(activity));
     }
 
     private void ShowChildWindow<T>(ref T? window, Func<T> factory, bool modal = true)
@@ -1225,9 +1228,16 @@ public partial class MenuContainer : WpfUiWindow
         catch (Exception ex)
         {
             App.Logger.WriteException("MenuContainer::ShowChildWindow", ex);
-            if (window != null)
-                window.Closed -= ChildWindow_Closed;
+            T? failed = window;
             window = null;
+            if (failed == null)
+                return;
+            failed.Closed -= ChildWindow_Closed;
+            try
+            {
+                failed.Close();
+            }
+            catch (InvalidOperationException) { }
         }
     }
 
@@ -1870,7 +1880,7 @@ public partial class MenuContainer : WpfUiWindow
     }
 
     private static string FormatJoinUptime(DateTimeOffset started) =>
-        Voidstrap.UI.ViewModels.ContextMenu.ServerInformationViewModel.FormatUptime(DateTimeOffset.UtcNow - started);
+        ServerInformationViewModel.FormatUptime(DateTimeOffset.UtcNow - started);
 
     private Task UpdateSessionMenuAsync(ActivityData data, CancellationToken token)
     {
@@ -1945,6 +1955,7 @@ public partial class MenuContainer : WpfUiWindow
         catch (InvalidOperationException) { }
         _ = UpdateCurrentGameIconAsync(data, presentationTask, token);
         _ = RunJoinNotificationAsync(data, presentationTask, token);
+        _ = ServerInformationViewModel.WarmAsync(_activityWatcher, data, token);
         StartSessionNotifier();
         StartScreenshotWatcher();
         ClipperService.EnterGame(data);
