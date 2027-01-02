@@ -28,7 +28,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<CrateSource Include="$(MSBuildThisFileFullPath);$(CrateDirectory)Cargo.toml;$(CrateDirectory)Cargo.lock;$(CrateDirectory)src/**/*" />
+		<CrateSource Include="$(MSBuildThisFileFullPath);$(CrateDirectory)Cargo.toml;$(CrateDirectory)Cargo.lock;$(CrateDirectory)*.rs;$(CrateDirectory)src/**/*" />
 		<CrateSource Include="$(MSBuildThisFileDirectory).cargo/config.toml;$(CrateMacSdk)" Condition="'$(CrateShell)' == ''" />
 		<CrateSource Include="$(MSBuildThisFileDirectory)../$(CrateScript)" Condition="'$(CrateShell)' != ''" />
 	</ItemGroup>

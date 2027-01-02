@@ -1,0 +1,17 @@
+corner corner vs_4_0 common
+survey survey vs_4_0 common+edges+first+blur SMOOTH=0 TWICE=0
+plain first ps_4_0 common+edges+first SMOOTH=0 TWICE=0
+spatial first ps_4_0 common+edges+first SMOOTH=1 TWICE=0
+temporal first ps_4_0 common+edges+first SMOOTH=2 TWICE=0
+temporal_twice first ps_4_0 common+edges+first SMOOTH=2 TWICE=1
+temporal_hold smooth_hold ps_4_0 common+edges+first+blur SMOOTH=2 TWICE=0
+measure measure ps_4_0 common+motion
+soften soften ps_4_0 common+motion
+scan scan ps_4_0 common+motion
+follow follow ps_4_0 common+motion
+agree agree ps_4_0 common+motion
+spread spread ps_4_0 common+edges+first+blur SMOOTH=0 TWICE=0
+hold hold ps_4_0 common+edges+first+blur SMOOTH=0 TWICE=0
+drag drag ps_4_0 common+edges+first+blur SMOOTH=0 TWICE=0
+show show ps_4_0 common+edges+first+blur SMOOTH=0 TWICE=0
+show_spatial show ps_4_0 common+edges+first+blur SMOOTH=1 TWICE=0

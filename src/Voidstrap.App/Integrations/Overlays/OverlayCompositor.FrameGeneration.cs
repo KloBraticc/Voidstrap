@@ -380,12 +380,10 @@ namespace Voidstrap.Integrations.Overlays
         private bool AddHistory(CapturedFrame frame)
         {
             RenderImage next = _history[_historyCount] ??= CreateImage();
-            if (!CopyFrame(frame, (HasEffects ? _raw! : next).Texture))
+            _captureSrcMs = next.CapturedMs = frame.CapturedMs;
+            if (!(_effects != null ? DrawFrame(frame, next.Target) : CopyFrame(frame, next.Texture)))
                 return false;
             _load.FrameCaptured(QpcMs, _timeline.IntervalMs, _timeline.DelayMs);
-            _captureSrcMs = next.CapturedMs = frame.CapturedMs;
-            if (HasEffects)
-                ApplyEffects(_raw!.Read, next.Target);
             if (next == _lastReal)
                 _lastReal = null;
             _historyCount++;

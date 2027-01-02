@@ -1,6 +1,4 @@
-using Voidstrap.Integrations.AntiAliasing;
 using Voidstrap.Integrations.FrameWarp;
-using Voidstrap.Integrations.MotionBlur;
 using Voidstrap.Integrations.Overlays;
 
 namespace Voidstrap.Integrations.FrameGeneration
@@ -39,10 +37,8 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public static void Prepare()
         {
-            if (Voidstrap.Utility.Platform.IsWindows && (FrameGenSettings.Enabled || MotionBlurSettings.StrengthIndex > 0))
+            if (Voidstrap.Utility.Platform.IsWindows && FrameGenSettings.Enabled)
                 MotionPreparation.Start();
-            if (Voidstrap.Utility.Platform.IsWindows && AntiAliasingSettings.MethodIndex > 0)
-                AntiAliasingPreparation.Start(AntiAliasingSettings.MethodIndex);
             if (FrameWarpSettings.Enabled)
                 WarpPreparation.Start();
         }

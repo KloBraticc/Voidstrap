@@ -40,7 +40,7 @@ jobs:
           CARGO_TARGET_DIR: ${{ runner.temp }}/rust
         run: |
           rustup target add x86_64-pc-windows-msvc x86_64-apple-darwin aarch64-apple-darwin
-          for crate in voidcache voidclip voidimage voidlog voidmouse voidpkg voidrpc voidstate; do
+          for crate in voidcache voidclip voidfx voidimage voidlog voidmouse voidpkg voidrpc voidstate; do
             for target in x86_64-pc-windows-msvc x86_64-unknown-linux-gnu x86_64-apple-darwin aarch64-apple-darwin; do
               echo "Checking $crate for $target"
               cargo check --quiet --locked --manifest-path "native/$crate/Cargo.toml" --target "$target"

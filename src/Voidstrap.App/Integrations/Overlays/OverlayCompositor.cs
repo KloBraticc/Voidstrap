@@ -36,6 +36,7 @@ namespace Voidstrap.Integrations.Overlays
         private const double CaptureRetryMs = 2000;
         private const double WindowRetryMs = 250;
         private const int SteadyFrames = 10;
+        private const long EffectsRetryMs = 10000;
 
         private Interop.WndProcDelegate? _wndProc;
         private IntPtr _hwnd;
@@ -94,17 +95,12 @@ namespace Voidstrap.Integrations.Overlays
         private volatile bool _homepageRepaintDue = true;
         private double _homepageIdleNextMs;
 
-        private readonly RenderImage?[] _stages = new RenderImage?[2];
         private RenderImage? _raw;
         private bool _rawValid;
         private Vector4 _dims;
 
-        private readonly AntiAliasingOverlay _aa = new AntiAliasingOverlay();
-        private readonly MotionBlurOverlay _motionBlur = new MotionBlurOverlay();
-        private bool _aaAttached;
-        private bool _mbAttached;
-        private long _aaAttachRetryAt;
-        private long _mbAttachRetryAt;
+        private GameEffects? _effects;
+        private long _effectsRetryAt;
 
         private int _width;
         private int _height;
@@ -658,19 +654,17 @@ namespace Voidstrap.Integrations.Overlays
 
         private RenderImage CreateImage() => new(_device!, _width, _height);
 
-        private RenderImage Stage(int index) => _stages[index] ??= CreateImage();
+        private RenderImage Raw => _raw ??= CreateImage();
 
         private void CreateSizedResources()
         {
             RenderImage? previous = _raw;
             _raw = null;
-            ReleaseSizedResources();
-            _raw = CreateImage();
             if (previous != null && _rawValid)
             {
-                _context!.ClearRenderTargetView(_raw.Target, new Color4(18f / 255f, 18f / 255f, 21f / 255f, 1f));
+                _context!.ClearRenderTargetView(Raw.Target, new Color4(18f / 255f, 18f / 255f, 21f / 255f, 1f));
                 _context.CopySubresourceRegion(
-                    _raw.Texture,
+                    Raw.Texture,
                     0,
                     0,
                     0,
@@ -685,17 +679,6 @@ namespace Voidstrap.Integrations.Overlays
             _dims = new Vector4(_width, _height, 1f / _width, 1f / _height);
             _captureSrcMs = 0;
             ResizeFrameGen();
-        }
-
-        private void ReleaseSizedResources()
-        {
-            _raw?.Dispose();
-            _raw = null;
-            for (int i = 0; i < _stages.Length; i++)
-            {
-                _stages[i]?.Dispose();
-                _stages[i] = null;
-            }
         }
 
         private bool CreateDuplicationForRect(int left, int top)
@@ -1178,25 +1161,20 @@ namespace Voidstrap.Integrations.Overlays
             return source;
         }
 
-        private bool CaptureFrame(bool measureOnly)
+        private bool TakeWindowFrame(bool measureOnly, ID3D11RenderTargetView? drawn)
         {
-            if (_raw == null)
-                return false;
-
-            if (_wgc == null && TryRestoreWindowCapture())
-                return false;
-
-            if (_wgc != null)
+            CapturedFrame? newest = null;
+            try
             {
-                if (RecoverClosedCapture())
-                    return false;
-                bool fresh = false;
-                while (true)
+                while (_wgc!.TakeFrame() is CapturedFrame frame)
                 {
-                    using CapturedFrame? frame = _wgc!.TakeFrame();
-                    if (frame == null || !measureOnly && !(_wgc.Fits(frame, _width, _height, _margins) && CopyFrame(frame, _raw.Texture)))
+                    if (!measureOnly && !_wgc.Fits(frame, _width, _height, _margins))
+                    {
+                        frame.Dispose();
                         break;
-                    fresh = true;
+                    }
+                    newest?.Dispose();
+                    newest = frame;
                     _captured++;
                     if (measureOnly)
                         _presented++;
@@ -1205,10 +1183,41 @@ namespace Voidstrap.Integrations.Overlays
                     if (_timeline.Generating)
                         break;
                 }
-                if (fresh && !measureOnly)
-                    LogFirstCapture("window capture");
-                return fresh;
+                if (newest == null || measureOnly)
+                    return newest != null;
+                if (!(drawn != null ? DrawFrame(newest, drawn) : CopyFrame(newest, Raw.Texture)))
+                    return false;
+                LogFirstCapture("window capture");
+                return true;
             }
+            finally
+            {
+                newest?.Dispose();
+            }
+        }
+
+        private bool DrawFrame(CapturedFrame frame, ID3D11RenderTargetView target)
+        {
+            bool whole = frame.Width >= _margins.Left + _width && frame.Height >= _margins.Top + _height;
+            if (_warp != null || !whole)
+            {
+                if (!CopyFrame(frame, Raw.Texture))
+                    return false;
+                ApplyEffects(Raw.Texture, target);
+                return true;
+            }
+            using ID3D11Texture2D source = frame.Open();
+            ApplyEffects(source, target, _margins.Left, _margins.Top);
+            return true;
+        }
+
+        private bool CaptureFrame(bool measureOnly, ID3D11RenderTargetView? drawn)
+        {
+            if (_wgc == null && TryRestoreWindowCapture())
+                return false;
+
+            if (_wgc != null)
+                return !RecoverClosedCapture() && TakeWindowFrame(measureOnly, drawn);
 
             if (measureOnly)
             {
@@ -1254,7 +1263,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (desc.Format == Format.B8G8R8A8_UNorm)
                 {
                     var box = new Box(srcLeft, srcTop, 0, right, bottom, 1);
-                    _context!.CopySubresourceRegion(_raw.Texture, 0, 0, 0, 0, desktopTex, 0, box);
+                    _context!.CopySubresourceRegion(Raw.Texture, 0, 0, 0, 0, desktopTex, 0, box);
                 }
                 else
                 {
@@ -1278,7 +1287,7 @@ namespace Voidstrap.Integrations.Overlays
                         },
                         _cbuffer!
                     );
-                    DrawBlit(_psCropSrgb ??= CompilePs("PSCropSrgb"), _raw.Target, desktopSrv);
+                    DrawBlit(_psCropSrgb ??= CompilePs("PSCropSrgb"), Raw.Target, desktopSrv);
                 }
                 _captured++;
                 LogFirstCapture("desktop duplication");
@@ -1321,10 +1330,10 @@ namespace Voidstrap.Integrations.Overlays
                 return false;
             _homepageIdleNextMs = now + 1000.0 / Math.Max(30.0, _refreshHz);
             bool changed = Homepage.Update(_width, _height);
-            if (!_rawValid || _raw == null || _output == null || !changed && !_homepageRepaintDue)
+            if (!_rawValid || _output == null || !changed && !_homepageRepaintDue)
                 return false;
             _homepageRepaintDue = false;
-            Homepage.Render(_raw.Read, _output.Target, _width, _height);
+            Homepage.Render(Raw.Read, _output.Target, _width, _height);
             return Present();
         }
 
@@ -1334,83 +1343,79 @@ namespace Voidstrap.Integrations.Overlays
             _homepage = null;
         }
 
-        private void SyncStages(bool aaOn, bool mbOn)
+        private void SyncEffects(bool on)
         {
-            if (mbOn && !_mbAttached && Environment.TickCount64 >= _mbAttachRetryAt && MotionPreparation.Finished)
+            const string LOG_IDENT = "OverlayCompositor::SyncEffects";
+            int smoothing = on ? AntiAliasingSettings.MethodIndex : 0, blur = on ? MotionBlurSettings.Amount : 0;
+            if (smoothing == 0 && blur == 0)
             {
-                try
-                {
-                    _motionBlur.AttachExternal(_device!, _context!, _width, _height);
-                    _mbAttached = true;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::AttachMotionBlur", ex);
-                    _mbAttachRetryAt = Environment.TickCount64 + 10000;
-                }
+                CloseEffects();
+                return;
             }
-            else if (!mbOn && _mbAttached)
-            {
-                _motionBlur.DisposeExternal();
-                _mbAttached = false;
-            }
+            if (_effects == null && Environment.TickCount64 >= _effectsRetryAt)
+                OpenEffects();
+            if (_effects == null || _effects.Smoothing == smoothing && _effects.Blur == blur)
+                return;
+            _effects.Smoothing = smoothing;
+            _effects.Blur = blur;
+            App.Logger.WriteLine(LOG_IDENT, $"Anti aliasing is {AntiAliasingSettings.MethodNames[smoothing]}, motion blur is {(blur > 0 ? blur + " percent" : "Off")}");
+        }
 
-            if (aaOn && !_aaAttached && Environment.TickCount64 >= _aaAttachRetryAt && AntiAliasingPreparation.Finished(AntiAliasingSettings.MethodIndex))
+        private void OpenEffects()
+        {
+            const string LOG_IDENT = "OverlayCompositor::OpenEffects";
+            _effectsRetryAt = long.MaxValue;
+            if (RendersInSoftware())
             {
-                try
-                {
-                    _aa.AttachExternal(_device!, _context!, _width, _height);
-                    _aaAttached = true;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::AttachAA", ex);
-                    _aa.DisposeExternal();
-                    _aaAttachRetryAt = Environment.TickCount64 + 10000;
-                }
+                App.Logger.WriteLine(LOG_IDENT, "Anti aliasing and motion blur stay off, Windows has no graphics card driver they can use");
+                return;
             }
-            else if (!aaOn && _aaAttached)
+            try
             {
-                _aa.DisposeExternal();
-                _aaAttached = false;
+                _effects = new GameEffects(_device!, _context!);
+                _effectsRetryAt = 0;
+            }
+            catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
+            {
+                App.Logger.WriteWarning(LOG_IDENT, "The effects library is missing, anti aliasing and motion blur stay off: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                FailEffects(ex);
             }
         }
 
-        private void ApplyEffects(ID3D11ShaderResourceView frame, ID3D11RenderTargetView target)
+        private void CloseEffects()
         {
-            if (_aaAttached)
+            _effects?.Dispose();
+            _effects = null;
+        }
+
+        private void FailEffects(Exception ex)
+        {
+            const string LOG_IDENT = "OverlayCompositor::FailEffects";
+            App.Logger.WriteException(LOG_IDENT, ex);
+            _deviceLost |= _device!.DeviceRemovedReason.Failure;
+            _effectsRetryAt = Environment.TickCount64 + EffectsRetryMs;
+            CloseEffects();
+        }
+
+        private void ApplyEffects(ID3D11Texture2D source, ID3D11RenderTargetView target, int left = 0, int top = 0)
+        {
+            try
             {
-                try
+                if (_effects != null)
                 {
-                    _aa.RenderInto(frame, _mbAttached ? Stage(0).Target : target, _width, _height);
-                    if (!_mbAttached)
-                        return;
-                    frame = Stage(0).Read;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::AntiAliasingStage", ex);
-                    _aa.DisposeExternal();
-                    _aaAttached = false;
-                    _aaAttachRetryAt = Environment.TickCount64 + 10000;
-                }
-            }
-            if (_mbAttached)
-            {
-                try
-                {
-                    _motionBlur.RenderInto(frame, target, _width, _height, _captureSrcMs);
+                    _effects.Draw(source, target, left, top, _width, _height, _captureSrcMs > 0 ? _captureSrcMs : QpcMs);
                     return;
                 }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::MotionBlurStage", ex);
-                    _motionBlur.DisposeExternal();
-                    _mbAttached = false;
-                    _mbAttachRetryAt = Environment.TickCount64 + 10000;
-                }
             }
-            DrawBlit(_psPass!, target, frame);
+            catch (InvalidOperationException ex)
+            {
+                FailEffects(ex);
+            }
+            using ID3D11Resource shown = target.Resource;
+            _context!.CopySubresourceRegion(shown, 0, 0, 0, 0, source, 0, new Box(left, top, 0, left + _width, top + _height, 1));
         }
 
         private void RenderFrame(CancellationToken token)
@@ -1419,7 +1424,7 @@ namespace Voidstrap.Integrations.Overlays
             bool homepage = OverlayHub.HomepageBackgroundActive;
             bool warp = FrameWarpSettings.Enabled && inGame && !homepage && !_warpFailed;
             bool frameGen = FrameGenSettings.Enabled && inGame;
-            SyncStages(AntiAliasingSettings.MethodIndex > 0, MotionBlurSettings.StrengthIndex > 0 && inGame);
+            SyncEffects(inGame && !homepage);
             SyncWarp(warp);
             SyncFrameGen(frameGen);
             SyncReadout(frameGen && App.Settings.Prop.FrameGenOverlayShow, warp && App.Settings.Prop.FrameWarpOverlayShow);
@@ -1437,10 +1442,11 @@ namespace Voidstrap.Integrations.Overlays
             }
 
             bool covering = _clock.Elapsed.TotalMilliseconds < _coverUntilMs;
-            bool idle = !_aaAttached && !_mbAttached && !homepage && !covering && (_readout == null || _wgc != null);
+            bool idle = _effects == null && !homepage && !covering && (_readout == null || _wgc != null);
             if (idle)
                 ShowNative();
-            bool fresh = CaptureFrame(idle);
+            bool direct = _effects != null && _wgc != null;
+            bool fresh = CaptureFrame(idle, direct ? _output!.Target : null);
             if (!fresh)
             {
                 if (HandleCaptureStall() || !TryHomepageIdlePresent())
@@ -1451,20 +1457,14 @@ namespace Voidstrap.Integrations.Overlays
             if (idle)
                 return;
 
-            _rawValid = true;
+            _rawValid = !direct;
             if (homepage)
             {
-                ID3D11ShaderResourceView frame = _raw!.Read;
-                if (_aaAttached || _mbAttached)
-                {
-                    ApplyEffects(frame, Stage(1).Target);
-                    frame = Stage(1).Read;
-                }
                 Homepage.Update(_width, _height);
-                Homepage.Render(frame, _output!.Target, _width, _height);
+                Homepage.Render(Raw.Read, _output!.Target, _width, _height);
             }
-            else
-                ApplyEffects(_raw!.Read, _output!.Target);
+            else if (!direct)
+                ApplyEffects(Raw.Texture, _output!.Target);
             Present();
         }
 
@@ -1525,7 +1525,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void LogChain()
         {
-            (bool, bool, bool, bool) stages = (_aaAttached, _mbAttached, _timeline.Generating, _warp != null);
+            (bool, bool, bool, bool) stages = (_effects?.Smoothing > 0, _effects?.Blur > 0, _timeline.Generating, _warp != null);
             if (stages == _loggedStages && _chain.Length > 0)
                 return;
             _loggedStages = stages;
@@ -1533,8 +1533,8 @@ namespace Voidstrap.Integrations.Overlays
                 "+",
                 new[]
                 {
-                    _aaAttached ? "AA" : "",
-                    _mbAttached ? "MotionBlur" : "",
+                    _effects?.Smoothing > 0 ? "AA" : "",
+                    _effects?.Blur > 0 ? "MotionBlur" : "",
                     _timeline.Generating ? "FrameGen" : "",
                     _warp != null ? "FrameWarp" : "",
                 }.Where(stage => stage.Length > 0)
@@ -1642,6 +1642,8 @@ namespace Voidstrap.Integrations.Overlays
             double extra = (_extra - _extraAtLastLog) / window;
             RestartStats();
             string made = _interpolator == null ? "" : $", {generated:0} fps generated, {late:0} fps ready too late, GPU share {_gpuShare * 100:0.0} percent";
+            if (_effects != null)
+                made += $", effects {_effects.About}";
             if (_unlimited)
                 made += $", unlimited shows {presented + extra:0} moments a second";
             if (_warp != null)
@@ -1672,8 +1674,7 @@ namespace Voidstrap.Integrations.Overlays
                 _context?.ClearState();
                 _wgc?.Dispose();
                 _wgc = null;
-                _aa.DisposeExternal();
-                _motionBlur.DisposeExternal();
+                CloseEffects();
                 ReleaseFrameGen();
                 ReleaseWarp();
                 _slotTimer?.Dispose();
@@ -1682,7 +1683,7 @@ namespace Voidstrap.Integrations.Overlays
                 _readoutImage = null;
                 ReleaseHomepage();
                 _duplication?.Dispose();
-                ReleaseSizedResources();
+                _raw?.Dispose();
                 _hudBlend?.Dispose();
                 _cbuffer?.Dispose();
                 _sampler?.Dispose();

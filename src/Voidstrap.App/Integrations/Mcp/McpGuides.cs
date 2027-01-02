@@ -207,8 +207,9 @@ public static class McpGuides
 		    PluginHost. They render panes, banners, widgets, dialogs, sidebar pages and keyboard anchors, react to events
 		    (session.start, roblox.launch, cursor.move and more) and get the $ API. PluginHost.MutationGate serializes reloads with
 		    folder edits, so a save during a reload heals instead of breaking.
-		  3 RiShade and friends. Integrations/RiShade, AntiAliasing, FrameGeneration and FrameWarp manage shaders, upscalers,
-		    frame generation and low latency camera turning around the Roblox process, with overlays in Integrations/Overlays.
+		  3 RiShade and friends. Integrations/RiShade, FrameGeneration and FrameWarp manage shaders, upscalers, frame generation
+		    and low latency camera turning around the Roblox process, with overlays in Integrations/Overlays. Anti aliasing and
+		    motion blur are the Rust library native/voidfx, called from Overlays/GameEffects.cs.
 
 		KEY SERVICES TO KNOW
 		  GlobalBackground            the app wide background (image or video, gradient, shade) driven by BackgroundSettings.json.

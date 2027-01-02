@@ -62,8 +62,6 @@ namespace Voidstrap.Integrations.Overlays
         private double _pairStartMs;
         private double _spanMs;
 
-        private bool HasEffects => _aaAttached || _mbAttached;
-
         private bool Warping => _warp != null && _wgc != null && _look!.SinceHeld(QpcMs) < WarpLingerMs;
 
         private bool Steering => Warping && _warp!.Ready && QpcMs >= _warpHoldMs;
@@ -448,7 +446,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             else if (_steered == null || !_timeline.Generating)
             {
-                if (!HasEffects)
+                if (_effects == null)
                 {
                     ShowNative();
                     return false;
@@ -554,7 +552,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void CopyNewest()
         {
-            if (!HasEffects || _steered != null && _timeline.Generating || _feed!.BeginCopy(_width, _height, QpcMs) is not OutputImage copy)
+            if (_effects == null || _steered != null && _timeline.Generating || _feed!.BeginCopy(_width, _height, QpcMs) is not OutputImage copy)
                 return;
             if (_historyCount > 0)
             {
@@ -563,11 +561,9 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             }
             CapturedFrame frame = _feed.Newest!;
-            if (!CopyFrame(frame, _raw!.Texture))
-                return;
             _captureSrcMs = frame.CapturedMs;
-            ApplyEffects(_raw.Read, copy.Target);
-            _feed.SendCopy(copy);
+            if (DrawFrame(frame, copy.Target))
+                _feed.SendCopy(copy);
         }
 
         private void AnalyseNewest()
@@ -581,7 +577,7 @@ namespace Voidstrap.Integrations.Overlays
             _warp.Tracker.Expected = _look!.Sensitivity * RadiansPerCount;
             double span = frame.CapturedMs - _warp.AnalysedMs;
             _pairStartMs = span < LookTracker.LongestGapMs ? _warp.AnalysedMs + now - _arrivedMs : double.NaN;
-            if (!_warp.Push(HasEffects ? _raw!.Read : image.Read, frame.CapturedMs))
+            if (!_warp.Push((_effects != null ? Raw : image).Read, frame.CapturedMs))
                 return;
             _context!.Flush();
             if (span < LookTracker.LongestGapMs)
@@ -599,14 +595,8 @@ namespace Voidstrap.Integrations.Overlays
                 _context!.CopyResource(image.Texture, made.Texture);
                 return true;
             }
-            if (!CopyFrame(frame, (HasEffects ? _raw! : image).Texture))
-                return false;
-            if (HasEffects)
-            {
-                _captureSrcMs = frame.CapturedMs;
-                ApplyEffects(_raw!.Read, image.Target);
-            }
-            return true;
+            _captureSrcMs = frame.CapturedMs;
+            return _effects != null ? DrawFrame(frame, image.Target) : CopyFrame(frame, image.Texture);
         }
 
         private void MeasureWarp()
