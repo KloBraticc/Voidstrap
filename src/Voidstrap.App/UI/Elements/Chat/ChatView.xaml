@@ -100,10 +100,10 @@
       <ui:TextBox x:Name="SearchBox" Margin="0,0,8,8" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc ContextMenu_GameBrowser_Search}" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" LostKeyboardFocus="Search_LostFocus" />
       <ListBox x:Name="PeopleList" Grid.Row="1" ItemsSource="{Binding People}" ItemContainerStyle="{StaticResource PersonItem}" ItemTemplate="{StaticResource Person}"
                VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel"
-               SelectionChanged="People_SelectionChanged" PreviewMouseLeftButtonUp="People_Click" KeyDown="People_KeyDown">
+               SelectionChanged="People_SelectionChanged" PreviewMouseWheel="People_Wheel" PreviewMouseLeftButtonUp="People_Click" KeyDown="People_KeyDown">
         <ListBox.Template>
           <ControlTemplate TargetType="ListBox">
-            <ScrollViewer CanContentScroll="True" Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" ui:SmoothScroll.IsEnabled="True" ScrollChanged="People_Scrolled">
+            <ScrollViewer x:Name="Viewer" CanContentScroll="True" Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" ScrollChanged="People_Scrolled">
               <ItemsPresenter />
             </ScrollViewer>
           </ControlTemplate>
@@ -179,7 +179,7 @@
                    ToolTip="{resources:Loc Ui_Chat_Newest}" AutomationProperties.Name="{resources:Loc Ui_Chat_Newest}" Click="Newest_Click" />
 
         <Grid Grid.Row="2" Margin="12,0,12,12">
-          <ui:TextBox x:Name="Words" MinHeight="40" MaxHeight="120" Padding="10,9,40,9" VerticalContentAlignment="Center" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="500" IsEnabled="{Binding CanWrite}"
+          <ui:TextBox x:Name="Words" ClearButtonEnabled="False" MinHeight="40" MaxHeight="120" Padding="10,9,40,9" VerticalContentAlignment="Center" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="500" IsEnabled="{Binding CanWrite}"
                       PlaceholderText="{resources:Loc Common_Message}" Text="{Binding Open.Draft, UpdateSourceTrigger=PropertyChanged}" PreviewKeyDown="Words_KeyDown" TextChanged="Words_Changed" />
           <ui:Button x:Name="Send" Width="32" Height="32" Margin="0,0,4,4" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Appearance="Transparent" Icon="Send24" Visibility="Collapsed"
                      ToolTip="{resources:Loc Ui_Misc2_Send}" AutomationProperties.Name="{resources:Loc Ui_Misc2_Send}" Click="Send_Click" />

@@ -209,6 +209,16 @@ public partial class ChatView : UserControl
 
     private void FocusWords() => Dispatcher.BeginInvoke(DispatcherPriority.Input, () => Words.Focus());
 
+    private void People_Wheel(object sender, MouseWheelEventArgs e)
+    {
+        if (PeopleList.Template.FindName("Viewer", PeopleList) is not ScrollViewer viewer)
+            return;
+        int lines = SystemParameters.WheelScrollLines;
+        double step = lines > 0 ? lines * PersonHeight : viewer.ViewportHeight;
+        viewer.ScrollToVerticalOffset(viewer.VerticalOffset - step * e.Delta / Mouse.MouseWheelDeltaForOneLine);
+        e.Handled = true;
+    }
+
     private void People_Scrolled(object sender, ScrollChangedEventArgs e)
     {
         if (e.VerticalChange > 0)
