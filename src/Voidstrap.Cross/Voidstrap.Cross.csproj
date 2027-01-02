@@ -29,6 +29,10 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('osx'))">
+		<PublishSingleFile>true</PublishSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+		<IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">true</PublishReadyToRun>
 		<TieredPGO>false</TieredPGO>
 		<LinuxProGpuWpfAssembly>$(MSBuildProjectDirectory)\..\..\external\LibreWPF\ProGPU.Wpf.dll</LinuxProGpuWpfAssembly>
@@ -40,7 +44,7 @@
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">false</PublishReadyToRun>
 	</PropertyGroup>
 
-	<Import Project="LinuxSize.targets" Condition="$(RuntimeIdentifier.StartsWith('linux')) And '$(VoidstrapCompact)' == 'true'" />
+	<Import Project="LinuxSize.targets" Condition="'$(VoidstrapCompact)' == 'true' And ($(RuntimeIdentifier.StartsWith('linux')) Or $(RuntimeIdentifier.StartsWith('osx')))" />
 
 	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">false</PublishReadyToRun>

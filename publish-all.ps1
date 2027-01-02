@@ -2336,7 +2336,6 @@ try {
                 '-p:EnableWindowsTargeting=true'
             ) + $PubOpts
         } else {
-            $compressBundle = if ($t.Rid -like 'linux-*' -or $t.Rid -like 'freebsd-*') { 'false' } else { 'true' }
             $argList = @(
                 'publish', $CrossProj,
                 '-c', $Configuration,
@@ -2344,11 +2343,9 @@ try {
                 '-o', $t.OutDir,
                 '--artifacts-path', $targetArtifacts,
                 "-p:VoidstrapLinuxPackagingRoot=$targetArtifacts/",
-                '--self-contained', 'true',
-                '-p:IncludeAllContentForSelfExtract=true',
-                "-p:EnableCompressionInSingleFile=$compressBundle"
+                '--self-contained', 'true'
             ) + $PubOpts
-            if ($t.Rid -like 'linux-*') {
+            if ($t.Rid -like 'linux-*' -or $t.Rid -like 'osx-*') {
                 $argList += '-p:VoidstrapCompact=true'
             }
             if ($t.Key -eq 'freebsd-x64') {
