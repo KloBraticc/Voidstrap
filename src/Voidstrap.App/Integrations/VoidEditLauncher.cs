@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -25,8 +26,14 @@ internal static class VoidEditLauncher
         return client;
     }
 
-    private static string AssetName =>
-        OperatingSystem.IsWindows() ? "voidedit-windows-x64.exe" : Voidstrap.Utility.Platform.UsesLinuxHost ? "voidedit-linux-x64" : "voidedit-macos-arm64";
+    private static readonly string AssetName = (RuntimeInformation.OSArchitecture, OperatingSystem.IsWindows(), Voidstrap.Utility.Platform.IsMacOS) switch
+    {
+        (_, true, _) => "voidedit-windows-x64.exe",
+        (Architecture.Arm64, _, true) => "voidedit-macos-arm64",
+        (Architecture.X64, _, true) => "voidedit-macos-x64",
+        (Architecture.X64, _, _) => "voidedit-linux-x64",
+        _ => "",
+    };
 
     private static string ExecutablePath => Path.Combine(Paths.Extensions, "VoidEdit", AssetName);
 
@@ -41,7 +48,7 @@ internal static class VoidEditLauncher
         Installed,
     }
 
-    public static bool IsAvailable { get; } = !Voidstrap.Utility.Platform.IsFreeBSD;
+    public static bool IsAvailable { get; } = AssetName.Length > 0 && !Voidstrap.Utility.Platform.IsFreeBSD;
 
     public static bool IsInstalled => File.Exists(ExecutablePath);
 
@@ -68,18 +75,19 @@ internal static class VoidEditLauncher
         }
     }
 
-    public static async Task<bool> InstallAsync()
+    public static async Task InstallAsync()
     {
         const string LOG_IDENT = "VoidEditLauncher::InstallAsync";
         try
         {
-            return await DownloadAsync();
+            if (await DownloadAsync())
+                return;
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or JsonException or TaskCanceledException or InvalidOperationException or IndexOutOfRangeException or KeyNotFoundException)
         {
             App.Logger.WriteWarning(LOG_IDENT, "Void Edit could not be downloaded: " + ex.GetType().Name);
-            return false;
         }
+        Utilities.OpenWebLink(ReleasePage);
     }
 
     public static async Task OpenAsync(string? project = null)
@@ -167,6 +175,7 @@ internal static class VoidEditLauncher
                 File.SetUnixFileMode(ExecutablePath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
             return true;
         }
+        App.Logger.WriteWarning(LOG_IDENT, "The release " + tagName + " has no file named " + AssetName);
         return false;
     }
 }
