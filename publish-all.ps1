@@ -1273,7 +1273,7 @@ function Invoke-WindowsLauncherBuild {
     $env:VOIDSTRAP_VERSION = Get-VoidstrapVersion
     Push-Location -LiteralPath (Join-Path $Root 'native/voidlauncher')
     try {
-        & $cargo build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir $targetDir
+        & $cargo build --release --locked --quiet --config "target.x86_64-pc-windows-msvc.rustflags=['--remap-path-prefix=$env:USERPROFILE=/home']" --target x86_64-pc-windows-msvc --target-dir $targetDir
         if ($LASTEXITCODE -ne 0) { throw "cargo exited with code $LASTEXITCODE" }
     } finally {
         Pop-Location

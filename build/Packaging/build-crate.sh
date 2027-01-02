@@ -75,8 +75,9 @@ esac
 
 COMMAND=(cargo build)
 BUILD_TARGET="$TRIPLE"
-case "$TRIPLE" in
-  *-apple-darwin) COMMAND+=(--config "target.$TRIPLE.rustflags=['-Clink-arg=-install_name','-Clink-arg=@rpath/$FILE']") ;;
+case "$HOST:$TRIPLE" in
+  *-apple-darwin) COMMAND+=(--config "target.$TRIPLE.rustflags=['--remap-path-prefix=$HOME=/home','-Clink-arg=-install_name','-Clink-arg=@rpath/$FILE']") ;;
+  *) export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=/home" ;;
 esac
 case "$HOST:$TRIPLE" in
   Linux:*-apple-darwin) COMMAND+=(--config "$ROOT/native/macos-sdk/cargo.toml") ;;
@@ -86,7 +87,7 @@ esac
 if [ "$WANTS_ZIGBUILD" = 1 ] && command -v cargo-zigbuild >/dev/null 2>&1 && { command -v zig >/dev/null 2>&1 || "$(dirname "$(command -v cargo-zigbuild)")/python" -c "import ziglang" >/dev/null 2>&1 || python3 -c "import ziglang" >/dev/null 2>&1; }; then
   case "$TRIPLE" in
     *-linux-gnu) BUILD_TARGET="$TRIPLE.$GLIBC_FLOOR" ;;
-    *-linux-musl) export RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=-crt-static" ;;
+    *-linux-musl) RUSTFLAGS="$RUSTFLAGS -C target-feature=-crt-static" ;;
   esac
   COMMAND=(cargo zigbuild)
 else

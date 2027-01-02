@@ -16,10 +16,11 @@
 		<CrateTarget Condition="'$(CrateRid)' == 'osx-x64'">x86_64-apple-darwin</CrateTarget>
 		<CrateTarget Condition="'$(CrateRid)' == 'osx-arm64'">aarch64-apple-darwin</CrateTarget>
 		<CargoFolder Condition="Exists('$(USERPROFILE)/.cargo/bin/cargo.exe')">$(USERPROFILE)/.cargo/bin/</CargoFolder>
-		<CrateFlags Condition="$(CrateRid.StartsWith('osx'))">--config &quot;target.$(CrateTarget).rustflags=['-Clink-arg=-install_name','-Clink-arg=@rpath/$(CrateFile)']&quot;</CrateFlags>
+		<CrateFlags>'--remap-path-prefix=$(USERPROFILE)=/home'</CrateFlags>
+		<CrateFlags Condition="$(CrateRid.StartsWith('osx'))">$(CrateFlags),'-Clink-arg=-install_name','-Clink-arg=@rpath/$(CrateFile)'</CrateFlags>
 		<CrateMacSdk Condition="$(CrateRid.StartsWith('osx'))">$(MSBuildThisFileDirectory)macos-sdk/cargo.toml</CrateMacSdk>
 		<CrateArguments Condition="'$(CrateMacSdk)' != ''">--config &quot;$(CrateMacSdk)&quot;</CrateArguments>
-		<CrateArguments>$(CrateArguments) $(CrateFlags) --release --locked --quiet --target $(CrateTarget) --target-dir &quot;$(CrateTargetDirectory)&quot;</CrateArguments>
+		<CrateArguments>$(CrateArguments) --config &quot;target.$(CrateTarget).rustflags=[$(CrateFlags)]&quot; --release --locked --quiet --target $(CrateTarget) --target-dir &quot;$(CrateTargetDirectory)&quot;</CrateArguments>
 		<CrateBuilt>$(CrateTargetDirectory)/$(CrateTarget)/release/$(CrateFile)</CrateBuilt>
 		<CrateLibrary Condition="'$(CrateLibrary)' == ''">$(CrateBuilt)</CrateLibrary>
 	</PropertyGroup>

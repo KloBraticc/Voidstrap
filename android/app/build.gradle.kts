@@ -119,19 +119,16 @@ abstract class CargoBuild : DefaultTask() {
         val host = if (windows) "windows-x86_64" else if (os.startsWith("Mac")) "darwin-x86_64" else "linux-x86_64"
         val exe = if (windows) ".exe" else ""
         val clang = File(ndk.get(), "toolchains/llvm/prebuilt/$host/bin/clang$exe")
-        fun tool(name: String) = File(System.getProperty("user.home"), ".cargo/bin/$name$exe").takeIf { it.exists() }?.path ?: name
+        val home = System.getProperty("user.home")
+        fun tool(name: String) = File(home, ".cargo/bin/$name$exe").takeIf { it.exists() }?.path ?: name
         val target = targetDir.get().asFile
         runCatching { execOps.exec { commandLine(listOf(tool("rustup"), "target", "add") + abis.values) } }
         execOps.exec {
             workingDir = this@CargoBuild.workDir.get().asFile
-            commandLine(listOf(tool("cargo"), "build", "--release", "--locked", "-p", "voidstrap_helper", "-p", "voidstrap_core") + features.get().flatMap { listOf("--features", it) } + abis.values.flatMap { listOf("--target", it) })
+            commandLine(listOf(tool("cargo"), "build", "--release", "--locked", "-p", "voidstrap_helper", "-p", "voidstrap_core") + features.get().flatMap { listOf("--features", it) } + clangTargets.flatMap { (triple, clangTarget) -> listOf("--target", triple, "--config", "target.$triple.rustflags=['-Clink-arg=--target=$clangTarget','--remap-path-prefix=$home=/home']") })
             environment("CARGO_TARGET_DIR", target.path)
             environment("VOIDSTRAP_VERSION_CODE", versionCode.get().toString())
-            clangTargets.forEach { (triple, clangTarget) ->
-                val key = triple.uppercase().replace('-', '_')
-                environment("CARGO_TARGET_${key}_LINKER", clang.path)
-                environment("CARGO_TARGET_${key}_RUSTFLAGS", "-C link-arg=--target=$clangTarget")
-            }
+            clangTargets.keys.forEach { environment("CARGO_TARGET_${it.uppercase().replace('-', '_')}_LINKER", clang.path) }
         }
         val out = output.get().asFile
         out.deleteRecursively()
