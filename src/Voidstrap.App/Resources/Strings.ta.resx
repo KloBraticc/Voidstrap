@@ -4929,9 +4929,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>நெருங்கிய சேவையகத்தில் சேரவும்</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>கேம்பாஸ் தகவல்</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>மியூசிக் பிளேயர்</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>இந்த சாளரத்தை மூடு</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>பிளேயர் கேம் பாஸ்கள்</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>பிளேயருக்கு சொந்தமான அல்லது உருவாக்கிய அனைத்து கேம்பாஸ்களையும் காட்டுகிறது.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>விலை (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>வெளியிடுகிறது</value>

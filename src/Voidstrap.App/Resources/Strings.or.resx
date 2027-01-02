@@ -4929,9 +4929,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>ନିକଟତମ ସର୍ଭରରେ ଯୋଗ ଦିଅନ୍ତୁ |</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ଗେମ୍ ପାସ୍ ସୂଚନା |</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>ମ୍ୟୁଜିକ୍ ପ୍ଲେୟାର୍ |</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ଏହି ୱିଣ୍ଡୋ ବନ୍ଦ କରନ୍ତୁ |</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>ପ୍ଲେୟାର୍ ଗେମପାସ୍ |</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>ପ୍ଲେୟାର ଦ୍ୱାରା ମାଲିକାନା କିମ୍ବା ସୃଷ୍ଟି ହୋଇଥିବା ସମସ୍ତ ଗେମପାସ୍ ପ୍ରଦର୍ଶନ କରେ |</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>ମୂଲ୍ୟ (R $)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>ରିଲିଜ୍</value>

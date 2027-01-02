@@ -4929,9 +4929,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Bashkohuni me serverin më të afërt</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass Info</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Luajtësi muzikor</value>
   </data>
@@ -5210,15 +5207,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Mbyll këtë dritare</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Kalimet e lojës së lojtarëve</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Shfaq të gjitha kalimet e lojës në pronësi ose të krijuara nga lojtari.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Çmimi (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Liron</value>

@@ -5101,9 +5101,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>最も近いサーバーに参加</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass の情報</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>ミュージックプレイヤー</value>
   </data>
@@ -5382,15 +5379,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>このウィンドウを閉じる</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>プレイヤーの Gamepass</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>プレイヤーが所有または作成したすべての Gamepass を表示します。</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>価格 (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>リリース</value>

@@ -5098,9 +5098,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Vào máy chủ gần nhất</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Thông tin GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Trình phát nhạc</value>
   </data>
@@ -5379,15 +5376,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Đóng cửa sổ này</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepass của người chơi</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Hiển thị mọi gamepass người chơi sở hữu hoặc đã tạo.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Giá (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Bản phát hành</value>

@@ -4929,9 +4929,6 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Ең жақын серверге қосылыңыз</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass ақпараты</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Музыка ойнатқышы</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows келесіде сертификатты жоюды растауды с
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Бұл терезені жабыңыз</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Ойыншының геймпастары</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ойыншыға тиесілі немесе жасаған барлық геймпастарды көрсетеді.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Бағасы (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Шығарылымдар</value>

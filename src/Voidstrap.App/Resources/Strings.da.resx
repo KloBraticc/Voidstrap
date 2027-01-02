@@ -4929,9 +4929,6 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Tilmeld dig nærmeste server</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass info</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Musikafspiller</value>
   </data>
@@ -5210,15 +5207,6 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Luk dette vindue</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Spiller Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Viser alle spilpas, der ejes eller er oprettet af spilleren.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Pris (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Udgivelser</value>

@@ -4929,9 +4929,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Maacht mat noosten Server</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass Info</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Musek Spiller</value>
   </data>
@@ -5210,15 +5207,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Zoumaachen dës Fënster</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Spiller Spillpass</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Weist all Spillpasss am Besëtz oder erstallt vum Spiller.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Präis (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Verëffentlechungen</value>

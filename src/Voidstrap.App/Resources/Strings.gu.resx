@@ -4929,9 +4929,6 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>સૌથી નજીકના સર્વર સાથે જોડાઓ</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ગેમપાસ માહિતી</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>સંગીત પ્લેયર</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>આ વિન્ડો બંધ કરો</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>પ્લેયર ગેમપાસ</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>પ્લેયરની માલિકીના અથવા બનાવેલા તમામ ગેમપાસ પ્રદર્શિત કરે છે.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>કિંમત (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>રિલીઝ કરે છે</value>

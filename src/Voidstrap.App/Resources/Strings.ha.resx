@@ -4929,9 +4929,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Shiga Sabar Mafi Kusa</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass Bayani</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Mai kunna kiɗan</value>
   </data>
@@ -5210,15 +5207,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Rufe wannan taga</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Wasan Kwallon Kafa</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Yana Nuna duk hanyar wucewar wasan da mai kunnawa ya mallaka ko ya ƙirƙira.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Farashin (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Fitowa</value>

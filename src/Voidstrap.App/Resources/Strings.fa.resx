@@ -5128,9 +5128,6 @@
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>پیوستن به نزدیک‌ترین سرور</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>اطلاعات GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>پخش‌کننده موسیقی</value>
   </data>
@@ -5409,15 +5406,6 @@
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>بستن این پنجره</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>gamepass های بازیکن</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>همه gamepass هایی را که بازیکن دارد یا ساخته نشان می‌دهد.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>قیمت (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>انتشارها</value>

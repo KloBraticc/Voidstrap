@@ -4929,9 +4929,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>ഏറ്റവും അടുത്തുള്ള സെർവറിൽ ചേരുക</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ഗെയിംപാസ് വിവരം</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>മ്യൂസിക് പ്ലെയർ</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ഈ വിൻഡോ അടയ്ക്കുക</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>പ്ലെയർ ഗെയിംപാസുകൾ</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>കളിക്കാരൻ്റെ ഉടമസ്ഥതയിലുള്ളതോ സൃഷ്ടിച്ചതോ ആയ എല്ലാ ഗെയിംപാസുകളും പ്രദർശിപ്പിക്കുന്നു.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>വില (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>റിലീസുകൾ</value>

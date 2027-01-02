@@ -5059,9 +5059,6 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Deelnemen aan dichtstbijzijnde server</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass-info</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Muziekspeler</value>
   </data>
@@ -5340,15 +5337,6 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Dit venster sluiten</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepasses van speler</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Toont alle gamepasses die de speler bezit of heeft gemaakt.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Prijs (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Uitgaven</value>

@@ -4929,9 +4929,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>د نږدې سرور سره یوځای شئ</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>د لوبې پاس معلومات</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>د میوزیک پلیر</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>دا کړکۍ بنده کړئ</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>د لوبغاړي لوبې پاسونه</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>د لوبغاړي لخوا ملکیت یا رامینځته شوي ټول لوبې پاسونه ښیې.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>قیمت (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>خوشې کوي</value>

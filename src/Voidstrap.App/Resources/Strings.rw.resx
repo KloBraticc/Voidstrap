@@ -4929,9 +4929,6 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Injira hafi ya seriveri</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>UmukinoPass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Umucuraranzi</value>
   </data>
@@ -5210,15 +5207,6 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Funga idirishya</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Umukinyi wumukino</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Yerekana imikino yose yimikino ifite cyangwa yaremwe numukinnyi.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Igiciro (R $)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Kurekura</value>

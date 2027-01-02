@@ -4929,9 +4929,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Միացեք ամենամոտ սերվերին</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass Info</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Երաժշտական նվագարկիչ</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Փակեք այս պատուհանը</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Խաղացողների անցումներ</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ցուցադրում է խաղացողին պատկանող կամ ստեղծված բոլոր խաղային անցումները:</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Գինը (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Թողարկումներ</value>

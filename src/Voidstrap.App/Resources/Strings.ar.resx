@@ -5122,9 +5122,6 @@
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>الانضمام إلى أقرب خادم</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>معلومات GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>مشغل الموسيقى</value>
   </data>
@@ -5403,15 +5400,6 @@
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>إغلاق هذه النافذة</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>gamepass الخاصة باللاعب</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>يعرض كل gamepass التي يملكها اللاعب أو أنشأها.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>السعر (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>الإصدارات</value>

@@ -4929,9 +4929,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>شامل ڪريو ويجھي سرور</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass ڄاڻ</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>ميوزڪ پليئر</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>هن ونڊو کي بند ڪريو</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>رانديگر رانديون</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>پليئر جي ملڪيت يا ٺاهيل سڀئي گيم پاسز ڏيکاري ٿو.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>قيمت (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>جاري ڪري ٿو</value>

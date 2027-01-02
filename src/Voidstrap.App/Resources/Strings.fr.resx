@@ -5025,9 +5025,6 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Rejoindre le serveur le plus proche</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Infos GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Lecteur de musique</value>
   </data>
@@ -5306,15 +5303,6 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Fermer cette fenêtre</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepasses du joueur</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Affiche tous les gamepasses possédés ou créés par le joueur.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Prix (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Versions</value>

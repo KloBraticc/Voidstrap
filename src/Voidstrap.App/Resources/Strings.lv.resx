@@ -4929,9 +4929,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Pievienojieties tuvākajam serverim</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass informācija</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Mūzikas atskaņotājs</value>
   </data>
@@ -5210,15 +5207,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Aizveriet šo logu</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Spēlētāju spēļu caurlaides</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Parāda visas spēlētājam piederošās vai paša izveidotās spēļu caurlaides.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Cena (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Izlaidumi</value>

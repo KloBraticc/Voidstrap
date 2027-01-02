@@ -4929,9 +4929,6 @@ Escribe a frase exacta que se mostra a continuación para aceptar estas restrici
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Únete ao servidor máis próximo</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Información de GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Reproductor de música</value>
   </data>
@@ -5210,15 +5207,6 @@ Escribe a frase exacta que se mostra a continuación para aceptar estas restrici
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Pecha esta xanela</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Pases de xogo dos xogadores</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Mostra todos os pases de xogo propios ou creados polo xogador.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Prezo (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Lanzamentos</value>

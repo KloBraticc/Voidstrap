@@ -5101,9 +5101,6 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>가장 가까운 서버에 참여</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass 정보</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>음악 플레이어</value>
   </data>
@@ -5382,15 +5379,6 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>이 창 닫기</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>플레이어 게임패스</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>플레이어가 보유하거나 만든 게임패스를 모두 표시합니다.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>가격 (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>릴리스</value>

@@ -5080,9 +5080,6 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Entrar no servidor mais próximo</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Info do GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Player de música</value>
   </data>
@@ -5361,15 +5358,6 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Fechar esta janela</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepasses do jogador</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Mostra todos os gamepasses que o jogador possui ou criou.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Preço (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Versões</value>

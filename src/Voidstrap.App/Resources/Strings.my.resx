@@ -4929,9 +4929,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>အနီးဆုံးဆာဗာသို့ ဆက်သွယ်ပါ။</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass အချက်အလက်</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>ဂီတပလေယာ</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ဤပြတင်းပေါက်ကို ပိတ်ပါ။</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>ကစားသူ Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>ကစားသူပိုင် သို့မဟုတ် ဖန်တီးထားသည့် gamepass အားလုံးကို ပြသသည်။</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>ဈေးနှုန်း (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>ထုတ်ဝေသည်။</value>

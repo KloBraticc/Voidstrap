@@ -4929,9 +4929,6 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>निकटतम सर्वर से जुड़ें</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>गेमपास जानकारी</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>संगीत बजाने वाला</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>इस विंडो को बंद करें</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>प्लेयर गेमपास</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>खिलाड़ी के स्वामित्व वाले या बनाए गए सभी गेमपास प्रदर्शित करता है।</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>कीमत (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>विज्ञप्ति</value>

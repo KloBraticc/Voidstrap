@@ -4929,9 +4929,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Придружите се најближем серверу</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ГамеПасс Инфо</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Мусиц Плаиер</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Затворите овај прозор</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Плаиер Гамепассес</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Приказује све игрице које поседује или креира играч.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Цена (Р$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Издања</value>

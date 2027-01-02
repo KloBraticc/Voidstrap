@@ -4929,9 +4929,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Ku biir Server-ka ugu dhow</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass macluumaadka</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Ciyaartoyga Muusiga</value>
   </data>
@@ -5210,15 +5207,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Xir daaqadan</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Ciyaartoyga Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Soo bandhiga dhammaan gamepasses uu leeyahay ama abuuray ciyaaryahanku.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Qiimaha (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Siidaynta</value>

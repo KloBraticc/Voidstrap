@@ -4929,9 +4929,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Sartu Hurbilen dagoen zerbitzaria</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass informazioa</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Musika erreproduzitzailea</value>
   </data>
@@ -5210,15 +5207,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Itxi leiho hau</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Jokalarien joko-paseak</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Jokalariak dituen edo sortutako joko-pase guztiak bistaratzen ditu.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Prezioa (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Argitalpenak</value>

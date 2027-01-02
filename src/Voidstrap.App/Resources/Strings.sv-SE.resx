@@ -5058,9 +5058,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Anslut till närmaste server</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass-info</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Musikspelare</value>
   </data>
@@ -5339,15 +5336,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Stäng det här fönstret</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Spelarens gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Visar alla gamepasses som spelaren äger eller har skapat.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Pris (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Versioner</value>

@@ -4929,9 +4929,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Ən yaxın serverə qoşulun</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass Məlumatı</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Musiqi Pleyeri</value>
   </data>
@@ -5210,15 +5207,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Bu pəncərəni bağlayın</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Oyunçu Oyun keçidləri</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Oyunçuya məxsus və ya ona məxsus olan bütün oyun keçidlərini göstərir.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Qiymət (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Buraxılışlar</value>

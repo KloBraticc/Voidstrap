@@ -5089,9 +5089,6 @@
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>เข้าเซิร์ฟเวอร์ที่ใกล้ที่สุด</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ข้อมูล GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>เครื่องเล่นเพลง</value>
   </data>
@@ -5370,15 +5367,6 @@
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ปิดหน้าต่างนี้</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>เกมพาสของผู้เล่น</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>แสดงเกมพาสทั้งหมดที่ผู้เล่นเป็นเจ้าของหรือสร้าง</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>ราคา (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>รุ่นเผยแพร่</value>

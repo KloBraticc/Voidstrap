@@ -4929,9 +4929,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>הצטרף לשרת הקרוב ביותר</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>מידע על GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>נַגָן</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>סגור את החלון הזה</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepasss של שחקן</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>מציג את כל ה-gamepasss בבעלות השחקן או שנוצרו על ידי השחקן.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>מחיר (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>משחרר</value>

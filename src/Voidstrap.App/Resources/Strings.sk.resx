@@ -4929,9 +4929,6 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Pripojte sa k najbližšiemu serveru</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Informácie o GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Prehrávač hudby</value>
   </data>
@@ -5210,15 +5207,6 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Zatvorte toto okno</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepassy pre hráčov</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Zobrazuje všetky gamepassy vlastnené alebo vytvorené hráčom.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Cena (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Vydania</value>

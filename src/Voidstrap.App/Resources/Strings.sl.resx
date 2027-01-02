@@ -4929,9 +4929,6 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Pridružite se najbližjemu strežniku</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Informacije o GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Predvajalnik glasbe</value>
   </data>
@@ -5210,15 +5207,6 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Zapri to okno</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepasses za igralce</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Prikaže vse igralne prehode, ki so v lasti ali jih je ustvaril igralec.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Cena (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Izdaje</value>

@@ -4929,9 +4929,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>ئەڭ يېقىن مۇلازىمېتىرغا قوشۇلۇڭ</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass ئۇچۇرى</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>مۇزىكا قويغۇچ</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>بۇ كۆزنەكنى تاقاڭ</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Player Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>قويغۇچ ئىگىدارچىلىقىدىكى ياكى ئىجاد قىلغان بارلىق ئويۇن كۆزنەكلىرىنى كۆرسىتىدۇ.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>باھاسى (R $)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>تارقىتىلدى</value>

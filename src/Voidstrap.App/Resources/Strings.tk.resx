@@ -4929,9 +4929,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Iň ýakyn serwere goşulyň</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass maglumatlary</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Aýdym-saz pleýer</value>
   </data>
@@ -5210,15 +5207,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Bu penjiräni ýapyň</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Pleýer oýun oýunlary</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Pleýeriň eýeçiligindäki ýa-da döredilen ähli oýun oýunlaryny görkezýär.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Bahasy (R $)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Çykdy</value>

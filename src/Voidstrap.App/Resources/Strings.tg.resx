@@ -4929,9 +4929,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Ба сервери наздиктарин ҳамроҳ шавед</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Маълумоти GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Плеери мусиқӣ</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Ин тирезаро пӯшед</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Бозии бозигарон</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ҳама гузаришҳои бозиро, ки ба плеер тааллуқ дорад ё офаридааст, нишон медиҳад.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Нарх (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Варақаҳои</value>

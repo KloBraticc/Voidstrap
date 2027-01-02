@@ -4929,9 +4929,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Soro sava kacha nso</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Ozi GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Igwe egwu egwu</value>
   </data>
@@ -5210,15 +5207,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Mechie windo a</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Passzọ egwuregwu egwuregwu</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Na-egosiputa passpass egwuregwu niile nke onye ọkpụkpọ nwere ma ọ bụ mepụta.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Ọnụ ego (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>ewepụtara</value>

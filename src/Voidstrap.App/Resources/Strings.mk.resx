@@ -4929,9 +4929,6 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Приклучи се на најблискиот сервер</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Информации за GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Музички плеер</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows ќе побара од вас да го потврдите бришењ�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Затворете го овој прозорец</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Пропусници за игра за играчи</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ги прикажува сите пропусници за игра во сопственост или создадени од играчот.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Цена (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Изданија</value>

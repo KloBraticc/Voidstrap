@@ -4929,9 +4929,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Далучайцеся да бліжэйшага сервера</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Інфармацыя аб GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Музычны прайгравальнік</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Зачыніце гэтае акно</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Гулец Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Адлюстроўвае ўсе гульнявыя пропускі, якія належаць гульцу або створаны ім.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Цана (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Рэлізы</value>

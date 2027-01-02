@@ -4929,9 +4929,6 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>নিকটতম সার্ভারে যোগ দিন</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>গেমপাস তথ্য</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>মিউজিক প্লেয়ার</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>এই জানালা বন্ধ করুন</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>প্লেয়ার গেমপাস</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>প্লেয়ারের মালিকানাধীন বা তৈরি করা সমস্ত গেমপাস প্রদর্শন করে।</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>মূল্য (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>মুক্তি দেয়</value>

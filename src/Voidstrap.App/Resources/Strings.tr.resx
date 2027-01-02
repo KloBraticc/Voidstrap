@@ -5092,9 +5092,6 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>En yakın sunucuya katıl</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass bilgisi</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Müzik çalar</value>
   </data>
@@ -5373,15 +5370,6 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Bu pencereyi kapat</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Oyuncunun gamepass'leri</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Oyuncunun sahip olduğu veya oluşturduğu tüm gamepass'leri gösterir.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Fiyat (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Sürümler</value>

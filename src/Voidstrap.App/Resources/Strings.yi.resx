@@ -4929,9 +4929,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>פאַרבינדן קלאָוסאַסט סערווירער</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass אינפֿאָרמאַציע</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>מוזיק שפּילער</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>פאַרמאַכן דעם פֿענצטער</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>שפּילער גאַמעפּאַססעס</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>דיספּלייז אַלע גאַמעפּאַססעס אָונד אָדער באשאפן דורך די שפּילער.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>פּרייַז (ר$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>ריליסיז</value>

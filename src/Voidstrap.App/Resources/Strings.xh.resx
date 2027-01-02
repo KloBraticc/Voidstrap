@@ -4929,9 +4929,6 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Joyina iSeva ekufutshane</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Ulwazi lweGamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Umdlali woMculo</value>
   </data>
@@ -5210,15 +5207,6 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Vala le festile</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Iipasile zomdlali</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ibonisa zonke iindlela zokudlula zomdlalo okanye ezenziwe ngumdlali.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Ixabiso (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Ukukhutshwa</value>

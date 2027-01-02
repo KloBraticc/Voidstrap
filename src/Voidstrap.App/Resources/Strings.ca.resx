@@ -4929,9 +4929,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Uneix-te al servidor més proper</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Informació de GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Reproductor de música</value>
   </data>
@@ -5210,15 +5207,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Tanca aquesta finestra</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Passes de joc de jugadors</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Mostra totes les passades de joc propietat o creades pel jugador.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Preu (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Alliberaments</value>

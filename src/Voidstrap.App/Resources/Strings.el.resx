@@ -4929,9 +4929,6 @@
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Εγγραφείτε στο Closest Server</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Πληροφορίες GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Πρόγραμμα αναπαραγωγής μουσικής</value>
   </data>
@@ -5210,15 +5207,6 @@
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Κλείστε αυτό το παράθυρο</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Παιχνίδια παικτών</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Εμφανίζει όλα τα gamepasses που ανήκουν ή δημιουργούνται από τον παίκτη.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Τιμή (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Εκδόσεις</value>

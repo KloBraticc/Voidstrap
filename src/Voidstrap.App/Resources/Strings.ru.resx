@@ -5095,9 +5095,6 @@
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Зайти на ближайший сервер</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Сведения о GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Музыкальный плеер</value>
   </data>
@@ -5376,15 +5373,6 @@
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Закрыть это окно</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Геймпассы игрока</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Показывает все геймпассы, которыми владеет или которые создал игрок.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Цена (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Выпуски</value>

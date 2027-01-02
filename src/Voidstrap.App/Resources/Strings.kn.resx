@@ -4929,9 +4929,6 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>ಹತ್ತಿರದ ಸರ್ವರ್ಗೆ ಸೇರಿ</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ಆಟಪಾಸ್ ಮಾಹಿತಿ</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>ಮ್ಯೂಸಿಕ್ ಪ್ಲೇಯರ್</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>ಆಟಗಾರರ ಗೇಮ್ಪಾಸ್ಗಳು</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>ಆಟಗಾರನ ಮಾಲೀಕತ್ವದ ಅಥವಾ ರಚಿಸಿದ ಎಲ್ಲಾ ಗೇಮ್ಪಾಸ್ಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>ಬೆಲೆ (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>ಬಿಡುಗಡೆಗಳು</value>

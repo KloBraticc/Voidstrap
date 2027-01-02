@@ -4929,9 +4929,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>සමීපතම සේවාදායකයට සම්බන්ධ වන්න</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass තොරතුරු</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>සංගීත වාදකය</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>මෙම කවුළුව වසන්න</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Player Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>ක්‍රීඩකයා සතු හෝ නිර්මාණය කරන ලද සියලුම ක්‍රීඩා පාස් පෙන්වයි.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>මිල (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>නිකුත් කරයි</value>

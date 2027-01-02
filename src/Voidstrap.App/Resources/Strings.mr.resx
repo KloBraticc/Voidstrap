@@ -4929,9 +4929,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>जवळच्या सर्व्हरमध्ये सामील व्हा</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>गेमपास माहिती</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>संगीत प्लेअर</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ही विंडो बंद करा</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>प्लेअर गेमपास</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>प्लेअरच्या मालकीचे किंवा तयार केलेले सर्व गेमपास प्रदर्शित करते.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>किंमत (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>सोडते</value>

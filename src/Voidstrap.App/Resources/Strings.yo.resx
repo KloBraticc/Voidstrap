@@ -4929,9 +4929,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Darapọ mọ olupin ti o sunmọ julọ</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass Alaye</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Erọ orin</value>
   </data>
@@ -5210,15 +5207,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Pa ferese yii</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Awọn ọna ere ẹrọ orin</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ṣe afihan gbogbo awọn ọna ere ti o ni tabi ti o ṣẹda nipasẹ ẹrọ orin.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Iye (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Awọn idasilẹ</value>

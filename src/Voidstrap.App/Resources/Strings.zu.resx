@@ -4929,9 +4929,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Joyina Iseva Eseduze</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Ulwazi lwe-GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Isidlali Somculo</value>
   </data>
@@ -5210,15 +5207,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Vala leli windi</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Ama-gamepasses omdlali</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ibonisa wonke ama-gamepass omnikazi noma adalwe ngumdlali.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Intengo (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Ukukhishwa</value>

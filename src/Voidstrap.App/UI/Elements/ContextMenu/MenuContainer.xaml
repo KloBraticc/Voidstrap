@@ -127,11 +127,6 @@
           <ui:SymbolIcon Symbol="ClipboardLink24" FontSize="18" />
         </MenuItem.Icon>
       </MenuItem>
-      <MenuItem Name="GamePassDetailsMenuItem" Header="{resources:Loc Ui_Misc2_GamePassInfo}" Visibility="Collapsed" Click="GamePassDetailsMenuItem_Click">
-        <MenuItem.Icon>
-          <ui:SymbolIcon Symbol="Money24" FontSize="18" />
-        </MenuItem.Icon>
-      </MenuItem>
       <Separator />
       <MenuItem Name="GameHistoryMenuItem" Header="{resources:Loc ContextMenu_GameHistory_Title}" Visibility="Collapsed" Click="JoinLastServerMenuItem_Click">
         <MenuItem.Icon>

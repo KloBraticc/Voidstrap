@@ -69,8 +69,6 @@ public partial class MenuContainer : WpfUiWindow
 
     private MusicPlayer? _musicPlayerWindow;
 
-    private GamePassConsole? _gamePassWindow;
-
     private OutputConsole? _outputConsole;
 
     private CancellationTokenSource? _sessionCts;
@@ -1052,7 +1050,6 @@ public partial class MenuContainer : WpfUiWindow
         {
             InviteDeeplinkMenuItem.Visibility = Visibility.Collapsed;
             ServerDetailsMenuItem.Visibility = Visibility.Collapsed;
-            GamePassDetailsMenuItem.Visibility = Visibility.Collapsed;
             JoinClosestServerMenuItem.Visibility = Visibility.Collapsed;
             ColorsTrackerLog.Visibility = Visibility.Collapsed;
             CurrentGameMenuItem.Visibility = Visibility.Collapsed;
@@ -1883,7 +1880,6 @@ public partial class MenuContainer : WpfUiWindow
                 return Task.CompletedTask;
             InviteDeeplinkMenuItem.Visibility = data.ServerType == ServerType.Public ? Visibility.Visible : Visibility.Collapsed;
             ServerDetailsMenuItem.Visibility = Visibility.Visible;
-            GamePassDetailsMenuItem.Visibility = Visibility.Visible;
             JoinClosestServerMenuItem.Visibility = data.ServerType == ServerType.Public ? Visibility.Visible : Visibility.Collapsed;
             if (!IsCurrentSession(data, token))
                 return Task.CompletedTask;
@@ -1909,7 +1905,6 @@ public partial class MenuContainer : WpfUiWindow
         _playTimer.Stop();
         InviteDeeplinkMenuItem.Visibility = Visibility.Collapsed;
         ServerDetailsMenuItem.Visibility = Visibility.Collapsed;
-        GamePassDetailsMenuItem.Visibility = Visibility.Collapsed;
         JoinClosestServerMenuItem.Visibility = Visibility.Collapsed;
         OutputConsoleMenuItem.Visibility = Visibility.Collapsed;
         ColorsTrackerLog.Visibility = Visibility.Collapsed;
@@ -2306,7 +2301,6 @@ public partial class MenuContainer : WpfUiWindow
             _serverInformationWindow,
             _gameHistoryWindow,
             _musicPlayerWindow,
-            _gamePassWindow,
             _outputConsole,
         }
             .OfType<Window>()
@@ -2323,7 +2317,6 @@ public partial class MenuContainer : WpfUiWindow
         _serverInformationWindow = null;
         _gameHistoryWindow = null;
         _musicPlayerWindow = null;
-        _gamePassWindow = null;
         _outputConsole = null;
     }
 
@@ -2340,8 +2333,6 @@ public partial class MenuContainer : WpfUiWindow
             _gameHistoryWindow = null;
         else if (ReferenceEquals(sender, _musicPlayerWindow))
             _musicPlayerWindow = null;
-        else if (ReferenceEquals(sender, _gamePassWindow))
-            _gamePassWindow = null;
         else if (ReferenceEquals(sender, _outputConsole))
             _outputConsole = null;
     }
@@ -2430,14 +2421,6 @@ public partial class MenuContainer : WpfUiWindow
         if (_activityWatcher == null)
             return;
         ShowChildWindow(ref _gameHistoryWindow, () => new ServerHistory(_activityWatcher));
-    }
-
-    private void GamePassDetailsMenuItem_Click(object sender, RoutedEventArgs e)
-    {
-        if (_activityWatcher == null)
-            return;
-        long userId = _activityWatcher.Data.UserId;
-        ShowChildWindow(ref _gamePassWindow, () => new GamePassConsole(userId));
     }
 
     private void MusicPlayerMenuItem_Click(object sender, RoutedEventArgs e)

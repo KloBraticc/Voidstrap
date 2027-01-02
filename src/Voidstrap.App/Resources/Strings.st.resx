@@ -4929,9 +4929,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Kena le Seva e Haufi haholo</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Lintlha tsa GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Sebapadi sa Mmino</value>
   </data>
@@ -5210,15 +5207,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Koala fensetere ena</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Lipapali tsa libapali</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>E bonts'a libapali tsohle tsa sebapali kapa tse entsoeng ke sebapali.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Theko (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Litokollo</value>

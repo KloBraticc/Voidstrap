@@ -4929,9 +4929,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>የቅርብ አገልጋይ ይቀላቀሉ</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>የ GamePass መረጃ</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>የሙዚቃ ማጫወቻ</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ይህንን መስኮት ዝጋ</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>የተጫዋች ጨዋታ ማለፊያዎች</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>በተጫዋቹ የተያዙ ወይም የተፈጠሩ ሁሉንም የጨዋታ ማለፊያዎች ያሳያል።</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>ዋጋ (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>የሚለቀቁት።</value>

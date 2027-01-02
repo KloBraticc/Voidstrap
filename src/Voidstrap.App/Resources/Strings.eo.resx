@@ -4929,9 +4929,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Aliĝu al Plej Proksima Servilo</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Informoj pri GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Muzika Ludilo</value>
   </data>
@@ -5210,15 +5207,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Fermu ĉi tiun fenestron</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Ludantaj Ludpasoj</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Montras ĉiujn ludpasojn posedatajn aŭ kreitajn de la ludanto.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Prezo (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Eldonoj</value>

@@ -5128,9 +5128,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Prisijungti prie artimiausio serverio</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass informacija</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Muzikos grotuvas</value>
   </data>
@@ -5409,15 +5406,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Uždaryti šį langą</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Žaidėjo gamepass</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Rodo visus žaidėjo turimus ar sukurtus gamepass.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Kaina (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Leidimai</value>

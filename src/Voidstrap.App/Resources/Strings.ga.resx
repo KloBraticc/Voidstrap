@@ -4929,9 +4929,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Glac páirt sa Freastalaí is gaire</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Cluiche Pas Faisnéise</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Seinnteoir Ceoil</value>
   </data>
@@ -5210,15 +5207,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Dún an fhuinneog seo</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Pasanna imreoir</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Taispeáin gach pas cluiche ar leis an imreoir nó atá cruthaithe aige.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Praghas (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Scaoileadh</value>

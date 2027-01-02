@@ -4929,9 +4929,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>ចូលរួមជាមួយម៉ាស៊ីនមេដែលនៅជិតបំផុត។</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ព័ត៌មាន GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>កម្មវិធីចាក់តន្ត្រី</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>បិទបង្អួចនេះ។</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>អ្នកលេង Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>បង្ហាញ gamepass ទាំងអស់ដែលជាកម្មសិទ្ធិ ឬបង្កើតដោយអ្នកលេង។</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>តម្លៃ (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>ការចេញផ្សាយ</value>

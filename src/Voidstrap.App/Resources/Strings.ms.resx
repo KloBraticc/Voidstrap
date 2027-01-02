@@ -5071,9 +5071,6 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Sertai pelayan terdekat</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Maklumat GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Pemain muzik</value>
   </data>
@@ -5352,15 +5349,6 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Tutup tetingkap ini</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepass pemain</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Memaparkan semua gamepass yang dimiliki atau dicipta oleh pemain.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Harga (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Keluaran</value>

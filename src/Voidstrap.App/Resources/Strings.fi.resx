@@ -5086,9 +5086,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Liity lähimmälle palvelimelle</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass-tiedot</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Musiikkisoitin</value>
   </data>
@@ -5367,15 +5364,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Sulje tämä ikkuna</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Pelaajan pelipassit</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Näyttää kaikki pelaajan omistamat tai luomat pelipassit.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Hinta (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Julkaisut</value>

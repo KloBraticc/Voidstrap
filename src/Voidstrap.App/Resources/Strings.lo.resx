@@ -4929,9 +4929,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>ເຂົ້າຮ່ວມເຄື່ອງແມ່ຂ່າຍທີ່ໃກ້ທີ່ສຸດ</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>ຂໍ້ມູນ GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>ເຄື່ອງຫຼິ້ນເພງ</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ປິດໜ້າຈໍນີ້</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Gamepasses ຂອງຜູ້ນ</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>ສະແດງ gamepasses ທັງໝົດເປັນເຈົ້າຂອງ ຫຼືສ້າງໂດຍຜູ້ນ.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>ລາຄາ (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>ການປ່ອຍ</value>

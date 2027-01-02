@@ -4929,9 +4929,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Ymunwch â'r Gweinydd Agosaf</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Gwybodaeth GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Chwaraewr Cerddoriaeth</value>
   </data>
@@ -5210,15 +5207,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Caewch y ffenestr hon</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Pasiau Gêm Chwaraewr</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Yn arddangos pob tocyn gêm y mae'r chwaraewr yn berchen arno neu'n ei greu.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Pris (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Rhyddhau</value>

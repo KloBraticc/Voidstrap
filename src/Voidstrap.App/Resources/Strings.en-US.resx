@@ -5234,9 +5234,6 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Join Closest Server</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>GamePass Info</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Music Player</value>
   </data>
@@ -5515,15 +5512,6 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Close this window</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Player Gamepasses</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Displays all gamepasses owned or created by the player.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Price (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Releases</value>

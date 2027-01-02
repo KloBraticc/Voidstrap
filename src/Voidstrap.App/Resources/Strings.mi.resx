@@ -4928,9 +4928,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Hono Tūmau Tata</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>Nga korero GamePass</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>Pūoro puoro</value>
   </data>
@@ -5209,15 +5206,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>Katia tenei matapihi</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>Ko nga Gamepasses Player</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>Ka whakaatu i nga paahi kemu katoa na te kaitakaro i hanga ranei.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>Utu (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>Tukunga</value>

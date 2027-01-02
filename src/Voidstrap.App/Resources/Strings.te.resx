@@ -4929,9 +4929,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>సన్నిహిత సర్వర్లో చేరండి</value>
   </data>
-  <data name="Ui.Misc2.GamePassInfo" xml:space="preserve">
-    <value>గేమ్పాస్ సమాచారం</value>
-  </data>
   <data name="Ui.Misc2.MusicPlayer" xml:space="preserve">
     <value>మ్యూజిక్ ప్లేయర్</value>
   </data>
@@ -5210,15 +5207,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Ui.Misc2.CloseThisWindow" xml:space="preserve">
     <value>ఈ విండోను మూసివేయండి</value>
-  </data>
-  <data name="Ui.Misc2.PlayerGamepasses" xml:space="preserve">
-    <value>ప్లేయర్ గేమ్పాస్లు</value>
-  </data>
-  <data name="Ui.Misc2.DisplaysAllGamepassesOwnedOrCreated" xml:space="preserve">
-    <value>ప్లేయర్ యాజమాన్యంలోని లేదా సృష్టించిన అన్ని గేమ్పాస్లను ప్రదర్శిస్తుంది.</value>
-  </data>
-  <data name="Ui.Misc2.PriceR" xml:space="preserve">
-    <value>ధర (R$)</value>
   </data>
   <data name="Ui.Misc2.Releases" xml:space="preserve">
     <value>విడుదలలు</value>
