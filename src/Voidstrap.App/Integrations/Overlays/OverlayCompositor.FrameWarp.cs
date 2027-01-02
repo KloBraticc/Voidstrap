@@ -651,7 +651,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private Interop.RECT CropToClient(ref Interop.RECT frame)
         {
-            if (_warp == null || !Interop.GetClientRect(_robloxHwnd, out Interop.RECT client) || client.Right <= 0 || client.Bottom <= 0)
+            if (!Interop.GetClientRect(_robloxHwnd, out Interop.RECT client) || client.Right <= 0 || client.Bottom <= 0)
                 return default;
             Interop.MapWindowPoints(_robloxHwnd, IntPtr.Zero, ref client, 2);
             if (client.Left < frame.Left || client.Top < frame.Top || client.Right > frame.Right || client.Bottom > frame.Bottom)
