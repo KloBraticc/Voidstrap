@@ -936,9 +936,9 @@ function Get-ExpectedPackageNames {
     )
 
     if ($Rid.StartsWith('osx-', [System.StringComparison]::Ordinal)) {
-        if ($IsWindowsHost -and -not $script:PackageContext.Shell.Wsl) { return @("Voidstrap-$Rid.tar.gz") }
-        if ($IsWindowsHost -or $IsLinuxHost) { return @("Voidstrap-$Rid.dmg", "Voidstrap-$Rid.tar.gz") }
-        return @("Voidstrap-$Rid.dmg", "Voidstrap-$Rid.zip")
+        $archive = if (Test-Path -LiteralPath (Join-Path $MacOut "Voidstrap-$Rid.tar.gz")) { "Voidstrap-$Rid.tar.gz" } else { "Voidstrap-$Rid.zip" }
+        if ($IsWindowsHost -and -not $script:PackageContext.Shell.Wsl) { return @($archive) }
+        return @("Voidstrap-$Rid.dmg", $archive)
     }
     $names = @("Voidstrap_${Version}_$Rid.tar.gz")
     $architectures = @(switch ($Rid) {

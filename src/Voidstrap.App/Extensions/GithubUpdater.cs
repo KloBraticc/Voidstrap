@@ -218,14 +218,15 @@ public static class GithubUpdater
         );
     }
 
+    private static readonly string[] MacArchives = [".zip", ".tar.gz"];
+
     private static string MacAssetName =>
         "Voidstrap-"
         + (
             System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.Arm64
                 ? "osx-arm64"
                 : "osx-x64"
-        )
-        + ".zip";
+        );
 
     private static string? CurrentMacBundle()
     {
@@ -243,9 +244,13 @@ public static class GithubUpdater
 
     private static GithubReleaseAsset? FindMacAsset(Voidstrap.Models.APIs.GitHub.GithubRelease release)
     {
-        return release.Assets?.FirstOrDefault(asset =>
-            asset != null && string.Equals(asset.Name, MacAssetName, StringComparison.Ordinal) && IsInstallableAsset(asset)
-        );
+        return MacArchives
+            .Select(extension =>
+                release.Assets?.FirstOrDefault(asset =>
+                    asset != null && string.Equals(asset.Name, MacAssetName + extension, StringComparison.Ordinal) && IsInstallableAsset(asset)
+                )
+            )
+            .FirstOrDefault(asset => asset != null);
     }
 
     private static async Task<string?> GetLatestMacVersionTagAsync(CancellationToken cancellationToken)
@@ -328,7 +333,11 @@ public static class GithubUpdater
             string archive = Path.Combine(tempDirectory, asset.Name);
             await DownloadToFileAsync(asset.BrowserDownloadUrl, archive, asset.Digest ?? "", cancellationToken).ConfigureAwait(false);
             string extracted = Path.Combine(tempDirectory, "extracted");
-            await RunMacToolAsync("/usr/bin/ditto", ["-x", "-k", archive, extracted], cancellationToken).ConfigureAwait(false);
+            Directory.CreateDirectory(extracted);
+            if (archive.EndsWith(".zip", StringComparison.Ordinal))
+                await RunMacToolAsync("/usr/bin/ditto", ["-x", "-k", archive, extracted], cancellationToken).ConfigureAwait(false);
+            else
+                await RunMacToolAsync("/usr/bin/tar", ["-xzf", archive, "-C", extracted], cancellationToken).ConfigureAwait(false);
             string? fresh = Directory.GetDirectories(extracted, "*.app").FirstOrDefault();
             if (fresh == null || !File.Exists(Path.Combine(fresh, "Contents", "MacOS", Path.GetFileName(Paths.Process))))
             {
@@ -774,6 +783,8 @@ public static class GithubUpdater
         return true;
     }
 
+    internal static bool IsLoadingLibraries { get; private set; }
+
     private static void LoadBundledAssemblies()
     {
         System.Reflection.Assembly? entry = System.Reflection.Assembly.GetEntryAssembly();
@@ -783,6 +794,7 @@ public static class GithubUpdater
         Queue<System.Reflection.Assembly> pending = new();
         pending.Enqueue(entry);
         int loaded = 0;
+        IsLoadingLibraries = true;
         while (pending.Count > 0)
         {
             System.Reflection.Assembly assembly = pending.Dequeue();
@@ -798,6 +810,7 @@ public static class GithubUpdater
                 catch (Exception ex) when (ex is FileNotFoundException or FileLoadException or BadImageFormatException) { }
             }
         }
+        IsLoadingLibraries = false;
         App.Logger.WriteLine(
             "GitHubUpdater",
             "Loaded " + loaded + " libraries before replacing the running file, so shutting down after the update cannot fail"

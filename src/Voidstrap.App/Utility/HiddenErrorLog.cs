@@ -647,6 +647,8 @@ internal static partial class HiddenErrorLog
             return true;
         if (ex is RobloxBadges.RateLimitedException or Http.RateLimitedException)
             return true;
+        if (GithubUpdater.IsLoadingLibraries && ex is FileNotFoundException)
+            return true;
         if (
             ex.GetType().Name == "PathAtlasCapacityExceededException"
             && ex.Message.Contains("requires a bounded retry", StringComparison.Ordinal)

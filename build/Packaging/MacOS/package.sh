@@ -189,6 +189,28 @@ if [ "$(uname -s)" != "Darwin" ]; then
     [ -s "$DMG" ] || { echo "The macOS disk image is empty"; exit 1; }
     commit_artifact "$DMG" "$DMG_TARGET"
   fi
+  if command -v python3 >/dev/null 2>&1 && [ "$(uname -s)" = "Linux" ]; then
+    python3 - "$APPLICATION" "$ARCHIVE" <<'PYTHON'
+import os
+import sys
+import zipfile
+
+application, archive = sys.argv[1:]
+parent = os.path.dirname(application)
+paths = sorted(os.path.join(folder, name) for folder, _, names in os.walk(application) for name in names)
+with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+    for path in paths:
+        entry = zipfile.ZipInfo(os.path.relpath(path, parent))
+        entry.create_system = 3
+        entry.external_attr = os.stat(path).st_mode << 16
+        entry.compress_type = zipfile.ZIP_DEFLATED
+        with open(path, "rb") as source, output.open(entry, "w") as target:
+            while block := source.read(1 << 20):
+                target.write(block)
+PYTHON
+    commit_artifact "$ARCHIVE" "$ARCHIVE_TARGET"
+    exit 0
+  fi
   TARBALL="$STAGE/Voidstrap-$RID.tar"
   EXECUTABLES=(Voidstrap.app/Contents/MacOS/Voidstrap Voidstrap.app/Contents/MacOS/voidstrap-virtualdisplay)
   if [ -f "$APPLICATION/Contents/MacOS/Voidstrap.net11" ]; then
