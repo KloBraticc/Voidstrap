@@ -451,7 +451,7 @@ public sealed class GameVideoView : ContentControl
                 }
                 if (!ReferenceEquals(Content, view))
                 {
-                    view.Dispose();
+                    DisposeView(view);
                     return true;
                 }
                 CoreWebView2 created = view.CoreWebView2!;
@@ -537,13 +537,32 @@ public sealed class GameVideoView : ContentControl
 
     private void ReleaseView()
     {
-        if (_core is { } core)
+        CoreWebView2? core = _core;
+        _core = null;
+        _view = null;
+        if (core == null)
+            return;
+        try
         {
             core.WebMessageReceived -= VideoWebMessageReceived;
             core.ProcessFailed -= Core_ProcessFailed;
         }
-        _core = null;
-        _view = null;
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, "The game video player was already gone: " + ex.Message);
+        }
+    }
+
+    private static void DisposeView(WebView2CompositionControl? view)
+    {
+        try
+        {
+            view?.Dispose();
+        }
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, "The game video player did not close cleanly: " + ex.Message);
+        }
     }
 
     private void DisposeFailed(WebView2CompositionControl? view)
@@ -552,7 +571,7 @@ public sealed class GameVideoView : ContentControl
             ReleaseView();
         if (view != null && ReferenceEquals(Content, view))
             Content = null;
-        view?.Dispose();
+        DisposeView(view);
         SetVideoLoading(false);
     }
 
@@ -651,6 +670,6 @@ public sealed class GameVideoView : ContentControl
         WebView2CompositionControl? view = _view;
         ReleaseView();
         Content = null;
-        view?.Dispose();
+        DisposeView(view);
     }
 }
