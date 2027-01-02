@@ -13,15 +13,20 @@
 
 	<PropertyGroup Condition="'$(CrateShell)' == ''">
 		<CrateTarget>x86_64-pc-windows-msvc</CrateTarget>
+		<CrateTarget Condition="'$(CrateRid)' == 'osx-x64'">x86_64-apple-darwin</CrateTarget>
+		<CrateTarget Condition="'$(CrateRid)' == 'osx-arm64'">aarch64-apple-darwin</CrateTarget>
 		<CargoFolder Condition="Exists('$(USERPROFILE)/.cargo/bin/cargo.exe')">$(USERPROFILE)/.cargo/bin/</CargoFolder>
-		<CrateArguments>--release --locked --quiet --target $(CrateTarget) --target-dir &quot;$(CrateTargetDirectory)&quot;</CrateArguments>
+		<CrateFlags Condition="$(CrateRid.StartsWith('osx'))">--config &quot;target.$(CrateTarget).rustflags=['-Clink-arg=-install_name','-Clink-arg=@rpath/$(CrateFile)']&quot;</CrateFlags>
+		<CrateMacSdk Condition="$(CrateRid.StartsWith('osx'))">$(MSBuildThisFileDirectory)macos-sdk/cargo.toml</CrateMacSdk>
+		<CrateArguments Condition="'$(CrateMacSdk)' != ''">--config &quot;$(CrateMacSdk)&quot;</CrateArguments>
+		<CrateArguments>$(CrateArguments) $(CrateFlags) --release --locked --quiet --target $(CrateTarget) --target-dir &quot;$(CrateTargetDirectory)&quot;</CrateArguments>
 		<CrateBuilt>$(CrateTargetDirectory)/$(CrateTarget)/release/$(CrateFile)</CrateBuilt>
 		<CrateLibrary Condition="'$(CrateLibrary)' == ''">$(CrateBuilt)</CrateLibrary>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<CrateSource Include="$(MSBuildThisFileFullPath);$(CrateDirectory)Cargo.toml;$(CrateDirectory)Cargo.lock;$(CrateDirectory)src/**/*" />
-		<CrateSource Include="$(MSBuildThisFileDirectory).cargo/config.toml" Condition="'$(CrateShell)' == ''" />
+		<CrateSource Include="$(MSBuildThisFileDirectory).cargo/config.toml;$(CrateMacSdk)" Condition="'$(CrateShell)' == ''" />
 		<CrateSource Include="$(MSBuildThisFileDirectory)../$(CrateScript)" Condition="'$(CrateShell)' != ''" />
 	</ItemGroup>
 
@@ -37,7 +42,7 @@
 		<Exec Command="$(CrateShell) $(CrateScript) $(Crate) $(CrateRid) &quot;$(CrateLibrary)&quot; &quot;$(CrateTargetDirectory)&quot;" WorkingDirectory="$(MSBuildThisFileDirectory).." IgnoreExitCode="$(CrateOptional)" IgnoreStandardErrorWarningFormat="true" />
 	</Target>
 
-	<Target Name="BuildWithCargo" Condition="'$(CrateShell)' == '' And !$(CrateRid.StartsWith('osx')) And Exists('$(CrateDirectory)Cargo.toml')" Inputs="@(CrateSource)" Outputs="$(CrateLibrary)">
+	<Target Name="BuildWithCargo" Condition="'$(CrateShell)' == '' And Exists('$(CrateDirectory)Cargo.toml')" Inputs="@(CrateSource)" Outputs="$(CrateLibrary)">
 		<MSBuild Projects="$(MSBuildThisFileFullPath)" Targets="Prepare" Properties="CrateRid=$(CrateRid)" RemoveProperties="Crate;CrateLibrary;CrateOptional;CrateTargetDirectory" />
 		<Exec Command="&quot;$(CargoFolder)cargo&quot; build $(CrateArguments)" WorkingDirectory="$(CrateDirectory)" IgnoreExitCode="$(CrateOptional)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 		<Copy Condition="'$(CrateLibrary)' != '$(CrateBuilt)' And Exists('$(CrateBuilt)')" SourceFiles="$(CrateBuilt)" DestinationFiles="$(CrateLibrary)" />

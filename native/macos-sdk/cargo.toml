@@ -1,0 +1,10 @@
+[target.x86_64-apple-darwin]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld64.lld", "-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[target.aarch64-apple-darwin]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld64.lld", "-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[env]
+SDKROOT = { value = "macos-sdk", relative = true }

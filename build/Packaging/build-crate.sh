@@ -23,7 +23,7 @@ esac
 
 HOST="$(uname -s)"
 case "$HOST:$TRIPLE" in
-  Linux:*-linux-*|Darwin:*-apple-darwin|FreeBSD:*-freebsd) ;;
+  Linux:*-linux-*|Linux:*-apple-darwin|Darwin:*-apple-darwin|FreeBSD:*-freebsd) ;;
   *) skip "$RID cannot be built on $HOST" ;;
 esac
 
@@ -75,6 +75,12 @@ esac
 
 COMMAND=(cargo build)
 BUILD_TARGET="$TRIPLE"
+case "$TRIPLE" in
+  *-apple-darwin) COMMAND+=(--config "target.$TRIPLE.rustflags=['-Clink-arg=-install_name','-Clink-arg=@rpath/$FILE']") ;;
+esac
+case "$HOST:$TRIPLE" in
+  Linux:*-apple-darwin) COMMAND+=(--config "$ROOT/native/macos-sdk/cargo.toml") ;;
+esac
 
 [ -x "$ZIGBUILD_HOME/bin/cargo-zigbuild" ] && PATH="$ZIGBUILD_HOME/bin:$PATH"
 if [ "$WANTS_ZIGBUILD" = 1 ] && command -v cargo-zigbuild >/dev/null 2>&1 && { command -v zig >/dev/null 2>&1 || "$(dirname "$(command -v cargo-zigbuild)")/python" -c "import ziglang" >/dev/null 2>&1 || python3 -c "import ziglang" >/dev/null 2>&1; }; then

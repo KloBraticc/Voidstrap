@@ -172,6 +172,9 @@ jobs:
           for program in Voidstrap voidstrap-virtualdisplay; do
             lipo "Voidstrap.app/Contents/MacOS/$program" -verify_arch ${{ matrix.arch }}
           done
+          for library in libvoidimage libvoidrpc libvoidlog libvoidstate; do
+            grep --quiet --text "$library.dylib" Voidstrap.app/Contents/MacOS/Voidstrap || { echo "$library.dylib is missing from the app"; exit 1; }
+          done
       - name: Run the self test of the app
         timeout-minutes: 15
         env:
