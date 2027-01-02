@@ -86,7 +86,7 @@ public sealed unsafe partial class MacOSKeyboardLayout : IDisposable
 		'/' or '?' => 0xBF,
 		'`' or '~' => 0xC0,
 		'[' or '{' => 0xDB,
-		'\\' or '|' or '¥' => 0xDC,
+		'\\' or '|' or 'Â¥' => 0xDC,
 		']' or '}' => 0xDD,
 		'\'' or '"' => 0xDE,
 		_ => 0
