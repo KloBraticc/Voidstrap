@@ -14,7 +14,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private const double StopShare = 0.95;
         private const double SteadyRefreshes = 0.03;
         private const double MostEarly = 0.8;
-        private const double LongestUnlimitedDelayMs = 40;
+        private const double LongestMarginMs = 1.5;
 
         private readonly double[] _frames = new double[LongCapacity];
         private readonly double[] _captures = new double[LongCapacity];
@@ -32,7 +32,6 @@ namespace Voidstrap.Integrations.FrameGeneration
         private double _refreshCount;
         private double _switchSinceMs;
         private double _pausedUntilMs;
-        private bool _beyond;
         private bool _rested;
         private double _stepRest;
         private int _kept = Capacity;
@@ -47,8 +46,6 @@ namespace Voidstrap.Integrations.FrameGeneration
         public double SlotMs { get; private set; }
 
         public bool Generating { get; private set; }
-
-        public bool Unlimited { get; set; }
 
         public double PictureMs { get; set; }
 
@@ -176,8 +173,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         public bool UpdateMode(double nowMs)
         {
             double share = _intervalCount >= 8 ? Math.Max(RefreshMs, PictureMs) / IntervalMs : double.PositiveInfinity;
-            double most = Unlimited ? double.MaxValue : Generating && !_beyond ? StopShare : StartShare;
-            bool wanted = share < most && IntervalMs < LongestIntervalMs * (Generating ? 1.2 : 1) && (Generating || nowMs >= _pausedUntilMs);
+            bool wanted = share < (Generating ? StopShare : StartShare) && IntervalMs < LongestIntervalMs * (Generating ? 1.2 : 1) && (Generating || nowMs >= _pausedUntilMs);
             if (wanted == Generating)
             {
                 _switchSinceMs = 0;
@@ -188,7 +184,6 @@ namespace Voidstrap.Integrations.FrameGeneration
             if (nowMs - _switchSinceMs < (wanted ? 400 : 1500))
                 return false;
             Generating = wanted;
-            _beyond = share >= StartShare;
             _switchSinceMs = 0;
             return true;
         }
@@ -276,9 +271,9 @@ namespace Voidstrap.Integrations.FrameGeneration
                 return IntervalMs;
             Array.Copy(_delays, _sorted, count);
             Array.Sort(_sorted, 0, count);
-            double largest = _sorted[count == DelaySamples ? count - 2 : count - 1] + (Unlimited ? Math.Min(RefreshMs * 0.6, 3) : RefreshMs * 0.1);
+            double largest = _sorted[count == DelaySamples ? count - 2 : count - 1] + Math.Min(RefreshMs * 0.35, LongestMarginMs);
             double longest = (Math.Max(IntervalMs, _spanMs) + RefreshMs) * 2;
-            return Math.Clamp(largest, 0, Unlimited ? Math.Max(longest, LongestUnlimitedDelayMs) : longest);
+            return Math.Clamp(largest, 0, longest);
         }
 
         private double AverageInterval()

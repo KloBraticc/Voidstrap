@@ -10,12 +10,14 @@ namespace Voidstrap.Integrations.Overlays
     internal sealed partial class OverlayCompositor
     {
         private const uint QueuedFrames = 16;
-        private const int FewestOutputs = 8;
+        private const int FewestOutputs = 5;
+        private const int LargestOutputs = 8;
         private const int MostOutputs = 12;
         private const int OutputPixels = 34_000_000;
+        private const int SpareOutputs = 4;
         private const double GpuWindowMs = 1000;
-        private const double CostlyGpuShare = 0.25;
-        private const double UselessGpuShare = 0.5;
+        private const double CostlyGpuShare = 0.08;
+        private const double UselessGpuShare = 0.15;
         private const double LongestShutterMs = 8;
         private const double LongestMomentGapMs = 2;
         private const int MostFailures = 4;
@@ -104,9 +106,6 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (_interpolator == null)
                 return;
-            if (_unlimited)
-                _moments.Retry(QpcMs);
-            _timeline.Unlimited = _unlimited && _moments.Count > 1 && !Steering;
             if (_unlimited == FrameGenSettings.Unlimited)
                 return;
             try
@@ -132,7 +131,7 @@ namespace Voidstrap.Integrations.Overlays
         }
 
         private string DescribeMode() =>
-            _unlimited ? "unlimited, every refresh of the display shows several generated moments" : "it starts once Roblox runs below the display rate";
+            (_unlimited ? "unlimited, " : "") + "it starts once Roblox runs below the display rate";
 
         private bool RendersInSoftware()
         {
@@ -181,7 +180,7 @@ namespace Voidstrap.Integrations.Overlays
             _interpolator = null;
             _batches?.Dispose();
             _batches = null;
-            _unlimited = _timeline.Unlimited = false;
+            _unlimited = false;
             ResetFrameGen();
         }
 
@@ -467,7 +466,8 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             bool started = false;
             double pairStartMs = double.NaN;
-            int most = Math.Clamp(OutputPixels / (_width * _height), FewestOutputs, MostOutputs);
+            int room = Math.Clamp(OutputPixels / (_width * _height), LargestOutputs, MostOutputs);
+            int most = Math.Clamp((int)Math.Ceiling((_timeline.IntervalMs + _batches.WaitMs) / _timeline.RefreshMs) + SpareOutputs, FewestOutputs, room);
             int step, left = _unlimited ? _moments.Burst : int.MaxValue;
             _timeline.PictureMs = _unlimited ? _timeline.RefreshMs : FrameGenSettings.PictureMs(_timeline.IntervalMs, _timeline.RefreshMs);
             while (
@@ -635,10 +635,11 @@ namespace Voidstrap.Integrations.Overlays
         private void AdaptDetail(double windowMs)
         {
             int before = _detail!.WorkPixels;
-            double idle = _gpuTime!.ReadIdle(), share = _unlimited ? _moments.Single(_gpuShare) : _gpuShare;
+            double idle = _gpuTime!.ReadIdle(), taken = _gpuShare * (1 - (double.IsFinite(idle) ? idle : 0));
+            double single = _unlimited ? _moments.Single(taken) : taken;
             if (_unlimited && _load.Step == 1)
                 _moments.Adapt(QpcMs, _gpuShare, idle, windowMs);
-            if (_detail.Adapt(share, windowMs))
+            if (_detail.Adapt(single, windowMs))
             {
                 ResizeInterpolator();
                 App.Logger.WriteLine(
@@ -647,7 +648,7 @@ namespace Voidstrap.Integrations.Overlays
                 );
                 return;
             }
-            if (_detail.Exhausted && _gpuShare > CostlyGpuShare && !_load.Reduce(QpcMs, _timeline.MostStep) && _gpuShare > UselessGpuShare)
+            if (_detail.Exhausted && taken > CostlyGpuShare && !_load.Reduce(QpcMs, _timeline.MostStep) && taken > UselessGpuShare)
                 PauseFrameGen($"it needs {_gpuShare * 100:0} percent of the graphics card", true);
         }
 

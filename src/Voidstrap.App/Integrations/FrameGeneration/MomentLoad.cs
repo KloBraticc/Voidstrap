@@ -2,29 +2,24 @@ namespace Voidstrap.Integrations.FrameGeneration
 {
     internal sealed class MomentLoad
     {
-        private const int First = 2;
-
-        private const double LeastShare = 0.15;
-        private const double MostShare = 0.35;
-        private const double UnknownShare = 0.2;
-        private const double FreeUse = 0.6;
-        private const double SharedWork = 2;
+        private const double LeastShare = 0.03;
+        private const double MostShare = 0.06;
+        private const double FreeUse = 0.1;
+        private const double SharedWork = 1;
         private const double Heavy = 1.1;
         private const double WorthRaising = 1.2;
         private const double PatienceMs = 1000;
         private const double MostPatienceMs = 120000;
         private const double SettledMs = 20000;
-        private const double RetryMs = 30000;
-        private const double LongestBurstMs = 3;
+        private const double LongestBurstMs = 1;
 
-        private static int s_count = First;
+        private static int s_count = 1;
 
         private int _images;
         private int _made;
         private double _calmMs;
         private double _patienceMs = PatienceMs;
         private double _raisedAtMs = double.NegativeInfinity;
-        private double _loweredAtMs;
         private double _momentMs;
 
         public int Count => s_count;
@@ -43,7 +38,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public void Adapt(double nowMs, double share, double idle, double windowMs)
         {
-            double budget = double.IsFinite(idle) ? Math.Clamp((share + idle) * FreeUse, LeastShare, MostShare) : UnknownShare;
+            double budget = double.IsFinite(idle) ? Math.Clamp(idle * FreeUse, LeastShare, MostShare) : LeastShare;
             int fitting = (int)Math.Clamp(budget / share * (Average + SharedWork) - SharedWork, 1, Moments.Most);
             if (_made > 0)
                 _momentMs = share * windowMs / _made;
@@ -61,21 +56,12 @@ namespace Voidstrap.Integrations.FrameGeneration
             _raisedAtMs = nowMs;
         }
 
-        public void Retry(double nowMs)
-        {
-            if (s_count > 1 || nowMs - _loweredAtMs < Math.Max(_patienceMs, RetryMs))
-                return;
-            s_count = First;
-            _raisedAtMs = nowMs;
-        }
-
         public void Ease(double nowMs) => Lower(nowMs, Math.Max(1, s_count / 2));
 
         private void Lower(double nowMs, int count)
         {
             _patienceMs = nowMs - _raisedAtMs < SettledMs ? Math.Min(_patienceMs * 2, MostPatienceMs) : Math.Max(_patienceMs / 2, PatienceMs);
             _calmMs = 0;
-            _loweredAtMs = nowMs;
             s_count = count;
         }
     }
