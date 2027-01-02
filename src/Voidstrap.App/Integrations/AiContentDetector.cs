@@ -27,6 +27,14 @@ public static class AiContentDetector
 
     private static string CachePath => Path.Combine(Paths.Cache, "AiContentV2.json");
 
+    public static bool IsCacheReady => Volatile.Read(ref _cache) != null;
+
+    public static void PrepareCache()
+    {
+        lock (CacheLock)
+            LoadCache();
+    }
+
     public static AiContentResult? GetCached(long universeId)
     {
         if (universeId <= 0)

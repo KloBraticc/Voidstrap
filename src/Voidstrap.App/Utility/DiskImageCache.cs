@@ -24,8 +24,7 @@ internal static class DiskImageCache
     {
         if (string.IsNullOrWhiteSpace(remote) || !remote.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
             return remote ?? string.Empty;
-        string folder = Path.Combine(Paths.Cache, folderName);
-        string path = Path.Combine(folder, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(remote)))[..32] + ".img");
+        string path = PathOf(remote, folderName);
         try
         {
             if (File.Exists(path) && new FileInfo(path).Length > 0)
@@ -35,22 +34,66 @@ internal static class DiskImageCache
         {
         }
         if (ImageDownloads.TryAdd(path, 0))
-            _ = Task.Run(() => SaveImageAsync(remote, path, folder));
+            _ = Task.Run(() => SaveImageAsync(path, token => DownloadImageAsync(remote, token)));
         return remote;
     }
 
-    private static async Task SaveImageAsync(string remote, string path, string folder)
+    internal static async Task<byte[]?> ReadAsync(string remote, string folderName)
+    {
+        try
+        {
+            FileInfo file = new(PathOf(remote, folderName));
+            if (!file.Exists || file.Length is 0 or > MaxImageBytes)
+                return null;
+            byte[] data = await File.ReadAllBytesAsync(file.FullName).ConfigureAwait(false);
+            MarkAsUsed(file);
+            return data;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    private static void MarkAsUsed(FileInfo file)
+    {
+        try
+        {
+            file.LastWriteTimeUtc = DateTime.UtcNow;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+        }
+    }
+
+    internal static Task SaveAsync(string remote, string folderName, byte[] data)
+    {
+        string path = PathOf(remote, folderName);
+        return data.Length <= MaxImageBytes && ImageDownloads.TryAdd(path, 0)
+            ? SaveImageAsync(path, _ => Task.FromResult<byte[]?>(data))
+            : Task.CompletedTask;
+    }
+
+    private static string PathOf(string remote, string folderName) =>
+        Path.Combine(Paths.Cache, folderName, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(remote)))[..32] + ".img");
+
+    private static async Task<byte[]?> DownloadImageAsync(string remote, CancellationToken token)
+    {
+        using HttpResponseMessage response = await App.HttpClient.GetAsync(remote, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        return response.IsSuccessStatusCode
+            ? await Http.ReadBytesBoundedAsync(response.Content, MaxImageBytes, token).ConfigureAwait(false)
+            : null;
+    }
+
+    private static async Task SaveImageAsync(string path, Func<CancellationToken, Task<byte[]?>> read)
     {
         string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
             using CancellationTokenSource cts = new(TimeSpan.FromSeconds(30));
-            using HttpResponseMessage response = await App.HttpClient.GetAsync(remote, HttpCompletionOption.ResponseHeadersRead, cts.Token).ConfigureAwait(false);
-            if (!response.IsSuccessStatusCode)
+            if (await read(cts.Token).ConfigureAwait(false) is not { Length: > 0 } data)
                 return;
-            byte[] data = await Http.ReadBytesBoundedAsync(response.Content, MaxImageBytes, cts.Token).ConfigureAwait(false);
-            if (data.Length == 0)
-                return;
+            string folder = Path.GetDirectoryName(path)!;
             Directory.CreateDirectory(folder);
             await File.WriteAllBytesAsync(temporary, data, cts.Token).ConfigureAwait(false);
             File.Move(temporary, path, true);

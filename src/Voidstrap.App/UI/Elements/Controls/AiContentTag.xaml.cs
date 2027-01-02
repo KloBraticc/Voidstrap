@@ -24,21 +24,24 @@ public partial class AiContentTag : UserControl
         set => SetValue(UniverseIdProperty, value);
     }
 
-    private static void OnUniverseIdChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => _ = ((AiContentTag)d).RefreshAsync();
+    private static void OnUniverseIdChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) =>
+        _ = RefreshAsync(new WeakReference<AiContentTag>((AiContentTag)d), (long)e.NewValue);
 
-    private async Task RefreshAsync()
+    private static async Task RefreshAsync(WeakReference<AiContentTag> tag, long universeId)
     {
-        long universeId = UniverseId;
-        Show(null);
+        bool ready = AiContentDetector.IsCacheReady;
+        Show(tag, universeId, ready ? AiContentDetector.GetCached(universeId) : null);
         if (universeId <= 0)
             return;
-        AiContentResult? cached = await Task.Run(() => AiContentDetector.GetCached(universeId));
-        if (universeId != UniverseId)
-            return;
-        Show(cached);
-        AiContentResult? result = await Task.Run(() => AiContentDetector.CheckAsync(universeId));
-        if (universeId == UniverseId)
-            Show(result);
+        if (!ready)
+            Show(tag, universeId, await Task.Run(() => AiContentDetector.GetCached(universeId)));
+        Show(tag, universeId, await Task.Run(() => AiContentDetector.CheckAsync(universeId)));
+    }
+
+    private static void Show(WeakReference<AiContentTag> tag, long universeId, AiContentResult? result)
+    {
+        if (tag.TryGetTarget(out AiContentTag? target) && target.UniverseId == universeId)
+            target.Show(result);
     }
 
     private void Show(AiContentResult? result)

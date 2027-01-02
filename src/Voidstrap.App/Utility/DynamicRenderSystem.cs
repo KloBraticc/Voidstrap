@@ -1,5 +1,6 @@
 using System;
 using System.Buffers;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -707,7 +708,7 @@ namespace Voidstrap.Utility
                 return;
             img.Visibility = Visibility.Visible;
             int width = DecodeWidthFor(img);
-            if (CachePeek(CacheKey(uri, width > 0 ? width : FallbackDecodeWidth)) is BitmapSource ready)
+            if (PeekLoaded(uri, width > 0 ? width : FallbackDecodeWidth) is BitmapSource ready)
                 img.Source = ready;
             if (img.IsLoaded)
             {
@@ -913,6 +914,12 @@ namespace Voidstrap.Utility
             );
         }
 
+        private static void QueueEval(Entry entry)
+        {
+            if (entry.Img.TryGetTarget(out Image? img) && FindScrollViewer(img) is ScrollViewer sv && _watchers.TryGetValue(sv, out Watcher? w))
+                QueueEval(sv, w);
+        }
+
         private static void Evaluate(ScrollViewer sv, Watcher w)
         {
             try
@@ -954,12 +961,12 @@ namespace Voidstrap.Utility
                     catch
                     {
                         if (!entry.Loaded)
-                            StartEntryLoad(sv, w, entry, img);
+                            StartEntryLoad(entry, img);
                         continue;
                     }
 
                     if (!entry.Loaded && near.IntersectsWith(bounds))
-                        StartEntryLoad(sv, w, entry, img);
+                        StartEntryLoad(entry, img);
                     else if (entry.Loaded && !far.IntersectsWith(bounds) && CachePeek(CacheKey(entry.Uri, entry.DecodeWidth)) != null)
                     {
                         entry.Loaded = false;
@@ -1002,7 +1009,7 @@ namespace Voidstrap.Utility
             EnqueueAssign(img, uri, bmp);
         }
 
-        private static void StartEntryLoad(ScrollViewer sv, Watcher watcher, Entry entry, Image img)
+        private static void StartEntryLoad(Entry entry, Image img)
         {
             if (entry.Loading || Environment.TickCount64 < entry.RetryAfter)
                 return;
@@ -1019,20 +1026,21 @@ namespace Voidstrap.Utility
                 return;
             }
             entry.Loading = true;
-            _ = LoadEntryAsync(sv, watcher, entry, img, entry.DecodeWidth);
+            _ = LoadEntryAsync(img.Dispatcher, entry, entry.DecodeWidth);
         }
 
-        private static async Task LoadEntryAsync(ScrollViewer sv, Watcher watcher, Entry entry, Image img, int decodeWidth)
+        private static async Task LoadEntryAsync(Dispatcher dispatcher, Entry entry, int decodeWidth)
         {
             BitmapSource? bmp = await GetOrDecodeAsync(entry.Uri, decodeWidth).ConfigureAwait(false);
-            EnqueueAssign(img, entry.Uri, bmp);
-            await img.Dispatcher.InvokeAsync(
+            if (entry.Img.TryGetTarget(out Image? img))
+                EnqueueAssign(img, entry.Uri, bmp);
+            await dispatcher.InvokeAsync(
                 () =>
                 {
                     entry.Loading = false;
                     entry.Loaded = bmp != null && decodeWidth >= entry.DecodeWidth;
                     if (bmp != null && !entry.Loaded)
-                        QueueEval(sv, watcher);
+                        QueueEval(entry);
                     entry.Attempts = bmp == null ? entry.Attempts + 1 : 0;
                     entry.RetryAfter = bmp == null ? Environment.TickCount64 + RetryDelayMs(entry.Attempts) : 0;
                 },
@@ -1041,14 +1049,7 @@ namespace Voidstrap.Utility
             if (bmp != null)
                 return;
             await Task.Delay(RetryDelayMs(entry.Attempts)).ConfigureAwait(false);
-            await img.Dispatcher.InvokeAsync(
-                () =>
-                {
-                    if (_watchers.TryGetValue(sv, out Watcher? current) && ReferenceEquals(current, watcher))
-                        QueueEval(sv, watcher);
-                },
-                DispatcherPriority.Loaded
-            );
+            await dispatcher.InvokeAsync(() => QueueEval(entry), DispatcherPriority.Loaded);
         }
 
         private static int RetryDelayMs(int attempts)
@@ -1296,6 +1297,11 @@ namespace Voidstrap.Utility
             }
         }
 
+        private static BitmapSource? PeekLoaded(string uri, int decodeWidth) =>
+            CachePeek(CacheKey(uri, decodeWidth))
+            ?? CachePeek(CacheKey(uri, MaxDecodeWidth))
+            ?? CachePeek(CacheKey(uri, FallbackDecodeWidth));
+
         private static void CachePut(string key, BitmapSource img, int generation)
         {
             if (img == null)
@@ -1382,6 +1388,22 @@ namespace Voidstrap.Utility
             return GetOrDecodeAsync(uri, decodeWidth);
         }
 
+        private static readonly ConcurrentDictionary<string, string> KeptPictures = new(StringComparer.Ordinal);
+
+        internal static void Keep(string uri, string folderName) => KeptPictures[uri] = folderName;
+
+        internal static async Task<bool> LoadKeptAsync(string uri, string folderName, int decodeWidth)
+        {
+            Keep(uri, folderName);
+            return await GetOrDecodeAsync(uri, decodeWidth).ConfigureAwait(false) != null;
+        }
+
+        private static async Task<BitmapSource?> DecodeKeptAsync(string uri, string folderName, int decodeWidth)
+        {
+            byte[]? bytes = await DiskImageCache.ReadAsync(uri, folderName).ConfigureAwait(false);
+            return bytes == null ? null : await DecodeBytesAsync(bytes, decodeWidth).ConfigureAwait(false);
+        }
+
         private static Task<BitmapSource?> GetOrDecodeAsync(string uri, int decodeWidth)
         {
             string key = CacheKey(uri, decodeWidth);
@@ -1431,6 +1453,12 @@ namespace Voidstrap.Utility
                 foreach (string candidate in AppImage.GetCandidates(uri, decodeWidth))
                 {
                     byte[]? bytes = ByteCacheGet(candidate);
+                    string? keptIn = bytes == null ? KeptPictures.GetValueOrDefault(candidate) : null;
+                    if (keptIn != null && await DecodeKeptAsync(candidate, keptIn, decodeWidth).ConfigureAwait(false) is { } kept)
+                    {
+                        CachePut(key, kept, generation);
+                        return kept;
+                    }
                     if (bytes == null)
                     {
                         try
@@ -1453,6 +1481,8 @@ namespace Voidstrap.Utility
                     if (result == null)
                         continue;
                     CachePut(key, result, generation);
+                    if (keptIn != null)
+                        _ = DiskImageCache.SaveAsync(candidate, keptIn, bytes);
                     return result;
                 }
                 return null;
