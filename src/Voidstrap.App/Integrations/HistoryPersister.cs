@@ -261,6 +261,14 @@ public sealed class HistoryPersister : IDisposable
 
     private static readonly TimeSpan DesktopHistoryRetention = TimeSpan.FromDays(5);
 
+    private const int LockedFileAttempts = 5;
+
+    private const int DamagedFileAttempts = 2;
+
+    private static readonly TimeSpan ReadRetryDelay = TimeSpan.FromMilliseconds(60);
+
+    private static readonly JsonDocumentOptions EntryOptions = new() { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip };
+
     private const string LOG_IDENT = "HistoryPersister";
 
     private readonly ActivityWatcher _activityWatcher;
@@ -286,16 +294,77 @@ public sealed class HistoryPersister : IDisposable
         _liveTimer = new Timer(OnLiveTick, null, TimeSpan.FromMinutes(10.0), TimeSpan.FromMinutes(10.0));
     }
 
-    internal static List<ActivityData> ReadStored()
+    internal static async Task<List<ActivityData>> ReadStoredAsync(CancellationToken token = default)
     {
-        if (!File.Exists(Paths.ServerHistory))
-            return [];
-        return JsonFile
-            .Deserialize<List<ActivityData>>(Paths.ServerHistory, JsonOptions.Tolerant, MaxHistoryBytes)
+        string path = Paths.ServerHistory;
+        List<ActivityData> sessions = [];
+        for (int attempt = 1; File.Exists(path); attempt++)
+        {
+            try
+            {
+                sessions = Parse(JsonFile.ReadText(path, MaxHistoryBytes));
+                break;
+            }
+            catch (Exception ex) when (
+                ex is IOException or UnauthorizedAccessException && attempt < LockedFileAttempts
+                || ex is JsonException or InvalidDataException && attempt < DamagedFileAttempts
+            )
+            {
+                await Task.Delay(ReadRetryDelay * attempt, token).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is JsonException or InvalidDataException)
+            {
+                App.Logger.WriteWarning(LOG_IDENT, "The saved play history is damaged, using its backup: " + ex.Message);
+                sessions = ReadBackup(path + ".bak");
+                break;
+            }
+        }
+        return sessions
             .Where(IsWithinDesktopRetention)
             .OrderByDescending(static session => session.TimeJoined)
             .Take(MaxHistoryEntries)
             .ToList();
+    }
+
+    private static List<ActivityData> ReadBackup(string path)
+    {
+        try
+        {
+            return File.Exists(path) ? Parse(JsonFile.ReadText(path, MaxHistoryBytes)) : [];
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            App.Logger.WriteWarning(LOG_IDENT, "The backup of the play history could not be read: " + ex.Message);
+            return [];
+        }
+    }
+
+    private static List<ActivityData> Parse(string json)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<List<ActivityData>>(json, JsonOptions.Tolerant) ?? [];
+        }
+        catch (JsonException)
+        {
+            using JsonDocument document = JsonDocument.Parse(json, EntryOptions);
+            if (document.RootElement.ValueKind != JsonValueKind.Array)
+                throw;
+            List<ActivityData> sessions = [];
+            foreach (JsonElement item in document.RootElement.EnumerateArray())
+            {
+                try
+                {
+                    if (item.Deserialize<ActivityData>(JsonOptions.Tolerant) is { } session)
+                        sessions.Add(session);
+                }
+                catch (JsonException ex)
+                {
+                    App.Logger.WriteWarning(LOG_IDENT, "Skipped a damaged entry of the play history: " + ex.Message);
+                }
+            }
+            return sessions;
+        }
     }
 
     public static bool IsWithinDesktopRetention(ActivityData? activity)
@@ -387,7 +456,10 @@ public sealed class HistoryPersister : IDisposable
                 current.Add(live);
             }
         }
-        List<ActivityData> value = Merge(await LoadExistingAsync(token).ConfigureAwait(continueOnCapturedContext: false), current);
+        List<ActivityData> stored = await ReadStoredAsync(token).ConfigureAwait(false);
+        foreach (ActivityData session in stored)
+            TrimLogs(session);
+        List<ActivityData> value = Merge(stored, current);
         Directory.CreateDirectory(Paths.Library);
         token.ThrowIfCancellationRequested();
         JsonFile.SerializeAtomic(_historyFilePath, value, JsonOptions.Indented);
@@ -395,39 +467,6 @@ public sealed class HistoryPersister : IDisposable
         {
             LibrarySessionCounts.Record(value, current);
             await Task.Run(() => PlayTimeStore.Accumulate(value, liveKey), token).ConfigureAwait(continueOnCapturedContext: false);
-        }
-    }
-
-    private Task<List<ActivityData>> LoadExistingAsync(CancellationToken token)
-    {
-        try
-        {
-            if (!File.Exists(_historyFilePath))
-            {
-                return Task.FromResult(new List<ActivityData>());
-            }
-            if (new FileInfo(_historyFilePath).Length > 16777216)
-            {
-                return Task.FromResult(new List<ActivityData>());
-            }
-            token.ThrowIfCancellationRequested();
-            List<ActivityData> entries = JsonFile.Deserialize<List<ActivityData>>(_historyFilePath, JsonOptions.Tolerant, 16777216);
-            foreach (ActivityData entry in entries.Where(IsWithinDesktopRetention))
-            {
-                TrimLogs(entry);
-            }
-            return Task.FromResult(
-                entries.Where(IsWithinDesktopRetention).OrderByDescending((ActivityData x) => x.TimeJoined).Take(MaxHistoryEntries).ToList()
-            );
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("HistoryPersister", ex);
-            return Task.FromResult(new List<ActivityData>());
         }
     }
 

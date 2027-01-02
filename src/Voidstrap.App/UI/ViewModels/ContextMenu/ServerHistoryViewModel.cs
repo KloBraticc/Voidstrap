@@ -20,10 +20,6 @@ internal sealed class ServerHistoryViewModel : NotifyPropertyChangedViewModel, I
 
     private const int MaxChecksPerRound = 12;
 
-    private const int ReadAttempts = 5;
-
-    private static readonly TimeSpan ReadRetryDelay = TimeSpan.FromMilliseconds(150);
-
     private static readonly TimeSpan DetailsTimeout = TimeSpan.FromSeconds(20);
 
     private static readonly TimeSpan CheckAgainAfter = TimeSpan.FromMinutes(2);
@@ -178,7 +174,7 @@ internal sealed class ServerHistoryViewModel : NotifyPropertyChangedViewModel, I
             do
             {
                 _reloadWanted = false;
-                List<ActivityData> stored = await ReadStoredAsync();
+                List<ActivityData> stored = await Task.Run(() => HistoryPersister.ReadStoredAsync(_token), _token);
                 _token.ThrowIfCancellationRequested();
                 Merge(stored);
                 _hasLoaded = true;
@@ -202,21 +198,6 @@ internal sealed class ServerHistoryViewModel : NotifyPropertyChangedViewModel, I
         finally
         {
             _isLoading = false;
-        }
-    }
-
-    private async Task<List<ActivityData>> ReadStoredAsync()
-    {
-        for (int attempt = 1; ; attempt++)
-        {
-            try
-            {
-                return await Task.Run(HistoryPersister.ReadStored, _token);
-            }
-            catch (IOException) when (attempt < ReadAttempts)
-            {
-                await Task.Delay(ReadRetryDelay, _token);
-            }
         }
     }
 
