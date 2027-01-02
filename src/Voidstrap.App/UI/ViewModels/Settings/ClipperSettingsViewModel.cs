@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
@@ -10,10 +11,6 @@ namespace Voidstrap.UI.ViewModels.Settings;
 internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 {
     public static ClipperSettingsViewModel Instance { get; } = new();
-
-    private IReadOnlyList<ChoiceOption<string>> _outputDevices = [];
-
-    private IReadOnlyList<ChoiceOption<string>> _microphoneDevices = [];
 
     private ClipperSettingsViewModel()
     {
@@ -28,10 +25,10 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
         if (!SupportsAudioDeviceSelection)
             return;
         ClipperPreferences current = Current;
-        (_outputDevices, _microphoneDevices) = await Task.Run(() =>
+        (List<ChoiceOption<string>> outputs, List<ChoiceOption<string>> microphones) = await Task.Run(() =>
             (DeviceOptions(DataFlow.Render, current.OutputDevice), DeviceOptions(DataFlow.Capture, current.MicrophoneDevice)));
-        OnPropertyChanged(nameof(OutputDevices));
-        OnPropertyChanged(nameof(MicrophoneDevices));
+        ShowDevices(OutputDevices, outputs);
+        ShowDevices(MicrophoneDevices, microphones);
         OnPropertyChanged(nameof(OutputDevice));
         OnPropertyChanged(nameof(MicrophoneDevice));
     }
@@ -188,9 +185,9 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
         set => Update(draft => draft with { Microphone = value });
     }
 
-    public IReadOnlyList<ChoiceOption<string>> OutputDevices => _outputDevices;
+    public ObservableCollection<ChoiceOption<string>> OutputDevices { get; } = [];
 
-    public IReadOnlyList<ChoiceOption<string>> MicrophoneDevices => _microphoneDevices;
+    public ObservableCollection<ChoiceOption<string>> MicrophoneDevices { get; } = [];
 
     public string OutputDevice
     {
@@ -387,6 +384,25 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
             options.Add(new(selected, static () => Strings.OverlayDiagnostics_Unavailable));
         return options;
     }
+
+    private static void ShowDevices(ObservableCollection<ChoiceOption<string>> shown, List<ChoiceOption<string>> found)
+    {
+        for (int index = shown.Count - 1; index >= 0; index--)
+        {
+            if (!found.Exists(option => IsSame(option, shown[index])))
+                shown.RemoveAt(index);
+        }
+        for (int index = 0; index < found.Count; index++)
+        {
+            if (index >= shown.Count || !IsSame(shown[index], found[index]))
+                shown.Insert(index, found[index]);
+        }
+        while (shown.Count > found.Count)
+            shown.RemoveAt(shown.Count - 1);
+    }
+
+    private static bool IsSame(ChoiceOption<string> first, ChoiceOption<string> second) =>
+        string.Equals(first.Value, second.Value, StringComparison.Ordinal) && string.Equals(first.Label, second.Label, StringComparison.Ordinal);
 
     private static void Relabel<T>(IReadOnlyList<ChoiceOption<T>> options)
     {
