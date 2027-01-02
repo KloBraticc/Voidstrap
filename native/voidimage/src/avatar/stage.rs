@@ -3,9 +3,10 @@ use super::clock::Clock;
 use super::crew::Crew;
 use super::draw::{Moment, Renderer, Target};
 use super::motion::Motion;
+use super::replay::{Replay, Still};
 use super::scene::Scene;
 use super::texture::Texture;
-use super::view::Camera;
+use super::view::{Camera, View};
 use super::work;
 use std::cell::UnsafeCell;
 use std::ffi::c_void;
@@ -21,6 +22,8 @@ const HEADROOM: f64 = 1.15;
 const SMOOTH_INTERVAL: f64 = 1.0 / 90.0;
 const HELD_INTERVAL: f64 = 1.0 / 144.0;
 const CALM_INTERVAL: f64 = 1.0 / 32.0;
+const REPLAY_INTERVAL: f64 = 1.0 / 24.0;
+const LIVELY_INTERVAL: f64 = 1.0 / 36.0;
 const STEP_SLACK: f64 = 0.25;
 const LONGEST_STEP: f64 = 0.1;
 const PHASE_GAIN: f64 = 0.1;
@@ -194,6 +197,7 @@ struct Job {
     elapsed: f64,
     due: f64,
     slot: usize,
+    replays: bool,
 }
 
 struct Playing {
@@ -216,6 +220,7 @@ struct Painter<'a> {
     renderer: Option<(u32, Renderer)>,
     crew: (usize, Crew),
     last: Option<(u32, Option<*const Texture>, (u32, u32))>,
+    replay: Option<(u32, (u32, u32), Option<Replay>)>,
     time: f64,
     animation_time: f64,
     playing: Option<Playing>,
@@ -236,6 +241,7 @@ impl<'a> Painter<'a> {
             renderer: None,
             crew: (0, Crew::new(0)),
             last: None,
+            replay: None,
             time: 0.0,
             animation_time: 0.0,
             playing: None,
@@ -251,8 +257,10 @@ impl<'a> Painter<'a> {
     fn run(&mut self) {
         while let Some(job) = self.plan() {
             let started = Instant::now();
-            self.draw(&job);
-            self.adapt(started.elapsed().as_secs_f64());
+            if !job.replays || !self.replay(&job) {
+                self.draw(&job);
+                self.adapt(started.elapsed().as_secs_f64());
+            }
             let reached = self.clock.wait_until(job.due);
             let late = reached - job.due;
             self.time = if late.abs() > self.clock.period * 0.5 { reached } else { job.due + late * PHASE_GAIN };
@@ -297,8 +305,12 @@ impl<'a> Painter<'a> {
         if self.time <= 0.0 {
             self.time = now;
         }
+        let replays = controls.motion.stands() && self.playing.is_none() && backdrop.is_none();
         let interval = if controls.motion.is_held() {
             HELD_INTERVAL
+        } else if replays {
+            let is_lively = matches!(&self.replay, Some((_, _, Some(replay))) if replay.is_lively());
+            if is_lively { LIVELY_INTERVAL } else { REPLAY_INTERVAL }
         } else if self.playing.is_some() && self.every_frame {
             SMOOTH_INTERVAL
         } else if controls.calm || !self.every_frame && !controls.motion.is_steered() {
@@ -309,10 +321,12 @@ impl<'a> Painter<'a> {
             SMOOTH_INTERVAL
         };
         let mut due = self.time + self.cadence.max(steps(interval, period)) as f64 * period;
-        if due < now {
+        if replays {
+            due = self.clock.next_beat(steps(interval, period) as f64 * period);
+        } else if due < now {
             due += ((now - due) / period).ceil() * period;
         }
-        let elapsed = (due - self.time).min(LONGEST_STEP);
+        let elapsed = (due - self.time).clamp(0.0, LONGEST_STEP);
         if !controls.still {
             self.animation_time += elapsed;
         }
@@ -321,11 +335,56 @@ impl<'a> Painter<'a> {
         }
         self.playing.take_if(|playing| playing.time >= playing.seconds);
         let camera = controls.motion.advance(elapsed, &scene, size.1 as f64 / size.0 as f64, backdrop.is_some());
-        let side = |length: u32| ((length as f64 * self.detail).round() as usize).max(1);
-        Some(Job { scene, version: controls.version, backdrop, camera, size, width: side(size.0), height: side(size.1), elapsed, due, slot: controls.drawn % FRAMES })
+        let detail = if replays { 1.0 } else { self.detail };
+        let side = |length: u32| ((length as f64 * detail).round() as usize).max(1);
+        Some(Job { scene, version: controls.version, backdrop, camera, size, width: side(size.0), height: side(size.1), elapsed, due, slot: controls.drawn % FRAMES, replays })
+    }
+
+    fn replay(&mut self, job: &Job) -> bool {
+        let known = self.replay.take().filter(|(version, size, _)| (*version, *size) == (job.version, job.size));
+        let Some(mut replay) = known.map_or_else(|| self.begin_replay(job), |(_, _, replay)| replay) else {
+            self.replay = Some((job.version, job.size, None));
+            return false;
+        };
+        let (range, amount) = replay.at(self.animation_time);
+        let missing: Vec<(usize, f64)> = replay.missing(range.clone()).collect();
+        for (index, time) in missing {
+            let still = self.record(job, time);
+            replay.keep(index, still);
+        }
+        let frame = unsafe { &mut *self.shared.frames[job.slot].get() };
+        frame.pixels.resize(job.width * job.height, 0);
+        (frame.width, frame.height, frame.scene) = (job.width, job.height, job.version);
+        replay.draw(range, amount, &mut frame.pixels, job.width);
+        self.replay = Some((job.version, job.size, Some(replay)));
+        true
+    }
+
+    fn begin_replay(&mut self, job: &Job) -> Option<Replay> {
+        let view = View::new(&job.camera, job.width, job.height, 1, &job.scene);
+        let first = self.record(job, 0.0);
+        let mut replay = Replay::new(&job.scene, &view, first.size())?;
+        replay.keep(0, first);
+        Some(replay)
+    }
+
+    fn record(&mut self, job: &Job, time: f64) -> Still {
+        let mut pixels = vec![0; job.width * job.height];
+        self.render(job, &mut pixels, Moment { time, act: None }, 1.0);
+        Still::new(&pixels, job.width)
     }
 
     fn draw(&mut self, job: &Job) {
+        let playing = self.playing.take();
+        let moment = Moment { time: self.animation_time, act: playing.as_ref().map(Playing::act) };
+        let frame = unsafe { &mut *self.shared.frames[job.slot].get() };
+        frame.pixels.resize(job.width * job.height, 0);
+        (frame.width, frame.height, frame.scene) = (job.width, job.height, job.version);
+        self.render(job, &mut frame.pixels, moment, job.elapsed);
+        self.playing = playing;
+    }
+
+    fn render(&mut self, job: &Job, pixels: &mut [u32], moment: Moment, elapsed: f64) {
         let helpers = (job.size.0 as usize * job.size.1 as usize / PIXELS_PER_THREAD).min(work::threads() - 1);
         if self.crew.0 != helpers {
             self.crew = (helpers, Crew::new(helpers));
@@ -334,12 +393,8 @@ impl<'a> Painter<'a> {
             self.renderer = Some((job.version, Renderer::new(job.scene.clone())));
         }
         let Some((_, renderer)) = &mut self.renderer else { return };
-        let frame = unsafe { &mut *self.shared.frames[job.slot].get() };
-        frame.pixels.resize(job.width * job.height, 0);
-        (frame.width, frame.height, frame.scene) = (job.width, job.height, job.version);
-        let target = Target { pixels: &mut frame.pixels, width: job.width, height: job.height };
-        let moment = Moment { time: self.animation_time, act: self.playing.as_ref().map(Playing::act) };
-        renderer.render(target, &job.camera, moment, job.elapsed, job.backdrop.as_deref(), &mut self.crew.1);
+        let target = Target { pixels, width: job.width, height: job.height };
+        renderer.render(target, &job.camera, moment, elapsed, job.backdrop.as_deref(), &mut self.crew.1);
     }
 
     fn adapt(&mut self, cost: f64) {

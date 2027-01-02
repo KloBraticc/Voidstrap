@@ -59,6 +59,10 @@ impl Motion {
         self.turning = false;
     }
 
+    pub fn stands(&self) -> bool {
+        self.stance.is_some() && !self.is_steered()
+    }
+
     pub fn is_held(&self) -> bool {
         self.held
     }

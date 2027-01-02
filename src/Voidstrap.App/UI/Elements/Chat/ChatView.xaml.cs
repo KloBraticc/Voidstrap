@@ -143,8 +143,8 @@ public partial class ChatView : UserControl
 
     private void OnWindowChanged(object? sender, EventArgs e)
     {
-        _model.IsPaused = _window?.WindowState == System.Windows.WindowState.Minimized;
-        _model.IsAttentive = Friend.IsAwake = Me.IsAwake = !_model.IsPaused && (Host == null || Host.IsActive);
+        _model.IsPaused = Friend.IsPaused = Me.IsPaused = _window?.WindowState == System.Windows.WindowState.Minimized;
+        _model.IsAttentive = !_model.IsPaused && (Host == null || Host.IsActive);
     }
 
     private void OnModelChanged(object? sender, PropertyChangedEventArgs e)
@@ -286,10 +286,8 @@ public partial class ChatView : UserControl
     {
         bool hasWords = !string.IsNullOrWhiteSpace(Words.Text);
         Send.Visibility = hasWords ? Visibility.Visible : Visibility.Collapsed;
-        if (!hasWords || !Words.IsKeyboardFocused)
-            return;
-        Me.Stir();
-        Run(_model.NoteTypingAsync);
+        if (hasWords && Words.IsKeyboardFocused)
+            Run(_model.NoteTypingAsync);
     }
 
     private void Send_Click(object sender, RoutedEventArgs e)

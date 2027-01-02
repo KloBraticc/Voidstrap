@@ -16,6 +16,7 @@ mod outfit;
 mod raster;
 mod reader;
 mod render_file;
+mod replay;
 mod scene;
 mod shade;
 mod shadow;

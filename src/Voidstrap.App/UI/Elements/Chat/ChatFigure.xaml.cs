@@ -3,7 +3,6 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
-using System.Windows.Threading;
 using Voidstrap.Integrations;
 using Wpf.Ui.Common;
 
@@ -27,8 +26,6 @@ public partial class ChatFigure : UserControl
 
     private static readonly TimeSpan TryAgainAfter = TimeSpan.FromSeconds(8);
 
-    private static readonly TimeSpan LivelyFor = TimeSpan.FromSeconds(8);
-
     private static readonly CubicEase Settle = new() { EasingMode = EasingMode.EaseOut };
 
     public static readonly DependencyProperty UserIdProperty = DependencyProperty.Register(
@@ -45,15 +42,13 @@ public partial class ChatFigure : UserControl
         new PropertyMetadata(1d, static (sender, _) => ((ChatFigure)sender).Fit())
     );
 
-    private readonly DispatcherTimer _calmDown;
-
     private CancellationTokenSource? _load;
 
     private AvatarFigure? _figure;
 
     private BitmapSource? _picture;
 
-    private bool _isAwake = true;
+    private bool _isPaused;
 
     public ChatFigure()
     {
@@ -61,8 +56,6 @@ public partial class ChatFigure : UserControl
         Stage.Turning = false;
         Stage.Shown += OnStageShown;
         Stage.Failed += OnStageFailed;
-        _calmDown = new DispatcherTimer(DispatcherPriority.Background) { Interval = LivelyFor };
-        _calmDown.Tick += OnCalmDown;
         Fit();
     }
 
@@ -80,35 +73,21 @@ public partial class ChatFigure : UserControl
 
     public bool FacesRight { get; set; }
 
-    public bool IsAwake
+    public bool IsPaused
     {
-        get => _isAwake;
+        get => _isPaused;
         set
         {
-            _isAwake = value;
-            Stir();
+            _isPaused = value;
+            UpdateStage();
         }
     }
 
-    public void Stir()
-    {
-        _calmDown.Stop();
-        bool isLively = _isAwake && IsLoaded && IsVisible && _figure != null && !LinuxUiPerformance.ReducedMotion && !LowEndPc.Processor;
-        Stage.Still = !isLively;
-        if (isLively)
-            _calmDown.Start();
-    }
-
-    private void OnCalmDown(object? sender, EventArgs e)
-    {
-        _calmDown.Stop();
-        Stage.Still = true;
-    }
+    private void UpdateStage() => Stage.SetActive(IsLoaded && IsVisible && !_isPaused, true);
 
     public void Rest()
     {
         StopLoading();
-        _calmDown.Stop();
         Show(null, null);
     }
 
@@ -122,7 +101,8 @@ public partial class ChatFigure : UserControl
     {
         Stage.Stance = FacesRight ? TurnedInwards : -TurnedInwards;
         Side.ScaleX = FacesRight ? -1 : 1;
-        Stage.SetActive(IsVisible, true);
+        Stage.Still = LinuxUiPerformance.ReducedMotion;
+        UpdateStage();
         Return();
     }
 
@@ -132,11 +112,7 @@ public partial class ChatFigure : UserControl
         Rest();
     }
 
-    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-    {
-        Stage.SetActive(IsLoaded && IsVisible, true);
-        Stir();
-    }
+    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => UpdateStage();
 
     private void StopLoading()
     {
@@ -205,7 +181,6 @@ public partial class ChatFigure : UserControl
             Body.Opacity = 0;
         else if (picture != null || !arrives)
             Arrive();
-        Stir();
     }
 
     private void OnStageShown(object? sender, EventArgs e) => Arrive();
@@ -252,7 +227,6 @@ public partial class ChatFigure : UserControl
     {
         if (!IsVisible || _figure == null && _picture == null || LinuxUiPerformance.ReducedMotion)
             return;
-        Stir();
         Squash.BeginAnimation(ScaleTransform.ScaleYProperty, CreateBounce());
         ShowMark(mood);
         if (_figure is { } figure)

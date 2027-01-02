@@ -1,3 +1,4 @@
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 const DEFAULT_PERIOD: f64 = 1.0 / 60.0;
@@ -10,11 +11,16 @@ pub struct Clock {
 
 impl Clock {
     pub fn new() -> Clock {
-        Clock { start: Instant::now(), period: DEFAULT_PERIOD, until_check: 0 }
+        static START: OnceLock<Instant> = OnceLock::new();
+        Clock { start: *START.get_or_init(Instant::now), period: DEFAULT_PERIOD, until_check: 0 }
     }
 
     pub fn now(&self) -> f64 {
         self.start.elapsed().as_secs_f64()
+    }
+
+    pub fn next_beat(&self, interval: f64) -> f64 {
+        ((self.now() / interval + 0.5).floor() + 1.0) * interval
     }
 
     #[cfg(not(windows))]
@@ -48,6 +54,10 @@ impl Clock {
     pub fn wait_until(&self, due: f64) -> f64 {
         const SHORTEST_FLUSH: f64 = 0.0005;
         const HOLLOW_LIMIT: u32 = 4;
+        let spare = due - self.now() - self.period * 1.5;
+        if spare > 0.0 {
+            std::thread::sleep(Duration::from_secs_f64(spare));
+        }
         let mut now = self.now();
         let mut hollow = 0;
         loop {
