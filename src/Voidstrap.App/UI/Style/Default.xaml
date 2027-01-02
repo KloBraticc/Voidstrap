@@ -63,11 +63,14 @@
                 <ContentPresenter Name="HeaderContentPresenter" Grid.Column="1" Content="{TemplateBinding HeaderedContentControl.Header}" TextElement.Foreground="{TemplateBinding Control.Foreground}" />
               </Grid>
               <Border Name="ContentPresenterBorder" Grid.Row="1" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" Height="0" Opacity="0.0" ui:ExpanderReveal.IsOpen="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}">
-                <ContentPresenter Name="ContentPresenter" Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" />
+                <ContentPresenter Name="ContentPresenter" Visibility="Collapsed" Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" />
               </Border>
             </Grid>
           </Border>
           <ControlTemplate.Triggers>
+            <Trigger SourceName="ContentPresenterBorder" Property="ui:ExpanderReveal.IsContentShown" Value="True">
+              <Setter TargetName="ContentPresenter" Property="UIElement.Visibility" Value="Visible" />
+            </Trigger>
             <Trigger Property="Expander.IsExpanded" Value="True">
               <Setter TargetName="ContentPresenterBorder" Property="Border.BorderThickness" Value="0,1,0,0" />
             </Trigger>

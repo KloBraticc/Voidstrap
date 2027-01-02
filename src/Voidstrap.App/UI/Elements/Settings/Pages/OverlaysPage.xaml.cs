@@ -80,6 +80,7 @@ public partial class OverlaysPage : UiPage, ISubPageHost
         _keystrokes.PropertyChanged += OnKeystrokesChanged;
         _clipper.Activate();
         _ = _clipperSettings.ReloadAsync();
+        _ = Task.Run(static () => ClockDisplay.Options);
         ClipperInlineSettings.KeybindRequested -= OnClipperKeybindRequested;
         ClipperInlineSettings.KeybindRequested += OnClipperKeybindRequested;
         ShowCrosshairKey(null);

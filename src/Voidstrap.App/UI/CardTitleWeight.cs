@@ -22,17 +22,15 @@ public static class CardTitleWeight
         if (sender is not Control card)
             return;
 
-        object? header = card switch
-        {
-            CardControl control => control.Header,
-            CardExpander expander => expander.Header,
-            _ => card is ContentControl content ? content.Content : null
-        };
-
+        object? header = HeaderOf(card);
         switch (header)
         {
             case string:
-                ApplyToPresenter(card, header, card is CardExpander);
+                if (!ApplyToPresenter(card, header, card is CardExpander))
+                {
+                    card.SizeChanged -= OnCardFirstSized;
+                    card.SizeChanged += OnCardFirstSized;
+                }
                 break;
             case DependencyObject element:
                 if (card is CardExpander && element is FrameworkElement root && root.ReadLocalValue(FrameworkElement.VerticalAlignmentProperty) == DependencyProperty.UnsetValue)
@@ -43,13 +41,30 @@ public static class CardTitleWeight
         }
     }
 
+    private static object? HeaderOf(Control card) => card switch
+    {
+        CardControl control => control.Header,
+        CardExpander expander => expander.Header,
+        ContentControl content => content.Content,
+        _ => null
+    };
+
+    private static void OnCardFirstSized(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is not Control card)
+            return;
+        card.SizeChanged -= OnCardFirstSized;
+        if (HeaderOf(card) is string header)
+            ApplyToPresenter(card, header, card is CardExpander);
+    }
+
     private static void Apply(TextBlock title)
     {
         if (title.ReadLocalValue(TextBlock.FontWeightProperty) == DependencyProperty.UnsetValue)
             title.FontWeight = TitleWeight;
     }
 
-    private static void ApplyToPresenter(DependencyObject root, object header, bool center)
+    private static bool ApplyToPresenter(DependencyObject root, object header, bool center)
     {
         int count = VisualTreeHelper.GetChildrenCount(root);
         for (int i = 0; i < count; i++)
@@ -60,10 +75,12 @@ public static class CardTitleWeight
                 TextElement.SetFontWeight(presenter, TitleWeight);
                 if (center)
                     presenter.VerticalAlignment = VerticalAlignment.Center;
-                return;
+                return true;
             }
-            ApplyToPresenter(child, header, center);
+            if (ApplyToPresenter(child, header, center))
+                return true;
         }
+        return false;
     }
 
     private static TextBlock? FindFirstText(DependencyObject root)
