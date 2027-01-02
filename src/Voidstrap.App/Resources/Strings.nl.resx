@@ -8902,6 +8902,24 @@ Spelers: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Meedoen</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Nog geen berichten, zeg hallo</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Niet verzonden, klik om het opnieuw te proberen</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Bericht verborgen door Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Jij: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox heeft deze chat niet toegestaan. Controleer je chatinstellingen van Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Nieuwste berichten tonen</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Geen outfit voor de game</value>
   </data>

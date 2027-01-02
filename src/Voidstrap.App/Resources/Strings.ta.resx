@@ -8595,6 +8595,24 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>சேருங்கள்</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>இன்னும் செய்திகள் இல்லை, ஹாய் சொல்லுங்கள்</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>அனுப்பப்படவில்லை, மீண்டும் முயல கிளிக் செய்யவும்</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox இந்தச் செய்தியை மறைத்துள்ளது</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>நீங்கள்: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox இந்த அரட்டையை அனுமதிக்கவில்லை. உங்கள் Roblox அரட்டை அமைப்புகளைச் சரிபார்க்கவும்.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>மிகப் புதிய செய்திகளைக் காட்டு</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>விளையாட்டுக்கு உடை இல்லை</value>
   </data>

@@ -8590,6 +8590,24 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>לְהִצְטַרֵף</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>אין עדיין הודעות, אמרו שלום</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>לא נשלח, לחצו כדי לנסות שוב</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>ההודעה הוסתרה על ידי Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>אתם: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox לא אפשר את הצ'אט הזה. בדקו את הגדרות הצ'אט שלכם ב-Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>הצגת ההודעות החדשות ביותר</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ללא תלבושת למשחק</value>
   </data>

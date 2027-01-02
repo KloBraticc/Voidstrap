@@ -8595,6 +8595,24 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ተቀላቀል</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>እስካሁን መልእክት የለም፣ ሰላም ይበሉ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>አልተላከም፣ እንደገና ለመሞከር ጠቅ ያድርጉ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>መልእክቱ በRoblox ተደብቋል</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>እርስዎ፦ {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ይህን ውይይት አልፈቀደም። የRoblox የውይይት ቅንብሮችዎን ያረጋግጡ።</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>የቅርብ ጊዜ መልእክቶችን አሳይ</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>የጨዋታ አልባሳት የለም</value>
   </data>

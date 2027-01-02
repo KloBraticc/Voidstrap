@@ -8902,6 +8902,24 @@ Gracze: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Dołączyć</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Nie ma jeszcze wiadomości, przywitaj się</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Nie wysłano, kliknij, aby spróbować ponownie</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Wiadomość ukryta przez Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ty: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox nie zezwolił na ten czat. Sprawdź ustawienia czatu w Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Pokaż najnowsze wiadomości</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Brak stroju dla gry</value>
   </data>

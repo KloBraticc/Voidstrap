@@ -8596,6 +8596,24 @@ Parteċipanti: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Ingħaqad</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Għad m'hemmx messaġġi, għid bonġu</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Ma ntbagħatx, ikklikkja biex terġa' tipprova</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Messaġġ moħbi minn Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Int: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ma ppermettiex din iċ-chat. Iċċekkja s-settings taċ-chat ta' Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Uri l-aktar messaġġi ġodda</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>L-ebda ilbies għal-logħba</value>
   </data>

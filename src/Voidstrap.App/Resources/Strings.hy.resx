@@ -8596,6 +8596,24 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Միանալ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Դեռ հաղորդագրություններ չկան, բարևեք</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Չի ուղարկվել, սեղմեք՝ կրկին փորձելու համար</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Հաղորդագրությունը թաքցված է Roblox-ի կողմից</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Դուք՝ {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox-ը թույլ չտվեց այս զրույցը։ Ստուգեք Roblox-ի զրույցի ձեր կարգավորումները։</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Ցույց տալ ամենանոր հաղորդագրությունները</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Խաղի համար հանդերձանք չկա</value>
   </data>

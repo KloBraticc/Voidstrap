@@ -8596,6 +8596,24 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Приклучи се</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Сè уште нема пораки, поздравете</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Не е испратено, кликнете за повторен обид</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Пораката ја скри Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Вие: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox не го дозволи овој разговор. Проверете ги поставките за разговор на Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Прикажи ги најновите пораки</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Без облека за играта</value>
   </data>

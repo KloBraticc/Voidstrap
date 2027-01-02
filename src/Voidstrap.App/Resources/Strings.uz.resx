@@ -8595,6 +8595,24 @@ O'yinchilar: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Qo'shilish</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Hozircha xabar yoʻq, salom bering</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Yuborilmadi, qayta urinish uchun bosing</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Xabar Roblox tomonidan yashirilgan</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Siz: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox bu chatga ruxsat bermadi. Roblox chat sozlamalaringizni tekshiring.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Eng yangi xabarlarni koʻrsatish</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Oʻyin kiyimi yoʻq</value>
   </data>

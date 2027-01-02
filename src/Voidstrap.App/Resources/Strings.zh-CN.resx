@@ -8901,6 +8901,24 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>加入</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>还没有消息，打个招呼吧</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>未发送，点击重试</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>消息已被 Roblox 隐藏</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>您：{0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox 不允许此聊天。请检查您的 Roblox 聊天设置。</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>显示最新消息</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>无游戏装扮</value>
   </data>

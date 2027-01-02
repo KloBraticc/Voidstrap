@@ -8596,6 +8596,24 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>જોડાઓ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>હજી કોઈ સંદેશા નથી, હાય કહો</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>મોકલાયું નથી, ફરી પ્રયાસ કરવા ક્લિક કરો</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox એ સંદેશ છુપાવ્યો છે</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>તમે: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox એ આ ચેટને મંજૂરી આપી નથી. તમારી Roblox ચેટ સેટિંગ્સ તપાસો.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>સૌથી નવા સંદેશા બતાવો</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>રમત માટે કોઈ પોશાક નથી</value>
   </data>

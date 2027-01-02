@@ -8596,6 +8596,24 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ଯୋଗ ଦିଅନ୍ତୁ |</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବାର୍ତ୍ତା ନାହିଁ, ହାଏ କୁହନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ପଠାଯାଇନାହିଁ, ପୁଣି ଚେଷ୍ଟା କରିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ବାର୍ତ୍ତାଟିକୁ ଲୁଚାଇଛି</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ଆପଣ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ଏହି ଚାଟ୍‌କୁ ଅନୁମତି ଦେଲା ନାହିଁ। ଆପଣଙ୍କ Roblox ଚାଟ୍ ସେଟିଂସ୍ ଯାଞ୍ଚ କରନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>ସବୁଠାରୁ ନୂଆ ବାର୍ତ୍ତା ଦେଖାନ୍ତୁ</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ଖେଳ ପାଇଁ କୌଣସି ପୋଷାକ ନାହିଁ</value>
   </data>

@@ -8596,6 +8596,24 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ګډون وکړئ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>تر اوسه پیغام نشته، سلام ووایاست</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ونه لېږل شو، د بیا هڅې لپاره کلیک وکړئ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>پیغام د Roblox لخوا پټ شوی</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>تاسو: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox دا خبرې اترې اجازه نه کړې. د Roblox د خبرو اترو امستنې مو وګورئ.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>تر ټولو نوي پیغامونه وښایاست</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>د لوبې لپاره جامې نشته</value>
   </data>

@@ -8596,6 +8596,24 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Нэгдэх</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Одоогоор зурвас алга, мэндлээрэй</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Илгээгдсэнгүй, дахин оролдохын тулд дарна уу</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox зурвасыг нуусан</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Та: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox энэ чатыг зөвшөөрсөнгүй. Roblox чатын тохиргоогоо шалгана уу.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Хамгийн шинэ зурвасуудыг харуулах</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Тоглоомын хувцасгүй</value>
   </data>

@@ -8596,6 +8596,24 @@ Leikmenn: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Vertu með</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Engin skilaboð enn, heilsaðu</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Ekki sent, smelltu til að reyna aftur</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox faldi skilaboðin</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Þú: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox leyfði ekki þetta spjall. Athugaðu spjallstillingarnar þínar á Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Sýna nýjustu skilaboðin</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Enginn búningur fyrir leikinn</value>
   </data>

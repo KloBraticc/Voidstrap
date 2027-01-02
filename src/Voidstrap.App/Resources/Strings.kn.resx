@@ -8596,6 +8596,24 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ಸೇರಿಕೊಳ್ಳಿ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ಇನ್ನೂ ಸಂದೇಶಗಳಿಲ್ಲ, ಹಾಯ್ ಹೇಳಿ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ಕಳುಹಿಸಲಾಗಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ಸಂದೇಶವನ್ನು ಮರೆಮಾಡಿದೆ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ನೀವು: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ಈ ಚಾಟ್‌ಗೆ ಅನುಮತಿ ನೀಡಲಿಲ್ಲ. ನಿಮ್ಮ Roblox ಚಾಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>ಹೊಸ ಸಂದೇಶಗಳನ್ನು ತೋರಿಸಿ</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ಆಟಕ್ಕೆ ಉಡುಪು ಇಲ್ಲ</value>
   </data>

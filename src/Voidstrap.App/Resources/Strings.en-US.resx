@@ -8905,6 +8905,24 @@ Players: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Join</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>No messages yet, say hi</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Not sent, click to try again</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Message hidden by Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>You: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox did not allow this chat. Check your Roblox chat settings.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Show the newest messages</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>No game outfit</value>
   </data>

@@ -8902,6 +8902,24 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Присоединиться</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Сообщений пока нет, поздоровайтесь</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Не отправлено, нажмите, чтобы повторить</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Сообщение скрыто Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Вы: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox не разрешил этот чат. Проверьте настройки чата в Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Показать новейшие сообщения</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Без наряда для игры</value>
   </data>

@@ -8595,6 +8595,24 @@ Oyunçular: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Qoşulun</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Hələ mesaj yoxdur, salam ver</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Göndərilmədi, yenidən cəhd etmək üçün klikləyin</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesaj Roblox tərəfindən gizlədilib</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Siz: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox bu söhbətə icazə vermədi. Roblox söhbət ayarlarınızı yoxlayın.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Ən yeni mesajları göstər</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Oyun geyimi yoxdur</value>
   </data>

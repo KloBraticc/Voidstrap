@@ -8902,6 +8902,24 @@ Veikimo laikas: {1}
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Prisijunk</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Žinučių dar nėra, pasisveikinkite</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Neišsiųsta, spustelėkite ir bandykite dar kartą</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Žinutę paslėpė Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Jūs: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox neleido šio pokalbio. Patikrinkite savo Roblox pokalbių nustatymus.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Rodyti naujausias žinutes</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Nėra žaidimo aprangos</value>
   </data>

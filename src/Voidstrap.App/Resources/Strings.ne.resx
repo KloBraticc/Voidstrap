@@ -8596,6 +8596,24 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>सामेल हुनुहोस्</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>अहिलेसम्म सन्देश छैन, नमस्ते भन्नुहोस्</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>पठाइएन, फेरि प्रयास गर्न क्लिक गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ले सन्देश लुकायो</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>तपाईं: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ले यो च्याटलाई अनुमति दिएन। आफ्नो Roblox च्याट सेटिङ जाँच गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>सबैभन्दा नयाँ सन्देशहरू देखाउनुहोस्</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>खेलको लागि कुनै पोशाक छैन</value>
   </data>

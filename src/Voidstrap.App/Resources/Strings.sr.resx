@@ -8596,6 +8596,24 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Придружите се</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Још нема порука, поздрави</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Није послато, кликни да покушаш поново</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox је сакрио поруку</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ти: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox није дозволио ово ћаскање. Провери подешавања ћаскања на Roblox-у.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Прикажи најновије поруке</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Без одеће за игру</value>
   </data>

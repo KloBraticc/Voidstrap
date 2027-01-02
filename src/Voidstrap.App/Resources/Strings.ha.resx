@@ -8590,6 +8590,24 @@ Uptime: {1}
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Shiga</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Babu saƙonni tukuna, ka yi gaisuwa</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Ba a aika ba, danna don sake gwadawa</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ya ɓoye saƙon</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Kai: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox bai yarda da wannan hirar ba. Duba saitunan hirarka na Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Nuna sabbin saƙonni</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Babu kayan wasa</value>
   </data>

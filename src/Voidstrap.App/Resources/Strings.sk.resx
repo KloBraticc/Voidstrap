@@ -8596,6 +8596,24 @@ Hráči: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Pripojte sa</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Zatiaľ žiadne správy, pozdravte</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Neodoslané, kliknite a skúste to znova</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Správu skryl Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Vy: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox tento chat nepovolil. Skontrolujte svoje nastavenia chatu v Robloxe.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Zobraziť najnovšie správy</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Žiadny outfit pre hru</value>
   </data>

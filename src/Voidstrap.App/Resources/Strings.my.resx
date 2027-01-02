@@ -8595,6 +8595,24 @@ Voidstrap ဖိုင်တိုင်းကို ၎င်းကိုမထ
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ပူးပေါင်းပါ။</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>မက်ဆေ့ခ်ျ မရှိသေးပါ၊ နှုတ်ဆက်လိုက်ပါ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>မပို့ရသေးပါ၊ ထပ်ကြိုးစားရန် နှိပ်ပါ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox က မက်ဆေ့ခ်ျကို ဖျောက်ထားသည်</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>သင်: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox က ဤချတ်ကို ခွင့်မပြုပါ။ သင့် Roblox ချတ်ဆက်တင်များကို စစ်ဆေးပါ။</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>နောက်ဆုံးမက်ဆေ့ခ်ျများကို ပြရန်</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ဂိမ်းအတွက် ဝတ်စုံမရှိ</value>
   </data>

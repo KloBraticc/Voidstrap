@@ -8590,6 +8590,24 @@ Ciyaartoyda: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Ku biir</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Weli farriin ma jirto, salaan</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Lama dirin, guji si aad mar kale isugu daydo</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Farriinta waxaa qariyay Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Adiga: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ma oggolaan wadahadalkan. Hubi dejinta wadahadalka ee Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Muuji farriimaha ugu cusub</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Dhar ciyaareed ma jiro</value>
   </data>

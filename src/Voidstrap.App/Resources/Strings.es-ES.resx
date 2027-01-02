@@ -8901,6 +8901,24 @@ Jugadores: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Unirse</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Aún no hay mensajes, saluda</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>No enviado, haz clic para volver a intentarlo</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mensaje oculto por Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Tú: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox no ha permitido este chat. Revisa los ajustes de chat de Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Mostrar los mensajes más recientes</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Sin atuendo para el juego</value>
   </data>

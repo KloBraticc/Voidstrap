@@ -8596,6 +8596,24 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ເຂົ້າຮ່ວມ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ຍັງບໍ່ມີຂໍ້ຄວາມ, ທັກທາຍເລີຍ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ບໍ່ໄດ້ສົ່ງ, ຄລິກເພື່ອລອງໃໝ່</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>ຂໍ້ຄວາມຖືກເຊື່ອງໂດຍ Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ທ່ານ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ບໍ່ອະນຸຍາດການສົນທະນານີ້. ກວດເບິ່ງການຕັ້ງຄ່າການສົນທະນາ Roblox ຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>ສະແດງຂໍ້ຄວາມຫຼ້າສຸດ</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ບໍ່ມີຊຸດສຳລັບເກມ</value>
   </data>

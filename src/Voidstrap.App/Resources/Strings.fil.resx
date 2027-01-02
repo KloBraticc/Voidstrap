@@ -8900,6 +8900,24 @@ Mga player: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Sumali</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Wala pang mensahe, mag-hi ka na</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Hindi naipadala, i-click para subukan ulit</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Itinago ng Roblox ang mensahe</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ikaw: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Hindi pinayagan ng Roblox ang chat na ito. Tingnan ang mga setting mo sa chat ng Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Ipakita ang mga pinakabagong mensahe</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Walang outfit para sa laro</value>
   </data>

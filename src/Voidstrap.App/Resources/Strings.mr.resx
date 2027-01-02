@@ -8596,6 +8596,24 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>सामील व्हा</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>अजून संदेश नाहीत, हाय म्हणा</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>पाठवले नाही, पुन्हा प्रयत्न करण्यासाठी क्लिक करा</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ने संदेश लपवला आहे</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>तुम्ही: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ने या चॅटला परवानगी दिली नाही. तुमच्या Roblox चॅट सेटिंग्ज तपासा.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>सर्वात नवीन संदेश दाखवा</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>गेमसाठी पोशाख नाही</value>
   </data>

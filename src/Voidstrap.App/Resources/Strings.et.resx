@@ -8595,6 +8595,24 @@ Mängijad: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Liitu</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Sõnumeid veel pole, ütle tere</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Saatmata, klõpsa uuesti proovimiseks</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox peitis sõnumi</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Sina: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ei lubanud seda vestlust. Kontrolli oma Robloxi vestlusseadeid.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Näita uusimaid sõnumeid</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Mängul pole riietust</value>
   </data>

@@ -8595,6 +8595,24 @@ Voidstrap لائبریری کے خلاف ہر فائل کو انسٹال کرن�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>شمولیت</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ابھی کوئی پیغام نہیں، سلام کہیں</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>نہیں بھیجا گیا، دوبارہ کوشش کے لیے کلک کریں</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>پیغام Roblox نے چھپا دیا ہے</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>آپ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox نے اس چیٹ کی اجازت نہیں دی۔ اپنی Roblox چیٹ سیٹنگز دیکھیں۔</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>تازہ ترین پیغامات دکھائیں</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>گیم کے لیے کوئی لباس نہیں</value>
   </data>

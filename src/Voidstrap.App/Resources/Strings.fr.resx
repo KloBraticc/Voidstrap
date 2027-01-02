@@ -8900,6 +8900,24 @@ Joueurs : {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Rejoindre</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Aucun message pour l'instant, dites bonjour</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Non envoyé, cliquez pour réessayer</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Message masqué par Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Vous : {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox n'a pas autorisé cette discussion. Vérifiez vos paramètres de chat Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Afficher les messages les plus récents</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Aucune tenue pour le jeu</value>
   </data>

@@ -8902,6 +8902,24 @@ Jucători: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Alăturați-vă</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Încă nu sunt mesaje, salută</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Netrimis, dă clic ca să încerci din nou</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesaj ascuns de Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Tu: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox nu a permis acest chat. Verifică setările de chat din Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Arată cele mai noi mesaje</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Nicio ținută pentru joc</value>
   </data>

@@ -8595,6 +8595,24 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Далучайцеся</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Пакуль няма паведамленняў, павітайцеся</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Не адпраўлена, націсніце, каб паўтарыць</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Паведамленне схавана Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Вы: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox не дазволіў гэты чат. Праверце налады чата ў Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Паказаць найноўшыя паведамленні</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Без убору для гульні</value>
   </data>

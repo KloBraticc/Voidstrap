@@ -40,7 +40,7 @@ internal static class RobloxUserProfile
         JsonElement names = Child(header, "names");
         JsonElement counts = Child(header, "counts");
         JsonElement about = Child(components, "About");
-        string name = FirstText(RobloxChat.ReadString(user, "name"), RobloxChat.ReadString(names, "username"));
+        string name = FirstText(RobloxJson.ReadString(user, "name"), RobloxJson.ReadString(names, "username"));
         ProfileFriendship friendship = await friendshipTask.ConfigureAwait(false);
         return (
             UserProfileState.Ready,
@@ -48,9 +48,9 @@ internal static class RobloxUserProfile
             {
                 UserId = userId,
                 Name = name,
-                DisplayName = FirstText(RobloxChat.ReadString(user, "displayName"), RobloxChat.ReadString(names, "displayName", "primaryName"), name),
-                Description = FirstText(RobloxChat.ReadString(user, "description"), RobloxChat.ReadString(about, "description", "about", "bio")).Trim(),
-                Created = RobloxChat.ReadTime(user, "created"),
+                DisplayName = FirstText(RobloxJson.ReadString(user, "displayName"), RobloxJson.ReadString(names, "displayName", "primaryName"), name),
+                Description = FirstText(RobloxJson.ReadString(user, "description"), RobloxJson.ReadString(about, "description", "about", "bio")).Trim(),
+                Created = RobloxJson.ReadTime(user, "created"),
                 Verified = IsTrue(user, "hasVerifiedBadge") || IsTrue(header, "isVerified"),
                 Premium = IsTrue(header, "isPremium"),
                 Banned = IsTrue(user, "isBanned"),
@@ -82,10 +82,10 @@ internal static class RobloxUserProfile
             .ConfigureAwait(false);
         using (document)
         {
-            if (document == null || !RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "data"))
+            if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
                 return ProfileFriendship.Unknown;
             foreach (JsonElement item in items.EnumerateArray())
-                if (RobloxChat.ReadLong(item, "id") == userId)
+                if (RobloxJson.ReadLong(item, "id") == userId)
                     return ReadFriendship(item);
         }
         return ProfileFriendship.Unknown;
@@ -104,23 +104,23 @@ internal static class RobloxUserProfile
         List<ProfileTile> games = new();
         foreach (JsonElement item in Items(document))
         {
-            long universeId = RobloxChat.ReadLong(item, "id");
+            long universeId = RobloxJson.ReadLong(item, "id");
             if (universeId <= 0)
                 continue;
-            string creator = RobloxChat.ReadString(Child(item, "creator"), "name");
-            long visits = RobloxChat.ReadLong(item, "placeVisits");
+            string creator = RobloxJson.ReadString(Child(item, "creator"), "name");
+            long visits = RobloxJson.ReadLong(item, "placeVisits");
             games.Add(
                 new ProfileTile(
                     universeId,
-                    RobloxChat.ReadString(item, "name").Trim(),
+                    RobloxJson.ReadString(item, "name").Trim(),
                     favorites && creator.Length > 0 ? () => creator : () => string.Format(Strings.Ui_Profile_Visits, LibraryViewModel.FormatCount(visits))
                 )
                 {
-                    PlaceId = RobloxChat.ReadLong(Child(item, "rootPlace"), "id"),
+                    PlaceId = RobloxJson.ReadLong(Child(item, "rootPlace"), "id"),
                 }
             );
         }
-        return new ProfilePageResult(games, RobloxChat.ReadCursor(document.RootElement));
+        return new ProfilePageResult(games, RobloxJson.ReadCursor(document.RootElement));
     }
 
     public static async Task<ProfilePageResult?> GetCommunitiesAsync(long userId, CancellationToken token)
@@ -134,15 +134,15 @@ internal static class RobloxUserProfile
         foreach (JsonElement item in Items(document))
         {
             JsonElement group = Child(item, "group");
-            long id = RobloxChat.ReadLong(group, "id");
+            long id = RobloxJson.ReadLong(group, "id");
             if (id <= 0)
                 continue;
-            string role = RobloxChat.ReadString(Child(item, "role"), "name").Trim();
-            long members = RobloxChat.ReadLong(group, "memberCount");
+            string role = RobloxJson.ReadString(Child(item, "role"), "name").Trim();
+            long members = RobloxJson.ReadLong(group, "memberCount");
             groups.Add(
                 new ProfileTile(
                     id,
-                    RobloxChat.ReadString(group, "name").Trim(),
+                    RobloxJson.ReadString(group, "name").Trim(),
                     () => string.Join("  ·  ", new[] { role, string.Format(Strings.Ui_Profile_Members, LibraryViewModel.FormatCount(members)) }.Where(static part => part.Length > 0))
                 )
                 {
@@ -166,9 +166,9 @@ internal static class RobloxUserProfile
             return null;
         List<ProfileTile> badges = new();
         foreach (JsonElement item in Items(document))
-            if (RobloxChat.ReadLong(item, "id") is > 0 and long id)
-                badges.Add(new ProfileTile(id, FirstText(RobloxChat.ReadString(item, "displayName"), RobloxChat.ReadString(item, "name")).Trim()));
-        return new ProfilePageResult(badges, RobloxChat.ReadCursor(document.RootElement));
+            if (RobloxJson.ReadLong(item, "id") is > 0 and long id)
+                badges.Add(new ProfileTile(id, FirstText(RobloxJson.ReadString(item, "displayName"), RobloxJson.ReadString(item, "name")).Trim()));
+        return new ProfilePageResult(badges, RobloxJson.ReadCursor(document.RootElement));
     }
 
     public static async Task<List<string>> GetPreviousNamesAsync(long userId, CancellationToken token)
@@ -178,7 +178,7 @@ internal static class RobloxUserProfile
         );
         return document == null
             ? []
-            : Items(document).Select(static item => RobloxChat.ReadString(item, "name")).Where(static name => name.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            : Items(document).Select(static item => RobloxJson.ReadString(item, "name")).Where(static name => name.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
     public static async Task<(RobloxChatStatus Status, List<ProfileTile> People, string? Cursor)> GetPeopleAsync(
@@ -213,10 +213,10 @@ internal static class RobloxUserProfile
         {
             if (document == null)
                 return (status, [], null);
-            List<long> ids = Items(document).Select(static item => RobloxChat.ReadLong(item, "id")).Where(static id => id > 0).Distinct().ToList();
+            List<long> ids = Items(document).Select(static item => RobloxJson.ReadLong(item, "id")).Where(static id => id > 0).Distinct().ToList();
             await RobloxChat.ResolveUsersAsync(ids, token).ConfigureAwait(false);
             List<ProfileTile> people = ids.Select(RobloxChat.GetCachedUser).OfType<RobloxChatUser>().Select(ToPerson).ToList();
-            return (RobloxChatStatus.Ready, people, RobloxChat.ReadCursor(document.RootElement));
+            return (RobloxChatStatus.Ready, people, RobloxJson.ReadCursor(document.RootElement));
         }
     }
 
@@ -283,7 +283,7 @@ internal static class RobloxUserProfile
         );
         return document == null
             ? null
-            : Items(document).Select(static item => RobloxChat.ReadString(item, "imageUrl")).FirstOrDefault(static url => url.StartsWith("https://", StringComparison.OrdinalIgnoreCase));
+            : Items(document).Select(static item => RobloxJson.ReadString(item, "imageUrl")).FirstOrDefault(static url => url.StartsWith("https://", StringComparison.OrdinalIgnoreCase));
     }
 
     private static ProfileTile ToPerson(RobloxChatUser user)
@@ -335,7 +335,7 @@ internal static class RobloxUserProfile
     }
 
     internal static List<JsonElement> Items(JsonDocument document) =>
-        RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "data") ? items.EnumerateArray().ToList() : [];
+        RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data") ? items.EnumerateArray().ToList() : [];
 
     private static ProfileFriendship ReadFriendship(JsonElement item)
     {
@@ -348,7 +348,7 @@ internal static class RobloxUserProfile
                 3 => ProfileFriendship.RequestReceived,
                 _ => ProfileFriendship.Unknown,
             };
-        return RobloxChat.ReadString(item, "status") switch
+        return RobloxJson.ReadString(item, "status") switch
         {
             "NotFriends" => ProfileFriendship.None,
             "Friends" => ProfileFriendship.Friends,

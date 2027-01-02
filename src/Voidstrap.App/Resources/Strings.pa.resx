@@ -8596,6 +8596,24 @@ Voidstrap ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਸਥਾਪਿਤ ਕਰਨ ਤ
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ਸ਼ਾਮਲ ਹੋਵੋ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ਹਾਲੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ, ਹਾਏ ਕਹੋ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ਨੇ ਸੁਨੇਹਾ ਲੁਕਾਇਆ ਹੈ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ਤੁਸੀਂ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ਨੇ ਇਸ ਚੈਟ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ। ਆਪਣੀਆਂ Roblox ਚੈਟ ਸੈਟਿੰਗਾਂ ਵੇਖੋ।</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਨਵੇਂ ਸੁਨੇਹੇ ਦਿਖਾਓ</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ਗੇਮ ਲਈ ਕੋਈ ਪਹਿਰਾਵਾ ਨਹੀਂ</value>
   </data>

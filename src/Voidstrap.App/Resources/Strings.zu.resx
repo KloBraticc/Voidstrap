@@ -8591,6 +8591,24 @@ Abadlali: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Joyina</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Ayikho imilayezo okwamanje, bingelela</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Awuthunyelwanga, chofoza ukuze uzame futhi</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Umlayezo ufihlwe yi-Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Wena: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>I-Roblox ayiyivumelanga le ngxoxo. Hlola izilungiselelo zakho zengxoxo ze-Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Bonisa imilayezo emisha kakhulu</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Ayikho ingubo yomdlalo</value>
   </data>

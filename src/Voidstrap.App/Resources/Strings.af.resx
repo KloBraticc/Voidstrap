@@ -8595,6 +8595,24 @@ Spelers: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Sluit aan</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Nog geen boodskappe nie, sê hallo</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Nie gestuur nie, klik om weer te probeer</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Boodskap deur Roblox versteek</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Jy: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox het nie hierdie klets toegelaat nie. Gaan jou Roblox-kletsinstellings na.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Wys die nuutste boodskappe</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Geen speletjie-uitrusting</value>
   </data>

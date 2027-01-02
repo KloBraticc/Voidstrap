@@ -8902,6 +8902,24 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>参加する</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>まだメッセージがありません。あいさつしてみましょう</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>送信できませんでした。クリックで再試行します</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox がメッセージを非表示にしました</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>あなた: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox がこのチャットを許可しませんでした。Roblox のチャット設定を確認してください。</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>最新のメッセージを表示</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ゲーム用コーデなし</value>
   </data>

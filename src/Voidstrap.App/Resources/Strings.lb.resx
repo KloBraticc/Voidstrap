@@ -8596,6 +8596,24 @@ Spiller: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Maacht mat</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Nach keng Messagen, so Moien</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Net geschéckt, klick fir nach eng Kéier ze probéieren</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Message vu Roblox verstoppt</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Du: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox huet dësen Chat net erlaabt. Kuck deng Chat-Astellungen op Roblox no.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Déi neist Messagë weisen</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Keen Outfit fir d'Spill</value>
   </data>

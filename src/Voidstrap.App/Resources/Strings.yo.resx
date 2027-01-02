@@ -8589,6 +8589,24 @@ Awọn oṣere: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Darapọ mọ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Kò sí ìránṣẹ́ kankan síbẹ̀, kí wọn</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>A kò fi ránṣẹ́, tẹ̀ láti gbìyànjú lẹ́ẹ̀kan sí i</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox fi ìránṣẹ́ náà pamọ́</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ìwọ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox kò gba ìfọ̀rọ̀wérọ̀ yìí láàyè. Ṣàyẹ̀wò àwọn ètò ìfọ̀rọ̀wérọ̀ Roblox rẹ.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Fi àwọn ìránṣẹ́ tuntun jù lọ hàn</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Kò sí aṣọ fún eré</value>
   </data>

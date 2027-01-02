@@ -8596,6 +8596,24 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>जोड़ना</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>अभी कोई संदेश नहीं, हाय कहें</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>नहीं भेजा गया, फिर से कोशिश करने के लिए क्लिक करें</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ने संदेश छिपाया है</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>आप: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ने इस चैट की अनुमति नहीं दी। अपनी Roblox चैट सेटिंग देखें।</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>सबसे नए संदेश दिखाएं</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>गेम के लिए कोई पोशाक नहीं</value>
   </data>

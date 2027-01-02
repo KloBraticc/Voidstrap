@@ -130,10 +130,10 @@ internal static class RobloxAvatarCost
             : RobloxUserProfile
                 .Items(document)
                 .Select(static item => new Product(
-                    RobloxChat.ReadLong(item, "id"),
-                    RobloxChat.ReadString(item, "name").Trim(),
-                    ReadPrice(item, !RobloxUserProfile.IsTrue(item, "isOffSale") && RobloxChat.ReadString(item, "priceStatus") != "Off Sale"),
-                    RobloxChat.ReadString(item, "creatorType") == "User" && RobloxChat.ReadLong(item, "creatorTargetId") == RobloxCreatorId,
+                    RobloxJson.ReadLong(item, "id"),
+                    RobloxJson.ReadString(item, "name").Trim(),
+                    ReadPrice(item, !RobloxUserProfile.IsTrue(item, "isOffSale") && RobloxJson.ReadString(item, "priceStatus") != "Off Sale"),
+                    RobloxJson.ReadString(item, "creatorType") == "User" && RobloxJson.ReadLong(item, "creatorTargetId") == RobloxCreatorId,
                     []
                 ))
                 .DistinctBy(static item => item.Id)
@@ -162,10 +162,10 @@ internal static class RobloxAvatarCost
             sale.ValueKind == JsonValueKind.Object ? ReadPrice(sale, onSale)
             : onSale ? RobloxUserProfile.ReadCount(product, "priceInRobux")
             : null;
-        List<long> contents = RobloxChat.TryGetArray(bundle, out JsonElement parts, "items")
-            ? parts.EnumerateArray().Where(static part => RobloxChat.ReadString(part, "type") == "Asset").Select(static part => RobloxChat.ReadLong(part, "id")).ToList()
+        List<long> contents = RobloxJson.TryGetArray(bundle, out JsonElement parts, "items")
+            ? parts.EnumerateArray().Where(static part => RobloxJson.ReadString(part, "type") == "Asset").Select(static part => RobloxJson.ReadLong(part, "id")).ToList()
             : [];
-        return new Product(RobloxChat.ReadLong(bundle, "id"), RobloxChat.ReadString(bundle, "name").Trim(), price, false, contents);
+        return new Product(RobloxJson.ReadLong(bundle, "id"), RobloxJson.ReadString(bundle, "name").Trim(), price, false, contents);
     }
 
     private static long? ReadPrice(JsonElement item, bool onSale) =>
@@ -185,7 +185,7 @@ internal static class RobloxAvatarCost
             if (response.Succeeded)
             {
                 JsonDocument? document = RobloxUserProfile.Parse(response);
-                if (document != null && RobloxChat.TryGetArray(document.RootElement, out _, "data"))
+                if (document != null && RobloxJson.TryGetArray(document.RootElement, out _, "data"))
                     return document;
                 document?.Dispose();
                 return null;

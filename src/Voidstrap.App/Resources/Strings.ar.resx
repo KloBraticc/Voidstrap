@@ -8901,6 +8901,24 @@
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ينضم</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>لا توجد رسائل بعد، ألقِ التحية</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>لم تُرسل، انقر للمحاولة مرة أخرى</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>أخفى Roblox هذه الرسالة</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>أنت: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>لم يسمح Roblox بهذه الدردشة. تحقق من إعدادات الدردشة في Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>عرض أحدث الرسائل</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>بدون زي للعبة</value>
   </data>

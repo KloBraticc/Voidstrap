@@ -8595,6 +8595,24 @@ Oýunçylar: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Goşul</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Entek habar ýok, salam beriň</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Iberilmedi, gaýtadan synanyşmak üçin basyň</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Habary Roblox gizledi</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Siz: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox bu söhbetdeşlige rugsat bermedi. Roblox söhbetdeşlik sazlamalaryňyzy barlaň.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Iň täze habarlary görkez</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Oýun eşigi ýok</value>
   </data>

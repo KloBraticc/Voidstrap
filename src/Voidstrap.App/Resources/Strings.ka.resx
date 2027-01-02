@@ -8596,6 +8596,24 @@ Uptime: {1}
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>შეუერთდი</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>შეტყობინებები ჯერ არ არის, მიესალმეთ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>არ გაიგზავნა, დააწკაპუნეთ ხელახლა საცდელად</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>შეტყობინება დამალა Roblox-მა</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>თქვენ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox-მა ეს ჩატი არ დაუშვა. შეამოწმეთ თქვენი Roblox ჩატის პარამეტრები.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>უახლესი შეტყობინებების ჩვენება</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>თამაშის სამოსის გარეშე</value>
   </data>

@@ -45,11 +45,11 @@ internal sealed class RobloxQuickSignIn
         using HttpResponseMessage response = await Client.PostAsync(Service + "/v1/login/create", JsonBody(new { }), token).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
         using JsonDocument answer = JsonDocument.Parse(await Http.ReadStringBoundedAsync(response.Content, MaxAnswerBytes, token).ConfigureAwait(false));
-        string code = RobloxChat.ReadString(answer.RootElement, "code");
-        string privateKey = RobloxChat.ReadString(answer.RootElement, "privateKey");
+        string code = RobloxJson.ReadString(answer.RootElement, "code");
+        string privateKey = RobloxJson.ReadString(answer.RootElement, "privateKey");
         if (code.Length == 0 || privateKey.Length == 0)
             throw new InvalidDataException("Roblox sent no quick sign in code");
-        return new RobloxQuickSignIn(code, privateKey, RobloxChat.ReadString(answer.RootElement, "imagePath"));
+        return new RobloxQuickSignIn(code, privateKey, RobloxJson.ReadString(answer.RootElement, "imagePath"));
     }
 
     public async Task<byte[]?> ReadPictureAsync(CancellationToken token)
@@ -75,7 +75,7 @@ internal sealed class RobloxQuickSignIn
 
     internal static Progress ReadProgress(JsonElement answer) =>
         new(
-            RobloxChat.ReadString(answer, "status") switch
+            RobloxJson.ReadString(answer, "status") switch
             {
                 "UserLinked" => QuickSignInState.Found,
                 "Validated" => QuickSignInState.Confirmed,
@@ -83,7 +83,7 @@ internal sealed class RobloxQuickSignIn
                 "Expired" => QuickSignInState.Expired,
                 _ => QuickSignInState.Waiting,
             },
-            RobloxChat.ReadString(answer, "accountName")
+            RobloxJson.ReadString(answer, "accountName")
         );
 
     public async Task<string?> FinishAsync(CancellationToken token)

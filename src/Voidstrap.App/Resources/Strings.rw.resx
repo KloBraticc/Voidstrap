@@ -8596,6 +8596,24 @@ Abakinnyi: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Injira</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Nta butumwa buraza, suhuza</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Ntibwoherejwe, kanda wongere ugerageze</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Ubutumwa bwahishwe na Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Wowe: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ntiyemeye iki kiganiro. Reba igenamiterere ryawe ry'ibiganiro kuri Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Erekana ubutumwa bushya</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Nta myambaro y'umukino</value>
   </data>

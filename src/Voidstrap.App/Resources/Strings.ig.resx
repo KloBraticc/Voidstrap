@@ -8590,6 +8590,24 @@ Ndị egwuregwu: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Soro</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Enwebeghị ozi, kelee ya</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Ezigaghị ya, pịa ka ị nwaa ọzọ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox zoro ozi a</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Gị: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ekweghị nkata a. Lelee ntọala nkata Roblox gị.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Gosi ozi kacha ọhụrụ</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Enweghị uwe egwuregwu</value>
   </data>

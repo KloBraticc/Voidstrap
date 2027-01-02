@@ -8902,6 +8902,24 @@ Pemain: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Bergabung</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Belum ada pesan, sapa dulu</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Tidak terkirim, klik untuk mencoba lagi</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Pesan disembunyikan oleh Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Anda: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox tidak mengizinkan obrolan ini. Periksa pengaturan obrolan Roblox Anda.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Tampilkan pesan terbaru</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Tanpa pakaian game</value>
   </data>

@@ -16,7 +16,11 @@ internal static class RobloxChatMemory
 
     private static readonly object Lock = new();
 
+    private static readonly TimeSpan AskAvatarAgainAfter = TimeSpan.FromMinutes(5);
+
     private static readonly ConcurrentDictionary<long, string> Avatars = new();
+
+    private static readonly ConcurrentDictionary<long, DateTime> AskedAvatars = new();
 
     private static readonly Dictionary<string, RobloxChatPage> Pages = new(StringComparer.Ordinal);
 
@@ -35,10 +39,7 @@ internal static class RobloxChatMemory
     }
 
     public static RobloxConversation? Direct(long userId, long friendId) =>
-        Conversations(userId)
-            ?.Find(chat =>
-                string.Equals(chat.Type, "one_to_one", StringComparison.OrdinalIgnoreCase) && chat.ParticipantIds.Contains(friendId)
-            );
+        Conversations(userId)?.Find(chat => !chat.IsGroup && chat.ParticipantIds.Contains(friendId));
 
     public static List<RobloxChatUser>? Friends(long userId)
     {
@@ -88,12 +89,21 @@ internal static class RobloxChatMemory
 
     public static async Task LoadAvatarsAsync(IEnumerable<long> userIds, CancellationToken token)
     {
-        List<long> missing = userIds.Where(static id => id > 0 && !Avatars.ContainsKey(id)).Distinct().ToList();
+        DateTime now = DateTime.UtcNow;
+        List<long> missing = userIds
+            .Where(id => id > 0 && !Avatars.ContainsKey(id) && now - AskedAvatars.GetValueOrDefault(id) > AskAvatarAgainAfter)
+            .Distinct()
+            .ToList();
         if (missing.Count == 0)
             return;
         Dictionary<long, string> urls = await RobloxChat.GetHeadshotUrlsAsync(missing, token).ConfigureAwait(false);
         if (Avatars.Count + urls.Count > MaxAvatars)
+        {
             Avatars.Clear();
+            AskedAvatars.Clear();
+        }
+        foreach (long id in missing.Where(id => urls.Count > 0 && !urls.ContainsKey(id)))
+            AskedAvatars[id] = now;
         foreach ((long id, string url) in urls)
             Avatars[id] = url;
     }
@@ -122,7 +132,7 @@ internal static class RobloxChatMemory
         }
         await avatars.ConfigureAwait(false);
         return recent
-            .Select(chat => AvatarOf(chat.ParticipantIds.FirstOrDefault(id => id != userId)))
+            .Select(chat => AvatarOf(chat.PartnerOf(userId)))
             .OfType<string>()
             .ToList();
     }

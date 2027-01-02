@@ -8901,6 +8901,24 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>เข้าร่วม</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ยังไม่มีข้อความ ทักทายกันเลย</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ยังไม่ได้ส่ง คลิกเพื่อลองอีกครั้ง</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ซ่อนข้อความนี้</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>คุณ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ไม่อนุญาตให้แชทนี้ โปรดตรวจสอบการตั้งค่าแชทของ Roblox</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>แสดงข้อความล่าสุด</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ไม่มีชุดสำหรับเกม</value>
   </data>

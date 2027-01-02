@@ -8901,6 +8901,24 @@ Oyuncular: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Katılmak</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Henüz mesaj yok, selam verin</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Gönderilmedi, yeniden denemek için tıklayın</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesaj Roblox tarafından gizlendi</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Siz: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox bu sohbete izin vermedi. Roblox sohbet ayarlarınızı kontrol edin.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>En yeni mesajları göster</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Oyun kıyafeti yok</value>
   </data>

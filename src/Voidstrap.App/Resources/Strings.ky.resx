@@ -8596,6 +8596,24 @@ Voidstrap ар бир файлды орнотуудан мурун китепк�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Кошулуу</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Азырынча билдирүү жок, салам айтыңыз</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Жөнөтүлгөн жок, кайра аракет кылуу үчүн басыңыз</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Билдирүүнү Roblox жашырды</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Сиз: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox бул чатка уруксат берген жок. Roblox чат жөндөөлөрүңүздү текшериңиз.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Эң жаңы билдирүүлөрдү көрсөтүү</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Оюн кийими жок</value>
   </data>

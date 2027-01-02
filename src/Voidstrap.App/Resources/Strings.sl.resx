@@ -8596,6 +8596,24 @@ Igralci: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Pridruži se</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Sporočil še ni, pozdravi</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Ni poslano, klikni za nov poskus</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Sporočilo je skril Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ti: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ni dovolil tega klepeta. Preveri nastavitve klepeta v Robloxu.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Pokaži najnovejša sporočila</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Brez oprave za igro</value>
   </data>

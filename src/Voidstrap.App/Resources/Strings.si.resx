@@ -8596,6 +8596,24 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>එක්වන්න</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>තවම පණිවිඩ නැත, හායි කියන්න</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>යවා නැත, නැවත උත්සාහ කිරීමට ක්ලික් කරන්න</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox විසින් පණිවිඩය සඟවා ඇත</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ඔබ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox මෙම කතාබහට ඉඩ දුන්නේ නැත. ඔබේ Roblox කතාබස් සැකසීම් පරීක්ෂා කරන්න.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>නවතම පණිවිඩ පෙන්වන්න</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ක්‍රීඩාවට ඇඳුමක් නැත</value>
   </data>

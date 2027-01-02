@@ -1,98 +1,38 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Text;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
+using System.Text.Json.Nodes;
 
 namespace Voidstrap.Integrations;
 
-public enum RobloxChatStatus
-{
-    Ready,
-    NotSignedIn,
-    SignInExpired,
-    RateLimited,
-    Unavailable,
-}
-
-public sealed class RobloxChatUser
-{
-    public long Id { get; init; }
-
-    public string Name { get; set; } = string.Empty;
-
-    public string DisplayName { get; set; } = string.Empty;
-
-    public string Label => string.IsNullOrWhiteSpace(DisplayName) ? Name : DisplayName;
-}
-
-public sealed class RobloxChatMessage
-{
-    public string Id { get; init; } = string.Empty;
-
-    public long SenderId { get; init; }
-
-    public string Content { get; init; } = string.Empty;
-
-    public DateTimeOffset CreatedUtc { get; init; }
-
-    public bool Moderated { get; init; }
-}
-
-public sealed class RobloxConversation
-{
-    public string Id { get; init; } = string.Empty;
-
-    public string Type { get; init; } = string.Empty;
-
-    public string Name { get; init; } = string.Empty;
-
-    public List<long> ParticipantIds { get; init; } = new();
-
-    public RobloxChatMessage? LastMessage { get; init; }
-
-    public int Unread { get; init; }
-
-    public DateTimeOffset UpdatedUtc { get; init; }
-}
-
-public sealed class RobloxChatResult<T>
-{
-    public RobloxChatStatus Status { get; init; }
-
-    public T? Value { get; init; }
-
-    public string? Cursor { get; init; }
-
-    public static RobloxChatResult<T> Fail(RobloxChatStatus status) => new() { Status = status };
-}
-
-// Talks to the chat service the Roblox website uses (apis.roblox.com/platform-chat-api/v1) with the signed in
-// account. The endpoints are not publicly documented, so every response is read defensively and accepts both
-// snake_case and camelCase field names.
 public static class RobloxChat
 {
-    private const string LOG_IDENT = "RobloxChat";
     private const string ChatApi = "https://apis.roblox.com/platform-chat-api/v1/";
+
     private const int MaxResponseBytes = 4 * 1024 * 1024;
+
+    private const int PageSize = 30;
+
+    private const int BatchSize = 100;
+
+    private const int MaxKnownUsers = 4096;
+
     public const int MaxMessageLength = 500;
 
     private static readonly HttpClient Client = CreateClient();
-    private static readonly object UserLock = new();
-    private static readonly Dictionary<long, RobloxChatUser> Users = new();
+
+    private static readonly Lock UserGate = new();
+
+    private static readonly Dictionary<long, RobloxChatUser> Users = [];
+
+    private static readonly HashSet<string> LoggedShapes = new(StringComparer.Ordinal);
+
     private static string _csrf = string.Empty;
+
     private static (int CookieHash, long UserId)? _self;
 
     private static HttpClient CreateClient()
     {
-        HttpClient client = Voidstrap.Utility.VpnHttpClient.Create(
+        HttpClient client = VpnHttpClient.Create(
             TimeSpan.FromSeconds(12),
-            handler =>
+            static handler =>
             {
                 handler.UseCookies = false;
                 handler.AllowAutoRedirect = false;
@@ -105,273 +45,159 @@ public static class RobloxChat
 
     public static RobloxChatUser? GetCachedUser(long id)
     {
-        lock (UserLock)
-            return Users.TryGetValue(id, out RobloxChatUser? user) ? user : null;
+        lock (UserGate)
+            return Users.GetValueOrDefault(id);
     }
 
-    public static long KnownSelf()
-    {
-        string? cookie = RobloxCookie.Get();
-        return !string.IsNullOrEmpty(cookie) && _self is { } known && known.CookieHash == StringComparer.Ordinal.GetHashCode(cookie) ? known.UserId : 0;
-    }
+    public static long KnownSelf() => RobloxCookie.Get() is { Length: > 0 } cookie ? KnownSelf(cookie) : 0;
+
+    private static long KnownSelf(string cookie) =>
+        _self is { } known && known.CookieHash == StringComparer.Ordinal.GetHashCode(cookie) ? known.UserId : 0;
 
     public static async Task<RobloxChatResult<long>> GetSelfAsync(CancellationToken token)
     {
-        string? cookie = RobloxCookie.Get();
+        string? cookie = await Task.Run(RobloxCookie.Get, token).ConfigureAwait(false);
         if (string.IsNullOrEmpty(cookie))
             return RobloxChatResult<long>.Fail(RobloxChatStatus.NotSignedIn);
-        int hash = StringComparer.Ordinal.GetHashCode(cookie);
-        if (_self is { } known && known.CookieHash == hash)
-            return new RobloxChatResult<long> { Status = RobloxChatStatus.Ready, Value = known.UserId };
-        (RobloxChatStatus status, JsonDocument? document) = await SendAsync(
+        if (KnownSelf(cookie) is > 0 and long known)
+            return new RobloxChatResult<long> { Status = RobloxChatStatus.Ready, Value = known };
+        RobloxChatResult<RobloxChatUser> self = await AskAsync(
                 HttpMethod.Get,
                 "https://users.roblox.com/v1/users/authenticated",
                 null,
-                cookie,
+                static root => ReadUser(root, RobloxJson.ReadLong(root, "id")),
+                token,
+                cookie
+            )
+            .ConfigureAwait(false);
+        if (self.Value == null)
+            return RobloxChatResult<long>.Fail(self.Status);
+        RememberUser(self.Value);
+        _self = (StringComparer.Ordinal.GetHashCode(cookie), self.Value.Id);
+        return new RobloxChatResult<long> { Status = RobloxChatStatus.Ready, Value = self.Value.Id };
+    }
+
+    public static async Task<RobloxChatResult<List<RobloxConversation>>> GetConversationsAsync(string? cursor, CancellationToken token)
+    {
+        RobloxChatResult<List<RobloxConversation>> result = await AskAsync(
+                HttpMethod.Get,
+                ChatApi + "get-user-conversations?include_user_data=true&pageSize=" + PageSize + CursorPart(cursor),
+                null,
+                static root => ReadList(root, "conversations", ReadConversation),
+                token,
+                null,
+                static root => RobloxJson.ReadString(root, "next_cursor", "nextCursor", "nextPageCursor")
+            )
+            .ConfigureAwait(false);
+        if (result.Value != null)
+            await ResolveUsersAsync(result.Value.SelectMany(static chat => chat.ParticipantIds), token).ConfigureAwait(false);
+        return result;
+    }
+
+    public static async Task<RobloxChatResult<List<RobloxChatMessage>>> GetMessagesAsync(string conversationId, string? cursor, CancellationToken token)
+    {
+        RobloxChatResult<List<RobloxChatMessage>> result = await AskAsync(
+                HttpMethod.Get,
+                ChatApi + "get-conversation-messages?conversation_id=" + Uri.EscapeDataString(conversationId) + "&pageSize=" + PageSize + CursorPart(cursor),
+                null,
+                static root => ReadList(root, "messages", ReadMessage),
                 token
             )
             .ConfigureAwait(false);
-        using (document)
-        {
-            if (document == null)
-                return RobloxChatResult<long>.Fail(status);
-            long id = ReadLong(document.RootElement, "id");
-            if (id <= 0)
-                return RobloxChatResult<long>.Fail(RobloxChatStatus.Unavailable);
-            RememberUser(
-                new RobloxChatUser
-                {
-                    Id = id,
-                    Name = ReadString(document.RootElement, "name"),
-                    DisplayName = ReadString(document.RootElement, "displayName"),
-                }
-            );
-            _self = (hash, id);
-            return new RobloxChatResult<long> { Status = RobloxChatStatus.Ready, Value = id };
-        }
+        if (result.Value == null)
+            return result;
+        result.Value.Sort(static (first, second) => first.CreatedUtc.CompareTo(second.CreatedUtc));
+        await ResolveUsersAsync(result.Value.Select(static message => message.SenderId), token).ConfigureAwait(false);
+        return result;
     }
 
-    public static async Task<RobloxChatResult<List<RobloxConversation>>> GetConversationsAsync(string? cursor, CancellationToken token, string? cookie = null)
-    {
-        cookie ??= RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return RobloxChatResult<List<RobloxConversation>>.Fail(RobloxChatStatus.NotSignedIn);
-        string url = ChatApi + "get-user-conversations?include_user_data=true&pageSize=30";
-        if (!string.IsNullOrEmpty(cursor))
-            url += "&cursor=" + Uri.EscapeDataString(cursor);
-        (RobloxChatStatus status, JsonDocument? document) = await SendAsync(HttpMethod.Get, url, null, cookie, token).ConfigureAwait(false);
-        using (document)
-        {
-            if (document == null)
-                return RobloxChatResult<List<RobloxConversation>>.Fail(status);
-            List<RobloxConversation> conversations = new();
-            if (TryGetArray(document.RootElement, out JsonElement items, "conversations", "data"))
-            {
-                foreach (JsonElement item in items.EnumerateArray())
-                {
-                    if (ParseConversation(item) is { } conversation)
-                        conversations.Add(conversation);
-                }
-            }
-            else
-                LogShape("get-user-conversations", document.RootElement);
-            await ResolveUsersAsync(conversations.SelectMany(c => c.ParticipantIds), token).ConfigureAwait(false);
-            return new RobloxChatResult<List<RobloxConversation>>
-            {
-                Status = RobloxChatStatus.Ready,
-                Value = conversations,
-                Cursor = ReadString(document.RootElement, "next_cursor", "nextCursor", "nextPageCursor"),
-            };
-        }
-    }
-
-    public static async Task<RobloxChatResult<List<RobloxChatMessage>>> GetMessagesAsync(
-        string conversationId,
-        string? cursor,
-        CancellationToken token
-    )
-    {
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return RobloxChatResult<List<RobloxChatMessage>>.Fail(RobloxChatStatus.NotSignedIn);
-        string url = ChatApi + "get-conversation-messages?conversation_id=" + Uri.EscapeDataString(conversationId) + "&pageSize=30";
-        if (!string.IsNullOrEmpty(cursor))
-            url += "&cursor=" + Uri.EscapeDataString(cursor);
-        (RobloxChatStatus status, JsonDocument? document) = await SendAsync(HttpMethod.Get, url, null, cookie, token).ConfigureAwait(false);
-        using (document)
-        {
-            if (document == null)
-                return RobloxChatResult<List<RobloxChatMessage>>.Fail(status);
-            List<RobloxChatMessage> messages = new();
-            if (TryGetArray(document.RootElement, out JsonElement items, "messages", "data"))
-            {
-                foreach (JsonElement item in items.EnumerateArray())
-                {
-                    if (ParseMessage(item) is { } message)
-                        messages.Add(message);
-                }
-            }
-            else
-                LogShape("get-conversation-messages", document.RootElement);
-            await ResolveUsersAsync(messages.Select(m => m.SenderId), token).ConfigureAwait(false);
-            return new RobloxChatResult<List<RobloxChatMessage>>
-            {
-                Status = RobloxChatStatus.Ready,
-                Value = messages.OrderBy(m => m.CreatedUtc).ToList(),
-                Cursor = ReadCursor(document.RootElement),
-            };
-        }
-    }
-
-    public static async Task<RobloxChatResult<RobloxChatMessage>> SendMessageAsync(
-        string conversationId,
-        string text,
-        CancellationToken token
-    )
-    {
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return RobloxChatResult<RobloxChatMessage>.Fail(RobloxChatStatus.NotSignedIn);
-        string content = text.Trim();
-        if (content.Length == 0)
-            return RobloxChatResult<RobloxChatMessage>.Fail(RobloxChatStatus.Unavailable);
-        if (content.Length > MaxMessageLength)
-            content = content[..MaxMessageLength];
-        string body = JsonSerializer.Serialize(
-            new Dictionary<string, object>
-            {
-                ["conversation_id"] = conversationId,
-                ["messages"] = new[] { new Dictionary<string, string> { ["content"] = content } },
-            }
+    public static Task<RobloxChatResult<RobloxChatMessage>> SendMessageAsync(string conversationId, string text, CancellationToken token) =>
+        AskAsync(
+            HttpMethod.Post,
+            ChatApi + "send-messages",
+            new JsonObject { ["conversation_id"] = conversationId, ["messages"] = new JsonArray(new JsonObject { ["content"] = text }) },
+            static root => ReadList(root, "messages", ReadMessage).FirstOrDefault(),
+            token
         );
-        (RobloxChatStatus status, JsonDocument? document) = await SendAsync(HttpMethod.Post, ChatApi + "send-messages", body, cookie, token)
-            .ConfigureAwait(false);
-        using (document)
-        {
-            if (document == null)
-                return RobloxChatResult<RobloxChatMessage>.Fail(status);
-            RobloxChatMessage? sent = null;
-            if (TryGetArray(document.RootElement, out JsonElement items, "messages", "data"))
-                sent = items.EnumerateArray().Select(ParseMessage).FirstOrDefault(m => m != null);
-            return new RobloxChatResult<RobloxChatMessage> { Status = RobloxChatStatus.Ready, Value = sent };
-        }
-    }
 
     public static async Task<RobloxChatResult<RobloxConversation>> OpenDirectAsync(long userId, CancellationToken token)
     {
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return RobloxChatResult<RobloxConversation>.Fail(RobloxChatStatus.NotSignedIn);
-        // Roblox returns the existing one to one conversation when there already is one
-        string body = JsonSerializer.Serialize(
-            new Dictionary<string, object>
-            {
-                ["conversations"] = new[]
-                {
-                    new Dictionary<string, object> { ["type"] = "one_to_one", ["participant_user_ids"] = new[] { userId } },
-                },
-                ["include_user_data"] = true,
-            }
-        );
-        (RobloxChatStatus status, JsonDocument? document) = await SendAsync(
+        RobloxChatResult<RobloxConversation> result = await AskAsync(
                 HttpMethod.Post,
                 ChatApi + "create-conversations",
-                body,
-                cookie,
+                new JsonObject
+                {
+                    ["conversations"] = new JsonArray(new JsonObject { ["type"] = "one_to_one", ["participant_user_ids"] = new JsonArray(userId) }),
+                    ["include_user_data"] = true,
+                },
+                static root => ReadList(root, "conversations", ReadConversation).FirstOrDefault(),
                 token
             )
             .ConfigureAwait(false);
-        using (document)
-        {
-            if (document == null)
-                return RobloxChatResult<RobloxConversation>.Fail(status);
-            RobloxConversation? conversation = null;
-            if (TryGetArray(document.RootElement, out JsonElement items, "conversations", "data"))
-                conversation = items.EnumerateArray().Select(ParseConversation).FirstOrDefault(c => c != null);
-            if (conversation == null)
-                return RobloxChatResult<RobloxConversation>.Fail(RobloxChatStatus.Unavailable);
-            await ResolveUsersAsync(conversation.ParticipantIds, token).ConfigureAwait(false);
-            return new RobloxChatResult<RobloxConversation> { Status = RobloxChatStatus.Ready, Value = conversation };
-        }
+        if (result.Value == null)
+            return result.Status == RobloxChatStatus.Ready ? RobloxChatResult<RobloxConversation>.Fail(RobloxChatStatus.Unavailable) : result;
+        await ResolveUsersAsync(result.Value.ParticipantIds, token).ConfigureAwait(false);
+        return result;
     }
 
-    public static async Task SendTypingAsync(string conversationId, CancellationToken token)
-    {
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return;
-        string body = JsonSerializer.Serialize(new Dictionary<string, string> { ["conversation_id"] = conversationId });
-        (_, JsonDocument? document) = await SendAsync(HttpMethod.Post, ChatApi + "update-typing-status", body, cookie, token)
-            .ConfigureAwait(false);
-        document?.Dispose();
-    }
+    public static Task SendTypingAsync(string conversationId, CancellationToken token) =>
+        TellAsync("update-typing-status", new JsonObject { ["conversation_id"] = conversationId }, token);
+
+    public static Task MarkReadAsync(string conversationId, CancellationToken token) =>
+        TellAsync("mark-conversations", new JsonObject { ["conversation_ids"] = new JsonArray(conversationId) }, token);
+
+    private static Task TellAsync(string operation, JsonObject body, CancellationToken token) =>
+        AskAsync<object>(HttpMethod.Post, ChatApi + operation, body, static _ => null, token);
 
     public static async Task<RobloxChatResult<List<RobloxChatUser>>> GetFriendsAsync(long userId, CancellationToken token)
     {
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return RobloxChatResult<List<RobloxChatUser>>.Fail(RobloxChatStatus.NotSignedIn);
-        (RobloxChatStatus status, JsonDocument? document) = await SendAsync(
+        RobloxChatResult<List<RobloxChatUser>> result = await AskAsync(
                 HttpMethod.Get,
-                $"https://friends.roblox.com/v1/users/{userId}/friends",
+                "https://friends.roblox.com/v1/users/" + userId.ToString(CultureInfo.InvariantCulture) + "/friends",
                 null,
-                cookie,
+                static root =>
+                    ReadList(
+                        root,
+                        "data",
+                        static item => RobloxJson.ReadLong(item, "id") is > 0 and long id ? ReadUser(item, id) ?? new RobloxChatUser { Id = id } : null
+                    ),
                 token
             )
             .ConfigureAwait(false);
-        using (document)
-        {
-            if (document == null)
-                return RobloxChatResult<List<RobloxChatUser>>.Fail(status);
-            List<long> ids = new();
-            if (TryGetArray(document.RootElement, out JsonElement items, "data"))
-            {
-                foreach (JsonElement item in items.EnumerateArray())
-                {
-                    long id = ReadLong(item, "id");
-                    if (id <= 0)
-                        continue;
-                    ids.Add(id);
-                    string name = ReadString(item, "name");
-                    if (name.Length > 0)
-                        RememberUser(
-                            new RobloxChatUser
-                            {
-                                Id = id,
-                                Name = name,
-                                DisplayName = ReadString(item, "displayName"),
-                            }
-                        );
-                }
-            }
-            await ResolveUsersAsync(ids, token).ConfigureAwait(false);
-            List<RobloxChatUser> friends = ids.Distinct()
-                .Select(id => GetCachedUser(id) ?? new RobloxChatUser { Id = id, Name = id.ToString(CultureInfo.InvariantCulture) })
-                .OrderBy(user => user.Label, StringComparer.CurrentCultureIgnoreCase)
-                .ToList();
-            return new RobloxChatResult<List<RobloxChatUser>> { Status = RobloxChatStatus.Ready, Value = friends };
-        }
+        if (result.Value == null)
+            return result;
+        foreach (RobloxChatUser friend in result.Value)
+            RememberUser(friend);
+        await ResolveUsersAsync(result.Value.Select(static friend => friend.Id), token).ConfigureAwait(false);
+        List<RobloxChatUser> friends = result
+            .Value.DistinctBy(static friend => friend.Id)
+            .Select(static friend => GetCachedUser(friend.Id) ?? new RobloxChatUser { Id = friend.Id, Name = friend.Id.ToString(CultureInfo.InvariantCulture) })
+            .OrderBy(static friend => friend.Label, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+        return new RobloxChatResult<List<RobloxChatUser>> { Status = RobloxChatStatus.Ready, Value = friends };
     }
 
-    public static async Task<Dictionary<long, string>> GetHeadshotUrlsAsync(IEnumerable<long> userIds, CancellationToken token)
+    public static Task<Dictionary<long, string>> GetHeadshotUrlsAsync(IEnumerable<long> userIds, CancellationToken token) =>
+        GetPictureUrlsAsync("avatar-headshot", "&size=48x48&format=Png&isCircular=true", userIds, token);
+
+    public static Task<Dictionary<long, string>> GetAvatarUrlsAsync(IEnumerable<long> userIds, CancellationToken token) =>
+        GetPictureUrlsAsync("avatar", "&size=420x420&format=Png&isCircular=false", userIds, token);
+
+    private static async Task<Dictionary<long, string>> GetPictureUrlsAsync(string kind, string shape, IEnumerable<long> userIds, CancellationToken token)
     {
-        Dictionary<long, string> urls = new();
-        List<long> ids = userIds.Where(id => id > 0).Distinct().ToList();
-        for (int i = 0; i < ids.Count; i += 100)
+        Dictionary<long, string> urls = [];
+        foreach (long[] batch in userIds.Where(static id => id > 0).Distinct().Chunk(BatchSize))
         {
-            string url =
-                "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="
-                + string.Join(",", ids.Skip(i).Take(100))
-                + "&size=48x48&format=Png&isCircular=true";
+            string url = "https://thumbnails.roblox.com/v1/users/" + kind + "?userIds=" + string.Join(",", batch) + shape;
             (_, JsonDocument? document) = await SendAsync(HttpMethod.Get, url, null, null, token).ConfigureAwait(false);
             using (document)
             {
-                if (document == null || !TryGetArray(document.RootElement, out JsonElement items, "data"))
+                if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
                     continue;
                 foreach (JsonElement item in items.EnumerateArray())
                 {
-                    long id = ReadLong(item, "targetId");
-                    string image = ReadString(item, "imageUrl");
+                    long id = RobloxJson.ReadLong(item, "targetId");
+                    string image = RobloxJson.ReadString(item, "imageUrl");
                     if (id > 0 && image.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
                         urls[id] = image;
                 }
@@ -383,137 +209,142 @@ public static class RobloxChat
     internal static async Task ResolveUsersAsync(IEnumerable<long> userIds, CancellationToken token)
     {
         List<long> missing;
-        lock (UserLock)
-            missing = userIds.Where(id => id > 0 && !Users.ContainsKey(id)).Distinct().ToList();
-        for (int i = 0; i < missing.Count; i += 100)
+        lock (UserGate)
+            missing = userIds.Where(static id => id > 0 && !Users.ContainsKey(id)).Distinct().ToList();
+        foreach (long[] batch in missing.Chunk(BatchSize))
         {
-            string body = JsonSerializer.Serialize(
-                new Dictionary<string, object> { ["userIds"] = missing.Skip(i).Take(100), ["excludeBannedUsers"] = false }
-            );
-            (_, JsonDocument? document) = await SendAsync(HttpMethod.Post, "https://users.roblox.com/v1/users", body, null, token)
-                .ConfigureAwait(false);
+            string body = JsonSerializer.Serialize(new Dictionary<string, object> { ["userIds"] = batch, ["excludeBannedUsers"] = false });
+            (_, JsonDocument? document) = await SendAsync(HttpMethod.Post, "https://users.roblox.com/v1/users", body, null, token).ConfigureAwait(false);
             using (document)
             {
-                if (document == null || !TryGetArray(document.RootElement, out JsonElement items, "data"))
+                if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
                     continue;
                 foreach (JsonElement item in items.EnumerateArray())
-                {
-                    long id = ReadLong(item, "id");
-                    if (id > 0)
-                        RememberUser(
-                            new RobloxChatUser
-                            {
-                                Id = id,
-                                Name = ReadString(item, "name"),
-                                DisplayName = ReadString(item, "displayName"),
-                            }
-                        );
-                }
+                    RememberUser(ReadUser(item, RobloxJson.ReadLong(item, "id")));
             }
         }
     }
 
-    internal static void RememberUser(RobloxChatUser user)
+    internal static void RememberUser(RobloxChatUser? user)
     {
-        if (user.Id <= 0 || user.Name.Length == 0 && user.DisplayName.Length == 0)
+        if (user is not { Id: > 0 } || user.Label.Length == 0)
             return;
-        lock (UserLock)
+        lock (UserGate)
         {
-            if (Users.Count > 4096)
+            if (Users.Count > MaxKnownUsers)
                 Users.Clear();
             Users[user.Id] = user;
         }
     }
 
-    private static RobloxConversation? ParseConversation(JsonElement item)
+    private static async Task<RobloxChatResult<T>> AskAsync<T>(
+        HttpMethod method,
+        string url,
+        JsonObject? body,
+        Func<JsonElement, T?> read,
+        CancellationToken token,
+        string? cookie = null,
+        Func<JsonElement, string?>? readCursor = null
+    )
+        where T : class
     {
-        if (item.ValueKind != JsonValueKind.Object)
-            return null;
-        string id = ReadString(item, "id", "conversation_id", "conversationId");
+        cookie ??= await Task.Run(RobloxCookie.Get, token).ConfigureAwait(false);
+        if (string.IsNullOrEmpty(cookie))
+            return RobloxChatResult<T>.Fail(RobloxChatStatus.NotSignedIn);
+        (RobloxChatStatus status, JsonDocument? document) = await SendAsync(method, url, body?.ToJsonString(), cookie, token).ConfigureAwait(false);
+        using (document)
+        {
+            if (document == null)
+                return RobloxChatResult<T>.Fail(status);
+            return new RobloxChatResult<T>
+            {
+                Status = RobloxChatStatus.Ready,
+                Value = read(document.RootElement),
+                Cursor = (readCursor ?? RobloxJson.ReadCursor)(document.RootElement),
+            };
+        }
+    }
+
+    private static string CursorPart(string? cursor) => string.IsNullOrEmpty(cursor) ? string.Empty : "&cursor=" + Uri.EscapeDataString(cursor);
+
+    private static List<T> ReadList<T>(JsonElement root, string name, Func<JsonElement, T?> read)
+        where T : class
+    {
+        if (RobloxJson.TryGetArray(root, out JsonElement items, name, "data"))
+            return items.EnumerateArray().Select(read).OfType<T>().ToList();
+        LogShape(name, root);
+        return [];
+    }
+
+    private static RobloxChatUser? ReadUser(JsonElement item, long id)
+    {
+        RobloxChatUser user = new()
+        {
+            Id = id,
+            Name = RobloxJson.ReadString(item, "name", "username"),
+            DisplayName = RobloxJson.ReadString(item, "display_name", "displayName", "combined_name"),
+        };
+        return id > 0 && user.Label.Length > 0 ? user : null;
+    }
+
+    private static RobloxConversation? ReadConversation(JsonElement item)
+    {
+        string id = RobloxJson.ReadString(item, "id", "conversation_id", "conversationId");
         if (id.Length == 0)
             return null;
-        List<long> participants = new();
-        if (TryGetArray(item, out JsonElement ids, "participant_user_ids", "participantUserIds"))
+        List<long> participants = [];
+        if (RobloxJson.TryGetProperty(item, out JsonElement ids, "participant_user_ids", "participantUserIds") && ids.ValueKind == JsonValueKind.Array)
         {
             foreach (JsonElement value in ids.EnumerateArray())
             {
-                if (value.TryGetInt64(out long participant) && participant > 0)
+                if (value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long participant) && participant > 0)
                     participants.Add(participant);
             }
         }
-        if (TryGetProperty(item, out JsonElement userData, "user_data", "userData") && userData.ValueKind == JsonValueKind.Object)
+        if (RobloxJson.TryGetProperty(item, out JsonElement people, "user_data", "userData") && people.ValueKind == JsonValueKind.Object)
         {
-            foreach (JsonProperty entry in userData.EnumerateObject())
+            foreach (JsonProperty person in people.EnumerateObject())
             {
-                if (
-                    !long.TryParse(entry.Name, NumberStyles.Integer, CultureInfo.InvariantCulture, out long userId)
-                    || entry.Value.ValueKind != JsonValueKind.Object
-                )
+                if (!long.TryParse(person.Name, NumberStyles.Integer, CultureInfo.InvariantCulture, out long userId) || person.Value.ValueKind != JsonValueKind.Object)
                     continue;
-                RememberUser(
-                    new RobloxChatUser
-                    {
-                        Id = userId,
-                        Name = ReadString(entry.Value, "name", "username"),
-                        DisplayName = ReadString(entry.Value, "display_name", "displayName", "combined_name"),
-                    }
-                );
+                RememberUser(ReadUser(person.Value, userId));
                 if (!participants.Contains(userId))
                     participants.Add(userId);
             }
         }
         RobloxChatMessage? last = null;
-        if (TryGetArray(item, out JsonElement messages, "messages"))
-            last = messages
-                .EnumerateArray()
-                .Select(ParseMessage)
-                .Where(m => m != null)
-                .OrderByDescending(m => m!.CreatedUtc)
-                .FirstOrDefault();
+        if (RobloxJson.TryGetProperty(item, out JsonElement messages, "messages") && messages.ValueKind == JsonValueKind.Array)
+            last = messages.EnumerateArray().Select(ReadMessage).OfType<RobloxChatMessage>().MaxBy(static message => message.CreatedUtc);
+        if (last == null && RobloxJson.TryGetProperty(item, out JsonElement preview, "preview_message"))
+            last = ReadMessage(preview);
+        string type = RobloxJson.ReadString(item, "type", "conversation_type");
         return new RobloxConversation
         {
             Id = id,
-            Type = ReadString(item, "type", "conversation_type"),
-            Name = ReadString(item, "name", "title"),
+            IsGroup = type.Length > 0 ? !type.Equals("one_to_one", StringComparison.OrdinalIgnoreCase) : participants.Count > 2,
+            Name = RobloxJson.ReadString(item, "name", "title"),
             ParticipantIds = participants,
             LastMessage = last,
-            Unread = (int)Math.Clamp(ReadLong(item, "unread_message_count", "unreadMessageCount"), 0, 9999),
-            UpdatedUtc = ReadTime(item, "updated_at", "updatedAt", "last_updated") ?? last?.CreatedUtc ?? DateTimeOffset.MinValue,
+            Unread = (int)Math.Clamp(RobloxJson.ReadLong(item, "unread_message_count", "unreadMessageCount"), 0, 9999),
+            UpdatedUtc = RobloxJson.ReadTime(item, "updated_at", "updatedAt", "last_updated") ?? last?.CreatedUtc ?? DateTimeOffset.MinValue,
         };
     }
 
-    private static RobloxChatMessage? ParseMessage(JsonElement item)
+    private static RobloxChatMessage? ReadMessage(JsonElement item)
     {
-        if (item.ValueKind != JsonValueKind.Object)
+        string id = RobloxJson.ReadString(item, "id", "message_id", "messageId");
+        if (id.Length == 0)
             return null;
-        string id = ReadString(item, "id", "message_id", "messageId");
-        string content = ReadString(item, "content", "text", "content_text", "message", "body");
-        if (
-            content.Length == 0
-            && TryGetProperty(item, out JsonElement contentObject, "content", "message")
-            && contentObject.ValueKind == JsonValueKind.Object
-        )
-            content = ReadString(contentObject, "text", "content", "body");
-        string status = ReadString(item, "moderation_type", "status");
-        if (id.Length == 0 && content.Length == 0)
-            return null;
+        string content = RobloxJson.ReadString(item, "content", "text", "content_text", "message", "body");
+        string status = RobloxJson.ReadString(item, "moderation_type", "status");
         return new RobloxChatMessage
         {
             Id = id,
-            SenderId = ReadLong(
-                item,
-                "sender_user_id",
-                "senderUserId",
-                "sender_target_id",
-                "senderTargetId",
-                "sender_id",
-                "senderId",
-                "user_id"
-            ),
+            SenderId = RobloxJson.ReadLong(item, "sender_user_id", "senderUserId", "sender_target_id", "senderTargetId", "sender_id", "senderId", "user_id"),
             Content = content,
-            CreatedUtc = ReadTime(item, "created_at", "createdAt", "sent") ?? DateTimeOffset.UtcNow,
+            CreatedUtc = RobloxJson.ReadTime(item, "created_at", "createdAt", "sent") ?? DateTimeOffset.UtcNow,
             Moderated = content.Length == 0
-                || (status.Contains("moderat", StringComparison.OrdinalIgnoreCase) && !status.StartsWith("not", StringComparison.OrdinalIgnoreCase)),
+                || status.Contains("moderat", StringComparison.OrdinalIgnoreCase) && !status.StartsWith("not", StringComparison.OrdinalIgnoreCase),
         };
     }
 
@@ -525,9 +356,9 @@ public static class RobloxChat
         CancellationToken token
     )
     {
+        const string LOG_IDENT = "RobloxChat::SendAsync";
         Uri uri = new(url);
-        // The account cookie is only ever sent to Roblox over https
-        if (uri.Scheme != Uri.UriSchemeHttps || !uri.Host.EndsWith(".roblox.com", StringComparison.OrdinalIgnoreCase))
+        if (!RobloxCookie.IsRobloxUrl(uri))
             throw new InvalidOperationException("Refusing to send a chat request outside roblox.com");
         for (int attempt = 0; attempt < 2; attempt++)
         {
@@ -536,21 +367,18 @@ public static class RobloxChat
                 request.Content = new StringContent(body, Encoding.UTF8, "application/json");
             if (!string.IsNullOrEmpty(cookie))
                 request.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
-            // The chat service is used by the Roblox website, so requests look like they come from it
             request.Headers.TryAddWithoutValidation("Origin", "https://www.roblox.com");
             request.Headers.TryAddWithoutValidation("Referer", "https://www.roblox.com/");
             request.Headers.TryAddWithoutValidation("Accept", "application/json");
             string csrf = _csrf;
             if (method != HttpMethod.Get && csrf.Length > 0)
                 request.Headers.TryAddWithoutValidation("X-CSRF-TOKEN", csrf);
-            using HttpResponseMessage response = await Client
-                .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token)
-                .ConfigureAwait(false);
+            using HttpResponseMessage response = await Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
             if (
                 response.StatusCode == HttpStatusCode.Forbidden
                 && response.Headers.TryGetValues("x-csrf-token", out IEnumerable<string>? values)
                 && values.FirstOrDefault() is { Length: > 0 } fresh
-                && !string.Equals(fresh, csrf, StringComparison.Ordinal)
+                && fresh != csrf
             )
             {
                 _csrf = fresh;
@@ -558,14 +386,14 @@ public static class RobloxChat
             }
             if (response.StatusCode == HttpStatusCode.Unauthorized)
                 return (RobloxChatStatus.SignInExpired, null);
-            if ((int)response.StatusCode == 429)
+            if (response.StatusCode == HttpStatusCode.TooManyRequests)
                 return (RobloxChatStatus.RateLimited, null);
             if (!response.IsSuccessStatusCode)
             {
                 App.Logger.WriteWarning(LOG_IDENT, $"{uri.Host}{uri.AbsolutePath} answered {(int)response.StatusCode} {response.StatusCode}");
                 return (RobloxChatStatus.Unavailable, null);
             }
-            string text = await Utility.Http.ReadStringBoundedAsync(response.Content, MaxResponseBytes, token).ConfigureAwait(false);
+            string text = await Http.ReadStringBoundedAsync(response.Content, MaxResponseBytes, token).ConfigureAwait(false);
             try
             {
                 return (RobloxChatStatus.Ready, JsonDocument.Parse(string.IsNullOrWhiteSpace(text) ? "{}" : text));
@@ -579,121 +407,28 @@ public static class RobloxChat
         return (RobloxChatStatus.Unavailable, null);
     }
 
-    private static bool TryGetProperty(JsonElement element, out JsonElement value, params string[] names)
-    {
-        value = default;
-        if (element.ValueKind != JsonValueKind.Object)
-            return false;
-        foreach (string name in names)
-        {
-            if (element.TryGetProperty(name, out value) && value.ValueKind is not (JsonValueKind.Null or JsonValueKind.Undefined))
-                return true;
-        }
-        return false;
-    }
-
-    internal static bool TryGetArray(JsonElement element, out JsonElement value, params string[] names)
-    {
-        if (element.ValueKind == JsonValueKind.Array)
-        {
-            value = element;
-            return true;
-        }
-        if (TryGetProperty(element, out value, names) && value.ValueKind == JsonValueKind.Array)
-            return true;
-        // Some responses wrap the payload one level deeper, for example {"data":{"messages":[...]}}
-        foreach (string wrapper in new[] { "data", "result", "response" })
-        {
-            if (
-                TryGetProperty(element, out JsonElement inner, wrapper)
-                && inner.ValueKind == JsonValueKind.Object
-                && TryGetProperty(inner, out value, names)
-                && value.ValueKind == JsonValueKind.Array
-            )
-                return true;
-        }
-        value = default;
-        return false;
-    }
-
-    private static readonly HashSet<string> _shapesLogged = new(StringComparer.Ordinal);
-
-    // When a response reads as empty, record which fields it had (never their values) so a format change can be seen in the log
     private static void LogShape(string operation, JsonElement root)
     {
-        string shape = Describe(root, 0);
-        lock (_shapesLogged)
+        const string LOG_IDENT = "RobloxChat::LogShape";
+        string shape = DescribeShape(root, 0);
+        lock (LoggedShapes)
         {
-            if (!_shapesLogged.Add(operation + shape) || _shapesLogged.Count > 64)
+            if (LoggedShapes.Count > 64 || !LoggedShapes.Add(operation + shape))
                 return;
         }
-        App.Logger.WriteLine(LOG_IDENT, operation + " returned nothing readable, response shape " + shape);
+        App.Logger.WriteLine(LOG_IDENT, operation + " could not be read, response shape " + shape);
     }
 
-    private static string Describe(JsonElement element, int depth)
-    {
-        if (depth > 2)
-            return element.ValueKind.ToString();
-        return element.ValueKind switch
+    private static string DescribeShape(JsonElement element, int depth) =>
+        element.ValueKind switch
         {
-            JsonValueKind.Object => "{"
-                + string.Join(",", element.EnumerateObject().Take(16).Select(p => p.Name + ":" + Describe(p.Value, depth + 1)))
+            JsonValueKind.Object when depth < 3 => "{"
+                + string.Join(",", element.EnumerateObject().Take(16).Select(field => field.Name + ":" + DescribeShape(field.Value, depth + 1)))
                 + "}",
-            JsonValueKind.Array => "["
-                + (element.GetArrayLength() > 0 ? Describe(element[0], depth + 1) : "")
+            JsonValueKind.Array when depth < 3 => "["
+                + (element.GetArrayLength() > 0 ? DescribeShape(element[0], depth + 1) : string.Empty)
                 + "]x"
                 + element.GetArrayLength(),
             _ => element.ValueKind.ToString(),
         };
-    }
-
-    public static string? ReadCursor(JsonElement root)
-    {
-        string cursor = ReadString(root, "next_cursor", "nextCursor", "nextPageCursor", "previous_cursor", "cursor");
-        return cursor.Length > 0 ? cursor : null;
-    }
-
-    internal static string ReadString(JsonElement element, params string[] names)
-    {
-        if (!TryGetProperty(element, out JsonElement value, names))
-            return string.Empty;
-        return value.ValueKind switch
-        {
-            JsonValueKind.String => value.GetString() ?? string.Empty,
-            JsonValueKind.Number => value.GetRawText(),
-            _ => string.Empty,
-        };
-    }
-
-    internal static long ReadLong(JsonElement element, params string[] names)
-    {
-        if (!TryGetProperty(element, out JsonElement value, names))
-            return 0;
-        if (value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long number))
-            return number;
-        return
-            value.ValueKind == JsonValueKind.String
-            && long.TryParse(value.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out long parsed)
-            ? parsed
-            : 0;
-    }
-
-    internal static DateTimeOffset? ReadTime(JsonElement element, params string[] names)
-    {
-        if (!TryGetProperty(element, out JsonElement value, names))
-            return null;
-        if (
-            value.ValueKind == JsonValueKind.String
-            && DateTimeOffset.TryParse(
-                value.GetString(),
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
-                out DateTimeOffset parsed
-            )
-        )
-            return parsed;
-        if (value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long epoch))
-            return epoch > 100_000_000_000 ? DateTimeOffset.FromUnixTimeMilliseconds(epoch) : DateTimeOffset.FromUnixTimeSeconds(epoch);
-        return null;
-    }
 }

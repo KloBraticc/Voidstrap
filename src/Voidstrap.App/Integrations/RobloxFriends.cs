@@ -130,7 +130,7 @@ public static class RobloxFriends
             .SendAsync(HttpMethod.Get, FriendsApi + "user/friend-requests/count", null, cookie, token)
             .ConfigureAwait(false);
         using (document)
-            return document == null ? 0 : (int)RobloxChat.ReadLong(document.RootElement, "count");
+            return document == null ? 0 : (int)RobloxJson.ReadLong(document.RootElement, "count");
     }
 
     public static async Task<RobloxChatResult<List<FriendRequestInfo>>> GetRequestsAsync(CancellationToken token)
@@ -148,26 +148,26 @@ public static class RobloxFriends
             {
                 if (document == null)
                     return page == 0 ? RobloxChatResult<List<FriendRequestInfo>>.Fail(status) : Ready(requests);
-                if (RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "data"))
+                if (RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
                 {
                     foreach (JsonElement item in items.EnumerateArray())
                     {
-                        long id = RobloxChat.ReadLong(item, "id");
+                        long id = RobloxJson.ReadLong(item, "id");
                         if (id <= 0)
                             continue;
-                        DateTimeOffset? sent = item.TryGetProperty("friendRequest", out JsonElement request) ? RobloxChat.ReadTime(request, "sentAt") : null;
+                        DateTimeOffset? sent = item.TryGetProperty("friendRequest", out JsonElement request) ? RobloxJson.ReadTime(request, "sentAt") : null;
                         requests.Add(
                             new FriendRequestInfo
                             {
                                 UserId = id,
-                                Name = RobloxChat.ReadString(item, "name"),
-                                DisplayName = RobloxChat.ReadString(item, "displayName"),
+                                Name = RobloxJson.ReadString(item, "name"),
+                                DisplayName = RobloxJson.ReadString(item, "displayName"),
                                 SentUtc = sent,
                             }
                         );
                     }
                 }
-                cursor = RobloxChat.ReadCursor(document.RootElement);
+                cursor = RobloxJson.ReadCursor(document.RootElement);
             }
             if (string.IsNullOrEmpty(cursor))
                 break;
@@ -199,21 +199,21 @@ public static class RobloxFriends
                 .ConfigureAwait(false);
             using (document)
             {
-                if (document == null || !RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "userPresences"))
+                if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "userPresences"))
                     continue;
                 foreach (JsonElement item in items.EnumerateArray())
                 {
-                    long id = RobloxChat.ReadLong(item, "userId");
+                    long id = RobloxJson.ReadLong(item, "userId");
                     if (id <= 0)
                         continue;
-                    long type = RobloxChat.ReadLong(item, "userPresenceType");
+                    long type = RobloxJson.ReadLong(item, "userPresenceType");
                     result[id] = new FriendPresenceInfo
                     {
                         Kind = type is >= 0 and <= 3 ? (FriendPresenceKind)type : FriendPresenceKind.Offline,
-                        LastLocation = RobloxChat.ReadString(item, "lastLocation"),
-                        PlaceId = RobloxChat.ReadLong(item, "placeId", "rootPlaceId"),
-                        GameId = RobloxChat.ReadString(item, "gameId"),
-                        UniverseId = RobloxChat.ReadLong(item, "universeId"),
+                        LastLocation = RobloxJson.ReadString(item, "lastLocation"),
+                        PlaceId = RobloxJson.ReadLong(item, "placeId", "rootPlaceId"),
+                        GameId = RobloxJson.ReadString(item, "gameId"),
+                        UniverseId = RobloxJson.ReadLong(item, "universeId"),
                     };
                 }
             }
@@ -249,12 +249,12 @@ public static class RobloxFriends
                 .ConfigureAwait(false);
             using (document)
             {
-                if (document == null || !RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "data"))
+                if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
                     continue;
                 foreach (JsonElement item in items.EnumerateArray())
                 {
-                    long id = RobloxChat.ReadLong(item, "targetUserId");
-                    string tag = RobloxChat.ReadString(item, "targetUserTag");
+                    long id = RobloxJson.ReadLong(item, "targetUserId");
+                    string tag = RobloxJson.ReadString(item, "targetUserTag");
                     if (id > 0 && tag.Length > 0)
                         result[id] = tag;
                 }
@@ -276,22 +276,44 @@ public static class RobloxFriends
             (_, JsonDocument? document) = await RobloxChat.SendAsync(HttpMethod.Get, url, null, null, token).ConfigureAwait(false);
             using (document)
             {
-                if (document == null || !RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "data"))
+                if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
                     continue;
                 foreach (JsonElement item in items.EnumerateArray())
                 {
-                    long id = RobloxChat.ReadLong(item, "universeId");
-                    if (id <= 0 || !RobloxChat.TryGetArray(item, out JsonElement thumbs, "thumbnails"))
+                    long id = RobloxJson.ReadLong(item, "universeId");
+                    if (id <= 0 || !RobloxJson.TryGetArray(item, out JsonElement thumbs, "thumbnails"))
                         continue;
                     foreach (JsonElement thumb in thumbs.EnumerateArray())
                     {
-                        string image = RobloxChat.ReadString(thumb, "imageUrl");
+                        string image = RobloxJson.ReadString(thumb, "imageUrl");
                         if (image.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
                         {
                             urls[id] = image;
                             break;
                         }
                     }
+                }
+            }
+        }
+        return urls;
+    }
+
+    public static async Task<Dictionary<long, string>> GetGameIconsAsync(IReadOnlyCollection<long> universeIds, CancellationToken token)
+    {
+        Dictionary<long, string> urls = new();
+        foreach (long[] batch in universeIds.Chunk(PresenceBatch))
+        {
+            string url = "https://thumbnails.roblox.com/v1/games/icons?universeIds=" + string.Join(",", batch) + "&size=150x150&format=Png&isCircular=false";
+            (_, JsonDocument? document) = await RobloxChat.SendAsync(HttpMethod.Get, url, null, null, token).ConfigureAwait(false);
+            using (document)
+            {
+                if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
+                    continue;
+                foreach (JsonElement item in items.EnumerateArray())
+                {
+                    string image = RobloxJson.ReadString(item, "imageUrl");
+                    if (image.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                        urls[RobloxJson.ReadLong(item, "targetId")] = image;
                 }
             }
         }
@@ -309,10 +331,10 @@ public static class RobloxFriends
             .ConfigureAwait(false);
         using (document)
         {
-            if (document == null || !RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "data"))
+            if (document == null || !RobloxJson.TryGetArray(document.RootElement, out JsonElement items, "data"))
                 return 0;
             foreach (JsonElement item in items.EnumerateArray())
-                return RobloxChat.ReadLong(item, "id");
+                return RobloxJson.ReadLong(item, "id");
         }
         return 0;
     }

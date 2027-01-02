@@ -8595,6 +8595,24 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Ҳамроҳ шавед</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Ҳанӯз паём нест, салом гӯед</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Фиристода нашуд, барои кӯшиши дубора клик кунед</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Паёмро Roblox пинҳон кард</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Шумо: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ин чатро иҷозат надод. Танзимоти чати Roblox-и худро санҷед.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Навтарин паёмҳоро нишон додан</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Бе либоси бозӣ</value>
   </data>

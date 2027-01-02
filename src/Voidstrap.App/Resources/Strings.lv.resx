@@ -8596,6 +8596,24 @@ Spēlētāji: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Pievienojieties</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Ziņojumu vēl nav, pasveiciniet</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Nav nosūtīts, noklikšķiniet, lai mēģinātu vēlreiz</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Ziņojumu paslēpa Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Jūs: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox neatļāva šo tērzēšanu. Pārbaudiet savus Roblox tērzēšanas iestatījumus.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Rādīt jaunākos ziņojumus</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Nav spēles tērpa</value>
   </data>

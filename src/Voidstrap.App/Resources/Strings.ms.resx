@@ -8902,6 +8902,24 @@ Pemain: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Sertai</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Belum ada mesej, ucap hai</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Tidak dihantar, klik untuk cuba lagi</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesej disembunyikan oleh Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Anda: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox tidak membenarkan sembang ini. Semak tetapan sembang Roblox anda.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Tunjukkan mesej terbaharu</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Tiada pakaian permainan</value>
   </data>

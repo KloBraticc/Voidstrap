@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
-using Voidstrap.UI.Elements.Overlay;
+using Voidstrap.UI.Elements.Chat;
 using Voidstrap.UI.ViewModels.Pages;
 using Wpf.Ui.Controls;
 
@@ -18,7 +18,7 @@ public partial class FriendsPage : UiPage
     private List<FriendEntry> _friends = new();
     private long _friendsOwner;
     private CancellationTokenSource? _cts;
-    private SessionChatWindow? _chat;
+    private ChatView? _chat;
     private FriendEntry? _nicknameTarget;
     private bool _busy;
     private bool _loadingFriends;
@@ -59,24 +59,17 @@ public partial class FriendsPage : UiPage
         _released = true;
         _lifetime.Cancel();
         _lifetime.Dispose();
-        ReleaseChat();
-    }
-
-    private void ReleaseChat()
-    {
-        if (_chat == null)
-            return;
         ChatHost.Content = null;
-        _chat.ReleaseDetached();
+        _chat?.Release();
         _chat = null;
     }
 
-    private SessionChatWindow EnsureChat()
+    private ChatView EnsureChat()
     {
         if (_chat == null)
         {
-            _chat = new SessionChatWindow();
-            ChatHost.Content = _chat.DetachContent();
+            _chat = new ChatView();
+            ChatHost.Content = _chat;
         }
         return _chat;
     }
@@ -85,19 +78,10 @@ public partial class FriendsPage : UiPage
     {
         if (_released)
             return;
-        if (!ChatHost.IsVisible)
-        {
-            _chat?.SetPanelVisible(false);
-            return;
-        }
-        DropForeignChat();
-        EnsureChat().SetPanelVisible(true);
-    }
-
-    private void DropForeignChat()
-    {
-        if (_chat is { SelfId: > 0 } chat && chat.SelfId != RobloxChat.KnownSelf())
-            ReleaseChat();
+        if (ChatHost.IsVisible)
+            EnsureChat().SetActive(true);
+        else
+            _chat?.SetActive(false);
     }
 
     private async Task PrepareChatAsync(Size size, double scale)
@@ -111,7 +95,7 @@ public partial class FriendsPage : UiPage
                 return;
             IReadOnlyList<string> faces = await Task.Run(() => RobloxChatMemory.PrepareAsync(self.Value, token), token);
             if (!LowEndPc.Memory)
-                await DynamicRenderSystem.PrefetchAllAsync(faces, 36, 36, scale);
+                await DynamicRenderSystem.PrefetchAllAsync(faces, 40, 40, scale);
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             if (_released || _chat != null)
                 return;
@@ -200,6 +184,7 @@ public partial class FriendsPage : UiPage
                 return;
             }
             List<RobloxChatUser> users = friends.Value;
+            RobloxChatMemory.Remember(self.Value, users);
             List<long> ids = users.Select(static user => user.Id).ToList();
             Dictionary<long, string> heads = _friends.Where(static f => f.AvatarUrl.Length > 0).ToDictionary(static f => f.UserId, static f => f.AvatarUrl);
             Dictionary<long, FriendPresenceInfo> presence = _friends.ToDictionary(static f => f.UserId, static f => f.Presence);
@@ -548,8 +533,7 @@ public partial class FriendsPage : UiPage
     internal void OpenChat(long userId)
     {
         FriendTabs.SelectedItem = ChatTab;
-        DropForeignChat();
-        _ = EnsureChat().OpenWithAsync(userId);
+        EnsureChat().OpenWith(userId);
     }
 
     private void Person_Click(object sender, RoutedEventArgs e)

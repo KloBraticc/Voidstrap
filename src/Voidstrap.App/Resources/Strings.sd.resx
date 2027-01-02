@@ -8596,6 +8596,24 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>شامل ٿيڻ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>اڃا ڪو پيغام ناهي، سلام چئو</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>نه موڪليو ويو، ٻيهر ڪوشش لاءِ ڪلڪ ڪريو</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>پيغام Roblox لڪايو آهي</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>توهان: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox هن چيٽ جي اجازت نه ڏني. پنهنجون Roblox چيٽ سيٽنگون ڏسو.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>سڀ کان نوان پيغام ڏيکاريو</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>راند لاءِ ڪو لباس ناهي</value>
   </data>

@@ -8595,6 +8595,24 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>যোগদান করুন</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>এখনও কোনো বার্তা নেই, হাই বলুন</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>পাঠানো হয়নি, আবার চেষ্টা করতে ক্লিক করুন</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox বার্তাটি লুকিয়েছে</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>আপনি: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox এই চ্যাটের অনুমতি দেয়নি। আপনার Roblox চ্যাট সেটিংস দেখুন।</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>সর্বশেষ বার্তাগুলি দেখান</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>গেমের জন্য কোনো পোশাক নেই</value>
   </data>

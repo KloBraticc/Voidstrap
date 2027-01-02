@@ -8901,6 +8901,24 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>بپیوندید</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>هنوز پیامی نیست، سلام کنید</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ارسال نشد، برای تلاش دوباره کلیک کنید</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>پیام را Roblox پنهان کرده است</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>شما: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox این گفتگو را مجاز ندانست. تنظیمات گفتگوی Roblox خود را بررسی کنید.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>نمایش جدیدترین پیام‌ها</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>بدون لباس برای بازی</value>
   </data>

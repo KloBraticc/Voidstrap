@@ -21,17 +21,17 @@ internal static class RobloxUserSearch
 
     private static IEnumerable<RobloxUser> Read(JsonElement answer)
     {
-        if (!RobloxChat.TryGetArray(answer, out JsonElement results, "searchResults"))
+        if (!RobloxJson.TryGetArray(answer, out JsonElement results, "searchResults"))
             yield break;
         foreach (JsonElement result in results.EnumerateArray())
         {
-            if (!RobloxChat.TryGetArray(result, out JsonElement contents, "contents"))
+            if (!RobloxJson.TryGetArray(result, out JsonElement contents, "contents"))
                 continue;
             foreach (JsonElement content in contents.EnumerateArray())
             {
-                long id = RobloxChat.ReadLong(content, "contentId");
-                string name = RobloxChat.ReadString(content, "username");
-                string displayName = RobloxChat.ReadString(content, "displayName");
+                long id = RobloxJson.ReadLong(content, "contentId");
+                string name = RobloxJson.ReadString(content, "username");
+                string displayName = RobloxJson.ReadString(content, "displayName");
                 if (id > 0 && name.Length > 0)
                     yield return new RobloxUser(id, name, displayName.Length > 0 ? displayName : name);
             }

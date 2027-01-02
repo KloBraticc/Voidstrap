@@ -8901,6 +8901,24 @@ Pelaajat: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Liity</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Ei vielä viestejä, sano hei</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Ei lähetetty, yritä uudelleen napsauttamalla</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox piilotti viestin</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Sinä: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ei sallinut tätä keskustelua. Tarkista Robloxin keskusteluasetuksesi.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Näytä uusimmat viestit</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Ei peliasua</value>
   </data>

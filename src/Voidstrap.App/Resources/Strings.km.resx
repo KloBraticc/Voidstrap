@@ -8596,6 +8596,24 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ចូលរួម</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>មិនទាន់មានសារទេ សូមនិយាយសួស្តី</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>មិនបានផ្ញើទេ ចុចដើម្បីព្យាយាមម្ដងទៀត</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>សារត្រូវបានលាក់ដោយ Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>អ្នក៖ {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox មិនអនុញ្ញាតការជជែកនេះទេ។ សូមពិនិត្យការកំណត់ការជជែក Roblox របស់អ្នក។</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>បង្ហាញសារថ្មីបំផុត</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>គ្មានសម្លៀកបំពាក់សម្រាប់ហ្គេម</value>
   </data>

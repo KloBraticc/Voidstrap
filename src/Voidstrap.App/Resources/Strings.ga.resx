@@ -8596,6 +8596,24 @@ Rannpháirtithe: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Bígí</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Gan teachtaireachtaí fós, abair dia duit</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Níor seoladh é, cliceáil chun triail eile a bhaint as</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Teachtaireacht curtha i bhfolach ag Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Tusa: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Níor cheadaigh Roblox an comhrá seo. Seiceáil do shocruithe comhrá Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Taispeáin na teachtaireachtaí is nua</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Gan feisteas don chluiche</value>
   </data>

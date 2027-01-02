@@ -8595,6 +8595,24 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>פאַרבינדן</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>נאך קיין מעלדונגען נישטא, זאג העלא</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>נישט געשיקט, דריקט צו פרובירן נאכאמאל</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>די מעלדונג איז באהאלטן דורך Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>איר: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox האט נישט דערלויבט דעם שמועס. קאנטראלירט אייערע שמועס איינשטעלונגען אין Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>ווייז די נייסטע מעלדונגען</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>קיין אויסשטאַט פֿאַר דער שפּיל</value>
   </data>

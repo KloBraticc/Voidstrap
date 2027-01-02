@@ -8902,6 +8902,24 @@ Játékosok: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Csatlakozik</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Még nincs üzenet, köszönj rá</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Nem ment el, kattints az újrapróbáláshoz</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Az üzenetet a Roblox elrejtette</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Te: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>A Roblox nem engedélyezte ezt a csevegést. Ellenőrizd a Roblox csevegési beállításaidat.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>A legújabb üzenetek megjelenítése</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Nincs öltözet a játékhoz</value>
   </data>

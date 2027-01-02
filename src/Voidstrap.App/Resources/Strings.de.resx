@@ -8900,6 +8900,24 @@ Spieler: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Verbinden</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Noch keine Nachrichten, sag Hallo</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Nicht gesendet, klicke, um es erneut zu versuchen</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Nachricht von Roblox ausgeblendet</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Du: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox hat diesen Chat nicht erlaubt. Prüfe deine Chat-Einstellungen bei Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Neueste Nachrichten anzeigen</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Kein Spiel-Outfit</value>
   </data>

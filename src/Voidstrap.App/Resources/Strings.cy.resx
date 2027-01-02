@@ -8595,6 +8595,24 @@ Chwaraewyr: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Ymuno</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Dim negeseuon eto, dywedwch helo</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Heb ei hanfon, cliciwch i roi cynnig arall arni</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Neges wedi'i chuddio gan Roblox</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Chi: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Ni chaniataodd Roblox y sgwrs hon. Gwiriwch eich gosodiadau sgwrsio yn Roblox.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Dangos y negeseuon diweddaraf</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Dim gwisg ar gyfer y gêm</value>
   </data>

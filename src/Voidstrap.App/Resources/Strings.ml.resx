@@ -8596,6 +8596,24 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>ചേരുക</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ഇതുവരെ സന്ദേശങ്ങളില്ല, ഹായ് പറയൂ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>അയച്ചില്ല, വീണ്ടും ശ്രമിക്കാൻ ക്ലിക്ക് ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ഈ സന്ദേശം മറച്ചു</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>നിങ്ങൾ: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ഈ ചാറ്റ് അനുവദിച്ചില്ല. നിങ്ങളുടെ Roblox ചാറ്റ് ക്രമീകരണങ്ങൾ പരിശോധിക്കുക.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>ഏറ്റവും പുതിയ സന്ദേശങ്ങൾ കാണിക്കുക</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ഗെയിമിന് വേഷമില്ല</value>
   </data>

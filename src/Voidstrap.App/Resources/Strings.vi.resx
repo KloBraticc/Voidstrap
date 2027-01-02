@@ -8901,6 +8901,24 @@ Người chơi: {2}</value>
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>Tham gia</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>Chưa có tin nhắn nào, hãy chào hỏi</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>Chưa gửi được, nhấp để thử lại</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Tin nhắn bị Roblox ẩn</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Bạn: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox không cho phép cuộc trò chuyện này. Hãy kiểm tra cài đặt trò chuyện Roblox của bạn.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>Hiện tin nhắn mới nhất</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>Không có trang phục cho trò chơi</value>
   </data>

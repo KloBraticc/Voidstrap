@@ -8595,6 +8595,24 @@ Uptime: {1}
   <data name="Ui.Friends.Join" xml:space="preserve">
     <value>قوشۇلۇڭ</value>
   </data>
+  <data name="Ui.Chat.SayHi" xml:space="preserve">
+    <value>ھازىرچە ئۇچۇر يوق، سالام قىلىڭ</value>
+  </data>
+  <data name="Ui.Chat.NotSent" xml:space="preserve">
+    <value>ئەۋەتىلمىدى، قايتا سىناش ئۈچۈن چېكىڭ</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>ئۇچۇرنى Roblox يوشۇرغان</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>سىز: {0}</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox بۇ پاراڭغا رۇخسەت قىلمىدى. Roblox پاراڭ تەڭشەكلىرىڭىزنى تەكشۈرۈڭ.</value>
+  </data>
+  <data name="Ui.Chat.Newest" xml:space="preserve">
+    <value>ئەڭ يېڭى ئۇچۇرلارنى كۆرسەت</value>
+  </data>
   <data name="Accounts.Outfits.GameNone" xml:space="preserve">
     <value>ئويۇن كىيىمى يوق</value>
   </data>
