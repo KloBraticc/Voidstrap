@@ -168,6 +168,8 @@ public class JsonManager<T>
         }
     }
 
+    private const int MaxSerializeAttempts = 20;
+
     private static readonly TimeSpan SaveTurnLimit = TimeSpan.FromSeconds(1);
 
     private long _saveWarnedAt = -10000;
@@ -200,15 +202,31 @@ public class JsonManager<T>
             using InterProcessLock? turn = SupportsMerge ? WaitForSaveTurn() : null;
             if (SupportsMerge)
                 adopted = AdoptExternalChanges(LOG_IDENT_CLASS + "::Save");
-            JsonFile.SerializeAtomic(FileLocation, Prop, JsonOptions.Indented, createBackup);
+            string json = SerializeWhileInUse(() => JsonSerializer.Serialize(Prop, JsonOptions.Indented));
+            JsonFile.WriteAtomicText(FileLocation, json, createBackup);
             LastFileHash = SafeGetFileHash(FileLocation);
             if (SupportsMerge)
             {
-                _baseline = Snapshot(Prop);
+                _baseline = JsonNode.Parse(json) as JsonObject;
                 _baselineSource = null;
             }
         }
         NotifyAdopted(adopted);
+    }
+
+    private static TResult SerializeWhileInUse<TResult>(Func<TResult> serialize)
+    {
+        for (int attempt = 1; ; attempt++)
+        {
+            try
+            {
+                return serialize();
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or ArgumentOutOfRangeException && attempt < MaxSerializeAttempts)
+            {
+                Thread.Yield();
+            }
+        }
     }
 
     private InterProcessLock? WaitForSaveTurn()
@@ -388,9 +406,9 @@ public class JsonManager<T>
     {
         try
         {
-            return JsonSerializer.SerializeToNode(value, JsonOptions.Compact) as JsonObject;
+            return SerializeWhileInUse(() => JsonSerializer.SerializeToNode(value, JsonOptions.Compact)) as JsonObject;
         }
-        catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException)
+        catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException or ArgumentOutOfRangeException)
         {
             return null;
         }
