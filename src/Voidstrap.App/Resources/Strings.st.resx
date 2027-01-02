@@ -4125,6 +4125,9 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ho batla metsoalle</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Ha ho le ea mong oa metsoalle ea hao e {0} ea leng ho seva sena.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopitsa memo</value>
   </data>

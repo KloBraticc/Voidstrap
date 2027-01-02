@@ -26,6 +26,19 @@ public sealed class FriendsInServerResult
     public IReadOnlyList<ServerFriend> Friends { get; init; } = [];
 
     public int FriendCount { get; init; }
+
+    public string HeaderText =>
+        Friends.Count > 0 ? $"{Strings.Ui_Session_FriendsInThisServer} ({Friends.Count})" : Strings.Ui_Session_FriendsInThisServer;
+
+    public string StatusText =>
+        Status switch
+        {
+            FriendsInServerStatus.NotSignedIn => Strings.Ui_Friends_SignIn,
+            FriendsInServerStatus.SignInExpired => Strings.Accounts_ExpiredDetail,
+            FriendsInServerStatus.NoFriends => Strings.Ui_Friends_NoFriends,
+            FriendsInServerStatus.Unavailable => Strings.Ui_Friends_Failed,
+            _ => Friends.Count > 0 ? string.Empty : string.Format(Strings.Ui_Session_NoFriendsInThisServer, FriendCount),
+        };
 }
 
 public sealed class FriendPresence
@@ -69,6 +82,17 @@ public static class RobloxPresence
         public List<long> Ids { get; init; } = [];
     }
 
+    private sealed record PresenceCheck(
+        long UserId,
+        int FriendCount,
+        bool Answered,
+        bool Complete,
+        IReadOnlyList<PresenceEntry> Entries,
+        DateTime CheckedUtc
+    );
+
+    private sealed record KnownServer(long UserId, string JobId, FriendsInServerResult Result, DateTime CheckedUtc);
+
     private const string LOG_IDENT = "RobloxPresence";
 
     private const int MaxApiResponseBytes = 4 * 1024 * 1024;
@@ -85,9 +109,15 @@ public static class RobloxPresence
 
     private static readonly TimeSpan ProfileLifetime = TimeSpan.FromMinutes(30);
 
+    private static readonly TimeSpan PresenceLifetime = TimeSpan.FromSeconds(10);
+
+    private static readonly TimeSpan KnownServerLifetime = TimeSpan.FromMinutes(5);
+
     private static readonly HttpClient SharedClient = CreateSharedClient();
 
     private static readonly SemaphoreSlim FriendListGate = new SemaphoreSlim(1, 1);
+
+    private static readonly SemaphoreSlim PresenceCheckGate = new SemaphoreSlim(1, 1);
 
     private static readonly object ProfileLock = new object();
 
@@ -97,6 +127,10 @@ public static class RobloxPresence
     private const int MaxCachedProfiles = 256;
 
     private static FriendList? _friendList;
+
+    private static PresenceCheck? _presenceCheck;
+
+    private static KnownServer? _knownServer;
 
     private static (int CookieHash, bool Valid, DateTime CheckedUtc)? _signIn;
 
@@ -128,34 +162,11 @@ public static class RobloxPresence
             return null;
         if (await IsSignInValidAsync(cookie, token).ConfigureAwait(false) == false)
             return null;
-        List<long>? friendIds = await GetFriendIdsAsync(cookie, localUserId, token).ConfigureAwait(false);
-        if (friendIds == null)
+        PresenceCheck? check = await CheckPresencesAsync(cookie, localUserId, token).ConfigureAwait(false);
+        if (check == null || !(requireComplete ? check.Complete : check.Answered))
             return null;
-        if (friendIds.Count == 0)
-            return [];
-        using SemaphoreSlim gate = new SemaphoreSlim(PresenceConcurrency, PresenceConcurrency);
-        List<PresenceEntry>?[] answers = await Task.WhenAll(
-                Chunk(friendIds, PresenceBatchSize)
-                    .Select(async batch =>
-                    {
-                        await gate.WaitAsync(token).ConfigureAwait(false);
-                        try
-                        {
-                            return await GetPresencesAsync(cookie, batch, token).ConfigureAwait(false);
-                        }
-                        finally
-                        {
-                            gate.Release();
-                        }
-                    })
-            )
-            .ConfigureAwait(false);
-        if (requireComplete ? answers.Any(answer => answer == null) : answers.All(answer => answer == null))
-            return null;
-        List<FriendPresence> presences = answers
-            .Where(answer => answer != null)
-            .SelectMany(answer => answer!)
-            .Where(entry => entry.UserId > 0 && entry.UserId != localUserId)
+        List<FriendPresence> presences = check
+            .Entries
             .Select(entry => new FriendPresence
             {
                 UserId = entry.UserId,
@@ -170,42 +181,16 @@ public static class RobloxPresence
         return presences;
     }
 
-    // Names and pictures for a few people, cached
-    public static async Task<List<ServerFriend>> GetProfilesAsync(List<long> userIds, CancellationToken token)
+    private static async Task<PresenceCheck?> CheckPresencesAsync(string cookie, long localUserId, CancellationToken token)
     {
-        List<ServerFriend> profiles = new(userIds.Count);
-        foreach (List<long> batch in Chunk(userIds, 100))
-            profiles.AddRange(await ResolveProfilesAsync(batch, token).ConfigureAwait(false));
-        return profiles;
-    }
-
-    public static async Task<FriendsInServerResult> GetFriendsInServerAsync(
-        long localUserId,
-        string jobId,
-        CancellationToken token = default(CancellationToken)
-    )
-    {
-        if (string.IsNullOrEmpty(jobId) || localUserId <= 0)
-            return new FriendsInServerResult { Status = FriendsInServerStatus.Unavailable };
-
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return new FriendsInServerResult { Status = FriendsInServerStatus.NotSignedIn };
-
+        await PresenceCheckGate.WaitAsync(token).ConfigureAwait(false);
         try
         {
-            if (await IsSignInValidAsync(cookie, token).ConfigureAwait(false) == false)
-                return new FriendsInServerResult { Status = FriendsInServerStatus.SignInExpired };
-
+            if (_presenceCheck is { Complete: true } known && known.UserId == localUserId && DateTime.UtcNow - known.CheckedUtc < PresenceLifetime)
+                return known;
             List<long>? friendIds = await GetFriendIdsAsync(cookie, localUserId, token).ConfigureAwait(false);
             if (friendIds == null)
-                return new FriendsInServerResult { Status = FriendsInServerStatus.Unavailable };
-            if (friendIds.Count == 0)
-                return new FriendsInServerResult { Status = FriendsInServerStatus.NoFriends };
-
-            HashSet<long> present = new HashSet<long>();
-            bool anyAnswered = false;
-            // Presence batches run a few at a time instead of one after another, large friend lists were slow
+                return null;
             using SemaphoreSlim gate = new SemaphoreSlim(PresenceConcurrency, PresenceConcurrency);
             List<PresenceEntry>?[] answers = await Task.WhenAll(
                     Chunk(friendIds, PresenceBatchSize)
@@ -223,30 +208,83 @@ public static class RobloxPresence
                         })
                 )
                 .ConfigureAwait(false);
-            foreach (List<PresenceEntry>? presences in answers)
-            {
-                if (presences == null)
-                    continue;
-                anyAnswered = true;
-                foreach (PresenceEntry presence in presences)
-                {
-                    if (
-                        presence.UserId > 0
-                        && presence.UserId != localUserId
-                        && string.Equals(presence.GameId, jobId, StringComparison.OrdinalIgnoreCase)
-                    )
-                        present.Add(presence.UserId);
-                }
-            }
+            PresenceCheck check = new(
+                localUserId,
+                friendIds.Count,
+                answers.Length == 0 || answers.Any(answer => answer != null),
+                answers.All(answer => answer != null),
+                answers.OfType<List<PresenceEntry>>().SelectMany(answer => answer).Where(entry => entry.UserId > 0 && entry.UserId != localUserId).ToArray(),
+                DateTime.UtcNow
+            );
+            _presenceCheck = check;
+            return check;
+        }
+        finally
+        {
+            PresenceCheckGate.Release();
+        }
+    }
 
-            if (!anyAnswered)
-                return new FriendsInServerResult { Status = FriendsInServerStatus.Unavailable, FriendCount = friendIds.Count };
+    // Names and pictures for a few people, cached
+    public static async Task<List<ServerFriend>> GetProfilesAsync(List<long> userIds, CancellationToken token)
+    {
+        List<ServerFriend> profiles = new(userIds.Count);
+        foreach (List<long> batch in Chunk(userIds, 100))
+            profiles.AddRange(await ResolveProfilesAsync(batch, token).ConfigureAwait(false));
+        return profiles;
+    }
 
-            List<ServerFriend> friends = await ResolveProfilesAsync(present.ToList(), token).ConfigureAwait(false);
+    public static FriendsInServerResult? GetKnownFriendsInServer(long localUserId, string jobId) =>
+        _knownServer is { } known
+        && known.UserId == localUserId
+        && string.Equals(known.JobId, jobId, StringComparison.OrdinalIgnoreCase)
+        && DateTime.UtcNow - known.CheckedUtc < KnownServerLifetime
+            ? known.Result
+            : null;
+
+    public static async Task<FriendsInServerResult> GetFriendsInServerAsync(
+        long localUserId,
+        string jobId,
+        CancellationToken token = default(CancellationToken)
+    )
+    {
+        if (string.IsNullOrEmpty(jobId) || localUserId <= 0)
+            return new FriendsInServerResult { Status = FriendsInServerStatus.Unavailable };
+        FriendsInServerResult result = await CheckFriendsInServerAsync(localUserId, jobId, token).ConfigureAwait(false);
+        if (result.Status != FriendsInServerStatus.Unavailable)
+            _knownServer = new KnownServer(localUserId, jobId, result, DateTime.UtcNow);
+        return result;
+    }
+
+    private static async Task<FriendsInServerResult> CheckFriendsInServerAsync(long localUserId, string jobId, CancellationToken token)
+    {
+        string? cookie = RobloxCookie.Get();
+        if (string.IsNullOrEmpty(cookie))
+            return new FriendsInServerResult { Status = FriendsInServerStatus.NotSignedIn };
+
+        try
+        {
+            if (await IsSignInValidAsync(cookie, token).ConfigureAwait(false) == false)
+                return new FriendsInServerResult { Status = FriendsInServerStatus.SignInExpired };
+
+            PresenceCheck? check = await CheckPresencesAsync(cookie, localUserId, token).ConfigureAwait(false);
+            if (check == null)
+                return new FriendsInServerResult { Status = FriendsInServerStatus.Unavailable };
+            if (check.FriendCount == 0)
+                return new FriendsInServerResult { Status = FriendsInServerStatus.NoFriends };
+            if (!check.Answered)
+                return new FriendsInServerResult { Status = FriendsInServerStatus.Unavailable, FriendCount = check.FriendCount };
+
+            List<long> present = check
+                .Entries.Where(entry => string.Equals(entry.GameId, jobId, StringComparison.OrdinalIgnoreCase))
+                .Select(entry => entry.UserId)
+                .Distinct()
+                .ToList();
+            List<ServerFriend> friends = await ResolveProfilesAsync(present, token).ConfigureAwait(false);
             return new FriendsInServerResult
             {
                 Status = FriendsInServerStatus.Ready,
-                FriendCount = friendIds.Count,
+                FriendCount = check.FriendCount,
                 Friends = friends.OrderBy(friend => friend.Label, StringComparer.OrdinalIgnoreCase).ToList(),
             };
         }

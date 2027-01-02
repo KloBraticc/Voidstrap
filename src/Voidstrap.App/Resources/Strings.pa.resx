@@ -4125,6 +4125,9 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>ਦੋਸਤ ਲੱਭ ਰਹੇ ਹਨ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ {0} ਦੋਸਤਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਇਸ ਸਰਵਰ ਵਿੱਚ ਨਹੀਂ ਹੈ।</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ਸੱਦਾ ਕਾਪੀ ਕਰੋ</value>
   </data>

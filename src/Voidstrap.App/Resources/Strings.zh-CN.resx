@@ -4339,6 +4339,9 @@
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>正在寻找好友</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>您的 {0} 位好友都不在此服务器中。</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>复制邀请</value>
   </data>

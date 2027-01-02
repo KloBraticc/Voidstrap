@@ -4125,6 +4125,9 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ukukhangela abahlobo</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Akukho namnye kubahlobo bakho aba-{0} okule seva.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopa isimemo</value>
   </data>

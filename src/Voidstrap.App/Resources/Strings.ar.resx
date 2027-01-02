@@ -4369,6 +4369,9 @@
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>جارٍ البحث عن الأصدقاء</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>لا أحد من أصدقائك ({0}) في هذا الخادم.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>نسخ الدعوة</value>
   </data>

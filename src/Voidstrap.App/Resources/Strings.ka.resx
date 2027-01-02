@@ -4125,6 +4125,9 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>ვეძებთ მეგობრებს</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>თქვენი {0} მეგობრიდან არავინ არის ამ სერვერზე.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>დააკოპირეთ მოწვევა</value>
   </data>

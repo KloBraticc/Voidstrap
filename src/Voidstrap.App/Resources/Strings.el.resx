@@ -4125,6 +4125,9 @@
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ψάχνοντας για φίλους</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Κανείς από τους {0} φίλους σου δεν είναι σε αυτόν τον διακομιστή.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Αντιγραφή πρόσκλησης</value>
   </data>

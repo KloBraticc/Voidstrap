@@ -4125,6 +4125,9 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>د ملګرو په لټه کې</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>ستاسو له {0} ملګرو څخه هیڅوک په دې سرور کې نشته.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>بلنه کاپي کړئ</value>
   </data>

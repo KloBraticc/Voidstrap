@@ -4125,6 +4125,9 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>സുഹൃത്തുക്കളെ തിരയുന്നു</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>നിങ്ങളുടെ {0} സുഹൃത്തുക്കളിൽ ആരും ഈ സെർവറിൽ ഇല്ല.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ക്ഷണം പകർത്തുക</value>
   </data>

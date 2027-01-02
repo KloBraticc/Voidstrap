@@ -4125,6 +4125,9 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>साथीहरू खोज्दै</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>तपाईंका {0} साथीमध्ये कोही पनि यस सर्भरमा छैनन्।</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>निमन्त्रणा प्रतिलिपि गर्नुहोस्</value>
   </data>

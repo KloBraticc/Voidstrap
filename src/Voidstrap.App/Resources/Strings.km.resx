@@ -4125,6 +4125,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>កំពុងស្វែងរកមិត្តភក្តិ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>គ្មានមិត្តភក្តិណាម្នាក់ក្នុងចំណោម {0} នាក់របស់អ្នកនៅក្នុងម៉ាស៊ីនមេនេះទេ។</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ចម្លងការអញ្ជើញ</value>
   </data>

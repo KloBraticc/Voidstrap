@@ -4375,6 +4375,9 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ieškoma draugų</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Nė vieno iš jūsų draugų ({0}) nėra šiame serveryje.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopijuoti kvietimą</value>
   </data>

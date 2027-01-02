@@ -4348,6 +4348,9 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>친구 찾는 중</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>친구 {0}명 중 이 서버에 있는 친구가 없습니다.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>초대 복사</value>
   </data>

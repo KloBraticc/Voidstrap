@@ -4339,6 +4339,9 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Arkadaşlar aranıyor</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>{0} arkadaşınızdan hiçbiri bu sunucuda değil.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Daveti kopyala</value>
   </data>

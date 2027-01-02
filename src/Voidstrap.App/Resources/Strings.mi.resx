@@ -4124,6 +4124,9 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Kei te rapu hoa</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Kāore tētahi o ō hoa {0} i roto i tēnei tūmau.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Tārua pōwhiri</value>
   </data>

@@ -4179,6 +4179,9 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Naghahanap ng kaibigan</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Wala sa {0} kaibigan mo ang nasa server na ito.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopyahin ang imbitasyon</value>
   </data>

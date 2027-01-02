@@ -4125,6 +4125,9 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>મિત્રો શોધી રહ્યાં છીએ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>તમારા {0} મિત્રોમાંથી કોઈ આ સર્વરમાં નથી.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>આમંત્રણની નકલ કરો</value>
   </data>

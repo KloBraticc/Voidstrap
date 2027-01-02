@@ -4125,6 +4125,9 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>ସାଙ୍ଗମାନଙ୍କୁ ଖୋଜୁଛି |</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>ଆପଣଙ୍କ {0} ବନ୍ଧୁଙ୍କ ମଧ୍ୟରୁ କେହି ଏହି ସର୍ଭରରେ ନାହାନ୍ତି।</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ଆମନ୍ତ୍ରଣ କପି କରନ୍ତୁ |</value>
   </data>

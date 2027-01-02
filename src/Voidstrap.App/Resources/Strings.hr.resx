@@ -4342,6 +4342,9 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Traženje prijatelja</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Nitko od tvojih prijatelja ({0}) nije na ovom poslužitelju.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopiraj pozivnicu</value>
   </data>

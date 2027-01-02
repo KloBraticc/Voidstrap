@@ -4125,6 +4125,9 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Serĉante amikojn</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Neniu el viaj {0} amikoj estas en ĉi tiu servilo.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopiu inviton</value>
   </data>

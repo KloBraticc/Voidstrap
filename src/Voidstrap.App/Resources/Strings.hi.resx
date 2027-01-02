@@ -4125,6 +4125,9 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>दोस्तों की तलाश है</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>आपके {0} दोस्तों में से कोई भी इस सर्वर में नहीं है।</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>आमंत्रण कॉपी करें</value>
   </data>

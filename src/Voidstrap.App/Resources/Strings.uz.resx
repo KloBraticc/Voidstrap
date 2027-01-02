@@ -4125,6 +4125,9 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Do'stlar qidirilmoqda</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>{0} do'stingizdan hech biri bu serverda emas.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Taklifni nusxalash</value>
   </data>

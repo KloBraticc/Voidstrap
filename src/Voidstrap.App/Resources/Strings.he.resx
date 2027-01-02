@@ -4125,6 +4125,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>מחפש חברים</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>אף אחד מ-{0} החברים שלך לא נמצא בשרת הזה.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>העתק את ההזמנה</value>
   </data>

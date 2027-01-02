@@ -4125,6 +4125,9 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Достар іздейді</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>{0} досыңыздың ешқайсысы бұл серверде жоқ.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Шақыруды көшіру</value>
   </data>

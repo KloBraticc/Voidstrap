@@ -4125,6 +4125,9 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Kutafuta marafiki</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Hakuna hata mmoja kati ya marafiki zako {0} aliye katika seva hii.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Nakili mwaliko</value>
   </data>

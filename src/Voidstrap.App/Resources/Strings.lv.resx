@@ -4125,6 +4125,9 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Meklē draugus</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Neviens no taviem draugiem ({0}) nav šajā serverī.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopēt ielūgumu</value>
   </data>

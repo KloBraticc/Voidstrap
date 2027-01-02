@@ -4125,6 +4125,9 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>ಸ್ನೇಹಿತರನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇವೆ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>ನಿಮ್ಮ {0} ಸ್ನೇಹಿತರಲ್ಲಿ ಯಾರೂ ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಇಲ್ಲ.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ಆಹ್ವಾನವನ್ನು ನಕಲಿಸಿ</value>
   </data>

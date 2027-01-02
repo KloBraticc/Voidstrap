@@ -4125,6 +4125,9 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Chwilio am ffrindiau</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Does dim un o dy ffrindiau ({0}) yn y gweinydd hwn.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Copïo gwahoddiad</value>
   </data>

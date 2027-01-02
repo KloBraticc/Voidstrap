@@ -4125,6 +4125,9 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Leder efter venner</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Ingen af dine {0} venner er på denne server.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopiér invitationen</value>
   </data>

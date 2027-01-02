@@ -4125,6 +4125,9 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Dost gözlemek</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>{0} dostuňyzyň hiç biri bu serwerde däl.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Çakylygy göçüriň</value>
   </data>

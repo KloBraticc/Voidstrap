@@ -4125,6 +4125,9 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Dostlar axtarılır</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>{0} dostunuzdan heç biri bu serverdə deyil.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Dəvəti kopyalayın</value>
   </data>

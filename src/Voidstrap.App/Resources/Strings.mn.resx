@@ -4125,6 +4125,9 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Найзууд хайж байна</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Таны {0} найзын хэн нь ч энэ сервер дээр алга.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Урилгыг хуулах</value>
   </data>

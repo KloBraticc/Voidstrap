@@ -4125,6 +4125,9 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Hľadám priateľov</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Nikto z vašich priateľov ({0}) nie je na tomto serveri.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Skopírujte pozvánku</value>
   </data>

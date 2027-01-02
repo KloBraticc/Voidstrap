@@ -4125,6 +4125,9 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ar lorg cairde</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Níl aon duine de do chairde ({0}) sa fhreastalaí seo.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Cóipeáil cuireadh</value>
   </data>

@@ -4125,6 +4125,9 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Na-achọ ndị enyi</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>O nweghị onye n'ime ndị enyi gị {0} nọ na sava a.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Detuo òkù</value>
   </data>

@@ -4125,6 +4125,9 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>ຊອກຫາຫມູ່ເພື່ອນ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>ບໍ່ມີໝູ່ຂອງທ່ານຄົນໃດໃນ {0} ຄົນຢູ່ໃນເຊີບເວີນີ້.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ສຳເນົາຄຳເຊີນ</value>
   </data>

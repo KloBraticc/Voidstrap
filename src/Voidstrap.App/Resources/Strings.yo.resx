@@ -4125,6 +4125,9 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Nwa fun awọn ọrẹ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Kò sí ọ̀kankan nínú àwọn ọ̀rẹ́ rẹ {0} nínú olupin yìí.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Daakọ ifiwepe</value>
   </data>

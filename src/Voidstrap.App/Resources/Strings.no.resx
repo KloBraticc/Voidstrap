@@ -4125,6 +4125,9 @@ Skriv inn den eksakte setningen vist nedenfor for å godta disse restriksjonene 
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ser etter venner</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Ingen av de {0} vennene dine er på denne serveren.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopier invitasjonen</value>
   </data>

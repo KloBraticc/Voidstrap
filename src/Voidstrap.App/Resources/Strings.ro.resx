@@ -4330,6 +4330,9 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Se caută prieteni</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Niciunul dintre prietenii tăi ({0}) nu este pe acest server.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Copiază invitația</value>
   </data>

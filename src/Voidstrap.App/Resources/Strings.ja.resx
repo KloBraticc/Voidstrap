@@ -4348,6 +4348,9 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>フレンドを探しています</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>{0} 人のフレンドは誰もこのサーバーにいません。</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>招待をコピー</value>
   </data>

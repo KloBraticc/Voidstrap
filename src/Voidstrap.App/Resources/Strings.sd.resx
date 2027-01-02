@@ -4125,6 +4125,9 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>دوستن کي ڳولي رھيا آھن</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>توهان جي {0} دوستن مان ڪو به هن سرور ۾ ناهي.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>دعوت نقل ڪريو</value>
   </data>

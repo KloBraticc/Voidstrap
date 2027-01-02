@@ -4330,6 +4330,9 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Hledání přátel</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Nikdo z Vašich přátel ({0}) není na tomto serveru.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopírovat pozvánku</value>
   </data>

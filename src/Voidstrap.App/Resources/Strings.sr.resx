@@ -4125,6 +4125,9 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>У потрази за пријатељима</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Нико од твојих пријатеља ({0}) није на овом серверу.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Копирај позив</value>
   </data>

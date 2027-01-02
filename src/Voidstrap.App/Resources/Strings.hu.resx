@@ -4345,6 +4345,9 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Barátok keresése</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>A(z) {0} barátod közül senki sincs ezen a szerveren.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Meghívó másolása</value>
   </data>

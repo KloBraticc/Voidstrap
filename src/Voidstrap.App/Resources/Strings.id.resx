@@ -4309,6 +4309,9 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Mencari teman</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Tidak ada satu pun dari {0} teman Anda di server ini.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Salin undangan</value>
   </data>

@@ -4318,6 +4318,9 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Mencari rakan</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Tiada seorang pun daripada {0} rakan anda berada dalam pelayan ini.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Salin jemputan</value>
   </data>

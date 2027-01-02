@@ -4125,6 +4125,9 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Opsoek na vriende</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Nie een van jou {0} vriende is in hierdie bediener nie.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopieer uitnodiging</value>
   </data>

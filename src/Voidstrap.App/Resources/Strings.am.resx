@@ -4125,6 +4125,9 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>ጓደኞች መፈለግ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>ከ{0} ጓደኞችዎ ማንም በዚህ አገልጋይ ውስጥ የለም።</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ግብዣ ይቅዱ</value>
   </data>

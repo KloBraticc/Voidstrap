@@ -4125,6 +4125,9 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>நண்பர்களைத் தேடுகிறார்கள்</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>உங்கள் {0} நண்பர்களில் யாரும் இந்த சர்வரில் இல்லை.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>அழைப்பை நகலெடுக்கவும்</value>
   </data>

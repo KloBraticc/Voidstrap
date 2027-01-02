@@ -4125,6 +4125,9 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Otsin sõpru</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Ükski su {0} sõbrast pole selles serveris.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopeeri kutse</value>
   </data>

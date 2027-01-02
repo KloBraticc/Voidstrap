@@ -4125,6 +4125,9 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Gushakisha inshuti</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Nta n'umwe mu nshuti zawe {0} uri muri iyi seriveri.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Gukoporora ubutumire</value>
   </data>

@@ -4125,6 +4125,9 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Tfittex ħbieb</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>L-ebda wieħed mill-ħbieb tiegħek ({0}) m'hu f'dan is-server.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Ikkopja l-istedina</value>
   </data>

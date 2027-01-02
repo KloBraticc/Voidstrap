@@ -4125,6 +4125,9 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Iščem prijatelje</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Nihče od tvojih prijateljev ({0}) ni na tem strežniku.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopiraj povabilo</value>
   </data>

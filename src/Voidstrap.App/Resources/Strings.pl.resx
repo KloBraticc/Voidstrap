@@ -4342,6 +4342,9 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Szukanie znajomych</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Żaden z twoich znajomych ({0}) nie jest na tym serwerze.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopiuj zaproszenie</value>
   </data>

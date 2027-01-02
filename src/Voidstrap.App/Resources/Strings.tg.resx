@@ -4125,6 +4125,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ҷустуҷӯи дӯстон</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Ҳеҷ яке аз {0} дӯсти шумо дар ин сервер нест.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Даъватро нусхабардорӣ кунед</value>
   </data>

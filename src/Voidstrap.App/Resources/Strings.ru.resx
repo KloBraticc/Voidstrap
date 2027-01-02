@@ -4342,6 +4342,9 @@
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Поиск друзей</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Никого из Ваших друзей ({0}) нет на этом сервере.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Копировать приглашение</value>
   </data>

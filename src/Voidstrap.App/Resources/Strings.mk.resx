@@ -4125,6 +4125,9 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Во потрага по пријатели</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Никој од твоите {0} пријатели не е на овој сервер.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Копирај ја поканата</value>
   </data>

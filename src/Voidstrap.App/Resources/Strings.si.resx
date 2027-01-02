@@ -4125,6 +4125,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>මිතුරන් සොයමින්</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>ඔබේ මිතුරන් {0} දෙනාගෙන් කිසිවෙක් මෙම සේවාදායකයේ නැත.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ආරාධනය පිටපත් කරන්න</value>
   </data>

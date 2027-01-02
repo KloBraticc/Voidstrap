@@ -4125,6 +4125,9 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Në kërkim të miqve</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Asnjë nga {0} miqtë e tu nuk është në këtë server.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopjo ftesën</value>
   </data>

@@ -4125,6 +4125,9 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Ufuna abangani</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Akekho kubangane bakho abangu-{0} okule seva.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopisha isimemo</value>
   </data>

@@ -4125,6 +4125,9 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Neman abokai</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Babu wani daga cikin abokanka {0} a cikin wannan uwar garken.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kwafi gayyata</value>
   </data>

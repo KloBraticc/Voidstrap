@@ -4125,6 +4125,9 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Досторду издейм</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>{0} досуңуздун эч бири бул серверде жок.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Чакырууну көчүрүү</value>
   </data>

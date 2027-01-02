@@ -4125,6 +4125,9 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>သူငယ်ချင်းတွေကို လိုက်ရှာတယ်။</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>သင့်သူငယ်ချင်း {0} ဦးထဲမှ မည်သူမျှ ဤဆာဗာတွင် မရှိပါ။</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>ဖိတ်ကြားချက်ကို ကူးယူပါ။</value>
   </data>

@@ -2614,16 +2614,9 @@ public partial class SessionDock : Window
                 _friendsLoadedUtc = DateTime.UtcNow;
                 FriendCountText.Text =
                     result.FriendCount > 0 ? Strings.Accounts_Friends + ": " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
-                List<DockFriend> friends = loadedFriends.ToList();
-                FriendsList.ItemsSource = friends;
-                FriendsHeader.Text = friends.Count > 0 ? $"{Strings.Ui_Session_FriendsInThisServer} ({friends.Count})" : Strings.Ui_Session_FriendsInThisServer;
-                FriendsStatus.Text = result.Status switch
-                {
-                    FriendsInServerStatus.NotSignedIn => "Sign in to Roblox in Voidstrap to see friends in this server",
-                    FriendsInServerStatus.SignInExpired => "Your Roblox sign in expired, sign in again to see friends",
-                    FriendsInServerStatus.Unavailable => "Friends could not be checked right now",
-                    _ => friends.Count == 0 ? "None of your friends are in this server" : string.Empty,
-                };
+                FriendsList.ItemsSource = loadedFriends;
+                FriendsHeader.Text = result.HeaderText;
+                FriendsStatus.Text = result.StatusText;
                 FriendsStatus.Visibility = FriendsStatus.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             });
         }

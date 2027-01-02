@@ -4125,6 +4125,9 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Փնտրում եմ ընկերներ</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Ձեր {0} ընկերներից ոչ մեկը այս սերվերում չէ։</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Պատճենել հրավերը</value>
   </data>

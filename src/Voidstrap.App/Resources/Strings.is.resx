@@ -4125,6 +4125,9 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Er að leita að vinum</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Enginn af {0} vinum þínum er á þessum netþjóni.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Afritaðu boð</value>
   </data>

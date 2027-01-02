@@ -4125,6 +4125,9 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>বন্ধু খুঁজছি</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>আপনার {0} জন বন্ধুর কেউ এই সার্ভারে নেই।</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>আমন্ত্রণ কপি করুন</value>
   </data>

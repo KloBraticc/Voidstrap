@@ -4345,6 +4345,9 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Đang tìm bạn bè</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Không có ai trong số {0} bạn bè của bạn ở trong máy chủ này.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Sao chép lời mời</value>
   </data>

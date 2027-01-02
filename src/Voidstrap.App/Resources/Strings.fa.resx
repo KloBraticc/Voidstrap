@@ -4375,6 +4375,9 @@
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>در حال یافتن دوستان</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>هیچ‌کدام از {0} دوست شما در این سرور نیستند.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>کپی دعوت</value>
   </data>

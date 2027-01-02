@@ -4182,6 +4182,9 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Looking for friends</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>None of your {0} friends are in this server.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Copy invite</value>
   </data>

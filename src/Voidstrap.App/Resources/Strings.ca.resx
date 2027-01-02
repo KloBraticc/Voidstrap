@@ -4125,6 +4125,9 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Buscant amics</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Cap dels teus {0} amics és en aquest servidor.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Copia la invitació</value>
   </data>

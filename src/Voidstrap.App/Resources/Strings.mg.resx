@@ -4125,6 +4125,9 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Mitady namana</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Tsy misy amin'ireo namanao {0} ato amin'ity mpizara ity.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Manaova kopia fanasana</value>
   </data>

@@ -4125,6 +4125,9 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>دوستوں کی تلاش ہے۔</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>آپ کے {0} دوستوں میں سے کوئی بھی اس سرور میں نہیں ہے۔</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>دعوت نامہ کاپی کریں۔</value>
   </data>

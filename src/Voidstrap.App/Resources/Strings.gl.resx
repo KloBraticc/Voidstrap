@@ -4125,6 +4125,9 @@ Escribe a frase exacta que se mostra a continuación para aceptar estas restrici
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Buscando amigos</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Ningún dos teus {0} amigos está neste servidor.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Copiar a invitación</value>
   </data>

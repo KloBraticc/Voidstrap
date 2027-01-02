@@ -4125,6 +4125,9 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>איר זוכט פֿאַר פריינט</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>קיינער פֿון דײַנע {0} פֿרײַנד איז נישט אין דעם סערווער.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>קאָפּי פאַרבעטן</value>
   </data>

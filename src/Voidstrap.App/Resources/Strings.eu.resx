@@ -4125,6 +4125,9 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Lagunen bila</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Zure {0} lagunetako inor ez dago zerbitzari honetan.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopiatu gonbidapena</value>
   </data>

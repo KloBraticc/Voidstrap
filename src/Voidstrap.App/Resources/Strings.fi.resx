@@ -4333,6 +4333,9 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Etsitään kavereita</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Kukaan {0} kaveristasi ei ole tällä palvelimella.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Kopioi kutsu</value>
   </data>

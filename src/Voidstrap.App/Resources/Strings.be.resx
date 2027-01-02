@@ -4125,6 +4125,9 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Session.LookingForFriends" xml:space="preserve">
     <value>Шукаю сяброў</value>
   </data>
+  <data name="Ui.Session.NoFriendsInThisServer" xml:space="preserve">
+    <value>Нікога з вашых сяброў ({0}) няма на гэтым серверы.</value>
+  </data>
   <data name="Ui.Session.CopyInvite" xml:space="preserve">
     <value>Скапіраваць запрашэнне</value>
   </data>
