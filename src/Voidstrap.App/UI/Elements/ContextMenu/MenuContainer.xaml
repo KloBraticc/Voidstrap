@@ -1,281 +1,270 @@
-<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.ContextMenu.MenuContainer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:local="clr-namespace:Voidstrap.UI.Elements.ContextMenu" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:resources="clr-namespace:Voidstrap.Resources" Loaded="Window_Loaded" Closed="Window_Closed" Title="ContextMenuContainer" Width="0" Height="0" MinWidth="0" MinHeight="0" Top="-100" Left="-100" ShowInTaskbar="False" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="Manual">
+<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.ContextMenu.MenuContainer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:local="clr-namespace:Voidstrap.UI.Elements.ContextMenu" xmlns:wpfui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:resources="clr-namespace:Voidstrap.Resources" Loaded="Window_Loaded" Closed="Window_Closed" Title="ContextMenuContainer" Width="0" Height="0" MinWidth="0" MinHeight="0" Top="-100" Left="-100" ShowInTaskbar="False" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="Manual">
   <FrameworkElement.ContextMenu>
-    <ContextMenu MinWidth="248" Style="{StaticResource UiStaticContextMenu}">
-      <FrameworkElement.Resources>
-        <ResourceDictionary>
-          <Style x:Key="{x:Type Separator}" TargetType="{x:Type Separator}">
-            <Setter Property="Margin" Value="6,4" />
-            <Setter Property="UIElement.Opacity" Value="0.6" />
-          </Style>
-        </ResourceDictionary>
-      </FrameworkElement.Resources>
-      <MenuItem Name="CantSeeOverlaysMenuItem" Click="CantSeeOverlaysMenuItem_Click">
-        <HeaderedItemsControl.Header>
+    <ContextMenu MinWidth="260" FontSize="13" Style="{StaticResource UiStaticContextMenu}">
+      <ContextMenu.Resources>
+        <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
+          <Setter Property="OverridesDefaultStyle" Value="True" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type Separator}">
+                <Border Height="1" Margin="14,4" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+        <ControlTemplate x:Key="TrayMenuItemTemplate" TargetType="{x:Type MenuItem}">
           <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="EyeOff24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" Text="{resources:Loc Ui_Misc2_CanTSeeOverlays}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-      </MenuItem>
-      <Separator />
-      <MenuItem IsEnabled="False">
-        <HeaderedItemsControl.Header>
-          <Grid Margin="2,4,2,6">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Image Grid.Column="0" Width="30" Height="30" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
-            <TextBlock Name="VersionTextBlock" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Text="Voidstrap v2.4.1" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-      </MenuItem>
-      <MenuItem Name="CurrentGameMenuItem" IsEnabled="False" Visibility="Collapsed">
-        <HeaderedItemsControl.Header>
-          <Grid Margin="0,2">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Width="22" Height="22" CornerRadius="5" ClipToBounds="True" VerticalAlignment="Center">
-              <Image Name="CurrentGameIcon" Width="22" Height="22" Stretch="UniformToFill" />
+            <Border x:Name="Border" MinHeight="32" Margin="4,1" Padding="10,0" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter x:Name="Icon" Width="22" Margin="0,0,12,0" VerticalAlignment="Center" Content="{TemplateBinding Icon}" />
+                <ContentPresenter Grid.Column="1" VerticalAlignment="Center" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" />
+                <TextBlock x:Name="Value" Grid.Column="2" Margin="24,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{TemplateBinding InputGestureText}" />
+                <Border x:Name="Switch" Grid.Column="2" Width="32" Height="16" Margin="24,0,0,0" VerticalAlignment="Center" Background="Transparent" BorderBrush="{DynamicResource ControlStrongStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Visibility="Collapsed">
+                  <Ellipse x:Name="SwitchKnob" Width="8" Height="8" Margin="3,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource TextFillColorSecondaryBrush}" />
+                </Border>
+                <ui:SymbolIcon x:Name="Chevron" Grid.Column="2" Margin="24,0,0,0" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Symbol="ChevronRight20" Visibility="Collapsed" />
+              </Grid>
             </Border>
-            <TextBlock Name="CurrentGameNameTextBlock" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Popup x:Name="Popup" AllowsTransparency="True" Focusable="False" HorizontalOffset="-5" IsOpen="{TemplateBinding IsSubmenuOpen}" Placement="Right" PlacementTarget="{Binding ElementName=Border}" PopupAnimation="Fade" VerticalOffset="-16">
+              <Grid>
+                <Border x:Name="SubmenuShadow" Margin="12,10,12,18" Background="{DynamicResource SystemFillColorSolidNeutralBackgroundBrush}" CornerRadius="8" IsHitTestVisible="False" SnapsToDevicePixels="True">
+                  <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" Direction="270" Opacity="0.35" ShadowDepth="6" />
+                  </Border.Effect>
+                </Border>
+                <Border x:Name="SubmenuBorder" MinWidth="200" Margin="12,10,12,18" Padding="0,4" Background="{DynamicResource SystemFillColorSolidNeutralBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderColorDefaultBrush}" BorderThickness="1" CornerRadius="8" SnapsToDevicePixels="True">
+                  <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                </Border>
+              </Grid>
+            </Popup>
           </Grid>
-        </HeaderedItemsControl.Header>
+          <ControlTemplate.Triggers>
+            <Trigger Property="wpfui:PortableShadows.IsPortable" Value="True">
+              <Setter TargetName="SubmenuShadow" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="SubmenuBorder" Property="wpfui:PortableShadows.Layered" Value="True" />
+            </Trigger>
+            <Trigger Property="Icon" Value="{x:Null}">
+              <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="Role" Value="SubmenuHeader">
+              <Setter TargetName="Chevron" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsCheckable" Value="True">
+              <Setter TargetName="Switch" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Switch" Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+              <Setter TargetName="Switch" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+              <Setter TargetName="SwitchKnob" Property="Fill" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+              <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Right" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+              <Setter TargetName="Icon" Property="Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style x:Key="TrayMenuItem" BasedOn="{StaticResource UiMenuItem}" TargetType="{x:Type MenuItem}">
+          <Style.Triggers>
+            <Trigger Property="Role" Value="SubmenuItem">
+              <Setter Property="Template" Value="{StaticResource TrayMenuItemTemplate}" />
+            </Trigger>
+            <Trigger Property="Role" Value="SubmenuHeader">
+              <Setter Property="Template" Value="{StaticResource TrayMenuItemTemplate}" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+        <Style BasedOn="{StaticResource TrayMenuItem}" TargetType="{x:Type MenuItem}" />
+        <Style x:Key="TrayInfoItem" BasedOn="{StaticResource TrayMenuItem}" TargetType="{x:Type MenuItem}">
+          <Setter Property="Focusable" Value="False" />
+          <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+        <Style x:Key="TrayPanelItem" TargetType="{x:Type MenuItem}">
+          <Setter Property="OverridesDefaultStyle" Value="True" />
+          <Setter Property="Focusable" Value="False" />
+          <Setter Property="StaysOpenOnClick" Value="True" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type MenuItem}">
+                <ContentPresenter Margin="14,8" ContentSource="Header" />
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </ContextMenu.Resources>
+      <MenuItem Name="VersionMenuItem" MinHeight="40" FontSize="14" FontWeight="SemiBold" Header="Voidstrap" Style="{StaticResource TrayInfoItem}">
+        <MenuItem.Icon>
+          <Image Width="22" Height="22" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Name="CurrentGameMenuItem" Style="{StaticResource TrayInfoItem}" Visibility="Collapsed">
+        <MenuItem.Icon>
+          <Image Name="CurrentGameIcon" Width="22" Height="22" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.Clip>
+              <RectangleGeometry RadiusX="5" RadiusY="5" Rect="0,0,22,22" />
+            </Image.Clip>
+          </Image>
+        </MenuItem.Icon>
       </MenuItem>
       <Separator />
-      <MenuItem>
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Info20" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Misc2_Info}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-        <ItemsControl.Items>
-          <StackPanel>
-            <Expander controls:ExpanderIcon.Symbol="Flag24" Header="{resources:Loc Ui_Misc2_FFlags}" IsExpanded="True" Background="#00FFFFFF">
-              <TextBlock Name="FlagsTextBlock" Margin="4,2,0,2" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Flags: 0" />
-            </Expander>
-            <Expander controls:ExpanderIcon.Symbol="Timer24" Header="{resources:Loc Ui_Misc2_PlayTime}" IsExpanded="True" Background="#00FFFFFF">
-              <TextBlock Name="PlayTimeTextBlock" Margin="4,2,0,2" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="PlayTime: 00:00:00" />
-            </Expander>
-            <Expander controls:ExpanderIcon.Symbol="DeveloperBoard24" Header="{resources:Loc Ui_Misc2_MemoryDetails}" IsExpanded="True" Background="#00FFFFFF">
-              <StackPanel Margin="4,2,0,2">
-                <TextBlock Name="MemoryTextBlock" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontWeight="SemiBold" Text="Roblox: 0 MB" />
-              </StackPanel>
-            </Expander>
-          </StackPanel>
-        </ItemsControl.Items>
+      <MenuItem Name="ServerDetailsMenuItem" Header="{resources:Loc ContextMenu_ServerInformation_Title}" Visibility="Collapsed" Click="ServerDetailsMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="Server24" FontSize="18" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Name="JoinClosestServerMenuItem" Header="{resources:Loc Ui_Misc2_JoinClosestServer}" Visibility="Collapsed" Click="JoinClosestServerMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="Rocket24" FontSize="18" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Name="InviteDeeplinkMenuItem" Header="{resources:Loc ContextMenu_CopyDeeplinkInvite}" Visibility="Collapsed" Click="InviteDeeplinkMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="ClipboardLink24" FontSize="18" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Name="GamePassDetailsMenuItem" Header="{resources:Loc Ui_Misc2_GamePassInfo}" Visibility="Collapsed" Click="GamePassDetailsMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="Money24" FontSize="18" />
+        </MenuItem.Icon>
       </MenuItem>
       <Separator />
-      <MenuItem Name="ServerDetailsMenuItem" Visibility="Collapsed" Click="ServerDetailsMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Info28" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_ServerInformation_Title}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
+      <MenuItem Name="GameHistoryMenuItem" Header="{resources:Loc ContextMenu_GameHistory_Title}" Visibility="Collapsed" Click="JoinLastServerMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="History24" FontSize="18" />
+        </MenuItem.Icon>
       </MenuItem>
-      <MenuItem Name="JoinClosestServerMenuItem" Visibility="Collapsed" Click="JoinClosestServerMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Rocket24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Name="JoinClosestServerTextBlock" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Misc2_JoinClosestServer}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-      </MenuItem>
-      <MenuItem Name="InviteDeeplinkMenuItem" Visibility="Collapsed" Click="InviteDeeplinkMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="ClipboardLink24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_CopyDeeplinkInvite}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-      </MenuItem>
-      <MenuItem Name="GamePassDetailsMenuItem" Visibility="Collapsed" Click="GamePassDetailsMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Money24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Misc2_GamePassInfo}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-      </MenuItem>
-      <MenuItem Name="GameHistoryMenuItem" Visibility="Collapsed" Click="JoinLastServerMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="History24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_GameHistory_Title}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
+      <MenuItem Name="MusicMenuItem" Header="{resources:Loc Ui_Misc2_MusicPlayer}" Visibility="Collapsed" Click="MusicPlayerMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="MusicNote224" FontSize="18" />
+        </MenuItem.Icon>
       </MenuItem>
       <Separator />
-      <MenuItem Name="MusicMenuItem" Visibility="Collapsed" Click="MusicPlayerMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="MusicNote224" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Misc2_MusicPlayer}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
+      <MenuItem Name="RichPresenceMenuItem" Header="{resources:Loc Common_DiscordRichPresence}" IsCheckable="True" IsChecked="True" StaysOpenOnClick="True" Visibility="Collapsed" Click="RichPresenceMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="PersonAvailable24" FontSize="18" />
+        </MenuItem.Icon>
       </MenuItem>
-      <MenuItem Name="OutputConsoleMenuItem" Visibility="Collapsed" Click="OutputConsoleMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="AnimalRabbit24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Menu_Context_PlayerLogs}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
+      <MenuItem Name="SpotifyEngineMenuItem" Header="{resources:Loc Ui_Spotify_EngineHeading}" IsCheckable="True" Visibility="Collapsed" Click="SpotifyEngineMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="HeadphonesSoundWave24" FontSize="18" />
+        </MenuItem.Icon>
       </MenuItem>
-      <MenuItem Name="LogTracerMenuItem" Visibility="Collapsed" Click="LogTracerMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="DocumentCatchUp20" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Common_OpenLogFile}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
+      <MenuItem Name="FrameGenParentMenuItem" Header="{resources:Loc Ui_Misc2_FrameGen}" Visibility="Collapsed">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="TopSpeed24" FontSize="18" />
+        </MenuItem.Icon>
+        <MenuItem Name="FrameGenMenuItem" Header="{resources:Loc Ui_Misc2_FrameGeneration}" IsCheckable="True" StaysOpenOnClick="True" Click="FrameGenMenuItem_Click" />
+        <MenuItem Name="FrameGenUnlimitedMenuItem" Header="{resources:Loc Ui_Mods_FrameGeneration_Unlimited}" IsCheckable="True" StaysOpenOnClick="True" Click="FrameGenUnlimitedMenuItem_Click" />
+        <MenuItem Name="FrameGenOverlayMenuItem" Header="{resources:Loc Ui_Misc2_GeneratedFramesOverlay}" IsCheckable="True" StaysOpenOnClick="True" Click="FrameGenOverlayMenuItem_Click" />
       </MenuItem>
-      <Separator />
-      <MenuItem Name="RichPresenceMenuItem" Header="{resources:Loc Common_DiscordRichPresence}" IsCheckable="True" IsChecked="True" Visibility="Collapsed" Click="RichPresenceMenuItem_Click" />
-      <MenuItem Name="FrameGenParentMenuItem" Visibility="Collapsed">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="TopSpeed24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Misc2_FrameGen}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-        <MenuItem Name="FrameGenMenuItem" Header="{resources:Loc Ui_Misc2_FrameGeneration}" IsCheckable="True" Click="FrameGenMenuItem_Click" />
-        <MenuItem Name="FrameGenUnlimitedMenuItem" Header="{resources:Loc Ui_Mods_FrameGeneration_Unlimited}" IsCheckable="True" Click="FrameGenUnlimitedMenuItem_Click" />
-        <MenuItem Name="FrameGenOverlayMenuItem" Header="{resources:Loc Ui_Misc2_GeneratedFramesOverlay}" IsCheckable="True" Click="FrameGenOverlayMenuItem_Click" />
+      <MenuItem Name="FrameWarpParentMenuItem" Header="{resources:Loc Ui_Mods_FrameWarp}" Visibility="Collapsed">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="Flash24" FontSize="18" />
+        </MenuItem.Icon>
+        <MenuItem Name="FrameWarpMenuItem" Header="{resources:Loc Ui_Mods_FrameWarp}" IsCheckable="True" StaysOpenOnClick="True" Click="FrameWarpMenuItem_Click" />
+        <MenuItem Name="FrameWarpOverlayMenuItem" Header="{resources:Loc Ui_Mods_ShowCameraLatency}" IsCheckable="True" StaysOpenOnClick="True" Click="FrameWarpOverlayMenuItem_Click" />
       </MenuItem>
-      <MenuItem Name="FrameWarpParentMenuItem" Visibility="Collapsed">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Flash24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Mods_FrameWarp}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-        <MenuItem Name="FrameWarpMenuItem" Header="{resources:Loc Ui_Mods_FrameWarp}" IsCheckable="True" Click="FrameWarpMenuItem_Click" />
-        <MenuItem Name="FrameWarpOverlayMenuItem" Header="{resources:Loc Ui_Mods_ShowCameraLatency}" IsCheckable="True" Click="FrameWarpOverlayMenuItem_Click" />
-      </MenuItem>
-      <MenuItem Name="SpotifyParentMenuItem" Visibility="Collapsed">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="HeadphonesSoundWave24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Spotify_Title}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-        <MenuItem Name="SpotifyEngineMenuItem" Header="{resources:Loc Ui_Spotify_EngineHeading}" IsCheckable="True" Click="SpotifyEngineMenuItem_Click" />
-      </MenuItem>
-      <MenuItem Name="ColorsTrackerLog" Visibility="Collapsed">
-        <HeaderedItemsControl.Header>
-          <StackPanel Margin="0,2">
-            <TextBlock Text="{resources:Loc Ui_Mods_Colors}" FontWeight="SemiBold" Margin="0,0,0,6" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <TextBlock Text="{resources:Loc Ui_Mods_Saturation}" FontSize="11" Margin="0,0,0,2" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            <Grid Margin="0,0,0,6">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition />
-                <ColumnDefinition Width="48" />
-              </Grid.ColumnDefinitions>
-              <Slider Grid.Column="0" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Focusable="True" Value="{Binding Saturation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SaturationDisplay}" />
-            </Grid>
-            <TextBlock Text="{resources:Loc Ui_Mods_Contrast}" FontSize="11" Margin="0,0,0,2" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            <Grid Margin="0,0,0,6">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition />
-                <ColumnDefinition Width="48" />
-              </Grid.ColumnDefinitions>
-              <Slider Grid.Column="0" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Focusable="True" Value="{Binding Contrast, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding ContrastDisplay}" />
-            </Grid>
-            <TextBlock Text="{resources:Loc Ui_Misc2_ColorTemperature}" FontSize="11" Margin="0,0,0,2" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition />
-                <ColumnDefinition Width="48" />
-              </Grid.ColumnDefinitions>
-              <Slider Grid.Column="0" Minimum="-100" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Focusable="True" Value="{Binding ColorTemperature, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding ColorTemperatureDisplay}" />
-            </Grid>
-          </StackPanel>
-        </HeaderedItemsControl.Header>
+      <MenuItem Name="ColorsTrackerLog" Header="{resources:Loc Ui_Mods_Colors}" Visibility="Collapsed">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="Color24" FontSize="18" />
+        </MenuItem.Icon>
+        <MenuItem Style="{StaticResource TrayPanelItem}">
+          <MenuItem.Header>
+            <StackPanel Width="220">
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="{resources:Loc Ui_Mods_Saturation}" />
+                <TextBlock Grid.Column="1" Margin="12,0,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SaturationDisplay}" />
+                <Slider Grid.Row="1" Grid.ColumnSpan="2" Margin="0,2,0,0" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" Focusable="True" Value="{Binding Saturation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="{resources:Loc Ui_Mods_Contrast}" />
+                <TextBlock Grid.Column="1" Margin="12,0,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding ContrastDisplay}" />
+                <Slider Grid.Row="1" Grid.ColumnSpan="2" Margin="0,2,0,0" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" Focusable="True" Value="{Binding Contrast, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="{resources:Loc Ui_Misc2_ColorTemperature}" />
+                <TextBlock Grid.Column="1" Margin="12,0,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding ColorTemperatureDisplay}" />
+                <Slider Grid.Row="1" Grid.ColumnSpan="2" Margin="0,2,0,0" Minimum="-100" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Focusable="True" Value="{Binding ColorTemperature, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </MenuItem.Header>
+        </MenuItem>
       </MenuItem>
       <Separator />
-      <MenuItem Name="SettingsMenuItem" Visibility="Collapsed" Click="SettingsMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Settings24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Menu_Title}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
+      <MenuItem Header="{resources:Loc Ui_Misc2_Info}">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="Info24" FontSize="18" />
+        </MenuItem.Icon>
+        <MenuItem Name="FlagsMenuItem" Header="{resources:Loc Ui_Misc2_FFlags}" InputGestureText="0" Style="{StaticResource TrayInfoItem}">
+          <MenuItem.Icon>
+            <ui:SymbolIcon Symbol="Flag24" FontSize="18" />
+          </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Name="PlayTimeMenuItem" Header="{resources:Loc Ui_Misc2_PlayTime}" InputGestureText="00:00:00" Style="{StaticResource TrayInfoItem}">
+          <MenuItem.Icon>
+            <ui:SymbolIcon Symbol="Timer24" FontSize="18" />
+          </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Name="MemoryMenuItem" Header="{resources:Loc Ui_Misc2_MemoryDetails}" InputGestureText="0 MB" Style="{StaticResource TrayInfoItem}">
+          <MenuItem.Icon>
+            <ui:SymbolIcon Symbol="DeveloperBoard24" FontSize="18" />
+          </MenuItem.Icon>
+        </MenuItem>
       </MenuItem>
-      <MenuItem Click="CloseRobloxMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="WindowHeaderHorizontalOff20" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_CloseRoblox}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
+      <MenuItem Name="OutputConsoleMenuItem" Header="{resources:Loc Menu_Context_PlayerLogs}" Visibility="Collapsed" Click="OutputConsoleMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="WindowConsole20" FontSize="18" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Name="LogTracerMenuItem" Header="{resources:Loc Common_OpenLogFile}" Visibility="Collapsed" Click="LogTracerMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="DocumentText24" FontSize="18" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Name="CantSeeOverlaysMenuItem" Header="{resources:Loc Ui_Misc2_CanTSeeOverlays}" Click="CantSeeOverlaysMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="EyeOff24" FontSize="18" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <Separator />
+      <MenuItem Name="SettingsMenuItem" Header="{resources:Loc Menu_Title}" Visibility="Collapsed" Click="SettingsMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="Settings24" FontSize="18" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Header="{resources:Loc ContextMenu_CloseRoblox}" Click="CloseRobloxMenuItem_Click">
+        <MenuItem.Icon>
+          <ui:SymbolIcon Symbol="DismissCircle24" FontSize="18" />
+        </MenuItem.Icon>
       </MenuItem>
     </ContextMenu>
   </FrameworkElement.ContextMenu>

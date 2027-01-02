@@ -142,7 +142,7 @@ public partial class MenuContainer : WpfUiWindow
             if (!File.Exists(path))
             {
                 _flagsWriteTimeUtc = DateTime.MinValue;
-                FlagsTextBlock.Text = "Flags: 0";
+                FlagsMenuItem.InputGestureText = "0";
                 return;
             }
             DateTime writeTime = File.GetLastWriteTimeUtc(path);
@@ -152,12 +152,12 @@ public partial class MenuContainer : WpfUiWindow
             int totalFlags = Voidstrap
                 .Utility.JsonFile.Deserialize<Dictionary<string, JsonElement>>(path, JsonOptions.Tolerant, 16777216)
                 .Count;
-            FlagsTextBlock.Text = $"Flags: {totalFlags}";
+            FlagsMenuItem.InputGestureText = totalFlags.ToString();
         }
         catch
         {
             _flagsWriteTimeUtc = DateTime.MinValue;
-            FlagsTextBlock.Text = "Flags: Error";
+            FlagsMenuItem.InputGestureText = Strings.Common_NotAvailable;
         }
     }
 
@@ -223,7 +223,7 @@ public partial class MenuContainer : WpfUiWindow
         }
         SyncFrameGenItems();
         SyncSpotifyItems();
-        VersionTextBlock.Text = "Voidstrap v" + App.Version;
+        VersionMenuItem.Header = "Voidstrap v" + App.Version;
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
             SettingsMenuItem.Visibility = Visibility.Visible;
         if (!string.IsNullOrEmpty(_activityWatcher?.LogLocation))
@@ -996,13 +996,13 @@ public partial class MenuContainer : WpfUiWindow
         {
             CurrentGameMenuItem.Visibility = Visibility.Collapsed;
             CurrentGameIcon.Source = null;
-            CurrentGameNameTextBlock.Text = "";
+            CurrentGameMenuItem.Header = null;
             RequestTrayRefresh();
             return;
         }
         CurrentGameMenuItem.Visibility = Visibility.Visible;
         CurrentGameIcon.Source = gameIcon;
-        CurrentGameNameTextBlock.Text = TrimWithThreeDots(gameName);
+        CurrentGameMenuItem.Header = TrimWithThreeDots(gameName);
         RequestTrayRefresh();
     }
 
@@ -1075,7 +1075,7 @@ public partial class MenuContainer : WpfUiWindow
     private void SyncSpotifyItems()
     {
         bool active = SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
-        SpotifyParentMenuItem.Visibility =
+        SpotifyEngineMenuItem.Visibility =
             SpotifyEngine.IsSupported && (active || App.Settings.Prop.SpotifySignedIn) ? Visibility.Visible : Visibility.Collapsed;
         SpotifyEngineMenuItem.IsChecked = active;
     }
@@ -1320,9 +1320,7 @@ public partial class MenuContainer : WpfUiWindow
                 : await Task.Run(ReadRobloxMemory, _lifetime);
             if (!_closed && (Voidstrap.Utility.Platform.UsesLinuxHost || _activityWatcher?.InGame == true))
             {
-                string text = "Roblox: " + (robloxMemory.HasValue ? FormatBytes(robloxMemory.Value) : "N/A");
-                if (MemoryTextBlock.Text != text)
-                    MemoryTextBlock.Text = text;
+                MemoryMenuItem.InputGestureText = robloxMemory.HasValue ? FormatBytes(robloxMemory.Value) : Strings.Common_NotAvailable;
             }
         }
         catch (OperationCanceledException) { }
@@ -1898,7 +1896,6 @@ public partial class MenuContainer : WpfUiWindow
             ServerDetailsMenuItem.Visibility = Visibility.Visible;
             GamePassDetailsMenuItem.Visibility = Visibility.Visible;
             JoinClosestServerMenuItem.Visibility = data.ServerType == ServerType.Public ? Visibility.Visible : Visibility.Collapsed;
-            JoinClosestServerTextBlock.Text = "Join Closest Server";
             if (!IsCurrentSession(data, token))
                 return Task.CompletedTask;
             bool trace = ActivityWatcher.PlayerLoggingEnabled;
@@ -1932,7 +1929,7 @@ public partial class MenuContainer : WpfUiWindow
         UpdateCurrentGameInfo(string.Empty, null);
         UpdatePlayTime(TimeSpan.Zero);
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-            MemoryTextBlock.Text = "Roblox: 0 MB";
+            MemoryMenuItem.InputGestureText = "0 MB";
         RequestTrayRefresh();
     }
 
@@ -1996,7 +1993,7 @@ public partial class MenuContainer : WpfUiWindow
 
     private void UpdatePlayTime(TimeSpan value)
     {
-        PlayTimeTextBlock.Text = $"PlayTime: {(long)value.TotalHours:00}:{value.Minutes:00}:{value.Seconds:00}";
+        PlayTimeMenuItem.InputGestureText = $"{(long)value.TotalHours:00}:{value.Minutes:00}:{value.Seconds:00}";
     }
 
     private void Window_Loaded(object? sender, RoutedEventArgs e)
@@ -2071,13 +2068,14 @@ public partial class MenuContainer : WpfUiWindow
         AppendTrayItems(base.ContextMenu.Items, items);
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
+            string playTimeLabel = GetTrayLabel(PlayTimeMenuItem);
             for (int index = 0; index < items.Count; index++)
             {
                 List<Voidstrap.UI.Tray.LinuxTrayMenuItem> children = items[index].Children;
                 for (int childIndex = 0; childIndex < children.Count; childIndex++)
                 {
                     Voidstrap.UI.Tray.LinuxTrayMenuItem child = children[childIndex];
-                    if (child.Label != PlayTimeTextBlock.Text)
+                    if (child.Label != playTimeLabel)
                         continue;
                     children.RemoveAt(childIndex);
                     items.Insert(index + 1, child);
@@ -2100,7 +2098,7 @@ public partial class MenuContainer : WpfUiWindow
             UpdatePlayTime(TimeSpan.Zero);
             if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             {
-                MemoryTextBlock.Text = "Roblox: 0 MB";
+                MemoryMenuItem.InputGestureText = "0 MB";
                 return;
             }
         }
@@ -2124,22 +2122,13 @@ public partial class MenuContainer : WpfUiWindow
                 continue;
             }
 
-            if (entry is not MenuItem menuItem)
-            {
-                if (entry is DependencyObject content)
-                    AppendInfoLines(content, target);
+            if (entry is not MenuItem menuItem || menuItem.Visibility != Visibility.Visible)
                 continue;
-            }
-
-            if (menuItem.Visibility != Visibility.Visible)
-            {
-                continue;
-            }
 
             Voidstrap.UI.Tray.LinuxTrayMenuItem item = new()
             {
                 Label = GetTrayLabel(menuItem),
-                Enabled = menuItem.IsEnabled,
+                Enabled = menuItem.IsEnabled && menuItem.IsHitTestVisible,
                 IsCheckable = menuItem.IsCheckable,
                 IsChecked = menuItem.IsChecked,
             };
@@ -2157,26 +2146,6 @@ public partial class MenuContainer : WpfUiWindow
             }
 
             target.Add(item);
-        }
-    }
-
-    private static void AppendInfoLines(DependencyObject node, List<Voidstrap.UI.Tray.LinuxTrayMenuItem> target)
-    {
-        if (node is UIElement element && element.Visibility != Visibility.Visible)
-            return;
-
-        if (node is TextBlock textBlock)
-        {
-            string text = textBlock.Text?.Trim() ?? string.Empty;
-            if (text.Length > 0)
-                target.Add(new Voidstrap.UI.Tray.LinuxTrayMenuItem { Label = text, Enabled = false });
-            return;
-        }
-
-        foreach (object child in LogicalTreeHelper.GetChildren(node))
-        {
-            if (child is DependencyObject dependencyObject)
-                AppendInfoLines(dependencyObject, target);
         }
     }
 #endif
@@ -2206,43 +2175,8 @@ public partial class MenuContainer : WpfUiWindow
 
     private static string GetTrayLabel(MenuItem menuItem)
     {
-        if (menuItem.Header is string header && !string.IsNullOrWhiteSpace(header))
-        {
-            return header;
-        }
-
-        string extracted = ExtractText(menuItem.Header);
-        return string.IsNullOrWhiteSpace(extracted) ? menuItem.Name ?? string.Empty : extracted;
-    }
-
-    private static string ExtractText(object? content)
-    {
-        switch (content)
-        {
-            case null:
-                return string.Empty;
-            case string text:
-                return text;
-            case TextBlock textBlock:
-                return textBlock.Text;
-            case ContentControl contentControl:
-                return ExtractText(contentControl.Content);
-            case Panel panel:
-                {
-                    foreach (UIElement child in panel.Children)
-                    {
-                        string value = ExtractText(child);
-                        if (!string.IsNullOrWhiteSpace(value))
-                            return value;
-                    }
-
-                    return string.Empty;
-                }
-            case Decorator decorator:
-                return ExtractText(decorator.Child);
-            default:
-                return string.Empty;
-        }
+        string label = menuItem.Header as string ?? menuItem.Name;
+        return string.IsNullOrEmpty(menuItem.InputGestureText) ? label : $"{label}: {menuItem.InputGestureText}";
     }
 
     public void ApplyBackdrop()
