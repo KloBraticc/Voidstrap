@@ -46,6 +46,7 @@ internal static partial class LoaderHardening
     [ModuleInitializer]
     internal static void Apply()
     {
+        JitProfile.Start(Environment.GetCommandLineArgs());
         if (!OperatingSystem.IsWindows())
         {
             return;

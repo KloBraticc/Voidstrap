@@ -12,6 +12,9 @@
 		<NeutralLanguage>en-US</NeutralLanguage>
 		<SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
 		<PublishTrimmed>false</PublishTrimmed>
+		<TieredCompilation>true</TieredCompilation>
+		<TieredCompilationQuickJit>true</TieredCompilationQuickJit>
+		<TieredCompilationQuickJitForLoops>true</TieredCompilationQuickJitForLoops>
 		<SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
 		<ProGpuWpfSystemFormatsNrbfVersion>11.0.1</ProGpuWpfSystemFormatsNrbfVersion>
 		<BaseOutputPath Condition="'$(RuntimeIdentifier)' != '' And '$(VoidstrapLinuxPackagingRoot)' == ''">bin-$(RuntimeIdentifier)\</BaseOutputPath>

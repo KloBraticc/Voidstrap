@@ -50,6 +50,7 @@ public static class Program
     public static void Main()
     {
         string[] cmdLineArgs = Environment.GetCommandLineArgs();
+        Utility.JitProfile.Start(cmdLineArgs);
 #if CROSSPLAT
         if (Utility.Platform.IsMacOS && Voidstrap.Platform.MacOS.MacOSInputAccess.TryList(cmdLineArgs, out int inputAccess))
         {
@@ -81,7 +82,6 @@ public static class Program
 #endif
 
         long startupStart = Stopwatch.GetTimestamp();
-        App.StartJitProfile(cmdLineArgs);
         Utility.TouchInput.SelectStack();
         App.NoteMainEntered(cmdLineArgs);
         App app;

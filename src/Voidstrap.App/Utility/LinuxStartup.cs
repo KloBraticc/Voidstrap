@@ -116,6 +116,7 @@ internal static partial class LinuxStartup
     [ModuleInitializer]
     internal static void Initialize()
     {
+        JitProfile.Start(Environment.GetCommandLineArgs());
         if (OperatingSystem.IsLinux())
         {
             try
