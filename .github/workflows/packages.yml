@@ -34,7 +34,7 @@ jobs:
       - name: Test the Rust helpers
         shell: bash
         run: |
-          for crate in voidcache voidclip voidlog voidpkg voidrpc voidstate; do
+          for crate in voidcache voidclip voidimage voidlog voidpkg voidrpc voidstate; do
             (cd "native/$crate" && cargo test --quiet --locked --target x86_64-pc-windows-msvc)
           done
       - name: Build the launcher

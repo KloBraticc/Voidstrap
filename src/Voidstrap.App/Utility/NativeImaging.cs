@@ -104,7 +104,7 @@ internal static partial class NativeImaging
     [LibraryImport(Library, EntryPoint = "vi_free")]
     private static partial void Free(IntPtr pixels, nuint length);
 
-    private const uint RequiredVersion = 8;
+    private const uint RequiredVersion = 9;
 
     public static bool IsAvailable
     {

@@ -1,34 +1,27 @@
-using System.Numerics;
-using System.Windows.Media.Media3D;
-using Voidstrap.Integrations.Animation;
-
 namespace Voidstrap.Models;
 
-public sealed record AvatarSkin(string[] Bones, int[] First, int[] Second, float[] Weights, Vector3[] SecondPositions, Vector3[] SecondNormals);
-
-public sealed record AvatarMesh(Vector3[] Positions, Vector3[] Normals, Vector2[] Coords, int[] Indices);
-
-public sealed record AvatarPiece(AvatarMesh Mesh, AvatarTexture? Texture, Vector3 Tint, string Part, Matrix3D Offset)
+public sealed class AvatarScene
 {
-    public AvatarSkin? Skin { get; init; }
+    private readonly AvatarSceneHandle _handle;
 
-    public bool DoubleSided { get; init; }
-}
+    private AvatarScene(AvatarSceneHandle handle, bool complete)
+    {
+        _handle = handle;
+        Complete = complete;
+    }
 
-public sealed record AvatarEffect(string Kind, string Part, Matrix3D Offset, Vector3 Color);
+    internal AvatarSceneHandle Handle => _handle;
 
-public sealed record AvatarJoint(string Parent, string Child, RobloxCFrame C0, RobloxCFrame C1);
+    public bool Complete { get; }
 
-public sealed record AvatarRig(string Root, IReadOnlyList<AvatarJoint> Joints, AnimationData? Animation);
+    internal static AvatarScene? From(nint scene)
+    {
+        if (scene == 0)
+            return null;
+        AvatarSceneHandle handle = new();
+        handle.Adopt(scene);
+        return new AvatarScene(handle, true);
+    }
 
-public sealed record AvatarScene(IReadOnlyList<AvatarPiece> Pieces, Rect3D Bounds, double Yaw)
-{
-    public double Ground { get; init; } = Bounds.Y;
-
-    public AvatarRig? Rig { get; init; }
-
-    public IReadOnlyList<AvatarEffect> Effects { get; init; } = [];
-
-    // False while an item is missing that could not be downloaded yet
-    public bool Complete { get; init; } = true;
+    internal AvatarScene AsIncomplete() => new(_handle, false);
 }

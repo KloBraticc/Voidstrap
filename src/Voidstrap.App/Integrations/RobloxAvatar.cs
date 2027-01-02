@@ -1,11 +1,7 @@
 using System.Collections.Concurrent;
-using System.Numerics;
 using System.Text.Json.Nodes;
-using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Media.Media3D;
-using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.Integrations;
@@ -120,8 +116,6 @@ internal static partial class RobloxAvatar
 
     private static readonly TimeSpan LongestAssetPause = TimeSpan.FromSeconds(5);
 
-    private const int AssetCacheLimit = 256;
-
     private static readonly TimeSpan AssetCacheLifetime = TimeSpan.FromDays(7);
 
     private const long SavedAssetsLimit = 500L * 1024 * 1024;
@@ -129,8 +123,6 @@ internal static partial class RobloxAvatar
     private static readonly TimeSpan SavedAssetsKeptAfterUse = TimeSpan.FromDays(1);
 
     private static readonly TimeSpan SceneLifetime = TimeSpan.FromMinutes(5);
-
-    private static readonly ConcurrentDictionary<long, byte[]> AssetCache = new();
 
     private static readonly ConcurrentDictionary<(long Id, bool HasLogin), bool> RefusedAssets = new();
 
@@ -664,8 +656,6 @@ internal static partial class RobloxAvatar
     public static async Task<byte[]?> DownloadAssetAsync(long id, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxAvatar::DownloadAssetAsync";
-        if (AssetCache.TryGetValue(id, out byte[]? cached))
-            return cached;
         if (RefusedAssets.ContainsKey((id, !string.IsNullOrEmpty(cookie))))
             return null;
         string number = id.ToString(CultureInfo.InvariantCulture);
@@ -676,7 +666,6 @@ internal static partial class RobloxAvatar
             if (file.Exists && file.Length > 0)
             {
                 byte[] stored = await File.ReadAllBytesAsync(cachePath, token);
-                AssetCache[id] = stored;
                 if (DateTime.UtcNow - file.LastWriteTimeUtc >= AssetCacheLifetime)
                     _ = Task.Run(() => FetchAssetAsync(id, cookie, CancellationToken.None), CancellationToken.None);
                 return stored;
@@ -732,9 +721,6 @@ internal static partial class RobloxAvatar
         try
         {
             byte[] bytes = await CdnClient.GetByteArrayAsync(location, limit.Token);
-            if (AssetCache.Count >= AssetCacheLimit)
-                AssetCache.Clear();
-            AssetCache[id] = bytes;
             await SaveCacheAsync(AssetPath(number), bytes);
             return (bytes, null);
         }
@@ -746,8 +732,8 @@ internal static partial class RobloxAvatar
 
     public static void ReleaseAssets()
     {
-        AssetCache.Clear();
         RefusedAssets.Clear();
+        NativeAvatar.Forget();
     }
 
     private static async Task<(string? Location, bool Answered)> FindAssetLocationAsync(string url, string? cookie, CancellationToken token)
@@ -862,7 +848,7 @@ internal static partial class RobloxAvatar
                 return null;
             }
             Task<AvatarScene?> Build() =>
-                AvatarAssembler.BuildAsync(state, root, Fetch, message => App.Logger?.WriteLine(LOG_IDENT, message), token);
+                AvatarSceneBuilder.BuildAsync(state, root, Fetch, message => App.Logger?.WriteLine(LOG_IDENT, message), token);
             AvatarScene? scene = await Task.Run(Build, token);
             if (requireEveryItem && itemMissing)
             {
@@ -874,7 +860,7 @@ internal static partial class RobloxAvatar
             else if (complete)
                 KeepScene(signature, scene);
             else
-                scene = scene with { Complete = false };
+                scene = scene.AsIncomplete();
             return scene;
         }
         catch (OperationCanceledException)
@@ -913,7 +899,7 @@ internal static partial class RobloxAvatar
                 else if (state != "Pending")
                     return null;
             }
-            if (manifest == null || !IsCdnUrl(manifest))
+            if (manifest == null || !IsCdnUrl(manifest) || !NativeImaging.IsAvailable)
                 return null;
             return await Task.Run(() => BuildSceneAsync(manifest, token), token);
         }
@@ -955,84 +941,37 @@ internal static partial class RobloxAvatar
         string? mtlUrl = CdnUrl(root.TryGetProperty("mtl", out JsonElement mtlEl) ? mtlEl.GetString() : null);
         if (objUrl == null)
             return null;
-        List<string> textures = new();
+        List<string> textures = [];
         if (root.TryGetProperty("textures", out JsonElement texEl) && texEl.ValueKind == JsonValueKind.Array)
-            foreach (JsonElement tex in texEl.EnumerateArray())
-                if (tex.ValueKind == JsonValueKind.String)
-                    textures.Add(tex.GetString() ?? "");
-        Task<string> objTask = CdnClient.GetStringAsync(objUrl, token);
-        string mtl = mtlUrl == null ? "" : await CdnClient.GetStringAsync(mtlUrl, token);
-        string obj = await objTask;
-        Dictionary<string, (Color Color, string? Map)> materials = ParseMaterials(mtl);
-        Dictionary<string, AvatarTexture?> images = new(StringComparer.Ordinal);
-        int fallbackIndex = 0;
-        foreach ((_, (_, string? map)) in materials)
-        {
-            if (map == null || images.ContainsKey(map))
-                continue;
-            string? url = textures.Contains(map) || HashPattern().IsMatch(map) ? CdnUrl(map) : null;
-            if (url == null && fallbackIndex < textures.Count)
-                url = CdnUrl(textures[fallbackIndex]);
-            fallbackIndex++;
-            images[map] = url != null && AvatarTexture.Decode(await CdnClient.GetByteArrayAsync(url, token)) is (byte[] pixels, int width, int height) ? AvatarTexture.Create(pixels, width, height) : null;
-        }
-        token.ThrowIfCancellationRequested();
-        List<AvatarPiece> pieces = new();
-        double minX = double.MaxValue, minY = double.MaxValue, minZ = double.MaxValue;
-        double maxX = double.MinValue, maxY = double.MinValue, maxZ = double.MinValue;
-        foreach ((string name, TexturedMesh mesh) in ParseMeshes(obj))
-        {
-            if (mesh.Indices.Count == 0)
-                continue;
-            foreach (Point3D p in mesh.Positions)
-            {
-                minX = Math.Min(minX, p.X);
-                minY = Math.Min(minY, p.Y);
-                minZ = Math.Min(minZ, p.Z);
-                maxX = Math.Max(maxX, p.X);
-                maxY = Math.Max(maxY, p.Y);
-                maxZ = Math.Max(maxZ, p.Z);
-            }
-            AvatarTexture? texture = materials.TryGetValue(name, out (Color Color, string? Map) material) && material.Map != null ? images.GetValueOrDefault(material.Map) : null;
-            AvatarMesh shape = new(
-                mesh.Positions.Select(p => new Vector3((float)p.X, (float)p.Y, (float)p.Z)).ToArray(),
-                mesh.Normals.Select(n => new Vector3((float)n.X, (float)n.Y, (float)n.Z)).ToArray(),
-                mesh.Coords.Select(c => new Vector2((float)c.X, (float)c.Y)).ToArray(),
-                mesh.Indices.ToArray()
-            );
-            Vector3 tint = texture != null ? Vector3.One : AvatarRenderer.ToLinear(materials.ContainsKey(name) ? material.Color : Colors.LightGray);
-            pieces.Add(new AvatarPiece(shape, texture, tint, "", Matrix3D.Identity) { DoubleSided = true });
-        }
-        if (pieces.Count == 0)
-            return null;
-        Rect3D bounds = new(minX, minY, minZ, maxX - minX, maxY - minY, maxZ - minZ);
-        if (
-            root.TryGetProperty("aabb", out JsonElement aabb)
-            && aabb.TryGetProperty("min", out JsonElement low)
-            && aabb.TryGetProperty("max", out JsonElement high)
-            && ReadPoint(low) is Point3D lowPoint
-            && ReadPoint(high) is Point3D highPoint
-            && highPoint.X > lowPoint.X
-            && highPoint.Y > lowPoint.Y
-            && highPoint.Z > lowPoint.Z
-        )
-            bounds = new Rect3D(lowPoint.X, lowPoint.Y, lowPoint.Z, highPoint.X - lowPoint.X, highPoint.Y - lowPoint.Y, highPoint.Z - lowPoint.Z);
-        App.Logger?.WriteLine(
-            LOG_IDENT,
-            "Roblox render loaded with " + pieces.Count + " meshes, size " + bounds.SizeX.ToString("0.##", CultureInfo.InvariantCulture) + " by " + bounds.SizeY.ToString("0.##", CultureInfo.InvariantCulture) + " by " + bounds.SizeZ.ToString("0.##", CultureInfo.InvariantCulture) + ", mesh extent " + (maxX - minX).ToString("0.##", CultureInfo.InvariantCulture) + " by " + (maxY - minY).ToString("0.##", CultureInfo.InvariantCulture) + " by " + (maxZ - minZ).ToString("0.##", CultureInfo.InvariantCulture)
+            textures.AddRange(texEl.EnumerateArray().Where(static tex => tex.ValueKind == JsonValueKind.String).Select(static tex => tex.GetString() ?? ""));
+        Task<byte[]> shapes = CdnClient.GetByteArrayAsync(objUrl, token);
+        Task<byte[]> materials = mtlUrl == null ? Task.FromResult(Array.Empty<byte>()) : CdnClient.GetByteArrayAsync(mtlUrl, token);
+        (string Name, byte[] Data)[] pictures = await Task.WhenAll(
+            textures.Select(async name => (name, CdnUrl(name) is string url ? await CdnClient.GetByteArrayAsync(url, token) : []))
         );
-        double yaw = 180.0;
-        if (
-            root.TryGetProperty("camera", out JsonElement camera)
-            && camera.TryGetProperty("position", out JsonElement position)
-            && position.TryGetProperty("x", out JsonElement px)
-            && position.TryGetProperty("z", out JsonElement pz)
-            && px.ValueKind == JsonValueKind.Number
-            && pz.ValueKind == JsonValueKind.Number
-        )
-            yaw = Math.Atan2(px.GetDouble() - (minX + maxX) / 2, pz.GetDouble() - (minZ + maxZ) / 2) * 180.0 / Math.PI;
-        return new AvatarScene(pieces, bounds, yaw);
+        AvatarScene? scene = AvatarScene.From(NativeAvatar.ReadRender(await shapes, await materials, pictures, ReadBounds(root), ReadCamera(root)));
+        if (scene != null)
+            App.Logger?.WriteLine(LOG_IDENT, "Roblox render loaded with " + pictures.Length.ToString(CultureInfo.InvariantCulture) + " pictures");
+        return scene;
     }
+
+    private static float[]? ReadBounds(JsonElement root) =>
+        root.TryGetProperty("aabb", out JsonElement box)
+        && box.ValueKind == JsonValueKind.Object
+        && box.TryGetProperty("min", out JsonElement low)
+        && box.TryGetProperty("max", out JsonElement high)
+        && ReadPoint(low) is float[] lowPoint
+        && ReadPoint(high) is float[] highPoint
+            ? [.. lowPoint, .. highPoint]
+            : null;
+
+    private static float[]? ReadCamera(JsonElement root) =>
+        root.TryGetProperty("camera", out JsonElement camera)
+        && camera.ValueKind == JsonValueKind.Object
+        && camera.TryGetProperty("position", out JsonElement position)
+        && ReadPoint(position) is float[] point
+            ? [point[0], point[2]]
+            : null;
 
     public static async Task<ImageSource?> LoadBackgroundAsync(long id, string? url, CancellationToken token)
     {
@@ -1057,16 +996,21 @@ internal static partial class RobloxAvatar
         }
     }
 
-    private static Point3D? ReadPoint(JsonElement element) =>
-        element.ValueKind == JsonValueKind.Object
-        && element.TryGetProperty("x", out JsonElement x)
-        && element.TryGetProperty("y", out JsonElement y)
-        && element.TryGetProperty("z", out JsonElement z)
-        && x.ValueKind == JsonValueKind.Number
-        && y.ValueKind == JsonValueKind.Number
-        && z.ValueKind == JsonValueKind.Number
-            ? new Point3D(x.GetDouble(), y.GetDouble(), z.GetDouble())
-            : null;
+    private static float[]? ReadPoint(JsonElement element)
+    {
+        if (element.ValueKind != JsonValueKind.Object)
+            return null;
+        float[] point = new float[3];
+        for (int i = 0; i < point.Length; i++)
+        {
+            if (!element.TryGetProperty(PointAxes[i], out JsonElement axis) || axis.ValueKind != JsonValueKind.Number)
+                return null;
+            point[i] = axis.GetSingle();
+        }
+        return point;
+    }
+
+    private static readonly string[] PointAxes = ["x", "y", "z"];
 
     private static ImageSource? DecodeImage(byte[] bytes)
     {
@@ -1085,110 +1029,5 @@ internal static partial class RobloxAvatar
         {
             return null;
         }
-    }
-
-    private static Dictionary<string, (Color Color, string? Map)> ParseMaterials(string mtl)
-    {
-        Dictionary<string, (Color Color, string? Map)> materials = new(StringComparer.Ordinal);
-        string? current = null;
-        foreach (string raw in mtl.Split('\n'))
-        {
-            string[] parts = raw.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length < 2)
-                continue;
-            if (parts[0] == "newmtl")
-            {
-                current = parts[1];
-                materials[current] = (Colors.LightGray, null);
-            }
-            else if (current != null && parts[0] == "Kd" && parts.Length >= 4)
-                materials[current] = (Color.FromRgb(Channel(parts[1]), Channel(parts[2]), Channel(parts[3])), materials[current].Map);
-            else if (current != null && parts[0] == "map_Kd")
-                materials[current] = (materials[current].Color, parts[^1]);
-        }
-        return materials;
-    }
-
-    private static byte Channel(string text) => (byte)Math.Clamp(Number(text) * 255.0, 0, 255);
-
-    private static double Number(string text) =>
-        double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value) ? value : 0;
-
-    private static Dictionary<string, TexturedMesh> ParseMeshes(string obj)
-    {
-        List<Point3D> positions = new();
-        List<Point> coords = new();
-        List<Vector3D> normals = new();
-        Dictionary<string, TexturedMesh> meshes = new(StringComparer.Ordinal);
-        Dictionary<string, Dictionary<(int, int, int), int>> lookups = new(StringComparer.Ordinal);
-        string material = "";
-        List<int> corners = new();
-        foreach (string raw in obj.Split('\n'))
-        {
-            string[] parts = raw.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length < 2)
-                continue;
-            switch (parts[0])
-            {
-                case "v" when parts.Length >= 4:
-                    positions.Add(new Point3D(Number(parts[1]), Number(parts[2]), Number(parts[3])));
-                    break;
-                case "vt" when parts.Length >= 3:
-                    coords.Add(new Point(Number(parts[1]), 1.0 - Number(parts[2])));
-                    break;
-                case "vn" when parts.Length >= 4:
-                    normals.Add(new Vector3D(Number(parts[1]), Number(parts[2]), Number(parts[3])));
-                    break;
-                case "usemtl":
-                    material = parts[1];
-                    break;
-                case "f" when parts.Length >= 4:
-                    if (!meshes.TryGetValue(material, out TexturedMesh? mesh))
-                    {
-                        mesh = new TexturedMesh();
-                        meshes[material] = mesh;
-                        lookups[material] = new Dictionary<(int, int, int), int>();
-                    }
-                    Dictionary<(int, int, int), int> lookup = lookups[material];
-                    corners.Clear();
-                    for (int i = 1; i < parts.Length; i++)
-                    {
-                        string[] refs = parts[i].Split('/');
-                        int v = Resolve(refs[0], positions.Count);
-                        int t = refs.Length > 1 ? Resolve(refs[1], coords.Count) : -1;
-                        int n = refs.Length > 2 ? Resolve(refs[2], normals.Count) : -1;
-                        if (v < 0)
-                        {
-                            corners.Clear();
-                            break;
-                        }
-                        if (!lookup.TryGetValue((v, t, n), out int index))
-                        {
-                            index = mesh.Positions.Count;
-                            lookup[(v, t, n)] = index;
-                            mesh.Positions.Add(positions[v]);
-                            mesh.Coords.Add(t >= 0 ? coords[t] : new Point(0, 0));
-                            mesh.Normals.Add(n >= 0 ? normals[n] : new Vector3D(0, 1, 0));
-                        }
-                        corners.Add(index);
-                    }
-                    for (int i = 1; i + 1 < corners.Count; i++)
-                    {
-                        mesh.Indices.Add(corners[0]);
-                        mesh.Indices.Add(corners[i]);
-                        mesh.Indices.Add(corners[i + 1]);
-                    }
-                    break;
-            }
-        }
-        return meshes;
-    }
-
-    private static int Resolve(string text, int count)
-    {
-        if (!int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int index) || index == 0)
-            return -1;
-        index = index > 0 ? index - 1 : count + index;
-        return index >= 0 && index < count ? index : -1;
     }
 }

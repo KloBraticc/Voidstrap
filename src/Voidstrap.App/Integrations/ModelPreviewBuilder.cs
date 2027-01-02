@@ -6,7 +6,7 @@ using Voidstrap.Integrations.Animation;
 
 namespace Voidstrap.Integrations;
 
-internal sealed class ModelPreviewBuilder
+internal sealed partial class ModelPreviewBuilder
 {
     private const int MaxParts = 4000;
 
@@ -40,6 +40,10 @@ internal sealed class ModelPreviewBuilder
         "SkateboardPlatform",
         "FlagStand",
     ];
+
+    private static readonly string[] MeshKeys = ["MeshId", "MeshID", "MeshContent"];
+
+    private static readonly string[] SurfaceKeys = ["ColorMap", "ColorMapContent"];
 
     private static readonly string[] DecalKeys = ["Texture", "TextureContent"];
 
@@ -126,12 +130,12 @@ internal sealed class ModelPreviewBuilder
         HashSet<string> wanted = new(StringComparer.Ordinal);
         foreach (RbxmInstance node in parts.SelectMany(static part => part.Children.Prepend(part)))
         {
-            Want(AvatarAssembler.FirstValue(node, AvatarAssembler.MeshKeys));
-            Want(AvatarAssembler.FirstValue(node, TextureKeys));
-            Want(AvatarAssembler.FirstValue(node, DecalKeys));
-            Want(AvatarAssembler.TextureUri(node));
+            Want(FirstValue(node, MeshKeys));
+            Want(FirstValue(node, TextureKeys));
+            Want(FirstValue(node, DecalKeys));
+            Want(TextureUri(node));
             if (UnionClasses.Contains(node.ClassName) && UnionData(node) == null)
-                Want(AvatarAssembler.FirstValue(node, UnionKeys));
+                Want(FirstValue(node, UnionKeys));
         }
         (string Uri, byte[]? Data)[] loaded = await Task.WhenAll(wanted.Take(MaxAssets).Select(async uri => (uri, await LoadAsync(uri))));
         foreach ((string uri, byte[]? data) in loaded)
@@ -150,9 +154,9 @@ internal sealed class ModelPreviewBuilder
         try
         {
             if (!uri.StartsWith(LocalScheme, StringComparison.OrdinalIgnoreCase))
-                return await AvatarAssembler.ResolveAsync(uri, "", static (id, token) => RobloxAvatar.DownloadAssetAsync(id, null, token), _token);
+                return await ResolveAsync(uri, "", static (id, token) => RobloxAvatar.DownloadAssetAsync(id, null, token), _token);
             foreach (string folder in _root == null ? [] : new[] { "content", "ExtraContent" })
-                if (await AvatarAssembler.ResolveAsync(uri, Path.Combine(_root!, folder), static (_, _) => Task.FromResult<byte[]?>(null), _token) is { } data)
+                if (await ResolveAsync(uri, Path.Combine(_root!, folder), static (_, _) => Task.FromResult<byte[]?>(null), _token) is { } data)
                     return data;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or HttpRequestException or ArgumentException)
@@ -172,7 +176,7 @@ internal sealed class ModelPreviewBuilder
         if (part.ClassName == "MeshPart")
         {
             if (MeshOf(part) is { } mesh)
-                AddMesh(part, mesh, new Placement(frame, ScaleOf(part, mesh, size), default), paint with { Texture = TextureOf(AvatarAssembler.TextureUri(part)), HasBase = !IsCutout(part) });
+                AddMesh(part, mesh, new Placement(frame, ScaleOf(part, mesh, size), default), paint with { Texture = TextureOf(TextureUri(part)), HasBase = !IsCutout(part) });
             else
                 AddMissing(whole, paint);
         }
@@ -216,7 +220,7 @@ internal sealed class ModelPreviewBuilder
     private void AddUnion(RbxmInstance part, Placement whole, Paint paint)
     {
         byte[]? data = UnionData(part);
-        if (data == null && AvatarAssembler.FirstValue(part, UnionKeys) is { } uri && _assets.GetValueOrDefault(uri) is { } stored)
+        if (data == null && FirstValue(part, UnionKeys) is { } uri && _assets.GetValueOrDefault(uri) is { } stored)
             data = RbxmModelParser.ReadTree(stored).SelectMany(static root => root.Descendants().Prepend(root)).Select(UnionData).FirstOrDefault(static found => found != null);
         Dictionary<Color, TexturedMesh> pieces = data == null ? [] : CsgMeshParser.Parse(data);
         if (pieces.Count == 0)
@@ -224,7 +228,7 @@ internal sealed class ModelPreviewBuilder
             AddMissing(whole, paint);
             return;
         }
-        Placement placement = whole with { Scale = AvatarAssembler.MeshScale(part) };
+        Placement placement = whole with { Scale = MeshScale(part) };
         bool usesPartColor = Number(part, "UsePartColor") > 0;
         foreach ((Color color, TexturedMesh mesh) in pieces)
             Add(mesh, placement, usesPartColor ? paint : paint with { Color = color });
@@ -247,7 +251,7 @@ internal sealed class ModelPreviewBuilder
             "FileMesh" => fileType,
             _ => -1,
         };
-        BitmapSource? picture = TextureOf(AvatarAssembler.FirstValue(special, TextureKeys));
+        BitmapSource? picture = TextureOf(FirstValue(special, TextureKeys));
         if (type == fileType)
         {
             Vector3D tint = special.Vectors.GetValueOrDefault("VertexColor", One);
@@ -393,11 +397,11 @@ internal sealed class ModelPreviewBuilder
     private TexturedMesh? MeshOf(RbxmInstance node)
     {
         const string LOG_IDENT = "ModelPreviewBuilder::MeshOf";
-        if (AvatarAssembler.FirstValue(node, AvatarAssembler.MeshKeys) is not { } uri || _assets.GetValueOrDefault(uri) is not { } data)
+        if (FirstValue(node, MeshKeys) is not { } uri || _assets.GetValueOrDefault(uri) is not { } data)
             return null;
         try
         {
-            return AvatarAssembler.ReadMesh(data);
+            return MeshParser.ParseTextured(data);
         }
         catch (Exception ex) when (ex is InvalidDataException or ArgumentException or IndexOutOfRangeException or NotSupportedException)
         {
@@ -409,7 +413,7 @@ internal sealed class ModelPreviewBuilder
     private TexturedMesh? LocalMesh(string relative)
     {
         string path = Path.Combine(_root ?? "", "content", relative);
-        return _root != null && File.Exists(path) ? AvatarAssembler.ReadMesh(File.ReadAllBytes(path)) : null;
+        return _root != null && File.Exists(path) ? MeshParser.ParseTextured(File.ReadAllBytes(path)) : null;
     }
 
     private BitmapSource? TextureOf(string? uri)
@@ -424,7 +428,7 @@ internal sealed class ModelPreviewBuilder
     private IEnumerable<(RbxmInstance Decal, BitmapSource Picture)> DecalsOf(RbxmInstance part)
     {
         foreach (RbxmInstance child in part.Children)
-            if (child.ClassName is "Decal" or "Texture" && Number(child, "Transparency") < Invisible && TextureOf(AvatarAssembler.FirstValue(child, DecalKeys)) is { } picture)
+            if (child.ClassName is "Decal" or "Texture" && Number(child, "Transparency") < Invisible && TextureOf(FirstValue(child, DecalKeys)) is { } picture)
                 yield return (child, picture);
     }
 
@@ -438,7 +442,7 @@ internal sealed class ModelPreviewBuilder
     private static Vector3D ScaleOf(RbxmInstance part, TexturedMesh mesh, Vector3D size)
     {
         if (part.Vectors.ContainsKey("InitialSize"))
-            return AvatarAssembler.MeshScale(part);
+            return MeshScale(part);
         Rect3D bounds = BoundsOf(mesh);
         return new Vector3D(size.X / Math.Max(1e-4, bounds.SizeX), size.Y / Math.Max(1e-4, bounds.SizeY), size.Z / Math.Max(1e-4, bounds.SizeZ));
     }
@@ -467,4 +471,34 @@ internal sealed class ModelPreviewBuilder
         static byte Channel(double value) => (byte)Math.Round(Math.Clamp(value, 0, 1) * 255);
         return Color.FromRgb(Channel(color.X), Channel(color.Y), Channel(color.Z));
     }
+
+    private static string? FirstValue(RbxmInstance instance, string[] keys) =>
+        keys.Select(key => instance.Strings.GetValueOrDefault(key)).FirstOrDefault(static value => !string.IsNullOrEmpty(value));
+
+    private static string? TextureUri(RbxmInstance part) =>
+        (part.Children.FirstOrDefault(static child => child.ClassName == "SurfaceAppearance") is { } surface ? FirstValue(surface, SurfaceKeys) : null) ?? FirstValue(part, TextureKeys);
+
+    private static Vector3D MeshScale(RbxmInstance part) =>
+        part.Vectors.TryGetValue("size", out Vector3D size) && part.Vectors.TryGetValue("InitialSize", out Vector3D initial) && initial.X > 1e-6 && initial.Y > 1e-6 && initial.Z > 1e-6
+            ? new Vector3D(size.X / initial.X, size.Y / initial.Y, size.Z / initial.Z)
+            : One;
+
+    private static async Task<byte[]?> ResolveAsync(string uri, string content, Func<long, CancellationToken, Task<byte[]?>> fetchAsset, CancellationToken token)
+    {
+        if (uri.StartsWith(LocalScheme, StringComparison.OrdinalIgnoreCase))
+        {
+            string path = Path.GetFullPath(Path.Combine(content, uri[LocalScheme.Length..].Replace('\\', '/')));
+            return path.StartsWith(Path.GetFullPath(content) + Path.DirectorySeparatorChar, StringComparison.Ordinal) && File.Exists(path) ? await File.ReadAllBytesAsync(path, token) : null;
+        }
+        Match match = AssetQueryPattern().Match(uri);
+        if (!match.Success)
+            match = AssetIdPattern().Match(uri);
+        return match.Success && long.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out long id) && id > 0 ? await fetchAsset(id, token) : null;
+    }
+
+    [GeneratedRegex("[?&]id=(\\d+)", RegexOptions.IgnoreCase)]
+    private static partial Regex AssetQueryPattern();
+
+    [GeneratedRegex("(\\d{3,})\\s*$")]
+    private static partial Regex AssetIdPattern();
 }

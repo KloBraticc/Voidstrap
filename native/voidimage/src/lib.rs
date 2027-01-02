@@ -1,3 +1,4 @@
+mod avatar;
 mod font;
 mod texture;
 
@@ -21,7 +22,7 @@ const BICUBIC: u32 = 0;
 
 #[no_mangle]
 pub extern "C" fn vi_version() -> u32 {
-    8
+    9
 }
 
 pub struct Picture {

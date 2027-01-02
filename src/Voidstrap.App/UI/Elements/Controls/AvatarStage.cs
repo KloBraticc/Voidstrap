@@ -10,29 +10,40 @@ internal sealed class AvatarStage : FrameworkElement
 
     private Visual? _child;
 
-    private AvatarPump? _pump;
+    private AvatarScreen? _screen;
 
-    private Dispatcher? _pumpDispatcher;
+    private Dispatcher? _screenDispatcher;
 
     private VisualTarget? _target;
 
     private AvatarScene? _scene;
 
-    private AvatarTexture? _backdrop;
+    private AvatarBackdropHandle _backdrop = new();
 
-    private int _version;
+    private uint _wanted;
+
+    private uint _shown;
 
     private bool _active;
 
     private bool _calm;
 
-    public AvatarMotion Motion { get; } = new();
-
-    public int FramesShown => _pump?.FramesShown ?? 0;
+    private bool _turning = true;
 
     public event EventHandler? Shown;
 
     public event EventHandler<string>? Failed;
+
+    public bool Turning
+    {
+        get => _turning;
+        set
+        {
+            _turning = value;
+            if (_screen != null)
+                NativeAvatar.Rotate(_screen.Stage, value);
+        }
+    }
 
     protected override int VisualChildrenCount => _child == null ? 0 : 1;
 
@@ -45,77 +56,99 @@ internal sealed class AvatarStage : FrameworkElement
             Stop();
             return;
         }
-        _scene = scene;
-        _ = PrepareAsync(scene, ++_version);
+        try
+        {
+            bool aim = _scene == null;
+            _scene = scene;
+            AvatarScreen screen = _screen ?? Start();
+            _wanted = NativeAvatar.Show(screen.Stage, scene.Handle, aim);
+        }
+        catch (Exception ex)
+        {
+            Failed?.Invoke(this, ex.Message);
+        }
     }
 
-    public void SetBackdrop(AvatarTexture? backdrop)
+    public void SetBackdrop(AvatarBackdropHandle backdrop)
     {
+        AvatarBackdropHandle old = _backdrop;
         _backdrop = backdrop;
-        _pump?.SetBackdrop(backdrop);
+        if (_screen != null)
+            NativeAvatar.SetBackdrop(_screen.Stage, backdrop);
+        old.Dispose();
     }
 
     public void SetActive(bool active, bool calm)
     {
         _active = active;
         _calm = calm;
-        _pump?.SetActive(active, calm);
+        if (_screen != null)
+            NativeAvatar.SetActive(_screen.Stage, active, calm);
     }
 
-    public void SetHeld(bool held) => _pump?.SetHeld(held);
+    public void Hold(bool held)
+    {
+        if (_screen != null)
+            NativeAvatar.Hold(_screen.Stage, held);
+    }
 
-    public void Wake() => _pump?.Wake();
+    public void Turn(double yaw, double pitch)
+    {
+        if (_screen != null)
+            NativeAvatar.Turn(_screen.Stage, yaw, pitch);
+    }
+
+    public void Shift(double right, double up)
+    {
+        double height = Math.Max(ActualHeight, 1.0);
+        if (_screen != null)
+            NativeAvatar.Shift(_screen.Stage, right / height, up / height);
+    }
+
+    public void Zoom(double factor)
+    {
+        if (_screen != null)
+            NativeAvatar.Zoom(_screen.Stage, factor);
+    }
+
+    public void Recenter()
+    {
+        if (_screen != null)
+            NativeAvatar.Recenter(_screen.Stage);
+    }
 
     public void Stop()
     {
-        _version++;
         _scene = null;
-        AvatarPump? pump = _pump;
-        Dispatcher? dispatcher = _pumpDispatcher;
+        _shown = _wanted = 0;
+        AvatarScreen? screen = _screen;
+        Dispatcher? dispatcher = _screenDispatcher;
         VisualTarget? target = _target;
-        _pump = null;
-        _pumpDispatcher = null;
+        _screen = null;
+        _screenDispatcher = null;
         _target = null;
         if (_child != null)
             RemoveVisualChild(_child);
         _child = null;
-        if (pump == null || dispatcher == null)
+        if (screen == null || dispatcher == null)
             return;
         if (!_ownThread)
         {
-            pump.Stop();
+            screen.Stop();
             return;
         }
         dispatcher.BeginInvoke(() =>
         {
-            pump.Stop();
+            screen.Stop();
             target?.Dispose();
             dispatcher.InvokeShutdown();
         });
     }
 
-    public async Task SaveSnapshotAsync(string path)
+    public Task SaveSnapshotAsync(string path)
     {
-        const string LOG_IDENT = "AvatarStage::SaveSnapshotAsync";
-        if (_scene is not AvatarScene scene)
-            return;
         (int width, int height) = PixelSize();
-        AvatarTexture? backdrop = _backdrop;
-        if (width <= 0 || height <= 0)
-            return;
-        try
-        {
-            await Task.Run(() =>
-            {
-                int[] frame = new int[width * height];
-                new AvatarRenderer(scene).Render(frame, width, height, AvatarMotion.Rest(scene, height / (double)width), 0.0, 0.0, backdrop);
-                return AvatarSnapshot.WriteAsync(path, frame, width, height);
-            });
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteWarning(LOG_IDENT, "The avatar picture could not be kept: " + ex.Message);
-        }
+        return _scene is AvatarScene scene && width > 0 && height > 0 ? AvatarSnapshot.WriteAsync(scene, _backdrop, width, height, path) : Task.CompletedTask;
     }
 
     protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
@@ -133,7 +166,7 @@ internal sealed class AvatarStage : FrameworkElement
     private void Resize()
     {
         (int width, int height) = PixelSize();
-        _pump?.Resize(RenderSize, width, height);
+        _screen?.Resize(RenderSize, width, height);
     }
 
     private (int Width, int Height) PixelSize()
@@ -142,54 +175,39 @@ internal sealed class AvatarStage : FrameworkElement
         return ((int)Math.Round(ActualWidth * dpi.DpiScaleX), (int)Math.Round(ActualHeight * dpi.DpiScaleY));
     }
 
-    private async Task PrepareAsync(AvatarScene scene, int version)
+    private static DrawingVisual CreateSurface()
     {
-        try
-        {
-            (int width, int height) = PixelSize();
-            AvatarTexture? backdrop = _backdrop;
-            AvatarRenderer renderer = await Task.Run(() =>
-            {
-                AvatarRenderer fresh = new(scene);
-                if (width > 0 && height > 0)
-                    fresh.Render(new int[width * height], width, height, AvatarMotion.Rest(scene, height / (double)width), 0.0, 0.0, backdrop);
-                return fresh;
-            });
-            if (version != _version)
-                return;
-            AvatarPump pump = _pump ?? Start();
-            pump.Use(scene, renderer);
-            Resize();
-            pump.SetBackdrop(_backdrop);
-            pump.SetActive(_active, _calm);
-        }
-        catch (Exception ex)
-        {
-            if (version == _version)
-                Failed?.Invoke(this, ex.Message);
-        }
+        DrawingVisual surface = new();
+        RenderOptions.SetBitmapScalingMode(surface, BitmapScalingMode.Linear);
+        return surface;
     }
 
-    private AvatarPump Start()
+    private AvatarScreen Start()
     {
-        DrawingVisual CreateSurface()
+        if (_ownThread)
         {
-            DrawingVisual surface = new();
-            RenderOptions.SetBitmapScalingMode(surface, BitmapScalingMode.Linear);
-            return surface;
+            HostVisual host = new();
+            (_screenDispatcher, _screen, _target) = StartThread(host);
+            _child = host;
         }
-        if (!_ownThread)
+        else
         {
             DrawingVisual surface = CreateSurface();
+            _screen = CreateScreen(Dispatcher, surface);
+            _screenDispatcher = Dispatcher;
             _child = surface;
-            AddVisualChild(surface);
-            _pumpDispatcher = Dispatcher;
-            return _pump = CreatePump(Dispatcher, surface);
         }
-        HostVisual host = new();
-        _child = host;
-        AddVisualChild(host);
-        TaskCompletionSource<(Dispatcher, AvatarPump, VisualTarget)> started = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        AddVisualChild(_child);
+        NativeAvatar.Rotate(_screen.Stage, _turning);
+        NativeAvatar.SetBackdrop(_screen.Stage, _backdrop);
+        NativeAvatar.SetActive(_screen.Stage, _active, _calm);
+        Resize();
+        return _screen;
+    }
+
+    private (Dispatcher Dispatcher, AvatarScreen Screen, VisualTarget Target) StartThread(HostVisual host)
+    {
+        TaskCompletionSource<(Dispatcher, AvatarScreen, VisualTarget)> started = new(TaskCreationOptions.RunContinuationsAsynchronously);
         Thread thread = new(() =>
         {
             try
@@ -197,7 +215,7 @@ internal sealed class AvatarStage : FrameworkElement
                 Dispatcher dispatcher = Dispatcher.CurrentDispatcher;
                 DrawingVisual surface = CreateSurface();
                 VisualTarget target = new(host) { RootVisual = surface };
-                started.SetResult((dispatcher, CreatePump(dispatcher, surface), target));
+                started.SetResult((dispatcher, CreateScreen(dispatcher, surface), target));
             }
             catch (Exception ex)
             {
@@ -213,29 +231,39 @@ internal sealed class AvatarStage : FrameworkElement
         };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        (_pumpDispatcher, _pump, _target) = started.Task.GetAwaiter().GetResult();
-        return _pump;
+        return started.Task.GetAwaiter().GetResult();
     }
 
-    private AvatarPump CreatePump(Dispatcher dispatcher, DrawingVisual surface)
+    private AvatarScreen CreateScreen(Dispatcher dispatcher, DrawingVisual surface)
     {
-        AvatarPump? pump = null;
-        pump = new AvatarPump(
+        AvatarScreen? screen = null;
+        uint last = 0;
+        screen = new AvatarScreen(
             dispatcher,
             _ownThread ? DispatcherPriority.Send : DispatcherPriority.Background,
             surface,
-            Motion,
-            () => Dispatcher.BeginInvoke(() =>
+            _ownThread,
+            scene =>
             {
-                if (ReferenceEquals(pump, _pump))
-                    Shown?.Invoke(this, EventArgs.Empty);
-            }),
-            ex => Dispatcher.BeginInvoke(() =>
+                if (scene == last)
+                    return;
+                last = scene;
+                Dispatcher.BeginInvoke(() => OnFrameShown(screen, scene));
+            },
+            message => Dispatcher.BeginInvoke(() =>
             {
-                if (ReferenceEquals(pump, _pump))
-                    Failed?.Invoke(this, ex.Message);
+                if (ReferenceEquals(screen, _screen))
+                    Failed?.Invoke(this, message);
             })
         );
-        return pump;
+        return screen;
+    }
+
+    private void OnFrameShown(AvatarScreen? screen, uint scene)
+    {
+        if (!ReferenceEquals(screen, _screen) || scene != _wanted || scene == _shown)
+            return;
+        _shown = scene;
+        Shown?.Invoke(this, EventArgs.Empty);
     }
 }

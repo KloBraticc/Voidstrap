@@ -50,7 +50,7 @@ jobs:
         env:
           CARGO_TARGET_DIR: ${{ runner.temp }}/rust
         run: |
-          for crate in voidcache voidclip voidlog voidpkg voidrpc voidstate; do
+          for crate in voidcache voidclip voidimage voidlog voidpkg voidrpc voidstate; do
             cargo test --quiet --locked --manifest-path "native/$crate/Cargo.toml"
           done
       - name: Compare the prebuilt macOS display helper with its sources

@@ -118,7 +118,7 @@ namespace Voidstrap.UI.Elements.Controls
         private static void OnSceneChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
             if (sender is AvatarPreviewControl control)
-                control.ApplyScene(e.OldValue == null);
+                control.ApplyScene();
         }
 
         private static void OnBackgroundImageChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
@@ -139,12 +139,10 @@ namespace Voidstrap.UI.Elements.Controls
                 control.ShowSnapshot();
         }
 
-        private void ApplyScene(bool resetView)
+        private void ApplyScene()
         {
             AvatarScene? scene = Scene;
             _failed = false;
-            if (scene != null && resetView)
-                Stage.Motion.Place(scene.Yaw);
             if (scene == null)
                 _live = false;
             if (IsLoaded)
@@ -198,20 +196,30 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void ApplyBackdrop()
         {
-            const string LOG_IDENT = "AvatarPreviewControl::ApplyBackdrop";
-            AvatarTexture? backdrop = null;
+            Stage.SetBackdrop(CreateBackdrop(BackgroundImage as BitmapSource));
+            if (_live)
+                _ = KeepSnapshotAsync();
+        }
+
+        private static unsafe AvatarBackdropHandle CreateBackdrop(BitmapSource? image)
+        {
+            const string LOG_IDENT = "AvatarPreviewControl::CreateBackdrop";
             try
             {
-                if (BackgroundImage is BitmapSource image && AvatarTexture.Read(image) is (byte[] pixels, int width, int height))
-                    backdrop = AvatarTexture.Create(pixels, width, height);
+                if (image == null || !NativeImaging.IsAvailable)
+                    return new AvatarBackdropHandle();
+                if (image.Format != PixelFormats.Bgra32)
+                    image = new FormatConvertedBitmap(image, PixelFormats.Bgra32, null, 0);
+                byte[] pixels = new byte[image.PixelWidth * image.PixelHeight * 4];
+                image.CopyPixels(pixels, image.PixelWidth * 4, 0);
+                fixed (byte* start = pixels)
+                    return NativeAvatar.CreateBackdrop(start, image.PixelWidth, image.PixelHeight);
             }
             catch (Exception ex)
             {
                 App.Logger?.WriteWarning(LOG_IDENT, "The 3D background could not be shown: " + ex.Message);
+                return new AvatarBackdropHandle();
             }
-            Stage.SetBackdrop(backdrop);
-            if (_live)
-                _ = KeepSnapshotAsync();
         }
 
         private void UpdateActivity()
@@ -231,9 +239,8 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void OnRotateClick(object sender, RoutedEventArgs e)
         {
-            Stage.Motion.AutoRotate = !Stage.Motion.AutoRotate;
-            RotateButton.Icon = Stage.Motion.AutoRotate ? Wpf.Ui.Common.SymbolRegular.Pause24 : Wpf.Ui.Common.SymbolRegular.Play24;
-            Stage.Wake();
+            Stage.Turning = !Stage.Turning;
+            RotateButton.Icon = Stage.Turning ? Wpf.Ui.Common.SymbolRegular.Pause24 : Wpf.Ui.Common.SymbolRegular.Play24;
         }
 
         private void OnPreviewLoaded(object sender, RoutedEventArgs e)
@@ -253,7 +260,7 @@ namespace Voidstrap.UI.Elements.Controls
             if (SnapshotView.Source == null)
                 ShowSnapshot();
             if (Scene != null)
-                ApplyScene(false);
+                ApplyScene();
             UpdateActivity();
         }
 
@@ -291,8 +298,7 @@ namespace Voidstrap.UI.Elements.Controls
                 return;
             _panning = pan;
             _orbiting = !pan;
-            Stage.Motion.Hold();
-            Stage.SetHeld(true);
+            Stage.Hold(true);
             e.Handled = true;
         }
 
@@ -306,17 +312,16 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void OnPreviewMove(object sender, MouseEventArgs e)
         {
-            if (!_orbiting && !_panning || Scene is not AvatarScene scene)
+            if (!_orbiting && !_panning)
                 return;
             Point position = e.GetPosition(this);
             double dx = position.X - _lastMouse.X;
             double dy = position.Y - _lastMouse.Y;
             _lastMouse = position;
             if (_panning)
-                Stage.Motion.Shift(-dx, dy, ActualHeight, scene);
+                Stage.Shift(-dx, dy);
             else
-                Stage.Motion.Turn(-dx * YawPerPixel, dy * PitchPerPixel);
-            Stage.Wake();
+                Stage.Turn(-dx * YawPerPixel, dy * PitchPerPixel);
         }
 
         private void OnPreviewUp(object sender, MouseButtonEventArgs e)
@@ -329,25 +334,17 @@ namespace Voidstrap.UI.Elements.Controls
         {
             _orbiting = false;
             _panning = false;
-            Stage.Motion.Release();
-            Stage.SetHeld(false);
+            Stage.Hold(false);
         }
 
         private void OnPreviewWheel(object sender, MouseWheelEventArgs e)
         {
             if (Scene == null)
                 return;
-            Stage.Motion.Zoom(e.Delta > 0 ? 0.9 : 1.1);
-            Stage.Wake();
+            Stage.Zoom(e.Delta > 0 ? 0.9 : 1.1);
             e.Handled = true;
         }
 
-        private void OnResetClick(object sender, RoutedEventArgs e)
-        {
-            if (Scene is not AvatarScene scene)
-                return;
-            Stage.Motion.Recenter(scene.Yaw);
-            Stage.Wake();
-        }
+        private void OnResetClick(object sender, RoutedEventArgs e) => Stage.Recenter();
     }
 }

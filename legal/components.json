@@ -1680,6 +1680,19 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "ruzstd",
+    "version": "0.9.1",
+    "license": "MIT",
+    "source": "https://static.crates.io/crates/ruzstd/ruzstd-0.9.1.crate",
+    "documents": [
+      {
+        "path": "texts/d715eb0d9cfe1cc0cc22.txt",
+        "source": "https://static.crates.io/crates/ruzstd/ruzstd-0.9.1.crate: ruzstd-0.9.1/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "serde",
     "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
