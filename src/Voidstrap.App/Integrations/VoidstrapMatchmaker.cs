@@ -1333,6 +1333,8 @@ public static partial class VoidstrapMatchmaker
         string? cookie = RobloxAuthLauncher.TryGetRobloxSecurityCookie();
         if (_knownServerStarts.TryGetValue(jobId, out DateTimeOffset known))
             return new ServerStartLookup(ServerStartStatus.Found, known);
+        if (string.Equals(Volatile.Read(ref _refusedStartJobId), jobId, StringComparison.OrdinalIgnoreCase))
+            return new ServerStartLookup(ServerStartStatus.Refused, default);
         if (string.IsNullOrEmpty(cookie))
             return new ServerStartLookup(ServerStartStatus.NotSignedIn, default);
         try
@@ -1415,6 +1417,8 @@ public static partial class VoidstrapMatchmaker
 
     private static bool _uptimeV2Missing = true;
 
+    private static string? _refusedStartJobId;
+
     private static async Task<ServerStartLookup> AttemptServerStartAsync(
         bool useV2,
         long placeId,
@@ -1424,6 +1428,8 @@ public static partial class VoidstrapMatchmaker
         CancellationToken token
     )
     {
+        const int StatusFull = 6;
+        const int StatusRefused = 12;
         string api = useV2 ? "v2" : "v1";
         for (int attempt = 0; attempt < 2; attempt++)
         {
@@ -1457,11 +1463,17 @@ public static partial class VoidstrapMatchmaker
                 if (!joinScript.HasValue)
                 {
                     int? status = TryGetInt(root, "status");
+                    if (status == StatusRefused)
+                    {
+                        Volatile.Write(ref _refusedStartJobId, jobId);
+                        App.Logger.WriteLine(LOG_IDENT, $"Roblox only tells invited players about server {jobId}, its start time comes from the game log");
+                        return new ServerStartLookup(ServerStartStatus.Refused, default);
+                    }
                     App.Logger.WriteWarning(
                         LOG_IDENT,
                         $"Server uptime lookup through gamejoin {api} had no join data, status {status?.ToString(CultureInfo.InvariantCulture) ?? "unknown"}"
                     );
-                    return new ServerStartLookup(status == 6 ? ServerStartStatus.Full : ServerStartStatus.Unavailable, default);
+                    return new ServerStartLookup(status == StatusFull ? ServerStartStatus.Full : ServerStartStatus.Unavailable, default);
                 }
                 DateTimeOffset? started = ParseServerClaimedTime(joinScript.Value, serverDate);
                 if (!started.HasValue)
@@ -2208,6 +2220,7 @@ public enum ServerStartStatus
     NotSignedIn,
     Full,
     NotShared,
+    Refused,
     Unavailable,
 }
 

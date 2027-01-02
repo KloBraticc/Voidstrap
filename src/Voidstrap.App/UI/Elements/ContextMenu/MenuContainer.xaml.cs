@@ -1854,18 +1854,21 @@ public partial class MenuContainer : WpfUiWindow
         {
             using CancellationTokenSource lookupCts = CancellationTokenSource.CreateLinkedTokenSource(token);
             lookupCts.CancelAfter(NotificationEnrichTimeout);
+            bool canAsk = true;
             for (int attempt = 0; attempt < attempts; attempt++)
             {
                 if (data.ServerStartedUtc is DateTimeOffset fromLog)
                     return FormatJoinUptime(fromLog);
-                ServerStartLookup lookup = await VoidstrapMatchmaker.GetServerStartAsync(data.PlaceId, data.JobId, lookupCts.Token);
-                if (lookup.Status == ServerStartStatus.Found)
+                if (canAsk)
                 {
-                    data.ServerStartedUtc ??= lookup.StartedUtc;
-                    return FormatJoinUptime(lookup.StartedUtc);
+                    ServerStartLookup lookup = await VoidstrapMatchmaker.GetServerStartAsync(data.PlaceId, data.JobId, lookupCts.Token);
+                    if (lookup.Status == ServerStartStatus.Found)
+                    {
+                        data.ServerStartedUtc ??= lookup.StartedUtc;
+                        return FormatJoinUptime(lookup.StartedUtc);
+                    }
+                    canAsk = lookup.Status is not (ServerStartStatus.NotSignedIn or ServerStartStatus.Refused);
                 }
-                if (lookup.Status == ServerStartStatus.NotSignedIn)
-                    break;
                 if (attempt < attempts - 1)
                     await Task.Delay(TimeSpan.FromMilliseconds(1200), lookupCts.Token);
             }
