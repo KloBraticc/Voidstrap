@@ -11144,6 +11144,15 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Дар фурӯш нест</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Арзиши аватар</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Дар фурӯш нест, ҳисоб нашудааст: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Қисми маҷмӯаи {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Ҳангоми ҳамроҳшавӣ хабар деҳ</value>
   </data>

@@ -11144,6 +11144,15 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>မရောင်းပါ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>အဗတာ ကုန်ကျစရိတ်</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>မရောင်းပါ၊ ထည့်မတွက်ပါ - {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} အစုံ၏ အစိတ်အပိုင်း</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ဝင်သည့်အခါ အသိပေးပါ</value>
   </data>

@@ -11451,6 +11451,15 @@ Activezi RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nu este de vânzare</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Costul avatarului</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Nu este de vânzare, neinclus: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Parte din pachetul {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Anunță-mă când intră</value>
   </data>

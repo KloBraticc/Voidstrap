@@ -11451,6 +11451,15 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>판매 안 함</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>아바타 비용</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>판매 안 함, 계산에서 제외: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} 번들에 포함됨</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>참가 시 알림</value>
   </data>

@@ -11145,6 +11145,15 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Сатылымда жоқ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Аватар құны</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Сатылымда жоқ, есепке алынбады: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} жинағының бөлігі</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Қосылғанда хабарлау</value>
   </data>

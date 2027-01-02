@@ -339,6 +339,15 @@
                   <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_UserId}" />
                   <TextBlock Margin="0,3,0,0" FontSize="13" Text="{Binding UserIdText}" />
                 </StackPanel>
+                <StackPanel Margin="0,0,40,0" Visibility="{Binding CostVisibility}">
+                  <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Profile_AvatarCost}" />
+                  <StackPanel Margin="0,3,0,0" Orientation="Horizontal" Visibility="{Binding CostValueVisibility}">
+                    <Path Width="11" Height="12" Margin="0,1,5,0" Stretch="Uniform" VerticalAlignment="Center" Fill="{StaticResource RobuxGoldBrush}" Data="{StaticResource RobuxGoldGeometry}" />
+                    <TextBlock FontSize="13" VerticalAlignment="Center" Text="{Binding CostText}" />
+                    <TextBlock Margin="10,0,0,0" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding CostNote}" Visibility="{Binding CostNoteVisibility}" />
+                  </StackPanel>
+                  <ui:ProgressRing Width="14" Height="14" Margin="0,4,0,0" HorizontalAlignment="Left" IsIndeterminate="True" Visibility="{Binding CostLoadingVisibility}" />
+                </StackPanel>
                 <StackPanel MaxWidth="560" Visibility="{Binding PreviousNamesVisibility}">
                   <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Profile_PreviousNames}" />
                   <TextBlock Margin="0,3,0,0" FontSize="13" TextWrapping="Wrap" Text="{Binding PreviousNamesText}" />

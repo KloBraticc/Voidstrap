@@ -11145,6 +11145,15 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ບໍ່ໄດ້ຂາຍ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>ລາຄາອາວາຕາ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>ບໍ່ໄດ້ຂາຍ, ບໍ່ໄດ້ນັບລວມ: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>ສ່ວນໜຶ່ງຂອງຊຸດ {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ແຈ້ງເມື່ອເຂົ້າຮ່ວມ</value>
   </data>

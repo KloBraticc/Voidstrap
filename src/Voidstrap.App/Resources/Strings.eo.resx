@@ -11144,6 +11144,15 @@ Ekzemplo:
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ne vendata</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Kosto de la avataro</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ne vendata, ne kalkulita: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Parto de la pakaĵo {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Sciigi pri aliĝo</value>
   </data>

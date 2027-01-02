@@ -11145,6 +11145,15 @@ RiShade فعال شي؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>د پلور لپاره نه دی</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>د اواتار بیه</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>د پلور لپاره نه دی، نه دی شمېرل شوی: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>د {0} بنډل برخه</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>د ګډون پر مهال خبر راکړئ</value>
   </data>

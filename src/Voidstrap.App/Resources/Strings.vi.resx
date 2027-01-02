@@ -11450,6 +11450,15 @@ Bật RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Không bán</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Chi phí avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Không bán, không tính: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Thuộc gói {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Báo khi tham gia</value>
   </data>

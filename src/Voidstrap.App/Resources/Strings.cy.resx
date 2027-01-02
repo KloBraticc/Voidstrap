@@ -11144,6 +11144,15 @@ Galluogi RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ddim ar werth</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Cost yr afatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ddim ar werth, heb ei gyfrif: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Rhan o'r bwndel {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Hysbysu wrth ymuno</value>
   </data>

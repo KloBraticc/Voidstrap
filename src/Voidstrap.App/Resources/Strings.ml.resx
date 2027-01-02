@@ -11145,6 +11145,15 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>വിൽപ്പനയ്ക്കില്ല</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>അവതാറിന്റെ വില</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>വിൽപ്പനയ്ക്കില്ല, കണക്കാക്കിയിട്ടില്ല: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} ബണ്ടിലിന്റെ ഭാഗം</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ചേരുമ്പോൾ അറിയിക്കുക</value>
   </data>

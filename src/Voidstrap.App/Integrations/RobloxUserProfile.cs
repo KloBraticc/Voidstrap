@@ -263,24 +263,6 @@ internal static class RobloxUserProfile
         }
     }
 
-    public static async Task FillPricesAsync(IReadOnlyList<ProfileTile> items, CancellationToken token)
-    {
-        if (items.Count == 0)
-            return;
-        string body = JsonSerializer.Serialize(new { items = items.Select(static item => new { itemType = "Asset", id = item.Id }) });
-        using JsonDocument? document = Parse(await SendAsync("https://catalog.roblox.com/v1/catalog/items/details", body, null, token).ConfigureAwait(false));
-        if (document == null)
-            return;
-        Dictionary<long, ProfileTile> byId = items.ToDictionary(static item => item.Id);
-        foreach (JsonElement item in Items(document))
-        {
-            if (!byId.TryGetValue(RobloxChat.ReadLong(item, "id"), out ProfileTile? tile))
-                continue;
-            long? price = ReadCount(item, "lowestPrice") is > 0 and long lowest ? lowest : ReadCount(item, "price");
-            tile.SetPrice(price, price == null || IsTrue(item, "isOffSale"));
-        }
-    }
-
     public static async Task<string?> GetHeadshotAsync(long userId, CancellationToken token)
     {
         ProfileTile tile = new(userId, string.Empty);
@@ -336,7 +318,7 @@ internal static class RobloxUserProfile
     private static Task<RobloxApiResponse> SendOnceAsync(string url, string? body, string? cookie, CancellationToken token) =>
         body == null ? RobloxCookie.SendGetWithCookieAsync(url, cookie, token) : RobloxCookie.SendPostWithCookieAsync(url, body, cookie, token);
 
-    private static JsonDocument? Parse(RobloxApiResponse response)
+    internal static JsonDocument? Parse(RobloxApiResponse response)
     {
         const string LOG_IDENT = "RobloxUserProfile::Parse";
         if (!response.Succeeded || string.IsNullOrWhiteSpace(response.Body))
@@ -352,7 +334,7 @@ internal static class RobloxUserProfile
         }
     }
 
-    private static List<JsonElement> Items(JsonDocument document) =>
+    internal static List<JsonElement> Items(JsonDocument document) =>
         RobloxChat.TryGetArray(document.RootElement, out JsonElement items, "data") ? items.EnumerateArray().ToList() : [];
 
     private static ProfileFriendship ReadFriendship(JsonElement item)
@@ -376,12 +358,12 @@ internal static class RobloxUserProfile
         };
     }
 
-    private static JsonElement Child(JsonElement element, string name) =>
+    internal static JsonElement Child(JsonElement element, string name) =>
         element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out JsonElement child) ? child : default;
 
-    private static bool IsTrue(JsonElement element, string name) => Child(element, name).ValueKind == JsonValueKind.True;
+    internal static bool IsTrue(JsonElement element, string name) => Child(element, name).ValueKind == JsonValueKind.True;
 
-    private static long? ReadCount(JsonElement element, string name) =>
+    internal static long? ReadCount(JsonElement element, string name) =>
         Child(element, name) is { ValueKind: JsonValueKind.Number } value && value.TryGetInt64(out long number) ? number : null;
 
     private static string FirstText(params string[] values) => values.FirstOrDefault(static value => !string.IsNullOrWhiteSpace(value)) ?? string.Empty;

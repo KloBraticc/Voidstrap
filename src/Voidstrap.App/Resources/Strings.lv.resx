@@ -11145,6 +11145,15 @@ Iespējot RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nav pārdošanā</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Avatara cena</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Nav pārdošanā, nav ieskaitīts: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Daļa no komplekta {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Paziņot par pievienošanos</value>
   </data>

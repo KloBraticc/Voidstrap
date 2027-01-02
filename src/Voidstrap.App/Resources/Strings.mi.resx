@@ -11144,6 +11144,15 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Kāore i te hokona</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Utu o te avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Kāore i te hokona, kāore i tatauhia: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>He wāhanga o te pūkai {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Whakamōhio mai ina uru</value>
   </data>

@@ -11145,6 +11145,15 @@ Omogočim RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ni v prodaji</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Cena avatarja</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ni v prodaji, ni všteto: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Del paketa {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Obvesti ob pridružitvi</value>
   </data>

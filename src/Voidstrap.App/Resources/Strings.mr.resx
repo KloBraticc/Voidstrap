@@ -11145,6 +11145,15 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>विक्रीसाठी नाही</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>अवतारची किंमत</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>विक्रीसाठी नाही, मोजलेले नाही: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} बंडलचा भाग</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>सामील झाल्यावर कळवा</value>
   </data>

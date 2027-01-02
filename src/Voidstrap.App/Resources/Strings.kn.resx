@@ -11145,6 +11145,15 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ಮಾರಾಟಕ್ಕಿಲ್ಲ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>ಅವತಾರ್ ವೆಚ್ಚ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>ಮಾರಾಟಕ್ಕಿಲ್ಲ, ಎಣಿಸಿಲ್ಲ: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} ಬಂಡಲ್‌ನ ಭಾಗ</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ಸೇರಿದಾಗ ತಿಳಿಸಿ</value>
   </data>

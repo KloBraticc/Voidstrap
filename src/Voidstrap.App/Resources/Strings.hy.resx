@@ -11145,6 +11145,15 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Վաճառքում չէ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Ավատարի արժեքը</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Վաճառքում չէ, հաշվված չէ՝ {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} փաթեթի մաս</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Տեղեկացնել միանալիս</value>
   </data>

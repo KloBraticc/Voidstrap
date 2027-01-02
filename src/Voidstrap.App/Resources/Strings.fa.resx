@@ -11450,6 +11450,15 @@ RiShade فعال شود؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>برای فروش نیست</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>هزینه آواتار</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>برای فروش نیست، حساب نشده: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>بخشی از بسته {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>هنگام پیوستن خبرم کن</value>
   </data>

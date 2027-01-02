@@ -11144,6 +11144,15 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Не прадаецца</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Кошт аватара</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Не прадаецца, не ўлічана: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Частка набору {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Паведамляць пра ўваход</value>
   </data>

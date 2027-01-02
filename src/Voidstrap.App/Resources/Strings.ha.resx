@@ -11139,6 +11139,15 @@ A kunna RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ba na siyarwa ba</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Kuɗin avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ba na siyarwa ba, ba a ƙirga ba: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Ɓangare na kunshin {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Sanar da ni idan ya shiga</value>
   </data>

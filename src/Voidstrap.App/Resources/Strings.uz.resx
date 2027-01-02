@@ -11144,6 +11144,15 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Sotuvda emas</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Avatar narxi</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Sotuvda emas, hisobga olinmagan: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} toʻplamining bir qismi</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Qo'shilganda xabar ber</value>
   </data>

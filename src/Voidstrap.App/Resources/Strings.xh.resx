@@ -11142,6 +11142,15 @@ Vula i-RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ayithengiswa</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Ixabiso le-avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ayithengiswa, ayibalwanga: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Inxalenye yenyanda {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Ndazise xa engena</value>
   </data>

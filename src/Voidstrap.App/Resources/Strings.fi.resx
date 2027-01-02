@@ -11450,6 +11450,15 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ei myynnissä</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Avatarin hinta</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ei myynnissä, ei laskettu mukaan: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Osa pakettia {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Ilmoita liittymisestä</value>
   </data>

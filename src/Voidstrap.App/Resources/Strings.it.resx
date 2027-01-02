@@ -11451,6 +11451,15 @@ Attivare RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Non in vendita</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Costo dell'avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Non in vendita, non conteggiati: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Parte del bundle {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Avvisami quando entra</value>
   </data>

@@ -11145,6 +11145,15 @@ Zapnúť RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nie je v predaji</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Cena avatara</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Nie je v predaji, nezapočítané: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Súčasť balíka {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Upozorniť na pripojenie</value>
   </data>

@@ -11450,6 +11450,15 @@
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>غير معروض للبيع</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>تكلفة الأفاتار</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>غير معروض للبيع وغير محسوب: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>جزء من الحزمة {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>أعلمني عند الانضمام</value>
   </data>

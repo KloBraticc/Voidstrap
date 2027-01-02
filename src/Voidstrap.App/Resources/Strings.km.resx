@@ -11145,6 +11145,15 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>មិនដាក់លក់</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>តម្លៃអាវ៉ាតា</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>មិនដាក់លក់ មិនបានរាប់បញ្ចូល៖ {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>ផ្នែកនៃកញ្ចប់ {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ជូនដំណឹងពេលចូលរួម</value>
   </data>

@@ -11144,6 +11144,15 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>سېتىلمايدۇ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>ئاۋاتار باھاسى</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>سېتىلمايدۇ، ھېسابلانمىدى: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} يۈرۈشلۈكىنىڭ بىر قىسمى</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>قوشۇلغاندا خەۋەر قىل</value>
   </data>

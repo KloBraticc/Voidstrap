@@ -10,7 +10,7 @@ internal sealed class ProfileTile : NotifyPropertyChangedViewModel
 
     private string? _imageUrl;
 
-    private long? _price;
+    private WornPrice? _price;
 
     private bool _offSale;
 
@@ -35,7 +35,10 @@ internal sealed class ProfileTile : NotifyPropertyChangedViewModel
 
     public string Detail => _detail?.Invoke() ?? string.Empty;
 
-    public string Hint => Detail.Length > 0 ? Name + Environment.NewLine + Detail : Name;
+    public string Hint =>
+        _price?.Bundle is { Length: > 0 } bundle ? Name + Environment.NewLine + string.Format(Strings.Ui_Profile_InBundle, bundle)
+        : Detail.Length > 0 ? Name + Environment.NewLine + Detail
+        : Name;
 
     public bool ImageRequested { get; set; }
 
@@ -53,11 +56,11 @@ internal sealed class ProfileTile : NotifyPropertyChangedViewModel
 
     public string PriceText =>
         _offSale ? Strings.Ui_Profile_OffSale
-        : _price is not long price ? string.Empty
-        : price == 0 ? Strings.Ui_Mods_StudioPlugins_Free
-        : price.ToString("N0", CultureInfo.CurrentCulture);
+        : _price == null ? string.Empty
+        : _price.Robux == 0 ? Strings.Ui_Mods_StudioPlugins_Free
+        : _price.Robux.ToString("N0", CultureInfo.CurrentCulture);
 
-    public Visibility RobuxVisibility => !_offSale && _price > 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility RobuxVisibility => _price?.Robux > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public Brush? PresenceBrush => _person?.PresenceBrush;
 
@@ -73,10 +76,11 @@ internal sealed class ProfileTile : NotifyPropertyChangedViewModel
         _ => 3,
     };
 
-    public void SetPrice(long? price, bool offSale)
+    public void SetPrice(WornPrice? price)
     {
         _price = price;
-        _offSale = offSale;
+        _offSale = price == null;
+        OnPropertyChanged(nameof(Hint));
         OnPropertyChanged(nameof(PriceText));
         OnPropertyChanged(nameof(RobuxVisibility));
     }

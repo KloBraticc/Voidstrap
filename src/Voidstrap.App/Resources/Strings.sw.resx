@@ -11138,6 +11138,15 @@ Washa RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Haiuzwi</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Gharama ya avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Haiuzwi, haijahesabiwa: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Sehemu ya kifurushi cha {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Nijulishe akijiunga</value>
   </data>

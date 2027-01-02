@@ -11145,6 +11145,15 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Худалдаанд байхгүй</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Аватарын үнэ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Худалдаанд байхгүй, тооцоогүй: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} багцын хэсэг</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Нэгдэхэд мэдэгдэх</value>
   </data>

@@ -11145,6 +11145,15 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Сатыкта эмес</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Аватардын баасы</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Сатыкта эмес, эсептелген жок: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} топтомунун бөлүгү</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Кошулганда билдирүү</value>
   </data>

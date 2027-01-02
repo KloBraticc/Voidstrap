@@ -11145,6 +11145,15 @@ Tixgħel RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Mhux għall-bejgħ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Prezz tal-avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Mhux għall-bejgħ, mhux magħdud: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Parti mill-pakkett {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Għarrafni meta jidħol</value>
   </data>

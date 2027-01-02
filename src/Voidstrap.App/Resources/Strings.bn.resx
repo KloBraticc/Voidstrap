@@ -11144,6 +11144,15 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>বিক্রির জন্য নয়</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>অ্যাভাটারের খরচ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>বিক্রির জন্য নয়, গণনা করা হয়নি: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} বান্ডেলের অংশ</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>যোগ দিলে জানান</value>
   </data>

@@ -11144,6 +11144,15 @@ RiShade açylsynmy?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Satuwda däl</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Awataryň bahasy</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Satuwda däl, hasaba alynmady: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} toplumynyň bölegi</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Goşulanda habar ber</value>
   </data>

@@ -11450,6 +11450,15 @@ Ejemplo:
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>No está a la venta</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Coste del avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>No está a la venta, no se cuenta: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Parte del lote {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Avisar al entrar</value>
   </data>

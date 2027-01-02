@@ -11450,6 +11450,15 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ไม่ได้วางขาย</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>ราคาอวาตาร์</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>ไม่ได้วางขาย ไม่นับรวม: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>ส่วนหนึ่งของชุด {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>แจ้งเตือนเมื่อเข้าร่วม</value>
   </data>

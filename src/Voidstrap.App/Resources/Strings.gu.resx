@@ -11145,6 +11145,15 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>વેચાણ માટે નથી</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>અવતારની કિંમત</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>વેચાણ માટે નથી, ગણેલ નથી: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} બંડલનો ભાગ</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>જોડાય ત્યારે જણાવો</value>
   </data>

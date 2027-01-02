@@ -11144,6 +11144,15 @@ RiShade gaitu?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ez dago salgai</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Avatarraren kostua</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ez dago salgai, ez da zenbatu: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} sortaren zatia</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Jakinarazi sartzean</value>
   </data>

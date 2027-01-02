@@ -11451,6 +11451,15 @@ Dayakan RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Tidak dijual</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Kos avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Tidak dijual, tidak dikira: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Sebahagian daripada himpunan {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Maklumkan apabila menyertai</value>
   </data>

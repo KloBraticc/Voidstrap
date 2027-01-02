@@ -11145,6 +11145,15 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Níl sé ar díol</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Costas an abhatáir</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Níl ar díol, gan áireamh: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Cuid den bheartán {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Cuir in iúl nuair a théann isteach</value>
   </data>

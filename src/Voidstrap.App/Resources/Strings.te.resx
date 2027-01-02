@@ -11144,6 +11144,15 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>అమ్మకానికి లేదు</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>అవతార్ ధర</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>అమ్మకానికి లేదు, లెక్కించలేదు: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} బండిల్‌లో భాగం</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>చేరినప్పుడు తెలియజేయి</value>
   </data>

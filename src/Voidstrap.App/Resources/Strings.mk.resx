@@ -11145,6 +11145,15 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Не е на продажба</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Цена на аватарот</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Не е на продажба, не е вклучено: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Дел од пакетот {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Извести ме при влегување</value>
   </data>

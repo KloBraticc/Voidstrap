@@ -11144,6 +11144,15 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Δεν πωλείται</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Κόστος άβαταρ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Δεν πωλείται, δεν υπολογίζεται: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Μέρος του πακέτου {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Ειδοποίηση όταν μπαίνει</value>
   </data>

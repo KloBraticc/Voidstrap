@@ -11145,6 +11145,15 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ବିକ୍ରି ପାଇଁ ନୁହେଁ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>ଅବତାରର ମୂଲ୍ୟ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>ବିକ୍ରି ପାଇଁ ନୁହେଁ, ଗଣନା ହୋଇନାହିଁ: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} ବଣ୍ଡଲର ଅଂଶ</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ଯୋଗ ଦେଲେ ଜଣାନ୍ତୁ</value>
   </data>

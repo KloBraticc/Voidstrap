@@ -11145,6 +11145,15 @@ RiShade aktivéieren?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Net ze verkafen</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Avatarkäschten</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Net ze verkafen, net matgezielt: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Deel vum Pak {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Beim Bäitriede mellen</value>
   </data>

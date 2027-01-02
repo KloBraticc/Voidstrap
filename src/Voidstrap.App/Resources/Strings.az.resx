@@ -11144,6 +11144,15 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Satışda deyil</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Avatarın qiyməti</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Satışda deyil, hesablanmayıb: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} paketinin bir hissəsi</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Qoşulanda xəbər ver</value>
   </data>

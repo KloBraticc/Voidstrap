@@ -11145,6 +11145,15 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nuk është në shitje</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Kostoja e avatarit</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Nuk është në shitje, nuk është llogaritur: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Pjesë e paketës {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Njofto kur bashkohet</value>
   </data>

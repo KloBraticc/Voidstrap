@@ -11145,6 +11145,15 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Није на продају</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Цена аватара</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Није на продају, није урачунато: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Део пакета {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Обавести ме о уласку</value>
   </data>

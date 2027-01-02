@@ -11145,6 +11145,15 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>විකිණීමට නැත</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>අවතාරයේ මිල</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>විකිණීමට නැත, ගණන් ගෙන නැත: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} කට්ටලයේ කොටසක්</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>එක් වූ විට දන්වන්න</value>
   </data>

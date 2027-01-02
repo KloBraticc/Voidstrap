@@ -11139,6 +11139,15 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Anaghị ere ya</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Ọnụ ahịa avatar</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Anaghị ere ya, agụghị ya: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Akụkụ nke ngwugwu {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Gwa m mgbe ọ banyere</value>
   </data>

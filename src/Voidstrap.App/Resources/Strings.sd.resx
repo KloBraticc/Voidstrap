@@ -11145,6 +11145,15 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>وڪري لاءِ ناهي</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>اوتار جي قيمت</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>وڪري لاءِ ناهي، ڳڻيو نه ويو: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} بنڊل جو حصو</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>شامل ٿيڻ تي ٻڌايو</value>
   </data>

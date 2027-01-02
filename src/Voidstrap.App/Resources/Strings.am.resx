@@ -11144,6 +11144,15 @@ RiShade ይንቃ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ለሽያጭ አይደለም</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>የአቫታር ዋጋ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>ለሽያጭ ያልሆኑ፣ ያልተቆጠሩ፦ {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>የጥቅሉ አካል፦ {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ሲቀላቀል አሳውቀኝ</value>
   </data>

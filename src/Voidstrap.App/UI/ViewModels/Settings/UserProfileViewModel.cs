@@ -23,6 +23,8 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
 
     private AvatarState? _avatar;
 
+    private AvatarCost? _cost;
+
     private FriendEntry _person = new();
 
     private List<string> _previousNames = [];
@@ -50,6 +52,10 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
     private bool _isLoading;
 
     private bool _sceneLoading;
+
+    private bool _costLoading;
+
+    private bool _costFailed;
 
     private bool _peopleLoading;
 
@@ -201,6 +207,18 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
 
     public string UserIdText => UserId.ToString(CultureInfo.InvariantCulture);
 
+    public string CostText => _cost?.Total.ToString("N0", CultureInfo.CurrentCulture) ?? string.Empty;
+
+    public string CostNote => _cost is { NotForSale: > 0 } cost ? string.Format(Strings.Ui_Profile_AvatarCost_NotCounted, cost.NotForSale.ToString("N0", CultureInfo.CurrentCulture)) : string.Empty;
+
+    public Visibility CostVisibility => Show(_costLoading || _cost != null);
+
+    public Visibility CostValueVisibility => Show(_cost != null);
+
+    public Visibility CostNoteVisibility => Show(CostNote.Length > 0);
+
+    public Visibility CostLoadingVisibility => Show(_costLoading);
+
     public Visibility AddVisibility => Show(_friendship == ProfileFriendship.None && _profile?.Banned != true);
 
     public Visibility PendingVisibility => Show(_friendship == ProfileFriendship.RequestSent);
@@ -255,7 +273,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         _failedAction is RobloxChatStatus failed
             ? failed is RobloxChatStatus.NotSignedIn or RobloxChatStatus.SignInExpired ? Strings.Ui_Profile_SignIn : Strings.Ui_Friends_Failed
             : AlertsSilent ? Strings.Ui_JoinAlerts_NotificationsOff
-            : _incomplete && Problem.Length == 0 ? Strings.Ui_Profile_Incomplete
+            : (_incomplete || _costFailed) && Problem.Length == 0 ? Strings.Ui_Profile_Incomplete
             : string.Empty;
 
     public Visibility NoticeVisibility => Show(Notice.Length > 0);
@@ -446,6 +464,8 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
             FillImages(Unfilled(Communities), "GroupIcon");
             FillImages(Unfilled(Badges), "BadgeIcon");
             ShowPeople(Unfilled(People));
+            if (_avatar != null && _cost == null)
+                _ = LoadCostAsync(_avatar, token);
             if (_profile != null && !_people.ContainsKey(_peopleKind))
                 _ = LoadPeopleAsync(_peopleKind, null);
             await Task.WhenAll(presence, BuildSceneAsync(_avatar, token));
@@ -538,15 +558,45 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         AvatarState? avatar = await GuardAsync(() => RobloxAvatar.GetForUserAsync(UserId, token), null, token);
         token.ThrowIfCancellationRequested();
         if (avatar == null)
+        {
             _incomplete |= !_missing;
+            SetCost(_cost, false);
+        }
         else
         {
             _avatar = avatar;
             Wearing.Set(avatar.Worn.DistinctBy(static asset => asset.Id).OrderBy(WearingRank).Select(static asset => new ProfileTile(asset.Id, asset.Name)));
+            _ = LoadCostAsync(avatar, token);
         }
         Task scene = BuildSceneAsync(avatar, token);
         AvatarUrl = await picture ?? AvatarUrl;
         await scene;
+    }
+
+    private async Task LoadCostAsync(AvatarState avatar, CancellationToken token)
+    {
+        SetCost(null, true);
+        try
+        {
+            AvatarCost? cost = await GuardAsync(() => RobloxAvatarCost.GetAsync(avatar.Worn, token), null, token);
+            token.ThrowIfCancellationRequested();
+            SetCost(cost, false);
+            if (cost == null)
+                return;
+            foreach (ProfileTile tile in Wearing.All)
+                tile.SetPrice(cost.Prices.GetValueOrDefault(tile.Id));
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private void SetCost(AvatarCost? cost, bool loading)
+    {
+        _cost = cost;
+        _costLoading = loading;
+        _costFailed = cost == null && !loading;
+        foreach (string name in new[] { nameof(CostText), nameof(CostNote), nameof(CostVisibility), nameof(CostValueVisibility), nameof(CostNoteVisibility), nameof(CostLoadingVisibility) })
+            OnPropertyChanged(name);
+        NotifyNotice();
     }
 
     private static int WearingRank(AvatarAsset asset) =>
@@ -685,8 +735,6 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         if (tiles.Count == 0 || _cts is not { } cts)
             return;
         _ = RunQuietlyAsync(token => RobloxUserProfile.FillImagesAsync(tiles, type, token), cts.Token);
-        if (type == "Asset")
-            _ = RunQuietlyAsync(token => RobloxUserProfile.FillPricesAsync(tiles, token), cts.Token);
     }
 
     private static async Task RunQuietlyAsync(Func<CancellationToken, Task> action, CancellationToken token)

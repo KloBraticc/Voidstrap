@@ -11144,6 +11144,15 @@ Aktivér RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ikke til salg</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Avatarens pris</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Ikke til salg, ikke medregnet: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Del af pakken {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Giv besked ved deltagelse</value>
   </data>

@@ -11450,6 +11450,15 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Не се продава</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>Цена на аватара</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>Не се продава, не е включено: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>Част от пакета {0}</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>Извести ме при влизане</value>
   </data>

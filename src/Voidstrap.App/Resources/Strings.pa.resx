@@ -11145,6 +11145,15 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ਵਿਕਰੀ ਲਈ ਨਹੀਂ</value>
   </data>
+  <data name="Ui.Profile.AvatarCost" xml:space="preserve">
+    <value>ਅਵਤਾਰ ਦੀ ਕੀਮਤ</value>
+  </data>
+  <data name="Ui.Profile.AvatarCost.NotCounted" xml:space="preserve">
+    <value>ਵਿਕਰੀ ਲਈ ਨਹੀਂ, ਗਿਣਿਆ ਨਹੀਂ ਗਿਆ: {0}</value>
+  </data>
+  <data name="Ui.Profile.InBundle" xml:space="preserve">
+    <value>{0} ਬੰਡਲ ਦਾ ਹਿੱਸਾ</value>
+  </data>
   <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
     <value>ਸ਼ਾਮਲ ਹੋਣ ਤੇ ਦੱਸੋ</value>
   </data>
