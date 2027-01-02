@@ -14,7 +14,6 @@ using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations;
 using Voidstrap.Models.Entities;
-using Voidstrap.UI.ViewModels.Settings;
 using Voidstrap.Utility;
 
 namespace Voidstrap.UI.ViewModels.Pages
@@ -431,7 +430,7 @@ namespace Voidstrap.UI.ViewModels.Pages
         private static List<NewsCardEntry>? _cachedNews;
         private List<NewsCardEntry>? _appliedNews;
 
-        public LibraryCollection<DatacenterOption> DatacenterOptions { get; } = new();
+        public ObservableCollection<DatacenterOption> DatacenterOptions { get; } = new();
 
         public ObservableCollection<HistoryGameEntry> GameHistory => _gameHistory;
 
@@ -495,7 +494,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             view.CommitEdit();
         }
 
-        public LibraryCollection<DatacenterOption> GlobalDatacenterOptions { get; } = new();
+        public ObservableCollection<DatacenterOption> GlobalDatacenterOptions { get; } = new();
 
         public void RefreshMatchmakerState()
         {
@@ -838,7 +837,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             HistoryGameEntry.RebuildingDatacenterOptions = true;
             try
             {
-                GlobalDatacenterOptions.ReplaceWith(global);
+                UpdateOptions(GlobalDatacenterOptions, global);
             }
             finally
             {
@@ -846,6 +845,26 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
             OnPropertyChanged(nameof(GlobalDatacenter));
             OnPropertyChanged(nameof(GlobalDatacenterToolTip));
+        }
+
+        private static void UpdateOptions(ObservableCollection<DatacenterOption> shown, List<DatacenterOption> wanted)
+        {
+            HashSet<string> keys = wanted.Select(static option => option.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            for (int index = shown.Count - 1; index >= 0; index--)
+            {
+                if (!keys.Contains(shown[index].Key))
+                    shown.RemoveAt(index);
+            }
+            for (int index = 0; index < wanted.Count; index++)
+            {
+                int current = index;
+                while (current < shown.Count && !string.Equals(shown[current].Key, wanted[index].Key, StringComparison.OrdinalIgnoreCase))
+                    current++;
+                if (current == shown.Count)
+                    shown.Insert(index, wanted[index]);
+                else if (current != index)
+                    shown.Move(current, index);
+            }
         }
 
         private static List<DatacenterOption> ReadDatacenterOptions()
@@ -907,7 +926,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             HistoryGameEntry.RebuildingDatacenterOptions = true;
             try
             {
-                DatacenterOptions.ReplaceWith(built);
+                UpdateOptions(DatacenterOptions, built);
             }
             finally
             {
