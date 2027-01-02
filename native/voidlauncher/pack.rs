@@ -1,6 +1,8 @@
 use std::collections::HashMap;
 use std::io::Write;
 use std::ops::Range;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread;
 
 use lzma_rust2::{LzmaOptions, LzmaWriter};
 use ppmd_rust::Ppmd7Encoder;
@@ -128,20 +130,27 @@ pub fn pack(payload: &[u8], known: &[u8]) -> Vec<u8> {
         shorten(&mut shortened, column);
     }
 
-    let mut texts = Vec::new();
-    let mut header = Vec::new();
     let mut end = 0;
     for text in &layout.texts {
-        let symbols = tokenize(&payload[text.clone()]);
-        let packed = pack_text(&symbols);
-        header.extend([text.start - end, text.len(), symbols.len(), packed.len()]);
-        texts.extend(packed);
         code.extend(&shortened[end..text.start]);
         end = text.end;
     }
     code.extend(&shortened[end..]);
 
-    let code = pack_code(&code, known);
+    let (packed_texts, code) = thread::scope(|scope| {
+        let packed_texts = scope.spawn(|| pack_texts(payload, &layout.texts));
+        let code = pack_code(&code, known);
+        (packed_texts.join().expect("the texts could not be packed"), code)
+    });
+    let mut texts = Vec::new();
+    let mut header = Vec::new();
+    let mut end = 0;
+    for (text, (symbols, packed)) in layout.texts.iter().zip(packed_texts) {
+        header.extend([text.start - end, text.len(), symbols, packed.len()]);
+        texts.extend(packed);
+        end = text.end;
+    }
+
     let numbers = [layout.texts.len(), layout.columns.len(), code.len()].into_iter().chain(header);
     let mut packed: Vec<u8> = numbers.flat_map(|number| (number as u32).to_le_bytes()).collect();
     packed.extend(code);
@@ -156,6 +165,28 @@ fn pack_code(code: &[u8], known: &[u8]) -> Vec<u8> {
     let mut writer = LzmaWriter::new_no_header(Vec::new(), &options, false).expect("the code packer could not start");
     writer.write_all(code).expect("the code could not be packed");
     writer.finish().expect("the code could not be packed")
+}
+
+fn pack_texts(payload: &[u8], texts: &[Range<usize>]) -> Vec<(usize, Vec<u8>)> {
+    let next = AtomicUsize::new(0);
+    let work = || {
+        let mut packed = Vec::new();
+        loop {
+            let index = next.fetch_add(1, Ordering::Relaxed);
+            let Some(text) = texts.get(index) else {
+                return packed;
+            };
+            let symbols = tokenize(&payload[text.clone()]);
+            packed.push((index, (symbols.len(), pack_text(&symbols))));
+        }
+    };
+    let workers = thread::available_parallelism().map_or(1, |count| count.get());
+    let mut packed: Vec<_> = thread::scope(|scope| {
+        let running: Vec<_> = (0..workers).map(|_| scope.spawn(work)).collect();
+        running.into_iter().flat_map(|worker| worker.join().expect("a text could not be packed")).collect()
+    });
+    packed.sort_by_key(|(index, _)| *index);
+    packed.into_iter().map(|(_, text)| text).collect()
 }
 
 fn pack_text(symbols: &[u8]) -> Vec<u8> {

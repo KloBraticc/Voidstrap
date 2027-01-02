@@ -1228,6 +1228,8 @@ function Start-DotNetProcess {
     $psi.FileName = $script:DotNetPath
     $psi.WorkingDirectory = $WorkingDirectory
     $psi.UseShellExecute = $false
+    $psi.EnvironmentVariables['DOTNET_TieredPGO'] = '0'
+    $psi.EnvironmentVariables['DOTNET_GCgen0size'] = '10000000'
     $psi.CreateNoWindow = $true
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
@@ -1267,7 +1269,8 @@ function Invoke-WindowsLauncherBuild {
     $targetDir = Join-Path $launcherRoot 'target'
     [System.IO.Directory]::CreateDirectory($payloadDir) | Out-Null
     $payload = Join-Path $payloadDir 'Voidstrap.exe'
-    Move-Item -LiteralPath $Job.Expected -Destination $payload -Force
+    $samePayload = (Test-Path -LiteralPath $payload -PathType Leaf) -and (Get-FileHash -LiteralPath $payload).Hash -eq (Get-FileHash -LiteralPath $Job.Expected).Hash
+    if (-not $samePayload) { Move-Item -LiteralPath $Job.Expected -Destination $payload -Force }
 
     $env:VOIDSTRAP_LAUNCHER_PAYLOAD = $payload
     $env:VOIDSTRAP_VERSION = Get-VoidstrapVersion
