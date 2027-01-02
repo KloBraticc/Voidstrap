@@ -6,23 +6,38 @@ namespace Voidstrap.Integrations.FrameGeneration
             MotionShaders.Common
             + """
                 Texture2D<float4> picture : register(t0);
-                Texture2D<float> refLuma : register(t0);
-                Texture2D<float> otherLuma : register(t1);
-                Texture2D<float4> coarse : register(t2);
-                Texture2D<float4> oldFlow : register(t3);
-                Texture2D<float4> courseFlow : register(t4);
-                Texture2D<float4> found : register(t5);
-                RWTexture2D<unorm float4> colorOut : register(u0);
-                RWTexture2D<float4> flowOut : register(u0);
+                Texture2DArray<float> luma : register(t0);
+                Texture2DArray<float4> coarse : register(t1);
+                Texture2DArray<float4> oldFlow : register(t2);
+                Texture2DArray<float4> courseFlow : register(t3);
+                Texture2DArray<float4> found : register(t4);
+                RWTexture2DArray<float> lumaOut : register(u0);
+                RWTexture2D<unorm float4> colorOut : register(u1);
+                RWTexture2DArray<float4> flowOut : register(u0);
 
-                #define QUADS 16
+                static uint way;
+
+                float4 refQuad(float2 uv)
+                {
+                    return luma.GatherRed(lin, float3(uv, uint(args.w) ^ way)).wzxy;
+                }
+
+                float4 otherQuad(float2 uv)
+                {
+                    return luma.GatherRed(lin, float3(uv, uint(args.w) ^ way ^ 1)).wzxy;
+                }
+
+                float2 flowAt(Texture2DArray<float4> flow, float2 uv)
+                {
+                    return flow.SampleLevel(lin, float3(uv, way), 0).xy;
+                }
+
                 #define PIXELS 64.0
                 #define ROUGH_QUADS 8
                 #define RADIUS 8
                 #define SPAN 17
                 #define OWN_WAY 1024
-                #define TURNS 6
-                #define FEWER_TURNS 3
+                #define TURNS 3
                 #define SETTLED 0.0001
                 #define STEP_COST 0.0015
                 #define SHIFT_COST 0.1666
@@ -30,8 +45,6 @@ namespace Voidstrap.Integrations.FrameGeneration
                 #define REACH 8.0
                 #define OTHER 0.18
                 #define EXTRA 0.004
-                #define KEEN 0.1
-                #define KEEN_EXTRA 0.004
                 #define SHARP 0.002
                 #define TRUST 0.8
                 #define CALM_ERROR 0.01172
@@ -41,12 +54,35 @@ namespace Voidstrap.Integrations.FrameGeneration
                 #define CALM_LEAST 0.00006
 
                 [numthreads(8, 8, 1)]
-                void CSColor(uint3 id : SV_DispatchThreadID)
+                void CSPrepare(uint3 id : SV_DispatchThreadID)
                 {
                     float2 uv = (id.xy + 0.5) * work.zw, o = 0.25 * work.zw;
                     float3 c = picture.SampleLevel(lin, uv - o, 0).rgb + picture.SampleLevel(lin, uv + o, 0).rgb;
                     c += picture.SampleLevel(lin, uv + float2(o.x, -o.y), 0).rgb + picture.SampleLevel(lin, uv + float2(-o.x, o.y), 0).rgb;
-                    colorOut[id.xy] = float4(c * 0.25, 1);
+                    c *= 0.25;
+                    lumaOut[uint3(id.xy, args.w)] = sqrt(dot(saturate(c), float3(0.299, 0.587, 0.114)));
+                    colorOut[id.xy] = float4(c, 1);
+                }
+
+                [numthreads(8, 8, 1)]
+                void CSShrink(uint3 id : SV_DispatchThreadID)
+                {
+                    lumaOut[uint3(id.xy, args.w)] = luma.SampleLevel(lin, float3((id.xy * 2 + 1) * args.xy, args.w), 0);
+                }
+
+                [numthreads(8, 8, 1)]
+                void CSCourse(uint3 id : SV_DispatchThreadID)
+                {
+                    float2 p = min((id.xy + 0.5) * 4, work.xy) - work.xy * 0.5;
+                    float3 ray = float3(p, args.w), turn = id.z == 0 ? args.xyz : -args.xyz;
+                    float angle = length(turn), s, c;
+                    float3 axis = turn / max(angle, 1e-6);
+                    sincos(angle, s, c);
+                    ray = ray * c + cross(axis, ray) * s + axis * dot(axis, ray) * (1 - c);
+                    float2 course = ray.xy / ray.z * args.w - p;
+                    uint w, h, layers;
+                    courseFlow.GetDimensions(w, h, layers);
+                    flowOut[id] = float4(course, w > 0 ? course - courseFlow[id].xy : 0);
                 }
 
                 static uint packed[25];
@@ -86,7 +122,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                     float4 v[25];
                     [unroll] for (int i = 0; i < 25; i++)
                     {
-                        v[i] = refLuma.GatherRed(lin, (corner + int2(i % 5, i / 5) * 2) * level.zw).wzxy;
+                        v[i] = refQuad((corner + int2(i % 5, i / 5) * 2) * level.zw);
                         packed[i] = pack(v[i]);
                     }
                     float mean = 0;
@@ -117,7 +153,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                     float4 other[ROUGH_QUADS], sum = 0, diff = 0;
                     [unroll] for (int i = 0; i < ROUGH_QUADS; i++)
                     {
-                        other[i] = otherLuma.GatherRed(lin, (at + roughQuad(i) * 2 + 1) * level.zw).wzxy;
+                        other[i] = otherQuad((at + roughQuad(i) * 2 + 1) * level.zw);
                         sum += other[i];
                     }
                     shift = dot(sum, 0.25 / ROUGH_QUADS) - mean;
@@ -138,7 +174,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 
                 float4 square(int2 at, int i, int j)
                 {
-                    return otherLuma.GatherRed(lin, (at + int2(i, j) * 2 + 1) * level.zw).wzxy;
+                    return otherQuad((at + int2(i, j) * 2 + 1) * level.zw);
                 }
 
                 float3 align(int2 corner, float2 start, float off, int turns)
@@ -202,16 +238,17 @@ namespace Voidstrap.Integrations.FrameGeneration
                 [numthreads(SPAN, SPAN, 1)]
                 void CSTop(uint3 cell : SV_GroupID, uint3 thread : SV_GroupThreadID, uint index : SV_GroupIndex)
                 {
+                    way = cell.z;
                     if (index == 0) topBest = 0xffffffff;
                     GroupMemoryBarrierWithGroupSync();
                     int2 corner = int2(cell.xy) * 4 - 2;
                     float4 mine[ROUGH_QUADS], sum = 0;
                     [unroll] for (int i = 0; i < ROUGH_QUADS; i++)
                     {
-                        mine[i] = refLuma.GatherRed(lin, (corner + roughQuad(i) * 2 + 1) * level.zw).wzxy;
+                        mine[i] = refQuad((corner + roughQuad(i) * 2 + 1) * level.zw);
                         sum += mine[i];
                     }
-                    int2 course = args.z > 0 ? int2(round(courseFlow.SampleLevel(lin, (cell.xy + 0.5) * grid.zw, 0).xy / args.x)) : 0;
+                    int2 course = args.z > 0 ? int2(round(flowAt(courseFlow, (cell.xy + 0.5) * grid.zw) / args.x)) : 0;
                     int2 d = int2(thread.xy) - RADIUS;
                     float mean = dot(sum, 0.25 / ROUGH_QUADS), cost = compare(mine, mean, corner + course + d) + STEP_COST * l1(d);
                     uint choice = index;
@@ -233,7 +270,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                         loadPatch(corner);
                         rough(corner + pick);
                         float3 r = align(corner, pick, shift, TURNS);
-                        flowOut[cell.xy] = float4(r.xy * args.x, r.z, 0);
+                        flowOut[cell] = float4(r.xy * args.x, r.z, 0);
                     }
                 }
 
@@ -241,19 +278,20 @@ namespace Voidstrap.Integrations.FrameGeneration
                 void CSSeek(uint3 id : SV_DispatchThreadID)
                 {
                     if (any(id.xy >= uint2(grid.xy))) return;
+                    way = id.z;
                     int2 corner = int2(id.xy) * 4 - 2;
                     loadPatch(corner);
                     float inv = 1.0 / args.x;
                     float2 uv = (id.xy + 0.5) * grid.zw, o = grid.zw;
-                    float4 ahead = args.z > 0 ? courseFlow.SampleLevel(lin, uv, 0) : 0;
+                    float4 ahead = args.z > 0 ? courseFlow.SampleLevel(lin, float3(uv, way), 0) : 0;
                     float2 options[8];
-                    options[0] = coarse.SampleLevel(lin, uv, 0).xy * inv;
-                    options[1] = coarse.SampleLevel(lin, uv + float2(o.x, 0), 0).xy * inv;
-                    options[2] = coarse.SampleLevel(lin, uv - float2(o.x, 0), 0).xy * inv;
-                    options[3] = coarse.SampleLevel(lin, uv + float2(0, o.y), 0).xy * inv;
-                    options[4] = coarse.SampleLevel(lin, uv - float2(0, o.y), 0).xy * inv;
+                    options[0] = flowAt(coarse, uv) * inv;
+                    options[1] = flowAt(coarse, uv + float2(o.x, 0)) * inv;
+                    options[2] = flowAt(coarse, uv - float2(o.x, 0)) * inv;
+                    options[3] = flowAt(coarse, uv + float2(0, o.y)) * inv;
+                    options[4] = flowAt(coarse, uv - float2(0, o.y)) * inv;
                     options[5] = 0;
-                    options[6] = args.y > 0 ? (oldFlow.SampleLevel(lin, uv, 0).xy + ahead.zw) * inv : options[0];
+                    options[6] = args.y > 0 ? (flowAt(oldFlow, uv) + ahead.zw) * inv : options[0];
                     options[7] = args.z > 0 ? ahead.xy * inv : options[0];
                     float2 pick = options[0];
                     float least = rough(corner + int2(round(pick))), off = shift;
@@ -268,77 +306,67 @@ namespace Voidstrap.Integrations.FrameGeneration
                         }
                     }
                     float3 r = align(corner, pick, off, TURNS);
-                    flowOut[id.xy] = float4(r.xy * args.x, r.z, 0);
-                }
-
-                [numthreads(8, 8, 1)]
-                void CSSpread(uint3 id : SV_DispatchThreadID)
-                {
-                    if (any(id.xy >= uint2(grid.xy))) return;
-                    int2 corner = int2(id.xy) * 4 - 2;
-                    loadPatch(corner);
-                    float inv = 1.0 / args.x;
-                    float4 own = found[id.xy];
-                    float2 mine = own.xy * inv, pick = mine;
-                    float least = rough(corner + int2(round(mine))), off = shift;
-                    [unroll] for (int k = 0; k < 9; k++)
-                    {
-                        if (k == 4) continue;
-                        float2 v = found[clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1)].xy * inv;
-                        if (l1(v - mine) < 0.5) continue;
-                        float cost = rough(corner + int2(round(v))) * (1 + KEEN) + KEEN_EXTRA;
-                        if (cost < least)
-                        {
-                            least = cost;
-                            pick = v;
-                            off = shift;
-                        }
-                    }
-                    float3 r = align(corner, pick, off, FEWER_TURNS);
-                    flowOut[id.xy] = r.z > own.z ? own : float4(r.xy * args.x, r.z, 0);
+                    flowOut[id] = float4(r.xy * args.x, r.z, 0);
                 }
 
                 [numthreads(8, 8, 1)]
                 void CSDense(uint3 id : SV_DispatchThreadID)
                 {
                     if (any(id.xy >= uint2(grid.xy))) return;
-                    float inv = 1.0 / args.x;
+                    way = id.z;
                     float2 at = id.xy * 2 + 1;
-                    float4 mine = refLuma.GatherRed(lin, at * level.zw).wzxy, sum = 0;
+                    float4 mine = refQuad(at * level.zw), sum = 0;
                     int2 base = int2(floor((float2(id.xy) - 0.5) * 0.5));
                     float total = 0;
                     [unroll] for (int k = 0; k < 4; k++)
                     {
-                        float4 f = found[clamp(base + int2(k & 1, k >> 1), 0, int2(args.yz) - 1)];
+                        float4 f = found[uint3(clamp(base + int2(k & 1, k >> 1), 0, int2(args.xy) - 1), way)];
                         float d = 0;
                         [unroll] for (int s = 0; s < 4; s++)
-                            d += abs(otherLuma.SampleLevel(lin, (at + float2(s & 1, s >> 1) - 0.5 + f.xy * inv) * level.zw, 0) - mine[s]);
+                            d += abs(luma.SampleLevel(lin, float3((at + float2(s & 1, s >> 1) - 0.5 + f.xy) * level.zw, uint(args.w) ^ way ^ 1), 0) - mine[s]);
                         float w = exp(-TRUST * f.z) / (SHARP + d * 0.25);
                         sum += f * w;
                         total += w;
                     }
-                    flowOut[id.xy] = sum / total;
+                    flowOut[id] = sum / total;
+                }
+
+                [numthreads(8, 8, 1)]
+                void CSMend(uint3 id : SV_DispatchThreadID)
+                {
+                    if (any(id.xy >= uint2(grid.xy))) return;
+                    float4 own = found[id], sum = 0;
+                    float total = 0, strict = CALM_FLOW * exp(-own.z / CALM_SURE) / args.x;
+                    [unroll] for (int k = 0; k < 9; k++)
+                    {
+                        float4 f = found[uint3(clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1), id.z)];
+                        float w = (exp(-f.z / CALM_ERROR - strict * l1(f.xy - own.xy)) + CALM_LEAST) * (k == 4 ? 4 : (k & 1) ? 2 : 1);
+                        sum += f * w;
+                        total += w;
+                    }
+                    flowOut[id] = sum / total;
                 }
 
                 [numthreads(8, 8, 1)]
                 void CSCalm(uint3 id : SV_DispatchThreadID)
                 {
                     if (any(id.xy >= uint2(grid.xy))) return;
+                    uint frame = uint(args.w) ^ id.z;
                     float2 cell = 2.0 * level.zw;
-                    float mine = refLuma.SampleLevel(lin, (id.xy + 0.5) * cell, 0);
-                    float4 own = found[id.xy], sum = 0;
-                    float total = 0, strict = CALM_FLOW * exp(-own.z / CALM_SURE) / args.x;
+                    float mine = luma.SampleLevel(lin, float3((id.xy + 0.5) * cell, frame), 0);
+                    float4 own = found[id], sum = 0;
+                    float total = 0, strict = CALM_FLOW * exp(-own.z / CALM_SURE);
                     [unroll] for (int k = 0; k < 9; k++)
                     {
-                        int2 q = clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1) * int(args.w), 0, int2(grid.xy) - 1);
-                        float4 f = found[q];
-                        float luma = refLuma.SampleLevel(lin, (q + 0.5) * cell, 0);
-                        float w = exp(-f.z / CALM_ERROR - abs(luma - mine) / CALM_LUMA - strict * l1(f.xy - own.xy)) + CALM_LEAST;
+                        int2 q = clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1);
+                        float4 f = found[uint3(q, id.z)];
+                        float there = luma.SampleLevel(lin, float3((q + 0.5) * cell, frame), 0);
+                        float w = exp(-f.z / CALM_ERROR - abs(there - mine) / CALM_LUMA - strict * l1(f.xy - own.xy)) + CALM_LEAST;
                         w *= k == 4 ? 4 : (k & 1) ? 2 : 1;
                         sum += f * w;
                         total += w;
                     }
-                    flowOut[id.xy] = sum / total;
+                    flowOut[id] = sum / total;
                 }
                 """;
     }

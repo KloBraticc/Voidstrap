@@ -8,25 +8,29 @@ namespace Voidstrap.Integrations.FrameGeneration
     {
         private const int PatchSize = 4;
         private const int CellSize = 2;
-        private const int LeastSide = 32;
+        private const int LeastSide = 16;
         private const int MostLevels = 5;
+        private const int Ways = 2;
 
-        private static readonly int[] FineReaches = [1, 2];
-        private static readonly int[] CoarseReaches = [1, 2, 4];
-
-        private readonly ID3D11ComputeShader _lumaShader;
-        private readonly ID3D11ComputeShader _downShader;
+        private readonly ID3D11ComputeShader _prepareShader;
+        private readonly ID3D11ComputeShader _shrinkShader;
         private readonly ID3D11ComputeShader _courseShader;
-        private readonly ID3D11ComputeShader _colorShader;
         private readonly ID3D11ComputeShader _topShader;
         private readonly ID3D11ComputeShader _seekShader;
-        private readonly ID3D11ComputeShader _spreadShader;
         private readonly ID3D11ComputeShader _denseShader;
+        private readonly ID3D11ComputeShader _mendShader;
         private readonly ID3D11ComputeShader _calmShader;
-        private readonly Direction[] _directions = [new Direction(), new Direction()];
-        private readonly Frame[] _framesSeen = [new Frame(), new Frame()];
-        private GpuImage[] _sparePatches = [];
-        private GpuImage[] _spareCells = [];
+        private readonly GpuImage?[] _colors = new GpuImage?[2];
+        private readonly List<GpuImage> _images = [];
+        private GpuImage[] _luma = [];
+        private GpuImage[] _patches = [];
+        private GpuImage? _rawTop;
+        private GpuImage? _cells;
+        private GpuImage? _rawCells;
+        private GpuImage? _oldCells;
+        private GpuImage? _course;
+        private GpuImage? _oldCourse;
+        private bool _steered;
         private int _current;
         private int _frames;
 
@@ -35,14 +39,13 @@ namespace Voidstrap.Integrations.FrameGeneration
             Gpu = new MotionGpu(device, context);
             try
             {
-                _lumaShader = Gpu.Compute(MotionShaders.Flow, "CSLuma");
-                _downShader = Gpu.Compute(MotionShaders.Flow, "CSDown");
-                _courseShader = Gpu.Compute(MotionShaders.Flow, "CSCourse");
-                _colorShader = Gpu.Compute(FlowShaders.Search, "CSColor");
+                _prepareShader = Gpu.Compute(FlowShaders.Search, "CSPrepare");
+                _shrinkShader = Gpu.Compute(FlowShaders.Search, "CSShrink");
+                _courseShader = Gpu.Compute(FlowShaders.Search, "CSCourse");
                 _topShader = Gpu.Compute(FlowShaders.Search, "CSTop");
                 _seekShader = Gpu.Compute(FlowShaders.Search, "CSSeek");
-                _spreadShader = Gpu.Compute(FlowShaders.Search, "CSSpread");
                 _denseShader = Gpu.Compute(FlowShaders.Search, "CSDense");
+                _mendShader = Gpu.Compute(FlowShaders.Search, "CSMend");
                 _calmShader = Gpu.Compute(FlowShaders.Search, "CSCalm");
             }
             catch
@@ -54,13 +57,11 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public MotionGpu Gpu { get; }
 
-        public GpuImage Backward => _directions[0].Cells[0];
+        public GpuImage Flow => _cells!;
 
-        public GpuImage Forward => _directions[1].Cells[0];
+        public GpuImage PreviousColor => _colors[_current ^ 1]!;
 
-        public GpuImage PreviousColor => _framesSeen[_current ^ 1].Color!;
-
-        public GpuImage CurrentColor => _framesSeen[_current].Color!;
+        public GpuImage CurrentColor => _colors[_current]!;
 
         private bool HasFlow => _frames > 1;
 
@@ -73,36 +74,25 @@ namespace Voidstrap.Integrations.FrameGeneration
             Gpu.Work = new Vector4((float)(width / scale), (float)(height / scale), (float)(scale / width), (float)(scale / height));
             int w = (int)Math.Ceiling(width / scale - 0.01), h = (int)Math.Ceiling(height / scale - 0.01);
             int levels = Math.Clamp((int)Math.Log2(Math.Min(w, h) / (double)LeastSide) + 1, 1, MostLevels);
-            foreach (Frame frame in _framesSeen)
-            {
-                frame.Color = new GpuImage(Gpu.Device, w, h, Format.R8G8B8A8_UNorm);
-                frame.Luma = new GpuImage[levels];
-            }
-            foreach (Direction direction in _directions)
-            {
-                direction.Patches = new GpuImage[levels];
-                direction.Cells = new GpuImage[levels];
-                direction.Previous = CreateFlow(w, h, CellSize);
-                direction.Course = CreateFlow(w, h, PatchSize);
-                direction.OldCourse = CreateFlow(w, h, PatchSize);
-                direction.Steered = false;
-            }
-            _sparePatches = new GpuImage[levels];
-            _spareCells = new GpuImage[levels];
+            _cells = CreateFlow(w, h, CellSize);
+            _rawCells = CreateFlow(w, h, CellSize);
+            _oldCells = CreateFlow(w, h, CellSize);
+            _course = CreateFlow(w, h, PatchSize);
+            _oldCourse = CreateFlow(w, h, PatchSize);
+            for (int i = 0; i < _colors.Length; i++)
+                _colors[i] = Create(w, h, Format.R8G8B8A8_UNorm);
+            _luma = new GpuImage[levels];
+            _patches = new GpuImage[levels];
             for (int l = 0; l < levels; l++)
             {
-                foreach (Frame frame in _framesSeen)
-                    frame.Luma[l] = new GpuImage(Gpu.Device, w, h, Format.R8_UNorm);
-                foreach (Direction direction in _directions)
-                {
-                    direction.Patches[l] = CreateFlow(w, h, PatchSize);
-                    direction.Cells[l] = CreateFlow(w, h, CellSize);
-                }
-                _sparePatches[l] = CreateFlow(w, h, PatchSize);
-                _spareCells[l] = CreateFlow(w, h, CellSize);
+                _luma[l] = Create(w, h, Format.R8_UNorm, _colors.Length);
+                _patches[l] = CreateFlow(w, h, PatchSize);
+                if (l == levels - 1)
+                    _rawTop = CreateFlow(w, h, PatchSize);
                 w = (w + 1) / 2;
                 h = (h + 1) / 2;
             }
+            _steered = false;
             Reset();
         }
 
@@ -112,22 +102,16 @@ namespace Voidstrap.Integrations.FrameGeneration
         {
             _current ^= 1;
             _frames = Math.Min(_frames + 1, 3);
-            Frame frame = _framesSeen[_current];
-            GpuImage[] luma = frame.Luma;
             Gpu.BeginCompute();
-            Gpu.SetParams(luma[0], luma[0], default);
-            Gpu.Run(_lumaShader, luma[0], null, 8, picture);
-            Gpu.Run(_colorShader, frame.Color!, null, 8, picture);
-            for (int l = 1; l < luma.Length; l++)
+            Gpu.SetParams(_luma[0], _luma[0], new Vector4(0, 0, 0, _current));
+            Gpu.Run(_prepareShader, _luma[0], _colors[_current], 8, picture);
+            for (int l = 1; l < _luma.Length; l++)
             {
-                Gpu.SetParams(luma[l], luma[l], new Vector4(1f / luma[l - 1].Width, 1f / luma[l - 1].Height, 0, 0));
-                Gpu.Run(_downShader, luma[l], null, 8, luma[l - 1].Read);
+                Gpu.SetParams(_luma[l], _luma[l], new Vector4(1f / _luma[l - 1].Width, 1f / _luma[l - 1].Height, 0, _current));
+                Gpu.Run(_shrinkShader, _luma[l], null, 8, _luma[l - 1].Read);
             }
             if (HasFlow)
-            {
-                for (int d = 0; d < _directions.Length; d++)
-                    Search(_directions[d], _framesSeen[_current ^ d].Luma, _framesSeen[_current ^ d ^ 1].Luma, d == 0 ? turn : turn * new Vector4(-1, -1, -1, 1));
-            }
+                Search(turn);
             Gpu.EndCompute();
             return HasFlow;
         }
@@ -138,93 +122,57 @@ namespace Voidstrap.Integrations.FrameGeneration
             Gpu.Dispose();
         }
 
-        private void Search(Direction direction, GpuImage[] from, GpuImage[] to, Vector4 turn)
+        private void Search(Vector4 turn)
         {
-            (direction.Previous, direction.Cells[0]) = (direction.Cells[0], direction.Previous!);
-            ID3D11ShaderResourceView? likely = HasPreviousFlow ? direction.Previous.Read : null, course = FindCourse(direction, from[0], turn);
-            for (int l = from.Length - 1; l >= 0; l--)
+            (_oldCells, _cells) = (_cells, _oldCells);
+            ID3D11ShaderResourceView? likely = HasPreviousFlow ? _oldCells!.Read : null, course = FindCourse(turn);
+            int top = _luma.Length - 1;
+            Gpu.SetParams(_luma[top], _patches[top], SearchArgs(top, likely, course));
+            Run(_topShader, _rawTop!, 1, _luma[top].Read, null, null, course);
+            Run(_mendShader, _patches[top], 8, null, null, null, null, _rawTop!.Read);
+            for (int l = top - 1; l >= 0; l--)
             {
-                bool top = l == from.Length - 1;
-                ID3D11ShaderResourceView reference = from[l].Read, other = to[l].Read;
-                Gpu.SetParams(from[l], direction.Patches[l], new Vector4(1 << l, likely != null ? 1 : 0, course != null ? 1 : 0, 0));
-                Gpu.Run(top ? _topShader : _seekShader, direction.Patches[l], null, top ? 1 : 8, reference, other, top ? null : direction.Cells[l + 1].Read, likely, course);
-                Gpu.Run(_spreadShader, _sparePatches[l], null, 8, reference, other, null, null, null, direction.Patches[l].Read);
-                (direction.Patches[l], _sparePatches[l]) = (_sparePatches[l], direction.Patches[l]);
-                Gpu.SetParams(from[l], direction.Cells[l], new Vector4(1 << l, direction.Patches[l].Width, direction.Patches[l].Height, 0));
-                Gpu.Run(_denseShader, direction.Cells[l], null, 8, reference, other, null, null, null, direction.Patches[l].Read);
-                foreach (int reach in l == 0 ? FineReaches : CoarseReaches)
-                {
-                    Gpu.SetParams(from[l], direction.Cells[l], new Vector4(1 << l, 0, 0, reach));
-                    Gpu.Run(_calmShader, _spareCells[l], null, 8, reference, null, null, null, null, direction.Cells[l].Read);
-                    (direction.Cells[l], _spareCells[l]) = (_spareCells[l], direction.Cells[l]);
-                }
+                Gpu.SetParams(_luma[l], _patches[l], SearchArgs(l, likely, course));
+                Run(_seekShader, _patches[l], 8, _luma[l].Read, _patches[l + 1].Read, likely, course);
             }
+            Gpu.SetParams(_luma[0], _cells!, new Vector4(_patches[0].Width, _patches[0].Height, 0, _current));
+            Run(_denseShader, _rawCells!, 8, _luma[0].Read, null, null, null, _patches[0].Read);
+            Run(_calmShader, _cells!, 8, _luma[0].Read, null, null, null, _rawCells!.Read);
         }
 
-        private ID3D11ShaderResourceView? FindCourse(Direction direction, GpuImage luma, Vector4 turn)
+        private Vector4 SearchArgs(int level, ID3D11ShaderResourceView? likely, ID3D11ShaderResourceView? course) =>
+            new(1 << level, likely != null ? 1 : 0, course != null ? 1 : 0, _current);
+
+        private ID3D11ShaderResourceView? FindCourse(Vector4 turn)
         {
-            bool continued = direction.Steered && HasPreviousFlow;
-            direction.Steered = turn.W > 0;
-            if (!direction.Steered)
+            bool continued = _steered && HasPreviousFlow;
+            _steered = turn.W > 0;
+            if (!_steered)
                 return null;
-            (direction.Course, direction.OldCourse) = (direction.OldCourse, direction.Course);
-            Gpu.SetParams(luma, direction.Course!, turn);
-            Gpu.Run(_courseShader, direction.Course!, null, 8, null, null, null, null, continued ? direction.OldCourse!.Read : null);
-            return direction.Course!.Read;
+            (_course, _oldCourse) = (_oldCourse, _course);
+            Gpu.SetParams(_luma[0], _course!, turn);
+            Run(_courseShader, _course!, 8, null, null, null, continued ? _oldCourse!.Read : null);
+            return _course!.Read;
         }
+
+        private void Run(ID3D11ComputeShader shader, GpuImage output, int groupSize, params ReadOnlySpan<ID3D11ShaderResourceView?> inputs) =>
+            Gpu.Dispatch(shader, output, null, (output.Width + groupSize - 1) / groupSize, (output.Height + groupSize - 1) / groupSize, Ways, inputs);
 
         private GpuImage CreateFlow(int width, int height, int size) =>
-            new(Gpu.Device, (width + size - 1) / size, (height + size - 1) / size, Format.R16G16B16A16_Float);
+            Create((width + size - 1) / size, (height + size - 1) / size, Format.R16G16B16A16_Float, Ways);
+
+        private GpuImage Create(int width, int height, Format format, int layers = 0)
+        {
+            var image = new GpuImage(Gpu.Device, width, height, format, layers);
+            _images.Add(image);
+            return image;
+        }
 
         private void ReleaseImages()
         {
-            foreach (Frame frame in _framesSeen)
-                frame.Release();
-            foreach (Direction direction in _directions)
-                direction.Release();
-            foreach (GpuImage? image in _sparePatches.Concat(_spareCells))
-                image?.Dispose();
-            _sparePatches = [];
-            _spareCells = [];
-        }
-
-        private sealed class Frame
-        {
-            public GpuImage? Color;
-            public GpuImage[] Luma = [];
-
-            public void Release()
-            {
-                foreach (GpuImage? image in Luma)
-                    image?.Dispose();
-                Color?.Dispose();
-                Luma = [];
-                Color = null;
-            }
-        }
-
-        private sealed class Direction
-        {
-            public GpuImage[] Patches = [];
-            public GpuImage[] Cells = [];
-            public GpuImage? Previous;
-            public GpuImage? Course;
-            public GpuImage? OldCourse;
-            public bool Steered;
-
-            public void Release()
-            {
-                foreach (GpuImage? image in Patches.Concat(Cells))
-                    image?.Dispose();
-                Previous?.Dispose();
-                Course?.Dispose();
-                OldCourse?.Dispose();
-                Patches = [];
-                Cells = [];
-                Previous = null;
-                Course = null;
-                OldCourse = null;
-            }
+            foreach (GpuImage image in _images)
+                image.Dispose();
+            _images.Clear();
         }
     }
 }
