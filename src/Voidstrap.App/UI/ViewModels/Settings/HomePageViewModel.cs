@@ -13,8 +13,8 @@ using System.Windows.Data;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations;
-using Voidstrap.Models.APIs;
 using Voidstrap.Models.Entities;
+using Voidstrap.UI.ViewModels.Settings;
 using Voidstrap.Utility;
 
 namespace Voidstrap.UI.ViewModels.Pages
@@ -31,10 +31,13 @@ namespace Voidstrap.UI.ViewModels.Pages
     {
         internal static bool RebuildingDatacenterOptions;
 
+        internal const string UnknownNumber = "--";
+
         private readonly ObservableCollection<DatacenterOption> _datacenterOptions;
+        private readonly SavedGame? _saved;
         private DatacenterOption? _selectedDatacenter;
-        private string _likePercent = "--";
-        private string _playerCount = "--";
+        private string _likePercent;
+        private string _playerCount;
         private bool _isPurchased;
 
         private string _shownName = string.Empty;
@@ -53,12 +56,17 @@ namespace Voidstrap.UI.ViewModels.Pages
         public HistoryGameEntry(
             ActivityData data,
             ObservableCollection<DatacenterOption> datacenterOptions,
-            Action<HistoryGameEntry>? favoriteChanged = null
+            Action<HistoryGameEntry>? favoriteChanged = null,
+            SavedGame? saved = null
         )
         {
             Data = data;
             _datacenterOptions = datacenterOptions;
             _favoriteChanged = favoriteChanged;
+            _saved = saved;
+            _likePercent = saved is { LikePercent.Length: > 0 } ? saved.LikePercent : UnknownNumber;
+            _playerCount = saved is { PlayerCount.Length: > 0 } ? saved.PlayerCount : UnknownNumber;
+            _isPurchased = saved is { Purchased: true };
             _selectedDatacenter = FindSavedDatacenter();
             _shownName = Name;
             _shownCreator = CreatorName;
@@ -122,22 +130,19 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public DateTime TimeJoined => Data.TimeJoined;
 
-        public string Name => Data.UniverseDetails?.Data?.Name ?? (Data.PlaceId != 0 ? $"Place {Data.PlaceId}" : "Unknown");
+        private string? KnownName => Data.UniverseDetails?.Data?.Name ?? _saved?.Name;
 
-        public string CreatorName
-        {
-            get
-            {
-                string? creator = Data.UniverseDetails?.Data?.Creator?.Name;
-                return string.IsNullOrEmpty(creator) ? "" : $"by {creator}";
-            }
-        }
+        private string? KnownCreator => Data.UniverseDetails?.Data?.Creator?.Name ?? _saved?.Creator;
 
-        public string? ThumbnailUrl => Data.UniverseDetails?.Thumbnail?.ImageUrl;
+        public string Name => KnownName ?? (Data.PlaceId != 0 ? $"Place {Data.PlaceId}" : "Unknown");
+
+        public string CreatorName => string.IsNullOrEmpty(KnownCreator) ? "" : $"by {KnownCreator}";
+
+        public string? ThumbnailUrl => Data.UniverseDetails?.Thumbnail?.ImageUrl ?? _saved?.ThumbnailUrl;
 
         public bool HasThumbnail => !string.IsNullOrEmpty(ThumbnailUrl);
 
-        public long? Price => Data.UniverseDetails?.Data?.Price is long price && price > 0 ? price : null;
+        public long? Price => (Data.UniverseDetails?.Data is { } details ? details.Price : _saved?.Price) is > 0 and long price ? price : null;
 
         public bool IsPurchased
         {
@@ -197,6 +202,29 @@ namespace Voidstrap.UI.ViewModels.Pages
                 OnPropertyChanged(nameof(PlayerCount));
             }
         }
+
+        internal void Adopt(ActivityData latest)
+        {
+            if (Data.UniverseId <= 0)
+                Data.UniverseId = latest.UniverseId;
+            Data.UniverseDetails ??= latest.UniverseDetails;
+            RefreshDetails();
+        }
+
+        internal SavedGame? ToSaved() =>
+            UniverseId > 0 && !string.IsNullOrEmpty(KnownName)
+                ? new SavedGame(
+                    UniverseId,
+                    PlaceId,
+                    KnownName,
+                    PlayerCount == UnknownNumber ? string.Empty : PlayerCount,
+                    LikePercent == UnknownNumber ? string.Empty : LikePercent,
+                    ThumbnailUrl,
+                    Price,
+                    KnownCreator,
+                    IsPurchased
+                )
+                : null;
 
         public ObservableCollection<DatacenterOption> DatacenterOptions => _datacenterOptions;
 
@@ -382,11 +410,14 @@ namespace Voidstrap.UI.ViewModels.Pages
         private static readonly string _historyFilePath = Paths.ServerHistory;
         private const int MaxHistoryEntries = 50;
         private const int FirstPaintHistoryCards = 9;
-        private const int HistoryCardBatch = 9;
+        private const int HistoryCardBatch = 3;
+        private List<ActivityData>? _history;
+        private string _historyStamp = "";
         private int _historyGeneration;
         private int _loading;
         private static int _activeLoads;
         private int _reloadPending;
+        private string? _loadingLogin;
 
         private readonly ObservableCollection<HistoryGameEntry> _gameHistory = new();
         private GenericTriState _loadState = GenericTriState.Unknown;
@@ -400,7 +431,7 @@ namespace Voidstrap.UI.ViewModels.Pages
         private static List<NewsCardEntry>? _cachedNews;
         private List<NewsCardEntry>? _appliedNews;
 
-        public ObservableCollection<DatacenterOption> DatacenterOptions { get; } = new();
+        public LibraryCollection<DatacenterOption> DatacenterOptions { get; } = new();
 
         public ObservableCollection<HistoryGameEntry> GameHistory => _gameHistory;
 
@@ -408,8 +439,10 @@ namespace Voidstrap.UI.ViewModels.Pages
         {
             foreach (HistoryGameEntry entry in _gameHistory)
             {
-                if (entry.PlaceId == placeId)
-                    entry.NotifyFavoriteChanged();
+                if (entry.PlaceId != placeId)
+                    continue;
+                entry.NotifyFavoriteChanged();
+                MoveToItsPlace(entry);
             }
             if (FeaturedGame?.PlaceId == placeId)
                 FeaturedGame.IsFavorite = Integrations.FavoriteGames.Contains(placeId);
@@ -420,7 +453,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
         }
 
-        public bool IsEmpty => _gameHistory.Count == 0;
+        public bool IsEmpty => _history is { Count: 0 };
 
         public bool IsFilteredEmpty => _gameHistory.Count > 0 && !FilteredHistory.Cast<object>().Any();
 
@@ -454,16 +487,15 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
         }
 
-        private void OnFavoriteChanged(HistoryGameEntry entry)
+        private void MoveToItsPlace(HistoryGameEntry entry)
         {
-            try
-            {
-                FilteredHistory.Refresh();
-            }
-            catch { }
+            if (FilteredHistory is not IEditableCollectionView view)
+                return;
+            view.EditItem(entry);
+            view.CommitEdit();
         }
 
-        public ObservableCollection<DatacenterOption> GlobalDatacenterOptions { get; } = new();
+        public LibraryCollection<DatacenterOption> GlobalDatacenterOptions { get; } = new();
 
         public void RefreshMatchmakerState()
         {
@@ -609,8 +641,7 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public HomePageViewModel()
         {
-            EnsureDiscoverCacheLoaded();
-            RestoreDiscover();
+            ShowSavedContent();
             RefreshCommand = new AsyncRelayCommand(() => LoadAsync(force: true));
             ClearCommand = new RelayCommand(ClearHistory);
             LaunchCommand = new RelayCommand<HistoryGameEntry>(LaunchGame);
@@ -807,9 +838,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             HistoryGameEntry.RebuildingDatacenterOptions = true;
             try
             {
-                GlobalDatacenterOptions.Clear();
-                foreach (DatacenterOption option in global)
-                    GlobalDatacenterOptions.Add(option);
+                GlobalDatacenterOptions.ReplaceWith(global);
             }
             finally
             {
@@ -819,76 +848,73 @@ namespace Voidstrap.UI.ViewModels.Pages
             OnPropertyChanged(nameof(GlobalDatacenterToolTip));
         }
 
-        private async Task LoadDatacenterOptionsAsync()
+        private static List<DatacenterOption> ReadDatacenterOptions()
         {
+            var list = new List<DatacenterOption>
+            {
+                new DatacenterOption { Key = "", Display = "Same as every game" },
+            };
+
+            var bestByKey = new Dictionary<string, LearnedServerEntry>(StringComparer.OrdinalIgnoreCase);
+            IEnumerable<LearnedServerEntry> learned = ServerFetchStore.AllEntries();
+            IEnumerable<LearnedServerEntry> seeds = RobloxDatacenterMap
+                .AllSeedEntries()
+                .Select(seed => new LearnedServerEntry
+                {
+                    Cidr = seed.Cidr,
+                    City = seed.City,
+                    Region = seed.Region,
+                    Country = seed.Country,
+                    Lat = seed.Lat,
+                    Lon = seed.Lon,
+                });
+            foreach (var entry in learned.Concat(seeds))
+            {
+                if (string.IsNullOrWhiteSpace(entry.City))
+                    continue;
+                if (entry.Lat == 0 && entry.Lon == 0)
+                    continue;
+                string key = VoidstrapMatchmaker.BlockKey(entry.City, entry.Country);
+                if (!bestByKey.TryGetValue(key, out var existing) || entry.SeenCount > existing.SeenCount)
+                    bestByKey[key] = entry;
+            }
+
+            foreach (
+                var e in bestByKey
+                    .Values.OrderBy(x => x.Country, StringComparer.OrdinalIgnoreCase)
+                    .ThenBy(x => x.City, StringComparer.OrdinalIgnoreCase)
+            )
+            {
+                list.Add(new DatacenterOption { Key = $"{e.City}|{e.Country}", Display = $"{e.City}, {e.Country}" });
+            }
+            return list;
+        }
+
+        private static async Task LoadDatacenterOptionsAsync(WeakReference<HomePageViewModel> home)
+        {
+            List<DatacenterOption> options = await Task.Run(ReadDatacenterOptions);
+            if (home.TryGetTarget(out HomePageViewModel? page))
+                page.ShowDatacenterOptions(options);
+        }
+
+        private void ShowDatacenterOptions(List<DatacenterOption> built)
+        {
+            if (built.Count == 0)
+                return;
+            RebuildGlobalDatacenterOptions(built);
+            if (DatacenterOptions.Select(o => o.Key).SequenceEqual(built.Select(o => o.Key), StringComparer.OrdinalIgnoreCase))
+                return;
+            HistoryGameEntry.RebuildingDatacenterOptions = true;
             try
             {
-                var built = await Task.Run(() =>
-                {
-                    var list = new List<DatacenterOption>
-                    {
-                        new DatacenterOption { Key = "", Display = "Same as every game" },
-                    };
-
-                    var bestByKey = new Dictionary<string, LearnedServerEntry>(StringComparer.OrdinalIgnoreCase);
-                    IEnumerable<LearnedServerEntry> learned = ServerFetchStore.AllEntries();
-                    IEnumerable<LearnedServerEntry> seeds = RobloxDatacenterMap
-                        .AllSeedEntries()
-                        .Select(seed => new LearnedServerEntry
-                        {
-                            Cidr = seed.Cidr,
-                            City = seed.City,
-                            Region = seed.Region,
-                            Country = seed.Country,
-                            Lat = seed.Lat,
-                            Lon = seed.Lon,
-                        });
-                    foreach (var entry in learned.Concat(seeds))
-                    {
-                        if (string.IsNullOrWhiteSpace(entry.City))
-                            continue;
-                        if (entry.Lat == 0 && entry.Lon == 0)
-                            continue;
-                        string key = VoidstrapMatchmaker.BlockKey(entry.City, entry.Country);
-                        if (!bestByKey.TryGetValue(key, out var existing) || entry.SeenCount > existing.SeenCount)
-                            bestByKey[key] = entry;
-                    }
-
-                    foreach (
-                        var e in bestByKey
-                            .Values.OrderBy(x => x.Country, StringComparer.OrdinalIgnoreCase)
-                            .ThenBy(x => x.City, StringComparer.OrdinalIgnoreCase)
-                    )
-                    {
-                        list.Add(new DatacenterOption { Key = $"{e.City}|{e.Country}", Display = $"{e.City}, {e.Country}" });
-                    }
-                    return list;
-                });
-
-                await Application.Current.Dispatcher.InvokeAsync(() =>
-                {
-                    RebuildGlobalDatacenterOptions(built);
-                    if (DatacenterOptions.Select(o => o.Key).SequenceEqual(built.Select(o => o.Key), StringComparer.OrdinalIgnoreCase))
-                        return;
-                    HistoryGameEntry.RebuildingDatacenterOptions = true;
-                    try
-                    {
-                        DatacenterOptions.Clear();
-                        foreach (var o in built)
-                            DatacenterOptions.Add(o);
-                    }
-                    finally
-                    {
-                        HistoryGameEntry.RebuildingDatacenterOptions = false;
-                    }
-                    foreach (var entry in _gameHistory)
-                        entry.ResolveDatacenter();
-                });
+                DatacenterOptions.ReplaceWith(built);
             }
-            catch (Exception ex)
+            finally
             {
-                App.Logger.WriteException("HomePageViewModel::LoadDatacenterOptions", ex);
+                HistoryGameEntry.RebuildingDatacenterOptions = false;
             }
+            foreach (var entry in _gameHistory)
+                entry.ResolveDatacenter();
         }
 
         private static DateTime _lastNetworkLoadUtc = DateTime.MinValue;
@@ -899,108 +925,82 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         private static readonly TimeSpan NetworkLoadFreshWindow = TimeSpan.FromSeconds(90.0);
 
-        internal static bool HasRecentNetworkData =>
-            Volatile.Read(ref _activeLoads) > 0
-            || (
-                _lastNetworkLoadUtc != DateTime.MinValue
-                && DateTime.UtcNow - _lastNetworkLoadUtc < NetworkLoadFreshWindow
-            );
+        private static bool IsNetworkDataFresh => DateTime.UtcNow - _lastNetworkLoadUtc < NetworkLoadFreshWindow;
+
+        private static bool HasRecentNetworkData => Volatile.Read(ref _activeLoads) > 0 || IsNetworkDataFresh;
 
         public Task LoadAsync() => LoadAsync(force: false);
 
-        public async Task LoadAsync(bool force)
+        public Task LoadAsync(bool force)
         {
-            const string LOG_IDENT = "HomePageViewModel::Load";
-            if (Interlocked.CompareExchange(ref _loading, 1, 0) != 0)
-            {
-                if (force)
-                    Interlocked.Exchange(ref _reloadPending, 1);
-                return;
-            }
-            long started = Environment.TickCount64;
+            if (Interlocked.CompareExchange(ref _loading, 1, 0) == 0)
+                return LoadAsync(new WeakReference<HomePageViewModel>(this), force);
+            if (force || _loadingLogin != HomePageCache.Login)
+                Interlocked.Exchange(ref _reloadPending, 1);
+            return Task.CompletedTask;
+        }
+
+        private static async Task LoadAsync(WeakReference<HomePageViewModel> home, bool force)
+        {
             Interlocked.Increment(ref _activeLoads);
             try
             {
-                Error = string.Empty;
-
-                List<ActivityData> entries;
-                try
+                if (home.TryGetTarget(out HomePageViewModel? opened))
+                    await opened.ShowSavedPageAsync();
+                if (!force && IsNetworkDataFresh && HomePageCache.Current is { Recommended.Count: > 0 })
                 {
-                    entries = await RenderHistoryFromDiskAsync();
-                    LoadState = GenericTriState.Successful;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("HomePageViewModel::LoadAsync", ex);
-                    Error = $"Failed to load history: {ex.Message}";
-                    LoadState = GenericTriState.Failed;
-                    entries = new List<ActivityData>();
-                }
-
-                ApplyCachedHistoryDetails();
-                ApplyCachedCatalog();
-                ApplyCachedNews();
-                PrefetchVisibleThumbnails();
-
-                bool fresh =
-                    !force && _lastNetworkLoadUtc != DateTime.MinValue && DateTime.UtcNow - _lastNetworkLoadUtc < NetworkLoadFreshWindow;
-
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "Cached homepage content shown in "
-                        + (Environment.TickCount64 - started)
-                        + " ms for "
-                        + entries.Count
-                        + " history entries"
-                );
-
-                if (fresh)
-                {
-                    await SafeAsync(LoadDatacenterOptionsAsync, "Datacenters").ConfigureAwait(true);
+                    await SafeAsync(() => LoadDatacenterOptionsAsync(home), "Datacenters");
                     return;
                 }
-
-                await Application.Current.Dispatcher.InvokeAsync(
-                    () => { },
-                    System.Windows.Threading.DispatcherPriority.Background
-                );
-
-                Task discoverTask = SafeAsync(LoadDiscoverAsync, "Discover");
-                Task datacenterTask = SafeAsync(LoadDatacenterOptionsAsync, "Datacenters");
-                Task enrichTask = SafeAsync(() => EnrichHistoryAsync(entries), "Enrich");
-
-                await enrichTask.ConfigureAwait(true);
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Background);
+                Task discoverTask = SafeAsync(() => LoadDiscoverAsync(home, force), "Discover");
+                Task datacenterTask = SafeAsync(() => LoadDatacenterOptionsAsync(home), "Datacenters");
+                await SafeAsync(() => EnrichHistoryAsync(home, HomePageCache.Login), "Enrich");
                 _lastNetworkLoadUtc = DateTime.UtcNow;
-                await Task.WhenAll(datacenterTask, discoverTask).ConfigureAwait(true);
+                await Task.WhenAll(datacenterTask, discoverTask);
             }
             finally
             {
-                Volatile.Write(ref _loading, 0);
                 Interlocked.Decrement(ref _activeLoads);
-                if (Interlocked.Exchange(ref _reloadPending, 0) != 0)
-                    _ = LoadAsync(true);
+                if (home.TryGetTarget(out HomePageViewModel? loaded))
+                    loaded.FinishLoading();
             }
         }
 
-        private void ApplyCachedHistoryDetails()
+        private void FinishLoading()
         {
-            Dictionary<long, string>? likes = _cachedLikes;
-            foreach (var entry in _gameHistory)
+            Volatile.Write(ref _loading, 0);
+            if (Interlocked.Exchange(ref _reloadPending, 0) != 0)
+                _ = LoadAsync(force: true);
+        }
+
+        private async Task ShowSavedPageAsync()
+        {
+            const string LOG_IDENT = "HomePageViewModel::ShowSavedPageAsync";
+            long started = Environment.TickCount64;
+            Error = string.Empty;
+            try
             {
-                if (entry.Data.UniverseDetails == null)
-                {
-                    entry.Data.UniverseDetails = UniverseDetails.LoadFromCache(entry.UniverseId);
-                    if (entry.Data.UniverseDetails != null)
-                        entry.RefreshDetails();
-                }
-                if (likes != null && likes.TryGetValue(entry.UniverseId, out var like))
-                    entry.LikePercent = like;
-                long playing = entry.Data.UniverseDetails?.Data?.Playing ?? 0;
-                if (playing > 0)
-                    entry.PlayerCount = FormatCount(playing);
-                if (entry.Price.HasValue && GameLiveData.TryGetPurchased(entry.UniverseId, out bool cachedOwned))
-                    entry.IsPurchased = cachedOwned;
+                await ShowHistoryAsync();
+                LoadState = GenericTriState.Successful;
             }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+                LoadState = GenericTriState.Failed;
+                if (_history == null)
+                    Error = $"Failed to load history: {ex.Message}";
+            }
+            ApplyCachedCatalog();
+            ApplyCachedNews();
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                "Saved homepage content shown in "
+                    + (Environment.TickCount64 - started)
+                    + " ms for "
+                    + _gameHistory.Count
+                    + " history entries"
+            );
         }
 
         private static async Task SafeAsync(Func<Task> work, string stage)
@@ -1022,11 +1022,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
         }
 
-        private string _renderedHistoryStamp = "";
-
-        private List<ActivityData> _renderedHistory = new List<ActivityData>();
-
-        private string HistoryStamp()
+        private static string ReadHistoryStamp()
         {
             try
             {
@@ -1039,186 +1035,161 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
         }
 
-        private async Task<List<ActivityData>> RenderHistoryFromDiskAsync()
+        private static (long PlaceId, DateTime TimeJoined) CardKey(ActivityData session) => (session.PlaceId, session.TimeJoined);
+
+        private async Task ShowHistoryAsync()
         {
-            string stamp = HistoryStamp();
-            if (stamp.Length > 0 && stamp == _renderedHistoryStamp && _gameHistory.Count == _renderedHistory.Count)
-                return _renderedHistory.ToList();
-            var entries = await Task.Run(() => ReadFromFile());
-
-            System.Windows.Threading.Dispatcher dispatcher = Application.Current.Dispatcher;
-            int generation = await dispatcher.InvokeAsync(() =>
+            await FinishSavedContentAsync();
+            string stamp = await Task.Run(static () =>
             {
-                int current = ++_historyGeneration;
-                _gameHistory.Clear();
-                foreach (var entry in entries.Take(FirstPaintHistoryCards))
-                    _gameHistory.Add(new HistoryGameEntry(entry, DatacenterOptions, OnFavoriteChanged));
-
-                NotifyCollectionsChanged();
-                return current;
+                HomePageCache.Load();
+                return ReadHistoryStamp();
             });
-            for (int start = FirstPaintHistoryCards; start < entries.Count; start += HistoryCardBatch)
+            ShowSavedPicks();
+            _loadingLogin = HomePageCache.Login;
+            if (_history == null || stamp.Length == 0 || stamp != _historyStamp)
             {
-                int batchStart = start;
-                bool current = await dispatcher.InvokeAsync(
-                    () =>
-                    {
-                        if (generation != _historyGeneration)
-                            return false;
-                        foreach (var entry in entries.Skip(batchStart).Take(HistoryCardBatch))
-                            _gameHistory.Add(new HistoryGameEntry(entry, DatacenterOptions, OnFavoriteChanged));
-                        return true;
-                    },
-                    System.Windows.Threading.DispatcherPriority.Background
-                );
-                if (!current)
-                    return entries.ToList();
+                List<ActivityData> read = await Task.Run(ReadHistoryAsync);
+                _history = read;
+                _historyStamp = stamp;
             }
-            if (entries.Count > FirstPaintHistoryCards)
-            {
-                bool current = await dispatcher.InvokeAsync(
-                    () =>
-                    {
-                        if (generation != _historyGeneration)
-                            return false;
-                        NotifyCollectionsChanged();
-                        return true;
-                    },
-                    System.Windows.Threading.DispatcherPriority.Background
-                );
-                if (!current)
-                    return entries.ToList();
-            }
-            _renderedHistoryStamp = stamp;
-            _renderedHistory = entries;
-
-            return entries.ToList();
+            await ShowHistoryCardsAsync(_history);
         }
 
-        private async Task EnrichHistoryAsync(List<ActivityData> entries)
+        private async Task ShowHistoryCardsAsync(List<ActivityData> games)
         {
+            int generation = ++_historyGeneration;
+            bool changed = false;
+            HashSet<(long, DateTime)> wanted = games.Select(CardKey).ToHashSet();
+            for (int index = _gameHistory.Count - 1; index >= 0; index--)
+            {
+                if (wanted.Contains(CardKey(_gameHistory[index].Data)))
+                    continue;
+                _gameHistory.RemoveAt(index);
+                changed = true;
+            }
+            int created = 0;
+            for (int index = 0; index < games.Count; index++)
+            {
+                if (index < _gameHistory.Count && CardKey(_gameHistory[index].Data) == CardKey(games[index]))
+                {
+                    _gameHistory[index].Adopt(games[index]);
+                    continue;
+                }
+                if (created++ % HistoryCardBatch == 0)
+                {
+                    await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Background);
+                    if (generation != _historyGeneration)
+                        return;
+                }
+                _gameHistory.Insert(index, CreateHistoryCard(games[index]));
+                changed = true;
+            }
+            while (_gameHistory.Count > games.Count)
+                _gameHistory.RemoveAt(_gameHistory.Count - 1);
+            if (changed)
+                NotifyHistoryChanged();
+        }
+
+        internal void ShowFirstHistoryCards()
+        {
+            if (_gameHistory.Count > 0 || _history is not { Count: > 0 } games)
+                return;
+            foreach (ActivityData session in games.Take(FirstPaintHistoryCards))
+                _gameHistory.Add(CreateHistoryCard(session));
+        }
+
+        private HistoryGameEntry CreateHistoryCard(ActivityData session)
+        {
+            session.UniverseDetails ??= UniverseDetails.LoadFromCache(session.UniverseId);
+            HistoryGameEntry card = new(session, DatacenterOptions, MoveToItsPlace, FindSavedGame(session.UniverseId));
+            ShowKnownNumbers(card);
+            HomePageCache.KeepHistoryPicture(card.ThumbnailUrl);
+            return card;
+        }
+
+        private static SavedGame? FindSavedGame(long universeId) =>
+            universeId > 0 ? HomePageCache.Current?.History?.Find(game => game.UniverseId == universeId) : null;
+
+        private static void ShowKnownNumbers(HistoryGameEntry card)
+        {
+            if (_cachedLikes?.GetValueOrDefault(card.UniverseId) is { } like)
+                card.LikePercent = like;
+            if (card.PlayerCount == HistoryGameEntry.UnknownNumber && card.Data.UniverseDetails?.Data?.Playing is > 0 and long playing)
+                card.PlayerCount = FormatCount(playing);
+        }
+
+        private static IReadOnlyCollection<HistoryGameEntry> CardsOf(WeakReference<HomePageViewModel> home) =>
+            home.TryGetTarget(out HomePageViewModel? page) ? page._gameHistory : [];
+
+        private static async Task EnrichHistoryAsync(WeakReference<HomePageViewModel> home, string? login)
+        {
+            const string LOG_IDENT = "HomePageViewModel::EnrichHistoryAsync";
+            List<ActivityData> games = CardsOf(home).Select(static card => card.Data).ToList();
+            if (games.Count == 0)
+                return;
             try
             {
-                await UniverseDetails.FetchForEntriesAsync(entries);
-
-                List<long> paidIds = new();
-                await Application.Current.Dispatcher.InvokeAsync(() =>
-                {
-                    foreach (var entry in _gameHistory)
-                    {
-                        if (entry.Data.UniverseDetails == null)
-                            entry.Data.UniverseDetails = UniverseDetails.LoadFromCache(entry.UniverseId);
-                        entry.RefreshDetails();
-                        if (entry.Price.HasValue)
-                            paidIds.Add(entry.UniverseId);
-                    }
-
-                    NotifyCollectionsChanged();
-                });
-
-                if (paidIds.Count > 0)
-                {
-                    Dictionary<long, bool> owned = await GameLiveData.FetchPurchasedAsync(paidIds, CancellationToken.None).ConfigureAwait(false);
-                    if (owned.Count > 0)
-                    {
-                        await Application.Current.Dispatcher.InvokeAsync(() =>
-                        {
-                            foreach (var entry in _gameHistory)
-                            {
-                                if (owned.TryGetValue(entry.UniverseId, out bool isOwned))
-                                    entry.IsPurchased = isOwned;
-                            }
-                        });
-                    }
-                }
+                await Task.Run(() => UniverseDetails.FetchForEntriesAsync(games));
             }
             catch (Exception ex)
             {
-                App.Logger.WriteException("HomePageViewModel::EnrichHistoryAsync", ex);
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+            foreach (HistoryGameEntry card in CardsOf(home))
+            {
+                card.Data.UniverseDetails ??= UniverseDetails.LoadFromCache(card.UniverseId);
+                card.RefreshDetails();
+                HomePageCache.KeepHistoryPicture(card.ThumbnailUrl);
             }
 
-            await FetchVotesAndPlayingAsync();
-        }
-
-        private void PrefetchVisibleThumbnails()
-        {
-            try
+            List<long> paid = CardsOf(home).Where(static card => card.Price.HasValue).Select(static card => card.UniverseId).ToList();
+            if (paid.Count > 0)
             {
-                PrefetchEntries(_gameHistory.Take(FirstPaintHistoryCards).Select(entry => entry.Data).ToList());
-                if (!string.IsNullOrEmpty(FeaturedGame?.ThumbnailUrl))
-                    DynamicRenderSystem.Prefetch(FeaturedGame!.ThumbnailUrl!, 1024);
-                foreach (DiscoverGameEntry game in Recommended)
+                Dictionary<long, bool> owned = await Task.Run(() => GameLiveData.FetchPurchasedAsync(paid, CancellationToken.None));
+                foreach (HistoryGameEntry card in CardsOf(home))
                 {
-                    if (!string.IsNullOrEmpty(game.ThumbnailUrl))
-                        DynamicRenderSystem.Prefetch(game.ThumbnailUrl!, 512);
+                    if (owned.TryGetValue(card.UniverseId, out bool isOwned))
+                        card.IsPurchased = isOwned;
                 }
             }
-            catch { }
-        }
 
-        internal static void PrefetchEntries(IReadOnlyList<ActivityData> entries)
-        {
-            int queued = 0;
-            foreach (ActivityData entry in entries)
+            List<long> ids = games.Select(static game => game.UniverseId).Where(static id => id != 0).Distinct().ToList();
+            Task<Dictionary<long, long>> playing = Task.Run(() => FetchPlayingAsync(ids));
+            MergeCachedLikes(await Task.Run(() => FetchLikesAsync(ids, CancellationToken.None)));
+            foreach (HistoryGameEntry card in CardsOf(home))
+                ShowKnownNumbers(card);
+            Dictionary<long, long> players = await playing;
+            foreach (HistoryGameEntry card in CardsOf(home))
             {
-                if (queued >= 12)
-                    break;
-                string? url = entry.UniverseDetails?.Thumbnail?.ImageUrl;
-                if (string.IsNullOrEmpty(url))
-                    continue;
-                DynamicRenderSystem.Prefetch(url, 512);
-                queued++;
+                if (players.TryGetValue(card.UniverseId, out long count))
+                    card.PlayerCount = FormatCount(count);
             }
+
+            List<SavedGame> saved = CardsOf(home).Select(static card => card.ToSaved()).OfType<SavedGame>().ToList();
+            if (saved.Count > 0)
+                await Task.Run(() => HomePageCache.SaveHistory(login, saved));
         }
 
-        private void NotifyCollectionsChanged()
+        private void NotifyHistoryChanged()
         {
-            OnPropertyChanged(nameof(GameHistory));
             OnPropertyChanged(nameof(IsEmpty));
             OnPropertyChanged(nameof(IsFilteredEmpty));
-            try
-            {
-                FilteredHistory.Refresh();
-            }
-            catch { }
         }
 
-        private async Task FetchVotesAndPlayingAsync()
+        private static async Task<Dictionary<long, long>> FetchPlayingAsync(List<long> ids)
         {
-            List<HistoryGameEntry> snapshot;
+            const string LOG_IDENT = "HomePageViewModel::FetchPlayingAsync";
             try
             {
-                snapshot = Application.Current.Dispatcher.Invoke(() => _gameHistory.ToList());
+                Dictionary<long, GameDetailResponse> games = await RobloxGamesApi.GetManyAsync(ids, CancellationToken.None).ConfigureAwait(false);
+                return games.ToDictionary(static pair => pair.Key, static pair => pair.Value.Playing);
             }
-            catch
+            catch (Exception ex)
             {
-                return;
+                App.Logger.WriteWarning(LOG_IDENT, "The player numbers could not be loaded: " + ex.Message);
+                return [];
             }
-
-            var ids = snapshot.Where(x => x.UniverseId != 0).Select(x => x.UniverseId).Distinct().ToList();
-
-            if (ids.Count == 0)
-                return;
-
-            Dictionary<long, string> likeById = await FetchLikesAsync(ids, CancellationToken.None).ConfigureAwait(false);
-
-            if (likeById.Count > 0)
-                MergeCachedLikes(likeById);
-            try
-            {
-                await Application.Current.Dispatcher.InvokeAsync(() =>
-                {
-                    foreach (var entry in _gameHistory)
-                    {
-                        if (likeById.TryGetValue(entry.UniverseId, out var like))
-                            entry.LikePercent = like;
-
-                        long playing = entry.Data.UniverseDetails?.Data?.Playing ?? 0;
-                        entry.PlayerCount = playing > 0 ? FormatCount(playing) : "--";
-                    }
-                });
-            }
-            catch { }
         }
 
         internal static async Task<Dictionary<long, string>> FetchLikesAsync(IReadOnlyCollection<long> ids, CancellationToken token)
@@ -1278,36 +1249,38 @@ namespace Voidstrap.UI.ViewModels.Pages
             return count.ToString();
         }
 
-        internal static List<ActivityData> ReadFromFile()
+        private static async Task<List<ActivityData>> ReadHistoryAsync()
         {
-            try
+            List<ActivityData> sessions = await HistoryPersister.ReadStoredAsync().ConfigureAwait(false);
+            ShareKnownDetails(sessions);
+            List<ActivityData> games = sessions
+                .DistinctBy(static session => session.UniverseId != 0 ? session.UniverseId : -Math.Abs(session.PlaceId))
+                .Take(MaxHistoryEntries)
+                .ToList();
+            foreach (ActivityData session in games)
+                session.ComputeDisplayTimes();
+            return games;
+        }
+
+        private static void ShareKnownDetails(List<ActivityData> sessions)
+        {
+            Dictionary<long, long> universes = new();
+            Dictionary<long, UniverseDetails> details = new();
+            foreach (ActivityData session in sessions)
             {
-                if (!File.Exists(_historyFilePath))
-                {
-                    App.Logger.WriteLine("HomePageViewModel::ReadFromFile", "No games were played yet, there is no " + Path.GetFileName(_historyFilePath));
-                    return new List<ActivityData>();
-                }
-
-                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-
-                var data = JsonFile.Deserialize<List<ActivityData>>(_historyFilePath, options, 16777216);
-                var entries = (data ?? new List<ActivityData>())
-                    .Where(HistoryPersister.IsWithinDesktopRetention)
-                    .OrderByDescending(x => x.TimeJoined)
-                    .GroupBy(x => x.UniverseId != 0 ? x.UniverseId : -Math.Abs(x.PlaceId))
-                    .Select(g => g.First())
-                    .Take(MaxHistoryEntries)
-                    .ToList();
-
-                foreach (var entry in entries)
-                    entry.ComputeDisplayTimes();
-
-                return entries;
+                if (session.UniverseDetails is { Data: null })
+                    session.UniverseDetails = null;
+                if (session.UniverseId <= 0)
+                    continue;
+                universes.TryAdd(session.PlaceId, session.UniverseId);
+                if (session.UniverseDetails != null)
+                    details.TryAdd(session.UniverseId, session.UniverseDetails);
             }
-            catch (Exception ex)
+            foreach (ActivityData session in sessions)
             {
-                App.Logger.WriteException("HomePageViewModel::ReadFromFile", ex);
-                return new List<ActivityData>();
+                if (session.UniverseId == 0 && universes.TryGetValue(session.PlaceId, out long universeId))
+                    session.UniverseId = universeId;
+                session.UniverseDetails ??= details.GetValueOrDefault(session.UniverseId);
             }
         }
 
@@ -1509,10 +1482,14 @@ namespace Voidstrap.UI.ViewModels.Pages
             {
                 if (File.Exists(_historyFilePath))
                     File.Delete(_historyFilePath);
+                if (File.Exists(_historyFilePath + ".bak"))
+                    File.Delete(_historyFilePath + ".bak");
 
                 _historyGeneration++;
+                _history = [];
+                _historyStamp = ReadHistoryStamp();
                 _gameHistory.Clear();
-                NotifyCollectionsChanged();
+                NotifyHistoryChanged();
             }
             catch (Exception ex)
             {

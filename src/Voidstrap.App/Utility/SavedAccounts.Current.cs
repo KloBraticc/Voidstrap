@@ -20,7 +20,17 @@ public static partial class SavedAccounts
 
     public static CurrentAccountInfo? Current => _current;
 
-    internal static long KnownUserId => _current?.UserId ?? FindLaunchAccountPreview(ReadLiveCookie())?.Account.UserId ?? 0;
+    internal static long KnownUserId => _current?.UserId ?? ReadLiveLogin().UserId;
+
+    internal sealed record LiveLogin(string? Fingerprint, long UserId);
+
+    internal static LiveLogin ReadLiveLogin()
+    {
+        string? cookie = ReadLiveCookie();
+        return string.IsNullOrEmpty(cookie)
+            ? new LiveLogin(null, 0)
+            : new LiveLogin(GetLoginFingerprint(cookie), FindLaunchAccountPreview(cookie)?.Account.UserId ?? 0);
+    }
 
     internal static (CurrentAccountInfo? Account, byte[]? Avatar) ReadCachedLaunchAccount()
     {

@@ -3234,6 +3234,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private async Task RefreshAccountButtonAsync()
     {
+        if (Voidstrap.Utility.SavedAccounts.Current != null)
+            ApplyAccountButton();
         try
         {
             await Voidstrap.Utility.SavedAccounts.RefreshCurrentAsync(_lifetimeCts.SafeToken());
@@ -5907,6 +5909,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         else if (App.Settings.Prop.CloseSettingsToLauncherMenu && App.Bootstrapper == null)
         {
             App.Logger.WriteLine("MainWindow::WpfUiWindow_Closed", "Returning to the launcher menu");
+            Voidstrap.UI.ViewModels.Pages.HomePageViewModel.Preload();
             Dispatcher.BeginInvoke(LaunchHandler.LaunchMenu);
         }
         else

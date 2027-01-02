@@ -42,9 +42,21 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 window.ShowRiShadeRelease();
         }
 
-        private async void OnHomePageLoaded(object sender, RoutedEventArgs e)
+        private void OnHomePageLoaded(object sender, RoutedEventArgs e)
         {
             const string LOG_IDENT = "HomePage::Loaded";
+            try
+            {
+                ShowContent();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+        }
+
+        private void ShowContent()
+        {
             long started = Environment.TickCount64;
             PreviewKeyDown -= HomePage_PreviewKeyDown;
             PreviewKeyDown += HomePage_PreviewKeyDown;
@@ -52,12 +64,28 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             _viewModel.RiShadeReleaseRequested += OnRiShadeReleaseRequested;
             Voidstrap.Integrations.FavoriteGames.Changed -= OnFavoriteGameChanged;
             Voidstrap.Integrations.FavoriteGames.Changed += OnFavoriteGameChanged;
+            _viewModel.ShowSavedPicks();
             _viewModel.RefreshMatchmakerState();
             ApplyHomeLayout();
+            if (IsHistoryOnScreen())
+                _viewModel.ShowFirstHistoryCards();
             Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
-            await _viewModel.LoadAsync();
-            Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
-            App.Logger.WriteLine(LOG_IDENT, "Home refresh finished in " + (Environment.TickCount64 - started) + " ms");
+            _ = FinishAsync(_viewModel.LoadAsync(), started);
+        }
+
+        private static async Task FinishAsync(Task loading, long started)
+        {
+            const string LOG_IDENT = "HomePage::FinishAsync";
+            try
+            {
+                await loading;
+                Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
+                App.Logger.WriteLine(LOG_IDENT, "Home refresh finished in " + (Environment.TickCount64 - started) + " ms");
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
         }
 
         private void ExploreNews_Click(object sender, RoutedEventArgs e)

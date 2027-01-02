@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Threading;
@@ -15,6 +14,10 @@ namespace Voidstrap.UI.ViewModels.Pages
 {
     internal sealed class DiscoverGameEntry : NotifyPropertyChangedViewModel
     {
+        private string _playerCount = string.Empty;
+
+        private string _likePercent = string.Empty;
+
         private string? _thumbnailUrl;
 
         private bool _isFavorite;
@@ -29,15 +32,36 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public string Name { get; init; } = string.Empty;
 
-        public string PlayerCount { get; init; } = string.Empty;
+        public string PlayerCount
+        {
+            get => _playerCount;
+            set => SetProperty(ref _playerCount, value);
+        }
 
-        public string LikePercent { get; init; } = string.Empty;
+        public string LikePercent
+        {
+            get => _likePercent;
+            set
+            {
+                if (SetProperty(ref _likePercent, value))
+                    OnPropertyChanged(nameof(LikeVisibility));
+            }
+        }
 
         public long Players { get; init; }
 
         public int Rating { get; init; } = -1;
 
         public Visibility LikeVisibility => LikePercent.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        public void Update(DiscoverGameEntry latest)
+        {
+            PlayerCount = latest.PlayerCount;
+            LikePercent = latest.LikePercent;
+            ThumbnailUrl = latest.ThumbnailUrl;
+            Price = latest.Price;
+            IsPurchased = latest.IsPurchased;
+        }
 
         public static DiscoverGameEntry From(RobloxGame game) => new()
         {
@@ -120,11 +144,11 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         private const int FeaturedCandidateLimit = 10;
 
+        private static readonly TimeSpan PictureLimit = TimeSpan.FromSeconds(4);
+
         private DiscoverGameEntry? _featuredGame;
 
         private string? _featuredVideoPath;
-
-        private bool _discoverLoading;
 
         public ObservableCollection<DiscoverGameEntry> Recommended { get; } = new();
 
@@ -152,37 +176,25 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public ICommand PlayDiscoverCommand => _playDiscoverCommand ??= new RelayCommand<DiscoverGameEntry>(PlayDiscover);
 
-        private sealed record DiscoverCacheGame(long UniverseId, long PlaceId, string Name, string PlayerCount, string LikePercent, string? ThumbnailUrl, long? Price = null);
+        private sealed record DiscoverGames(
+            string? Login,
+            List<DiscoverGameEntry> Picks,
+            List<DiscoverGameEntry> Popular,
+            Dictionary<long, DiscoverGameEntry> Found
+        );
 
-        private sealed record DiscoverCache(DiscoverCacheGame? Featured, string? FeaturedVideoPath, List<DiscoverCacheGame> Recommended);
+        private const int DiscoverAttempts = 2;
 
-        private static DiscoverCache? _discoverCache;
+        private static readonly Lock DiscoverLock = new();
 
-        private static readonly object DiscoverCacheLock = new();
+        private static Task<DiscoverGames>? _discoverRequest;
 
-        private static bool _discoverCacheLoaded;
+        private SavedHomePage? _shownPage;
 
-        internal static void EnsureDiscoverCacheLoaded()
-        {
-            lock (DiscoverCacheLock)
-            {
-                if (_discoverCacheLoaded)
-                    return;
-                _discoverCacheLoaded = true;
-                if (_discoverCache == null)
-                {
-                    DiscoverCache? saved = ReadDiscoverCache();
-                    _discoverCache = saved?.Recommended != null ? saved : null;
-                }
-            }
-        }
+        private static SavedGame ToSaved(DiscoverGameEntry game) =>
+            new(game.UniverseId, game.PlaceId, game.Name, game.PlayerCount, game.LikePercent, game.ThumbnailUrl, game.Price, Purchased: game.IsPurchased);
 
-        private static string DiscoverCachePath => Path.Combine(Paths.Cache, "HomeDiscover.json");
-
-        private static DiscoverCacheGame ToCache(DiscoverGameEntry game) =>
-            new(game.UniverseId, game.PlaceId, game.Name, game.PlayerCount, game.LikePercent, game.ThumbnailUrl, game.Price);
-
-        private static DiscoverGameEntry FromCache(DiscoverCacheGame game) =>
+        private static DiscoverGameEntry FromSaved(SavedGame game) =>
             new()
             {
                 UniverseId = game.UniverseId,
@@ -192,184 +204,209 @@ namespace Voidstrap.UI.ViewModels.Pages
                 LikePercent = game.LikePercent,
                 ThumbnailUrl = game.ThumbnailUrl,
                 Price = game.Price,
+                IsPurchased = game.Purchased,
             };
 
-        private static DiscoverCache? ReadDiscoverCache()
+        internal void ShowSavedPicks()
         {
-            const string LOG_IDENT = "HomePageViewModel::ReadDiscoverCache";
-            try
+            SavedHomePage? page = HomePageCache.Current;
+            if (page == null || ReferenceEquals(page, _shownPage))
+                return;
+            if (_shownPage is { Login: not null } before && before.Login != page.Login)
             {
-                if (!File.Exists(DiscoverCachePath))
-                    return null;
-                if (new FileInfo(DiscoverCachePath).Length > 1024 * 1024)
-                    return null;
-                return JsonSerializer.Deserialize<DiscoverCache>(File.ReadAllText(DiscoverCachePath));
+                foreach (HistoryGameEntry card in _gameHistory)
+                    card.IsPurchased = false;
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)
-            {
-                App.Logger.WriteWarning(LOG_IDENT, "The saved discover list could not be read: " + ex.Message);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteWarning(LOG_IDENT, "The saved discover list was ignored: " + ex.Message);
-            }
-            return null;
+            _shownPage = page;
+            ShowRecommended(page.Recommended.ConvertAll(FromSaved));
+            if (page.Featured == null)
+                return;
+            FeaturedGame = FromSaved(page.Featured);
+            FeaturedVideoPath = page.FeaturedVideoPath;
         }
 
-        private void RestoreDiscover()
+        private void ShowRecommended(List<DiscoverGameEntry> games)
         {
-            if (_discoverCache == null)
-                return;
-            foreach (DiscoverCacheGame game in _discoverCache.Recommended)
-                Recommended.Add(FromCache(game));
-            if (_discoverCache.Featured == null)
-                return;
-            _featuredGame = FromCache(_discoverCache.Featured);
-            if (GameVideoStore.IsPlayableVideo(_discoverCache.FeaturedVideoPath))
-                _featuredVideoPath = _discoverCache.FeaturedVideoPath;
+            for (int index = 0; index < games.Count; index++)
+            {
+                if (index == Recommended.Count)
+                    Recommended.Add(games[index]);
+                else if (Recommended[index].UniverseId == games[index].UniverseId)
+                    Recommended[index].Update(games[index]);
+                else
+                    Recommended[index] = games[index];
+            }
+            while (Recommended.Count > games.Count)
+                Recommended.RemoveAt(Recommended.Count - 1);
+            OnPropertyChanged(nameof(RecommendedVisibility));
         }
 
-        private static void SaveDiscover(DiscoverCache cache)
+        private static async Task LoadDiscoverAsync(WeakReference<HomePageViewModel> home, bool force)
         {
-            const string LOG_IDENT = "HomePageViewModel::SaveDiscover";
-            lock (DiscoverCacheLock)
+            bool keepShown = !force && HomePageCache.ArePicksCurrent;
+            DiscoverGames games = await RequestDiscoverAsync(home.TryGetTarget(out HomePageViewModel? asking) ? asking._history : null);
+            await Task.WhenAll(LoadPicksAsync(home, games, keepShown), LoadFeaturedAsync(home, games.Login, games.Popular));
+        }
+
+        private static async Task LoadPicksAsync(WeakReference<HomePageViewModel> home, DiscoverGames games, bool keepShown)
+        {
+            bool hasPictures = games.Picks.Exists(static game => !string.IsNullOrEmpty(game.ThumbnailUrl));
+            if (!hasPictures && (games.Picks.Count == 0 || HomePageCache.Current is { Recommended.Count: > 0 }))
+                return;
+            Task pictures = Task.WhenAll(games.Picks.Select(static game => HomePageCache.LoadPictureAsync(game.ThumbnailUrl)));
+            List<SavedGame> picks = games.Picks.ConvertAll(ToSaved);
+            await Task.Run(() => HomePageCache.SavePicks(games.Login, picks));
+            if (keepShown && home.TryGetTarget(out HomePageViewModel? page) && page.Recommended.Count > 0)
             {
-                _discoverCache = cache;
-                try
+                await RefreshRecommendedAsync(page.Recommended.ToList(), games.Found);
+                return;
+            }
+            await Task.WhenAny(pictures, Task.Delay(PictureLimit));
+            if (home.TryGetTarget(out page))
+                page.ShowRecommended(games.Picks);
+        }
+
+        private static async Task RefreshRecommendedAsync(List<DiscoverGameEntry> shown, Dictionary<long, DiscoverGameEntry> found)
+        {
+            foreach (DiscoverGameEntry game in shown)
+            {
+                if (!found.TryGetValue(game.UniverseId, out DiscoverGameEntry? latest))
+                    continue;
+                game.PlayerCount = latest.PlayerCount;
+                game.LikePercent = latest.LikePercent;
+            }
+            List<long> missing = shown.Select(static game => game.UniverseId).Where(id => !found.ContainsKey(id)).ToList();
+            if (missing.Count > 0)
+            {
+                Task<Dictionary<long, GameDetailResponse>> details = Task.Run(() => RobloxGamesApi.GetManyAsync(missing, CancellationToken.None));
+                Dictionary<long, string> likes = await Task.Run(() => FetchLikesAsync(missing, CancellationToken.None));
+                Dictionary<long, GameDetailResponse> live = await details;
+                foreach (DiscoverGameEntry game in shown)
                 {
-                    Directory.CreateDirectory(Paths.Cache);
-                    File.WriteAllText(DiscoverCachePath, JsonSerializer.Serialize(cache));
+                    if (live.TryGetValue(game.UniverseId, out GameDetailResponse? latest))
+                        game.PlayerCount = FormatCount(latest.Playing);
+                    if (likes.TryGetValue(game.UniverseId, out string? like))
+                        game.LikePercent = like;
                 }
-                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-                {
-                    App.Logger.WriteWarning(LOG_IDENT, "The discover list could not be saved: " + ex.Message);
-                }
+            }
+            await Task.Run(() => FillGamePricesAsync(shown, CancellationToken.None));
+        }
+
+        private static async Task LoadFeaturedAsync(WeakReference<HomePageViewModel> home, string? login, List<DiscoverGameEntry> popular)
+        {
+            const string LOG_IDENT = "HomePageViewModel::LoadFeaturedAsync";
+            if (popular.Count == 0)
+                return;
+            DiscoverGameEntry mostPlayed = popular.Find(static game => !string.IsNullOrEmpty(game.ThumbnailUrl)) ?? popular[0];
+            if (HomePageCache.Current?.Featured == null)
+                await ShowFeaturedAsync(home, login, mostPlayed, null);
+            foreach (DiscoverGameEntry game in popular)
+            {
+                string? video = await Task.Run(() => GameVideoStore.GetLocalVideoAsync(game.UniverseId, CancellationToken.None));
+                if (string.IsNullOrEmpty(video))
+                    continue;
+                if (HomePageCache.Current?.Featured?.UniverseId != game.UniverseId)
+                    App.Logger.WriteLine(LOG_IDENT, "Most played game with a trailer is now " + game.Name + " with " + game.Players + " players");
+                await ShowFeaturedAsync(home, login, game, video);
+                return;
+            }
+            App.Logger.WriteLine(LOG_IDENT, "None of the top games has a trailer video");
+            if (!await Task.Run(static () => GameVideoStore.IsPlayableVideo(HomePageCache.Current?.FeaturedVideoPath)))
+                await ShowFeaturedAsync(home, login, mostPlayed, null);
+        }
+
+        private static async Task ShowFeaturedAsync(WeakReference<HomePageViewModel> home, string? login, DiscoverGameEntry game, string? video)
+        {
+            await HomePageCache.LoadFeaturedPictureAsync(game.ThumbnailUrl);
+            if (home.TryGetTarget(out HomePageViewModel? page))
+            {
+                page.FeaturedGame = game;
+                page.FeaturedVideoPath = video;
+            }
+            SavedGame saved = ToSaved(game);
+            await Task.Run(() => HomePageCache.SaveFeatured(login, saved, video));
+        }
+
+        private static async Task<DiscoverGames> RequestDiscoverAsync(IEnumerable<ActivityData>? history)
+        {
+            HashSet<long> played = (history ?? []).Select(static session => session.UniverseId).ToHashSet();
+            for (int attempt = 1; ; attempt++)
+            {
+                DiscoverGames games = await ShareDiscoverRequest(played).ConfigureAwait(false);
+                if (games.Login == SavedAccounts.ReadLiveLogin().Fingerprint)
+                    return games;
+                if (attempt == DiscoverAttempts)
+                    return games with { Picks = [] };
             }
         }
 
-        private async Task LoadDiscoverAsync()
+        private static Task<DiscoverGames> ShareDiscoverRequest(HashSet<long> played)
         {
-            const string LOG_IDENT = "HomePageViewModel::LoadDiscoverAsync";
-            if (_discoverLoading)
-                return;
-            _discoverLoading = true;
-            try
+            lock (DiscoverLock)
             {
-                if (_discoverCache == null && Recommended.Count == 0)
-                {
-                    await Task.Run(EnsureDiscoverCacheLoaded).ConfigureAwait(true);
-                    if (_discoverCache != null && Recommended.Count == 0)
-                    {
-                        RestoreDiscover();
-                        OnPropertyChanged(nameof(RecommendedVisibility));
-                        OnPropertyChanged(nameof(FeaturedGame));
-                        OnPropertyChanged(nameof(FeaturedVisibility));
-                        OnPropertyChanged(nameof(FeaturedVideoPath));
-                    }
-                }
-                string session = Guid.NewGuid().ToString();
-                List<DiscoverGameEntry> topPlaying = new();
-                List<DiscoverGameEntry> fallback = new();
-                RobloxApiResponse sorts = await RobloxCookie
-                    .SendGetWithCookieAsync("https://apis.roblox.com/explore-api/v1/get-sorts?sessionId=" + session, null, CancellationToken.None)
-                    .ConfigureAwait(false);
-                if (sorts.StatusCode == 200 && sorts.Body != null)
-                    ReadExploreSorts(sorts.Body, topPlaying, fallback);
-
-                List<DiscoverGameEntry> recommended = await ReadOmniRecommendationsAsync(session).ConfigureAwait(false);
-                HashSet<long> played = Application.Current.Dispatcher.Invoke(() => _gameHistory.Select(entry => entry.UniverseId).ToHashSet());
-                List<DiscoverGameEntry> picks = recommended.Concat(fallback)
-                    .Where(game => !played.Contains(game.UniverseId))
-                    .GroupBy(game => game.UniverseId)
-                    .Select(group => group.First())
-                    .Take(RecommendedLimit)
-                    .ToList();
-                List<DiscoverGameEntry> featuredCandidates = (topPlaying.Count > 0 ? topPlaying : fallback)
-                    .Where(game => !game.Name.Contains("Brookhaven", StringComparison.OrdinalIgnoreCase))
-                    .GroupBy(game => game.UniverseId)
-                    .Select(group => group.First())
-                    .OrderByDescending(game => game.Players)
-                    .Take(FeaturedCandidateLimit)
-                    .ToList();
-
-                List<DiscoverGameEntry> discoverGames = picks.Concat(featuredCandidates).ToList();
-                await Task.WhenAll(
-                        FillDiscoverThumbnailsAsync(discoverGames, CancellationToken.None),
-                        FillGamePricesAsync(discoverGames, CancellationToken.None)
-                    )
-                    .ConfigureAwait(false);
-
-                if (picks.Count == 0 && featuredCandidates.Count == 0)
-                    return;
-
-                Dictionary<long, string> knownThumbnails = (_discoverCache?.Recommended ?? new List<DiscoverCacheGame>())
-                    .Concat(_discoverCache?.Featured != null ? new[] { _discoverCache.Featured } : Array.Empty<DiscoverCacheGame>())
-                    .Where(game => !string.IsNullOrEmpty(game.ThumbnailUrl))
-                    .GroupBy(game => game.UniverseId)
-                    .ToDictionary(group => group.Key, group => group.First().ThumbnailUrl!);
-                foreach (DiscoverGameEntry game in picks.Concat(featuredCandidates))
-                {
-                    if (string.IsNullOrEmpty(game.ThumbnailUrl) && knownThumbnails.TryGetValue(game.UniverseId, out string? known))
-                        game.ThumbnailUrl = known;
-                }
-                if (picks.Count > 0 && picks.All(game => string.IsNullOrEmpty(game.ThumbnailUrl)) && knownThumbnails.Count > 0)
-                {
-                    App.Logger.WriteWarning(LOG_IDENT, "Roblox returned no thumbnails, keeping the saved discover list");
-                    return;
-                }
-
-                await Application.Current.Dispatcher.InvokeAsync(() =>
-                {
-                    Recommended.Clear();
-                    foreach (DiscoverGameEntry game in picks)
-                        Recommended.Add(game);
-                    OnPropertyChanged(nameof(RecommendedVisibility));
-                });
-
-                foreach (DiscoverGameEntry candidate in featuredCandidates)
-                {
-                    string? video = await GameVideoStore.GetLocalVideoAsync(candidate.UniverseId, CancellationToken.None).ConfigureAwait(false);
-                    if (string.IsNullOrEmpty(video))
-                        continue;
-                    await Application.Current.Dispatcher.InvokeAsync(() =>
-                    {
-                        if (FeaturedGame?.UniverseId != candidate.UniverseId)
-                            App.Logger.WriteLine(LOG_IDENT, "Most played game with a trailer is now " + candidate.Name + " with " + candidate.Players + " players");
-                        FeaturedGame = candidate;
-                        if (FeaturedVideoPath != video)
-                            FeaturedVideoPath = video;
-                    });
-                    SaveDiscover(new DiscoverCache(ToCache(candidate), video, picks.Select(ToCache).ToList()));
-                    return;
-                }
-                App.Logger.WriteLine(LOG_IDENT, "None of the top games has a trailer video");
-                bool keepFeatured = GameVideoStore.IsPlayableVideo(_discoverCache?.FeaturedVideoPath);
-                DiscoverGameEntry? fallbackFeatured =
-                    featuredCandidates.FirstOrDefault(game => !string.IsNullOrEmpty(game.ThumbnailUrl))
-                    ?? featuredCandidates.FirstOrDefault();
-                if (fallbackFeatured != null && !keepFeatured)
-                {
-                    await Application.Current.Dispatcher.InvokeAsync(() =>
-                    {
-                        FeaturedGame = fallbackFeatured;
-                        FeaturedVideoPath = null;
-                    });
-                    SaveDiscover(new DiscoverCache(ToCache(fallbackFeatured), null, picks.Select(ToCache).ToList()));
-                    return;
-                }
-                if (!keepFeatured)
-                {
-                    await Application.Current.Dispatcher.InvokeAsync(() =>
-                    {
-                        FeaturedGame = null;
-                        FeaturedVideoPath = null;
-                    });
-                }
-                SaveDiscover(new DiscoverCache(keepFeatured ? _discoverCache?.Featured : null, keepFeatured ? _discoverCache?.FeaturedVideoPath : null, picks.Select(ToCache).ToList()));
+                if (_discoverRequest is not { IsCompleted: false })
+                    _discoverRequest = Task.Run(() => FindDiscoverGamesAsync(played));
+                return _discoverRequest;
             }
-            finally
+        }
+
+        private static async Task<DiscoverGames> FindDiscoverGamesAsync(HashSet<long> played)
+        {
+            string session = Guid.NewGuid().ToString();
+            string? login = SavedAccounts.ReadLiveLogin().Fingerprint;
+            Task<List<DiscoverGameEntry>> recommending = ReadOmniRecommendationsAsync(session);
+            Task<RobloxApiResponse> sorting = RobloxCookie.SendGetWithCookieAsync(
+                "https://apis.roblox.com/explore-api/v1/get-sorts?sessionId=" + session,
+                null,
+                CancellationToken.None
+            );
+            await Task.WhenAll(recommending, sorting).ConfigureAwait(false);
+            List<DiscoverGameEntry> recommended = await recommending.ConfigureAwait(false);
+            RobloxApiResponse sorts = await sorting.ConfigureAwait(false);
+            List<DiscoverGameEntry> topPlaying = new();
+            List<DiscoverGameEntry> fallback = new();
+            if (sorts.StatusCode == 200 && sorts.Body != null)
+                ReadExploreSorts(sorts.Body, topPlaying, fallback);
+
+            List<DiscoverGameEntry> picks = recommended.Concat(fallback)
+                .Where(game => !played.Contains(game.UniverseId))
+                .DistinctBy(static game => game.UniverseId)
+                .Take(RecommendedLimit)
+                .ToList();
+            List<DiscoverGameEntry> popular = (topPlaying.Count > 0 ? topPlaying : fallback)
+                .Where(static game => !game.Name.Contains("Brookhaven", StringComparison.OrdinalIgnoreCase))
+                .DistinctBy(static game => game.UniverseId)
+                .OrderByDescending(static game => game.Players)
+                .Take(FeaturedCandidateLimit)
+                .ToList();
+            List<DiscoverGameEntry> shown = picks.Concat(popular).ToList();
+            await Task.WhenAll(
+                    FillDiscoverThumbnailsAsync(shown, CancellationToken.None),
+                    FillGamePricesAsync(shown, CancellationToken.None)
+                )
+                .ConfigureAwait(false);
+            FillKnownThumbnails(shown);
+            return new DiscoverGames(
+                login,
+                picks,
+                popular,
+                recommended.Concat(topPlaying).Concat(fallback).DistinctBy(static game => game.UniverseId).ToDictionary(static game => game.UniverseId)
+            );
+        }
+
+        private static void FillKnownThumbnails(List<DiscoverGameEntry> games)
+        {
+            if (HomePageCache.Current is not { } page)
+                return;
+            Dictionary<long, string?> known = page.Recommended
+                .Append(page.Featured)
+                .OfType<SavedGame>()
+                .DistinctBy(static game => game.UniverseId)
+                .ToDictionary(static game => game.UniverseId, static game => game.ThumbnailUrl);
+            foreach (DiscoverGameEntry game in games)
             {
-                _discoverLoading = false;
+                if (string.IsNullOrEmpty(game.ThumbnailUrl))
+                    game.ThumbnailUrl = known.GetValueOrDefault(game.UniverseId);
             }
         }
 

@@ -62,6 +62,13 @@ public partial class HomePage
             ? null
             : LayoutSections().FirstOrDefault(section => section.Tag as string == key);
 
+    private bool IsHistoryOnScreen()
+    {
+        UpdateLayout();
+        return HomeSectionContinue.IsVisible
+            && HomeSectionContinue.TranslatePoint(new Point(), this).Y < ActualHeight;
+    }
+
     private IEnumerable<Border> LayoutSections() =>
         RobloxSections.Children.OfType<Border>().Concat(StudioSections.Children.OfType<Border>())
             .Where(section => IsSectionKey(section.Tag));

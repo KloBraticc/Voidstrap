@@ -21,6 +21,7 @@ internal static class HomePageWarmup
         const string LOG_IDENT = "HomePageWarmup::RunAsync";
         try
         {
+            HomePageViewModel.Preload();
             int delay = Platform.UsesPortableUi ? 2500 : 1500;
             await Task.Delay(delay, token).ConfigureAwait(false);
             bool ready = await HomePageViewModel.WarmCachesAsync(token).ConfigureAwait(false);
